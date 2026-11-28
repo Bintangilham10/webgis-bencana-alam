@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.11.28.22.64.005</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-11-29T04:48:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-11-29T05:00:00+08:00</effective>
+    <expires>2026-11-29T07:10:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 29 November 2026, 05:00 WITA di sebagian wilayah Kalimantan Timur, khususnya di JEMPANG, MUARA PAHU.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 29 November 2026, 07:10 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKT/2026/11/29/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Timur</areaDesc>
+      <polygon>-0.065,115.982 -0.111,116.031 -0.168,116.074 -0.209,116.140 -0.250,116.186 -0.274,116.224 -0.321,116.204 -0.358,116.178 -0.387,116.163 -0.405,116.135 -0.425,116.097 -0.445,116.033 -0.455,116.016 -0.435,115.992 -0.402,115.926 -0.422,115.919 -0.463,115.884 -0.484,115.861 -0.486,115.844 -0.436,115.831 -0.380,115.835 -0.371,115.852 -0.322,115.892 -0.315,115.904 -0.293,115.923 -0.283,115.944 -0.269,115.960 -0.241,115.984 -0.167,115.988 -0.111,115.966 -0.065,115.934 -0.041,115.938 -0.026,115.947 -0.020,115.963 -0.041,115.960 -0.057,115.971 -0.065,115.982</polygon>
+      <polygon>-0.496,116.253 -0.505,116.249 -0.509,116.241 -0.525,116.241 -0.572,116.209 -0.593,116.202 -0.628,116.182 -0.656,116.157 -0.734,116.107 -0.751,116.088 -0.739,116.073 -0.714,116.065 -0.694,116.040 -0.639,116.015 -0.632,116.008 -0.589,116.003 -0.466,116.009 -0.455,116.016 -0.445,116.033 -0.425,116.097 -0.405,116.135 -0.416,116.140 -0.446,116.189 -0.467,116.212 -0.472,116.223 -0.483,116.222 -0.482,116.230 -0.494,116.245 -0.496,116.253</polygon>
+    </area>
+  </info>
+</alert>
