@@ -1,0 +1,40 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-11-28T21:45:31.754Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        126.686196303,
+        4.0049564986
+      ]
+    },
+    "properties": {
+      "pkey": "400102",
+      "created_at": "2026-11-28T21:33:00.507Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "5610ed48-2058-4798-82cc-0ec41daf48b2",
+      "image_url": "https://images.petabencana.id/5610ed48-2058-4798-82cc-0ec41daf48b2.jpg",
+      "disaster_type": "earthquake",
+      "is_training": false,
+      "report_data": {
+        "report_type": "road",
+        "accessabilityFailure": 4,
+        "condition": 0
+      },
+      "tags": {
+        "city": null,
+        "district_id": null,
+        "region_code": null,
+        "local_area_id": null,
+        "instance_region_code": "ID-SA"
+      },
+      "title": null,
+      "text": "Gempa bumi berkekuatan magnitudo 5,1 mengguncang wilayah Kepulauan Talaud, Sulawesi Utara, pada Minggu dini hari (29/11/2026) pukul 04.03 WI",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
