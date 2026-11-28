@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.11.28.23.35.011</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-11-29T05:50:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-11-29T06:00:00+07:00</effective>
+    <expires>2026-11-29T08:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 29 November 2026, 06:00 WIB di sebagian wilayah Jawa Timur, khususnya di PURWOHARJO, TEGALDLIMO.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 29 November 2026, 08:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/11/29/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-8.487,114.276 -8.503,114.278 -8.507,114.277 -8.508,114.268 -8.529,114.268 -8.548,114.276 -8.562,114.276 -8.581,114.290 -8.614,114.293 -8.602,114.257 -8.603,114.233 -8.612,114.226 -8.622,114.228 -8.637,114.224 -8.628,114.218 -8.586,114.216 -8.554,114.221 -8.535,114.215 -8.512,114.214 -8.509,114.181 -8.496,114.182 -8.488,114.190 -8.469,114.191 -8.471,114.205 -8.468,114.214 -8.472,114.225 -8.455,114.226 -8.457,114.243 -8.482,114.261 -8.487,114.276</polygon>
+      <polygon>-8.614,114.293 -8.581,114.290 -8.562,114.276 -8.548,114.276 -8.529,114.268 -8.508,114.268 -8.507,114.277 -8.503,114.278 -8.487,114.276 -8.489,114.279 -8.479,114.292 -8.490,114.335 -8.496,114.338 -8.512,114.337 -8.513,114.345 -8.523,114.350 -8.535,114.357 -8.537,114.367 -8.532,114.376 -8.505,114.386 -8.478,114.387 -8.449,114.383 -8.448,114.389 -8.459,114.399 -8.493,114.397 -8.511,114.409 -8.542,114.401 -8.569,114.408 -8.607,114.426 -8.623,114.439 -8.631,114.440 -8.639,114.448 -8.639,114.458 -8.622,114.469 -8.618,114.473 -8.618,114.479 -8.632,114.491 -8.639,114.507 -8.650,114.515 -8.659,114.543 -8.656,114.561 -8.660,114.569 -8.716,114.605 -8.752,114.595 -8.763,114.587 -8.771,114.572 -8.780,114.534 -8.776,114.505 -8.762,114.480 -8.755,114.455 -8.750,114.421 -8.752,114.401 -8.750,114.371 -8.743,114.345 -8.738,114.342 -8.734,114.344 -8.726,114.362 -8.718,114.372 -8.698,114.377 -8.675,114.372 -8.647,114.351 -8.634,114.335 -8.614,114.293</polygon>
+    </area>
+  </info>
+</alert>
