@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.11.28.21.53.005</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-11-29T04:30:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-11-29T04:45:00+08:00</effective>
+    <expires>2026-11-29T07:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Nusa Tenggara Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 29 November 2026, 04:45 WITA di sebagian wilayah Nusa Tenggara Timur, khususnya di BOKING, NUNKOLO, SOLOR BARAT, SOLOR SELATAN, SOLOR TIMUR.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 29 November 2026, 07:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CNT/2026/11/29/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Nusa Tenggara Timur</areaDesc>
+      <polygon>-9.777,124.804 -9.781,124.809 -9.790,124.808 -9.792,124.810 -9.849,124.763 -9.882,124.751 -9.874,124.737 -9.859,124.728 -9.856,124.706 -9.843,124.677 -9.824,124.661 -9.818,124.660 -9.819,124.669 -9.814,124.666 -9.805,124.700 -9.811,124.709 -9.810,124.721 -9.786,124.744 -9.776,124.744 -9.774,124.740 -9.769,124.760 -9.764,124.763 -9.770,124.770 -9.777,124.804</polygon>
+      <polygon>-9.882,124.751 -9.889,124.733 -9.915,124.696 -9.920,124.684 -9.921,124.672 -9.948,124.656 -9.938,124.645 -9.918,124.638 -9.895,124.638 -9.880,124.655 -9.868,124.651 -9.862,124.669 -9.843,124.677 -9.856,124.706 -9.859,124.728 -9.874,124.737 -9.882,124.751</polygon>
+      <polygon>-8.446,123.025 -8.466,123.026 -8.471,122.982 -8.509,122.948 -8.532,122.971 -8.553,122.953 -8.573,122.949 -8.596,122.935 -8.610,122.912 -8.609,122.886 -8.596,122.882 -8.584,122.870 -8.524,122.885 -8.503,122.918 -8.493,122.945 -8.459,122.954 -8.436,122.977 -8.436,122.998 -8.448,123.015 -8.446,123.025</polygon>
+      <polygon>-8.483,123.036 -8.478,123.038 -8.465,123.056 -8.461,123.045 -8.466,123.026 -8.446,123.025 -8.436,123.039 -8.434,123.048 -8.433,123.108 -8.436,123.116 -8.423,123.143 -8.428,123.159 -8.437,123.168 -8.446,123.165 -8.462,123.145 -8.471,123.106 -8.487,123.080 -8.491,123.051 -8.488,123.041 -8.483,123.036</polygon>
+      <polygon>-8.483,123.036 -8.476,123.023 -8.486,123.009 -8.515,122.976 -8.532,122.971 -8.509,122.948 -8.471,122.982 -8.466,123.026 -8.461,123.045 -8.465,123.056 -8.478,123.038 -8.483,123.036</polygon>
+    </area>
+  </info>
+</alert>
