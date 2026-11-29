@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.11.29.21.12.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-11-30T04:00:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-11-30T04:30:00+07:00</effective>
+    <expires>2026-11-30T07:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sumatera Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 30 November 2026, 04:30 WIB di sebagian wilayah Sumatera Utara, khususnya di ANGKOLA BARAT, ANGKOLA SELATAN, PADANGSIDIMPUAN HUTAIMBARU, PADANGSIDIMPUAN SELATAN, PADANGSIDIMPUAN UTARA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 30 November 2026, 07:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSU/2026/11/30/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sumatera Utara</areaDesc>
+      <polygon>1.438,99.226 1.417,99.227 1.408,99.224 1.392,99.232 1.395,99.209 1.390,99.157 1.365,99.137 1.359,99.098 1.359,99.101 1.369,99.097 1.375,99.092 1.375,99.086 1.410,99.087 1.420,99.082 1.426,99.071 1.430,99.071 1.427,99.079 1.428,99.090 1.440,99.095 1.438,99.115 1.446,99.132 1.451,99.177 1.463,99.190 1.476,99.205 1.444,99.219 1.438,99.226</polygon>
+      <polygon>1.392,99.232 1.387,99.239 1.379,99.245 1.362,99.247 1.360,99.273 1.350,99.283 1.307,99.308 1.298,99.273 1.303,99.259 1.301,99.250 1.260,99.225 1.253,99.217 1.256,99.204 1.267,99.190 1.273,99.174 1.255,99.088 1.256,99.032 1.266,99.032 1.272,99.028 1.331,99.050 1.340,99.061 1.352,99.057 1.358,99.074 1.359,99.098 1.365,99.137 1.390,99.157 1.395,99.209 1.392,99.232</polygon>
+      <polygon>1.417,99.271 1.396,99.274 1.375,99.274 1.373,99.268 1.377,99.264 1.373,99.250 1.379,99.245 1.387,99.239 1.390,99.244 1.405,99.245 1.415,99.261 1.423,99.265 1.417,99.271</polygon>
+      <polygon>1.358,99.299 1.359,99.293 1.350,99.283 1.360,99.273 1.362,99.247 1.379,99.245 1.373,99.250 1.377,99.264 1.373,99.268 1.375,99.274 1.396,99.274 1.388,99.298 1.376,99.299 1.365,99.293 1.358,99.299</polygon>
+      <polygon>1.423,99.265 1.415,99.261 1.405,99.245 1.390,99.244 1.387,99.239 1.392,99.232 1.408,99.224 1.417,99.227 1.438,99.226 1.453,99.225 1.464,99.231 1.452,99.246 1.443,99.248 1.438,99.261 1.433,99.264 1.427,99.260 1.423,99.265</polygon>
+    </area>
+  </info>
+</alert>
