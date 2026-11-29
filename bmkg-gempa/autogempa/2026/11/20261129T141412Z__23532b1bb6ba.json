@@ -1,0 +1,19 @@
+{
+  "feed": "autogempa",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+  "first_seen_at": "2026-11-29T14:30:37.567Z",
+  "data": {
+    "Tanggal": "29 Nov 2026",
+    "Jam": "21:14:12 WIB",
+    "DateTime": "2026-11-29T14:14:12+00:00",
+    "Coordinates": "-8.31,120.54",
+    "Lintang": "8.31 LS",
+    "Bujur": "120.54 BT",
+    "Magnitude": "3.6",
+    "Kedalaman": "3 km",
+    "Wilayah": "Pusat gempa berada di darat 35 km Utara Ruteng-Manggarai",
+    "Potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "Dirasakan": "II - III Kab. Manggarai",
+    "Shakemap": "20261129211412.mmi.jpg"
+  }
+}
