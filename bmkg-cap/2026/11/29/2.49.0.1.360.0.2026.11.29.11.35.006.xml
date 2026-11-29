@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.11.29.11.35.006</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-11-29T17:20:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-11-29T17:50:00+07:00</effective>
+    <expires>2026-11-29T19:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 29 November 2026, 17:50 WIB di sebagian wilayah Jawa Timur, khususnya di BESUKI, JATIBANTENG, KOTAANYAR, PAKUNIRAN, PUNUNG, SUBOH, SUMBERMALANG.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 29 November 2026, 19:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/11/29/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-8.065,111.125 -8.081,111.119 -8.094,111.104 -8.104,111.103 -8.110,111.096 -8.108,111.092 -8.114,111.086 -8.115,111.075 -8.112,111.069 -8.092,111.061 -8.094,111.057 -8.097,111.051 -8.107,111.048 -8.121,111.055 -8.136,111.047 -8.149,111.047 -8.155,111.041 -8.161,111.035 -8.174,111.001 -8.178,110.981 -8.188,110.963 -8.186,110.960 -8.191,110.959 -8.177,110.951 -8.166,110.951 -8.166,110.958 -8.143,110.979 -8.130,110.976 -8.116,110.983 -8.094,111.017 -8.077,111.017 -8.081,111.036 -8.063,111.070 -8.035,111.067 -8.025,111.076 -8.032,111.093 -8.056,111.090 -8.064,111.092 -8.057,111.113 -8.065,111.125</polygon>
+      <polygon>-7.765,113.679 -7.773,113.678 -7.771,113.686 -7.780,113.693 -7.787,113.711 -7.825,113.704 -7.829,113.690 -7.846,113.683 -7.882,113.646 -7.896,113.623 -7.887,113.615 -7.873,113.617 -7.845,113.602 -7.827,113.611 -7.804,113.595 -7.799,113.606 -7.794,113.620 -7.781,113.635 -7.775,113.647 -7.771,113.672 -7.765,113.679</polygon>
+      <polygon>-7.793,113.722 -7.789,113.720 -7.787,113.711 -7.780,113.693 -7.771,113.686 -7.773,113.678 -7.765,113.679 -7.744,113.680 -7.735,113.684 -7.730,113.678 -7.708,113.713 -7.748,113.713 -7.767,113.719 -7.782,113.731 -7.790,113.730 -7.793,113.722</polygon>
+      <polygon>-7.732,113.745 -7.756,113.740 -7.771,113.743 -7.795,113.768 -7.798,113.766 -7.796,113.753 -7.789,113.739 -7.798,113.740 -7.819,113.732 -7.819,113.717 -7.793,113.722 -7.790,113.730 -7.782,113.731 -7.767,113.719 -7.748,113.713 -7.708,113.713 -7.720,113.723 -7.732,113.745</polygon>
+      <polygon>-7.793,113.722 -7.819,113.717 -7.819,113.732 -7.834,113.734 -7.876,113.722 -7.901,113.696 -7.920,113.668 -7.928,113.662 -7.938,113.660 -7.961,113.624 -7.946,113.612 -7.920,113.626 -7.896,113.623 -7.882,113.646 -7.846,113.683 -7.829,113.690 -7.825,113.704 -7.787,113.711 -7.789,113.720 -7.793,113.722</polygon>
+      <polygon>-7.798,113.604 -7.799,113.606 -7.804,113.595 -7.827,113.611 -7.845,113.602 -7.873,113.617 -7.887,113.615 -7.883,113.605 -7.867,113.589 -7.859,113.559 -7.859,113.534 -7.852,113.514 -7.853,113.503 -7.843,113.490 -7.836,113.491 -7.832,113.502 -7.823,113.496 -7.805,113.504 -7.764,113.495 -7.762,113.511 -7.756,113.515 -7.768,113.519 -7.779,113.531 -7.787,113.575 -7.798,113.604</polygon>
+      <polygon>-7.744,113.573 -7.758,113.580 -7.771,113.598 -7.798,113.604 -7.787,113.575 -7.779,113.531 -7.768,113.519 -7.756,113.515 -7.730,113.519 -7.731,113.526 -7.737,113.526 -7.739,113.535 -7.736,113.542 -7.729,113.541 -7.729,113.545 -7.741,113.553 -7.744,113.573</polygon>
+    </area>
+  </info>
+</alert>
