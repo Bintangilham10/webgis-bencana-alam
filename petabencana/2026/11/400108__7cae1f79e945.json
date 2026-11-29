@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-11-29T06:30:37.370Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        108.8696857898,
+        -7.5199124329
+      ]
+    },
+    "properties": {
+      "pkey": "400108",
+      "created_at": "2026-11-29T06:30:25.705Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "96997a8a-5f1d-49f5-b359-769dc4fe67cc",
+      "image_url": "https://images.petabencana.id/96997a8a-5f1d-49f5-b359-769dc4fe67cc.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 34
+      },
+      "tags": {
+        "city": "CILACAP",
+        "district_id": null,
+        "region_code": "3301",
+        "local_area_id": null,
+        "instance_region_code": "ID-JT"
+      },
+      "title": null,
+      "text": "Tanngul kali cimeneng bedah di dusun rawasari, daerah terdampak cukup luas",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
