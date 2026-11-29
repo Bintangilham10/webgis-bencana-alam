@@ -1,0 +1,26 @@
+{
+  "guid": "CBMia0FVX3lxTE1ydDBrQVYtREJkcTE3WkJjWHFfSTdCcjd0UUpDUVl3djMwWGdFM2RGMDhXazIzRzV6WjZBS3RTVDl2WW1JeGZRTDRoUGRCNzhySnN5YWdMb3RKQURzQXBjb3Bpc1BYSmRCLUpv",
+  "title": "Polisi Identifikasi Jenazah Korban Longsor Banjarnegara di Cilacap - bsinews.id",
+  "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1ydDBrQVYtREJkcTE3WkJjWHFfSTdCcjd0UUpDUVl3djMwWGdFM2RGMDhXazIzRzV6WjZBS3RTVDl2WW1JeGZRTDRoUGRCNzhySnN5YWdMb3RKQURzQXBjb3Bpc1BYSmRCLUpv?oc=5",
+  "source": "bsinews.id",
+  "source_url": "https://bsinews.id",
+  "published_at": "2026-11-29T12:34:58.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-11-29T15:00:45.591Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.04",
+      "nama": "Kabupaten Banjarnegara",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.01",
+      "nama": "Kabupaten Cilacap",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
