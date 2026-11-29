@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.11.28.23.53.007</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-11-29T07:22:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-11-29T07:35:00+08:00</effective>
+    <expires>2026-11-29T10:35:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Nusa Tenggara Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 29 November 2026, 07:35 WITA di sebagian wilayah Nusa Tenggara Timur, khususnya di LIO TIMUR, NDORI, PAGA, TANA WAWO.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 29 November 2026, 10:35 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CNT/2026/11/29/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Nusa Tenggara Timur</areaDesc>
+      <polygon>-8.763,122.068 -8.768,122.052 -8.795,122.030 -8.795,122.017 -8.808,122.001 -8.806,121.997 -8.797,121.991 -8.767,121.995 -8.753,121.986 -8.735,121.999 -8.722,122.001 -8.717,122.010 -8.713,122.012 -8.703,122.005 -8.672,122.000 -8.657,122.008 -8.663,122.013 -8.687,122.012 -8.680,122.019 -8.683,122.029 -8.693,122.034 -8.703,122.053 -8.715,122.062 -8.732,122.060 -8.763,122.068</polygon>
+      <polygon>-8.657,122.008 -8.672,122.000 -8.703,122.005 -8.713,122.012 -8.717,122.010 -8.722,122.001 -8.735,121.999 -8.753,121.986 -8.751,121.970 -8.759,121.966 -8.752,121.953 -8.743,121.945 -8.728,121.941 -8.720,121.931 -8.709,121.928 -8.705,121.937 -8.679,121.947 -8.668,121.958 -8.634,121.962 -8.627,121.966 -8.625,121.972 -8.616,121.963 -8.613,121.966 -8.620,121.970 -8.635,122.010 -8.650,122.014 -8.655,122.013 -8.657,122.008</polygon>
+      <polygon>-8.753,121.986 -8.767,121.995 -8.797,121.991 -8.806,121.997 -8.817,121.964 -8.798,121.963 -8.792,121.957 -8.784,121.947 -8.785,121.930 -8.782,121.916 -8.756,121.913 -8.750,121.907 -8.734,121.913 -8.718,121.914 -8.709,121.928 -8.720,121.931 -8.728,121.941 -8.743,121.945 -8.752,121.953 -8.759,121.966 -8.751,121.970 -8.753,121.986</polygon>
+      <polygon>-8.817,121.964 -8.831,121.925 -8.832,121.910 -8.814,121.903 -8.782,121.916 -8.785,121.930 -8.784,121.947 -8.792,121.957 -8.798,121.963 -8.817,121.964</polygon>
+    </area>
+  </info>
+</alert>
