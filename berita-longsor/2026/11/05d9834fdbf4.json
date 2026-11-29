@@ -1,0 +1,26 @@
+{
+  "guid": "CBMinAFBVV95cUxNNUs5STVvNTFudU43MXM4WWJIRzdYRlJxVzJPeGNvbDR2SFhkVHNLYXREUmpJcWpPcmgtUHk4T0F0LVNBZU1qOXVpNlZ5OWdsWXJrQnh6U1NlRl9qNEVFTC1jemNvSjRxWG5tSk9ZTW82cjcxUFpSaXBaeC1GektsSHpDalQyTlIzNmRSTFhNMXplSkNvREVKVkY3RnQ",
+  "title": "Longsor di Paledang Bogor Mengancam Rumah dan Enam Kios - RRI.co.id",
+  "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNNUs5STVvNTFudU43MXM4WWJIRzdYRlJxVzJPeGNvbDR2SFhkVHNLYXREUmpJcWpPcmgtUHk4T0F0LVNBZU1qOXVpNlZ5OWdsWXJrQnh6U1NlRl9qNEVFTC1jemNvSjRxWG5tSk9ZTW82cjcxUFpSaXBaeC1GektsSHpDalQyTlIzNmRSTFhNMXplSkNvREVKVkY3RnQ?oc=5",
+  "source": "RRI.co.id",
+  "source_url": "https://rri.co.id",
+  "published_at": "2026-11-29T12:00:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-11-29T18:15:22.251Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
