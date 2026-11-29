@@ -1,0 +1,36 @@
+{
+  "guid": "CBMi2gFBVV95cUxOdS03T1ZOU0tLYm0tMXpYbUhBVHBrT0g0WTYyNjQwazR2eWNsdDAwandpUzRqZmswcjBmX1NySy1KaDQxaFo3LV9qRUcwQmh1Nll4VHJMSWpFTjdPY2RhTFZkeTV5WlFGWTlsd0NYNlpXTG8xd2xCQ3N0NjZxYTA1SEw5OGFTSGZVUG9OR1doWXdfWWZ2OFJDc09tUm5HQWFwSG9IekhfcnliUS1VVExhN0tDb3l2dnpib1A5V0FmeXQyMDJjUnlFaGI4eGU5eDVGSER5bEVtN0pnZ9IB3wFBVV95cUxQMlpWRDRFRFQyaDY3Ym1BcDY5LWdNQVlCUl9nMWxzcnNWcUxhaDJsaDFSSjdaVWxrbUxudE1jNUdrQUdwZmpvYWNEMG43aXJBZmRrZDlCeF96ZG5OYWVpUEdkZjFHZHFIcVpLeC01Wms3YTBkTUQ1REt3Z2dUdkthZHJXV3FmaklyVUhZb29VWHA5TnFQX3h4Tzd6a2xyN0FUNHNiYUhQSEY2dE9YZll5SDlDMGVhaDRXNm9SMDNsSDhWbm5xem5WeHpmQUl5MEpWLWRJcjM2YUNhZDRjMmhz",
+  "title": "Longsor Terjang 2 Wilayah Tasikmalaya, Ribuan Warga Terdampak dan Akses Desa Terputus - Suara Merdeka Pekalongan - Suara Merdeka Pekalongan",
+  "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOdS03T1ZOU0tLYm0tMXpYbUhBVHBrT0g0WTYyNjQwazR2eWNsdDAwandpUzRqZmswcjBmX1NySy1KaDQxaFo3LV9qRUcwQmh1Nll4VHJMSWpFTjdPY2RhTFZkeTV5WlFGWTlsd0NYNlpXTG8xd2xCQ3N0NjZxYTA1SEw5OGFTSGZVUG9OR1doWXdfWWZ2OFJDc09tUm5HQWFwSG9IekhfcnliUS1VVExhN0tDb3l2dnpib1A5V0FmeXQyMDJjUnlFaGI4eGU5eDVGSER5bEVtN0pnZ9IB3wFBVV95cUxQMlpWRDRFRFQyaDY3Ym1BcDY5LWdNQVlCUl9nMWxzcnNWcUxhaDJsaDFSSjdaVWxrbUxudE1jNUdrQUdwZmpvYWNEMG43aXJBZmRrZDlCeF96ZG5OYWVpUEdkZjFHZHFIcVpLeC01Wms3YTBkTUQ1REt3Z2dUdkthZHJXV3FmaklyVUhZb29VWHA5TnFQX3h4Tzd6a2xyN0FUNHNiYUhQSEY2dE9YZll5SDlDMGVhaDRXNm9SMDNsSDhWbm5xem5WeHpmQUl5MEpWLWRJcjM2YUNhZDRjMmhz?oc=5",
+  "source": "Suara Merdeka Pekalongan",
+  "source_url": "https://pekalongan.suaramerdeka.com",
+  "published_at": "2026-11-29T08:37:19.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-11-29T08:45:38.116Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.06",
+      "nama": "Kabupaten Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.78",
+      "nama": "Kota Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.26",
+      "nama": "Kabupaten Pekalongan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.75",
+      "nama": "Kota Pekalongan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
