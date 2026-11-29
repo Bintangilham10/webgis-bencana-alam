@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.11.29.18.35.010</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-11-30T01:00:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-11-30T01:30:00+07:00</effective>
+    <expires>2026-11-30T03:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 30 November 2026, 01:30 WIB di sebagian wilayah Jawa Timur, khususnya di BANCAR, KEMBANGBAHU, PALANG, SEMANDING, TIKUNG.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 30 November 2026, 03:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/11/30/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-6.798,111.822 -6.817,111.818 -6.824,111.802 -6.836,111.792 -6.840,111.771 -6.857,111.758 -6.867,111.741 -6.866,111.738 -6.860,111.735 -6.848,111.699 -6.832,111.686 -6.819,111.687 -6.814,111.684 -6.802,111.662 -6.791,111.664 -6.782,111.660 -6.771,111.664 -6.763,111.672 -6.773,111.674 -6.770,111.685 -6.754,111.691 -6.769,111.718 -6.773,111.765 -6.798,111.822</polygon>
+      <polygon>-6.901,112.080 -6.922,112.093 -6.933,112.093 -6.944,112.127 -6.968,112.130 -6.983,112.139 -6.984,112.115 -6.983,112.090 -6.993,112.086 -7.002,112.094 -7.007,112.092 -7.006,112.080 -7.010,112.076 -7.023,112.081 -7.026,112.079 -7.017,112.066 -7.019,112.057 -7.020,112.041 -6.997,112.048 -6.984,112.059 -6.973,112.050 -6.984,112.040 -6.986,112.029 -6.965,112.010 -6.963,112.003 -6.972,111.990 -6.963,111.975 -6.953,111.966 -6.942,111.966 -6.931,111.993 -6.909,112.002 -6.909,112.004 -6.914,112.012 -6.914,112.024 -6.905,112.036 -6.905,112.065 -6.901,112.080</polygon>
+      <polygon>-6.900,112.171 -6.909,112.180 -6.915,112.196 -6.922,112.203 -6.946,112.203 -6.969,112.206 -6.974,112.176 -6.980,112.175 -6.983,112.166 -6.983,112.139 -6.968,112.130 -6.944,112.127 -6.933,112.093 -6.922,112.093 -6.901,112.080 -6.896,112.081 -6.896,112.104 -6.902,112.126 -6.897,112.153 -6.900,112.171</polygon>
+      <polygon>-7.152,112.321 -7.154,112.349 -7.164,112.368 -7.156,112.388 -7.182,112.392 -7.192,112.388 -7.192,112.371 -7.196,112.368 -7.210,112.390 -7.220,112.393 -7.229,112.387 -7.240,112.391 -7.244,112.395 -7.244,112.404 -7.248,112.406 -7.265,112.397 -7.262,112.362 -7.255,112.349 -7.244,112.344 -7.225,112.359 -7.221,112.358 -7.196,112.338 -7.191,112.322 -7.194,112.311 -7.192,112.309 -7.177,112.316 -7.157,112.316 -7.152,112.321</polygon>
+      <polygon>-7.133,112.442 -7.155,112.435 -7.169,112.451 -7.171,112.440 -7.192,112.426 -7.191,112.419 -7.201,112.419 -7.209,112.421 -7.217,112.441 -7.229,112.434 -7.233,112.418 -7.248,112.410 -7.248,112.406 -7.244,112.404 -7.244,112.395 -7.240,112.391 -7.229,112.387 -7.220,112.393 -7.210,112.390 -7.196,112.368 -7.192,112.371 -7.192,112.388 -7.182,112.392 -7.156,112.388 -7.154,112.406 -7.140,112.421 -7.133,112.422 -7.122,112.432 -7.133,112.442</polygon>
+    </area>
+  </info>
+</alert>
