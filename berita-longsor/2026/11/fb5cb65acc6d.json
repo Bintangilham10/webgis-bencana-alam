@@ -1,0 +1,28 @@
+{
+  "guid": "CBMirAFBVV95cUxObVBsNXB4RktXaUNmNl9MNDdKUTBhTkd2bGJqSmlacUZNRmxMV0NLSDJOOVFRYmlwa1hnUVBJWGlkX1luc0NOSUZ0eGdsTGthUHRzeFd3YkhmWkNrWXkyMDNhMEtBa1lIaHdlcS1UOWZTSDFhZENHa3M1Y0txUmdwamtwaFJjbkZFSU1IYmNnNkJRdXRqaFRwejNyV1RkYmZEVV9xUXJEcnNXZ0ZK",
+  "title": "Longsor Kembali Meluas, Jalan Penghubung Bengkulu Utara-Lebong Nyaris Terputus - Bengkulu News",
+  "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObVBsNXB4RktXaUNmNl9MNDdKUTBhTkd2bGJqSmlacUZNRmxMV0NLSDJOOVFRYmlwa1hnUVBJWGlkX1luc0NOSUZ0eGdsTGthUHRzeFd3YkhmWkNrWXkyMDNhMEtBa1lIaHdlcS1UOWZTSDFhZENHa3M1Y0txUmdwamtwaFJjbkZFSU1IYmNnNkJRdXRqaFRwejNyV1RkYmZEVV9xUXJEcnNXZ0ZK?oc=5",
+  "source": "Bengkulu News",
+  "source_url": "https://www.bengkulunews.co.id",
+  "published_at": "2026-11-29T04:02:56.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-11-29T05:45:34.604Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "17.03",
+      "nama": "Kabupaten Bengkulu Utara",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "17.07",
+      "nama": "Kabupaten Lebong",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu"
+  ]
+}

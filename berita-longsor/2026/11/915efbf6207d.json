@@ -1,0 +1,26 @@
+{
+  "guid": "CBMimAFBVV95cUxQWTdJM0VRRV9pQTJOSkk3VWdObFJsQXVXZXZmTnBQYjZCazg4VlIxazhtbXBGSVJDNFZ2NjRQdGtOTFBwUkloOGI5d3lhNEpGamFZZmVLeXNLNkNQa0FpcEVfcFl5TWlIZ0cySEVxaUNEOUlZQ0tUd2RtY3Z0ZjhkTkpQMkkxWlA2Rk44bTNaVXZjQUVnRUFfcg",
+  "title": "Banjir, Tanah Longsor dan Puting Beliung Ancam Warga Banjar - Warta Banjar",
+  "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWTdJM0VRRV9pQTJOSkk3VWdObFJsQXVXZXZmTnBQYjZCazg4VlIxazhtbXBGSVJDNFZ2NjRQdGtOTFBwUkloOGI5d3lhNEpGamFZZmVLeXNLNkNQa0FpcEVfcFl5TWlIZ0cySEVxaUNEOUlZQ0tUd2RtY3Z0ZjhkTkpQMkkxWlA2Rk44bTNaVXZjQUVnRUFfcg?oc=5",
+  "source": "Warta Banjar",
+  "source_url": "https://wartabanjar.com",
+  "published_at": "2026-11-29T02:19:36.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-11-29T05:45:34.604Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.79",
+      "nama": "Kota Banjar",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "63.03",
+      "nama": "Kabupaten Banjar",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

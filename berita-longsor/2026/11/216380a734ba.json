@@ -1,0 +1,21 @@
+{
+  "guid": "CBMixgFBVV95cUxQR1R4Q05ubVlfeVV3VkFTQTBWVzBlVnV2ODFsel91bnYybENjNldWU0RackY4S0Jfby1vRXlKcW40dnM5UFRRN2dxdFBGZFowRUoyMndySUViMExINGpEdUZVMVpXNmotZUF5LVRUbVk2WVQtTlF3SjlGZ0g1VHhmUDVPb0R5bkx0dUpwcHFyZzlkMEw1enJDT0Y4UEQxdExRZ3lUdXRFcFlBTFJZOUdDVk9UZkJpcW9odDlEWjdtTHNjeE9aWWc",
+  "title": "Bencana Terjadi di Banyumas dalam 2 Hari, 89 Kejadian Berupa Tanah Longsor - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQR1R4Q05ubVlfeVV3VkFTQTBWVzBlVnV2ODFsel91bnYybENjNldWU0RackY4S0Jfby1vRXlKcW40dnM5UFRRN2dxdFBGZFowRUoyMndySUViMExINGpEdUZVMVpXNmotZUF5LVRUbVk2WVQtTlF3SjlGZ0g1VHhmUDVPb0R5bkx0dUpwcHFyZzlkMEw1enJDT0Y4UEQxdExRZ3lUdXRFcFlBTFJZOUdDVk9UZkJpcW9odDlEWjdtTHNjeE9aWWc?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://regional.kompas.com",
+  "published_at": "2026-11-29T05:05:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-11-29T05:45:34.604Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.02",
+      "nama": "Kabupaten Banyumas",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
