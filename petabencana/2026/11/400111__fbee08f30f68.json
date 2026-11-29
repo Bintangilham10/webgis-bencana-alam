@@ -1,0 +1,43 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-11-29T07:30:42.314Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        100.4581705252,
+        -0.3925231933
+      ]
+    },
+    "properties": {
+      "pkey": "400111",
+      "created_at": "2026-11-29T07:20:12.112Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "96acd78a-c1d4-423c-b895-c1e9da88bbb6",
+      "image_url": "https://images.petabencana.id/96acd78a-c1d4-423c-b895-c1e9da88bbb6.jpg",
+      "disaster_type": "volcano",
+      "is_training": false,
+      "report_data": {
+        "report_type": "volcano",
+        "volcanicSigns": [
+          4
+        ],
+        "evacuationNumber": 2,
+        "evacuationArea": false
+      },
+      "tags": {
+        "city": "TANAH DATAR",
+        "district_id": null,
+        "region_code": "1304",
+        "local_area_id": null,
+        "instance_region_code": "ID-SB"
+      },
+      "title": null,
+      "text": "Gunung Marapi kembali erupsi pada Minggu 29/11/2026 pukul 13:35 WIB. Status berada pada Level II (Waspada) ",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}

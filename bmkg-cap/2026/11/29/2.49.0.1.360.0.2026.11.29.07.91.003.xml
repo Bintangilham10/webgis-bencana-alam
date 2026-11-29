@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.11.29.07.91.003</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-11-29T16:08:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-11-29T16:10:00+09:00</effective>
+    <expires>2026-11-29T17:10:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Papua</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 29 November 2026, 16:10 WIT di sebagian wilayah Papua, khususnya di MAMBERAMO TENGAH TIMUR.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 29 November 2026, 17:10 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CPU/2026/11/29/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Papua</areaDesc>
+      <polygon>-2.736,138.388 -2.782,138.379 -2.791,138.369 -2.801,138.373 -2.823,138.354 -2.835,138.315 -2.833,138.281 -2.826,138.265 -2.825,138.244 -2.793,138.217 -2.798,138.207 -2.795,138.158 -2.799,138.130 -2.810,138.108 -2.827,138.085 -2.828,138.105 -2.836,138.106 -2.838,138.101 -2.845,138.119 -2.853,138.108 -2.859,138.111 -2.871,138.098 -2.859,138.087 -2.869,138.080 -2.880,138.079 -2.890,138.074 -2.898,138.048 -2.919,138.050 -2.926,138.048 -2.920,138.031 -2.909,138.030 -2.908,138.024 -2.911,138.017 -2.956,138.017 -2.983,138.001 -2.993,138.003 -2.993,137.998 -2.978,137.974 -2.947,137.956 -2.909,137.924 -2.892,137.922 -2.886,137.918 -2.905,137.871 -2.914,137.817 -2.919,137.696 -2.898,137.695 -2.877,137.682 -2.867,137.658 -2.833,137.647 -2.805,137.633 -2.757,137.630 -2.759,137.637 -2.749,137.642 -2.735,137.673 -2.740,137.686 -2.729,137.696 -2.732,137.719 -2.730,137.732 -2.740,137.768 -2.737,137.780 -2.682,137.751 -2.669,137.748 -2.657,137.738 -2.650,137.710 -2.641,137.710 -2.628,137.702 -2.617,137.706 -2.611,137.679 -2.605,137.675 -2.592,137.673 -2.588,137.690 -2.576,137.706 -2.581,137.710 -2.583,137.722 -2.594,137.742 -2.590,137.747 -2.592,137.753 -2.613,137.768 -2.612,137.784 -2.655,137.826 -2.662,137.843 -2.673,137.847 -2.672,137.851 -2.601,137.841 -2.543,137.839 -2.533,137.841 -2.515,137.855 -2.470,137.848 -2.452,137.857 -2.483,137.881 -2.499,137.901 -2.508,137.923 -2.521,138.040 -2.524,138.097 -2.531,138.133 -2.533,138.176 -2.523,138.199 -2.516,138.233 -2.516,138.252 -2.527,138.261 -2.540,138.283 -2.597,138.323 -2.615,138.340 -2.632,138.372 -2.664,138.413 -2.675,138.415 -2.695,138.411 -2.726,138.389 -2.736,138.388</polygon>
+    </area>
+  </info>
+</alert>
