@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.11.29.09.93.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-11-29T16:50:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-11-29T17:03:00+09:00</effective>
+    <expires>2026-11-29T20:00:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Papua Selatan</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 29 November 2026, 17:03 WIT di sebagian wilayah Papua Selatan, khususnya di KAPTEL, NGGUTI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 29 November 2026, 20:00 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CPS/2026/11/29/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Papua Selatan</areaDesc>
+      <polygon>-7.454,139.829 -7.454,139.829 -7.454,139.829 -7.469,139.835 -7.488,139.835 -7.497,139.829 -7.501,139.810 -7.538,139.812 -7.551,139.807 -7.561,139.795 -7.581,139.788 -7.726,139.774 -7.741,139.768 -7.792,139.760 -7.816,139.742 -7.816,139.722 -7.835,139.712 -7.891,139.706 -7.925,139.683 -7.954,139.691 -7.942,139.665 -7.938,139.640 -7.937,139.571 -7.948,139.531 -7.954,139.483 -7.970,139.449 -7.940,139.461 -7.893,139.508 -7.866,139.529 -7.843,139.554 -7.791,139.587 -7.701,139.611 -7.697,139.609 -7.671,139.551 -7.579,139.478 -7.544,139.441 -7.534,139.424 -7.536,139.359 -7.519,139.314 -7.365,139.400 -7.454,139.829</polygon>
+      <polygon>-7.744,140.222 -7.756,140.225 -7.762,140.207 -7.788,140.212 -7.805,140.207 -7.820,140.212 -7.825,140.196 -7.815,140.182 -7.836,140.175 -7.854,140.203 -7.868,140.215 -7.887,140.191 -7.887,140.186 -7.874,140.173 -7.881,140.157 -7.879,140.141 -7.884,140.138 -7.914,140.140 -7.923,140.138 -7.929,140.130 -7.926,140.120 -7.911,140.108 -7.903,140.081 -7.904,140.071 -7.913,140.066 -7.963,140.063 -7.989,140.054 -8.025,140.051 -8.047,140.066 -8.057,140.068 -8.067,140.066 -8.074,140.058 -8.076,140.009 -8.097,139.982 -8.058,139.955 -8.052,139.944 -8.021,139.944 -7.994,139.933 -7.984,139.932 -7.969,139.913 -7.960,139.911 -7.925,139.891 -7.924,139.850 -7.920,139.832 -7.923,139.808 -7.940,139.785 -7.948,139.768 -7.960,139.758 -7.967,139.748 -7.970,139.725 -7.960,139.707 -7.960,139.693 -7.954,139.691 -7.925,139.683 -7.891,139.706 -7.835,139.712 -7.816,139.722 -7.816,139.742 -7.792,139.760 -7.741,139.768 -7.726,139.774 -7.581,139.788 -7.561,139.795 -7.551,139.807 -7.538,139.812 -7.501,139.810 -7.497,139.829 -7.488,139.835 -7.469,139.835 -7.454,139.829 -7.433,139.854 -7.266,140.058 -7.240,140.090 -7.647,140.270 -7.666,140.289 -7.680,140.298 -7.698,140.277 -7.683,140.276 -7.684,140.271 -7.700,140.266 -7.716,140.273 -7.716,140.270 -7.701,140.254 -7.705,140.233 -7.699,140.230 -7.695,140.223 -7.699,140.218 -7.710,140.217 -7.698,140.194 -7.712,140.191 -7.729,140.200 -7.739,140.198 -7.746,140.189 -7.753,140.189 -7.755,140.195 -7.741,140.201 -7.748,140.213 -7.738,140.218 -7.744,140.222</polygon>
+    </area>
+  </info>
+</alert>
