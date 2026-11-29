@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.11.29.07.92.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-11-29T12:39:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-11-29T12:52:00+09:00</effective>
+    <expires>2026-11-29T16:10:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Papua Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 29 November 2026, 12:52 WIT di sebagian wilayah Papua Barat, khususnya di BOMBERAY, TOMAGE.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 29 November 2026, 16:10 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CPB/2026/11/29/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Papua Barat</areaDesc>
+      <polygon>-3.099,133.564 -3.202,133.450 -3.264,133.396 -3.282,133.372 -3.314,133.342 -3.294,133.315 -3.240,133.210 -3.202,133.155 -3.175,133.103 -3.156,133.075 -3.107,132.960 -3.090,132.930 -3.034,132.938 -3.011,132.938 -2.993,132.935 -2.957,132.913 -2.924,132.910 -2.911,132.908 -2.892,132.907 -2.876,132.906 -2.869,132.906 -2.894,132.955 -2.914,132.979 -2.998,133.285 -3.103,133.560 -3.099,133.564</polygon>
+      <polygon>-2.927,133.585 -2.965,133.644 -3.004,133.678 -3.051,133.620 -2.904,133.107 -2.873,133.104 -2.869,133.046 -2.850,133.017 -2.817,133.043 -2.792,133.383 -2.827,133.438 -2.857,133.500 -2.927,133.585</polygon>
+      <polygon>-2.521,133.051 -2.557,133.093 -2.614,133.159 -2.644,133.196 -2.678,133.239 -2.679,133.240 -2.713,133.284 -2.760,133.345 -2.760,133.345 -2.778,133.369 -2.792,133.383 -2.817,133.043 -2.850,133.017 -2.869,133.046 -2.873,133.104 -2.904,133.107 -3.051,133.620 -3.067,133.603 -3.067,133.602 -3.076,133.592 -3.099,133.564 -3.103,133.560 -2.998,133.285 -2.914,132.979 -2.894,132.955 -2.869,132.906 -2.681,132.902 -2.659,132.924 -2.633,132.942 -2.602,132.974 -2.515,133.041 -2.521,133.051</polygon>
+    </area>
+  </info>
+</alert>
