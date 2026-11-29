@@ -1,0 +1,17 @@
+{
+  "feed": "gempadirasakan",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json",
+  "first_seen_at": "2026-11-29T23:45:29.264Z",
+  "data": {
+    "Tanggal": "30 Nov 2026",
+    "Jam": "02:39:46 WIB",
+    "DateTime": "2026-11-29T19:39:46+00:00",
+    "Coordinates": "-8.29,120.58",
+    "Lintang": "8.29 LS",
+    "Bujur": "120.58 BT",
+    "Magnitude": "4.4",
+    "Kedalaman": "7 km",
+    "Wilayah": "Pusat gempa berada di laut 38 km utara Ruteng, Manggarai",
+    "Dirasakan": "II Kab. Manggarai"
+  }
+}
