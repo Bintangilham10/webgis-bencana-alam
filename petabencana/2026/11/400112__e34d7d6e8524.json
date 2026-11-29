@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-11-29T12:30:39.877Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        109.2459041135,
+        -7.1157270374
+      ]
+    },
+    "properties": {
+      "pkey": "400112",
+      "created_at": "2026-11-29T12:18:47.870Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "80d814f1-3371-4b20-af2a-4c72eac60ae0",
+      "image_url": "https://images.petabencana.id/80d814f1-3371-4b20-af2a-4c72eac60ae0.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 56
+      },
+      "tags": {
+        "city": "PEMALANG",
+        "district_id": null,
+        "region_code": "3327",
+        "local_area_id": null,
+        "instance_region_code": "ID-JT"
+      },
+      "title": null,
+      "text": "Banjir besar melanda sejumlah aliran sungai di wilayah Kecamatan Moga, Kabupaten Pemalang, Jawa Tengah, termasuk Kali Penakir, pada Minggu (",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
