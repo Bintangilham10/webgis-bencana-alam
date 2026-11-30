@@ -1,0 +1,17 @@
+{
+  "feed": "gempadirasakan",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json",
+  "first_seen_at": "2026-11-30T12:45:38.854Z",
+  "data": {
+    "Tanggal": "30 Nov 2026",
+    "Jam": "19:28:04 WIB",
+    "DateTime": "2026-11-30T12:28:04+00:00",
+    "Coordinates": "-5.34,104.59",
+    "Lintang": "5.34 LS",
+    "Bujur": "104.59 BT",
+    "Magnitude": "4.1",
+    "Kedalaman": "4 km",
+    "Wilayah": "Pusat gempa berada di darat 19 km barat laut Tanggamus",
+    "Dirasakan": "II - III Tanggamus"
+  }
+}
