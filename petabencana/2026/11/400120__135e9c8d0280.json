@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-11-30T04:45:31.709Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        101.4159363064,
+        0.5812112524
+      ]
+    },
+    "properties": {
+      "pkey": "400120",
+      "created_at": "2026-11-30T04:31:53.753Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "15eb2167-d98e-4e47-b5cb-db6ca20da6a6",
+      "image_url": "https://images.petabencana.id/15eb2167-d98e-4e47-b5cb-db6ca20da6a6.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 26
+      },
+      "tags": {
+        "city": "KOTA PEKANBARU",
+        "district_id": null,
+        "region_code": "1471",
+        "local_area_id": null,
+        "instance_region_code": "ID-RI"
+      },
+      "title": null,
+      "text": "",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
