@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.11.30.08.71.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-11-30T16:23:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-11-30T16:25:00+08:00</effective>
+    <expires>2026-11-30T18:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sulawesi Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 30 November 2026, 16:25 WITA di sebagian wilayah Sulawesi Utara, khususnya di DANAU TONDANO, SIAU BARAT, SIAU BARAT SELATAN, SIAU TIMUR SELATAN.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 30 November 2026, 18:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSR/2026/11/30/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sulawesi Utara</areaDesc>
+      <polygon>1.270,124.932 1.241,124.928 1.228,124.914 1.202,124.904 1.180,124.901 1.171,124.890 1.187,124.883 1.195,124.871 1.198,124.867 1.198,124.865 1.204,124.857 1.215,124.858 1.234,124.869 1.237,124.881 1.246,124.897 1.263,124.901 1.274,124.904 1.281,124.910 1.284,124.913 1.282,124.921 1.270,124.932</polygon>
+      <polygon>2.763,125.399 2.755,125.396 2.752,125.381 2.745,125.376 2.723,125.371 2.721,125.383 2.703,125.382 2.700,125.380 2.681,125.385 2.678,125.373 2.715,125.361 2.738,125.360 2.761,125.367 2.763,125.399</polygon>
+      <polygon>2.724,125.181 2.722,125.175 2.737,125.168 2.745,125.178 2.735,125.187 2.724,125.181</polygon>
+      <polygon>2.707,125.400 2.683,125.393 2.668,125.404 2.663,125.422 2.649,125.432 2.635,125.419 2.669,125.389 2.681,125.385 2.700,125.380 2.703,125.382 2.707,125.400</polygon>
+      <polygon>2.681,125.456 2.679,125.448 2.686,125.444 2.692,125.450 2.693,125.460 2.681,125.456</polygon>
+      <polygon>2.667,125.465 2.657,125.465 2.652,125.470 2.643,125.461 2.641,125.444 2.652,125.457 2.670,125.451 2.673,125.463 2.672,125.466 2.667,125.465</polygon>
+      <polygon>2.657,125.484 2.653,125.489 2.648,125.488 2.656,125.482 2.657,125.484</polygon>
+      <polygon>2.635,125.419 2.632,125.409 2.633,125.399 2.648,125.380 2.664,125.374 2.678,125.373 2.681,125.385 2.669,125.389 2.635,125.419</polygon>
+    </area>
+  </info>
+</alert>
