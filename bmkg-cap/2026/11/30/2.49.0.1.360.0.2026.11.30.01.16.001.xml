@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.11.30.01.16.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-11-30T08:00:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-11-30T08:30:00+07:00</effective>
+    <expires>2026-11-30T10:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sumatera Selatan</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 30 November 2026, 08:30 WIB di sebagian wilayah Sumatera Selatan, khususnya di PEDAMARAN TIMUR.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 30 November 2026, 10:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSS/2026/11/30/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sumatera Selatan</areaDesc>
+      <polygon>-3.615,105.306 -3.599,105.262 -3.613,105.231 -3.642,105.225 -3.643,105.218 -3.651,105.218 -3.656,105.223 -3.659,105.220 -3.651,105.163 -3.680,105.152 -3.679,105.121 -3.670,105.119 -3.664,105.106 -3.665,105.086 -3.644,105.075 -3.643,105.032 -3.604,105.031 -3.603,104.996 -3.598,104.996 -3.598,104.965 -3.595,104.965 -3.500,104.952 -3.495,105.073 -3.504,105.073 -3.504,105.096 -3.493,105.097 -3.493,105.107 -3.484,105.107 -3.480,105.098 -3.465,105.124 -3.467,105.137 -3.464,105.142 -3.439,105.155 -3.425,105.155 -3.421,105.158 -3.423,105.167 -3.419,105.171 -3.386,105.161 -3.358,105.174 -3.357,105.174 -3.351,105.179 -3.397,105.204 -3.419,105.213 -3.460,105.256 -3.487,105.304 -3.530,105.342 -3.547,105.350 -3.563,105.351 -3.595,105.338 -3.602,105.319 -3.601,105.308 -3.604,105.304 -3.615,105.306</polygon>
+    </area>
+  </info>
+</alert>
