@@ -1,0 +1,23 @@
+{
+  "guid": "CBMiwwFBVV95cUxNQ0s2QWw0dUFVZkNfSXdNRWxPN2s1bzhEck9LUzJRMmlwQ0xVT0x1Z3lFMnhmcDNqbElFa3JSU0ZiMl9oRG5IaGtQXzlmaXd4ZVd0S1BudExqMWQ4Y3RNX2FoMmROT1ZDTEVMVlBUVUxzV0tzdjQ2aXdieVpyRC00ZXhZZzFuLUlYcVhhOTg0dXhyWEFwcmRIeUJ2SmhNNG1fcWlKXzl1QzlMUjB6OEt4OFRfYnBFWGVteEVqRThNNWd6eEE",
+  "title": "Pemprov Jateng Percepat Penanganan Longsor Banjarnegara, Dua Korban Masih Dicari - TIMES Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQ0s2QWw0dUFVZkNfSXdNRWxPN2s1bzhEck9LUzJRMmlwQ0xVT0x1Z3lFMnhmcDNqbElFa3JSU0ZiMl9oRG5IaGtQXzlmaXd4ZVd0S1BudExqMWQ4Y3RNX2FoMmROT1ZDTEVMVlBUVUxzV0tzdjQ2aXdieVpyRC00ZXhZZzFuLUlYcVhhOTg0dXhyWEFwcmRIeUJ2SmhNNG1fcWlKXzl1QzlMUjB6OEt4OFRfYnBFWGVteEVqRThNNWd6eEE?oc=5",
+  "source": "TIMES Indonesia",
+  "source_url": "https://timesindonesia.co.id",
+  "published_at": "2026-11-30T06:17:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-11-30T06:30:40.742Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.04",
+      "nama": "Kabupaten Banjarnegara",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Tengah"
+  ]
+}
