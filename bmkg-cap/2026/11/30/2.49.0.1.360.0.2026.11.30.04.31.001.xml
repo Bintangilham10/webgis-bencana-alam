@@ -1,0 +1,64 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.11.30.04.31.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-11-30T10:22:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-11-30T10:32:00+07:00</effective>
+    <expires>2026-11-30T12:10:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jakarta</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 30 November 2026, 10:32 WIB di sebagian wilayah Jakarta, khususnya di BOGOR SELATAN, CARIU, CIJERUK, KEPULAUAN SERIBU SELATAN., KEPULAUAN SERIBU UTARA, TAMANSARI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 30 November 2026, 12:10 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJK/2026/11/30/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jakarta</areaDesc>
+      <polygon>-5.499,106.549 -5.502,106.553 -5.505,106.543 -5.499,106.549</polygon>
+      <polygon>-5.422,106.492 -5.418,106.491 -5.418,106.495 -5.422,106.492</polygon>
+      <polygon>-5.460,106.557 -5.464,106.553 -5.461,106.554 -5.460,106.557</polygon>
+      <polygon>-5.570,106.528 -5.567,106.525 -5.568,106.529 -5.570,106.528</polygon>
+      <polygon>-5.583,106.549 -5.580,106.547 -5.577,106.551 -5.583,106.549</polygon>
+      <polygon>-5.587,106.590 -5.586,106.588 -5.584,106.592 -5.587,106.590</polygon>
+      <polygon>-5.614,106.575 -5.611,106.573 -5.610,106.583 -5.614,106.575</polygon>
+      <polygon>-5.620,106.550 -5.614,106.555 -5.617,106.556 -5.620,106.550</polygon>
+      <polygon>-5.621,106.584 -5.620,106.582 -5.619,106.585 -5.621,106.584</polygon>
+      <polygon>-5.652,106.578 -5.653,106.581 -5.653,106.576 -5.652,106.578</polygon>
+      <polygon>-5.669,106.583 -5.669,106.585 -5.671,106.579 -5.669,106.583</polygon>
+      <polygon>-5.699,106.541 -5.700,106.544 -5.700,106.534 -5.699,106.541</polygon>
+      <polygon>-5.736,106.601 -5.735,106.599 -5.734,106.603 -5.736,106.601</polygon>
+      <polygon>-5.742,106.604 -5.738,106.598 -5.737,106.602 -5.742,106.604</polygon>
+      <polygon>-5.854,106.630 -5.864,106.610 -5.856,106.618 -5.854,106.630</polygon>
+      <polygon>-5.796,106.494 -5.801,106.508 -5.796,106.487 -5.796,106.494</polygon>
+      <polygon>-5.802,106.523 -5.804,106.531 -5.802,106.516 -5.802,106.523</polygon>
+      <polygon>-5.820,106.553 -5.822,106.558 -5.820,106.548 -5.820,106.553</polygon>
+      <polygon>-5.926,106.585 -5.932,106.589 -5.927,106.581 -5.926,106.585</polygon>
+      <polygon>-5.935,106.593 -5.938,106.597 -5.939,106.593 -5.935,106.593</polygon>
+      <polygon>-5.946,106.633 -5.943,106.628 -5.942,106.633 -5.946,106.633</polygon>
+      <polygon>-5.959,106.522 -5.960,106.519 -5.953,106.521 -5.959,106.522</polygon>
+      <polygon>-5.955,106.844 -5.961,106.846 -5.957,106.841 -5.955,106.844</polygon>
+      <polygon>-5.971,106.694 -5.978,106.695 -5.972,106.689 -5.971,106.694</polygon>
+      <polygon>-5.975,106.709 -5.980,106.708 -5.976,106.702 -5.975,106.709</polygon>
+      <polygon>-6.482,107.172 -6.491,107.174 -6.501,107.165 -6.509,107.165 -6.529,107.175 -6.549,107.178 -6.562,107.190 -6.568,107.191 -6.578,107.193 -6.569,107.169 -6.574,107.166 -6.573,107.157 -6.560,107.122 -6.559,107.102 -6.566,107.079 -6.539,107.087 -6.535,107.086 -6.530,107.096 -6.508,107.111 -6.484,107.104 -6.480,107.127 -6.466,107.132 -6.482,107.172</polygon>
+      <polygon>-6.672,106.819 -6.702,106.816 -6.705,106.807 -6.712,106.801 -6.719,106.773 -6.718,106.760 -6.712,106.750 -6.713,106.741 -6.665,106.759 -6.654,106.772 -6.659,106.787 -6.646,106.799 -6.652,106.809 -6.672,106.819</polygon>
+      <polygon>-6.640,106.785 -6.654,106.772 -6.665,106.759 -6.713,106.741 -6.715,106.740 -6.716,106.734 -6.654,106.722 -6.634,106.711 -6.632,106.735 -6.620,106.736 -6.623,106.767 -6.627,106.776 -6.635,106.776 -6.640,106.785</polygon>
+      <polygon>-6.611,106.805 -6.654,106.848 -6.661,106.845 -6.676,106.848 -6.679,106.841 -6.679,106.830 -6.672,106.819 -6.652,106.809 -6.646,106.799 -6.659,106.787 -6.654,106.772 -6.640,106.785 -6.624,106.786 -6.612,106.782 -6.608,106.788 -6.611,106.790 -6.619,106.787 -6.619,106.794 -6.609,106.793 -6.606,106.794 -6.611,106.805</polygon>
+    </area>
+  </info>
+</alert>
