@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiWkFVX3lxTE5LeUZsWGloSlh6U2s3VTNEcmFObTRtQi1aaHlmTndYU1dyTi1xNW1FenlrREFzR3Y1WTI5TnMwX25nZ3F4bEJlaWxYV21CSjg1UUc5cDdDY3hzZw",
+  "title": "Longsor Memutus Jalan Utama Ciambar Sukabumi - bsinews.id",
+  "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5LeUZsWGloSlh6U2s3VTNEcmFObTRtQi1aaHlmTndYU1dyTi1xNW1FenlrREFzR3Y1WTI5TnMwX25nZ3F4bEJlaWxYV21CSjg1UUc5cDdDY3hzZw?oc=5",
+  "source": "bsinews.id",
+  "source_url": "https://bsinews.id",
+  "published_at": "2026-11-30T02:07:46.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-11-30T03:30:37.941Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
