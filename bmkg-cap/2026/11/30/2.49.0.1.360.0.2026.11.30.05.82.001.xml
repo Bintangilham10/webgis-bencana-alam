@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.11.30.05.82.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-11-30T12:45:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-11-30T13:10:00+09:00</effective>
+    <expires>2026-11-30T15:00:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Maluku Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 30 November 2026, 13:10 WIT di sebagian wilayah Maluku Utara, khususnya di MOROTAI SELATAN.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 30 November 2026, 15:00 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CMU/2026/11/30/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Maluku Utara</areaDesc>
+      <polygon>2.059,128.503 2.058,128.495 2.063,128.487 2.055,128.470 2.056,128.454 2.061,128.445 2.057,128.401 2.035,128.327 2.036,128.300 2.030,128.293 2.014,128.294 2.008,128.291 1.982,128.261 2.008,128.279 2.057,128.293 2.088,128.279 2.082,128.271 2.091,128.257 2.110,128.250 2.156,128.294 2.161,128.397 2.196,128.398 2.220,128.478 2.186,128.478 2.171,128.492 2.125,128.510 2.081,128.500 2.059,128.503</polygon>
+      <polygon>2.140,128.227 2.133,128.232 2.127,128.225 2.139,128.222 2.140,128.227</polygon>
+      <polygon>2.126,128.196 2.122,128.192 2.125,128.188 2.126,128.196</polygon>
+      <polygon>2.116,128.226 2.121,128.223 2.125,128.226 2.116,128.226</polygon>
+      <polygon>2.094,128.184 2.091,128.193 2.076,128.196 2.094,128.184</polygon>
+      <polygon>2.067,128.270 2.064,128.273 2.062,128.271 2.065,128.267 2.067,128.270</polygon>
+      <polygon>2.060,128.253 2.056,128.257 2.053,128.254 2.059,128.244 2.063,128.248 2.060,128.253</polygon>
+      <polygon>2.058,128.280 2.054,128.279 2.058,128.274 2.061,128.277 2.058,128.280</polygon>
+      <polygon>1.963,128.230 1.965,128.227 1.969,128.233 1.966,128.235 1.963,128.230</polygon>
+    </area>
+  </info>
+</alert>
