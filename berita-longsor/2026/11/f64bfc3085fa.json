@@ -1,0 +1,23 @@
+{
+  "guid": "CBMimwFBVV95cUxPOGliWDIwazhRVDFRLWxkYXJiNTlqZXRvNmZWeS1aVzRkQzlqMVN3aTA3bjJFd3dQN1c1V2Z6YnNocDdGMWQzWnU1XzZkZGswRTA5eXctWE83M3JPbGZxUnpIQnhwVTFUdG9XQ2doSmtESGl3eTExaUVtazBkY1JNRVhfbm5qdXIzS2E3eEJMYXprMWU5Z0hzYU9hTQ",
+  "title": "BMKG Peringatkan Lima Wilayah di Jambi Rawan Longsor - TVRI News",
+  "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPOGliWDIwazhRVDFRLWxkYXJiNTlqZXRvNmZWeS1aVzRkQzlqMVN3aTA3bjJFd3dQN1c1V2Z6YnNocDdGMWQzWnU1XzZkZGswRTA5eXctWE83M3JPbGZxUnpIQnhwVTFUdG9XQ2doSmtESGl3eTExaUVtazBkY1JNRVhfbm5qdXIzS2E3eEJMYXprMWU5Z0hzYU9hTQ?oc=5",
+  "source": "TVRI News",
+  "source_url": "https://daerah.tvrinews.com",
+  "published_at": "2026-11-29T13:38:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-11-30T12:30:47.764Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}
