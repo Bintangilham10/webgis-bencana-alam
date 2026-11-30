@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.11.30.00.11.012</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-11-30T04:14:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-11-30T04:17:00+07:00</effective>
+    <expires>2026-11-30T07:45:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Aceh</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 30 November 2026, 04:17 WIB di sebagian wilayah Aceh, khususnya di DELENG POKHKISEN, IDI TIMUR, RUNDENG, SIMPANG KIRI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 30 November 2026, 07:45 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CAH/2026/11/30/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Aceh</areaDesc>
+      <polygon>3.534,97.913 3.513,97.877 3.513,97.853 3.503,97.844 3.497,97.811 3.507,97.810 3.522,97.812 3.529,97.807 3.541,97.805 3.541,97.823 3.554,97.835 3.554,97.841 3.569,97.871 3.561,97.885 3.557,97.904 3.544,97.912 3.534,97.913</polygon>
+      <polygon>4.923,97.823 4.896,97.799 4.877,97.770 4.899,97.772 4.910,97.780 4.925,97.779 4.927,97.784 4.922,97.791 4.926,97.796 4.947,97.793 4.923,97.823</polygon>
+      <polygon>2.711,98.041 2.679,98.041 2.647,98.025 2.622,98.000 2.620,97.977 2.640,97.973 2.641,97.968 2.632,97.960 2.628,97.951 2.636,97.932 2.659,97.937 2.674,97.928 2.689,97.889 2.707,97.891 2.712,97.898 2.709,97.934 2.713,97.942 2.713,97.962 2.701,98.000 2.711,98.041</polygon>
+      <polygon>2.712,97.898 2.707,97.891 2.689,97.889 2.674,97.928 2.659,97.937 2.636,97.932 2.635,97.906 2.613,97.906 2.608,97.918 2.592,97.891 2.591,97.874 2.597,97.812 2.637,97.825 2.653,97.814 2.669,97.817 2.787,97.766 2.814,97.813 2.792,97.827 2.782,97.844 2.764,97.844 2.760,97.838 2.750,97.845 2.723,97.872 2.712,97.898</polygon>
+    </area>
+  </info>
+</alert>
