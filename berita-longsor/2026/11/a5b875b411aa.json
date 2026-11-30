@@ -1,0 +1,26 @@
+{
+  "guid": "CBMitgFBVV95cUxNVi0wV3BvYUtqc0VaeHFacnZCaWNPVTdCeWNkNFpKUlVhWDBEak9LejFfV29GQlJxOXpYbWUtbE5GOUVvV1YycU5JZVB5RlcxXzR2Wk45QnNYU0lHQ3BYN0R4MkdDakt5ZEEybTBsZkNfa1FGejJBa21pVlFzZGNfMkN2S01BQWwxV2VpWjFibnhJcE90ZGR3NnY1X3JGNndEODdObC1qVVlsOFZLc1ZFR2F2Y0dBZw",
+  "title": "SAR Gabungan Perluas Pencarian Dua Korban Longsor Banjarnegara hingga Sungai Serayu Cilacap - kabarjateng.id",
+  "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNVi0wV3BvYUtqc0VaeHFacnZCaWNPVTdCeWNkNFpKUlVhWDBEak9LejFfV29GQlJxOXpYbWUtbE5GOUVvV1YycU5JZVB5RlcxXzR2Wk45QnNYU0lHQ3BYN0R4MkdDakt5ZEEybTBsZkNfa1FGejJBa21pVlFzZGNfMkN2S01BQWwxV2VpWjFibnhJcE90ZGR3NnY1X3JGNndEODdObC1qVVlsOFZLc1ZFR2F2Y0dBZw?oc=5",
+  "source": "kabarjateng.id",
+  "source_url": "https://kabarjateng.id",
+  "published_at": "2026-11-30T14:04:22.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-11-30T15:45:36.281Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.04",
+      "nama": "Kabupaten Banjarnegara",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.01",
+      "nama": "Kabupaten Cilacap",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
