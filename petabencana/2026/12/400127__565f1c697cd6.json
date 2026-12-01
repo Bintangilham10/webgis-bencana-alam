@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-01T16:00:45.554Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        110.5130255966,
+        -7.5226074341
+      ]
+    },
+    "properties": {
+      "pkey": "400127",
+      "created_at": "2026-12-01T15:47:11.980Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "3e678b91-d83a-4710-88f8-a1c29a226576",
+      "image_url": "https://images.petabencana.id/3e678b91-d83a-4710-88f8-a1c29a226576.jpg",
+      "disaster_type": "wind",
+      "is_training": false,
+      "report_data": {
+        "report_type": "wind",
+        "impact": 1
+      },
+      "tags": {
+        "city": "BOYOLALI",
+        "district_id": null,
+        "region_code": "3309",
+        "local_area_id": null,
+        "instance_region_code": "ID-JT"
+      },
+      "title": null,
+      "text": "Dampak angin kencang dan hujan deras di Desa Gedangan, Cepogo, Boyolali, Jawa Tengah sore ini (01/12)",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
