@@ -1,0 +1,23 @@
+{
+  "guid": "CBMiwwFBVV95cUxNUkNPUmcxcE5kdkNtVEJMTEUybzRReUxCSE9qdGhuVDFJSHh3eHpUZ0phZXBYRERyUVgyS3hnN1NtTW9tSTA1R1I5b0xicGFDTzdXT1Y0Xy1TUXNOUGQ3cUdkOEczWW9sVWhFT196VnktTDZyWHE2Skx4Qm5zdy1ydzNtTGdWdFIxdElIclBuckFGbFNvMW9pdEdqOVEwdW51dmtvZVoxUFZIb3dnRmJWS2s0OEROenRNbUhZbFFKcUpvRTQ",
+  "title": "HUJAN DERAS PICU BANJIR DAN TANAH LONGSOR DI SEJUMLAH WILAYAH ACEH TENGAH - BADAN PENANGGULANGAN BENCANA ACEH",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUkNPUmcxcE5kdkNtVEJMTEUybzRReUxCSE9qdGhuVDFJSHh3eHpUZ0phZXBYRERyUVgyS3hnN1NtTW9tSTA1R1I5b0xicGFDTzdXT1Y0Xy1TUXNOUGQ3cUdkOEczWW9sVWhFT196VnktTDZyWHE2Skx4Qm5zdy1ydzNtTGdWdFIxdElIclBuckFGbFNvMW9pdEdqOVEwdW51dmtvZVoxUFZIb3dnRmJWS2s0OEROenRNbUhZbFFKcUpvRTQ?oc=5",
+  "source": "BADAN PENANGGULANGAN BENCANA ACEH",
+  "source_url": "https://bpba.acehprov.go.id",
+  "published_at": "2026-12-01T03:09:14.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-01T04:30:38.860Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

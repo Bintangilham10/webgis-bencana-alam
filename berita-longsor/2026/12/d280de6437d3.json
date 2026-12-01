@@ -1,0 +1,23 @@
+{
+  "guid": "CBMivwFBVV95cUxNVGdYbzlzZlJqT2tXUEhEMmdQZVgxSzVUNDZVVVFZa252a09Vc3FuVzB3UUZrNWZIQVFBMUZHRnIyaHIxejBRajZqSDk3RWZlNDhkdE5sWkxCbE9nQWVVMndqODdJSndzWk92SHlaLUpYWXdMWVctYUNoZEN4ZnZiUXY1RkZ2V1d0MEtyRTAzNUE0YmtxUXRiMWZsWkp1RWthSkFWV2F2YkY1enZmQUVXTm9yNzIwMjhhYWh1M2F6WQ",
+  "title": "Pemprov Jateng Kebut Penanganan Longsor Banjarnegara, Pastikan Kebutuhan Pengungsi Terpenuhi - PPID Jateng",
+  "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNVGdYbzlzZlJqT2tXUEhEMmdQZVgxSzVUNDZVVVFZa252a09Vc3FuVzB3UUZrNWZIQVFBMUZHRnIyaHIxejBRajZqSDk3RWZlNDhkdE5sWkxCbE9nQWVVMndqODdJSndzWk92SHlaLUpYWXdMWVctYUNoZEN4ZnZiUXY1RkZ2V1d0MEtyRTAzNUE0YmtxUXRiMWZsWkp1RWthSkFWV2F2YkY1enZmQUVXTm9yNzIwMjhhYWh1M2F6WQ?oc=5",
+  "source": "PPID Jateng",
+  "source_url": "https://ppid.jatengprov.go.id",
+  "published_at": "2026-12-01T01:41:53.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-01T04:30:38.860Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.04",
+      "nama": "Kabupaten Banjarnegara",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Tengah"
+  ]
+}
