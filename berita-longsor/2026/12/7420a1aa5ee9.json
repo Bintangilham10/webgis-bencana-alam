@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiugFBVV95cUxNWlZPTDlUdGZxTDNVTVFiTFk4MXBuUEVqMHEzZGhGWXNyaHlscTNrNy1OclFVbG1wdXpMRzlTZUpRaVJJSHEzT3l6VGZLM0pSSEtEZ3lDVXUzREFUcnBVZHg0eGx4UC0tTFloTE9iTTNUVWVZY3FJZWgxQ01uY1NNQ3NiSjlxWng3cU1pZHh4am1IYkFrN0NoTEJ1Nk0ybXRxRUtGdnowX2ZmODRqZkszckVYZ1h4MDJJTkE",
+  "title": "KAI Semarang siapkan antisipasi belasan lokasi rawan bencana tanah longsor - ANTARA News Jateng",
+  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNWlZPTDlUdGZxTDNVTVFiTFk4MXBuUEVqMHEzZGhGWXNyaHlscTNrNy1OclFVbG1wdXpMRzlTZUpRaVJJSHEzT3l6VGZLM0pSSEtEZ3lDVXUzREFUcnBVZHg0eGx4UC0tTFloTE9iTTNUVWVZY3FJZWgxQ01uY1NNQ3NiSjlxWng3cU1pZHh4am1IYkFrN0NoTEJ1Nk0ybXRxRUtGdnowX2ZmODRqZkszckVYZ1h4MDJJTkE?oc=5",
+  "source": "ANTARA News Jateng",
+  "source_url": "https://jateng.antaranews.com",
+  "published_at": "2026-12-01T13:53:47.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-01T16:45:34.862Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

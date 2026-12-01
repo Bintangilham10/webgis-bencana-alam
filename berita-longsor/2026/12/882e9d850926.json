@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiwAFBVV95cUxQdGpVRVNsLURLa0FZVFFKdDhGMGZnVHl1NnJGWXVOeDRzNzQtTU4xaEpJWXVqVURpQmlaRkpmNmpwR2xjQU93TnQ3WTQ0SmRUdXl4czNpdWZzaS1NeEM0MWFuT3Z4ZHhBbVhBOWQ1M2RBSUpta3YwZW1rSThQQVMwSlp2U29TNk9oUUJKRENFZmVSZE1mX0RmSnpyUlJxaGMyZzZ6eXNjMDhwRXpRd2Z2VEh0NFdRVVFCRkV1YnNyeUI",
+  "title": "BPBD Bangli Tinjau Lokasi Longsor di Desa Abuan, Salurkan Bantuan Terpal untuk Penanganan Darurat - Barometer Bali",
+  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQdGpVRVNsLURLa0FZVFFKdDhGMGZnVHl1NnJGWXVOeDRzNzQtTU4xaEpJWXVqVURpQmlaRkpmNmpwR2xjQU93TnQ3WTQ0SmRUdXl4czNpdWZzaS1NeEM0MWFuT3Z4ZHhBbVhBOWQ1M2RBSUpta3YwZW1rSThQQVMwSlp2U29TNk9oUUJKRENFZmVSZE1mX0RmSnpyUlJxaGMyZzZ6eXNjMDhwRXpRd2Z2VEh0NFdRVVFCRkV1YnNyeUI?oc=5",
+  "source": "Barometer Bali",
+  "source_url": "https://barometerbali.com",
+  "published_at": "2026-12-01T14:37:21.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-01T16:45:34.862Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "51.06",
+      "nama": "Kabupaten Bangli",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
