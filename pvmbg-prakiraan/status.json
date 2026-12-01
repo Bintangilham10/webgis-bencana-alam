@@ -20,6 +20,12 @@
       "done": 514,
       "pembaca": 2,
       "completed_at": "2026-10-20T12:00:44.899Z"
+    },
+    "2026-12": {
+      "layer": "pmbgi:prakiraan_2026_12",
+      "total": 514,
+      "done": 100,
+      "pembaca": 2
     }
   }
 }
