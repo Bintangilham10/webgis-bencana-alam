@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi0wFBVV95cUxQT1F3NU5FWmFyeVFoNnZINExTaEhIczZ0ZVU3ckl0cjYzSjBBeEEzdmpVTUJFcVdCYUVzc21yMFZCQlFKUUNUTW1jTmI2cUptcGJiVjdVVmNOcUR5blhKZldlY3Y5cG40T3JnY19zazFNam9acXpiZkZIWGplUG5WME5EZ0hHY0VhUl96alZvTFZEWjBsUUdBYzFSb3RkQW51Z2NUSVZTRmRzbzJkSFBzNjh1ckU5eDNBRFRrM2dISnRpd0JQSlNUeGZqb2U2cm9xUlRF",
+  "title": "Akses Jalan Kabupaten Tertimbun Tanah Longsor, Aktivitas Warga di Sukabumi Sempat Terhambat - Media Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQT1F3NU5FWmFyeVFoNnZINExTaEhIczZ0ZVU3ckl0cjYzSjBBeEEzdmpVTUJFcVdCYUVzc21yMFZCQlFKUUNUTW1jTmI2cUptcGJiVjdVVmNOcUR5blhKZldlY3Y5cG40T3JnY19zazFNam9acXpiZkZIWGplUG5WME5EZ0hHY0VhUl96alZvTFZEWjBsUUdBYzFSb3RkQW51Z2NUSVZTRmRzbzJkSFBzNjh1ckU5eDNBRFRrM2dISnRpd0JQSlNUeGZqb2U2cm9xUlRF?oc=5",
+  "source": "Media Indonesia",
+  "source_url": "https://mediaindonesia.com",
+  "published_at": "2026-12-01T06:19:18.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-01T07:30:39.632Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
