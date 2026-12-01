@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.01.17.35.011</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-01T21:30:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-01T22:00:00+07:00</effective>
+    <expires>2026-12-02T01:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 01 December 2026, 22:00 WIB di sebagian wilayah Jawa Timur, khususnya di BANGSALSARI, SARONGGI, SRENGAT.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 02 December 2026, 01:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/01/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-8.088,112.119 -8.104,112.118 -8.119,112.110 -8.111,112.093 -8.119,112.079 -8.111,112.062 -8.106,112.041 -8.098,112.026 -8.071,112.031 -8.068,112.042 -8.059,112.047 -8.053,112.032 -8.044,112.039 -8.044,112.049 -8.040,112.054 -8.040,112.061 -8.051,112.060 -8.053,112.064 -8.055,112.073 -8.050,112.085 -8.071,112.101 -8.086,112.105 -8.089,112.102 -8.091,112.111 -8.087,112.114 -8.088,112.119</polygon>
+      <polygon>-7.986,113.604 -8.029,113.573 -8.041,113.577 -8.065,113.577 -8.089,113.570 -8.118,113.590 -8.149,113.595 -8.172,113.590 -8.183,113.595 -8.215,113.585 -8.222,113.575 -8.231,113.575 -8.232,113.569 -8.227,113.551 -8.258,113.511 -8.255,113.499 -8.257,113.496 -8.255,113.493 -8.236,113.498 -8.218,113.512 -8.213,113.493 -8.220,113.484 -8.220,113.480 -8.210,113.485 -8.155,113.516 -8.115,113.547 -8.044,113.553 -8.013,113.560 -7.994,113.571 -7.988,113.569 -7.980,113.596 -7.982,113.604 -7.986,113.604</polygon>
+      <polygon>-7.039,113.834 -7.053,113.847 -7.053,113.859 -7.050,113.864 -7.061,113.871 -7.064,113.862 -7.073,113.855 -7.082,113.876 -7.096,113.871 -7.105,113.889 -7.132,113.893 -7.133,113.834 -7.121,113.838 -7.114,113.824 -7.107,113.818 -7.099,113.813 -7.088,113.816 -7.084,113.798 -7.089,113.791 -7.089,113.786 -7.079,113.782 -7.049,113.789 -7.046,113.792 -7.049,113.825 -7.039,113.834</polygon>
+    </area>
+  </info>
+</alert>
