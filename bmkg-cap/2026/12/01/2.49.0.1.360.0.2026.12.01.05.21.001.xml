@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.01.05.21.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-01T12:08:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-01T12:18:00+07:00</effective>
+    <expires>2026-12-01T14:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kep. Riau</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 01 December 2026, 12:18 WIB di sebagian wilayah Kep. Riau, khususnya di BATAM KOTA, NONGSA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 01 December 2026, 14:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKR/2026/12/01/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kep. Riau</areaDesc>
+      <polygon>1.041,104.100 1.054,104.108 1.059,104.105 1.095,104.100 1.101,104.095 1.121,104.101 1.128,104.107 1.139,104.099 1.142,104.089 1.156,104.090 1.162,104.071 1.168,104.069 1.185,104.073 1.194,104.083 1.201,104.108 1.170,104.149 1.151,104.146 1.149,104.141 1.136,104.154 1.089,104.138 1.067,104.135 1.054,104.139 1.040,104.137 1.032,104.129 1.037,104.115 1.034,104.110 1.043,104.106 1.041,104.100</polygon>
+      <polygon>1.022,104.169 1.030,104.161 1.045,104.160 1.062,104.163 1.067,104.167 1.065,104.171 1.047,104.183 1.035,104.180 1.022,104.169</polygon>
+      <polygon>1.014,104.184 0.995,104.172 0.996,104.160 1.000,104.155 1.009,104.152 1.018,104.159 1.014,104.166 1.025,104.176 1.026,104.181 1.014,104.184</polygon>
+      <polygon>0.996,104.122 0.995,104.128 0.989,104.132 0.988,104.117 0.995,104.116 0.996,104.122</polygon>
+      <polygon>0.984,104.146 0.999,104.139 0.990,104.148 0.984,104.146</polygon>
+      <polygon>1.026,104.132 1.029,104.129 1.035,104.137 1.031,104.139 1.026,104.132</polygon>
+      <polygon>1.019,104.142 1.019,104.142 1.015,104.143 1.014,104.139 1.019,104.142</polygon>
+      <polygon>1.002,104.131 1.008,104.130 1.005,104.135 1.002,104.131</polygon>
+      <polygon>1.029,104.113 1.036,104.116 1.032,104.118 1.029,104.113</polygon>
+      <polygon>1.018,104.153 1.023,104.152 1.023,104.157 1.018,104.153</polygon>
+      <polygon>1.063,104.177 1.068,104.176 1.068,104.180 1.063,104.177</polygon>
+      <polygon>1.019,104.142 1.022,104.144 1.019,104.142 1.019,104.142</polygon>
+      <polygon>1.142,104.089 1.139,104.099 1.128,104.107 1.121,104.101 1.101,104.095 1.100,104.044 1.097,104.037 1.088,104.034 1.093,104.026 1.103,104.021 1.115,104.016 1.121,104.015 1.134,104.023 1.143,104.023 1.145,104.030 1.138,104.032 1.135,104.044 1.140,104.050 1.133,104.054 1.137,104.061 1.131,104.072 1.120,104.073 1.130,104.082 1.137,104.078 1.145,104.080 1.147,104.084 1.142,104.089</polygon>
+      <polygon>1.138,104.074 1.133,104.073 1.135,104.068 1.138,104.074</polygon>
+    </area>
+  </info>
+</alert>
