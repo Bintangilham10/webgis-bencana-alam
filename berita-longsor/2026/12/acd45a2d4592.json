@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiU0FVX3lxTE05OUV6T2hRQnFCdVZFRzFVRHVwMU5oUEN6amJQVVV1RU9VVjU2UFdRTmdDOVNOQnZQNy1mdEM3Uk5nS1NBbmNXVGJ1ZVFvcGoxdGRR",
+  "title": "Longsor Banjarnegara Tewaskan Lima Warga dan Dua Hilang - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE05OUV6T2hRQnFCdVZFRzFVRHVwMU5oUEN6amJQVVV1RU9VVjU2UFdRTmdDOVNOQnZQNy1mdEM3Uk5nS1NBbmNXVGJ1ZVFvcGoxdGRR?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-01T10:31:49.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-01T13:45:33.939Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.04",
+      "nama": "Kabupaten Banjarnegara",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
