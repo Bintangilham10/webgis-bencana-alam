@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.01.01.17.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-01T07:05:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-01T07:10:00+07:00</effective>
+    <expires>2026-12-01T08:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Bengkulu</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 01 December 2026, 07:10 WIB di sebagian wilayah Bengkulu, khususnya di SINDANG BELITI ULU.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 01 December 2026, 08:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CBK/2026/12/01/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Bengkulu</areaDesc>
+      <polygon>-3.431,102.855 -3.454,102.846 -3.465,102.848 -3.485,102.840 -3.507,102.837 -3.538,102.841 -3.535,102.827 -3.529,102.824 -3.530,102.810 -3.537,102.797 -3.512,102.760 -3.519,102.745 -3.519,102.735 -3.507,102.737 -3.479,102.754 -3.454,102.758 -3.429,102.792 -3.412,102.805 -3.402,102.825 -3.403,102.835 -3.407,102.841 -3.431,102.855</polygon>
+    </area>
+  </info>
+</alert>
