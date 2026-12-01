@@ -1,0 +1,31 @@
+{
+  "guid": "CBMicEFVX3lxTFBia1NneTE5a2JaRk9OVGhHNGwxZVNSZ1JISlRib2VZdEt2R2NKQXJUV3pLdm9LZ3N5cmV5MUtQNnlTWHpvVWpZcEFJLXhEQ3lWcklaRS05SFp0RkdEUVAySC1nU2VyRkU2QmlPUUZRWTg",
+  "title": "Hujan Deras Picu Banjir dan Longsor di Malang serta Klungkung - CentralBatam",
+  "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBia1NneTE5a2JaRk9OVGhHNGwxZVNSZ1JISlRib2VZdEt2R2NKQXJUV3pLdm9LZ3N5cmV5MUtQNnlTWHpvVWpZcEFJLXhEQ3lWcklaRS05SFp0RkdEUVAySC1nU2VyRkU2QmlPUUZRWTg?oc=5",
+  "source": "CentralBatam",
+  "source_url": "https://centralbatam.co.id",
+  "published_at": "2026-12-01T20:13:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-01T22:45:39.893Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "51.05",
+      "nama": "Kabupaten Klungkung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.07",
+      "nama": "Kabupaten Malang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.73",
+      "nama": "Kota Malang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

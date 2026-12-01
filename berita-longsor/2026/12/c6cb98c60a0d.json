@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiU0FVX3lxTE10TjlybzZwWEFvYUE1UjJ4cEY4OUJiS2Y1bFpFYk0tUmpObUxjVTh0U014UURmaDh2Rm9lMEhSMGxGeUFKeklPOUluc3RsRV9rYm53",
+  "title": "Hujan Deras Picu Banjir dan Longsor di Malang Raya - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE10TjlybzZwWEFvYUE1UjJ4cEY4OUJiS2Y1bFpFYk0tUmpObUxjVTh0U014UURmaDh2Rm9lMEhSMGxGeUFKeklPOUluc3RsRV9rYm53?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-01T20:15:55.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-01T22:45:39.893Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.07",
+      "nama": "Kabupaten Malang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.73",
+      "nama": "Kota Malang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
