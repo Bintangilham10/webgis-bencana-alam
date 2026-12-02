@@ -1,0 +1,21 @@
+{
+  "guid": "CBMi1gFBVV95cUxOeTV4RHRVdFNsZ1g3WnBNaDhQVDljNy1zRk5VbjlVWUx6MnF4NlYwMGt1SGgtWFhnSXdrOGNpTDVRRE9qZXR4TGJOTUhDcFdINWhjV2hydHN4b0FPaG82TWhkaXAzQUxvMGpGeTM0U1JvSG1UU1VacXY4RG1EQUVwNHdNMlJ5cnUxSTdVZl9hcDcwRmlJekNDZE9HTVA3bnpWUE95dTRzcElTamdhZGdUc0lPRzNkTUFTSHpMMk9Mb3JrSENVTHo4dFRQNXo2Z0ZLa0dHaWhB0gHbAUFVX3lxTE5zYXZUVlViTXg0dS15VVZ5YmxMamhSTm1OX1BCNlZRc0ZNSkVuZ2tGZU5hLU1VemhfSU1pdTNHdHFmdFkzWlI3azVfdmp4LTVMMVgyUGxkUDdQNjViNGdyU3BKRExWdHZ6WVRWeUlxdGk3OUYyUXVoYnhQWTlQUzZYaGUxcnJSWXMzcENQTkJMNnpVSlhUeV8xSGQxUnU1dGZ2QnpEaDlORkI1WndrSGpaWTNrNUlkanlOdlRwLWs0XzVEMjFMY3hhQ0ZHcTJsUHByRWZFdmFtdVAxTQ",
+  "title": "Dari Laporan 99 Kejadian Bencana selama Lima Hari di Kebumen, Terjadi 89 Titik Longsor - Radar Jogja",
+  "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOeTV4RHRVdFNsZ1g3WnBNaDhQVDljNy1zRk5VbjlVWUx6MnF4NlYwMGt1SGgtWFhnSXdrOGNpTDVRRE9qZXR4TGJOTUhDcFdINWhjV2hydHN4b0FPaG82TWhkaXAzQUxvMGpGeTM0U1JvSG1UU1VacXY4RG1EQUVwNHdNMlJ5cnUxSTdVZl9hcDcwRmlJekNDZE9HTVA3bnpWUE95dTRzcElTamdhZGdUc0lPRzNkTUFTSHpMMk9Mb3JrSENVTHo4dFRQNXo2Z0ZLa0dHaWhB0gHbAUFVX3lxTE5zYXZUVlViTXg0dS15VVZ5YmxMamhSTm1OX1BCNlZRc0ZNSkVuZ2tGZU5hLU1VemhfSU1pdTNHdHFmdFkzWlI3azVfdmp4LTVMMVgyUGxkUDdQNjViNGdyU3BKRExWdHZ6WVRWeUlxdGk3OUYyUXVoYnhQWTlQUzZYaGUxcnJSWXMzcENQTkJMNnpVSlhUeV8xSGQxUnU1dGZ2QnpEaDlORkI1WndrSGpaWTNrNUlkanlOdlRwLWs0XzVEMjFMY3hhQ0ZHcTJsUHByRWZFdmFtdVAxTQ?oc=5",
+  "source": "Radar Jogja",
+  "source_url": "https://radarjogja.jawapos.com",
+  "published_at": "2026-12-02T14:12:03.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-02T14:30:49.810Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.05",
+      "nama": "Kabupaten Kebumen",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
