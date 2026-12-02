@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiaEFVX3lxTE05UzhZaHgyZFpRQ3pKajFSZWhwT1RuSVY1TFJnME5hNkhRNlFYZ3hfUUlTWThpR01kSkRsYkdCdDFMaVdLNG9pN0dDSVpNamJ5WFREUk5hNzJ6dER0elhyREEta0JtZ0hm",
+  "title": "DLH Sukabumi Ingatkan Perusahaan: \"Cegah Banjir dan Longsor, Jangan Biarkan Air Hujan Jadi Ancaman\" - Sukabuminow.com",
+  "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE05UzhZaHgyZFpRQ3pKajFSZWhwT1RuSVY1TFJnME5hNkhRNlFYZ3hfUUlTWThpR01kSkRsYkdCdDFMaVdLNG9pN0dDSVpNamJ5WFREUk5hNzJ6dER0elhyREEta0JtZ0hm?oc=5",
+  "source": "Sukabuminow.com",
+  "source_url": "https://sukabuminow.com",
+  "published_at": "2026-12-02T06:30:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-02T08:15:33.866Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
