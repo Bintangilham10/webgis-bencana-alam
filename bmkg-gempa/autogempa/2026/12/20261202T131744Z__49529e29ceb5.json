@@ -1,0 +1,19 @@
+{
+  "feed": "autogempa",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+  "first_seen_at": "2026-12-02T13:30:43.558Z",
+  "data": {
+    "Tanggal": "02 Des 2026",
+    "Jam": "20:17:44 WIB",
+    "DateTime": "2026-12-02T13:17:44+00:00",
+    "Coordinates": "-0.76,99.71",
+    "Lintang": "0.76 LS",
+    "Bujur": "99.71 BT",
+    "Magnitude": "5.5",
+    "Kedalaman": "55 km",
+    "Wilayah": "49 km BaratDaya PARIAMAN-SUMBAR",
+    "Potensi": "Tidak berpotensi tsunami",
+    "Dirasakan": "-",
+    "Shakemap": "20261202202011.mmi.jpg"
+  }
+}
