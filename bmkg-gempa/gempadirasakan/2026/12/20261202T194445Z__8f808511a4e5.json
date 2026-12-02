@@ -1,0 +1,17 @@
+{
+  "feed": "gempadirasakan",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json",
+  "first_seen_at": "2026-12-02T20:15:38.243Z",
+  "data": {
+    "Tanggal": "03 Des 2026",
+    "Jam": "02:44:45 WIB",
+    "DateTime": "2026-12-02T19:44:45+00:00",
+    "Coordinates": "-8.33,121.34",
+    "Lintang": "8.33 LS",
+    "Bujur": "121.34 BT",
+    "Magnitude": "4.0",
+    "Kedalaman": "7 km",
+    "Wilayah": "Pusat gempa berada di laut 39 km utara Mbay-Nagekeo",
+    "Dirasakan": "II - III Kab. Nagekeo, II Manggarai"
+  }
+}

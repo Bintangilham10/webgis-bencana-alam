@@ -1,0 +1,17 @@
+{
+  "feed": "gempaterkini",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json",
+  "first_seen_at": "2026-12-02T20:15:38.243Z",
+  "data": {
+    "Tanggal": "03 Des 2026",
+    "Jam": "03:07:16 WIB",
+    "DateTime": "2026-12-02T20:07:16+00:00",
+    "Coordinates": "3.05,126.91",
+    "Lintang": "3.05 LU",
+    "Bujur": "126.91 BT",
+    "Magnitude": "5.2",
+    "Kedalaman": "80 km",
+    "Wilayah": "108 km Tenggara MELONGUANE-SULUT",
+    "Potensi": "Tidak berpotensi tsunami"
+  }
+}
