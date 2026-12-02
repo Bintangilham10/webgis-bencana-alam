@@ -1,0 +1,51 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-02T05:45:35.528Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        110.702783722,
+        -6.8143718448
+      ]
+    },
+    "properties": {
+      "pkey": "400129",
+      "created_at": "2026-12-02T05:31:00.195Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "92953965-4cb1-435e-9e99-84dc50b7365e",
+      "image_url": "https://images.petabencana.id/92953965-4cb1-435e-9e99-84dc50b7365e.jpg",
+      "disaster_type": "fire",
+      "is_training": false,
+      "report_data": {
+        "report_type": "fire",
+        "fireDistance": 82.87096148753308,
+        "fireLocation": {
+          "lng": 110.70278372195253,
+          "lat": -6.814371844799965
+        },
+        "personLocation": {
+          "lat": "-6.8143026",
+          "lng": "110.7036313"
+        },
+        "fireRadius": {
+          "lng": 110.7020380678452,
+          "lat": -6.8144570691519135
+        }
+      },
+      "tags": {
+        "city": "DEMAK",
+        "district_id": null,
+        "region_code": "3321",
+        "local_area_id": null,
+        "instance_region_code": "ID-JT"
+      },
+      "title": null,
+      "text": "Kebakaran melanda sebuah rumah sekaligus bengkel pompa air (Sanyo) dan kulkas di Desa Mijen (setelah Kecamatan Mijen), Kabupaten Demak, Jawa",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}

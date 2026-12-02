@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-02T05:45:35.528Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        98.6677313842,
+        3.6899721377
+      ]
+    },
+    "properties": {
+      "pkey": "400130",
+      "created_at": "2026-12-02T05:44:04.539Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "c0ea4ed3-ba40-4459-9c38-24aac2998d90",
+      "image_url": "https://images.petabencana.id/c0ea4ed3-ba40-4459-9c38-24aac2998d90.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 46
+      },
+      "tags": {
+        "city": "DELI SERDANG",
+        "district_id": null,
+        "region_code": "1207",
+        "local_area_id": null,
+        "instance_region_code": "ID-SU"
+      },
+      "title": null,
+      "text": "Banjir melanda kawasan di sekitar aliran Sungai Deli, Kota Medan, Sumatera Utara, pada Rabu (2/12/2026) akibat meluapnya air sungai.",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
