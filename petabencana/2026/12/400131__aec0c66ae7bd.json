@@ -1,0 +1,51 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-02T06:00:46.288Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        112.1769411864,
+        -7.4666119893
+      ]
+    },
+    "properties": {
+      "pkey": "400131",
+      "created_at": "2026-12-02T05:48:59.495Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "729c2cc4-c18a-4290-bab5-05ec0c3f097c",
+      "image_url": "https://images.petabencana.id/729c2cc4-c18a-4290-bab5-05ec0c3f097c.jpg",
+      "disaster_type": "fire",
+      "is_training": false,
+      "report_data": {
+        "report_type": "fire",
+        "fireDistance": 98.04517323234073,
+        "fireLocation": {
+          "lng": 112.17694118636672,
+          "lat": -7.466611989321848
+        },
+        "personLocation": {
+          "lat": "-7.4665588",
+          "lng": "112.1777834"
+        },
+        "fireRadius": {
+          "lng": 112.17605605739374,
+          "lat": -7.4666970922214375
+        }
+      },
+      "tags": {
+        "city": "JOMBANG",
+        "district_id": null,
+        "region_code": "3517",
+        "local_area_id": null,
+        "instance_region_code": "ID-JI"
+      },
+      "title": null,
+      "text": "Kebakaran melanda pabrik pengolahan limbah bulu ayam di Desa Bangsri, Kecamatan Plandaan, Kabupaten Jombang, Jawa Timur, pada Rabu (2/12/202",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
