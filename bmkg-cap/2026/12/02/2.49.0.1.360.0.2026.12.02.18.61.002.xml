@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.02.17.61.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-02T21:38:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-02T21:55:00+07:00</effective>
+    <expires>2026-12-03T01:55:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 02 December 2026, 21:55 WIB di sebagian wilayah Kalimantan Barat, khususnya di HULU GURUNG.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 03 December 2026, 01:55 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKB/2026/12/02/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Barat</areaDesc>
+      <polygon>0.491,112.205 0.485,112.206 0.478,112.211 0.475,112.225 0.479,112.234 0.477,112.250 0.464,112.277 0.447,112.287 0.456,112.301 0.448,112.316 0.434,112.328 0.413,112.323 0.409,112.333 0.410,112.344 0.400,112.367 0.389,112.385 0.379,112.391 0.360,112.403 0.357,112.407 0.360,112.421 0.348,112.432 0.344,112.432 0.317,112.396 0.305,112.389 0.296,112.369 0.284,112.375 0.272,112.375 0.292,112.345 0.292,112.327 0.306,112.296 0.296,112.279 0.294,112.249 0.282,112.230 0.285,112.223 0.298,112.212 0.325,112.202 0.332,112.171 0.355,112.156 0.379,112.155 0.407,112.160 0.425,112.157 0.438,112.155 0.449,112.160 0.459,112.173 0.489,112.182 0.495,112.188 0.491,112.205</polygon>
+    </area>
+  </info>
+</alert>
