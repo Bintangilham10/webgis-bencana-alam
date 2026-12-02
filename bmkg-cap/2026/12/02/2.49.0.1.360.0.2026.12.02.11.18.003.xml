@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.02.08.18.003</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-02T15:20:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-02T15:30:00+07:00</effective>
+    <expires>2026-12-02T18:45:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Lampung</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 02 December 2026, 15:30 WIB di sebagian wilayah Lampung, khususnya di BENGKUNAT BELIMBING, CANDIPURO, WAY RATAI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 02 December 2026, 18:45 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CLG/2026/12/02/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Lampung</areaDesc>
+      <polygon>-5.518,105.631 -5.553,105.633 -5.562,105.623 -5.562,105.614 -5.548,105.608 -5.554,105.590 -5.561,105.578 -5.560,105.573 -5.555,105.572 -5.555,105.558 -5.568,105.558 -5.571,105.551 -5.570,105.539 -5.558,105.516 -5.560,105.508 -5.552,105.508 -5.554,105.512 -5.541,105.517 -5.525,105.504 -5.530,105.463 -5.507,105.464 -5.498,105.502 -5.494,105.506 -5.495,105.528 -5.506,105.532 -5.506,105.560 -5.495,105.582 -5.487,105.582 -5.497,105.630 -5.518,105.631</polygon>
+      <polygon>-5.509,105.102 -5.511,105.108 -5.530,105.120 -5.584,105.144 -5.592,105.129 -5.577,105.120 -5.578,105.110 -5.568,105.106 -5.572,105.098 -5.586,105.095 -5.595,105.106 -5.602,105.107 -5.606,105.107 -5.614,105.098 -5.630,105.104 -5.636,105.113 -5.642,105.110 -5.654,105.096 -5.665,105.093 -5.698,105.113 -5.702,105.108 -5.738,105.103 -5.776,105.137 -5.771,105.118 -5.752,105.109 -5.748,105.099 -5.729,105.089 -5.726,105.083 -5.686,105.094 -5.673,105.094 -5.674,105.082 -5.673,105.077 -5.659,105.068 -5.598,105.004 -5.589,105.004 -5.586,104.998 -5.581,104.998 -5.570,105.026 -5.536,105.043 -5.535,105.061 -5.531,105.067 -5.521,105.080 -5.507,105.083 -5.513,105.095 -5.509,105.102</polygon>
+      <polygon>-5.547,104.488 -5.558,104.486 -5.602,104.540 -5.612,104.530 -5.620,104.533 -5.623,104.540 -5.616,104.548 -5.628,104.572 -5.656,104.589 -5.664,104.603 -5.694,104.628 -5.699,104.628 -5.707,104.616 -5.717,104.612 -5.749,104.613 -5.753,104.601 -5.750,104.590 -5.755,104.587 -5.799,104.615 -5.803,104.620 -5.804,104.633 -5.819,104.653 -5.828,104.639 -5.838,104.635 -5.879,104.643 -5.902,104.656 -5.937,104.659 -5.937,104.594 -5.943,104.584 -5.926,104.555 -5.909,104.554 -5.908,104.559 -5.915,104.561 -5.914,104.567 -5.909,104.573 -5.898,104.576 -5.869,104.567 -5.839,104.539 -5.803,104.492 -5.765,104.455 -5.745,104.444 -5.725,104.422 -5.717,104.423 -5.708,104.417 -5.679,104.378 -5.641,104.301 -5.628,104.300 -5.633,104.303 -5.634,104.308 -5.624,104.319 -5.615,104.321 -5.602,104.318 -5.576,104.298 -5.554,104.275 -5.541,104.254 -5.525,104.254 -5.514,104.264 -5.509,104.284 -5.495,104.306 -5.490,104.303 -5.468,104.331 -5.442,104.378 -5.429,104.388 -5.456,104.411 -5.482,104.414 -5.503,104.431 -5.511,104.431 -5.522,104.440 -5.521,104.447 -5.529,104.455 -5.534,104.470 -5.547,104.488</polygon>
+    </area>
+  </info>
+</alert>
