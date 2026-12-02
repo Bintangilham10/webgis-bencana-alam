@@ -1,0 +1,21 @@
+{
+  "guid": "CBMi0wFBVV95cUxQTnBPckZBdE9HX0dPRlVEb1lqSGF3Y3dXbnlIcUp1WnF1TE5NVG1HSmJhYVJzR1NOWGFLeWI3SU5JRG0tWWd2UEFjb0g5VGo2a0lDa0hVNnJzaHZsOHNKcXV6YTcxcUh2Ull1UVJnQXFLaTZSOEYzWWxNdXowWC1kNXgyVXZNLVp0Y3hCM0g3OXlRTmdKdFRJTnYtWk5PUTZMNUVKX2FrWGZIaEVaMTQ5a1Z0OUpnT2gzYkdDc2JkS2w5N05fRFFJRm4xRDI0RDNtYUxJ",
+  "title": "Hujan Intensitas Tinggi Picu Tanah Longsor dan Pohon Tumbang di Junrejo Kota Batu - MalangTIMES",
+  "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQTnBPckZBdE9HX0dPRlVEb1lqSGF3Y3dXbnlIcUp1WnF1TE5NVG1HSmJhYVJzR1NOWGFLeWI3SU5JRG0tWWd2UEFjb0g5VGo2a0lDa0hVNnJzaHZsOHNKcXV6YTcxcUh2Ull1UVJnQXFLaTZSOEYzWWxNdXowWC1kNXgyVXZNLVp0Y3hCM0g3OXlRTmdKdFRJTnYtWk5PUTZMNUVKX2FrWGZIaEVaMTQ5a1Z0OUpnT2gzYkdDc2JkS2w5N05fRFFJRm4xRDI0RDNtYUxJ?oc=5",
+  "source": "MalangTIMES",
+  "source_url": "https://malangtimes.com",
+  "published_at": "2026-12-02T01:14:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-02T02:00:48.952Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.79",
+      "nama": "Kota Batu",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}
