@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.02.13.82.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-02T22:00:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-02T22:30:00+09:00</effective>
+    <expires>2026-12-03T00:00:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Maluku Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 02 December 2026, 22:30 WIT di sebagian wilayah Maluku Utara, khususnya di IBU.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 03 December 2026, 00:00 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CMU/2026/12/02/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Maluku Utara</areaDesc>
+      <polygon>1.471,127.696 1.468,127.685 1.469,127.681 1.468,127.679 1.466,127.677 1.463,127.670 1.457,127.673 1.453,127.675 1.449,127.675 1.446,127.679 1.457,127.627 1.445,127.625 1.453,127.526 1.489,127.536 1.504,127.536 1.532,127.526 1.549,127.529 1.557,127.511 1.560,127.543 1.558,127.532 1.539,127.537 1.519,127.559 1.519,127.597 1.515,127.617 1.499,127.637 1.471,127.696</polygon>
+    </area>
+  </info>
+</alert>
