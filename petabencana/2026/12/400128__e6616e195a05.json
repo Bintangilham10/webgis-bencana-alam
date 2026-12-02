@@ -1,0 +1,51 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-02T05:30:35.765Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        100.41159136,
+        -1.0400430989
+      ]
+    },
+    "properties": {
+      "pkey": "400128",
+      "created_at": "2026-12-02T05:24:16.477Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "6ef3700d-eb08-440a-8de9-b31502778d4a",
+      "image_url": "https://images.petabencana.id/6ef3700d-eb08-440a-8de9-b31502778d4a.jpg",
+      "disaster_type": "fire",
+      "is_training": false,
+      "report_data": {
+        "report_type": "fire",
+        "fireDistance": 61.77549670263302,
+        "fireLocation": {
+          "lng": 100.41159136004853,
+          "lat": -1.04004309887668
+        },
+        "personLocation": {
+          "lat": "-1.0399841",
+          "lng": "100.4120527"
+        },
+        "fireRadius": {
+          "lng": 100.41212780185373,
+          "lat": -1.0401879142978459
+        }
+      },
+      "tags": {
+        "city": "KOTA PADANG",
+        "district_id": null,
+        "region_code": "1371",
+        "local_area_id": null,
+        "instance_region_code": "ID-SB"
+      },
+      "title": null,
+      "text": "Kebakaran melanda kawasan Pasar Laban, Kelurahan Bungus Selatan, Kecamatan Bungus Teluk Kabung, Kota Padang, Sumatera Barat, pada Rabu dini ",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
