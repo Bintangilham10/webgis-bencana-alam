@@ -1,0 +1,19 @@
+{
+  "feed": "autogempa",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+  "first_seen_at": "2026-12-02T23:00:48.545Z",
+  "data": {
+    "Tanggal": "03 Des 2026",
+    "Jam": "05:38:56 WIB",
+    "DateTime": "2026-12-02T22:38:56+00:00",
+    "Coordinates": "-8.22,120.83",
+    "Lintang": "8.22 LS",
+    "Bujur": "120.83 BT",
+    "Magnitude": "4.1",
+    "Kedalaman": "10 km",
+    "Wilayah": "Pusat gempa berada di laut 60 km Timur Laut RUTENG-MANGGARAI",
+    "Potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "Dirasakan": "II-III Kab. Manggarai",
+    "Shakemap": "20261203053856.mmi.jpg"
+  }
+}
