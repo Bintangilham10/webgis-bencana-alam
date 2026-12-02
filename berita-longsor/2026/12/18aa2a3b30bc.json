@@ -1,0 +1,28 @@
+{
+  "guid": "CBMirwFBVV95cUxOeGRDXzJ6MU90OTY2cWFlV2NQRXBIbE1ncTRXZXJCVDg5ODY3ellZR1NUUFkzVmUtSTZrWmJyRXE3UnlBd1d4ZzMtdnlNMVRUbHd6NDdGSzlmaWxacUpFQkRzYk5HOWNHdkdwZGtPa0dxQzVPRVZSYlhaTUFFZF9aMVJzTFVXZ0FGS2NwQXFyRkU1dFFMTDNEM0EzWHJScXNXOFltbXd3NzNoMnZJcXJr",
+  "title": "Pemprov Jabar Salurkan Bantuan dan Perkuat Penanganan Longsor Tasikmalaya - Jabarprov",
+  "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOeGRDXzJ6MU90OTY2cWFlV2NQRXBIbE1ncTRXZXJCVDg5ODY3ellZR1NUUFkzVmUtSTZrWmJyRXE3UnlBd1d4ZzMtdnlNMVRUbHd6NDdGSzlmaWxacUpFQkRzYk5HOWNHdkdwZGtPa0dxQzVPRVZSYlhaTUFFZF9aMVJzTFVXZ0FGS2NwQXFyRkU1dFFMTDNEM0EzWHJScXNXOFltbXd3NzNoMnZJcXJr?oc=5",
+  "source": "Jabarprov",
+  "source_url": "https://jabarprov.go.id",
+  "published_at": "2026-12-02T00:08:37.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-02T05:00:49.822Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.06",
+      "nama": "Kabupaten Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.78",
+      "nama": "Kota Tasikmalaya",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Barat"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "guid": "CBMiugFBVV95cUxOdjRENndxRFRpSFY0YnJSMFZ6MDg3VXgyazVydE02VkJiMWtlbDdWMG4tX0h4dUdQOGdWd3VRY3NXS2VEcTBhZ29hSjhBSVN0VXdlNVlOdVFfMVNnUEtzdkwzWDhvNGF0Njc2VFNQNk1JQ2ZSUVJvVzY4cVNPRlNHVFRSNVhucXNsS3l4UXdfU3V1dEJrMDVjUTUySkR5NnA1OG5PbTM0UnBJaTJBUVY5TnJaZGo1Wk9qenc",
+  "title": "Longsor Terjang Tasikmalaya, Pemprov Jabar Salurkan Bantuan Lebih dari Rp3 Miliar - Radar Jabar",
+  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOdjRENndxRFRpSFY0YnJSMFZ6MDg3VXgyazVydE02VkJiMWtlbDdWMG4tX0h4dUdQOGdWd3VRY3NXS2VEcTBhZ29hSjhBSVN0VXdlNVlOdVFfMVNnUEtzdkwzWDhvNGF0Njc2VFNQNk1JQ2ZSUVJvVzY4cVNPRlNHVFRSNVhucXNsS3l4UXdfU3V1dEJrMDVjUTUySkR5NnA1OG5PbTM0UnBJaTJBUVY5TnJaZGo1Wk9qenc?oc=5",
+  "source": "Radar Jabar",
+  "source_url": "https://www.radarjabar.com",
+  "published_at": "2026-12-02T02:47:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-02T05:00:49.822Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.06",
+      "nama": "Kabupaten Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.78",
+      "nama": "Kota Tasikmalaya",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Barat"
+  ]
+}
