@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.02.15.12.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-02T22:30:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-02T23:00:00+07:00</effective>
+    <expires>2026-12-03T03:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sumatera Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 02 December 2026, 23:00 WIB di sebagian wilayah Sumatera Utara, khususnya di JUHAR, KUTABULUH, TIGABINANGA, TIGANDERKET.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 03 December 2026, 03:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSU/2026/12/02/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sumatera Utara</areaDesc>
+      <polygon>2.977,98.398 2.969,98.399 2.952,98.391 2.939,98.398 2.924,98.399 2.925,98.386 2.933,98.368 2.966,98.344 2.968,98.318 2.964,98.292 2.955,98.271 2.931,98.249 2.952,98.222 2.979,98.206 3.006,98.199 3.032,98.204 3.044,98.249 3.066,98.288 3.074,98.315 3.066,98.316 3.046,98.345 3.034,98.349 3.030,98.372 2.997,98.374 2.981,98.383 2.977,98.398</polygon>
+      <polygon>3.121,98.288 3.112,98.307 3.105,98.313 3.098,98.286 3.080,98.303 3.074,98.315 3.066,98.288 3.044,98.249 3.032,98.204 3.042,98.204 3.056,98.190 3.080,98.174 3.066,98.154 3.049,98.140 3.056,98.136 3.077,98.139 3.095,98.127 3.116,98.137 3.132,98.128 3.108,98.102 3.102,98.086 3.091,98.072 3.098,98.070 3.109,98.087 3.122,98.097 3.144,98.127 3.156,98.162 3.133,98.204 3.132,98.251 3.128,98.274 3.120,98.282 3.121,98.288</polygon>
+      <polygon>3.254,98.253 3.249,98.261 3.254,98.283 3.251,98.289 3.229,98.298 3.212,98.299 3.145,98.292 3.123,98.299 3.121,98.288 3.120,98.282 3.128,98.274 3.132,98.251 3.133,98.204 3.156,98.162 3.144,98.127 3.228,98.160 3.277,98.160 3.280,98.168 3.280,98.204 3.284,98.218 3.271,98.223 3.254,98.253</polygon>
+      <polygon>3.242,98.425 3.216,98.360 3.211,98.357 3.205,98.356 3.179,98.385 3.160,98.394 3.141,98.397 3.138,98.402 3.140,98.408 3.138,98.412 3.129,98.413 3.127,98.405 3.127,98.395 3.137,98.378 3.138,98.366 3.134,98.361 3.119,98.362 3.121,98.349 3.134,98.351 3.135,98.340 3.133,98.335 3.119,98.324 3.123,98.299 3.145,98.292 3.212,98.299 3.229,98.298 3.218,98.340 3.228,98.356 3.245,98.366 3.254,98.360 3.288,98.351 3.263,98.398 3.251,98.400 3.247,98.418 3.242,98.425</polygon>
+    </area>
+  </info>
+</alert>
