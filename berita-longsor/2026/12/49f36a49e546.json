@@ -1,0 +1,33 @@
+{
+  "guid": "CBMitwFBVV95cUxNd1VYTXFtU0lYRl9CUHg1YU1KcGM4ZmxqYklRSUliX291Nk5EWUE5cjRJcmpDSGdTX3k1akhmZUtHOHVkdUItejBqR1BXS3l5dGpQWWVZWmZtbTJzYndyRk95V2ZLeUhSS2NNaGNVV01oajFmVUVudVY2czZRUVZ0ZlY0UTVOVFE5U0tUMG0xWHpOMmF5VFhaTkZzWVJUcFljN1ZhQmlfQ2RKdVBuZWpDd29zcDZzWjTSAbwBQVVfeXFMTThKR3FiaFVhTVpRc0ZJMl9QRmlSSXZQRGY2RWJUcHRjLUF1STN0MlRsc01rV1U4UUdSVGFJYW9OUkx0LWdnbE03eE5Sb2ROOXNvTFhZSVdObDI1YWZLTE9kdnpBOEhockM5YnR3dUVwZkZnZUdXRGFyWG1wQy1yQWI2MS1CX3NxbS1nSDRWeUpDTXpwVFZxOXg3bFRWWGY4ZGRxd0stdFNybmtkUkptVlh3YkRRaDVCSzRrem0",
+  "title": "Antisipasi Banjir dan Longsor, Batang Hari Siaga Bencana Hidrometeorologi - Metro Jambi - Metro Jambi",
+  "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNd1VYTXFtU0lYRl9CUHg1YU1KcGM4ZmxqYklRSUliX291Nk5EWUE5cjRJcmpDSGdTX3k1akhmZUtHOHVkdUItejBqR1BXS3l5dGpQWWVZWmZtbTJzYndyRk95V2ZLeUhSS2NNaGNVV01oajFmVUVudVY2czZRUVZ0ZlY0UTVOVFE5U0tUMG0xWHpOMmF5VFhaTkZzWVJUcFljN1ZhQmlfQ2RKdVBuZWpDd29zcDZzWjTSAbwBQVVfeXFMTThKR3FiaFVhTVpRc0ZJMl9QRmlSSXZQRGY2RWJUcHRjLUF1STN0MlRsc01rV1U4UUdSVGFJYW9OUkx0LWdnbE03eE5Sb2ROOXNvTFhZSVdObDI1YWZLTE9kdnpBOEhockM5YnR3dUVwZkZnZUdXRGFyWG1wQy1yQWI2MS1CX3NxbS1nSDRWeUpDTXpwVFZxOXg3bFRWWGY4ZGRxd0stdFNybmtkUkptVlh3YkRRaDVCSzRrem0?oc=5",
+  "source": "Metro Jambi",
+  "source_url": "https://www.metrojambi.com",
+  "published_at": "2026-12-02T10:12:07.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-02T17:45:33.923Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "33.25",
+      "nama": "Kabupaten Batang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "18.72",
+      "nama": "Kota Metro",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "guid": "CBMi2AFBVV95cUxOVkF5emRUaVZXSGoyNWRSczROQk9MS0tlTVdkWnhKNGlNdXJ3bmtjZmkyckp5NzE0RU5RR19peVpJNE5GZUNLYVhLbnR1dG9waHdjS0xpSHk3QzFqWWNDV0lCZXdJa0hiSXZEWElMcU5RSzh4WDllbDZhZHE2bl9jQ1QwQnhDTjFKVFM5ekVvQjRZaXBuWFF2NVlVeVRLOUlIUEVmUWFvdzJWbE5EVTJ1ZnV1WERIYnVfWDI5MmpTZUhtc3NLU3JQeXRoTjV3bXVJbHFOTXptNXY",
+  "title": "Bencana Terjang 9 Kecamatan di Garut dalam 4 Hari, Longsor Dominasi Kejadian, Rumah dan Akses Jalan Terdampak - Radar Garut",
+  "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOVkF5emRUaVZXSGoyNWRSczROQk9MS0tlTVdkWnhKNGlNdXJ3bmtjZmkyckp5NzE0RU5RR19peVpJNE5GZUNLYVhLbnR1dG9waHdjS0xpSHk3QzFqWWNDV0lCZXdJa0hiSXZEWElMcU5RSzh4WDllbDZhZHE2bl9jQ1QwQnhDTjFKVFM5ekVvQjRZaXBuWFF2NVlVeVRLOUlIUEVmUWFvdzJWbE5EVTJ1ZnV1WERIYnVfWDI5MmpTZUhtc3NLU3JQeXRoTjV3bXVJbHFOTXptNXY?oc=5",
+  "source": "Radar Garut",
+  "source_url": "https://radargarut.id",
+  "published_at": "2026-12-02T16:07:34.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-02T17:45:33.923Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.05",
+      "nama": "Kabupaten Garut",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
