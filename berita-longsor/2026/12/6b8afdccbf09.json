@@ -1,0 +1,28 @@
+{
+  "guid": "CBMivgFBVV95cUxQQ3c4aFUwYzMxRFdYYzlTUFBhWEM3TEloSEUzSURDbmJfTVROVDBRM3V1ekt1OHppWWl4Yk41V1p1blRaQWtNa1RHTkVncUNpZDZ0QnBZNHQ2YlRmX2pqbGw4YUoxMWdYLWx3ZzRFbkZBeTNJSVRIMGwwMHAxVUxUem1SVHRNX3FnclNXcEd5X0d3ZHVodmFQcElvWXNRR3pSQmVsUnhlcnFWWWlNT3IxaE9ETzUycTlhRXp0YjhB",
+  "title": "Banten Petakan Wilayah Rawan Banjir dan Longsor, Tangerang Raya Jadi Perhatian - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQQ3c4aFUwYzMxRFdYYzlTUFBhWEM3TEloSEUzSURDbmJfTVROVDBRM3V1ekt1OHppWWl4Yk41V1p1blRaQWtNa1RHTkVncUNpZDZ0QnBZNHQ2YlRmX2pqbGw4YUoxMWdYLWx3ZzRFbkZBeTNJSVRIMGwwMHAxVUxUem1SVHRNX3FnclNXcEd5X0d3ZHVodmFQcElvWXNRR3pSQmVsUnhlcnFWWWlNT3IxaE9ETzUycTlhRXp0YjhB?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://regional.kompas.com",
+  "published_at": "2026-12-03T01:59:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-03T03:00:48.125Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Banten"
+  ]
+}

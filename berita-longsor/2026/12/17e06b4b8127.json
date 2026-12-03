@@ -1,0 +1,26 @@
+{
+  "guid": "CBMipgFBVV95cUxQbDhNZ0hZREtwaV83TWZFaURuenN5UDdPVi0wWloxTlNTUlpoYWVrNDVpQmx6clcycVhCQVRqNV9vdV9CeGlfck5GRWNQUDdRU3RKLUdZalRYOHREZEJZREduMVJlaGlNZnVub2pXbnVLN0xMOFR3NGpUUmxEV1RKNXJ1bHFuT0tZam5MVDYwd1JreVFpZGxMTnUwMjAtMDMxc2tRVWtB",
+  "title": "Hadapi Ancaman Banjir dan Tanah Longsor, Pemkab Banjar Siagakan Personel dan Peralatan - Kantor Berita Kalimantan",
+  "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQbDhNZ0hZREtwaV83TWZFaURuenN5UDdPVi0wWloxTlNTUlpoYWVrNDVpQmx6clcycVhCQVRqNV9vdV9CeGlfck5GRWNQUDdRU3RKLUdZalRYOHREZEJZREduMVJlaGlNZnVub2pXbnVLN0xMOFR3NGpUUmxEV1RKNXJ1bHFuT0tZam5MVDYwd1JreVFpZGxMTnUwMjAtMDMxc2tRVWtB?oc=5",
+  "source": "Kantor Berita Kalimantan",
+  "source_url": "https://kbk.news",
+  "published_at": "2026-12-03T01:56:24.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-03T03:00:48.125Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.79",
+      "nama": "Kota Banjar",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "63.03",
+      "nama": "Kabupaten Banjar",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
