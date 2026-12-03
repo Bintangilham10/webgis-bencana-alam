@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.03.05.71.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-03T13:25:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-03T13:37:00+08:00</effective>
+    <expires>2026-12-03T15:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sulawesi Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 03 December 2026, 13:37 WITA di sebagian wilayah Sulawesi Utara, khususnya di MOTONGKAD.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 03 December 2026, 15:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSR/2026/12/03/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sulawesi Utara</areaDesc>
+      <polygon>0.696,124.582 0.671,124.577 0.662,124.563 0.625,124.543 0.622,124.551 0.618,124.543 0.626,124.532 0.639,124.528 0.657,124.494 0.669,124.493 0.687,124.483 0.701,124.485 0.723,124.480 0.735,124.484 0.736,124.489 0.763,124.486 0.774,124.508 0.763,124.516 0.755,124.533 0.741,124.549 0.703,124.566 0.696,124.582</polygon>
+      <polygon>0.563,124.441 0.568,124.438 0.567,124.429 0.590,124.436 0.599,124.448 0.599,124.456 0.589,124.465 0.579,124.484 0.558,124.475 0.556,124.467 0.564,124.451 0.563,124.441</polygon>
+    </area>
+  </info>
+</alert>
