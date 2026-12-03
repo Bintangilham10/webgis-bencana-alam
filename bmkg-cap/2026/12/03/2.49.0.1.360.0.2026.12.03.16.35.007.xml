@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.03.16.35.007</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-03T21:10:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-03T21:40:00+07:00</effective>
+    <expires>2026-12-03T23:03:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 03 December 2026, 21:40 WIB di sebagian wilayah Jawa Timur, khususnya di MENGANTI, PAKAL.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 03 December 2026, 23:03 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/03/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-7.261,112.632 -7.264,112.633 -7.277,112.627 -7.290,112.629 -7.312,112.629 -7.312,112.603 -7.317,112.586 -7.312,112.563 -7.302,112.552 -7.294,112.533 -7.268,112.519 -7.266,112.536 -7.237,112.574 -7.233,112.605 -7.244,112.604 -7.249,112.607 -7.249,112.615 -7.258,112.618 -7.261,112.632</polygon>
+      <polygon>-7.209,112.613 -7.203,112.626 -7.223,112.627 -7.224,112.636 -7.261,112.632 -7.258,112.618 -7.249,112.615 -7.249,112.607 -7.244,112.604 -7.233,112.605 -7.224,112.593 -7.218,112.595 -7.221,112.598 -7.218,112.600 -7.202,112.593 -7.209,112.613</polygon>
+    </area>
+  </info>
+</alert>
