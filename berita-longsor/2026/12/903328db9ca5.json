@@ -1,0 +1,23 @@
+{
+  "guid": "CBMi2gFBVV95cUxQcUtaU19SSTVaQ191NjFhdndkSS10bjVIU0xuZGxYc0ZpY3E4b1BubE5Ka2wxb1l2V3ZSTlJfLWhSVjJWbDNsSXlqSGhCSjY1U2FhWHMzSmF1SmFxS1pfQjRWeGMxMVhLT1V1UXdnMno0VjM4dTBiRzlQbVJTNDZ5TVBwN2NyUVFNM3dDRmdhUDJPSm5VYXRlS25CRkMwcUlzOU10OGtMV2Z3dVZWZ3hSczdMSEFLUC1TVS01R2NyZXBXVS1fdFlYWkVWVXJmTUdzQUhRT21fdEs4Zw",
+  "title": "501 Kecamatan di Jateng Masuk Peta Rawan Longsor Desember 2026, Tiga di Temanggung Potensi Tinggi - Suara Pantura",
+  "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQcUtaU19SSTVaQ191NjFhdndkSS10bjVIU0xuZGxYc0ZpY3E4b1BubE5Ka2wxb1l2V3ZSTlJfLWhSVjJWbDNsSXlqSGhCSjY1U2FhWHMzSmF1SmFxS1pfQjRWeGMxMVhLT1V1UXdnMno0VjM4dTBiRzlQbVJTNDZ5TVBwN2NyUVFNM3dDRmdhUDJPSm5VYXRlS25CRkMwcUlzOU10OGtMV2Z3dVZWZ3hSczdMSEFLUC1TVS01R2NyZXBXVS1fdFlYWkVWVXJmTUdzQUhRT21fdEs4Zw?oc=5",
+  "source": "Suara Pantura",
+  "source_url": "https://suarapantura.com",
+  "published_at": "2026-12-02T21:35:30.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-03T06:15:39.008Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "33.23",
+      "nama": "Kabupaten Temanggung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Tengah"
+  ]
+}

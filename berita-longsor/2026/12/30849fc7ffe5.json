@@ -1,0 +1,33 @@
+{
+  "guid": "CBMivwFBVV95cUxPbklZRHZPQmFiVjF3T3dUNVllRkZValpYNEhCTkE0MEJlX0hEeXdGTk01eEVjMGY2SUhZODZlY05JcFAwQUdZN0o3YVp2b2dxSzByc181aFBWUzhtOFZoR2Y0ekxNM3lNYThxcF8wYUdBYlR3WXBwSDJnOUlWRkNzaVY4OHU2QnNIdXlGR3JiQlRPc3hsbU05TTBuQUdXeGxMaXkxZzdoT2JvUHdiS192c3dqZ01OZDZHY2dzV292OA",
+  "title": "PUPR Bengkulu Siapkan Rp45 Miliar Tangani Longsor di Bengkulu Utara dan Lebong - RRI.co.id",
+  "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPbklZRHZPQmFiVjF3T3dUNVllRkZValpYNEhCTkE0MEJlX0hEeXdGTk01eEVjMGY2SUhZODZlY05JcFAwQUdZN0o3YVp2b2dxSzByc181aFBWUzhtOFZoR2Y0ekxNM3lNYThxcF8wYUdBYlR3WXBwSDJnOUlWRkNzaVY4OHU2QnNIdXlGR3JiQlRPc3hsbU05TTBuQUdXeGxMaXkxZzdoT2JvUHdiS192c3dqZ01OZDZHY2dzV292OA?oc=5",
+  "source": "RRI.co.id",
+  "source_url": "https://rri.co.id",
+  "published_at": "2026-12-03T04:00:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-03T06:15:39.008Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "17.03",
+      "nama": "Kabupaten Bengkulu Utara",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "17.71",
+      "nama": "Kota Bengkulu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "17.07",
+      "nama": "Kabupaten Lebong",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "guid": "CBMiywFBVV95cUxPdkNmSUVxc3lTeDZFQi1zbFNDbkJZLUNyMHFFTWlrOVRPeVpVUVlVOWY1WW53enBsaW9Ddm5GU3JHeGdvYjZ2V1E2OG41c3VEWWpGUlc4MVoxNTVyVkhVQWR1bU03eEE3ZWpQZ1plX0YweHhqelowc0R4QUJYUEx4aXZKQVRGb3otRlhhcGtVTDdtRmN0bFBuRkgwMC0wY3V1MTVSZlBXNzRvN1psSkplUXp0YjZVQjU4dmVZaUVIYm83V19zOHBjZEZFTQ",
+  "title": "Cilodog Sukabumi Jadi Satu-satunya Kecamatan Berstatus Bahaya Tinggi Gerakan Tanah di Jabar - Radar Sukabumi",
+  "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPdkNmSUVxc3lTeDZFQi1zbFNDbkJZLUNyMHFFTWlrOVRPeVpVUVlVOWY1WW53enBsaW9Ddm5GU3JHeGdvYjZ2V1E2OG41c3VEWWpGUlc4MVoxNTVyVkhVQWR1bU03eEE3ZWpQZ1plX0YweHhqelowc0R4QUJYUEx4aXZKQVRGb3otRlhhcGtVTDdtRmN0bFBuRkgwMC0wY3V1MTVSZlBXNzRvN1psSkplUXp0YjZVQjU4dmVZaUVIYm83V19zOHBjZEZFTQ?oc=5",
+  "source": "Radar Sukabumi",
+  "source_url": "https://radarsukabumi.com",
+  "published_at": "2026-12-03T04:32:49.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-03T06:15:39.008Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Barat"
+  ]
+}
