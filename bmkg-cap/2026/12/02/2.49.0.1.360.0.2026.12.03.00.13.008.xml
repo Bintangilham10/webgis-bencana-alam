@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="https://cuaca.bmkg.go.id/data/public/cap/cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.03.00.13.008</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-03T06:50:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-03T07:15:00+07:00</effective>
+    <expires>2026-12-03T09:15:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sumatera Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 03 December 2026, 07:15 WIB di sebagian wilayah Sumatera Barat, khususnya di LINTAU BUO UTARA, LUBUK SIKAPING, MAPAT TUNGGUL, RAO UTARA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 03 December 2026, 09:15 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSB/2026/12/03/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sumatera Barat</areaDesc>
+      <polygon>-0.327,100.686 -0.335,100.689 -0.339,100.696 -0.344,100.712 -0.366,100.754 -0.360,100.774 -0.350,100.774 -0.348,100.777 -0.353,100.805 -0.352,100.824 -0.365,100.831 -0.393,100.837 -0.427,100.824 -0.423,100.816 -0.426,100.779 -0.432,100.759 -0.441,100.751 -0.456,100.744 -0.465,100.712 -0.452,100.691 -0.409,100.653 -0.376,100.659 -0.359,100.666 -0.348,100.664 -0.345,100.668 -0.328,100.670 -0.325,100.674 -0.327,100.686</polygon>
+      <polygon>0.267,100.173 0.258,100.182 0.215,100.193 0.180,100.197 0.142,100.244 0.120,100.241 0.112,100.257 0.094,100.267 0.091,100.281 0.080,100.274 0.062,100.247 0.062,100.207 0.054,100.167 0.064,100.160 0.065,100.151 0.052,100.125 0.055,100.112 0.054,100.107 0.049,100.106 0.050,100.102 0.064,100.093 0.083,100.087 0.093,100.074 0.094,100.025 0.087,100.012 0.089,99.994 0.096,99.994 0.131,100.012 0.158,100.015 0.187,100.011 0.215,100.025 0.238,100.031 0.238,100.048 0.245,100.069 0.263,100.082 0.259,100.107 0.267,100.111 0.280,100.108 0.280,100.114 0.272,100.126 0.276,100.149 0.262,100.163 0.262,100.168 0.267,100.173</polygon>
+      <polygon>0.764,100.179 0.756,100.198 0.740,100.214 0.743,100.222 0.738,100.243 0.680,100.246 0.663,100.216 0.592,100.168 0.561,100.184 0.555,100.223 0.543,100.233 0.547,100.206 0.543,100.199 0.536,100.196 0.528,100.173 0.529,100.169 0.532,100.172 0.536,100.169 0.530,100.160 0.530,100.154 0.553,100.123 0.558,100.121 0.573,100.126 0.596,100.125 0.604,100.122 0.627,100.123 0.634,100.118 0.646,100.119 0.669,100.097 0.728,100.077 0.738,100.077 0.744,100.071 0.749,100.053 0.763,100.054 0.776,100.063 0.790,100.060 0.806,100.067 0.786,100.120 0.776,100.136 0.764,100.179</polygon>
+      <polygon>0.890,99.902 0.879,99.952 0.851,99.968 0.842,100.006 0.806,100.067 0.790,100.060 0.776,100.063 0.763,100.054 0.749,100.053 0.744,100.071 0.738,100.077 0.728,100.077 0.669,100.097 0.646,100.119 0.634,100.118 0.627,100.123 0.604,100.122 0.596,100.125 0.604,100.103 0.603,100.097 0.595,100.077 0.573,100.055 0.574,100.037 0.584,100.023 0.591,99.999 0.606,99.990 0.615,99.972 0.628,99.969 0.639,99.961 0.642,99.944 0.657,99.916 0.680,99.911 0.677,99.896 0.689,99.885 0.683,99.851 0.697,99.831 0.709,99.835 0.716,99.830 0.740,99.826 0.753,99.833 0.760,99.845 0.766,99.846 0.807,99.846 0.822,99.838 0.849,99.842 0.879,99.831 0.889,99.836 0.897,99.857 0.906,99.865 0.907,99.872 0.896,99.898 0.890,99.902</polygon>
+    </area>
+  </info>
+</alert>
