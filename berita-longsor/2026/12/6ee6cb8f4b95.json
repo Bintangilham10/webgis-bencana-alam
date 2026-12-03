@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivwFBVV95cUxPRFZpNWxqQTNUNko3UDhnTTRNQ3J1bm11YnFKOVVMVWtuMko4Ul9kcUNPSUNMWDhjZ0JoWEUxVG4xdDBUY3pCTkZkSTJIVFVsWGR0LWs1ZVZHTUlpSEVMMGhUVnF6YjAtNTF1czFUYTlsdjNHS1ZUNS1fYVpTVFJ2U0dseTZVd3JmdnJTdFQ1Qi1qUlRMMENoNl9HUXRaNDZjODVraHJyZ3pqSWlTb1RJckd3a0ZvVGZ2c0dtd3lpZ9IBvwFBVV95cUxPRFZpNWxqQTNUNko3UDhnTTRNQ3J1bm11YnFKOVVMVWtuMko4Ul9kcUNPSUNMWDhjZ0JoWEUxVG4xdDBUY3pCTkZkSTJIVFVsWGR0LWs1ZVZHTUlpSEVMMGhUVnF6YjAtNTF1czFUYTlsdjNHS1ZUNS1fYVpTVFJ2U0dseTZVd3JmdnJTdFQ1Qi1qUlRMMENoNl9HUXRaNDZjODVraHJyZ3pqSWlTb1RJckd3a0ZvVGZ2c0dtd3lpZw",
+  "title": "Longsor Mulai Terjadi, Pemkab Banjar Aktifkan Posko Siaga Bencana - Radar Banjarmasin",
+  "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPRFZpNWxqQTNUNko3UDhnTTRNQ3J1bm11YnFKOVVMVWtuMko4Ul9kcUNPSUNMWDhjZ0JoWEUxVG4xdDBUY3pCTkZkSTJIVFVsWGR0LWs1ZVZHTUlpSEVMMGhUVnF6YjAtNTF1czFUYTlsdjNHS1ZUNS1fYVpTVFJ2U0dseTZVd3JmdnJTdFQ1Qi1qUlRMMENoNl9HUXRaNDZjODVraHJyZ3pqSWlTb1RJckd3a0ZvVGZ2c0dtd3lpZ9IBvwFBVV95cUxPRFZpNWxqQTNUNko3UDhnTTRNQ3J1bm11YnFKOVVMVWtuMko4Ul9kcUNPSUNMWDhjZ0JoWEUxVG4xdDBUY3pCTkZkSTJIVFVsWGR0LWs1ZVZHTUlpSEVMMGhUVnF6YjAtNTF1czFUYTlsdjNHS1ZUNS1fYVpTVFJ2U0dseTZVd3JmdnJTdFQ1Qi1qUlRMMENoNl9HUXRaNDZjODVraHJyZ3pqSWlTb1RJckd3a0ZvVGZ2c0dtd3lpZw?oc=5",
+  "source": "Radar Banjarmasin",
+  "source_url": "https://radarbanjarmasin.jawapos.com",
+  "published_at": "2026-12-03T11:53:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-03T15:30:44.180Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.79",
+      "nama": "Kota Banjar",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "63.03",
+      "nama": "Kabupaten Banjar",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

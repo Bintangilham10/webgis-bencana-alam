@@ -1,0 +1,31 @@
+{
+  "guid": "CBMipAFBVV95cUxNaVhza3p1VGU1Y3hCZVFwYW15Y204WExpWjNlMUdrUW93M2JYQmo1MHRhcjJPS25hcFRMUEFTWVRqeU9lZ1FGb1Y4Q3JVQ2lvaHVoTEV4ekg3RVNzVVIwN1BDU3VnZjlLWEM5dVN1SHlHN0NwNDE0d1lCYkRuZjg1N3RKOEdKcTdlanJQOG1GbUVPMklZX2VreG5iRW5kS3BaTExiRQ",
+  "title": "Senderan Rampung, Jalan Longsor Dihotmix — Jalur Cirebon-Kuningan Hidup Lagi - Harian Pelita News",
+  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNaVhza3p1VGU1Y3hCZVFwYW15Y204WExpWjNlMUdrUW93M2JYQmo1MHRhcjJPS25hcFRMUEFTWVRqeU9lZ1FGb1Y4Q3JVQ2lvaHVoTEV4ekg3RVNzVVIwN1BDU3VnZjlLWEM5dVN1SHlHN0NwNDE0d1lCYkRuZjg1N3RKOEdKcTdlanJQOG1GbUVPMklZX2VreG5iRW5kS3BaTExiRQ?oc=5",
+  "source": "Harian Pelita News",
+  "source_url": "https://harianpelitanews.id",
+  "published_at": "2026-12-03T12:41:09.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-03T15:30:44.180Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.08",
+      "nama": "Kabupaten Kuningan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.09",
+      "nama": "Kabupaten Cirebon",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.74",
+      "nama": "Kota Cirebon",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
