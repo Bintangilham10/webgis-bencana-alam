@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.03.04.52.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-03T12:00:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-03T12:30:00+08:00</effective>
+    <expires>2026-12-03T14:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Nusa Tenggara Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 03 December 2026, 12:30 WITA di sebagian wilayah Nusa Tenggara Barat, khususnya di BAYAN, KAYANGAN.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 03 December 2026, 14:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CNB/2026/12/03/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Nusa Tenggara Barat</areaDesc>
+      <polygon>-8.224,116.317 -8.267,116.329 -8.290,116.343 -8.344,116.360 -8.386,116.360 -8.411,116.353 -8.411,116.339 -8.410,116.334 -8.383,116.328 -8.365,116.312 -8.328,116.299 -8.319,116.279 -8.301,116.264 -8.296,116.256 -8.267,116.237 -8.244,116.271 -8.224,116.317</polygon>
+      <polygon>-8.246,116.494 -8.272,116.470 -8.301,116.472 -8.330,116.467 -8.394,116.422 -8.403,116.431 -8.408,116.423 -8.417,116.421 -8.423,116.427 -8.435,116.406 -8.413,116.379 -8.411,116.353 -8.386,116.360 -8.344,116.360 -8.290,116.343 -8.267,116.329 -8.224,116.317 -8.212,116.346 -8.213,116.375 -8.222,116.428 -8.228,116.447 -8.229,116.463 -8.246,116.494</polygon>
+    </area>
+  </info>
+</alert>
