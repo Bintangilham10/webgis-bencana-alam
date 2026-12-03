@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.03.18.72.003</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-04T00:54:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-04T01:06:00+08:00</effective>
+    <expires>2026-12-04T04:00:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sulawesi Tengah</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 04 December 2026, 01:06 WITA di sebagian wilayah Sulawesi Tengah, khususnya di BANAWA, BANAWA TENGAH.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 04 December 2026, 04:00 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSG/2026/12/04/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sulawesi Tengah</areaDesc>
+      <polygon>-0.808,119.803 -0.816,119.798 -0.819,119.791 -0.821,119.782 -0.821,119.779 -0.823,119.776 -0.826,119.771 -0.816,119.762 -0.751,119.746 -0.724,119.729 -0.712,119.707 -0.695,119.709 -0.687,119.706 -0.667,119.721 -0.646,119.727 -0.645,119.740 -0.663,119.741 -0.682,119.761 -0.702,119.759 -0.709,119.770 -0.746,119.780 -0.764,119.792 -0.774,119.791 -0.791,119.803 -0.808,119.803</polygon>
+      <polygon>-0.687,119.706 -0.695,119.709 -0.712,119.707 -0.724,119.729 -0.751,119.746 -0.816,119.762 -0.826,119.771 -0.826,119.771 -0.827,119.769 -0.830,119.765 -0.833,119.762 -0.835,119.761 -0.834,119.760 -0.820,119.751 -0.810,119.720 -0.790,119.689 -0.775,119.708 -0.761,119.712 -0.752,119.710 -0.751,119.685 -0.742,119.685 -0.722,119.675 -0.721,119.665 -0.716,119.661 -0.706,119.669 -0.699,119.689 -0.692,119.690 -0.687,119.706</polygon>
+    </area>
+  </info>
+</alert>
