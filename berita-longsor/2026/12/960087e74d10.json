@@ -1,0 +1,28 @@
+{
+  "guid": "CBMi4wFBVV95cUxNdXNPUFVpSGRrdlFsOVM4U3hTNGlpOXdfNWpROG9COVJoSGZKN2FDb1lXUHdiUGZPVEdvZHdwLVkxR3hIWHdycHJVU0JzNDhraXJhMnRBOGJjLWUxSEVXaFZtaF9MS2hWOUJubE0wYlQ0TC1lQkIzQ3VVeXZTMGY0aFBKUU1RTVJ1dGJFVjdNTzYydDRJSndVcE1GejNTQm5wa2xibW1aaVVyT1ZjNHBwbXFyMlZrNlVLZ2VWZ0t4Z18wN1hpbTdvOU42eG5qZXBLdnRiRkxSZ0VhMHcyakRKZ2V4QQ",
+  "title": "Pemprov Bengkulu Salurkan Bantuan untuk Korban Banjir dan Longsor di Bengkulu Selatan, Ringankan Beban Warga Terdampak - Radar Informasi News",
+  "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNdXNPUFVpSGRrdlFsOVM4U3hTNGlpOXdfNWpROG9COVJoSGZKN2FDb1lXUHdiUGZPVEdvZHdwLVkxR3hIWHdycHJVU0JzNDhraXJhMnRBOGJjLWUxSEVXaFZtaF9MS2hWOUJubE0wYlQ0TC1lQkIzQ3VVeXZTMGY0aFBKUU1RTVJ1dGJFVjdNTzYydDRJSndVcE1GejNTQm5wa2xibW1aaVVyT1ZjNHBwbXFyMlZrNlVLZ2VWZ0t4Z18wN1hpbTdvOU42eG5qZXBLdnRiRkxSZ0VhMHcyakRKZ2V4QQ?oc=5",
+  "source": "Radar Informasi News",
+  "source_url": "https://radarinformasinews.com",
+  "published_at": "2026-12-03T09:08:37.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-03T09:15:39.612Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "17.01",
+      "nama": "Kabupaten Bengkulu Selatan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "17.71",
+      "nama": "Kota Bengkulu",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu"
+  ]
+}

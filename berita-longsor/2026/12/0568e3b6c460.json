@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiuwFBVV95cUxPR3kyNU9ZaUUyMng2MzMyNFFESWotcVdNdERXdFhXQWhuN1hfckkyNDZUSnlhZFYzc1NPUFJiX3cwMTN3Vmt6MUhRTjBEVUlnUEwwaTJXRWVGdzdFRGs1RzJ4RzJqdDNkdHZtRFA0bm9wZTdqYjd5TW5rV3ZqVDU5RGRtWFFudmxLN2owVWxqcXJMaWlSa0JYUnBlZFFDcTRKX3cwUGQtc2RkdGFWUHRKZ3YtamFGUzlrdEpz",
+  "title": "Sukabumi Diterjang 124 Bencana selama November, Tanah Longsor Paling Dominan - Media Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPR3kyNU9ZaUUyMng2MzMyNFFESWotcVdNdERXdFhXQWhuN1hfckkyNDZUSnlhZFYzc1NPUFJiX3cwMTN3Vmt6MUhRTjBEVUlnUEwwaTJXRWVGdzdFRGs1RzJ4RzJqdDNkdHZtRFA0bm9wZTdqYjd5TW5rV3ZqVDU5RGRtWFFudmxLN2owVWxqcXJMaWlSa0JYUnBlZFFDcTRKX3cwUGQtc2RkdGFWUHRKZ3YtamFGUzlrdEpz?oc=5",
+  "source": "Media Indonesia",
+  "source_url": "https://mediaindonesia.com",
+  "published_at": "2026-12-03T08:16:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-03T09:15:39.612Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

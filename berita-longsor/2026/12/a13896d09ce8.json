@@ -1,0 +1,28 @@
+{
+  "guid": "CBMi0wFBVV95cUxON0tuVDhIY0FUanR0ZnVydXg2RExWREowZ0JyUDNWU1NxZEEwNVBKUk5PQzJEN3FvSUpfUEl5c3RKTVZucHlpS0h0YlJtRGdKMUVMVVFjUGczcl9lNVVwTmF2WnVZYUY1RThENjdnSVp4Tjh0aS1OQzN6TUJybElfZVpjbVJrVVhaZ3dIM0t1NDVuUEdhc0J6cExuZzV4QmIwaERVdXJBN3lQWXlZSkpVZEVBc2JrWXRVUkFxSlU3T2ZjamhqTUktTDdvUld4MTRWYXBr",
+  "title": "505 Kecamatan di Jawa Barat Rawan Gerakan Tanah pada Desember 2026, Bogor Paling Sering Dilanda Longsor - gebrak.id",
+  "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxON0tuVDhIY0FUanR0ZnVydXg2RExWREowZ0JyUDNWU1NxZEEwNVBKUk5PQzJEN3FvSUpfUEl5c3RKTVZucHlpS0h0YlJtRGdKMUVMVVFjUGczcl9lNVVwTmF2WnVZYUY1RThENjdnSVp4Tjh0aS1OQzN6TUJybElfZVpjbVJrVVhaZ3dIM0t1NDVuUEdhc0J6cExuZzV4QmIwaERVdXJBN3lQWXlZSkpVZEVBc2JrWXRVUkFxSlU3T2ZjamhqTUktTDdvUld4MTRWYXBr?oc=5",
+  "source": "gebrak.id",
+  "source_url": "https://www.gebrak.id",
+  "published_at": "2026-12-03T08:32:56.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-03T09:15:39.612Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Barat"
+  ]
+}

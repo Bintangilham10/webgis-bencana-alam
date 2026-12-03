@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.03.07.71.005</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-03T15:20:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-03T15:30:00+08:00</effective>
+    <expires>2026-12-03T18:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sulawesi Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 03 December 2026, 15:30 WITA di sebagian wilayah Sulawesi Utara, khususnya di HELUMO, MOTONGKAD, NUANGAN, PINOLOSIAN TIMUR, TOMINI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 03 December 2026, 18:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSR/2026/12/03/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sulawesi Utara</areaDesc>
+      <polygon>0.622,124.551 0.618,124.566 0.579,124.569 0.578,124.563 0.591,124.558 0.589,124.541 0.580,124.529 0.564,124.525 0.551,124.496 0.529,124.489 0.524,124.498 0.505,124.500 0.493,124.507 0.492,124.503 0.473,124.512 0.466,124.496 0.470,124.492 0.478,124.495 0.487,124.489 0.479,124.479 0.476,124.483 0.468,124.482 0.466,124.476 0.477,124.467 0.511,124.464 0.518,124.459 0.521,124.448 0.528,124.447 0.535,124.438 0.563,124.441 0.564,124.451 0.556,124.467 0.558,124.475 0.579,124.484 0.589,124.465 0.599,124.456 0.599,124.448 0.610,124.456 0.614,124.462 0.612,124.469 0.617,124.474 0.645,124.492 0.657,124.494 0.639,124.528 0.626,124.532 0.618,124.543 0.622,124.551</polygon>
+      <polygon>0.696,124.582 0.671,124.577 0.662,124.563 0.625,124.543 0.622,124.551 0.618,124.543 0.626,124.532 0.639,124.528 0.657,124.494 0.669,124.493 0.687,124.483 0.701,124.485 0.723,124.480 0.735,124.484 0.736,124.489 0.763,124.486 0.774,124.508 0.763,124.516 0.755,124.533 0.741,124.549 0.703,124.566 0.696,124.582</polygon>
+      <polygon>0.563,124.441 0.568,124.438 0.567,124.429 0.590,124.436 0.599,124.448 0.599,124.456 0.589,124.465 0.579,124.484 0.558,124.475 0.556,124.467 0.564,124.451 0.563,124.441</polygon>
+      <polygon>0.598,124.376 0.582,124.381 0.577,124.400 0.565,124.418 0.567,124.429 0.568,124.438 0.563,124.441 0.535,124.438 0.528,124.447 0.521,124.448 0.518,124.459 0.511,124.464 0.477,124.467 0.466,124.476 0.463,124.461 0.466,124.450 0.461,124.447 0.451,124.458 0.447,124.452 0.447,124.431 0.453,124.426 0.455,124.413 0.442,124.374 0.444,124.366 0.431,124.360 0.435,124.357 0.453,124.355 0.446,124.352 0.444,124.341 0.434,124.339 0.441,124.337 0.446,124.325 0.440,124.322 0.449,124.313 0.462,124.314 0.485,124.302 0.500,124.306 0.514,124.296 0.556,124.284 0.557,124.292 0.574,124.304 0.581,124.317 0.617,124.338 0.609,124.344 0.598,124.376</polygon>
+      <polygon>0.420,124.362 0.430,124.360 0.423,124.366 0.420,124.362</polygon>
+      <polygon>0.434,123.913 0.433,123.917 0.423,123.917 0.377,123.908 0.350,123.911 0.346,123.880 0.337,123.877 0.330,123.869 0.328,123.841 0.336,123.815 0.335,123.808 0.331,123.802 0.316,123.797 0.312,123.778 0.315,123.771 0.425,123.771 0.455,123.777 0.445,123.783 0.441,123.798 0.444,123.823 0.455,123.840 0.458,123.856 0.448,123.887 0.451,123.895 0.445,123.902 0.437,123.905 0.434,123.913</polygon>
+      <polygon>0.455,123.777 0.425,123.771 0.315,123.771 0.323,123.735 0.315,123.719 0.318,123.706 0.313,123.698 0.329,123.697 0.351,123.702 0.370,123.697 0.439,123.691 0.458,123.698 0.456,123.707 0.467,123.713 0.463,123.726 0.464,123.740 0.457,123.750 0.459,123.757 0.455,123.777</polygon>
+    </area>
+  </info>
+</alert>
