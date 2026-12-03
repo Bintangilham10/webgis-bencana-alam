@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.03.09.53.006</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-03T17:05:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-03T17:35:00+08:00</effective>
+    <expires>2026-12-03T20:35:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Nusa Tenggara Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 03 December 2026, 17:35 WITA di sebagian wilayah Nusa Tenggara Timur, khususnya di ALOR TIMUR, LEMBUR.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 03 December 2026, 20:35 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CNT/2026/12/03/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Nusa Tenggara Timur</areaDesc>
+      <polygon>-8.356,124.996 -8.338,124.994 -8.313,124.972 -8.343,124.955 -8.335,124.945 -8.299,124.924 -8.292,124.914 -8.280,124.920 -8.284,124.854 -8.239,124.865 -8.203,124.879 -8.165,124.876 -8.163,124.920 -8.154,124.929 -8.141,124.957 -8.149,124.967 -8.152,124.982 -8.151,124.989 -8.157,124.997 -8.157,125.008 -8.146,125.041 -8.150,125.057 -8.145,125.091 -8.150,125.099 -8.193,125.113 -8.224,125.137 -8.249,125.142 -8.266,125.138 -8.282,125.128 -8.315,125.136 -8.319,125.141 -8.337,125.126 -8.344,125.109 -8.348,125.077 -8.357,125.062 -8.353,125.036 -8.356,124.996</polygon>
+      <polygon>-8.148,124.749 -8.169,124.756 -8.185,124.749 -8.207,124.720 -8.224,124.730 -8.223,124.737 -8.245,124.747 -8.251,124.747 -8.259,124.731 -8.258,124.722 -8.250,124.711 -8.251,124.700 -8.246,124.694 -8.221,124.698 -8.219,124.682 -8.210,124.675 -8.201,124.691 -8.190,124.676 -8.175,124.672 -8.165,124.675 -8.157,124.701 -8.154,124.738 -8.148,124.749</polygon>
+    </area>
+  </info>
+</alert>
