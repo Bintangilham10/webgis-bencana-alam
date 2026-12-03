@@ -1,0 +1,19 @@
+{
+  "feed": "autogempa",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+  "first_seen_at": "2026-12-03T12:15:33.696Z",
+  "data": {
+    "Tanggal": "03 Des 2026",
+    "Jam": "18:32:10 WIB",
+    "DateTime": "2026-12-03T11:32:10+00:00",
+    "Coordinates": "-8.37,121.40",
+    "Lintang": "8.37 LS",
+    "Bujur": "121.40 BT",
+    "Magnitude": "5.5",
+    "Kedalaman": "10 km",
+    "Wilayah": "Pusat gempa berada di laut 35 km Timur Laut Nagekeo",
+    "Potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "Dirasakan": "IV Kab. Ende, IV Kab. Sikka, III-IV Kab. Manggarai Timur, III-IV kab. Ngada, II Kab. Sumba Timur, III-IV Kab. Manggarai",
+    "Shakemap": "20261203183210.mmi.jpg"
+  }
+}
