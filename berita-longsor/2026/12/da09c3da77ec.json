@@ -1,0 +1,28 @@
+{
+  "guid": "CBMi1wFBVV95cUxPREt0b1VrRnNDNFZfQTNlTDBnVmRZcGZ2ZE1RU29HQ05CUlRpaXFjcXRtMGhuOUJ5OWYwQmgxZm02RkFaQl9NVmlYeDVDLXk3U2Vlem5WLTRybmoyblpOaGZaTV9xT01qOHljSmV2VlRqNEJmN2VaRFpvS3ZmOTJLZG1XR1dMS3Y2RmQ4M3o2VGJmVVo2R3h4OHBpVWtvUGFtM1BuOEd1Q0JWSEFqUU1DcWxNZTRtMFlKdC1hMzdhWHJxMFhnOTN1ZGpVLUVNU1ItMmpDVFRhcw",
+  "title": "Paket Sembako Di Salurkan Bantuan Pemprov Bengkulu bagi Korban Banjir dan Longsor di Bengkulu Selatan - Sinarfakta.com",
+  "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPREt0b1VrRnNDNFZfQTNlTDBnVmRZcGZ2ZE1RU29HQ05CUlRpaXFjcXRtMGhuOUJ5OWYwQmgxZm02RkFaQl9NVmlYeDVDLXk3U2Vlem5WLTRybmoyblpOaGZaTV9xT01qOHljSmV2VlRqNEJmN2VaRFpvS3ZmOTJLZG1XR1dMS3Y2RmQ4M3o2VGJmVVo2R3h4OHBpVWtvUGFtM1BuOEd1Q0JWSEFqUU1DcWxNZTRtMFlKdC1hMzdhWHJxMFhnOTN1ZGpVLUVNU1ItMmpDVFRhcw?oc=5",
+  "source": "Sinarfakta.com",
+  "source_url": "https://www.sinarfakta.com",
+  "published_at": "2026-12-03T09:37:54.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-03T12:30:41.435Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "17.01",
+      "nama": "Kabupaten Bengkulu Selatan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "17.71",
+      "nama": "Kota Bengkulu",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu"
+  ]
+}
