@@ -1,0 +1,31 @@
+{
+  "guid": "CBMitgFBVV95cUxQMzZJUTg0QWdRQndxUndYU1NLS2NwcFJRZjg1ZE1nem5hTWtvSFVHRElCM2IteVBjM1psUTVIcWhGeEpaektqRlI3RXVhWjJvTGVJRGNkWmRpYTJNNE9ZV3d4TEFiQ0lVNnN0QWFuRW12ajBMZDZ0b1ZDNHhPT0ZpVGNnVkV3UGI2dk1CRkJjSkFRcHdkcWN3azRUa0xrb0JvQkVlTDRwQWh4UW9HY0R3RHJUU3Jidw",
+  "title": "Longsor Cikelet Garut dan Cisolok Sukabumi, Akses Desa Terputus - Pikiran Rakyat Koran",
+  "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMzZJUTg0QWdRQndxUndYU1NLS2NwcFJRZjg1ZE1nem5hTWtvSFVHRElCM2IteVBjM1psUTVIcWhGeEpaektqRlI3RXVhWjJvTGVJRGNkWmRpYTJNNE9ZV3d4TEFiQ0lVNnN0QWFuRW12ajBMZDZ0b1ZDNHhPT0ZpVGNnVkV3UGI2dk1CRkJjSkFRcHdkcWN3azRUa0xrb0JvQkVlTDRwQWh4UW9HY0R3RHJUU3Jidw?oc=5",
+  "source": "Pikiran Rakyat Koran",
+  "source_url": "https://koran.pikiran-rakyat.com",
+  "published_at": "2026-12-02T22:00:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-03T00:00:45.409Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.05",
+      "nama": "Kabupaten Garut",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
