@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.03.14.35.006</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-03T20:10:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-03T20:40:00+07:00</effective>
+    <expires>2026-12-03T23:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 03 December 2026, 20:40 WIB di sebagian wilayah Jawa Timur, khususnya di KANOR, RENGEL.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 03 December 2026, 23:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/03/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-7.067,112.077 -7.083,112.076 -7.113,112.062 -7.114,112.053 -7.128,112.052 -7.146,112.043 -7.161,112.049 -7.162,112.029 -7.169,112.017 -7.161,111.993 -7.163,111.988 -7.155,111.983 -7.119,111.994 -7.115,111.998 -7.126,112.000 -7.132,112.006 -7.130,112.010 -7.110,112.003 -7.088,112.020 -7.074,112.015 -7.068,112.017 -7.068,112.024 -7.075,112.029 -7.071,112.043 -7.075,112.047 -7.078,112.040 -7.082,112.041 -7.075,112.053 -7.067,112.077</polygon>
+      <polygon>-7.035,112.055 -7.055,112.056 -7.055,112.066 -7.067,112.077 -7.075,112.053 -7.082,112.041 -7.078,112.040 -7.075,112.047 -7.071,112.043 -7.075,112.029 -7.068,112.024 -7.068,112.017 -7.074,112.015 -7.088,112.020 -7.110,112.003 -7.130,112.010 -7.132,112.006 -7.126,112.000 -7.115,111.998 -7.119,111.994 -7.112,111.978 -7.094,111.973 -7.089,111.963 -7.080,111.965 -7.072,111.972 -7.054,111.971 -7.053,111.967 -7.039,111.970 -7.036,111.980 -7.042,112.016 -7.036,112.020 -7.035,112.055</polygon>
+    </area>
+  </info>
+</alert>
