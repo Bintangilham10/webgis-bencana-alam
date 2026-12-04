@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.04.14.52.013</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-04T22:15:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-04T22:25:00+08:00</effective>
+    <expires>2026-12-05T00:25:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Nusa Tenggara Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 04 December 2026, 22:25 WITA di sebagian wilayah Nusa Tenggara Barat, khususnya di LUNYUK, SEKONGKANG.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 05 December 2026, 00:25 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CNB/2026/12/04/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Nusa Tenggara Barat</areaDesc>
+      <polygon>-8.828,117.303 -8.851,117.333 -8.875,117.355 -8.903,117.353 -8.952,117.359 -8.973,117.348 -9.006,117.342 -9.054,117.323 -9.043,117.307 -9.045,117.288 -9.020,117.221 -9.021,117.188 -9.024,117.177 -9.051,117.160 -9.068,117.137 -9.083,117.136 -9.098,117.067 -9.104,117.057 -9.101,117.040 -9.073,117.048 -9.065,117.056 -9.063,117.052 -9.046,117.059 -9.041,117.066 -9.013,117.062 -8.989,117.069 -8.946,117.067 -8.940,117.085 -8.928,117.088 -8.896,117.082 -8.871,117.062 -8.862,117.062 -8.857,117.072 -8.860,117.084 -8.851,117.105 -8.851,117.113 -8.831,117.142 -8.812,117.151 -8.829,117.199 -8.846,117.226 -8.852,117.243 -8.861,117.249 -8.844,117.268 -8.847,117.283 -8.844,117.290 -8.840,117.290 -8.837,117.297 -8.828,117.303</polygon>
+      <polygon>-8.941,116.782 -8.941,116.807 -8.951,116.836 -8.958,116.842 -8.955,116.852 -8.964,116.873 -8.965,116.895 -8.977,116.904 -8.987,116.922 -9.026,116.968 -9.038,116.991 -9.041,117.008 -9.057,117.025 -9.063,117.052 -9.065,117.056 -9.073,117.048 -9.101,117.040 -9.104,117.039 -9.109,117.012 -9.093,117.004 -9.080,116.971 -9.064,116.959 -9.053,116.942 -9.053,116.927 -9.065,116.897 -9.057,116.869 -9.042,116.844 -9.044,116.829 -9.033,116.810 -9.036,116.788 -8.997,116.739 -9.006,116.729 -8.999,116.727 -8.986,116.738 -8.977,116.737 -8.970,116.726 -8.975,116.719 -8.966,116.716 -8.967,116.719 -8.951,116.737 -8.937,116.735 -8.928,116.746 -8.930,116.758 -8.945,116.760 -8.941,116.782</polygon>
+    </area>
+  </info>
+</alert>
