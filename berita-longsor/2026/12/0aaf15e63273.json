@@ -1,0 +1,28 @@
+{
+  "guid": "CBMirwFBVV95cUxPd0xlaWRCek1oNTM2YUhHTFFzVkFfMEJrV3lHZFVkaVpYNTYxOU5tUEFiLUtiWW4xQ3hNc1VBMy1rbDI0Sng1d3RaeVpBS2lQWFJPRmRVSTh0M0laYVJWZ2Rsckw3WV9tVmNIVUlmOXotcDVZZE1Hb0x0ZjYzdXZ0WFI5d1VzWFNRUGFlVUIzSE5DeElCbC1YVEl0NldQWk1VcDRxNDVaLVo3UVRqZzdJ",
+  "title": "Apel Kesiapsiagaan di Semarang, Polda Jateng Siaga Hadapi Banjir dan Longsor - Jejak Narasi",
+  "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPd0xlaWRCek1oNTM2YUhHTFFzVkFfMEJrV3lHZFVkaVpYNTYxOU5tUEFiLUtiWW4xQ3hNc1VBMy1rbDI0Sng1d3RaeVpBS2lQWFJPRmRVSTh0M0laYVJWZ2Rsckw3WV9tVmNIVUlmOXotcDVZZE1Hb0x0ZjYzdXZ0WFI5d1VzWFNRUGFlVUIzSE5DeElCbC1YVEl0NldQWk1VcDRxNDVaLVo3UVRqZzdJ?oc=5",
+  "source": "Jejak Narasi",
+  "source_url": "https://jejaknarasi.id",
+  "published_at": "2026-12-04T06:10:45.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-04T10:30:45.871Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Tengah"
+  ]
+}
