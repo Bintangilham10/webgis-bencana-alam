@@ -1,0 +1,40 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-04T14:00:47.593Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        103.5498583644,
+        -1.6242343133
+      ]
+    },
+    "properties": {
+      "pkey": "400143",
+      "created_at": "2026-12-04T11:31:06.797Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "f8dd9f76-adb3-45fa-86fe-73329dc5abfb",
+      "image_url": "https://images.petabencana.id/f8dd9f76-adb3-45fa-86fe-73329dc5abfb.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "points": 1,
+        "flood_depth": 128,
+        "report_type": "flood"
+      },
+      "tags": {
+        "city": "KOTA JAMBI",
+        "district_id": null,
+        "region_code": "1571",
+        "local_area_id": null,
+        "instance_region_code": "ID-JA"
+      },
+      "title": null,
+      "text": "Hujan yang mengguyur sejak subuh hingga siang pada Jumat (4/12/2026) memicu banjir di sejumlah titik di Kota Jambi, termasuk kawasan Perumah",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
