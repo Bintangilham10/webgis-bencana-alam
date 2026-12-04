@@ -1,0 +1,17 @@
+{
+  "feed": "gempadirasakan",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json",
+  "first_seen_at": "2026-12-04T02:45:30.868Z",
+  "data": {
+    "Tanggal": "04 Des 2026",
+    "Jam": "09:18:12 WIB",
+    "DateTime": "2026-12-04T02:18:12+00:00",
+    "Coordinates": "-8.52,116.06",
+    "Lintang": "8.52 LS",
+    "Bujur": "116.06 BT",
+    "Magnitude": "3.0",
+    "Kedalaman": "14 km",
+    "Wilayah": "Pusat gempa berada di laut 20 km barat laut Lombok Barat",
+    "Dirasakan": "III Mataram, II - III Kab. Lombok Barat"
+  }
+}
