@@ -1,0 +1,33 @@
+{
+  "guid": "CBMivAFBVV95cUxNRmlFS1d1d1NWVUp5WXV3QmpDX1d1M2hHMVA2RzZIZGhEbjJGRnRpUjMxNGhqa0FwSXBvUFBZRExnanpMcGpqeDRQRjBNSDM3bEhfdzhBT3JoRXZhZFZ4RmNteWUwQWYzd1FpcmJERzZQa25jR0pFakNqZUcya0NZTXdjLV9YU1AyT2IwUEtlRmo2N2Y5QjgyZ0hxa2V3bzV6X2o3OGNjcmJ4MkM1MXFEYWpaRlIxcmRkZ0dkNtIBwgFBVV95cUxOWFN2TkhwUHFFMGdRNFNYdWllOFhlQ3JuS1k2UHFVUUFLcFhsSEV1NWpLendCRXNtWVk5dTRNVlJoZ0FVTHpRZUtSUWc2b25ORU9UWjc4UHlfSS1Db3lLNWdiSUExSFdqR2M5OUladGJFQnA4MDhLVE9EZzNqdTlUM245SUV4a19nclE4LTlRMDhyN19GcllOeWdSY3BFZXRWVERzazNpYlpfa29qVTdjakVhSURkSFFZV1lWUGtOZ05pQQ",
+  "title": "Pemprov Jabar Salurkan Bantuan dan Perkuat Penanganan Longsor Tasikmalaya - Radar Cianjur - Radar Cianjur",
+  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNRmlFS1d1d1NWVUp5WXV3QmpDX1d1M2hHMVA2RzZIZGhEbjJGRnRpUjMxNGhqa0FwSXBvUFBZRExnanpMcGpqeDRQRjBNSDM3bEhfdzhBT3JoRXZhZFZ4RmNteWUwQWYzd1FpcmJERzZQa25jR0pFakNqZUcya0NZTXdjLV9YU1AyT2IwUEtlRmo2N2Y5QjgyZ0hxa2V3bzV6X2o3OGNjcmJ4MkM1MXFEYWpaRlIxcmRkZ0dkNtIBwgFBVV95cUxOWFN2TkhwUHFFMGdRNFNYdWllOFhlQ3JuS1k2UHFVUUFLcFhsSEV1NWpLendCRXNtWVk5dTRNVlJoZ0FVTHpRZUtSUWc2b25ORU9UWjc4UHlfSS1Db3lLNWdiSUExSFdqR2M5OUladGJFQnA4MDhLVE9EZzNqdTlUM245SUV4a19nclE4LTlRMDhyN19GcllOeWdSY3BFZXRWVERzazNpYlpfa29qVTdjakVhSURkSFFZV1lWUGtOZ05pQQ?oc=5",
+  "source": "Radar Cianjur",
+  "source_url": "https://www.radarcianjur.com",
+  "published_at": "2026-12-04T02:38:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-04T17:00:46.920Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.06",
+      "nama": "Kabupaten Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.78",
+      "nama": "Kota Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.03",
+      "nama": "Kabupaten Cianjur",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Barat"
+  ]
+}
