@@ -1,0 +1,59 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.04.15.74.008</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-04T23:10:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-04T23:30:00+08:00</effective>
+    <expires>2026-12-05T01:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sulawesi Tenggara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 04 December 2026, 23:30 WITA di sebagian wilayah Sulawesi Tenggara, khususnya di SOROPIA, TIWORO UTARA, WAWONII TIMUR LAUT.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 05 December 2026, 01:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CST/2026/12/04/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sulawesi Tenggara</areaDesc>
+      <polygon>-3.949,122.624 -3.940,122.581 -3.940,122.566 -3.899,122.567 -3.904,122.573 -3.903,122.576 -3.898,122.575 -3.895,122.583 -3.895,122.586 -3.900,122.588 -3.894,122.587 -3.893,122.605 -3.896,122.610 -3.890,122.614 -3.893,122.617 -3.888,122.621 -3.893,122.626 -3.891,122.640 -3.896,122.665 -3.912,122.664 -3.918,122.667 -3.925,122.664 -3.928,122.660 -3.925,122.647 -3.931,122.645 -3.934,122.649 -3.938,122.628 -3.949,122.624</polygon>
+      <polygon>-3.890,122.717 -3.889,122.708 -3.884,122.708 -3.881,122.712 -3.884,122.718 -3.890,122.717</polygon>
+      <polygon>-3.891,122.713 -3.894,122.724 -3.900,122.726 -3.911,122.709 -3.897,122.697 -3.892,122.701 -3.891,122.713</polygon>
+      <polygon>-3.913,122.697 -3.919,122.698 -3.925,122.693 -3.916,122.693 -3.916,122.681 -3.911,122.678 -3.913,122.684 -3.908,122.695 -3.913,122.697</polygon>
+      <polygon>-4.057,123.246 -4.081,123.205 -4.068,123.162 -4.048,123.186 -4.008,123.184 -4.026,123.225 -4.035,123.225 -4.057,123.246</polygon>
+      <polygon>-4.713,122.347 -4.725,122.330 -4.724,122.324 -4.709,122.330 -4.685,122.347 -4.666,122.368 -4.665,122.378 -4.674,122.379 -4.695,122.366 -4.713,122.347</polygon>
+      <polygon>-4.560,122.294 -4.553,122.289 -4.544,122.294 -4.554,122.298 -4.560,122.294</polygon>
+      <polygon>-4.564,122.324 -4.564,122.319 -4.556,122.321 -4.552,122.329 -4.558,122.330 -4.564,122.324</polygon>
+      <polygon>-4.584,122.350 -4.585,122.352 -4.590,122.347 -4.584,122.350</polygon>
+      <polygon>-4.626,122.321 -4.622,122.314 -4.613,122.315 -4.612,122.331 -4.626,122.321</polygon>
+      <polygon>-4.625,122.334 -4.622,122.331 -4.615,122.339 -4.625,122.334</polygon>
+      <polygon>-4.634,122.337 -4.635,122.332 -4.640,122.334 -4.646,122.328 -4.651,122.328 -4.658,122.316 -4.645,122.316 -4.622,122.344 -4.622,122.349 -4.626,122.349 -4.634,122.337</polygon>
+      <polygon>-4.636,122.352 -4.640,122.358 -4.649,122.356 -4.655,122.349 -4.656,122.341 -4.637,122.345 -4.636,122.352</polygon>
+      <polygon>-4.659,122.305 -4.653,122.303 -4.645,122.308 -4.654,122.309 -4.659,122.305</polygon>
+      <polygon>-4.678,122.430 -4.674,122.427 -4.670,122.435 -4.678,122.430</polygon>
+      <polygon>-4.678,122.438 -4.686,122.439 -4.689,122.429 -4.685,122.426 -4.681,122.429 -4.678,122.438</polygon>
+      <polygon>-4.694,122.328 -4.688,122.328 -4.683,122.335 -4.694,122.328</polygon>
+      <polygon>-4.693,122.412 -4.687,122.409 -4.685,122.417 -4.693,122.412</polygon>
+      <polygon>-4.716,122.303 -4.713,122.296 -4.704,122.292 -4.694,122.296 -4.685,122.308 -4.688,122.316 -4.692,122.318 -4.716,122.303</polygon>
+      <polygon>-4.707,122.416 -4.708,122.407 -4.704,122.408 -4.692,122.422 -4.695,122.426 -4.707,122.416</polygon>
+      <polygon>-4.702,122.384 -4.702,122.380 -4.697,122.381 -4.696,122.390 -4.701,122.388 -4.702,122.384</polygon>
+      <polygon>-4.715,122.402 -4.720,122.398 -4.714,122.397 -4.715,122.402</polygon>
+      <polygon>-4.730,122.358 -4.740,122.356 -4.739,122.350 -4.730,122.349 -4.730,122.358</polygon>
+      <polygon>-4.746,122.398 -4.757,122.400 -4.764,122.381 -4.763,122.362 -4.756,122.363 -4.756,122.368 -4.754,122.366 -4.741,122.374 -4.746,122.382 -4.746,122.398</polygon>
+    </area>
+  </info>
+</alert>
