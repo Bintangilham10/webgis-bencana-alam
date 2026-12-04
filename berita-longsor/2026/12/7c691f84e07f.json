@@ -1,0 +1,23 @@
+{
+  "guid": "CBMi6wFBVV95cUxNM0lDd19FaHlUV0tDVDQxdU9zSkhNbmRkbHZlZkN4ZDExZy14NkZabERtckc3Mjk2djQ1bGxESjFtd1VBUWhIeUxsYWpKMjJWMlRISVRyNTVuckdxU1hNdEpTQkdKMFR1ZHYwV3hwbjhWYzNSTE45a1ltcnFSU29LRkZ5bzJTZFpRMDhqMDFhS0x4am1vUE5CWU05dkhZRnpCMENkRkcza2E1bml0bUU1QlNaZXh2YkdJRmNpOWVLakZPUEVrT01rTEZwbFd6RTltMmZFdHJQamRnZXVCck92YTdtdmdSVWJKUzBB",
+  "title": "BANJIR DAN TANAH LONGSOR TERJADI DI ACEH TENGAH, JALAN NASIONAL TAKENGON–BLANGKEJEREN SEMPAT LUMPUH TOTAL - BADAN PENANGGULANGAN BENCANA ACEH",
+  "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNM0lDd19FaHlUV0tDVDQxdU9zSkhNbmRkbHZlZkN4ZDExZy14NkZabERtckc3Mjk2djQ1bGxESjFtd1VBUWhIeUxsYWpKMjJWMlRISVRyNTVuckdxU1hNdEpTQkdKMFR1ZHYwV3hwbjhWYzNSTE45a1ltcnFSU29LRkZ5bzJTZFpRMDhqMDFhS0x4am1vUE5CWU05dkhZRnpCMENkRkcza2E1bml0bUU1QlNaZXh2YkdJRmNpOWVLakZPUEVrT01rTEZwbFd6RTltMmZFdHJQamRnZXVCck92YTdtdmdSVWJKUzBB?oc=5",
+  "source": "BADAN PENANGGULANGAN BENCANA ACEH",
+  "source_url": "https://bpba.acehprov.go.id",
+  "published_at": "2026-12-04T02:34:39.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-04T04:00:45.112Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
