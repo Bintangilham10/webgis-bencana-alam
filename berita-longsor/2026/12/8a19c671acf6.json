@@ -1,0 +1,26 @@
+{
+  "guid": "CBMixAFBVV95cUxQYlk5VUM2T3ptTTNvdnBGV2FTeDA3cTBnN2RJeUtSZnBHZVRCS1J5VE1xWlV1RGg2NVZpRW1NR1RUX2cxc0RldjhqLXNLY1RQUzVpQmc5ellQMXFRbmtlTFMtM0RyUEp0a1d4MVNZVVpWZlpqYnBaZTBEbmxCcTdfZHZEVmRUN1dxSEpZZ1RfUEZfamV1ZUliNmNtNUxFMHFia0VISTk0Qm9vZy1PdS1DWDBleXJDSG5ZUkxNYjFLT0JCdGt5",
+  "title": "Longsor dan Banjir Bandang Berpotensi Terjadi di Sejumlah Wilayah Bandung - Pikiran Rakyat Koran",
+  "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQYlk5VUM2T3ptTTNvdnBGV2FTeDA3cTBnN2RJeUtSZnBHZVRCS1J5VE1xWlV1RGg2NVZpRW1NR1RUX2cxc0RldjhqLXNLY1RQUzVpQmc5ellQMXFRbmtlTFMtM0RyUEp0a1d4MVNZVVpWZlpqYnBaZTBEbmxCcTdfZHZEVmRUN1dxSEpZZ1RfUEZfamV1ZUliNmNtNUxFMHFia0VISTk0Qm9vZy1PdS1DWDBleXJDSG5ZUkxNYjFLT0JCdGt5?oc=5",
+  "source": "Pikiran Rakyat Koran",
+  "source_url": "https://koran.pikiran-rakyat.com",
+  "published_at": "2026-12-04T22:00:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-04T23:00:59.710Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
