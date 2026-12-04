@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi3gFBVV95cUxOU1pRS2pyZGlTeVhacEtqeW5NOEpOSHFSMkZsMTZDTW4xQjNjMGxvbklGb19IT2NheVV4eHh0OG00d1plcXBVQmROd3pfbTNtNHN0SDRDYXppYzhCNUM2YVM5YnFSLWhmalVrMEVEcWgyV1dBQmFmSzFCZEctNlhKS3ZjRl9DSmtVYl9hZ3ZOVFJRR3pmSGxJV0dObk5FeG5UNFczV3lmVlBLWlplZ3ZuZGgzYWd3c2RSSkEyUUMta2dvaTFHT1kxQ3RpUHdmNmVNNUpTWGhWam5IdTJHRnc",
+  "title": "Bantu Korban Longsor Tasikmalaya, KDM Tegaskan Perusak Hutan Harus Bertanggung Jawab - Berita KBB",
+  "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOU1pRS2pyZGlTeVhacEtqeW5NOEpOSHFSMkZsMTZDTW4xQjNjMGxvbklGb19IT2NheVV4eHh0OG00d1plcXBVQmROd3pfbTNtNHN0SDRDYXppYzhCNUM2YVM5YnFSLWhmalVrMEVEcWgyV1dBQmFmSzFCZEctNlhKS3ZjRl9DSmtVYl9hZ3ZOVFJRR3pmSGxJV0dObk5FeG5UNFczV3lmVlBLWlplZ3ZuZGgzYWd3c2RSSkEyUUMta2dvaTFHT1kxQ3RpUHdmNmVNNUpTWGhWam5IdTJHRnc?oc=5",
+  "source": "Berita KBB",
+  "source_url": "https://beritakbb.pikiran-rakyat.com",
+  "published_at": "2026-12-04T15:34:20.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-04T20:00:47.109Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.06",
+      "nama": "Kabupaten Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.78",
+      "nama": "Kota Tasikmalaya",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
