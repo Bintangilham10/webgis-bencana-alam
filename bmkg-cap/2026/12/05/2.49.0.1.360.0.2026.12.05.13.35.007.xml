@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.05.12.35.007</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-05T18:50:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-05T19:20:00+07:00</effective>
+    <expires>2026-12-05T22:20:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 05 December 2026, 19:20 WIB di sebagian wilayah Jawa Timur, khususnya di KARTOHARJO, PAKAL, PONCOKUSUMO, RUNGKUT, SUKOLILO.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 05 December 2026, 22:20 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/05/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-7.951,112.915 -7.956,112.935 -7.960,112.929 -7.967,112.928 -7.979,112.935 -7.983,112.942 -8.000,112.933 -7.998,112.927 -8.020,112.933 -8.032,112.922 -8.042,112.909 -8.062,112.900 -8.080,112.905 -8.086,112.922 -8.108,112.922 -8.112,112.873 -8.108,112.866 -8.096,112.833 -8.099,112.821 -8.117,112.785 -8.116,112.779 -8.107,112.767 -8.106,112.759 -8.093,112.751 -8.074,112.730 -8.060,112.728 -8.061,112.721 -8.051,112.718 -8.040,112.704 -8.033,112.708 -8.029,112.721 -8.021,112.730 -8.029,112.739 -8.031,112.749 -8.021,112.757 -8.029,112.780 -8.023,112.829 -8.010,112.840 -8.000,112.839 -7.986,112.845 -7.976,112.857 -7.946,112.874 -7.951,112.884 -7.948,112.896 -7.954,112.911 -7.951,112.915</polygon>
+      <polygon>-7.511,111.468 -7.516,111.479 -7.514,111.502 -7.526,111.511 -7.537,111.510 -7.554,111.504 -7.551,111.477 -7.538,111.469 -7.529,111.468 -7.530,111.457 -7.539,111.453 -7.536,111.443 -7.531,111.441 -7.536,111.435 -7.538,111.427 -7.531,111.424 -7.518,111.443 -7.516,111.457 -7.510,111.462 -7.511,111.468</polygon>
+      <polygon>-7.304,112.846 -7.317,112.843 -7.333,112.827 -7.330,112.758 -7.309,112.771 -7.308,112.800 -7.305,112.807 -7.299,112.810 -7.309,112.836 -7.304,112.846</polygon>
+      <polygon>-7.304,112.846 -7.309,112.836 -7.299,112.810 -7.305,112.807 -7.308,112.800 -7.309,112.771 -7.306,112.762 -7.289,112.763 -7.282,112.773 -7.280,112.784 -7.277,112.784 -7.274,112.799 -7.284,112.801 -7.285,112.804 -7.272,112.818 -7.269,112.828 -7.280,112.841 -7.304,112.846</polygon>
+      <polygon>-7.209,112.613 -7.203,112.626 -7.223,112.627 -7.224,112.636 -7.261,112.632 -7.258,112.618 -7.249,112.615 -7.249,112.607 -7.244,112.604 -7.233,112.605 -7.224,112.593 -7.218,112.595 -7.221,112.598 -7.218,112.600 -7.202,112.593 -7.209,112.613</polygon>
+    </area>
+  </info>
+</alert>
