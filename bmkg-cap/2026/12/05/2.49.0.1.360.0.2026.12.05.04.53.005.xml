@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.05.04.53.005</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-05T12:05:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-05T12:35:00+08:00</effective>
+    <expires>2026-12-05T15:35:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Nusa Tenggara Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 05 December 2026, 12:35 WITA di sebagian wilayah Nusa Tenggara Timur, khususnya di MAPITARA, NANAET DUABESI, TALIBURA, WAIBLAMA, WAIGETE.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 05 December 2026, 15:35 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CNT/2026/12/05/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Nusa Tenggara Timur</areaDesc>
+      <polygon>-9.235,124.982 -9.250,124.985 -9.269,124.997 -9.291,124.995 -9.303,125.014 -9.302,125.008 -9.321,125.001 -9.331,124.988 -9.338,124.991 -9.330,124.966 -9.313,124.946 -9.317,124.933 -9.308,124.918 -9.296,124.924 -9.286,124.923 -9.279,124.936 -9.261,124.927 -9.250,124.956 -9.228,124.972 -9.235,124.982</polygon>
+      <polygon>-8.383,122.682 -8.406,122.683 -8.413,122.677 -8.422,122.684 -8.441,122.684 -8.461,122.675 -8.485,122.687 -8.520,122.665 -8.541,122.664 -8.571,122.655 -8.560,122.634 -8.536,122.610 -8.520,122.601 -8.515,122.593 -8.542,122.587 -8.551,122.534 -8.575,122.522 -8.562,122.504 -8.549,122.516 -8.537,122.514 -8.530,122.517 -8.515,122.494 -8.495,122.479 -8.477,122.489 -8.470,122.504 -8.464,122.548 -8.431,122.570 -8.428,122.586 -8.423,122.592 -8.411,122.590 -8.393,122.597 -8.392,122.604 -8.398,122.608 -8.396,122.615 -8.384,122.621 -8.382,122.631 -8.390,122.656 -8.383,122.682</polygon>
+      <polygon>-8.575,122.522 -8.603,122.544 -8.625,122.568 -8.657,122.593 -8.665,122.578 -8.666,122.557 -8.690,122.545 -8.673,122.527 -8.672,122.519 -8.657,122.494 -8.679,122.455 -8.675,122.420 -8.682,122.409 -8.682,122.396 -8.692,122.382 -8.684,122.369 -8.682,122.362 -8.688,122.344 -8.688,122.326 -8.671,122.315 -8.660,122.316 -8.650,122.318 -8.636,122.309 -8.632,122.319 -8.618,122.330 -8.617,122.353 -8.611,122.364 -8.610,122.414 -8.603,122.451 -8.603,122.462 -8.609,122.474 -8.562,122.504 -8.575,122.522</polygon>
+      <polygon>-8.571,122.655 -8.628,122.648 -8.637,122.654 -8.640,122.630 -8.654,122.620 -8.649,122.605 -8.657,122.593 -8.625,122.568 -8.603,122.544 -8.575,122.522 -8.551,122.534 -8.542,122.587 -8.515,122.593 -8.520,122.601 -8.536,122.610 -8.560,122.634 -8.571,122.655</polygon>
+      <polygon>-8.690,122.545 -8.702,122.537 -8.717,122.510 -8.723,122.477 -8.730,122.470 -8.736,122.455 -8.734,122.433 -8.745,122.411 -8.720,122.417 -8.682,122.409 -8.675,122.420 -8.679,122.455 -8.657,122.494 -8.672,122.519 -8.673,122.527 -8.690,122.545</polygon>
+    </area>
+  </info>
+</alert>

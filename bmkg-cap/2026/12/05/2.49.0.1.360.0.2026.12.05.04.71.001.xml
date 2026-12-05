@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.05.04.71.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-05T12:07:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-05T12:10:00+08:00</effective>
+    <expires>2026-12-05T14:15:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sulawesi Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 05 December 2026, 12:10 WITA di sebagian wilayah Sulawesi Utara, khususnya di TABUKAN SELATAN TENGAH.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 05 December 2026, 14:15 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSR/2026/12/05/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sulawesi Utara</areaDesc>
+      <polygon>3.415,125.664 3.439,125.659 3.462,125.660 3.458,125.637 3.467,125.638 3.484,125.636 3.490,125.656 3.484,125.660 3.489,125.662 3.495,125.657 3.498,125.643 3.503,125.656 3.503,125.667 3.495,125.671 3.472,125.664 3.429,125.676 3.415,125.664</polygon>
+      <polygon>3.483,125.735 3.480,125.736 3.477,125.729 3.481,125.728 3.483,125.735</polygon>
+      <polygon>3.475,125.711 3.462,125.709 3.452,125.703 3.464,125.692 3.474,125.705 3.475,125.711</polygon>
+    </area>
+  </info>
+</alert>
