@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-05T13:00:47.117Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        98.6112897589,
+        2.9385616334
+      ]
+    },
+    "properties": {
+      "pkey": "400150",
+      "created_at": "2026-12-05T12:57:16.845Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "d4623614-7f9b-4667-9e4e-f1eb81bee8c8",
+      "image_url": "https://images.petabencana.id/d4623614-7f9b-4667-9e4e-f1eb81bee8c8.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 61
+      },
+      "tags": {
+        "city": "SIMALUNGUN",
+        "district_id": null,
+        "region_code": "1208",
+        "local_area_id": null,
+        "instance_region_code": "ID-SU"
+      },
+      "title": null,
+      "text": "Hujan yang mengguyur kawasan Saribu Dolok, Kecamatan Silimakuta, Kabupaten Simalungun, Sumatera Utara, pada Sabtu (5/12/2026) memicu banjir ",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}

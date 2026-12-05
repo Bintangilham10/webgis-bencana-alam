@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.05.12.18.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-05T18:30:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-05T19:00:00+07:00</effective>
+    <expires>2026-12-05T21:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Lampung</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 05 December 2026, 19:00 WIB di sebagian wilayah Lampung, khususnya di NEGARA BATIN.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 05 December 2026, 21:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CLG/2026/12/05/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Lampung</areaDesc>
+      <polygon>-4.193,104.929 -4.212,104.933 -4.230,104.942 -4.253,104.972 -4.257,104.988 -4.271,104.995 -4.288,104.998 -4.289,104.994 -4.294,104.994 -4.312,104.998 -4.310,104.990 -4.331,104.990 -4.368,104.996 -4.377,104.994 -4.385,104.992 -4.380,104.955 -4.384,104.929 -4.374,104.906 -4.403,104.907 -4.403,104.882 -4.408,104.878 -4.436,104.881 -4.450,104.801 -4.448,104.793 -4.415,104.792 -4.399,104.800 -4.377,104.797 -4.370,104.802 -4.373,104.820 -4.359,104.819 -4.351,104.834 -4.340,104.840 -4.303,104.832 -4.295,104.799 -4.290,104.794 -4.272,104.784 -4.259,104.785 -4.264,104.793 -4.250,104.801 -4.244,104.815 -4.238,104.837 -4.241,104.855 -4.231,104.866 -4.234,104.873 -4.217,104.878 -4.216,104.892 -4.210,104.895 -4.199,104.912 -4.193,104.929</polygon>
+    </area>
+  </info>
+</alert>
