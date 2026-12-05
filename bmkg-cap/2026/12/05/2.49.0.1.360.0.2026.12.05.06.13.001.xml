@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.05.05.13.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-05T12:10:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-05T12:20:00+07:00</effective>
+    <expires>2026-12-05T14:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sumatera Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 05 December 2026, 12:20 WIB di sebagian wilayah Sumatera Barat, khususnya di IV KOTO AUR MALINTANG, LUBUK BASUNG, PAGAI UTARA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 05 December 2026, 14:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSB/2026/12/05/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sumatera Barat</areaDesc>
+      <polygon>-0.383,100.156 -0.404,100.104 -0.399,100.080 -0.405,100.050 -0.415,100.031 -0.415,100.023 -0.401,99.996 -0.398,100.000 -0.392,100.000 -0.371,99.986 -0.366,99.986 -0.358,100.001 -0.364,100.046 -0.361,100.049 -0.356,100.048 -0.349,100.057 -0.329,100.067 -0.325,100.087 -0.332,100.101 -0.330,100.118 -0.317,100.129 -0.320,100.136 -0.357,100.156 -0.383,100.156</polygon>
+      <polygon>-0.253,100.130 -0.273,100.128 -0.290,100.123 -0.308,100.107 -0.332,100.101 -0.325,100.087 -0.329,100.067 -0.349,100.057 -0.356,100.048 -0.361,100.049 -0.364,100.046 -0.358,100.001 -0.366,99.986 -0.364,99.980 -0.372,99.959 -0.356,99.967 -0.358,99.954 -0.355,99.950 -0.329,99.947 -0.309,99.938 -0.258,99.897 -0.232,99.917 -0.222,99.917 -0.223,99.926 -0.214,99.939 -0.218,99.953 -0.236,99.971 -0.247,99.990 -0.254,100.013 -0.259,100.046 -0.253,100.055 -0.252,100.085 -0.249,100.091 -0.253,100.130</polygon>
+      <polygon>-2.617,100.120 -2.664,100.106 -2.703,100.107 -2.708,100.105 -2.714,100.089 -2.705,100.050 -2.716,100.029 -2.728,100.024 -2.764,100.042 -2.800,100.092 -2.836,100.121 -2.838,100.103 -2.832,100.091 -2.835,100.081 -2.843,100.080 -2.842,100.076 -2.821,100.060 -2.815,100.048 -2.823,100.039 -2.850,100.041 -2.851,100.019 -2.832,99.996 -2.827,99.999 -2.830,100.005 -2.829,100.013 -2.814,100.016 -2.791,99.991 -2.785,99.990 -2.781,99.994 -2.777,99.994 -2.774,99.986 -2.785,99.981 -2.787,99.974 -2.767,99.984 -2.770,99.994 -2.762,99.991 -2.751,99.995 -2.744,100.002 -2.741,100.012 -2.697,99.999 -2.691,100.011 -2.674,100.010 -2.658,99.994 -2.639,99.989 -2.630,99.975 -2.623,99.978 -2.625,99.982 -2.622,99.987 -2.608,99.988 -2.596,99.981 -2.581,99.964 -2.571,99.959 -2.567,99.974 -2.514,99.972 -2.508,99.975 -2.503,99.998 -2.523,100.023 -2.569,100.059 -2.580,100.072 -2.592,100.099 -2.617,100.120</polygon>
+      <polygon>-2.747,99.984 -2.753,99.987 -2.757,99.981 -2.746,99.980 -2.747,99.984</polygon>
+    </area>
+  </info>
+</alert>
