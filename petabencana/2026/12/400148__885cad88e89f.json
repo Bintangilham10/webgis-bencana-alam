@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-05T12:45:32.592Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.1518029992,
+        -6.1169204152
+      ]
+    },
+    "properties": {
+      "pkey": "400148",
+      "created_at": "2026-12-05T12:40:22.136Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "c7a9c90a-bfc7-49df-b163-37574c697f19",
+      "image_url": "https://images.petabencana.id/c7a9c90a-bfc7-49df-b163-37574c697f19.jpg",
+      "disaster_type": "wind",
+      "is_training": false,
+      "report_data": {
+        "report_type": "wind",
+        "impact": 1
+      },
+      "tags": {
+        "city": "KOTA SERANG",
+        "district_id": null,
+        "region_code": "3673",
+        "local_area_id": null,
+        "instance_region_code": "ID-BT"
+      },
+      "title": null,
+      "text": "Hujan deras angin kencang melanda Kota Serang pada Sabtu (5/12/2026) pukul 15.30–15.50, memicu pohon tumbang, kabel listrik menjuntai",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
