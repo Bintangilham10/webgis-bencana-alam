@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.05.07.31.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-05T13:45:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-05T13:55:00+07:00</effective>
+    <expires>2026-12-05T15:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jakarta</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 05 December 2026, 13:55 WIB di sebagian wilayah Jakarta, khususnya di CAKUNG, DUREN SAWIT, MAKASAR, PULOGADUNG.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 05 December 2026, 15:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJK/2026/12/05/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jakarta</areaDesc>
+      <polygon>-6.182,106.910 -6.187,106.906 -6.214,106.900 -6.213,106.896 -6.215,106.874 -6.192,106.875 -6.166,106.879 -6.182,106.910</polygon>
+      <polygon>-6.155,106.972 -6.172,106.972 -6.207,106.966 -6.218,106.958 -6.219,106.951 -6.214,106.900 -6.187,106.906 -6.182,106.910 -6.183,106.921 -6.162,106.922 -6.151,106.940 -6.155,106.944 -6.163,106.944 -6.155,106.972</polygon>
+      <polygon>-6.214,106.900 -6.219,106.951 -6.237,106.944 -6.250,106.944 -6.253,106.941 -6.254,106.928 -6.254,106.922 -6.251,106.921 -6.240,106.892 -6.213,106.896 -6.214,106.900</polygon>
+      <polygon>-6.240,106.892 -6.251,106.921 -6.262,106.904 -6.284,106.909 -6.290,106.891 -6.300,106.893 -6.302,106.883 -6.274,106.873 -6.257,106.873 -6.247,106.877 -6.240,106.878 -6.240,106.892</polygon>
+    </area>
+  </info>
+</alert>
