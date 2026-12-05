@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.05.06.31.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-05T13:03:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-05T13:13:00+07:00</effective>
+    <expires>2026-12-05T15:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jakarta</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 05 December 2026, 13:13 WIB di sebagian wilayah Jakarta, khususnya di JONGGOL, MEGAMENDUNG, SUKAMAKMUR.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 05 December 2026, 15:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJK/2026/12/05/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jakarta</areaDesc>
+      <polygon>-6.459,107.126 -6.467,107.123 -6.466,107.132 -6.480,107.127 -6.484,107.104 -6.508,107.111 -6.530,107.096 -6.519,107.088 -6.522,107.076 -6.519,107.069 -6.508,107.070 -6.507,107.064 -6.519,107.055 -6.525,107.041 -6.557,107.026 -6.561,107.027 -6.570,107.043 -6.583,107.038 -6.583,107.031 -6.581,107.021 -6.560,107.006 -6.549,106.986 -6.537,106.987 -6.534,106.992 -6.522,106.995 -6.525,106.978 -6.517,106.981 -6.502,107.002 -6.460,106.999 -6.445,107.014 -6.445,107.024 -6.437,107.049 -6.430,107.056 -6.443,107.080 -6.447,107.081 -6.454,107.101 -6.462,107.108 -6.459,107.126</polygon>
+      <polygon>-6.530,107.096 -6.535,107.086 -6.539,107.087 -6.566,107.079 -6.597,107.061 -6.613,107.077 -6.630,107.070 -6.646,107.088 -6.664,107.077 -6.662,107.064 -6.657,107.045 -6.667,107.014 -6.668,106.991 -6.650,106.983 -6.642,106.976 -6.617,106.976 -6.610,106.965 -6.590,106.954 -6.581,106.940 -6.561,106.941 -6.559,106.938 -6.541,106.932 -6.532,106.935 -6.534,106.973 -6.525,106.978 -6.522,106.995 -6.534,106.992 -6.537,106.987 -6.549,106.986 -6.560,107.006 -6.581,107.021 -6.583,107.031 -6.583,107.038 -6.570,107.043 -6.561,107.027 -6.557,107.026 -6.525,107.041 -6.519,107.055 -6.507,107.064 -6.508,107.070 -6.519,107.069 -6.522,107.076 -6.519,107.088 -6.530,107.096</polygon>
+      <polygon>-6.642,106.976 -6.650,106.983 -6.668,106.991 -6.672,106.957 -6.658,106.939 -6.641,106.942 -6.646,106.935 -6.643,106.921 -6.653,106.906 -6.659,106.887 -6.665,106.901 -6.672,106.905 -6.675,106.912 -6.706,106.932 -6.727,106.939 -6.711,106.908 -6.700,106.900 -6.673,106.863 -6.663,106.857 -6.674,106.867 -6.676,106.874 -6.657,106.859 -6.654,106.867 -6.650,106.867 -6.647,106.856 -6.642,106.853 -6.641,106.858 -6.634,106.861 -6.639,106.903 -6.633,106.915 -6.629,106.943 -6.635,106.951 -6.634,106.968 -6.642,106.976</polygon>
+    </area>
+  </info>
+</alert>
