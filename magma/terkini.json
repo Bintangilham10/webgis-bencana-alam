@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-29T18:00:43.896Z",
-  "hash": "260e8765705a",
+  "updated_at": "2026-12-05T03:15:37.530Z",
+  "hash": "b0911968a390",
   "volcanoes": [
     {
       "name": "Merapi",
@@ -104,11 +104,6 @@
     },
     {
       "name": "Rinjani",
-      "region": "Nusa Tenggara Barat",
-      "level": 2
-    },
-    {
-      "name": "Sangeangapi",
       "region": "Nusa Tenggara Barat",
       "level": 2
     },
@@ -300,6 +295,11 @@
     {
       "name": "Salak",
       "region": "Jawa Barat",
+      "level": 1
+    },
+    {
+      "name": "Sangeangapi",
+      "region": "Nusa Tenggara Barat",
       "level": 1
     },
     {
