@@ -1,0 +1,51 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-05T10:30:38.980Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        116.8470390962,
+        -8.7435105457
+      ]
+    },
+    "properties": {
+      "pkey": "400147",
+      "created_at": "2026-12-05T10:22:54.908Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "b10e718b-3355-4e01-8af8-efb5ee023693",
+      "image_url": "https://images.petabencana.id/b10e718b-3355-4e01-8af8-efb5ee023693.jpg",
+      "disaster_type": "fire",
+      "is_training": false,
+      "report_data": {
+        "report_type": "fire",
+        "fireDistance": 96.16415763013057,
+        "fireLocation": {
+          "lng": 116.84703909615479,
+          "lat": -8.743510545706513
+        },
+        "personLocation": {
+          "lat": "-8.7433939",
+          "lng": "116.8480637"
+        },
+        "fireRadius": {
+          "lng": 116.84616469601008,
+          "lat": -8.743478733244174
+        }
+      },
+      "tags": {
+        "city": "SUMBAWA BARAT",
+        "district_id": null,
+        "region_code": "5207",
+        "local_area_id": null,
+        "instance_region_code": "ID-NB"
+      },
+      "title": null,
+      "text": "Kebakaran rumah dilaporkan terjadi di Kelurahan Bugis, Kecamatan Taliwang, Kabupaten Sumbawa Barat, Nusa Tenggara Barat, pada Sabtu pagi (5/",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
