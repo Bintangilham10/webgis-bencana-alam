@@ -1,0 +1,28 @@
+{
+  "guid": "CBMirgFBVV95cUxQTkJ0VmJzWHhlY01pT2Rka1NBaVY0NGxtNzRFR2ZDUUtjd0N1Y3JmVmNPZnc4R1NjQk5JLUVIUjQtNE1kY0o2Sk5EQ1RmbkdCTEp6YXhkLUhSeF9UWk9vWEVtbUliWFJwX1VhTzMyM0p0c3RablZ3QWZHSTlnWEhtVmd3Z05jR1phTUdaTWVBY0dGaXkwTnBxa3c0TFI5M3Vldi1IUHdjOHMtVWdkTnc",
+  "title": "Longsor Timbun Jalan Nasional Gayo Lues-Aceh Tenggara, 20 Rumah Terdampak - Seputar Sumut",
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQTkJ0VmJzWHhlY01pT2Rka1NBaVY0NGxtNzRFR2ZDUUtjd0N1Y3JmVmNPZnc4R1NjQk5JLUVIUjQtNE1kY0o2Sk5EQ1RmbkdCTEp6YXhkLUhSeF9UWk9vWEVtbUliWFJwX1VhTzMyM0p0c3RablZ3QWZHSTlnWEhtVmd3Z05jR1phTUdaTWVBY0dGaXkwTnBxa3c0TFI5M3Vldi1IUHdjOHMtVWdkTnc?oc=5",
+  "source": "Seputar Sumut",
+  "source_url": "https://www.seputarsumut.com",
+  "published_at": "2026-12-05T08:18:04.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-05T08:30:37.671Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.02",
+      "nama": "Kabupaten Aceh Tenggara",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.13",
+      "nama": "Kabupaten Gayo Lues",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
