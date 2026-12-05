@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.05.21.81.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-06T04:45:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-06T04:58:00+09:00</effective>
+    <expires>2026-12-06T07:00:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Maluku</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 06 December 2026, 04:58 WIT di sebagian wilayah Maluku, khususnya di BAGUALA, LEIHITU, LEITIMUR SELATAN, NUSANIWE, SALAHUTU, SIRIMAU.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 06 December 2026, 07:00 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CML/2026/12/06/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Maluku</areaDesc>
+      <polygon>-3.618,128.273 -3.568,128.251 -3.565,128.257 -3.512,128.234 -3.495,128.258 -3.490,128.289 -3.504,128.312 -3.502,128.340 -3.522,128.353 -3.539,128.348 -3.558,128.326 -3.568,128.323 -3.587,128.330 -3.591,128.344 -3.599,128.355 -3.610,128.357 -3.634,128.354 -3.636,128.347 -3.633,128.315 -3.625,128.303 -3.618,128.273</polygon>
+      <polygon>-3.568,128.251 -3.606,128.192 -3.612,128.182 -3.640,128.069 -3.650,128.046 -3.667,128.039 -3.654,128.025 -3.708,127.986 -3.702,127.981 -3.699,127.970 -3.706,127.933 -3.703,127.925 -3.692,127.921 -3.681,127.928 -3.672,127.945 -3.642,127.968 -3.629,127.991 -3.592,128.032 -3.590,128.076 -3.582,128.092 -3.587,128.100 -3.586,128.135 -3.591,128.138 -3.587,128.171 -3.581,128.180 -3.573,128.179 -3.563,128.183 -3.512,128.234 -3.565,128.257 -3.568,128.251</polygon>
+      <polygon>-3.531,127.951 -3.544,127.936 -3.564,127.933 -3.569,127.922 -3.544,127.921 -3.534,127.911 -3.520,127.906 -3.504,127.929 -3.531,127.951</polygon>
+      <polygon>-3.649,127.911 -3.655,127.908 -3.654,127.903 -3.649,127.911</polygon>
+      <polygon>-3.679,127.912 -3.679,127.915 -3.685,127.914 -3.679,127.912</polygon>
+      <polygon>-3.696,128.175 -3.725,128.202 -3.733,128.208 -3.747,128.207 -3.752,128.197 -3.744,128.183 -3.750,128.160 -3.752,128.156 -3.772,128.150 -3.780,128.120 -3.794,128.095 -3.793,128.090 -3.772,128.105 -3.756,128.129 -3.745,128.130 -3.708,128.154 -3.696,128.175</polygon>
+      <polygon>-3.664,128.203 -3.670,128.209 -3.671,128.228 -3.686,128.238 -3.680,128.248 -3.668,128.255 -3.686,128.253 -3.714,128.244 -3.722,128.219 -3.719,128.218 -3.717,128.207 -3.724,128.207 -3.725,128.202 -3.696,128.175 -3.664,128.200 -3.664,128.203</polygon>
+      <polygon>-3.618,128.273 -3.619,128.261 -3.629,128.257 -3.643,128.272 -3.659,128.257 -3.668,128.255 -3.680,128.248 -3.686,128.238 -3.671,128.228 -3.670,128.209 -3.664,128.203 -3.655,128.216 -3.651,128.230 -3.636,128.246 -3.630,128.231 -3.635,128.224 -3.633,128.213 -3.606,128.192 -3.568,128.251 -3.618,128.273</polygon>
+      <polygon>-3.747,128.207 -3.733,128.208 -3.725,128.202 -3.724,128.207 -3.717,128.207 -3.719,128.218 -3.722,128.219 -3.714,128.244 -3.686,128.253 -3.668,128.255 -3.659,128.257 -3.643,128.272 -3.651,128.284 -3.667,128.297 -3.682,128.301 -3.695,128.300 -3.704,128.271 -3.731,128.262 -3.748,128.228 -3.747,128.207</polygon>
+    </area>
+  </info>
+</alert>
