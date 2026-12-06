@@ -278,6 +278,13 @@ RQ-L2 and RQ-L3 follow the same rule in [`research/PROTOKOL_LONGSOR.md`](researc
 The inventory merges two PVMBG sources and removes duplicates (≤ 2 km and ≤ 3 days apart). The public MAGMA feed stopped after April 2023, and the field-report portal has almost nothing for 2025. That gap is why the recorder now archives landslide news and new field reports as they appear.
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="research/results/peta_longsor_en_gelap.png">
+  <img src="research/results/peta_longsor_en.png" alt="Three maps of Indonesia. Top: the 1,345 landslides of February 2017 to 2021 used to build the model, densest in Java and along the west coast of Sumatra. Middle: the 294 landslides of 2022 to 2025 used to test it. Bottom: the 109 news-reported episodes of October and November 2026 used to check the recorded forecasts, one dot per regency sized by its number of episodes, in 64 regencies.">
+</picture>
+
+The maps show where the landslides of the three analyses are. Most are in Java, with further clusters along the west coast of Sumatra and in South Sulawesi. The 2026 episodes come from news headlines, so they are placed at the regency and not at the slope.
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/chart-forecast-layers-dark.svg">
   <img src="docs/images/chart-forecast-layers-light.svg" alt="Grid of 48 months from 2022 to 2025. Six months are not published (April, September, October, November 2023; August 2024; November 2025) and December 2025 is broken.">
 </picture>
@@ -383,7 +390,7 @@ TEST_DATABASE_URL=postgres://sigap:sigap@localhost:5433/sigap_test npm test
 
 In PowerShell: `$env:TEST_DATABASE_URL="postgres://sigap:sigap@localhost:5433/sigap_test"; npm test`
 
-Current counts: 222 server tests (with the integration database), 70 recorder tests, 262 research tests, and 24 tests of the latency recorder (`npm run test:skrip` in `e2e/`). One research test reproduces the worked example of the EDuMaP paper, and the landslide trigger model is tested end to end on made-up data whose coefficients are known.
+Current counts: 222 server tests (with the integration database), 70 recorder tests, 268 research tests, and 24 tests of the latency recorder (`npm run test:skrip` in `e2e/`). One research test reproduces the worked example of the EDuMaP paper, and the landslide trigger model is tested end to end on made-up data whose coefficients are known.
 
 End-to-end tests in [`e2e/`](e2e) run the test plan from the course proposal (scenarios P1–P8 and L1–L6) against a running app with Playwright, in Chrome, Edge, Firefox, WebKit, and two 390 px phone profiles, plus scripts for data accuracy against BMKG, MAGMA, and InaRISK and for performance (API timings and Lighthouse). Results and the defects they found are in [`docs/pengujian/README.md`](docs/pengujian/README.md) (in Indonesian).
 
