@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.06.05.11.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-06T11:30:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-06T11:40:00+07:00</effective>
+    <expires>2026-12-06T14:17:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Aceh</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 06 December 2026, 11:40 WIB di sebagian wilayah Aceh, khususnya di KOTA BAHARU, TRUMON.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 06 December 2026, 14:17 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CAH/2026/12/06/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Aceh</areaDesc>
+      <polygon>2.815,97.717 2.785,97.745 2.787,97.766 2.669,97.817 2.653,97.814 2.637,97.825 2.597,97.812 2.547,97.795 2.509,97.792 2.500,97.791 2.449,97.754 2.419,97.727 2.408,97.708 2.395,97.665 2.402,97.661 2.473,97.655 2.589,97.654 2.678,97.648 2.829,97.615 2.879,97.592 2.881,97.592 2.879,97.654 2.847,97.678 2.833,97.701 2.815,97.717</polygon>
+      <polygon>2.548,97.879 2.532,97.883 2.527,97.890 2.507,97.898 2.494,97.932 2.498,97.939 2.493,97.964 2.488,97.960 2.468,97.942 2.466,97.930 2.459,97.924 2.457,97.929 2.451,97.927 2.452,97.934 2.449,97.934 2.435,97.923 2.435,97.909 2.427,97.905 2.437,97.872 2.413,97.872 2.411,97.909 2.386,97.902 2.387,97.883 2.361,97.857 2.440,97.763 2.449,97.754 2.500,97.791 2.509,97.792 2.505,97.840 2.525,97.850 2.539,97.843 2.557,97.843 2.563,97.853 2.561,97.863 2.556,97.871 2.548,97.875 2.548,97.879</polygon>
+    </area>
+  </info>
+</alert>
