@@ -409,6 +409,53 @@ class UjiTest(unittest.TestCase):
         mine = part[(part['analisis'] == f'kandidat {chosen}') & (part['kontrol'] == 'sebulan')].iloc[0]
         self.assertAlmostEqual(mine['nilai'], self.keputusan['h2']['nilai'], places=12)
 
+    def test_tahap_temporal_terulang_persis_saat_spasial_ditambahkan(self):
+        """Tahap 1 (tanpa titik kontrol spasial) lalu tahap lengkap: semua angka tahap 1 harus sama."""
+        temporal = self.table[~self.table['jenis'].isin(longsor.KONTROL_RUANG)].reset_index(drop=True)
+        sets = temporal[['kasus_id', 'jenis', 'lat', 'lon', 'tanggal', 'mulai', 'selesai']]
+        with mock.patch.object(pengembangan, 'muat_fitur', return_value=temporal), \
+                mock.patch.object(longsor, 'GUDANG_IFS', Path(self.folder.name) / 'ifs.jsonl'):
+            rows, keputusan = uji.evaluasi_sumber('ifs', sets, self.model, self.inventory, self.shared, utama=True)
+        stage_one = pd.DataFrame(rows)
+        self.assertFalse(stage_one['kontrol'].str.startswith('spasial').any())
+        self.assertEqual(keputusan['h1a']['nilai'], self.keputusan['h1a']['nilai'])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'hasil.csv'
+            stage_one.to_csv(path, index=False)
+            self.assertEqual(uji.beda_dari_hasil_lama(pd.read_csv(path), self.hasil), [])
+        self.assertGreater(len(self.hasil), len(stage_one))
+
+    def test_hasil_lama_yang_berubah_atau_hilang_ketahuan(self):
+        old = self.hasil[self.hasil['bagian'].isin(['hipotesis', 'ambang'])].reset_index(drop=True)
+        changed = self.hasil.copy()
+        changed.loc[(changed['bagian'] == 'hipotesis') & (changed['analisis'] == 'H2'), 'bawah'] += 1e-6
+        self.assertEqual(len(uji.beda_dari_hasil_lama(old, changed)), 1)
+        self.assertIn('H2', uji.beda_dari_hasil_lama(old, changed)[0])
+        missing = self.hasil[~((self.hasil['bagian'] == 'ambang') & (self.hasil['skor'] == 'skor_cews'))]
+        self.assertEqual(len(uji.beda_dari_hasil_lama(old, missing)), 4)      # CEWS ≥ 1 dan ≥ 2, dua jenis rujukan
+
+    def test_model_harus_dibekukan_di_bawah_protokol_ini_atau_pendahulunya(self):
+        lock = {'commit': 'b' * 40, 'waktu': 't', 'sha256': 's'}
+
+        def muat(model, ancestor=True):
+            with mock.patch.object(longsor, 'kunci_protokol', return_value=lock), mock.patch.object(longsor, 'muat_model', return_value=model), \
+                    mock.patch.object(longsor, 'leluhur', return_value=ancestor) as leluhur:
+                result = uji.muat_model_terkunci()
+            leluhur.assert_called_with(model['protokol']['commit'], lock['commit'])
+            return result
+
+        model, got = muat(self.model)
+        self.assertEqual(got, lock)
+        self.assertEqual(model['sidik'], self.model['sidik'])
+        with self.assertRaises(SystemExit):
+            muat(self.model, ancestor=False)
+        with self.assertRaises(SystemExit):
+            muat({**self.model, 'label_teracak': True})
+        failed = json.loads(json.dumps(self.model))
+        failed['sumber']['imerg']['periksa_alur']['lulus'] = False
+        with self.assertRaises(SystemExit):
+            muat(failed)
+
     def test_tulisan_hasil(self):
         table = pd.DataFrame(self.rows + self.rows_imerg)
         meta = {'dihitung': 'sekarang', 'n_kasus': 150, 'n_harian': 135}
