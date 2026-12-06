@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.06.15.32.006</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-06T21:55:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-06T22:10:00+07:00</effective>
+    <expires>2026-12-06T23:59:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 06 December 2026, 22:10 WIB di sebagian wilayah Jawa Barat, khususnya di CIGUGUR, PARIGI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 06 December 2026, 23:59 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJB/2026/12/06/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Barat</areaDesc>
+      <polygon>-7.566,108.571 -7.575,108.547 -7.599,108.554 -7.606,108.550 -7.613,108.553 -7.617,108.564 -7.627,108.566 -7.664,108.558 -7.669,108.570 -7.686,108.572 -7.700,108.515 -7.720,108.500 -7.705,108.493 -7.694,108.479 -7.682,108.472 -7.675,108.447 -7.665,108.453 -7.643,108.447 -7.641,108.461 -7.637,108.462 -7.639,108.477 -7.632,108.498 -7.628,108.498 -7.608,108.517 -7.592,108.514 -7.582,108.525 -7.568,108.527 -7.570,108.545 -7.558,108.550 -7.566,108.571</polygon>
+      <polygon>-7.637,108.462 -7.641,108.461 -7.643,108.447 -7.665,108.453 -7.675,108.447 -7.689,108.434 -7.681,108.413 -7.682,108.395 -7.667,108.379 -7.676,108.368 -7.668,108.362 -7.658,108.363 -7.636,108.356 -7.598,108.358 -7.564,108.353 -7.555,108.343 -7.547,108.363 -7.559,108.378 -7.574,108.387 -7.575,108.413 -7.582,108.437 -7.595,108.441 -7.614,108.437 -7.613,108.464 -7.637,108.462</polygon>
+    </area>
+  </info>
+</alert>
