@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivAFBVV95cUxNTjI4a2w0RGFpNzdLNjZiWnB4RWZkWFREVE9na0tfSEcxeDlueGtCelFBekFRY3Fac1VRZEdUUDc2anhSdFZPQkFUaV9GUmN4M18zSlRZVjRZQ2czalQyYWpJbDB3R2JRUzVxSG9UOGdnVHFleXlEUmV6V1l5WV9XYnBaWXhtUXQyVFhOclF1LVRHQlhRZFNOUTNYX1gyU3VyQlJkakRxb2ZTd2JIa3Q3aVRqZjVqbGZIdzlvZg",
+  "title": "BPBD Tebo Usulkan Pengamanan Tebing Batanghari di Enam Titik Rawan Longsor - jambiprima.com",
+  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNTjI4a2w0RGFpNzdLNjZiWnB4RWZkWFREVE9na0tfSEcxeDlueGtCelFBekFRY3Fac1VRZEdUUDc2anhSdFZPQkFUaV9GUmN4M18zSlRZVjRZQ2czalQyYWpJbDB3R2JRUzVxSG9UOGdnVHFleXlEUmV6V1l5WV9XYnBaWXhtUXQyVFhOclF1LVRHQlhRZFNOUTNYX1gyU3VyQlJkakRxb2ZTd2JIa3Q3aVRqZjVqbGZIdzlvZg?oc=5",
+  "source": "jambiprima.com",
+  "source_url": "https://jambiprima.com",
+  "published_at": "2026-12-06T09:06:49.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-06T09:45:32.718Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "15.04",
+      "nama": "Kabupaten Batanghari",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.09",
+      "nama": "Kabupaten Tebo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
