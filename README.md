@@ -149,14 +149,14 @@ Every 12 hours the server rates heavy rain, flood, and landslide for all 514 reg
 1. **Hazard zones.** InaRISK flood and landslide classes for the whole country, at about 550 m, are loaded into PostGIS rasters and clipped to each regency. The same step records the area of each class per regency. The 0–1 index is split into thirds with the upper bound included (low ≤ 1/3, medium ≤ 2/3, high > 2/3), because the InaRISK landslide index stores PVMBG susceptibility zones as exactly 1/3, 2/3, and 1.
 2. **Monitoring points.** Each regency gets up to three points per hazard, in the 0.25° cells with the highest class, plus one reference point. The server smooths the 550 m export, so each point's class is checked against the native 100 m InaRISK value (`getSamples`), and every point is checked to lie inside its own regency. The risk check at that point therefore shows the same class.
 3. **Rain.** Open-Meteo daily rain for the past 3 and next 4 days at every monitoring point, at the same coordinates the risk check uses. In Indonesia Open-Meteo serves ECMWF IFS at 9 km, much finer than a 0.25° cell, so the rain is not averaged over a cell. The job asks for 100 points per request with pauses, about 3,200 calls per run, which is why it runs every 12 hours within the free quota.
-4. **Rules v0.2** in [`rules.json`](recorder/src/lib/rules.json), applied to each forecast day:
+4. **Rules v1.0** in [`rules.json`](recorder/src/lib/rules.json), applied to each forecast day:
    - heavy rain follows the BMKG category: heavy, very heavy, and extreme rain give Waspada, Siaga, and Awas;
-   - flood and landslide combine that day's rain with the hazard class at the point;
-   - for landslides, 100 mm over the 3 days ending that day, including rain that already fell, counts as heavy rain.
+   - flood combines that day's rain category with the flood hazard class at the point;
+   - landslide uses the SIGAP-L trigger: a score from the rain of that day and of the two days before, including rain that already fell. The score gives a trigger level from 1 to 3, and the level and the landslide hazard class together give Waspada, Siaga, or Awas.
 
    A regency takes the highest level among its points on each day. The map and the API show the worst day from today to two days ahead, so a peak that has passed no longer colours the map.
 
-The rules are not calibrated yet (that is RQ-L2), so the map labels the result as a system indication and shows BMKG's CEWS level next to it.
+The landslide rule is the model that was frozen and then tested on the 2022–2025 landslides (see [Landslide research](#landslide-research-sigap-l)). The trigger levels are set so that level 1 or higher occurs on about 10% of ordinary days at places where landslides have happened. Because the score adds logarithms, extreme rain after two completely dry days can stay below the trigger; such a day still shows as a heavy-rain indication. The rule flags far more regencies than the one before it: recomputed on the 113 archived forecast cycles of 1 October to 26 November 2026, a landslide indication of Waspada or higher appears in the 3-day window for 23% of the regencies on average (4% with v0.2), Siaga or higher for 8%, and Awas for 1%; on the wettest days it reaches 56%. That is the price of catching 22% instead of 3% of the landslide days. The heavy-rain and flood rules are first rules that have not been calibrated. Everything is labelled as a system indication, not an official warning, and BMKG's CEWS level is shown next to it.
 
 ## Architecture
 
@@ -219,12 +219,28 @@ Indonesia has official landslide products: the monthly landslide potential forec
 | Question | What is measured | Status |
 |---|---|---|
 | **RQ-L1** | Skill of the PVMBG monthly forecast and BMKG CEWS warnings, 2022–2025, using a matched case-control design and EDuMaP | First results (below) |
-| **RQ-L2** | Does soil moisture before the triggering rain add anything to rainfall alone for telling landslide days from other days? | Model frozen on 7 Dec 2026. In cross-validation on the 2017–2021 landslides, soil moisture did not improve on rainfall alone. Confirmatory test not run yet |
-| **RQ-L3** | Does a daily SIGAP-L model, built on 2017–2021 landslides and then frozen, tell *when* landslides happened in 2022–2025 better than the two official products, and does that hold with rain forecasts issued 1 and 2 days ahead? | Frozen model: rain on the day and on the two days before, cross-validated AUC 0.70 on 2017–2021 ([development report](research/results/longsor_pengembangan.md), in Indonesian). Confirmatory test on 2022–2025 not run yet |
+| **RQ-L2** | Does soil moisture before the triggering rain add anything to rainfall alone for telling landslide days from other days? | **Not supported.** On the 2022–2025 landslides the model with soil moisture was no better than rainfall alone (AUC difference 0.000 [−0.002, 0.001]) |
+| **RQ-L3** | Does a daily SIGAP-L model, built on 2017–2021 landslides and then frozen, tell *when* landslides happened in 2022–2025 better than the two official products, and does that hold with rain forecasts issued 1 and 2 days ahead? | **Supported** (temporal stage, 7 Dec 2026): AUC 0.72 against 0.56 and 0.58 for the two official products, and 0.77–0.80 with ECMWF forecasts issued 1 and 2 days earlier. Spatial analysis still to come |
 
 The analysis plan was written and committed **before any result was computed** ([`research/PROTOKOL.md`](research/PROTOKOL.md), commits `88819cd` and `9da4339`). Version 1.1 added one rule after a data check: 83 of 788 PVMBG field reports fall on 1 January, a placeholder for "year only", so those dates are kept out of the main monthly analysis.
 
 RQ-L2 and RQ-L3 follow the same rule in [`research/PROTOKOL_LONGSOR.md`](research/PROTOKOL_LONGSOR.md). The model is a conditional logistic regression on rain in the last 33 days and soil moisture three days earlier, with four fixed candidates chosen by leave-one-year-out cross-validation. It is tested once on the RQ-L1 cases and controls, next to the PVMBG forecast, the BMKG warnings, the rainfall thresholds of Indonesia's national landslide warning system (BILEWS), and the rule the app runs today. Rain and soil moisture come from the ECMWF IFS archive that the app's forecasts also come from, with NASA's IMERG satellite rain as a second source. The development and test scripts refuse to run until the protocol is committed and on `origin/main`.
+
+**Result of the confirmatory test** (7 Dec 2026; 294 landslides of 2022–2025 with an exact date, which form 185 clusters of the same day and regency; intervals from a cluster bootstrap). The full tables are in [`research/results/rq_l23_ringkasan.md`](research/results/rq_l23_ringkasan.md) (in Indonesian).
+
+| What was compared | SIGAP-L | Other | Difference |
+|---|---|---|---|
+| Landslide day vs the same day in other months, against the PVMBG monthly forecast | 0.724 | 0.562 | 0.162 [0.097, 0.224] |
+| Same, against the BMKG heavy-rain warnings | 0.725 | 0.575 | 0.150 [0.005, 0.278] |
+| Landslide day vs other days in the same month | 0.716 [0.660, 0.763] | 0.5 by design for a monthly product; 0.525 for BMKG | |
+| Model with soil moisture vs rainfall only | 0.722 | 0.722 | 0.000 [−0.002, 0.001] |
+
+- The chosen model is the simplest candidate: rain on the day and on the two days before. Rain from days 3–32 and soil moisture added nothing, in cross-validation or in the test.
+- It keeps its skill as a forecast. For the 110 landslides since February 2024, the within-month AUC is 0.79 with archived rain, 0.77 with the ECMWF forecast issued one day earlier and 0.80 two days earlier (GFS 0.71 and 0.76, JMA 0.73 and 0.73).
+- It is not better than the rain of the day alone (difference −0.011 [−0.048, 0.028]). The gain over the official products comes from updating every day with open rain data, not from a complex model.
+- With IMERG satellite rain the same model form reaches 0.745 within the month and 0.792 against other months.
+- The difference against the BMKG warnings passes narrowly under the cluster bootstrap. With equal weight per cluster the interval is [0.147, 0.266].
+- The app's earlier landslide rule (v0.2) flagged 3% of the landslide days. The rule that replaces it (v1.0), which uses the SIGAP-L trigger level instead of the daily rain category, flags 22% of them and 8–9% of the reference days.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/chart-inventory-dark.svg">
@@ -339,7 +355,7 @@ TEST_DATABASE_URL=postgres://sigap:sigap@localhost:5433/sigap_test npm test
 
 In PowerShell: `$env:TEST_DATABASE_URL="postgres://sigap:sigap@localhost:5433/sigap_test"; npm test`
 
-Current counts: 220 server tests (with the integration database), 70 recorder tests, 193 research tests, and 24 tests of the latency recorder (`npm run test:skrip` in `e2e/`). One research test reproduces the worked example of the EDuMaP paper, and the landslide trigger model is tested end to end on made-up data whose coefficients are known.
+Current counts: 222 server tests (with the integration database), 70 recorder tests, 197 research tests, and 24 tests of the latency recorder (`npm run test:skrip` in `e2e/`). One research test reproduces the worked example of the EDuMaP paper, and the landslide trigger model is tested end to end on made-up data whose coefficients are known.
 
 End-to-end tests in [`e2e/`](e2e) run the test plan from the course proposal (scenarios P1–P8 and L1–L6) against a running app with Playwright, in Chrome, Edge, Firefox, WebKit, and two 390 px phone profiles, plus scripts for data accuracy against BMKG, MAGMA, and InaRISK and for performance (API timings and Lighthouse). Results and the defects they found are in [`docs/pengujian/README.md`](docs/pengujian/README.md) (in Indonesian).
 
