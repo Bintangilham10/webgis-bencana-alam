@@ -7,6 +7,7 @@ import hashlib
 import json
 import subprocess
 from datetime import date, timedelta
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -185,12 +186,12 @@ def _git(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run(['git', *args], cwd=ROOT.parent, capture_output=True, text=True)
 
 
-def kunci_protokol() -> dict:
-    """Commit dan waktu commit PROTOKOL_LONGSOR.md, bila berkasnya sudah dikomit tanpa
-    perubahan dan commit itu sudah ada di origin/main. Selain itu: galat. Skrip
-    pengembangan dan uji memanggil ini sebelum menyentuh data kejadian."""
-    relative = PROTOKOL.relative_to(ROOT.parent).as_posix()
-    if not PROTOKOL.exists():
+def kunci_berkas(berkas: Path) -> dict:
+    """Commit dan waktu commit sebuah berkas, bila berkas itu sudah dikomit tanpa perubahan
+    dan commit itu sudah ada di origin/main. Selain itu: galat. Dipakai untuk protokol
+    dan untuk berkas lain yang harus beku sebelum uji (mis. daftar kejadian RQ-L4)."""
+    relative = berkas.relative_to(ROOT.parent).as_posix()
+    if not berkas.exists():
         raise ProtokolBelumDikunci(f'{relative} belum ada.')
     if _git('status', '--porcelain', '--', relative).stdout.strip():
         raise ProtokolBelumDikunci(f'{relative} berubah atau belum dikomit. Komit dan push dulu.')
@@ -198,12 +199,19 @@ def kunci_protokol() -> dict:
     if not commit:
         raise ProtokolBelumDikunci(f'{relative} belum pernah dikomit.')
     if _git('merge-base', '--is-ancestor', commit, 'origin/main').returncode != 0:
-        raise ProtokolBelumDikunci(f'Commit protokol {commit[:9]} belum ada di origin/main. Push dulu.')
+        raise ProtokolBelumDikunci(f'Commit {commit[:9]} yang memuat {relative} belum ada di origin/main. Push dulu.')
     return {
         'commit': commit,
         'waktu': _git('show', '-s', '--format=%cI', commit).stdout.strip(),
-        'sha256': hashlib.sha256(PROTOKOL.read_bytes()).hexdigest(),
+        'sha256': hashlib.sha256(berkas.read_bytes()).hexdigest(),
     }
+
+
+def kunci_protokol() -> dict:
+    """Commit dan waktu commit PROTOKOL_LONGSOR.md, bila berkasnya sudah dikomit tanpa
+    perubahan dan commit itu sudah ada di origin/main. Selain itu: galat. Skrip
+    pengembangan dan uji memanggil ini sebelum menyentuh data kejadian."""
+    return kunci_berkas(PROTOKOL)
 
 
 def leluhur(lama: str, baru: str) -> bool:
