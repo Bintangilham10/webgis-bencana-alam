@@ -219,8 +219,8 @@ Indonesia has official landslide products: the monthly landslide potential forec
 | Question | What is measured | Status |
 |---|---|---|
 | **RQ-L1** | Skill of the PVMBG monthly forecast and BMKG CEWS warnings, 2022–2025, using a matched case-control design and EDuMaP | First results (below) |
-| **RQ-L2** | Does soil moisture before the triggering rain add anything to rainfall alone for telling landslide days from other days? | Protocol locked, no results yet |
-| **RQ-L3** | Does a daily SIGAP-L model, built on 2017–2021 landslides and then frozen, tell *when* landslides happened in 2022–2025 better than the two official products, and does that hold with rain forecasts issued 1 and 2 days ahead? | Protocol locked, no results yet |
+| **RQ-L2** | Does soil moisture before the triggering rain add anything to rainfall alone for telling landslide days from other days? | Model frozen on 7 Dec 2026. In cross-validation on the 2017–2021 landslides, soil moisture did not improve on rainfall alone. Confirmatory test not run yet |
+| **RQ-L3** | Does a daily SIGAP-L model, built on 2017–2021 landslides and then frozen, tell *when* landslides happened in 2022–2025 better than the two official products, and does that hold with rain forecasts issued 1 and 2 days ahead? | Frozen model: rain on the day and on the two days before, cross-validated AUC 0.70 on 2017–2021 ([development report](research/results/longsor_pengembangan.md), in Indonesian). Confirmatory test on 2022–2025 not run yet |
 
 The analysis plan was written and committed **before any result was computed** ([`research/PROTOKOL.md`](research/PROTOKOL.md), commits `88819cd` and `9da4339`). Version 1.1 added one rule after a data check: 83 of 788 PVMBG field reports fall on 1 January, a placeholder for "year only", so those dates are kept out of the main monthly analysis.
 
