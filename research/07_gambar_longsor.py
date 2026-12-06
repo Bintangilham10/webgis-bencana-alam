@@ -31,16 +31,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
+from sigap_riset.gambar import FONT, TEMA, VARIAN, angka  # noqa: E402
 from sigap_riset.paths import RESULTS  # noqa: E402
 
-# Satu aksen untuk SIGAP-L dan satu abu-abu untuk pembanding. Kontras terhadap latarnya
-# di atas 3:1 pada kedua tema (terang 4,13 dan 3,45; gelap 5,12 dan 4,10). Nama baris
-# ditulis di sebelahnya, jadi tidak ada yang hanya dibedakan oleh warna.
-TEMA = {
-    'terang': {'latar': '#ffffff', 'aksen': '#257de0', 'abu': '#8a8a8a', 'tinta': '#191919', 'tinta2': '#666666', 'kisi': '#e7e7e7', 'sumbu': '#c2c2c2'},
-    'gelap': {'latar': '#191919', 'aksen': '#338ced', 'abu': '#7a7a7a', 'tinta': '#efefef', 'tinta2': '#9c9c9c', 'kisi': '#303030', 'sumbu': '#474747'},
-}
-FONT = {'font.family': ['Segoe UI', 'DejaVu Sans'], 'font.size': 9, 'axes.unicode_minus': False}
 BARIS = ['skor_sigap', 'p0', 'ar3', 'skor_bilews', 'skor_v1', 'skor_v02', 'skor_cews', 'skor_potensi']
 # Baris yang diberi warna aksen, dan baris yang nilainya ditulis (yang dibandingkan dalam hipotesis).
 AKSEN = {'skor_sigap'}
@@ -119,10 +112,6 @@ TEKS_L4 = {
         'desimal': '.',
     },
 }
-
-
-def angka(value: float, desimal: str, digit: int = 3) -> str:
-    return f'{value:.{digit}f}'.replace('.', desimal)
 
 
 def panel(ax, rows: pd.DataFrame, judul: str, teks: dict, warna: dict, baris=BARIS, aksen=AKSEN, berangka=BERANGKA, xlim=XLIM) -> None:
@@ -229,15 +218,14 @@ def main() -> None:
     parser.add_argument('--rq', choices=('l23', 'l4'), default='l23', help='hasil yang digambar: RQ-L2/L3 (bawaan) atau RQ-L4')
     parser.add_argument('--sumber', choices=('ifs', 'imerg'), default='ifs', help='RQ-L2/L3: sumber hujan')
     args = parser.parse_args()
-    varian = (('id', 'terang', ''), ('en', 'terang', '_en'), ('en', 'gelap', '_en_gelap'))
     if args.rq == 'l4':
         table = pd.read_csv(RESULTS / 'rq_l4_ringkasan.csv')
-        for bahasa, tema, akhiran in varian:
+        for bahasa, tema, akhiran in VARIAN:
             simpan(gambar_l4(table, bahasa, tema), f'rq_l4_auc{akhiran}.png')
         return
     table = pd.read_csv(RESULTS / 'rq_l23_ringkasan.csv')
     stem = 'rq_l23_auc' if args.sumber == 'ifs' else f'rq_l23_auc_{args.sumber}'
-    for bahasa, tema, akhiran in varian:
+    for bahasa, tema, akhiran in VARIAN:
         simpan(gambar(table, bahasa, args.sumber, tema), f'{stem}{akhiran}.png')
 
 
