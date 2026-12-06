@@ -258,6 +258,11 @@ RQ-L2 and RQ-L3 follow the same rule in [`research/PROTOKOL_LONGSOR.md`](researc
 | App rule v0.2 (levels 0–3) | 0.533 [0.498, 0.572] |
 | BMKG heavy-rain warning (CEWS), 74 cases | 0.472 [0.417, 0.523] |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="research/results/rq_l4_auc_en_gelap.png">
+  <img src="research/results/rq_l4_auc_en.png" alt="Dot-and-interval chart of paired AUC in two stacked panels on one axis. Top, with the forecast available 10 hours before the event window: SIGAP-L trigger 0.721, forecast rain of the day 0.659, app rule v1.0 0.634, app rule v0.2 0.533, BMKG heavy-rain warning 0.472. Bottom, the SIGAP-L trigger by when the forecast became available: 0.689 at 46 hours before the window, 0.684 at 34 hours, 0.678 at 22 hours, 0.721 at 10 hours, and 0.709 two hours into the window.">
+</picture>
+
 - Both hypotheses stated in advance are supported under both ways of clustering the cases: the trigger score is above 0.5, and the v1.0 levels separate landslide days better than the v0.2 levels (difference 0.101 [0.036, 0.158]).
 - Rule v1.0 was at Waspada or higher in 45% of the event windows and 26% of the reference windows; rule v0.2 in 12% and 5%. Over all regencies and days, v1.0 is at Waspada or higher in 21% of the two-day windows and v0.2 in 4%.
 - Earlier forecasts keep most of the skill: 0.68–0.69 for cycles available 22 to 46 hours before the window.
@@ -378,7 +383,7 @@ TEST_DATABASE_URL=postgres://sigap:sigap@localhost:5433/sigap_test npm test
 
 In PowerShell: `$env:TEST_DATABASE_URL="postgres://sigap:sigap@localhost:5433/sigap_test"; npm test`
 
-Current counts: 222 server tests (with the integration database), 70 recorder tests, 253 research tests, and 24 tests of the latency recorder (`npm run test:skrip` in `e2e/`). One research test reproduces the worked example of the EDuMaP paper, and the landslide trigger model is tested end to end on made-up data whose coefficients are known.
+Current counts: 222 server tests (with the integration database), 70 recorder tests, 257 research tests, and 24 tests of the latency recorder (`npm run test:skrip` in `e2e/`). One research test reproduces the worked example of the EDuMaP paper, and the landslide trigger model is tested end to end on made-up data whose coefficients are known.
 
 End-to-end tests in [`e2e/`](e2e) run the test plan from the course proposal (scenarios P1–P8 and L1–L6) against a running app with Playwright, in Chrome, Edge, Firefox, WebKit, and two 390 px phone profiles, plus scripts for data accuracy against BMKG, MAGMA, and InaRISK and for performance (API timings and Lighthouse). Results and the defects they found are in [`docs/pengujian/README.md`](docs/pengujian/README.md) (in Indonesian).
 

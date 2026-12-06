@@ -33,6 +33,7 @@ research/.venv/Scripts/python research/04_model_longsor.py # pilih dan bekukan m
 research/.venv/Scripts/python research/05_uji_longsor.py --tahap waktu # uji konfirmatori pada kejadian 2022–2025, tanpa titik kontrol spasial
 research/.venv/Scripts/python research/05_uji_longsor.py # tahap lengkap, setelah unduhan bagian ruang selesai; angka tahap waktu harus terulang
 research/.venv/Scripts/python research/07_gambar_longsor.py # gambar hasil RQ-L2/L3 dari tabel hasil (tambah --sumber imerg untuk data pembanding)
+research/.venv/Scripts/python research/07_gambar_longsor.py --rq l4 # gambar hasil RQ-L4, setelah langkah uji di bawah
 research/.venv/Scripts/python research/08_verifikasi_prakiraan.py inventaris # RQ-L4: daftar kejadian 2026 dan lembar audit dari arsip berita
 research/.venv/Scripts/python research/08_verifikasi_prakiraan.py siklus # hitung ulang indikasi dari hujan terarsip, cocokkan dengan level terarsip
 research/.venv/Scripts/python research/08_verifikasi_prakiraan.py uji --acak-label # kendali negatif: tanggal kejadian diacak, hasilnya harus sekitar 0,5
@@ -96,6 +97,10 @@ Gambar dibuat `07_gambar_longsor.py` dari `results/rq_l23_ringkasan.csv`; versi 
 | Level aturan v0.2 | 0,533 [0,498; 0,572] |
 | Peringatan hujan BMKG (CEWS), 74 kasus | 0,472 [0,417; 0,523] |
 
+![AUC berpasangan pada prakiraan yang terekam Oktober–November 2026, dua panel bersusun pada satu sumbu. Atas, dengan prakiraan yang tersedia 10 jam sebelum jendela: pemicu SIGAP-L 0,721, hujan 1 hari 0,659, aturan aplikasi v1.0 0,634, aturan v0.2 0,533, peringatan hujan BMKG 0,472. Bawah, pemicu SIGAP-L menurut waktu terbit: 0,689 pada 46 jam sebelum jendela, 0,684 pada 34 jam, 0,678 pada 22 jam, 0,721 pada 10 jam, dan 0,709 dua jam setelah jendela mulai.](results/rq_l4_auc.png)
+
+Gambar dibuat `07_gambar_longsor.py --rq l4` dari `results/rq_l4_ringkasan.csv`; versi berbahasa Inggris untuk makalah ada di `results/rq_l4_auc_en.png`.
+
 - **H4a terdukung**: AUC pemicu di atas 0,5 pada kedua cara klaster (per tanggal [0,620; 0,802], per provinsi × bulan [0,651; 0,798]).
 - **H4b terdukung**: level v1.0 membedakan lebih baik daripada level v0.2, selisih 0,101 [0,036; 0,158] dan [0,054; 0,148].
 - Aturan v1.0 berlevel Waspada ke atas di 45,5% jendela kasus dan 25,8% jendela rujukan (Siaga ke atas: 19,8% dan 8,7%); aturan v0.2 di 11,9% dan 5,2%. Dari semua jendela dua hari di semua kab/kota, v1.0 menyala di 20,9% dan v0.2 di 3,7%.
@@ -129,7 +134,7 @@ Gambar dibuat `07_gambar_longsor.py` dari `results/rq_l23_ringkasan.csv`; versi 
 | `04_model_longsor.py` | RQ-L2/L3: validasi silang empat kandidat pada kejadian 2017–2021, pemilihan, dan pembekuan model ke `results/longsor_model.json` |
 | `05_uji_longsor.py` | RQ-L2/L3: uji konfirmatori model beku pada kejadian 2022–2025 terhadap produk resmi, BILEWS, dan aturan aplikasi; sensitivitas dan lead time |
 | `06_evaluasi_rq_l1.py` | AUC berpasangan, POD/POFD/TSS, CI bootstrap klaster, analisis sensitivitas, dan EDuMaP untuk CEWS |
-| `07_gambar_longsor.py` | RQ-L2/L3: gambar AUC tiap skor dengan selang kepercayaannya, dibaca dari `results/rq_l23_ringkasan.csv` (Indonesia, Inggris, dan latar gelap) |
+| `07_gambar_longsor.py` | Gambar AUC tiap skor dengan selang kepercayaannya (Indonesia, Inggris, dan latar gelap): RQ-L2/L3 dari `results/rq_l23_ringkasan.csv`, dan dengan `--rq l4` RQ-L4 dari `results/rq_l4_ringkasan.csv`, termasuk AUC pemicu menurut waktu terbit prakiraan |
 | `08_verifikasi_prakiraan.py` | RQ-L4 menurut `PROTOKOL_LONGSOR_PROSPEKTIF.md`, tiga langkah: `inventaris` (kejadian 2026 dari arsip berita, lembar audit), `siklus` (hitung ulang indikasi dari hujan terarsip), dan `uji` (AUC berpasangan terhadap hari lain di kab/kota yang sama, per waktu terbit, dengan kendali negatif) |
 | `09_kinerja_sistem.py` | Ketersediaan sinkronisasi per sumber (gagal jaringan klien dipisah dari gagal sumber) dan latensi gempa BMKG |
 | `10_gempa_dirasakan.py` | Gempa dirasakan BMKG dari arsip perekam: satu baris per gempa dan per lokasi laporan, dengan koordinat |
