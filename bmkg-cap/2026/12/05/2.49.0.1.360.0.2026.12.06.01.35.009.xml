@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.06.01.35.009</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-06T04:20:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-06T05:20:00+07:00</effective>
+    <expires>2026-12-06T08:20:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 06 December 2026, 05:20 WIB di sebagian wilayah Jawa Timur, khususnya di TAMBAK.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 06 December 2026, 08:20 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/06/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-5.754,112.726 -5.756,112.710 -5.765,112.693 -5.767,112.666 -5.772,112.663 -5.779,112.667 -5.782,112.637 -5.784,112.634 -5.793,112.634 -5.795,112.629 -5.785,112.589 -5.774,112.591 -5.771,112.598 -5.774,112.608 -5.770,112.613 -5.752,112.615 -5.749,112.627 -5.731,112.649 -5.738,112.673 -5.733,112.677 -5.724,112.677 -5.718,112.687 -5.728,112.693 -5.734,112.703 -5.741,112.728 -5.754,112.726</polygon>
+      <polygon>-5.737,112.617 -5.734,112.614 -5.729,112.616 -5.737,112.617</polygon>
+      <polygon>-5.758,112.605 -5.755,112.602 -5.745,112.604 -5.758,112.605</polygon>
+      <polygon>-5.775,112.586 -5.770,112.582 -5.768,112.588 -5.775,112.586</polygon>
+    </area>
+  </info>
+</alert>
