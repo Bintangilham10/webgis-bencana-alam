@@ -1,12 +1,12 @@
 # Riset SIGAP-L — peringatan dini longsor berbasis data terbuka
 
-Folder ini berisi skrip analisis untuk paper. Rancangan lengkapnya ada di rencana proyek (SIGAP-L v2). Protokol yang dikunci sebelum hasil dihitung ada di [`PROTOKOL.md`](PROTOKOL.md) (RQ-L1) dan [`PROTOKOL_GEMPA.md`](PROTOKOL_GEMPA.md) (RQ-G).
+Folder ini berisi skrip analisis untuk paper. Rancangan lengkapnya ada di rencana proyek (SIGAP-L v2). Protokol yang dikunci sebelum hasil dihitung ada di [`PROTOKOL.md`](PROTOKOL.md) (RQ-L1), [`PROTOKOL_LONGSOR.md`](PROTOKOL_LONGSOR.md) (RQ-L2 dan RQ-L3), dan [`PROTOKOL_GEMPA.md`](PROTOKOL_GEMPA.md) (RQ-G).
 
 | Pertanyaan | Isi | Status |
 |---|---|---|
 | RQ-L1 | Skill prakiraan bulanan potensi gerakan tanah PVMBG dan peringatan curah hujan tinggi BMKG (CEWS), 2022–2025 | Hasil di [`results/rq_l1_ringkasan.md`](results/rq_l1_ringkasan.md) dan EDuMaP CEWS di [`results/rq_l1_edumap_cews.md`](results/rq_l1_edumap_cews.md) |
-| RQ-L2 | Ambang hidrometeorologi (kelembapan tanah ERA5-Land × hujan) vs ambang hujan saja | Belum |
-| RQ-L3 | Skill model SIGAP-L harian pada lead 0–2 hari vs produk resmi | Belum |
+| RQ-L2 | Apakah kelembapan tanah sebelum hujan pemicu menambah kemampuan membedakan hari kejadian longsor dari hari lain, di atas hujan saja | Protokol dikunci di [`PROTOKOL_LONGSOR.md`](PROTOKOL_LONGSOR.md). Belum ada hasil |
+| RQ-L3 | Apakah model harian SIGAP-L, yang dibangun dari kejadian 2017–2021 lalu dibekukan, lebih baik membedakan kapan longsor terjadi pada 2022–2025 daripada prakiraan bulanan PVMBG dan peringatan hujan BMKG, termasuk dengan prakiraan hujan 1 dan 2 hari sebelumnya | Protokol yang sama. Belum ada hasil |
 | RQ2 | Kinerja sistem: ketersediaan sinkronisasi dan latensi data | Server produksi Azure 13–23 Okt 2026 di [`results/kinerja_sistem_server.md`](results/kinerja_sistem_server.md); laptop pengembangan 26 Sep–1 Okt di [`results/kinerja_sistem.md`](results/kinerja_sistem.md); latensi notifikasi sampai ke klien (sesi pertama 24 Nov 2026) di [`results/latensi_notifikasi.md`](results/latensi_notifikasi.md) |
 | RQ-G | Zona notifikasi gempa dan perkiraan intensitas di lokasi pengguna: radius tetap 150 km, aturan rujukan, hubungan dari pustaka, dan hubungan yang dikalibrasi dari laporan dirasakan BMKG | Protokol dikunci di [`PROTOKOL_GEMPA.md`](PROTOKOL_GEMPA.md). Data siap: [`results/gempa_dirasakan_ringkasan.md`](results/gempa_dirasakan_ringkasan.md) dan [`results/gempa_usgs_ringkasan.md`](results/gempa_usgs_ringkasan.md). Kalibrasi memakai gempa sebelum 1 Des 2026; uji konfirmatori memakai gempa Desember 2026 dan baru dihitung setelah bulan itu berakhir. Sejak versi 1.1 pertanyaan utamanya dipisah menurut besar gempa: cakupan pada gempa M ≥ 5 dan biaya pada gempa M < 5. Belum ada hasil yang dibekukan |
 
@@ -21,6 +21,15 @@ research/.venv/Scripts/python -m pip install -r research/requirements.txt
 research/.venv/Scripts/python research/01_inventaris.py     # ±5 menit pertama kali (menjelajah 110 halaman MAGMA)
 research/.venv/Scripts/python research/02_produk_resmi.py   # ±3 jam pertama kali (±8.400 titik PVMBG, 1 request/detik)
 research/.venv/Scripts/python research/06_evaluasi_rq_l1.py # hitung metrik, tulis ke results/
+research/.venv/Scripts/python research/03_cuaca_longsor.py rencana # RQ-L2/L3: susun kasus dan rujukan (tanpa jaringan)
+research/.venv/Scripts/python research/03_cuaca_longsor.py ifs --bagian waktu # hujan + kelembapan tanah ECMWF IFS; ulangi sampai lengkap (kuota)
+research/.venv/Scripts/python research/03_cuaca_longsor.py ifs --bagian ruang # titik kontrol spasial; ulangi sampai lengkap
+research/.venv/Scripts/python research/03_cuaca_longsor.py imerg # hujan IMERG dari NASA POWER, ±2 jam pertama kali
+research/.venv/Scripts/python research/03_cuaca_longsor.py prakiraan # prakiraan 1 dan 2 hari sebelumnya untuk uji lead time
+research/.venv/Scripts/python research/03_cuaca_longsor.py gempa # tanda kasus yang didahului gempa kuat
+research/.venv/Scripts/python research/03_cuaca_longsor.py bahaya # kelas bahaya InaRISK di titik data uji
+research/.venv/Scripts/python research/04_model_longsor.py # pilih dan bekukan model dari kejadian 2017–2021
+research/.venv/Scripts/python research/05_uji_longsor.py # uji konfirmatori pada kejadian 2022–2025
 research/.venv/Scripts/python research/09_kinerja_sistem.py # ketersediaan dan latensi dari database SIGAP (RQ2)
 research/.venv/Scripts/python research/10_gempa_dirasakan.py # ±30 detik; pertama kali mengunduh GeoNames Indonesia (10 MB)
 research/.venv/Scripts/python research/11_usgs_dyfi.py --sampai 2026-11-24 # ±12 menit pertama kali (±650 permintaan, satu per detik)
@@ -37,6 +46,14 @@ Balasan yang bukan data tidak pernah masuk cache. Kalau firewall situs ESDM memb
 Data CEWS dibaca dari arsip perekam (branch `arsip-data`, folder `bmkg-cews/`). Bagian ini dilewati otomatis sampai arsip 2022–2025 lengkap.
 
 **Nilai PVMBG di titik.** GetFeatureInfo mengembalikan 2–4 poligon untuk titik di dekat batas zona (17% titik sampel). Sejak 1 Okt 2026, `02_produk_resmi.py` memakai poligon yang memuat titik, bukan poligon pertama. Dampaknya terhadap hasil dicatat di `PROTOKOL.md` (catatan penerapan 1 Okt 2026).
+
+**Model pemicu longsor (RQ-L2 dan RQ-L3).** Rencana ujinya dikunci di [`PROTOKOL_LONGSOR.md`](PROTOKOL_LONGSOR.md): kasus dan rujukan, besaran hujan dan kelembapan tanah, empat kandidat model, cara memilih, hipotesis, dan syarat kesimpulannya. Skrip 03–05 tidak memerlukan database; yang dibaca adalah keluaran `01` dan `02`.
+
+- `03_cuaca_longsor.py` menyusun himpunan kasus beserta rujukannya dan mengambil data cuacanya. Tidak ada perbandingan kasus dengan rujukan di skrip ini. Data utama adalah arsip ECMWF IFS 9 km dari Open-Meteo, sumber yang sama dengan prakiraan di aplikasi. Kuota gratisnya 10.000 per hari dan 5.000 per jam, dan tiap rentang hari di satu titik berbobot 1, jadi langkah `ifs` dijalankan beberapa kali (bawaan 4.500 per jalan) dan melanjutkan dari yang sudah tersimpan: bagian `waktu` ±7.600 rentang, bagian `ruang` 6.200. `status` menunjukkan berapa yang sudah ada.
+- `04_model_longsor.py` hanya membaca kejadian 3 Feb 2017–2021, membandingkan empat kandidat dengan validasi silang per tahun, dan menulis model terpilih ke `results/longsor_model.json`.
+- `05_uji_longsor.py` menilai model beku itu pada kasus dan kontrol RQ-L1 (2022–2025), berdampingan dengan prakiraan bulanan PVMBG, peringatan hujan BMKG, ambang hujan operasional BILEWS, dan aturan SIGAP v0.2, lalu mengulanginya dengan prakiraan 1 dan 2 hari sebelumnya dari ECMWF, GFS, dan JMA.
+- `04` dan `05` menolak berjalan sebelum `PROTOKOL_LONGSOR.md` dikomit tanpa perubahan dan commit itu ada di `origin/main`. `05` juga menolak model yang sidiknya tidak cocok dengan isinya.
+- `--acak-label` pada `04` dan `05` adalah uji alur: di tiap himpunan satu baris acak dijadikan "kasus", jadi hasilnya tidak bermakna dan ditulis ke `data/longsor/uji_alur/`. AUC-nya harus sekitar 0,5; kalau tidak, ada yang salah di alurnya.
 
 **Arsip prospektif (Tahap 4).** Perekam di GitHub Actions menyimpan indikasi SIGAP untuk setiap siklus model ECMWF (00Z dan 12Z) ke branch `arsip-data` (`sigap-indikasi/`), lengkap dengan hujan di 3.219 titik pantau, versi aturan, dan hash titik pantau. Commit git memberi cap waktu publik sebelum kejadian, jadi verifikasi musim hujan 2026/27 bisa dilakukan per lead time (tanggal prakiraan − tanggal inisialisasi model), dan indikasi bisa dihitung ulang dengan aturan versi baru pada prakiraan yang sama persis. Waktu terbit peringatan CEWS juga tercatat sampai ±1 jam.
 
@@ -59,14 +76,17 @@ Data CEWS dibaca dari arsip perekam (branch `arsip-data`, folder `bmkg-cews/`). 
 |---|---|
 | `01_inventaris.py` | Inventaris kejadian gerakan tanah: laporan lapangan PVMBG + tanggapan MAGMA, dedup, kode kab/kota |
 | `02_produk_resmi.py` | Desain kasus-kontrol dan nilai produk resmi di tiap titik/periode |
+| `03_cuaca_longsor.py` | RQ-L2/L3: himpunan kasus–rujukan (hari lain pada bulan yang sama, bulan lain, titik kontrol RQ-L1) dan data cuacanya: arsip ECMWF IFS, IMERG dari NASA POWER, prakiraan lama, tanda gempa USGS, dan kelas bahaya InaRISK |
+| `04_model_longsor.py` | RQ-L2/L3: validasi silang empat kandidat pada kejadian 2017–2021, pemilihan, dan pembekuan model ke `results/longsor_model.json` |
+| `05_uji_longsor.py` | RQ-L2/L3: uji konfirmatori model beku pada kejadian 2022–2025 terhadap produk resmi, BILEWS, dan aturan aplikasi; sensitivitas dan lead time |
 | `06_evaluasi_rq_l1.py` | AUC berpasangan, POD/POFD/TSS, CI bootstrap klaster, analisis sensitivitas, dan EDuMaP untuk CEWS |
 | `09_kinerja_sistem.py` | Ketersediaan sinkronisasi per sumber (gagal jaringan klien dipisah dari gagal sumber) dan latensi gempa BMKG |
 | `10_gempa_dirasakan.py` | Gempa dirasakan BMKG dari arsip perekam: satu baris per gempa dan per lokasi laporan, dengan koordinat |
 | `11_usgs_dyfi.py` | Laporan guncangan USGS (DYFI) per kotak 10 km untuk gempa M ≥ 5 sejak 2010 |
 | `12_evaluasi_gempa.py` | RQ-G menurut `PROTOKOL_GEMPA.md`, tiga langkah: `kalibrasi` (IPE-ID dan ambang dari data pengembangan), `dyfi` (hubungan yang dibekukan pada laporan USGS), dan `uji` (uji konfirmatori). Tiap langkah menolak berjalan sebelum waktunya; `kalibrasi --sementara` mencoba pada data yang sudah ada tanpa membekukan apa pun |
 | `lokasi_manual.csv` | Koreksi tangan untuk koordinat lokasi laporan BMKG (dikomit; boleh kosong) |
-| `sigap_riset/` | Modul bersama: klien HTTP ber-cache, query PostGIS, metrik, arsip perekam (CEWS, gempa dirasakan), pencocokan nama lokasi, pembaca USGS, EDuMaP (Calvello & Piciullo 2016), hubungan intensitas–jarak gempa, dan zona notifikasinya |
-| `tests/` | Uji metrik dengan data buatan, uji klien HTTP, uji EDuMaP dengan contoh di makalah aslinya, uji pengurai gempa dirasakan, pencocokan lokasi, serta pembaca USGS dengan potongan data asli, dan uji hubungan intensitas serta zona notifikasi gempa dengan data buatan |
+| `sigap_riset/` | Modul bersama: klien HTTP ber-cache, query PostGIS, metrik, arsip perekam (CEWS, gempa dirasakan), pencocokan nama lokasi, pembaca USGS, EDuMaP (Calvello & Piciullo 2016), hubungan intensitas–jarak gempa, dan zona notifikasinya. Untuk RQ-L2/L3: rancangan kasus–rujukan (`rancangan.py`), besaran pemicu dan aturan pembanding (`pemicu.py`), regresi logistik bersyarat (`clogit.py`), pembaca sumber cuaca (`cuaca.py`), dan bagian bersama skrip 03–05 termasuk kunci protokol (`longsor.py`) |
+| `tests/` | Uji metrik dengan data buatan, uji klien HTTP, uji EDuMaP dengan contoh di makalah aslinya, uji pengurai gempa dirasakan, pencocokan lokasi, serta pembaca USGS dengan potongan data asli, dan uji hubungan intensitas serta zona notifikasi gempa dengan data buatan. Untuk RQ-L2/L3: regresi logistik bersyarat pada data yang koefisiennya diketahui, hari rujukan dan rentang cuaca, besaran pemicu, pembaca sumber cuaca dengan balasan buatan, dan skrip 04–05 dari ujung ke ujung dengan data buatan |
 | `data/` | Cache, data antara, dan sampel (tidak dikomit; bisa dibuat ulang) |
 | `results/` | Tabel dan gambar hasil (dikomit) |
 
@@ -79,5 +99,9 @@ Data CEWS dibaca dari arsip perekam (branch `arsip-data`, folder `bmkg-cews/`). 
 - Gempa dirasakan: **BMKG** (feed `gempadirasakan` dan `autogempa`, lewat arsip perekam).
 - Laporan guncangan gempa kuat: **U.S. Geological Survey**, katalog ComCat dan produk "Did You Feel It?" (domain publik).
 - Koordinat nama tempat: **GeoNames** (CC BY 4.0), berkas `ID.zip`.
+- Hujan dan kelembapan tanah harian (RQ-L2/L3): arsip dan prakiraan lama **ECMWF IFS**, serta prakiraan lama **NOAA GFS** dan **JMA GSM**, semuanya lewat **Open-Meteo** (CC BY 4.0, API gratis untuk pemakaian nonkomersial).
+- Hujan satelit **GPM IMERG** dan kebasahan tanah **MERRA-2**: **NASA POWER** (data terbuka NASA).
+- Kelas bahaya tanah longsor: **InaRISK, BNPB**. Katalog gempa M ≥ 5: **U.S. Geological Survey** (ComCat).
+- Ambang hujan operasional BILEWS: dikutip dari Faqi, Yuniawan & Sutanto (pracetak Research Square rs-9938553), yang merujuk Hidayat dkk. (2019) dan Yuniawan dkk. (2022).
 
 Endpoint Portal MBG dan CEWS adalah API internal situs, bukan layanan yang didokumentasikan. Skrip memakai User-Agent yang jelas, jeda minimal 1–2 detik per request, dan cache supaya tiap data cukup diambil sekali. Data pribadi petugas (nama, NIP) tidak disimpan.

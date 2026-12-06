@@ -219,10 +219,12 @@ Indonesia has official landslide products: the monthly landslide potential forec
 | Question | What is measured | Status |
 |---|---|---|
 | **RQ-L1** | Skill of the PVMBG monthly forecast and BMKG CEWS warnings, 2022–2025, using a matched case-control design and EDuMaP | First results (below) |
-| **RQ-L2** | Do soil moisture × rainfall thresholds (ERA5-Land) beat rainfall-only thresholds? | Planned |
-| **RQ-L3** | Skill of a daily SIGAP-L model at 0–2 days lead time against the official products | Planned |
+| **RQ-L2** | Does soil moisture before the triggering rain add anything to rainfall alone for telling landslide days from other days? | Protocol locked, no results yet |
+| **RQ-L3** | Does a daily SIGAP-L model, built on 2017–2021 landslides and then frozen, tell *when* landslides happened in 2022–2025 better than the two official products, and does that hold with rain forecasts issued 1 and 2 days ahead? | Protocol locked, no results yet |
 
 The analysis plan was written and committed **before any result was computed** ([`research/PROTOKOL.md`](research/PROTOKOL.md), commits `88819cd` and `9da4339`). Version 1.1 added one rule after a data check: 83 of 788 PVMBG field reports fall on 1 January, a placeholder for "year only", so those dates are kept out of the main monthly analysis.
+
+RQ-L2 and RQ-L3 follow the same rule in [`research/PROTOKOL_LONGSOR.md`](research/PROTOKOL_LONGSOR.md). The model is a conditional logistic regression on rain in the last 33 days and soil moisture three days earlier, with four fixed candidates chosen by leave-one-year-out cross-validation. It is tested once on the RQ-L1 cases and controls, next to the PVMBG forecast, the BMKG warnings, the rainfall thresholds of Indonesia's national landslide warning system (BILEWS), and the rule the app runs today. Rain and soil moisture come from the ECMWF IFS archive that the app's forecasts also come from, with NASA's IMERG satellite rain as a second source. The development and test scripts refuse to run until the protocol is committed and on `origin/main`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/chart-inventory-dark.svg">
@@ -337,7 +339,7 @@ TEST_DATABASE_URL=postgres://sigap:sigap@localhost:5433/sigap_test npm test
 
 In PowerShell: `$env:TEST_DATABASE_URL="postgres://sigap:sigap@localhost:5433/sigap_test"; npm test`
 
-Current counts: 220 server tests (with the integration database), 70 recorder tests, 113 research tests, and 24 tests of the latency recorder (`npm run test:skrip` in `e2e/`). One research test reproduces the worked example of the EDuMaP paper.
+Current counts: 220 server tests (with the integration database), 70 recorder tests, 193 research tests, and 24 tests of the latency recorder (`npm run test:skrip` in `e2e/`). One research test reproduces the worked example of the EDuMaP paper, and the landslide trigger model is tested end to end on made-up data whose coefficients are known.
 
 End-to-end tests in [`e2e/`](e2e) run the test plan from the course proposal (scenarios P1–P8 and L1–L6) against a running app with Playwright, in Chrome, Edge, Firefox, WebKit, and two 390 px phone profiles, plus scripts for data accuracy against BMKG, MAGMA, and InaRISK and for performance (API timings and Lighthouse). Results and the defects they found are in [`docs/pengujian/README.md`](docs/pengujian/README.md) (in Indonesian).
 
