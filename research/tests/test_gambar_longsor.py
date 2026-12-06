@@ -75,5 +75,68 @@ class GambarTest(unittest.TestCase):
         self.assertTrue(any('arsip ECMWF IFS' in t.get_text() for t in fig.texts))
 
 
+def tabel_l4() -> pd.DataFrame:
+    """Tabel hasil RQ-L4 buatan: lima skor pada terbitan utama dan lima waktu terbit."""
+    rows = []
+    for i, skor in enumerate(gambar_longsor.BARIS_L4):
+        nilai = 0.72 - i * 0.06
+        rows.append({'bagian': 'auc', 'analisis': 'utama', 'terbitan': '00Z+1', 'skor': skor, 'nilai': nilai, 'bawah': nilai - 0.05, 'atas': nilai + 0.05,
+                     'n_kasus': 74 if skor == 'cews' else 101})
+    for name, jarak in (('12Z+2', '+46.3 jam'), ('00Z+2', '+34.3 jam'), ('12Z+1', '+22.3 jam'), ('00Z+1', '+10.3 jam'), ('12Z+0', '-1.7 jam')):
+        # Hanya pemicu yang digambar di panel waktu terbit; skor lain di tabel tidak ikut.
+        for skor, nilai in ((gambar_longsor.PEMICU_L4, 0.70), ('hujan_1hari', 9.0)):
+            rows.append({'bagian': 'terbitan', 'analisis': jarak, 'terbitan': name, 'skor': skor, 'nilai': nilai, 'bawah': nilai - 0.08, 'atas': nilai + 0.08, 'n_kasus': 101})
+    rows.append({'bagian': 'sensitivitas', 'analisis': 'jendela 1 hari', 'terbitan': '00Z+1', 'skor': gambar_longsor.PEMICU_L4, 'nilai': 9, 'bawah': 9, 'atas': 9, 'n_kasus': 1})
+    return pd.DataFrame(rows)
+
+
+class GambarL4Test(unittest.TestCase):
+    def tearDown(self):
+        matplotlib.pyplot.close('all')
+
+    def titik(self, ax) -> list:
+        return [line for line in ax.lines if line.get_marker() == 'o']
+
+    def test_dua_panel_bersusun_pada_sumbu_yang_sama(self):
+        fig = gambar_longsor.gambar_l4(tabel_l4(), 'id')
+        atas, bawah = fig.axes
+        teks = gambar_longsor.TEKS_L4['id']
+        self.assertEqual([t.get_text() for t in atas.get_yticklabels()], [teks['baris'][s] for s in gambar_longsor.BARIS_L4])
+        self.assertEqual([t.get_text() for t in bawah.get_yticklabels()],
+                         ['46 jam sebelum jendela', '34 jam sebelum jendela', '22 jam sebelum jendela', '10 jam sebelum jendela (utama)', '2 jam setelah jendela mulai'])
+        self.assertEqual(atas.get_title(loc='left'), 'Prakiraan yang tersedia 10 jam sebelum jendela (n = 101 kasus)')
+        self.assertEqual(atas.get_xlim(), bawah.get_xlim())
+        self.assertEqual(atas.get_xlabel(), '')
+        self.assertEqual(bawah.get_xlabel(), 'AUC')
+        # Satu titik per baris; nilai 9 dari skor lain dan dari bagian lain tidak ikut digambar.
+        self.assertEqual((len(self.titik(atas)), len(self.titik(bawah))), (5, 5))
+        self.assertLessEqual(max(dot.get_xdata()[0] for ax in (atas, bawah) for dot in self.titik(ax)), 0.9)
+        self.assertTrue(any('74 kasus' in t.get_text() for t in fig.texts))
+
+    def test_warna_dan_angka(self):
+        for tema in ('terang', 'gelap'):
+            warna = gambar_longsor.TEMA[tema]
+            fig = gambar_longsor.gambar_l4(tabel_l4(), 'en', tema)
+            atas, bawah = fig.axes
+            # Atas: hanya pemicu SIGAP-L yang beraksen. Bawah: semua barisnya pemicu.
+            self.assertEqual([d.get_color() for d in self.titik(atas)], [warna['aksen']] + [warna['abu']] * 4)
+            self.assertEqual([d.get_color() for d in self.titik(bawah)], [warna['aksen']] * 5)
+            self.assertEqual(matplotlib.colors.to_hex(fig.get_facecolor()), warna['latar'])
+        self.assertEqual([t.get_text() for t in atas.texts], ['0.720', '0.600', '0.540'])           # pemicu, v1.0, v0.2; hujan 1 hari dan CEWS tanpa angka
+        self.assertEqual([t.get_text() for t in bawah.texts], ['0.700'] * 3)                        # paling awal, utama, paling akhir
+        self.assertEqual([t.get_text() for t in bawah.get_yticklabels()][-2:], ['10 hours before the window (main)', '2 hours into the window'])
+        indonesia = gambar_longsor.gambar_l4(tabel_l4(), 'id').axes[0]
+        self.assertIn('0,720', [t.get_text() for t in indonesia.texts])
+
+    def test_jarak_terbit_dari_tabel(self):
+        self.assertEqual(gambar_longsor.jam_terbitan('+10.3 jam'), 10)
+        self.assertEqual(gambar_longsor.jam_terbitan('-1.7 jam'), -2)
+        self.assertEqual(gambar_longsor.label_terbitan('12Z+1', 22, gambar_longsor.TEKS_L4['en']), '22 hours before the window')
+
+    def test_tabel_tanpa_baris_tetap_tergambar(self):
+        fig = gambar_longsor.gambar_l4(tabel_l4().iloc[0:0], 'id')
+        self.assertEqual([len(self.titik(ax)) for ax in fig.axes], [0, 0])
+
+
 if __name__ == '__main__':
     unittest.main()
