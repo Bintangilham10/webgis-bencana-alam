@@ -1,0 +1,24 @@
+{
+ "bagian": "A",
+ "awal": "2026-10-03",
+ "akhir": "2026-11-30",
+ "arsip": {
+  "commit": "5b0aef1066327b3b3f10d2aa533683b75d41df9d",
+  "waktu": "2026-12-06T18:45:44Z"
+ },
+ "definisi": {
+  "min_penerbit": 2,
+  "jeda_episode": 3,
+  "lebar_jendela": 2
+ },
+ "berita": 9982,
+ "kejadian_luas": 3111,
+ "kejadian_ketat": 2133,
+ "sel": 525,
+ "sel_cukup_penerbit": 228,
+ "episode": 109,
+ "episode_berujukan": 101,
+ "satuan": 64,
+ "tanggal_awal_berbeda": 46,
+ "berita_per_hari_terkecil": 30
+}

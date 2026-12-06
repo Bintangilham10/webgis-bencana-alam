@@ -1,0 +1,110 @@
+id,satuan,nama,awal,akhir,n_hari,n_penerbit,n_berita,rujukan,judul
+11.01_2026-10-25,11.01,Kabupaten Aceh Selatan,2026-10-25,2026-10-25,1,8,11,2026-10-04;2026-10-11;2026-10-18,"Hujan Deras Picu Longsor di Aceh Selatan, Jalan Penghubung Kluet Tengah–Kluet Utara Tertutup Total"
+11.02_2026-10-10,11.02,Kabupaten Aceh Tenggara,2026-10-10,2026-10-11,2,6,9,2026-10-03;2026-10-17;2026-10-24,"Banjir dan Longsor Landa Aceh Tenggara, Akses Jalan Kutacane–Blangkejeren Lumpuh"
+11.02_2026-10-27,11.02,Kabupaten Aceh Tenggara,2026-10-27,2026-10-27,1,2,2,2026-10-06;2026-10-20,Kementerian PU normalisasi sungai dan tangani longsor di Aceh Tenggara
+11.04_2026-10-12,11.04,Kabupaten Aceh Tengah,2026-10-12,2026-10-12,1,2,2,2026-10-05;2026-10-19,"Banjir dan Longsor Terjang Aceh Tengah, Lalu Lintas Lumpuh 3 Jam"
+11.04_2026-11-15,11.04,Kabupaten Aceh Tengah,2026-11-15,2026-11-16,2,20,23,2026-11-01;2026-11-08;2026-11-22,"Longsor di Linge Aceh Tengah, Anak Sekretaris Desa Hilang Tertimbun"
+11.04_2026-11-24,11.04,Kabupaten Aceh Tengah,2026-11-24,2026-11-26,3,3,3,2026-11-03;2026-11-10,"Hujan Lebat Kembali Guyur Aceh Tengah, Korban Longsor Kembali Dihantui Kecemasan"
+11.04_2026-11-30,11.04,Kabupaten Aceh Tengah,2026-11-30,2026-12-06,4,2,2,2026-11-02;2026-11-09,Hujan Lebat Picu Banjir dan Longsor di Tiga Desa Aceh Tengah
+11.13_2026-10-07,11.13,Kabupaten Gayo Lues,2026-10-07,2026-10-12,3,3,3,,"HUJAN INTENSITAS TINGGI PICU TANAH LONGSOR DI GAYO LUES, AKSES JALAN DI DUA DESA TERDAMPAK"
+11.13_2026-10-19,11.13,Kabupaten Gayo Lues,2026-10-19,2026-10-20,2,2,2,2026-10-05;2026-10-26,"Excavator Tertimbun Longsor Susulan di Jalan Ketukah Gayo Lues, Operator Lompat Selamatkan Diri"
+11.13_2026-11-04,11.13,Kabupaten Gayo Lues,2026-11-04,2026-11-06,3,5,6,,"Longsor Terjang Sejumlah Desa di Gayo Lues, Jalan Lintas Sempat Lumpuh"
+11.13_2026-11-12,11.13,Kabupaten Gayo Lues,2026-11-12,2026-11-13,2,2,2,,"Banjir Rendam Rumah Warga, Jembatan Gantung Putus di Gayo Lues dan Jalur Blangkejeren-Rikit Gaib Tertimbun Longsor"
+11.13_2026-11-25,11.13,Kabupaten Gayo Lues,2026-11-25,2026-11-25,1,2,3,,"Longsor Putus Total Akses Jalan di Gayo Lues, Kendaraan Tak Bisa Melintas"
+12.06_2026-10-20,12.06,Kabupaten Karo,2026-10-20,2026-10-21,2,2,3,2026-10-06;2026-10-13;2026-10-27,Pemkab Karo gerak cepat bersihkan longsor di ruas jalan Barusjahe--Serdang
+12.07_2026-10-30,12.07,Kabupaten Deli Serdang,2026-10-30,2026-10-30,1,3,3,2026-10-02;2026-10-09;2026-10-16,"Banjir Bandang dan Longsor Terjang Deli Serdang, 11 Rumah Hanyut"
+12.08_2026-10-07,12.08,Kabupaten Simalungun,2026-10-07,2026-10-07,1,2,2,2026-10-14;2026-10-21;2026-10-28,Polres Simalungun Bantu Pembersihan Material Longsor di KSPN Lingkar Danau Toba
+12.08_2026-10-31,12.08,Kabupaten Simalungun,2026-10-31,2026-10-31,1,2,2,2026-10-03;2026-10-10;2026-10-17;2026-10-24,"Dua Kecamatan di Simalungun Diterjang Longsor, Jalan Dusun Terputus"
+12.08_2026-11-17,12.08,Kabupaten Simalungun,2026-11-17,2026-11-17,1,3,4,2026-11-03;2026-11-10,Longsor Sempat Tutup Jalan Provinsi di Simalungun Akibat Hujan Deras
+12.11_2026-10-26,12.11,Kabupaten Dairi,2026-10-26,2026-10-27,2,2,2,2026-10-05;2026-10-12;2026-10-19,Hujan Deras Picu Banjir dan Longsor di Dairi Sumut
+12.17_2026-10-11,12.17,Kabupaten Samosir,2026-10-11,2026-10-11,1,2,3,2026-10-04;2026-10-18;2026-10-25,"Cuaca Ekstrem Terjang Sumut: Samosir Dihantam Longsor, sedangkan Tapteng Banjir"
+12.72_2026-10-21,12.72,Kota Pematangsiantar,2026-10-21,2026-10-21,1,2,3,2026-10-07;2026-10-14;2026-10-28,"Hujan Deras Picu TPT MAN Pematangsiantar Ambruk, Material Longsor Tutupi Separuh Bahu Jalan - Mitra News"
+13.01_2026-10-12,13.01,Kabupaten Pesisir Selatan,2026-10-12,2026-10-13,2,3,5,2026-10-05;2026-10-26,"Banjir dan Longsor Terjang Pesisir Selatan Sumbar, 4.240 Warga Terdampak"
+13.02+13.72_2026-11-13,13.02+13.72,Solok (kabupaten dan kota),2026-11-13,2026-11-13,1,2,2,2026-11-20;2026-11-27,Longsor Timbun Jalan Air Tawar-Danau Talang di Solok
+13.06_2026-10-03,13.06,Kabupaten Agam,2026-10-03,2026-10-03,1,3,3,2026-10-24;2026-10-31,"Longsor Susulan Terjang Palembayan Agam, Jalan Tertutup hingga Listrik Padam"
+13.06_2026-11-12,13.06,Kabupaten Agam,2026-11-12,2026-11-20,7,4,6,2026-11-05,Hujan Deras Picu Bencana Longsor di Tiga Kecamatan Kabupaten Agam
+13.06_2026-11-24,13.06,Kabupaten Agam,2026-11-24,2026-11-24,1,4,4,2026-11-03;2026-11-10,Jalan provinsi di Agam tertimbun longsor dampak hujan cukup tinggi
+13.71_2026-10-13,13.71,Kota Padang,2026-10-13,2026-10-13,1,2,3,2026-10-06;2026-10-20;2026-10-27,"Tangani Banjir Padang dqn Longsor Pessel, PU Gerak"
+17.01_2026-10-07,17.01,Kabupaten Bengkulu Selatan,2026-10-07,2026-10-07,1,2,3,2026-10-14;2026-10-21;2026-10-28,"Tebing Lubuk Manau Longsor, Material Menutup Akses Jalan di Bengkulu Selatan"
+17.01_2026-11-19,17.01,Kabupaten Bengkulu Selatan,2026-11-19,2026-11-19,1,2,2,2026-11-05;2026-11-12;2026-11-26,"Longsor Tebing Lubuk Manau Bengkulu Selatan, Material Tutupi Setengah Badan Jalan"
+18.06_2026-11-12,18.06,Kabupaten Tanggamus,2026-11-12,2026-11-12,1,3,5,2026-11-05;2026-11-19;2026-11-26,Longsor di Kota Agung Timur Tanggamus Sempat Menutup Akses Jalan Batu Balai
+31.74_2026-11-11,31.74,Kota Administrasi Jakarta Selatan,2026-11-11,2026-11-13,2,5,6,2026-11-04;2026-11-18;2026-11-25,45 Jiwa Terdampak Longsor di Kawasan Mampang Jakarta Selatan
+31.74_2026-11-23,31.74,Kota Administrasi Jakarta Selatan,2026-11-23,2026-11-23,1,2,2,2026-11-02;2026-11-16;2026-11-30,"Kronologi Longsor Susulan di Pejaten Timur Jakarta Selatan, 9 Rumah Rusak sampai Akses Jalan Warga Terputus"
+32.01+32.71_2026-10-21,32.01+32.71,Bogor (kabupaten dan kota),2026-10-21,2026-10-21,1,4,5,,Longsor 8 Meter Terjang Dapur dan Kamar Mandi Rumah Warga di Cipaku Bogor
+32.01+32.71_2026-11-19,32.01+32.71,Bogor (kabupaten dan kota),2026-11-19,2026-11-22,2,3,5,2026-11-05;2026-11-12,"Longsor Terjang Persawahan di Bogor, Ribuan Ikan di Tambak Mati Terendam Lumpur"
+32.02+32.72_2026-10-30,32.02+32.72,Sukabumi (kabupaten dan kota),2026-10-30,2026-10-30,1,3,3,2026-10-09;2026-10-16;2026-10-23,"Longsor di Bantaran Sungai Sukabumi, Rumah Warga Ambruk dan Rusak Berat"
+32.02+32.72_2026-11-05,32.02+32.72,Sukabumi (kabupaten dan kota),2026-11-05,2026-11-05,1,2,2,,"Terputus Akibat Longsor, Jalan Babakanjaya-Bojonglongok Sukabumi Direkonstruksi"
+32.02+32.72_2026-11-25,32.02+32.72,Sukabumi (kabupaten dan kota),2026-11-25,2026-12-05,7,4,4,,"Tiga Desa di Sukabumi Terdampak Longsor, Akses Jalan Tertutup Material Tanah"
+32.03_2026-11-16,32.03,Kabupaten Cianjur,2026-11-16,2026-11-18,3,2,3,2026-11-09,BPBD Cianjur lakukan penanganan cepat longsor tutup jalur selatan
+32.03_2026-11-27,32.03,Kabupaten Cianjur,2026-11-27,2026-11-27,1,5,8,2026-11-06;2026-11-13,"Longsor Cianjur: Jembatan 30 Meter di Cidaun Roboh, 250 KK Terisolasi"
+32.05_2026-10-30,32.05,Kabupaten Garut,2026-10-30,2026-10-31,2,3,4,2026-10-02;2026-10-09;2026-10-16;2026-10-23,"Longsor Putus Akses Peundeuy-Cibalong Garut, Mobil Tak Bisa Lewat"
+32.05_2026-11-14,32.05,Kabupaten Garut,2026-11-14,2026-11-14,1,2,2,2026-11-07,"Tebing Setinggi 7 Meter di Garut Longsor, Akses Jalan Tertutup Material"
+32.05_2026-11-24,32.05,Kabupaten Garut,2026-11-24,2026-12-02,5,3,4,2026-11-10,"Hujan Deras Picu Longsor Berulang di Garut Selatan, 4 Desa Terdampak"
+32.06+32.78_2026-10-30,32.06+32.78,Tasikmalaya (kabupaten dan kota),2026-10-30,2026-11-02,2,4,4,2026-10-02;2026-10-09;2026-10-16;2026-10-23,"Hujan Guyur Tasikmalaya, Rentetan Bencana Longsor dan Pohon Tumbang Terjadi di Sejumlah Wilayah"
+32.06+32.78_2026-11-14,32.06+32.78,Tasikmalaya (kabupaten dan kota),2026-11-14,2026-12-01,12,6,8,,Hujan Deras Picu Banjir dan Longsor di 10 Kecamatan Tasikmalaya
+32.07_2026-10-03,32.07,Kabupaten Ciamis,2026-10-03,2026-10-06,3,5,6,2026-10-10;2026-10-17;2026-10-24,Longsor Putus Jalan Kabupaten di Selacai Ciamis
+32.07_2026-10-27,32.07,Kabupaten Ciamis,2026-10-27,2026-10-27,1,2,2,2026-10-13;2026-10-20,Longsor di Gunungsari Ciamis Menerjang Akses Jalan dan Saluran Irigasi Cikopeng
+32.11_2026-10-06,32.11,Kabupaten Sumedang,2026-10-06,2026-10-06,1,2,2,2026-10-13;2026-10-20;2026-10-27,"Kaget Batu Longsor Nyaris Menimpa, Gadis di Sumedang Tersungkur dari Motor"
+32.17_2026-10-27,32.17,Kabupaten Bandung Barat,2026-10-27,2026-10-27,1,8,8,2026-10-06;2026-10-20,"Longsor Terjang Padalarang Bandung Barat, Dua Rumah Rusak Tertimpa, Dinding Jebol"
+32.77_2026-10-14,32.77,Kota Cimahi,2026-10-14,2026-10-14,1,2,2,2026-10-07;2026-10-21;2026-10-28,Haru! Ibu Siti Nurjanah Korban Longsor Cibabat Akhirnya Dapat Rumah Baru dari Pemkot Cimahi
+32.77_2026-10-30,32.77,Kota Cimahi,2026-10-30,2026-10-30,1,3,3,2026-10-02;2026-10-09;2026-10-16;2026-10-23,"Longsor di Perumahan Buana Flamingo Cimahi, Jalan Ambles dan Bangunan Retak"
+33.01_2026-10-31,33.01,Kabupaten Cilacap,2026-10-31,2026-10-31,1,4,4,2026-10-03;2026-10-10;2026-10-24,Hujan Semalaman Picu Banjir dan Longsor di Tiga Kecamatan Cilacap
+33.02_2026-10-30,33.02,Kabupaten Banyumas,2026-10-30,2026-11-01,3,7,9,2026-10-02;2026-10-09;2026-10-16;2026-10-23,"Hujan Deras Sejak Subuh, Tiga Titik Longsor di Somagede Banyumas, Tembok Sekolah Roboh"
+33.02_2026-11-15,33.02,Kabupaten Banyumas,2026-11-15,2026-11-17,3,4,6,2026-11-22,BREAKING NEWS Warga Limpakuwus Banyumas Diduga Tertimbun Longsor saat Membersihkan Saluran Air
+33.02_2026-11-26,33.02,Kabupaten Banyumas,2026-11-26,2026-11-30,4,2,4,2026-11-05,"Dua Titik Longsor Terjang Desa Canduk Banyumas, Talud Sekolah dan Rumah Warga Rusak - radarbanyumas.disway.id"
+33.03_2026-11-19,33.03,Kabupaten Purbalingga,2026-11-19,2026-11-20,2,3,4,2026-11-05;2026-11-12,Tanah Longsor Rusak Dua Rumah Warga Desa Krangean Purbalingga
+33.03_2026-11-27,33.03,Kabupaten Purbalingga,2026-11-27,2026-11-28,2,5,5,2026-11-06;2026-11-13,"BREAKING NEWS Hujan Lebat Sejak Sore, Purbalingga Dilanda Longsor dan Tanah Ambles di Sejumlah Titik"
+33.04_2026-10-30,33.04,Kabupaten Banjarnegara,2026-10-30,2026-11-01,3,2,2,2026-10-02;2026-10-09;2026-10-16;2026-10-23,"BREAKING NEWS: Hujan Deras Picu Tanah Longsor di Desa Mlaya Banjarnegara, Satu Rumah Warga Jebol"
+33.04_2026-11-28,33.04,Kabupaten Banjarnegara,2026-11-28,2026-12-04,7,20,32,2026-11-07;2026-11-14;2026-11-21,"Longsor di Banjarnegara, 7 Hilang Tertimbun-142 Mengungsi"
+33.05_2026-11-01,33.05,Kabupaten Kebumen,2026-11-01,2026-11-01,1,3,6,2026-11-08;2026-11-22,"Hujan Deras Picu 15 Bencana di Kebumen: 9 Longsor dan 6 Pohon Tumbang, Kerugian Nyaris Rp410 Juta - radartegal.disway.id"
+33.05_2026-11-17,33.05,Kabupaten Kebumen,2026-11-17,2026-11-17,1,9,11,2026-11-03;2026-11-10;2026-11-24,"Hujan Deras Picu Banjir dan Longsor di Kebumen, Lima Warga Terpaksa Mengungsi - Insiden 24"
+33.05_2026-11-28,33.05,Kabupaten Kebumen,2026-11-28,2026-11-28,1,4,4,2026-11-07;2026-11-14;2026-11-21,Hujan Deras Picu Puluhan Titik Longsor di Kebumen
+33.13_2026-10-26,33.13,Kabupaten Karanganyar,2026-10-26,2026-10-26,1,2,2,2026-10-05;2026-10-12;2026-10-19,"Bencana Tanah Longsor di Maribaya, Polsek Karanganyar Bersihkan Longsoran"
+33.13_2026-11-19,33.13,Kabupaten Karanganyar,2026-11-19,2026-11-19,1,2,2,2026-11-05;2026-11-12;2026-11-26,"Hujan Angin Terjang Karanganyar, Pohon Tumbang dan Longsor"
+33.22+33.74_2026-11-18,33.22+33.74,Semarang (kabupaten dan kota),2026-11-18,2026-11-18,1,3,3,2026-11-11,Alat Pendeteksi Banjir dan Longsor di Semarang Hilang
+33.23_2026-11-16,33.23,Kabupaten Temanggung,2026-11-16,2026-11-16,1,3,3,2026-11-02;2026-11-09;2026-11-23;2026-11-30,"Longsor putus saluran irigasi di Temanggung, 40 hektare lahan pertanian terdampak"
+33.24_2026-11-07,33.24,Kabupaten Kendal,2026-11-07,2026-11-09,3,8,8,2026-11-14;2026-11-21;2026-11-28,"Breaking News, Longsor di Curug Lawe Kendal, 1 Wisatawan Tewas dan 3 Luka-Luka, Korban Lain Diduga Masih Tertimbun"
+33.26+33.75_2026-10-07,33.26+33.75,Pekalongan (kabupaten dan kota),2026-10-07,2026-10-07,1,7,9,2026-10-14;2026-10-21;2026-10-28,BNPB Sebut 2 Orang Tewas Tertimbun Tanah Longsor di Pekalongan
+34.01_2026-11-12,34.01,Kabupaten Kulon Progo,2026-11-12,2026-11-13,2,5,6,2026-11-05;2026-11-19;2026-11-26,Longsor di Kulon Progo Terjang Rumah dan Tutup Total Jalan Dekso-Samigaluh
+35.01_2026-10-30,35.01,Kabupaten Pacitan,2026-10-30,2026-11-02,2,2,2,2026-10-02;2026-10-16;2026-10-23,Gerak Cepat Babinsa Koramil 0801/01 Pacitan Bantu Bersihkan Material Longsor di Jalan Nasional Tamperan
+35.01_2026-11-24,35.01,Kabupaten Pacitan,2026-11-24,2026-11-24,1,5,7,2026-11-10;2026-11-17,"Dua Hari Diguyur Hujan Deras, Lima Kejadian Tanah Longsor Terjadi di Pacitan"
+35.03_2026-10-30,35.03,Kabupaten Trenggalek,2026-10-30,2026-11-02,4,8,15,2026-10-02;2026-10-09;2026-10-16;2026-10-23,Hujan Deras Semalaman Picu Banjir dan Longsor di Munjungan Trenggalek
+35.03_2026-11-23,35.03,Kabupaten Trenggalek,2026-11-23,2026-11-29,5,11,16,2026-11-09;2026-11-16,"Hujan Ngrecih Picu Plesengan Longsor, Jebol Tembok Rumah Guru SD di Munjungan Trenggalek"
+35.04_2026-11-04,35.04,Kabupaten Tulungagung,2026-11-04,2026-11-05,2,2,2,2026-11-11;2026-11-18,"Timbunan Longsor Tutup Ruas JLS Brumbun–Pantai Sine Tulungagung, Kementerian PU Terjunkan Alat Berat!"
+35.04_2026-11-27,35.04,Kabupaten Tulungagung,2026-11-27,2026-11-28,2,6,7,2026-11-13,"Hujan Deras Picu Longsor di Tulungagung, Jalan Desa hingga Rumah Warga Terdampak"
+35.05+35.72_2026-11-02,35.05+35.72,Blitar (kabupaten dan kota),2026-11-02,2026-11-02,1,3,3,2026-11-09;2026-11-16;2026-11-23,"Hujan Deras Picu Longsor di Tiga Kecamatan Kabupaten Blitar, Rumah Warga Rusak dan Jembatan Ambrol"
+35.05+35.72_2026-11-25,35.05+35.72,Blitar (kabupaten dan kota),2026-11-25,2026-11-25,1,6,7,2026-11-11;2026-11-18,Akses Jalan Penghubung 2 Desa di Doko Blitar sempat Tertutup Akibat Tebing Longsor Imbas Hujan Lebat
+35.07+35.73_2026-11-01,35.07+35.73,Malang (kabupaten dan kota),2026-11-01,2026-11-05,5,4,4,2026-11-08;2026-11-15;2026-11-22;2026-11-29,"30 Rumah Rusak Terdampak Longsor di Tirtoyudo Malang, Sejumlah Jalan Terputus!"
+35.07+35.73_2026-11-17,35.07+35.73,Malang (kabupaten dan kota),2026-11-17,2026-11-17,1,4,4,2026-11-10;2026-11-24,"Longsor dan Banjir Luapan Landa Tirtoyudo Malang, Sejumlah Rumah Rusak"
+35.08_2026-10-31,35.08,Kabupaten Lumajang,2026-10-31,2026-11-06,6,24,37,2026-10-03;2026-10-10;2026-10-17;2026-10-24,"Hujan Deras Picu Longsor di Lumajang, Ayah dan Anak Tewas Saat Tertidur"
+35.08_2026-11-26,35.08,Kabupaten Lumajang,2026-11-26,2026-11-27,2,6,10,2026-11-12;2026-11-19,Polisi dan Warga Bahu-Membahu Bersihkan Material Longsor di Lumajang
+35.09_2026-11-02,35.09,Kabupaten Jember,2026-11-02,2026-11-02,1,4,4,2026-11-16,KA Tawangalun Terlambat 4 Jam akibat Longsor yang Tutup Jalur Kereta di Jember
+35.09_2026-11-07,35.09,Kabupaten Jember,2026-11-07,2026-11-08,2,3,3,2026-11-21;2026-11-28,"Bantaran Sungai Ambrol karena Longsor di Jember, Tiga Rumah Warga Rusak"
+35.09_2026-11-13,35.09,Kabupaten Jember,2026-11-13,2026-11-13,1,2,2,2026-11-20;2026-11-27,"Longsor di Jember Putus Akses Jalan Antardesa, 100 Keluarga Terisolasi"
+35.10_2026-11-02,35.10,Kabupaten Banyuwangi,2026-11-02,2026-11-02,1,3,6,2026-11-09;2026-11-16;2026-11-23;2026-11-30,"Hujan Deras Picu Banjir hingga Longsor di Banyuwangi, Ini Sebarannya"
+35.14+35.75_2026-11-09,35.14+35.75,Pasuruan (kabupaten dan kota),2026-11-09,2026-11-09,1,3,3,2026-11-02;2026-11-16;2026-11-23,"Longsor Terjang Rumah Warga di Tosari Pasuruan, Dinding Dapur Sepanjang 8 Meter Roboh"
+35.20_2026-10-25,35.20,Kabupaten Magetan,2026-10-25,2026-10-26,2,6,7,2026-10-04;2026-10-11;2026-10-18,"Jalur Tapak-Sukowidi Magetan Tertutup Longsor, Evakuasi Pakai Alat Berat"
+35.24_2026-11-20,35.24,Kabupaten Lamongan,2026-11-20,2026-11-20,1,3,4,2026-11-06;2026-11-13;2026-11-27,"Hujan lebat picu pohon tumbang, banjir dan longsor di Lamongan"
+35.79_2026-10-29,35.79,Kota Batu,2026-10-29,2026-10-29,1,5,6,2026-10-01;2026-10-15;2026-10-22,"Hujan Deras di Kota Batu Picu Banjir dan Longsor, Rumah Warga Terendam hingga Warung Rusak"
+36.01_2026-10-05,36.01,Kabupaten Pandeglang,2026-10-05,2026-10-06,2,5,6,2026-10-12;2026-10-19,"Longsor 50 Meter Putus Akses Utama Desa Geredug Pandeglang, Warga Gotong Royong Bangun Jalan Darurat"
+51.01_2026-10-31,51.01,Kabupaten Jembrana,2026-10-31,2026-10-31,1,4,4,2026-10-03;2026-10-10;2026-10-17;2026-10-24,"Hujan Deras Picu Longsor-Pohon Tumbang di Jembrana, Senderan Jalan Ikut Jebol"
+51.01_2026-11-23,51.01,Kabupaten Jembrana,2026-11-23,2026-11-25,3,6,8,2026-11-09;2026-11-16;2026-11-30,"Hujan Lebat, Banjir hingga Longsor di 3 Lokasi Landa Jembrana"
+51.02_2026-10-20,51.02,Kabupaten Tabanan,2026-10-20,2026-10-20,1,3,4,2026-10-06;2026-10-13,"Longsor di Tabanan: 2 Rumah Rusak, 1 Warga Luka - kumparan.com"
+51.02_2026-10-28,51.02,Kabupaten Tabanan,2026-10-28,2026-10-30,3,5,7,2026-10-07;2026-10-14,"Longsor Timpa 3 Rumah di Sanggulan Tabanan, Gadis 21 Tahun Jadi Korban"
+51.02_2026-11-06,51.02,Kabupaten Tabanan,2026-11-06,2026-11-07,2,2,2,2026-11-13;2026-11-20,Longsor Terjang 4 Lokasi Pura Puncak Adeng Tabanan
+51.02_2026-11-30,51.02,Kabupaten Tabanan,2026-11-30,2026-11-30,1,2,2,2026-11-09,"Hujan Deras 3 Jam, Longsor Terjang Dua Desa di Pupuan Tabanan"
+51.03_2026-11-02,51.03,Kabupaten Badung,2026-11-02,2026-11-03,2,16,21,2026-11-16;2026-11-23;2026-11-30,"Glamping di Pelaga Badung Hanyut Diterjang Longsor, 2 Orang Hilang"
+51.03_2026-11-09,51.03,Kabupaten Badung,2026-11-09,2026-11-09,1,2,2,2026-11-16;2026-11-23;2026-11-30,"Update Longsor Pelaga Eco Park Badung Bali, SAR Resmi Ditutup, 2 Korban Masih Hilang usai 7 Hari"
+51.04_2026-11-03,51.04,Kabupaten Gianyar,2026-11-03,2026-11-03,1,3,3,2026-11-10;2026-11-17,"Hujan Deras Picu 24 Bencana di Gianyar, 16 Titik Longsor dan Layanan Air Bersih Terganggu"
+51.04_2026-11-24,51.04,Kabupaten Gianyar,2026-11-24,2026-11-25,2,4,6,2026-11-10;2026-11-17,Longsor Setinggi 15 Meter Putus Akses Jalan Warga dan Jalur Wisata di Gianyar
+51.05_2026-11-29,51.05,Kabupaten Klungkung,2026-11-29,2026-11-30,2,2,2,2026-11-01;2026-11-08;2026-11-15,"Hujan Deras Guyur Klungkung Bali: Pura Manik Tirta Terdampak Longsor, Wilayah Dawan Banjir"
+51.06_2026-11-02,51.06,Kabupaten Bangli,2026-11-02,2026-11-02,1,4,5,2026-11-09;2026-11-16,"Hujan Deras Picu Longsor di Pura Kehen Bangli Bali, Dua Kios Hancur - kumparan.com"
+51.06_2026-11-24,51.06,Kabupaten Bangli,2026-11-24,2026-11-24,1,2,3,2026-11-10;2026-11-17,"Hujan Picu Longsor dan Pohon Tumbang di Bangli, Rumah Warga juga Tergenang Air"
+51.07_2026-11-23,51.07,Kabupaten Karangasem,2026-11-23,2026-11-24,2,12,13,2026-11-16;2026-11-30,"Hujan Picu Longsor di Karangasem, Nenek 65 Tahun Hilang Tertimbun"
+51.71_2026-11-19,51.71,Kota Denpasar,2026-11-19,2026-11-19,1,3,5,2026-11-05;2026-11-12;2026-11-26,Pemkot Denpasar siapkan Belanja Tak Terduga TA 2026 untuk tangani bencana longsor
+53.10_2026-11-19,53.10,Kabupaten Manggarai,2026-11-19,2026-11-19,1,2,2,2026-11-05;2026-11-12;2026-11-26,"Gempa M 5,8 Guncang Manggarai, Picu Longsor dan Kepanikan Warga | Liputan 6 - SCTV"
+61.01_2026-11-13,61.01,Kabupaten Sambas,2026-11-13,2026-11-13,1,2,2,2026-11-06;2026-11-20;2026-11-27,"Rumah Baru di Selakau Timur Sambas Rusak Berat Diterjang Longsor, Warga Khawatir Susulan"
+61.03_2026-11-04,61.03,Kabupaten Sanggau,2026-11-04,2026-11-06,3,2,3,2026-11-11;2026-11-18;2026-11-25,"Banjir dan Tanah Longsor Terjadi di Desa Nekan Sanggau, Sejumlah Rumah Terdampak"
+61.06_2026-11-26,61.06,Kabupaten Kapuas Hulu,2026-11-26,2026-11-26,1,2,2,2026-11-05;2026-11-12,"Kapolres Kapuas Hulu Turun Langsung ke Lokasi Longsor, Bersama Satgas BATINSOR Lakukan Pembersihan Material Longsoran"
+63.06_2026-11-14,63.06,Kabupaten Hulu Sungai Selatan,2026-11-14,2026-11-14,1,3,4,2026-11-07;2026-11-21;2026-11-28,Longsor di Hulu Sungai Selatan Rusak 5 Rumah dan Putus Akses Jalan Desa
+91.03+91.71_2026-10-09,91.03+91.71,Jayapura (kabupaten dan kota),2026-10-09,2026-10-09,1,2,4,2026-10-02;2026-10-16;2026-10-23;2026-10-30,"Hujan Deras Terjang Jayapura, Banjir Capai 1 Meter! Mobil Warga Terseret Arus, Longsor Tutup Akses Jalan - Insiden 24"
