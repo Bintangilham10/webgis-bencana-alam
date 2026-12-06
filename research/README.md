@@ -31,6 +31,7 @@ research/.venv/Scripts/python research/03_cuaca_longsor.py bahaya # kelas bahaya
 research/.venv/Scripts/python research/04_model_longsor.py # pilih dan bekukan model dari kejadian 2017–2021
 research/.venv/Scripts/python research/05_uji_longsor.py --tahap waktu # uji konfirmatori pada kejadian 2022–2025, tanpa titik kontrol spasial
 research/.venv/Scripts/python research/05_uji_longsor.py # tahap lengkap, setelah unduhan bagian ruang selesai; angka tahap waktu harus terulang
+research/.venv/Scripts/python research/07_gambar_longsor.py # gambar hasil RQ-L2/L3 dari tabel hasil (tambah --sumber imerg untuk data pembanding)
 research/.venv/Scripts/python research/09_kinerja_sistem.py # ketersediaan dan latensi dari database SIGAP (RQ2)
 research/.venv/Scripts/python research/10_gempa_dirasakan.py # ±30 detik; pertama kali mengunduh GeoNames Indonesia (10 MB)
 research/.venv/Scripts/python research/11_usgs_dyfi.py --sampai 2026-11-24 # ±12 menit pertama kali (±650 permintaan, satu per detik)
@@ -67,6 +68,10 @@ Data CEWS dibaca dari arsip perekam (branch `arsip-data`, folder `bmkg-cews/`). 
 - **Aturan aplikasi.** Aturan v0.2 hanya memberi indikasi pada 3% hari kejadian. Aturan v1 (level pemicu SIGAP-L × kelas bahaya) memberi indikasi pada 22% hari kejadian dan 8–9% hari rujukan.
 - **Yang belum:** analisis spasial dengan data IFS (unduhan titik kontrol belum selesai), dan verifikasi arsip prakiraan sejak Oktober 2026.
 
+![AUC berpasangan delapan skor pada kejadian 2022–2025, dua panel. Terhadap hari lain di bulan yang sama: SIGAP-L 0,716, peringatan hujan BMKG 0,525, potensi bulanan PVMBG 0,5 menurut rancangan. Terhadap tanggal yang sama di bulan lain: SIGAP-L 0,724, BMKG 0,575, PVMBG 0,562.](results/rq_l23_auc.png)
+
+Gambar dibuat `07_gambar_longsor.py` dari `results/rq_l23_ringkasan.csv`; versi berbahasa Inggris untuk makalah ada di `results/rq_l23_auc_en.png`, dan versi dengan hujan IMERG di `results/rq_l23_auc_imerg.png` dan `rq_l23_auc_imerg_en.png`.
+
 **Arsip prospektif (Tahap 4).** Perekam di GitHub Actions menyimpan indikasi SIGAP untuk setiap siklus model ECMWF (00Z dan 12Z) ke branch `arsip-data` (`sigap-indikasi/`), lengkap dengan hujan di 3.219 titik pantau, versi aturan, dan hash titik pantau. Commit git memberi cap waktu publik sebelum kejadian, jadi verifikasi musim hujan 2026/27 bisa dilakukan per lead time (tanggal prakiraan − tanggal inisialisasi model), dan indikasi bisa dihitung ulang dengan aturan versi baru pada prakiraan yang sama persis. Waktu terbit peringatan CEWS juga tercatat sampai ±1 jam.
 
 **Latensi (RQ2).** BMKG baru menerbitkan gempa di feed publik beberapa menit setelah kejadian: median 17,1 menit (p90 40,1) untuk 26 gempa dirasakan yang tertangkap server produksi, 13–23 Okt 2026 (laptop, 26 Sep–1 Okt: median 22,6 menit dari 6 gempa). Karena itu latensi dilaporkan dalam dua bagian: jeda sumber (waktu kejadian → muncul di feed, diperkirakan dari event yang tertangkap saat server memantau) dan jeda sistem SIGAP (muncul di feed → tersimpan, paling lama satu interval sinkronisasi, ≤ 60 detik di server). Target "gempa masuk ≤ 2 menit dari kejadian" tidak bisa dicapai sistem mana pun yang memakai feed publik.
@@ -92,6 +97,7 @@ Data CEWS dibaca dari arsip perekam (branch `arsip-data`, folder `bmkg-cews/`). 
 | `04_model_longsor.py` | RQ-L2/L3: validasi silang empat kandidat pada kejadian 2017–2021, pemilihan, dan pembekuan model ke `results/longsor_model.json` |
 | `05_uji_longsor.py` | RQ-L2/L3: uji konfirmatori model beku pada kejadian 2022–2025 terhadap produk resmi, BILEWS, dan aturan aplikasi; sensitivitas dan lead time |
 | `06_evaluasi_rq_l1.py` | AUC berpasangan, POD/POFD/TSS, CI bootstrap klaster, analisis sensitivitas, dan EDuMaP untuk CEWS |
+| `07_gambar_longsor.py` | RQ-L2/L3: gambar AUC tiap skor dengan selang kepercayaannya, dibaca dari `results/rq_l23_ringkasan.csv` (Indonesia, Inggris, dan latar gelap) |
 | `09_kinerja_sistem.py` | Ketersediaan sinkronisasi per sumber (gagal jaringan klien dipisah dari gagal sumber) dan latensi gempa BMKG |
 | `10_gempa_dirasakan.py` | Gempa dirasakan BMKG dari arsip perekam: satu baris per gempa dan per lokasi laporan, dengan koordinat |
 | `11_usgs_dyfi.py` | Laporan guncangan USGS (DYFI) per kotak 10 km untuk gempa M ≥ 5 sejak 2010 |

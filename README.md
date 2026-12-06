@@ -235,6 +235,11 @@ RQ-L2 and RQ-L3 follow the same rule in [`research/PROTOKOL_LONGSOR.md`](researc
 | Landslide day vs other days in the same month | 0.716 [0.660, 0.763] | 0.5 by design for a monthly product; 0.525 for BMKG | |
 | Model with soil moisture vs rainfall only | 0.722 | 0.722 | 0.000 [−0.002, 0.001] |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="research/results/rq_l23_auc_en_gelap.png">
+  <img src="research/results/rq_l23_auc_en.png" alt="Dot-and-interval chart of paired AUC for eight scores in two panels. Against other days in the same month: SIGAP-L 0.716, BMKG warning 0.525, PVMBG monthly potential 0.5 by design. Against the same day in other months: SIGAP-L 0.724, BMKG warning 0.575, PVMBG monthly potential 0.562. One-day rain and the BILEWS effective 3-day rain sit close to SIGAP-L; the BILEWS operational thresholds and both app rules sit between 0.51 and 0.57.">
+</picture>
+
 - The chosen model is the simplest candidate: rain on the day and on the two days before. Rain from days 3–32 and soil moisture added nothing, in cross-validation or in the test.
 - It keeps its skill as a forecast. For the 110 landslides since February 2024, the within-month AUC is 0.79 with archived rain, 0.77 with the ECMWF forecast issued one day earlier and 0.80 two days earlier (GFS 0.71 and 0.76, JMA 0.73 and 0.73).
 - It is not better than the rain of the day alone (difference −0.011 [−0.048, 0.028]). The gain over the official products comes from updating every day with open rain data, not from a complex model.
@@ -355,7 +360,7 @@ TEST_DATABASE_URL=postgres://sigap:sigap@localhost:5433/sigap_test npm test
 
 In PowerShell: `$env:TEST_DATABASE_URL="postgres://sigap:sigap@localhost:5433/sigap_test"; npm test`
 
-Current counts: 222 server tests (with the integration database), 70 recorder tests, 197 research tests, and 24 tests of the latency recorder (`npm run test:skrip` in `e2e/`). One research test reproduces the worked example of the EDuMaP paper, and the landslide trigger model is tested end to end on made-up data whose coefficients are known.
+Current counts: 222 server tests (with the integration database), 70 recorder tests, 201 research tests, and 24 tests of the latency recorder (`npm run test:skrip` in `e2e/`). One research test reproduces the worked example of the EDuMaP paper, and the landslide trigger model is tested end to end on made-up data whose coefficients are known.
 
 End-to-end tests in [`e2e/`](e2e) run the test plan from the course proposal (scenarios P1–P8 and L1–L6) against a running app with Playwright, in Chrome, Edge, Firefox, WebKit, and two 390 px phone profiles, plus scripts for data accuracy against BMKG, MAGMA, and InaRISK and for performance (API timings and Lighthouse). Results and the defects they found are in [`docs/pengujian/README.md`](docs/pengujian/README.md) (in Indonesian).
 
