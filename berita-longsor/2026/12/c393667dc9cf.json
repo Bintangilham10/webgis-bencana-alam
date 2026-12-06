@@ -1,0 +1,26 @@
+{
+  "guid": "CBMigAFBVV95cUxQaHUxOVA1S01sUXpsUUZhaEFrVXVXR2hoTUhYbXZUcUhCRlpabmd1ODlReDlhbzdsck5od203dlMtRDdncjdEQ2JFSjgwbm93ZC1tV3BjM2NSbmctT3RnQ0pzVnhXb3JYc25MRk54ZmlfZHV4WkFfenF4ai1xSHZkNQ",
+  "title": "Cuaca Ekstrem Rusak 91 Rumah di Majalengka dan Konawe Selatan, BNPB Ingatkan Longsor - PELITA KARAWANG",
+  "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQaHUxOVA1S01sUXpsUUZhaEFrVXVXR2hoTUhYbXZUcUhCRlpabmd1ODlReDlhbzdsck5od203dlMtRDdncjdEQ2JFSjgwbm93ZC1tV3BjM2NSbmctT3RnQ0pzVnhXb3JYc25MRk54ZmlfZHV4WkFfenF4ai1xSHZkNQ?oc=5",
+  "source": "PELITA KARAWANG",
+  "source_url": "https://www.pelitakarawang.com",
+  "published_at": "2026-12-05T19:10:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-06T00:00:53.309Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "74.05",
+      "nama": "Kabupaten Konawe Selatan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.10",
+      "nama": "Kabupaten Majalengka",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
