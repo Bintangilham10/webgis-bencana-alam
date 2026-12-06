@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.06.04.18.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-06T10:29:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-06T10:39:00+07:00</effective>
+    <expires>2026-12-06T14:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Lampung</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 06 December 2026, 10:39 WIB di sebagian wilayah Lampung, khususnya di JABUNG, PALAS.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 06 December 2026, 14:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CLG/2026/12/06/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Lampung</areaDesc>
+      <polygon>-5.613,105.716 -5.623,105.713 -5.642,105.720 -5.641,105.713 -5.634,105.710 -5.632,105.702 -5.644,105.695 -5.653,105.707 -5.657,105.706 -5.658,105.702 -5.698,105.694 -5.704,105.664 -5.697,105.654 -5.688,105.645 -5.683,105.647 -5.665,105.645 -5.657,105.635 -5.646,105.639 -5.643,105.629 -5.610,105.630 -5.607,105.617 -5.594,105.614 -5.583,105.616 -5.575,105.624 -5.562,105.623 -5.553,105.633 -5.554,105.644 -5.563,105.659 -5.574,105.654 -5.584,105.657 -5.593,105.669 -5.609,105.675 -5.612,105.686 -5.597,105.690 -5.600,105.706 -5.610,105.710 -5.613,105.716</polygon>
+      <polygon>-5.410,105.734 -5.433,105.746 -5.443,105.738 -5.473,105.743 -5.503,105.754 -5.513,105.745 -5.554,105.725 -5.577,105.747 -5.587,105.746 -5.601,105.734 -5.613,105.734 -5.613,105.716 -5.610,105.710 -5.600,105.706 -5.597,105.690 -5.612,105.686 -5.609,105.675 -5.593,105.669 -5.584,105.657 -5.574,105.654 -5.563,105.659 -5.554,105.644 -5.553,105.633 -5.518,105.631 -5.511,105.669 -5.492,105.675 -5.482,105.675 -5.478,105.666 -5.473,105.665 -5.456,105.674 -5.453,105.669 -5.457,105.667 -5.436,105.647 -5.427,105.643 -5.415,105.645 -5.405,105.695 -5.393,105.697 -5.375,105.685 -5.361,105.695 -5.377,105.706 -5.404,105.716 -5.410,105.734</polygon>
+    </area>
+  </info>
+</alert>
