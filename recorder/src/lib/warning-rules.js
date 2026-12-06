@@ -1,7 +1,9 @@
 import rules from './rules.json' with { type: 'json' };
 
 // Logika peringatan dini berbasis aturan (plan §8). Semua ambang ada di
-// rules.json (folder ini) supaya bisa dikalibrasi (RQ-L2) tanpa mengubah kode.
+// rules.json (folder ini) supaya bisa diganti tanpa mengubah kode. Sejak v1.0
+// indikasi tanah longsor memakai pemicu SIGAP-L hasil riset (RQ-L2/L3); indikasi
+// hujan lebat dan banjir masih aturan awal yang belum dikalibrasi.
 // Fungsi di sini dipakai bersama oleh cek risiko titik dan indikasi kab/kota di
 // server (server/src/lib/warning-rules.js mengekspor ulang) serta arsip indikasi
 // di perekam (sources/sigap-indikasi.js), jadi semuanya memakai aturan yang sama.
@@ -11,7 +13,6 @@ export const RULES_VERSION = rules.version;
 export const WARNING_LEVELS = rules.warningLevels;
 
 const CLASS_IDS = rules.hazardClasses.map((c) => c.id);
-const RAIN_IDS = rules.rainCategories.map((c) => c.id);
 
 // Kelas BNPB dari indeks 0–1, sepertiga dengan batas atas inklusif: rendah ≤ 1/3,
 // sedang ≤ 2/3, tinggi > 2/3. Batas di rules.json (0,3334 dan 0,6667) sedikit di
@@ -41,11 +42,26 @@ export function slopeClass(degrees) {
   return rules.slopeClasses.classes.findLast((c) => degrees >= c.min) ?? null;
 }
 
-const rainCategoryById = (id) => rules.rainCategories.find((c) => c.id === id);
-const rainRank = (category) => (category ? RAIN_IDS.indexOf(category.id) : -1);
-
 export function warningLevel(rainCategoryId, hazardClassId) {
   const row = rules.rainHazardMatrix.levels[rainCategoryId];
+  const column = CLASS_IDS.indexOf(hazardClassId);
+  return row && column !== -1 ? row[column] : 0;
+}
+
+// Pemicu longsor SIGAP-L untuk satu hari: skor dari hujan hari itu dan jumlah hujan
+// dua hari sebelumnya (mm), dan tingkat pemicu 0–3 = banyaknya ambang yang tercapai.
+// Koefisien dan ambang ada di rules.landslideTrigger, disalin dari model yang
+// dibekukan di research/results/longsor_model.json.
+export function landslideTrigger(dayMm, previousTwoDaysMm) {
+  const { coefficients, thresholds } = rules.landslideTrigger;
+  const score = coefficients.day * Math.log1p(dayMm) + coefficients.previousTwoDays * Math.log1p(previousTwoDaysMm);
+  return { score, level: thresholds.filter((threshold) => score >= threshold).length };
+}
+
+// Level indikasi longsor dari tingkat pemicu (1–3) dan kelas bahaya; tingkat 0,
+// kelas tak dikenal, atau di luar zona bahaya = Normal.
+export function landslideLevel(triggerLevel, hazardClassId) {
+  const row = rules.landslideTrigger.levels[triggerLevel - 1];
   const column = CLASS_IDS.indexOf(hazardClassId);
   return row && column !== -1 ? row[column] : 0;
 }
@@ -59,19 +75,28 @@ const formatIndex = (index) => indexFormat.format(index);
 const known = (days) => days.filter((d) => Number.isFinite(d.precipitationMm));
 const peakDay = (days) => days.reduce((max, d) => (d.precipitationMm > max.precipitationMm ? d : max));
 
-// Hari prakiraan dengan akumulasi hujan N hari bergulir terbesar. Jendela untuk
-// hari-hari pertama ikut menghitung hujan beberapa hari terakhir (pastDays),
-// karena tanah yang sudah basah lebih mudah longsor.
-function wettestWindow(pastDays, days, windowDays) {
+// Hari prakiraan dengan skor pemicu longsor tertinggi. Hujan dua hari sebelumnya
+// diambil dari hari prakiraan yang lebih awal dan dari hujan beberapa hari terakhir
+// (pastDays). Hari sebelumnya yang datanya tidak ada dihitung 0 mm, jadi skornya
+// batas bawah; hari prakiraan yang hujannya tidak ada dilewati.
+function strongestTrigger(pastDays, days) {
   const series = [...pastDays, ...days];
   let best = null;
   days.forEach((day, k) => {
-    const end = pastDays.length + k;
-    const total = known(series.slice(Math.max(0, end - windowDays + 1), end + 1)).reduce((sum, d) => sum + d.precipitationMm, 0);
-    if (!best || total > best.total) best = { date: day.date, total };
+    if (!Number.isFinite(day.precipitationMm)) return;
+    const i = pastDays.length + k;
+    const beforeMm = known([series[i - 1], series[i - 2]].filter(Boolean)).reduce((sum, d) => sum + d.precipitationMm, 0);
+    const trigger = landslideTrigger(day.precipitationMm, beforeMm);
+    if (!best || trigger.score > best.score) best = { ...trigger, date: day.date, rainMm: day.precipitationMm, beforeMm };
   });
   return best;
 }
+
+const TRIGGER_TEXT = ['di bawah ambang pemicu longsor', 'pemicu longsor tingkat 1 dari 3', 'pemicu longsor tingkat 2 dari 3', 'pemicu longsor tingkat 3 dari 3'];
+
+// "hujan 40 mm pada hari itu dan 50 mm dalam dua hari sebelumnya (pemicu longsor tingkat 2 dari 3)".
+const triggerText = (rainy, trigger) =>
+  `${rainy.length > 1 ? 'pemicu tertinggi: ' : ''}hujan ${formatMm(trigger.rainMm)} pada hari itu dan ${formatMm(trigger.beforeMm)} dalam dua hari sebelumnya (${TRIGGER_TEXT[trigger.level]})`;
 
 // "hujan tertinggi 72 mm/hari" untuk beberapa hari, "hujan 72 mm/hari" untuk satu hari.
 const rainText = (rainy, peak) =>
@@ -94,7 +119,11 @@ export function heavyRainIndication(days) {
   };
 }
 
-// Indikasi banjir dan longsor per titik: hujan tertinggi × kelas bahaya.
+// Indikasi banjir dan longsor per titik.
+// - Banjir: kategori hujan harian tertinggi × kelas bahaya.
+// - Longsor (sejak v1.0): tingkat pemicu SIGAP-L tertinggi × kelas bahaya. Pemicunya
+//   dihitung dari hujan hari itu dan dua hari sebelumnya, jadi hujan yang sudah
+//   turun (pastDays) ikut menentukan.
 // hazards: { banjir: { index } | { class } | { error }, longsor: ... } — index dari
 // identify InaRISK (cek risiko) atau class dari raster kelas (indikasi kab/kota).
 // error = identify gagal: kelasnya tidak diketahui, bukan "di luar zona bahaya".
@@ -106,32 +135,28 @@ export function rainHazardIndications(hazards, days, pastDays = []) {
   const rainy = known(days);
   if (!rainy.length) return [];
   const peak = peakDay(rainy);
-  const { days: windowDays, minTotalMm } = rules.landslideAntecedentRain;
-  const wettest = wettestWindow(pastDays, days, windowDays);
+  const rain = rainCategory(peak.precipitationMm);
+  const trigger = strongestTrigger(pastDays, days);
 
   return rules.rainHazardMatrix.hazards.map((hazard) => {
     const index = hazards[hazard]?.index ?? null;
     const cls = hazards[hazard]?.class ?? hazardClass(index);
-    let rain = rainCategory(peak.precipitationMm);
-    let why = rainText(rainy, peak);
-    let peakDate = peak.date;
+    const landslide = hazard === 'longsor';
+    const why = landslide ? triggerText(rainy, trigger) : rainText(rainy, peak);
+    const peakDate = landslide ? trigger.date : peak.date;
+    const rainMm = landslide ? trigger.rainMm : peak.precipitationMm;
+    const levelIn = (classId) => (landslide ? landslideLevel(trigger.level, classId) : warningLevel(rain?.id, classId));
 
-    if (hazard === 'longsor' && wettest.total >= minTotalMm && rainRank(rain) < RAIN_IDS.indexOf('lebat')) {
-      rain = rainCategoryById('lebat');
-      why = `akumulasi hujan ${windowDays} hari ${formatMm(wettest.total)} (setara hujan lebat untuk longsor)`;
-      peakDate = wettest.date;
-    }
-
-    const level = cls ? warningLevel(rain?.id, cls.id) : 0;
+    const level = cls ? levelIn(cls.id) : 0;
     let hazardText = 'lokasi di luar zona bahaya InaRISK';
     if (cls) hazardText = index == null ? `zona bahaya ${cls.label.toLowerCase()} (InaRISK)` : `indeks bahaya ${cls.label.toLowerCase()} (${formatIndex(index)})`;
     else if (hazards[hazard]?.error) {
       hazardText = 'kelas bahaya InaRISK tidak tersedia saat ini';
-      if (rules.rainHazardMatrix.levels[rain?.id]?.some((l) => l > 0)) {
-        return { hazard, level: null, label: UNKNOWN_LEVEL_LABEL, reason: `${why}; ${hazardText}`, peakDate, rainMm: peak.precipitationMm };
+      if (CLASS_IDS.some((classId) => levelIn(classId) > 0)) {
+        return { hazard, level: null, label: UNKNOWN_LEVEL_LABEL, reason: `${why}; ${hazardText}`, peakDate, rainMm };
       }
     }
-    return { hazard, level, label: WARNING_LEVELS[level], reason: `${why}; ${hazardText}`, peakDate, rainMm: peak.precipitationMm };
+    return { hazard, level, label: WARNING_LEVELS[level], reason: `${why}; ${hazardText}`, peakDate, rainMm };
   });
 }
 
