@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { hazardClassByValue, heavyRainIndication, outlookIndications, rainHazardIndications } from '../src/lib/warning-rules.js';
+import {
+  hazardClassByValue, heavyRainIndication, landslideLevel, landslideTrigger, outlookIndications, rainHazardIndications, RULES_VERSION,
+} from '../src/lib/warning-rules.js';
 import { rainPoint, regionDailyOutlook, regionOutlook, summarizeDays } from '../src/risk/outlook.js';
 import { fetchRainPoints, rainBatchUrl } from '../src/sources/open-meteo.js';
 
@@ -9,7 +11,32 @@ const PAST_DATES = ['2026-09-26', '2026-09-27', '2026-09-28'];
 const series = (values, dates = DATES) => values.map((precipitationMm, i) => ({ date: dates[i], precipitationMm }));
 const rain = (forecast, past = [0, 0, 0]) => ({ days: series(forecast), pastDays: series(past, PAST_DATES) });
 
-describe('aturan v0.1: hujan lebat dan akumulasi bergulir', () => {
+describe('aturan v1.0: hujan lebat, banjir, dan pemicu longsor', () => {
+  test('pemicu longsor SIGAP-L: skor, tingkat, dan level per kelas bahaya', () => {
+    assert.equal(RULES_VERSION, 'v1.0');
+    // Koefisien dan ambang dari model yang dibekukan (research/results/longsor_model.json).
+    assert.equal(landslideTrigger(0, 0).level, 0);
+    assert.equal(landslideTrigger(30, 30).level, 1);
+    assert.equal(landslideTrigger(40, 50).level, 2);
+    assert.equal(landslideTrigger(120, 70).level, 3);
+    assert.ok(Math.abs(landslideTrigger(40, 50).score - 3.21) < 0.001);
+    // Skor naik bila hujan hari itu atau hujan dua hari sebelumnya naik.
+    assert.ok(landslideTrigger(41, 50).score > landslideTrigger(40, 50).score);
+    assert.ok(landslideTrigger(40, 51).score > landslideTrigger(40, 50).score);
+    // Skor menjumlahkan logaritma: hujan ekstrem sesudah dua hari yang benar-benar kering
+    // tetap di bawah ambang (hari itu tetap muncul sebagai indikasi hujan lebat).
+    assert.equal(landslideTrigger(150, 0).level, 0);
+    assert.equal(landslideTrigger(150, 3).level, 1);
+
+    // Tingkat pemicu × kelas bahaya: susunan yang sama dengan matriks hujan × bahaya.
+    const perKelas = (tingkat) => ['rendah', 'sedang', 'tinggi'].map((kelas) => landslideLevel(tingkat, kelas));
+    assert.deepEqual(perKelas(0), [0, 0, 0]);
+    assert.deepEqual(perKelas(1), [0, 1, 1]);
+    assert.deepEqual(perKelas(2), [1, 1, 2]);
+    assert.deepEqual(perKelas(3), [1, 2, 3]);
+    assert.equal(landslideLevel(3, undefined), 0);
+  });
+
   test('indikasi hujan lebat dari kategori hujan harian tertinggi', () => {
     const lebat = heavyRainIndication(series([12, 72, 3]));
     assert.equal(lebat.level, 1);
@@ -22,19 +49,33 @@ describe('aturan v0.1: hujan lebat dan akumulasi bergulir', () => {
     assert.equal(heavyRainIndication(series([null, null, null])), null);
   });
 
-  test('akumulasi 3 hari ikut menghitung hujan beberapa hari terakhir, hanya untuk longsor', () => {
+  test('pemicu longsor ikut menghitung hujan dua hari terakhir; banjir tidak', () => {
     const hazards = { banjir: { class: hazardClassByValue(3) }, longsor: { class: hazardClassByValue(3) } };
-    // Hari pertama prakiraan: 40 + 20 (dua hari terakhir) + 45 = 105 mm.
+    // Hari pertama prakiraan: 45 mm sesudah 40 + 20 mm dalam dua hari terakhir = tingkat 2, di zona tinggi = Siaga.
     const wet = rainHazardIndications(hazards, series([45, 5, 0]), series([50, 40, 20], PAST_DATES));
     const byHazard = Object.fromEntries(wet.map((i) => [i.hazard, i]));
-    assert.equal(byHazard.longsor.level, 1);
+    assert.equal(byHazard.longsor.level, 2);
+    assert.equal(byHazard.longsor.label, 'Siaga');
     assert.equal(byHazard.longsor.peakDate, '2026-09-29');
-    assert.match(byHazard.longsor.reason, /akumulasi hujan 3 hari 105 mm.*zona bahaya tinggi \(InaRISK\)/);
+    assert.equal(byHazard.longsor.rainMm, 45);
+    assert.equal(
+      byHazard.longsor.reason,
+      'pemicu tertinggi: hujan 45 mm pada hari itu dan 60 mm dalam dua hari sebelumnya (pemicu longsor tingkat 2 dari 3); zona bahaya tinggi (InaRISK)',
+    );
     assert.equal(byHazard.banjir.level, 0);
 
-    // Tanpa hujan hari-hari terakhir, jendela terbasah hanya 50 mm.
-    const dry = rainHazardIndications(hazards, series([45, 5, 0]));
-    assert.equal(dry.find((i) => i.hazard === 'longsor').level, 0);
+    // Hujan yang sama tanpa hujan sebelumnya: di bawah ambang pemicu.
+    const dry = rainHazardIndications(hazards, series([45, 5, 0])).find((i) => i.hazard === 'longsor');
+    assert.equal(dry.level, 0);
+    assert.match(dry.reason, /di bawah ambang pemicu longsor/);
+  });
+
+  test('hujan hari sebelumnya yang tidak ada datanya dihitung 0 mm', () => {
+    const hazards = { longsor: { class: hazardClassByValue(3) } };
+    const longsor = (past) => rainHazardIndications(hazards, series([45], ['2026-09-29']), series(past, PAST_DATES)).find((i) => i.hazard === 'longsor');
+    assert.equal(longsor([50, 40, 20]).level, 2);
+    assert.match(longsor([50, null, 20]).reason, /^hujan 45 mm pada hari itu dan 20 mm dalam dua hari sebelumnya/);
+    assert.equal(longsor([50, null, null]).level, 0);
   });
 
   test('kelas dari raster (1–3) dan di luar zona (0)', () => {
@@ -62,7 +103,7 @@ describe('indikasi per kab/kota', () => {
   const points = [
     { hazard: 'acuan', kelas: 0, lat: -7.0, lon: 107.0, rain: rain([10, 5, 0]) },
     { hazard: 'banjir', kelas: 3, lat: -6.9, lon: 107.1, rain: rain([20, 120, 0]) },
-    { hazard: 'longsor', kelas: 2, lat: -7.2, lon: 107.3, rain: rain([60, 10, 0]) },
+    { hazard: 'longsor', kelas: 2, lat: -7.2, lon: 107.3, rain: rain([60, 10, 0], [0, 20, 20]) },
     { hazard: 'longsor', kelas: 3, lat: -7.4, lon: 107.2, rain: rain([30, 10, 0]) },
   ];
   const rainAt = (point) => point.rain;
@@ -74,16 +115,18 @@ describe('indikasi per kab/kota', () => {
     assert.deepEqual([outlook.hujan.lat, outlook.hujan.lon], [-6.9, 107.1]);
     assert.equal(outlook.banjir.level, 2);
     assert.equal(outlook.banjir.peakDate, '2026-09-30');
-    // Hujan lebat di zona sedang (Waspada) mengalahkan hujan sedang di zona tinggi (Normal).
+    // Pemicu tingkat 2 di zona sedang (Waspada) mengalahkan hujan di bawah ambang pemicu di zona tinggi (Normal).
     assert.equal(outlook.longsor.level, 1);
+    assert.equal(outlook.longsor.peakDate, '2026-09-29');
     assert.deepEqual([outlook.longsor.lat, outlook.longsor.lon], [-7.2, 107.3]);
     assert.match(outlook.longsor.reason, /zona bahaya sedang \(InaRISK\)/);
   });
 
   test('level sama: titik dengan hujan tertinggi yang dipilih', () => {
+    // Keduanya Waspada: tingkat 2 di zona sedang (60 mm) dan tingkat 1 di zona tinggi (90 mm).
     const tie = [
-      { hazard: 'longsor', kelas: 2, lat: -7.2, lon: 107.3, rain: rain([60, 0, 0]) },
-      { hazard: 'longsor', kelas: 3, lat: -7.4, lon: 107.2, rain: rain([0, 90, 0]) },
+      { hazard: 'longsor', kelas: 2, lat: -7.2, lon: 107.3, rain: rain([60, 0, 0], [0, 20, 20]) },
+      { hazard: 'longsor', kelas: 3, lat: -7.4, lon: 107.2, rain: rain([0, 90, 0], [0, 0, 10]) },
     ];
     const outlook = byHazard(regionOutlook(tie, rainAt));
     assert.equal(outlook.longsor.level, 1);
@@ -120,20 +163,22 @@ describe('indikasi per kab/kota', () => {
     assert.equal(later.banjir.peakDate, null);
   });
 
-  test('akumulasi longsor per hari memakai hujan hari-hari sebelumnya', () => {
+  test('pemicu longsor per hari memakai hujan dua hari sebelumnya', () => {
     const wet = [{ hazard: 'longsor', kelas: 3, lat: -7.4, lon: 107.2, rain: rain([30, 40, 0], [0, 10, 20]) }];
+    const longsor = (daily, date) => daily.find((d) => d.date === date && d.hazard === 'longsor');
     const daily = regionDailyOutlook(wet, rainAt, DATES);
-    const longsor = (date) => daily.find((d) => d.date === date && d.hazard === 'longsor');
-    // 10 + 20 + 30 = 60 mm pada 29 Sep; 20 + 30 + 40 = 90 mm pada 30 Sep: belum 100 mm.
-    assert.equal(longsor('2026-09-30').level, 0);
-    const wetter = regionDailyOutlook([{ ...wet[0], rain: rain([30, 75, 0], [0, 10, 20]) }], rainAt, DATES);
-    const day2 = wetter.find((d) => d.date === '2026-09-30' && d.hazard === 'longsor');
-    assert.equal(day2.level, 1);
-    assert.match(day2.reason, /^hujan 75 mm\/hari \(hujan lebat\)/);
-    const day3 = wetter.find((d) => d.date === '2026-10-01' && d.hazard === 'longsor');
-    assert.equal(day3.level, 1);
-    // 1 Okt kering, tetapi 30 + 75 + 0 = 105 mm dalam 3 hari: setara hujan lebat untuk longsor.
-    assert.match(day3.reason, /^akumulasi hujan 3 hari 105 mm/);
+    // 29 Sep: 30 mm sesudah 10 + 20 mm = tingkat 1. 30 Sep: 40 mm sesudah 20 + 30 mm = tingkat 2.
+    // 1 Okt: kering sesudah 30 + 40 mm = di bawah ambang. Zona tinggi: Waspada, Siaga, Normal.
+    assert.deepEqual(DATES.map((date) => longsor(daily, date).level), [1, 2, 0]);
+    assert.equal(
+      longsor(daily, '2026-09-30').reason,
+      'hujan 40 mm pada hari itu dan 50 mm dalam dua hari sebelumnya (pemicu longsor tingkat 2 dari 3); zona bahaya tinggi (InaRISK)',
+    );
+    assert.match(longsor(daily, '2026-10-01').reason, /^hujan 0 mm pada hari itu dan 70 mm dalam dua hari sebelumnya \(di bawah ambang pemicu longsor\)/);
+
+    // Prakiraan yang sama sesudah tiga hari kering: 29 Sep di bawah ambang, 30 Sep tinggal tingkat 1.
+    const dry = regionDailyOutlook([{ ...wet[0], rain: rain([30, 40, 0]) }], rainAt, DATES);
+    assert.deepEqual(DATES.map((date) => longsor(dry, date).level), [0, 1, 0]);
   });
 });
 

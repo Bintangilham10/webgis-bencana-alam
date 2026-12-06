@@ -139,6 +139,24 @@ class AturanV02Test(unittest.TestCase):
             for kelas in (1, 2, 3):
                 self.assertEqual(pemicu.level_v1(level, kelas), pemicu.level_v02(minimum, minimum, kelas))
 
+    def test_aturan_aplikasi_memakai_model_beku(self):
+        """rules.json (aturan yang berjalan di aplikasi) harus memuat koefisien, ambang, dan
+        matriks yang sama dengan model beku dan dengan aturan v1 yang dinilai di 05."""
+        rules = json.loads((RESEARCH.parent / 'recorder' / 'src' / 'lib' / 'rules.json').read_text(encoding='utf-8'))
+        frozen = RESEARCH / 'results' / 'longsor_model.json'
+        if 'landslideTrigger' not in rules or not frozen.exists():
+            self.skipTest('aturan aplikasi belum memakai pemicu SIGAP-L, atau model beku belum ada')
+        model = json.loads(frozen.read_text(encoding='utf-8'))
+        source = model['sumber'][model['sumber_utama']]
+        chosen = source['kandidat'][source['terpilih']]
+        trigger = rules['landslideTrigger']
+        self.assertEqual(trigger['modelFingerprint'], model['sidik'])
+        self.assertEqual(chosen['fitur'], ['l0', 'l12'])
+        self.assertAlmostEqual(trigger['coefficients']['day'], chosen['beta'][0], places=6)
+        self.assertAlmostEqual(trigger['coefficients']['previousTwoDays'], chosen['beta'][1], places=6)
+        np.testing.assert_allclose(trigger['thresholds'], source['ambang_level']['nilai'], atol=1e-6)
+        self.assertEqual(tuple(tuple(row) for row in trigger['levels']), pemicu.V1_MATRIKS)
+
     def test_sama_dengan_rules_json_selama_masih_v02(self):
         rules = json.loads((RESEARCH.parent / 'recorder' / 'src' / 'lib' / 'rules.json').read_text(encoding='utf-8'))
         if rules['version'] != 'v0.2':

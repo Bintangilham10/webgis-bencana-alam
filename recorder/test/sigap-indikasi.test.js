@@ -100,13 +100,14 @@ describe('arsip indikasi SIGAP per siklus model', () => {
     assert.deepEqual(cycle.hujan_kolom, ['lat', 'lon', ...PAST, ...DAYS]);
 
     const uji = cycle.wilayah.find((w) => w.kode === '99.01');
-    // 1 Okt: akumulasi 3 hari 90 mm, belum 100 mm. 2 Okt: 120 mm di zona tinggi =
-    // sangat lebat × tinggi = Siaga. 3–4 Okt: akumulasi 170 dan 130 mm = Waspada.
-    assert.deepEqual(uji.longsor, [0, 2, 1, 1]);
+    // Pemicu SIGAP-L (aturan v1.0) di zona tinggi. 1 Okt: 40 mm sesudah 50 mm dalam
+    // dua hari = tingkat 2 = Siaga. 2 Okt: 120 mm sesudah 70 mm = tingkat 3 = Awas.
+    // 3 Okt: 10 mm sesudah 160 mm = tingkat 1 = Waspada. 4 Okt: kering = Normal.
+    assert.deepEqual(uji.longsor, [2, 3, 1, 0]);
     assert.deepEqual(uji.hujan, [0, 2, 0, 0]);
     // Tanpa titik zona banjir: Normal, bukan tanpa data.
     assert.deepEqual(uji.banjir, [0, 0, 0, 0]);
-    assert.deepEqual(cycle.counts['2026-10-02'], { normal: 1, waspada: 0, siaga: 1, awas: 0, tanpa_data: 0 });
+    assert.deepEqual(cycle.counts['2026-10-02'], { normal: 1, waspada: 0, siaga: 0, awas: 1, tanpa_data: 0 });
 
     const rows = (await archive.readText('sigap-indikasi/2026/10/01/00Z-hujan.jsonl')).trim().split('\n').map(JSON.parse);
     assert.equal(rows.length, 3);
@@ -146,7 +147,7 @@ describe('arsip indikasi SIGAP per siklus model', () => {
     assert.equal(cycle.runs, 2);
     assert.equal(cycle.locations_missing, 0);
     assert.equal(cycle.first_fetched_at, NOW);
-    assert.deepEqual(cycle.wilayah.find((w) => w.kode === '99.01').longsor, [0, 2, 1, 1]);
+    assert.deepEqual(cycle.wilayah.find((w) => w.kode === '99.01').longsor, [2, 3, 1, 0]);
     assert.equal(await archive.readText('sigap-indikasi/pending.json'), null);
   });
 

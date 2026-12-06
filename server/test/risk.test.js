@@ -50,12 +50,13 @@ describe('aturan peringatan (baseline v0)', () => {
     assert.match(banjir.reason, /160 mm\/hari \(hujan ekstrem\).*tinggi \(0,8\)/);
   });
 
-  test('akumulasi hujan 3 hari menaikkan indikasi longsor walau hujan harian tidak lebat', () => {
+  test('hujan beberapa hari berturut-turut memicu indikasi longsor walau hujan hariannya tidak lebat', () => {
     const indications = rainHazardIndications({ banjir: { index: 0.5 }, longsor: { index: 0.5 } }, [day(40), day(35), day(30)]);
     const byHazard = Object.fromEntries(indications.map((i) => [i.hazard, i]));
     assert.equal(byHazard.banjir.label, 'Normal');
+    // Hari ketiga: 30 mm sesudah 75 mm dalam dua hari = pemicu tingkat 2; di zona sedang = Waspada.
     assert.equal(byHazard.longsor.label, 'Waspada');
-    assert.match(byHazard.longsor.reason, /akumulasi hujan 3 hari 105 mm/);
+    assert.match(byHazard.longsor.reason, /hujan 30 mm pada hari itu dan 75 mm dalam dua hari sebelumnya \(pemicu longsor tingkat 2 dari 3\); indeks bahaya sedang \(0,5\)/);
   });
 
   test('lokasi di luar zona bahaya selalu Normal', () => {

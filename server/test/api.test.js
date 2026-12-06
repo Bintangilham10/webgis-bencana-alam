@@ -828,23 +828,27 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
 
       const { status, body } = await getJson('/outlook');
       assert.equal(status, 200);
-      assert.equal(body.run.rules_version, 'v0.2');
+      assert.equal(body.run.rules_version, 'v1.0');
       assert.equal(body.run.forecast_from, '2026-09-29');
       assert.equal(body.run.forecast_to, '2026-10-01');
       assert.deepEqual(body.window, { from: '2026-09-29', to: '2026-10-01', expired: false });
       assert.equal(body.run.locations, 6);
       assert.equal(body.run.locations_failed, 1);
-      assert.deepEqual(body.counts.tertinggi, { normal: 0, waspada: 1, siaga: 1, awas: 0, tanpa_data: 1 });
+      assert.deepEqual(body.counts.tertinggi, { normal: 0, waspada: 1, siaga: 0, awas: 1, tanpa_data: 1 });
       assert.deepEqual(body.counts.banjir, { normal: 1, waspada: 1, siaga: 0, awas: 0, tanpa_data: 1 });
 
       const region = (kode) => body.regions.find((r) => r.kode === kode);
       const raster = region('98.01');
       assert.equal(raster.provinsi, 'Provinsi Dua');
       assert.deepEqual(raster.bounds, [[-7.5, 110], [-7, 110.5]]);
-      assert.equal(raster.label, 'Siaga');
-      assert.equal(raster.hazards.longsor.level, 2);
+      // 30 Sep di blok zona tinggi: 120 mm sesudah 30 mm = pemicu longsor tingkat 3 = Awas.
+      assert.equal(raster.label, 'Awas');
+      assert.equal(raster.hazards.longsor.level, 3);
       assert.equal(raster.hazards.longsor.peak_date, '2026-09-30');
-      assert.match(raster.hazards.longsor.reason, /120 mm\/hari.*zona bahaya tinggi \(InaRISK\)/);
+      assert.equal(
+        raster.hazards.longsor.reason,
+        'hujan 120 mm pada hari itu dan 30 mm dalam dua hari sebelumnya (pemicu longsor tingkat 3 dari 3); zona bahaya tinggi (InaRISK)',
+      );
       assert.ok(raster.hazards.longsor.lon < 110.05 && raster.hazards.longsor.lat > -7.05);
       assert.equal(raster.hazards.banjir.level, 1);
       assert.equal(raster.hazards.hujan.level, 2);
@@ -867,19 +871,19 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
       let { body } = await getJson('/outlook');
       assert.deepEqual(body.window, { from: '2026-09-30', to: '2026-10-01', expired: false });
       let raster = body.regions.find((r) => r.kode === '98.01');
-      assert.equal(raster.hazards.longsor.level, 2, 'puncak 30 Sep masih di dalam jendela');
+      assert.equal(raster.hazards.longsor.level, 3, 'puncak 30 Sep masih di dalam jendela');
       assert.equal(raster.hazards.longsor.peak_date, '2026-09-30');
-      assert.match(raster.hazards.longsor.reason, /^hujan 120 mm\/hari/);
+      assert.match(raster.hazards.longsor.reason, /^hujan 120 mm pada hari itu/);
 
       // 1 Okt: hujan 120 mm tanggal 30 Sep sudah lewat, jadi hujan lebat dan banjir
-      // Normal; longsor tetap Waspada karena akumulasi 3 hari (30 + 120 + 10 mm) masih
-      // dihitung. Kota Kering (hujan lebat 29 Sep) kembali Normal.
+      // Normal; longsor tetap Waspada karena pemicunya ikut menghitung hujan dua hari
+      // sebelumnya (10 mm sesudah 150 mm). Kota Kering (hujan lebat 29 Sep) kembali Normal.
       outlookToday = '2026-10-01';
       ({ body } = await getJson('/outlook'));
       raster = body.regions.find((r) => r.kode === '98.01');
       assert.deepEqual([raster.hazards.hujan.level, raster.hazards.banjir.level], [0, 0]);
       assert.deepEqual([raster.hazards.longsor.level, raster.hazards.longsor.peak_date], [1, '2026-10-01']);
-      assert.match(raster.hazards.longsor.reason, /^akumulasi hujan 3 hari 160 mm/);
+      assert.match(raster.hazards.longsor.reason, /^hujan 10 mm pada hari itu dan 150 mm dalam dua hari sebelumnya \(pemicu longsor tingkat 1 dari 3\)/);
       assert.deepEqual(body.counts.tertinggi, { normal: 1, waspada: 1, siaga: 0, awas: 0, tanpa_data: 1 });
 
       outlookToday = '2026-10-05';
