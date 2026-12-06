@@ -176,12 +176,16 @@ class InventarisTest(unittest.TestCase):
         self.assertTrue((sheet[v.KOLOM_AUDIT] == '').all().all())
         self.assertFalse({'skor_pemicu', 'level_v1', 'level_v02', 'hujan_1hari'} & set(sheet.columns))
         self.assertIn('Longsor Timbun Jalan di Garut (Media A)', sheet.set_index('id').loc['32.05_2026-11-12', 'judul'])
-        # Halaman pendamping: nomor dan urutan yang sama, tiap judul sebagai tautan, tanpa skor.
+        # Halaman formulir: nomor dan urutan yang sama, tiap judul sebagai tautan, tanpa skor,
+        # dan unduhannya bernama sama dengan lembar audit bagian itu.
         page = v.halaman_audit(items, WILAYAH, sheet, BAGIAN)
-        self.assertEqual(page.count('<tr><td>'), len(sheet))
+        self.assertEqual(page.count('<section class="ep"'), len(sheet))
         self.assertEqual(page.count('<a href="https://news.example.com/'), 2 * len(sheet))
         first = sheet.iloc[0]
-        self.assertIn(f'<tr><td>1</td><td>{first["nama"]}</td><td>{first["awal"]}</td>', page)
+        self.assertIn(f'<section class="ep" data-id="{first["id"]}"><div><h2>1. {first["nama"]} · berita pertama {first["awal"]}</h2>', page)
+        sebelumnya = (date.fromisoformat(first['awal']) - timedelta(days=1)).isoformat()
+        self.assertIn(f'data-tanggal="{sebelumnya}">sehari sebelumnya</button>', page)
+        self.assertIn('Unduh rq_l4_uji_audit.csv', page)
         self.assertNotRegex(page, r'skor|level_v|hujan_1hari')
 
     def test_bagian_b_butuh_akhir_bulan(self):
