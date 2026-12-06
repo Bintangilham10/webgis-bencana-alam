@@ -1,6 +1,6 @@
 # Protokol Analisis RQ-L2 dan RQ-L3 — Model pemicu longsor harian SIGAP-L
 
-**Versi 1.0, 7 Desember 2026.** Protokol ini dikunci sebelum model ditaksir dan sebelum hujan di hari kejadian dibandingkan dengan hujan di hari rujukan. Commit git yang memuat file ini menjadi cap waktunya. Skrip `04_model_longsor.py` dan `05_uji_longsor.py` menolak berjalan sebelum file ini dikomit tanpa perubahan dan commit itu ada di `origin/main`. Perubahan setelah hasil terlihat hanya boleh dibuat sebagai versi baru, disertai alasan dan catatan apa yang berubah.
+**Versi 1.1, 7 Desember 2026.** Versi 1.1 ditulis setelah model dibekukan dan sebelum uji dijalankan; yang berubah hanya cara menjalankan uji (bagian 13), dan alasannya ada di bagian 14. Versi 1.0 dikunci sebelum model ditaksir dan sebelum hujan di hari kejadian dibandingkan dengan hujan di hari rujukan. Commit git yang memuat file ini menjadi cap waktunya. Skrip `04_model_longsor.py` dan `05_uji_longsor.py` menolak berjalan sebelum file ini dikomit tanpa perubahan dan commit itu ada di `origin/main`. Perubahan setelah hasil terlihat hanya boleh dibuat sebagai versi baru, disertai alasan dan catatan apa yang berubah.
 
 Protokol ini melanjutkan [`PROTOKOL.md`](PROTOKOL.md) (RQ-L1). Definisi kejadian, inventaris, presisi tanggal, dan cara menghitung AUC berpasangan di sana tetap berlaku kecuali disebut lain di sini. Apa saja yang sudah diketahui ketika protokol ini ditulis ada di bagian 12.
 
@@ -173,6 +173,8 @@ Ambang BILEWS dibangun dari hujan GPM. Pada data utama ambang itu dikenakan pada
 
 ## 12. Yang sudah diketahui ketika protokol ini dikunci
 
+Daftar ini berlaku untuk versi 1.0. Yang diketahui saat versi 1.1 ditulis ada di bagian 14.
+
 - Hasil RQ-L1, termasuk skor produk resmi di tiap kasus dan kontrol data uji.
 - Angka dari pustaka: Faqi, Yuniawan & Sutanto (pracetak) melaporkan indeks Youden 0,13–0,74 untuk ambang hujan dan gabungan hujan–kelembapan tanah per pulau, dengan kelembapan tanah ERA5-Land dan hujan GPM.
 - Jumlah kasus dan rujukan di bagian 3–4, jumlah klaster hari × kab/kota di bagian 7, jumlah kasus bertanda gempa, dan sebaran kelas bahaya InaRISK di titik data uji (tanpa dihubungkan dengan kasus atau kontrol). Aturan bootstrap klaster ditetapkan setelah jumlah klaster itu dilihat, sebelum ada skor apa pun.
@@ -187,10 +189,19 @@ Ambang BILEWS dibangun dari hujan GPM. Pada data utama ambang itu dikenakan pada
 
 - Urutan: `01_inventaris.py` → `02_produk_resmi.py` → `03_cuaca_longsor.py` (`rencana`, `ifs`, `imerg`, `prakiraan`, `gempa`, `bahaya`) → `04_model_longsor.py` → `05_uji_longsor.py`.
 - Data cuaca yang diambil disimpan di `research/data/longsor/` beserta waktu pengambilannya dan tidak diambil ulang. Arsip IFS dan IMERG bisa diambil lagi dari layanannya dengan skrip yang sama.
-- `04` dan `05` juga menolak berjalan bila unduhan data cuaca untuk himpunannya belum lengkap, supaya hasil tidak dihitung dari data yang baru sebagian. `05` dijalankan satu kali, setelah semua masukannya ada.
+- `04` dan `05` juga menolak berjalan bila unduhan data cuaca untuk himpunannya belum lengkap, supaya hasil tidak dihitung dari data yang baru sebagian.
+- **Uji dua tahap (sejak v1.1).**
+  - Tahap 1, `05_uji_longsor.py --tahap waktu`: semua analisis yang hanya memakai rujukan temporal, yaitu keempat hipotesis, selisih terhadap pembanding, POD dan POFD, sensitivitas, dan lead time. Putusan hipotesis ditetapkan oleh tahap ini.
+  - Tahap 2, `05_uji_longsor.py` tanpa pilihan itu, dijalankan setelah cuaca titik kontrol spasial selesai diunduh: semuanya dihitung ulang dan analisis spasial ditambahkan.
+  - Tiap kali menulis ulang, skrip membandingkan hasilnya dengan berkas hasil yang sudah ada dan menolak menimpanya bila ada angka lama yang tidak terulang persis.
 - Seed tetap: bootstrap 20260927; bulan rujukan dari CRC32 id kasus.
-- Keluaran `04` dan `05` mencatat commit dan waktu commit protokol ini serta sidik model beku. Hasil uji dikomit bersama model beku; pembekuan dijamin oleh kode (`05` tidak menaksir apa pun dan menolak model yang sidiknya tidak cocok), bukan oleh commit terpisah.
+- Keluaran `04` dan `05` mencatat commit dan waktu commit protokol serta sidik model beku. Model beku dikomit tersendiri pada 7 Des 2026 pukul 01.12 WIB (commit `0e6cfe8df`), sebelum uji dijalankan. `05` tidak menaksir apa pun, menolak model yang sidiknya tidak cocok, dan hanya menerima model yang dibekukan di bawah protokol ini atau versi sebelumnya yang sudah dikomit.
 
 ## 14. Riwayat versi
 
-- **1.0 (7 Des 2026)**: versi awal.
+- **1.0 (7 Des 2026, 00.48 WIB)**: versi awal, commit `3dd741756`.
+- **1.1 (7 Des 2026)**: uji dijalankan dua tahap (bagian 13).
+  - **Alasan.** Kuota harian layanan Open-Meteo (10.000 per hari) habis setelah semua rentang temporal dan 1.600 dari 6.200 rentang titik kontrol spasial terunduh. Keempat hipotesis, sensitivitas, dan lead time hanya memakai rujukan temporal, yang datanya sudah lengkap. Yang tertunda hanya analisis spasial, yang sejak v1.0 berstatus sekunder.
+  - **Yang tidak berubah.** Kasus, rujukan, besaran pemicu, kandidat, aturan pemilihan, model beku, hipotesis, syarat putusan, cara menghitung selang, pembanding, sensitivitas, dan lead time.
+  - **Yang sudah diketahui saat perubahan ini dibuat.** Hasil pengembangan di `results/longsor_pengembangan.md`: kandidat A terpilih, AUC validasi silang 0,701 dengan arsip IFS dan 0,729 dengan IMERG, dan kandidat dengan kelembapan tanah tidak lebih baik. Juga keluaran uji alur berlabel acak pada data uji (AUC sekitar 0,5). Belum ada skor model berlabel asli di data uji yang dihitung atau dilihat.
+  - **Perubahan lain.** Model beku dikomit tersendiri sebelum uji; v1.0 hanya menjanjikan commit bersama hasil uji. `05` menerima model yang dibekukan di bawah versi protokol sebelumnya, karena bagian 3–6 tidak berubah.
