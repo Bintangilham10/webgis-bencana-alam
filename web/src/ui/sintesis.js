@@ -231,7 +231,7 @@ Gabungan = max(Status, Indikasi) = ${r.gabungan ?? '–'}</pre>
               }).join('')}</ul>`
             : '<p class="sx-card__text">Indikasi untuk kab/kota ini belum dihitung.</p>'
         }
-        <p class="sx-card__meta">Indikasi sistem (hujan ECMWF × zona bahaya InaRISK), belum dikalibrasi; tidak ikut status resmi.</p>
+        <p class="sx-card__meta">Indikasi sistem (hujan ECMWF × zona bahaya InaRISK). Baru aturan longsornya yang sudah diuji; tidak ikut status resmi.</p>
       </div>
       ${
         r.kerentanan
@@ -371,7 +371,7 @@ function summaryHtml(data, view) {
   if (n('belum_pasti')) parts.push(`<strong>${n('belum_pasti')}</strong> kab/kota belum pasti karena ada sumber resmi tanpa data.`);
   const cews = data.sources.cews;
   if (cews.sebelumnya) parts.push(`Peringatan hujan CEWS memakai dasarian sebelumnya (${formatDasarian(cews.dasarian, { short: true })}) karena dasarian berjalan belum diterbitkan BMKG.`);
-  if (view === 'gabungan') parts.push('Tampilan ini ikut menghitung Indikasi SIGAP (belum dikalibrasi, bukan peringatan resmi).');
+  if (view === 'gabungan') parts.push('Tampilan ini ikut menghitung Indikasi SIGAP (indikasi sistem, bukan peringatan resmi).');
   return `<div class="sx-summary"><span class="sx-label">Ringkasan</span><p>${parts.join(' ')}</p></div>`;
 }
 

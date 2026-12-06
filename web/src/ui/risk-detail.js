@@ -116,7 +116,7 @@ function indicationList(indications, rulesVersion) {
         })
         .join('')}
     </ul>
-    <p class="section-note">Aturan ${escapeHtml(rulesVersion)} (hujan × kelas bahaya), belum dikalibrasi. Sama dengan indikasi SIGAP per kab/kota.</p>`;
+    <p class="section-note">Aturan ${escapeHtml(rulesVersion)}, sama dengan indikasi SIGAP per kab/kota. Tanah longsor: hujan hari itu dan dua hari sebelumnya × kelas bahaya, diuji pada longsor 2022–2025. Hujan lebat dan banjir: aturan awal, belum dikalibrasi.</p>`;
 }
 
 // ---------- Profil bahaya ----------
