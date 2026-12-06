@@ -221,6 +221,7 @@ Indonesia has official landslide products: the monthly landslide potential forec
 | **RQ-L1** | Skill of the PVMBG monthly forecast and BMKG CEWS warnings, 2022–2025, using a matched case-control design and EDuMaP | First results (below) |
 | **RQ-L2** | Does soil moisture before the triggering rain add anything to rainfall alone for telling landslide days from other days? | **Not supported.** On the 2022–2025 landslides the model with soil moisture was no better than rainfall alone (AUC difference 0.000 [−0.002, 0.001]) |
 | **RQ-L3** | Does a daily SIGAP-L model, built on 2017–2021 landslides and then frozen, tell *when* landslides happened in 2022–2025 better than the two official products, and does that hold with rain forecasts issued 1 and 2 days ahead? | **Supported** (temporal stage, 7 Dec 2026): AUC 0.72 against 0.56 and 0.58 for the two official products, and 0.77–0.80 with ECMWF forecasts issued 1 and 2 days earlier. Spatial analysis still to come |
+| **RQ-L4** | Does the SIGAP-L trigger, driven by rain forecasts recorded in real time, tell landslide days from other days in the same regency in the 2026 rainy season, and does app rule v1.0 do it better than v0.2? | **Supported** for October–November 2026 (7 Dec 2026): paired AUC 0.72 [0.62, 0.80] on 101 landslides reported in the news; the v1.0 levels beat the v0.2 levels by 0.10 [0.04, 0.16]. The event list has not been checked by hand yet, and the months from December on are still to come |
 
 The analysis plan was written and committed **before any result was computed** ([`research/PROTOKOL.md`](research/PROTOKOL.md), commits `88819cd` and `9da4339`). Version 1.1 added one rule after a data check: 83 of 788 PVMBG field reports fall on 1 January, a placeholder for "year only", so those dates are kept out of the main monthly analysis.
 
@@ -246,6 +247,23 @@ RQ-L2 and RQ-L3 follow the same rule in [`research/PROTOKOL_LONGSOR.md`](researc
 - With IMERG satellite rain the same model form reaches 0.745 within the month and 0.792 against other months.
 - The difference against the BMKG warnings passes narrowly under the cluster bootstrap. With equal weight per cluster the interval is [0.147, 0.266].
 - The app's earlier landslide rule (v0.2) flagged 3% of the landslide days. The rule that replaces it (v1.0), which uses the SIGAP-L trigger level instead of the daily rain category, flags 22% of them and 8–9% of the reference days.
+
+**The same trigger on forecasts recorded in real time** (RQ-L4, 7 Dec 2026). Since 1 October 2026 the recorder has stored every ECMWF forecast cycle at the app's monitoring points, and since 26 September the headlines of Indonesian landslide news. The plan was locked in [`research/PROTOKOL_LONGSOR_PROSPEKTIF.md`](research/PROTOKOL_LONGSOR_PROSPEKTIF.md) before any score on an event day was compared with other days. Events are news episodes reported by at least two publishers: 109 in October and November 2026, of which 101 have reference windows (the same weekday in the same month and regency, with no landslide news). A window is the day of the first report and the day before, and the forecast is the cycle that became available about ten hours before the window starts. The full tables are in [`research/results/rq_l4_ringkasan.md`](research/results/rq_l4_ringkasan.md) (in Indonesian).
+
+| Score | Paired AUC [95% interval] |
+|---|---|
+| SIGAP-L trigger score | 0.721 [0.620, 0.802] |
+| Forecast rain of the day | 0.659 [0.566, 0.744] |
+| App rule v1.0 (levels 0–3) | 0.634 [0.562, 0.696] |
+| App rule v0.2 (levels 0–3) | 0.533 [0.498, 0.572] |
+| BMKG heavy-rain warning (CEWS), 74 cases | 0.472 [0.417, 0.523] |
+
+- Both hypotheses stated in advance are supported under both ways of clustering the cases: the trigger score is above 0.5, and the v1.0 levels separate landslide days better than the v0.2 levels (difference 0.101 [0.036, 0.158]).
+- Rule v1.0 was at Waspada or higher in 45% of the event windows and 26% of the reference windows; rule v0.2 in 12% and 5%. Over all regencies and days, v1.0 is at Waspada or higher in 21% of the two-day windows and v0.2 in 4%.
+- Earlier forecasts keep most of the skill: 0.68–0.69 for cycles available 22 to 46 hours before the window.
+- With forecasts the trigger did better than the forecast rain of the day alone (difference 0.062 [0.006, 0.116]). This was not a hypothesis stated in advance, and the test on archived rain above did not show it.
+- With event dates replaced by random days without news, the same procedure gives 0.498 on average over 200 runs.
+- Limits: event dates and regencies come from news headlines and have not been checked by hand yet (the audit sheet is `research/results/rq_l4_audit.csv`); such errors pull the AUC towards 0.5. News coverage is uneven (59 of the 109 episodes are on Java), so the comparison is only within a regency. Rule v1.0 went live on 7 December 2026, so for these two months its levels were recomputed from the forecasts recorded at the time. The months from December on will be checked in the same way.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/chart-inventory-dark.svg">
