@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.06.17.52.009</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-07T01:20:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-07T01:30:00+08:00</effective>
+    <expires>2026-12-07T04:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Nusa Tenggara Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 07 December 2026, 01:30 WITA di sebagian wilayah Nusa Tenggara Barat, khususnya di BRANG REA, SAMBELIA, SEKONGKANG.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 07 December 2026, 04:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CNB/2026/12/07/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Nusa Tenggara Barat</areaDesc>
+      <polygon>-8.451,116.698 -8.443,116.692 -8.434,116.649 -8.415,116.615 -8.413,116.599 -8.424,116.585 -8.420,116.571 -8.407,116.576 -8.369,116.562 -8.356,116.561 -8.344,116.546 -8.345,116.534 -8.335,116.523 -8.321,116.515 -8.294,116.508 -8.282,116.495 -8.263,116.495 -8.254,116.503 -8.254,116.532 -8.269,116.578 -8.281,116.600 -8.281,116.620 -8.288,116.651 -8.294,116.660 -8.334,116.692 -8.347,116.717 -8.356,116.717 -8.367,116.725 -8.393,116.723 -8.413,116.711 -8.442,116.711 -8.451,116.698</polygon>
+      <polygon>-8.287,116.700 -8.301,116.712 -8.310,116.705 -8.291,116.686 -8.281,116.690 -8.287,116.700</polygon>
+      <polygon>-8.310,116.719 -8.335,116.742 -8.345,116.744 -8.325,116.710 -8.314,116.707 -8.310,116.719</polygon>
+      <polygon>-8.417,116.754 -8.422,116.753 -8.418,116.751 -8.417,116.754</polygon>
+      <polygon>-8.428,116.754 -8.430,116.750 -8.426,116.752 -8.428,116.754</polygon>
+      <polygon>-8.941,116.782 -8.941,116.807 -8.951,116.836 -8.958,116.842 -8.955,116.852 -8.964,116.873 -8.965,116.895 -8.977,116.904 -8.987,116.922 -9.026,116.968 -9.038,116.991 -9.041,117.008 -9.057,117.025 -9.063,117.052 -9.065,117.056 -9.073,117.048 -9.101,117.040 -9.104,117.039 -9.109,117.012 -9.093,117.004 -9.080,116.971 -9.064,116.959 -9.053,116.942 -9.053,116.927 -9.065,116.897 -9.057,116.869 -9.042,116.844 -9.044,116.829 -9.033,116.810 -9.036,116.788 -8.997,116.739 -9.006,116.729 -8.999,116.727 -8.986,116.738 -8.977,116.737 -8.970,116.726 -8.975,116.719 -8.966,116.716 -8.967,116.719 -8.951,116.737 -8.937,116.735 -8.928,116.746 -8.930,116.758 -8.945,116.760 -8.941,116.782</polygon>
+      <polygon>-8.618,116.985 -8.625,117.000 -8.672,117.040 -8.670,117.049 -8.677,117.056 -8.676,117.061 -8.681,117.071 -8.700,117.086 -8.731,117.091 -8.762,117.084 -8.769,117.074 -8.780,117.065 -8.783,117.048 -8.791,117.041 -8.803,117.045 -8.804,117.060 -8.810,117.065 -8.822,117.060 -8.822,117.050 -8.828,117.040 -8.775,116.993 -8.782,116.982 -8.786,116.966 -8.786,116.939 -8.765,116.916 -8.747,116.910 -8.745,116.904 -8.753,116.895 -8.757,116.895 -8.756,116.886 -8.729,116.885 -8.690,116.915 -8.671,116.923 -8.653,116.918 -8.642,116.909 -8.614,116.932 -8.600,116.935 -8.595,116.942 -8.618,116.985</polygon>
+    </area>
+  </info>
+</alert>
