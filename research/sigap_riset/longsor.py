@@ -206,6 +206,11 @@ def kunci_protokol() -> dict:
     }
 
 
+def leluhur(lama: str, baru: str) -> bool:
+    """True bila commit `lama` adalah leluhur commit `baru` (atau sama)."""
+    return _git('merge-base', '--is-ancestor', lama, baru).returncode == 0
+
+
 def sidik(model: dict) -> str:
     """Sidik jari isi model (tanpa kolom `sidik` sendiri), untuk memastikan model yang
     diuji sama dengan yang dibekukan."""

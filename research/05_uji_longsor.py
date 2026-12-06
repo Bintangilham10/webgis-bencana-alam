@@ -512,11 +512,21 @@ def markdown(table: pd.DataFrame, model: dict, meta: dict, keputusan: dict) -> s
         chosen = table[table['bagian'] == bagian]
         return chosen if sumber is None else chosen[chosen['sumber'] == sumber]
 
+    lock = meta.get('protokol_uji', model['protokol'])
+    frozen_under = '' if lock['commit'] == model['protokol']['commit'] else f" Model dibekukan di bawah versi protokol sebelumnya, commit `{model['protokol']['commit'][:9]}`."
+    stage = [] if meta.get('tahap', 'lengkap') == 'lengkap' else [
+        '',
+        '**Tahap 1: analisis temporal.** Keempat hipotesis, sensitivitas, dan lead time hanya memakai rujukan temporal. Analisis spasial '
+        '(titik kontrol provinsi dan kab/kota) ditambahkan setelah data cuacanya selesai diunduh, dengan model beku dan kode yang sama; '
+        'angka di bawah ini tidak boleh berubah saat itu (PROTOKOL_LONGSOR.md bagian 13).',
+    ]
     lines = [
         '# Hasil RQ-L2/L3 — uji konfirmatori model SIGAP-L pada kejadian 2022–2025',
         '',
-        f"Dihitung {meta['dihitung']}. Protokol `research/PROTOKOL_LONGSOR.md` commit `{model['protokol']['commit'][:9]}` ({model['protokol']['waktu']}); "
-        f"model beku `results/longsor_model.json`, sidik `{model['sidik'][:16]}…`, dibuat {model['dibuat']}.",
+        f"Dihitung {meta['dihitung']}. Protokol `research/PROTOKOL_LONGSOR.md` commit `{lock['commit'][:9]}` ({lock['waktu']}).{frozen_under} "
+        f"Model beku `results/longsor_model.json`, sidik `{model['sidik'][:16]}…`, dibuat {model['dibuat']}.",
+        *stage,
+        '',
         f"Selang dari bootstrap klaster {BOOTSTRAP_N} kali: kasus pada hari dan kab/kota yang sama diambil ulang bersama. "
         f"Kasus uji berpresisi tanggal harian: {meta['n_harian']} dari {meta['n_kasus']} kasus 2022–2025.",
         '',
@@ -536,15 +546,41 @@ def markdown(table: pd.DataFrame, model: dict, meta: dict, keputusan: dict) -> s
     return '\n'.join(lines)
 
 
-def muat_model_terkunci() -> dict:
-    """Model beku, setelah memastikan protokol terkunci dan modelnya dibuat dengan protokol itu."""
+def muat_model_terkunci() -> tuple[dict, dict]:
+    """Model beku dan kunci protokol saat uji, setelah memastikan protokol terkunci dan
+    model dibekukan di bawah protokol itu atau versi sebelumnya yang sudah dikomit.
+
+    Versi protokol yang lebih baru boleh dipakai untuk uji selama bagian modelnya
+    (PROTOKOL_LONGSOR.md bagian 3–6) tidak berubah; riwayat versi protokol mencatat
+    apa yang berubah."""
     lock = longsor.kunci_protokol()
     model = longsor.muat_model()
-    if model['protokol']['commit'] != lock['commit']:
-        raise SystemExit('Model dibekukan dengan versi protokol yang lain. Jalankan ulang 04_model_longsor.py.')
+    if model.get('label_teracak'):
+        raise SystemExit('results/longsor_model.json berasal dari uji alur berlabel acak. Jalankan ulang 04_model_longsor.py.')
+    if not longsor.leluhur(model['protokol']['commit'], lock['commit']):
+        raise SystemExit('Model dibekukan dengan protokol yang bukan pendahulu protokol sekarang. Jalankan ulang 04_model_longsor.py.')
     if not all(s['periksa_alur']['lulus'] for s in model['sumber'].values()):
         raise SystemExit('Pemeriksaan alur di data pengembangan gagal. Periksa data sebelum uji (PROTOKOL_LONGSOR.md bagian 6.4).')
-    return model
+    return model, lock
+
+
+KUNCI_BARIS = ['bagian', 'sumber', 'analisis', 'skor', 'pembanding', 'kontrol']
+KOLOM_ANGKA = ['n_kasus', 'n_klaster', 'nilai', 'bawah', 'atas', 'pod', 'pofd', 'tss']
+
+
+def beda_dari_hasil_lama(old: pd.DataFrame, new: pd.DataFrame) -> list[str]:
+    """Baris hasil lama yang tidak terulang persis di hasil baru (kosong = semua terulang).
+
+    Dipakai saat laporan ditulis ulang, misalnya ketika analisis spasial ditambahkan
+    ke hasil tahap temporal: angka yang sudah dilaporkan tidak boleh berubah."""
+    old, new = (frame.assign(pembanding=frame['pembanding'].fillna('')) for frame in (old, new))
+    merged = old.merge(new, on=KUNCI_BARIS, how='left', suffixes=('_lama', '_baru'), indicator=True)
+    changed = merged['_merge'] == 'left_only'
+    for column in KOLOM_ANGKA:
+        a, b = f'{column}_lama', f'{column}_baru'
+        if a in merged and b in merged:
+            changed |= ~np.isclose(merged[a].astype(float), merged[b].astype(float), rtol=0, atol=1e-12, equal_nan=True)
+    return [' | '.join(str(v) for v in row) for row in merged.loc[changed, KUNCI_BARIS].itertuples(index=False)]
 
 
 def pastikan_siap(sets: pd.DataFrame, sumber: tuple[str, ...]) -> None:
@@ -563,14 +599,26 @@ def pastikan_siap(sets: pd.DataFrame, sumber: tuple[str, ...]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--acak-label', action='store_true', help='uji alur dengan label teracak; keluaran ke data/longsor/uji_alur/')
+    parser.add_argument('--tahap', choices=('lengkap', 'waktu'), default='lengkap',
+                        help='waktu = hanya analisis temporal (hipotesis, sensitivitas, lead time), tanpa titik kontrol spasial; '
+                             'lengkap = semuanya (PROTOKOL_LONGSOR.md bagian 13)')
+    parser.add_argument('--timpa', action='store_true',
+                        help='tulis ulang hasil walau angka lama tidak terulang persis; hanya setelah ada catatan penerapan di protokol')
     args = parser.parse_args()
 
     out_dir = longsor.FOLDER / 'uji_alur' if args.acak_label else RESULTS
-    model = json.loads((out_dir / longsor.MODEL_BEKU.name).read_text(encoding='utf-8')) if args.acak_label else muat_model_terkunci()
+    if args.acak_label:
+        model = json.loads((out_dir / longsor.MODEL_BEKU.name).read_text(encoding='utf-8'))
+        lock = model['protokol']
+    else:
+        model, lock = muat_model_terkunci()
 
     inventory = longsor.muat_kasus()
     sets = longsor.muat_himpunan()
-    sets = sets[sets['himpunan'] == 'uji'].reset_index(drop=True)
+    sets = sets[sets['himpunan'] == 'uji']
+    if args.tahap == 'waktu':
+        sets = sets[~sets['jenis'].isin(longsor.KONTROL_RUANG)]
+    sets = sets.reset_index(drop=True)
     if not args.acak_label:
         pastikan_siap(sets, tuple(model['sumber']))
     cews_levels, cews_available = cews.load_levels()
@@ -594,9 +642,16 @@ def main() -> None:
         'dihitung': datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
         'n_kasus': int(ids.nunique()),
         'n_harian': int((ids.map(inventory.set_index('id')['presisi_tanggal']) == 'hari').sum()),
+        'tahap': args.tahap,
+        'protokol_uji': lock,
     }
     out_dir.mkdir(parents=True, exist_ok=True)
-    table.to_csv(out_dir / 'rq_l23_ringkasan.csv', index=False)
+    previous = out_dir / 'rq_l23_ringkasan.csv'
+    if previous.exists() and not args.acak_label and not args.timpa:
+        changed = beda_dari_hasil_lama(pd.read_csv(previous), table)
+        if changed:
+            raise SystemExit(f'{len(changed)} baris hasil lama tidak terulang persis, jadi hasil tidak ditimpa. Contoh: {changed[:3]}')
+    table.to_csv(previous, index=False)
     (out_dir / 'rq_l23_ringkasan.md').write_text(markdown(table, model, meta, keputusan), encoding='utf-8')
     k = keputusan[model['sumber_utama']]
     print(f"H1a {putusan(k['H1a'])}, H1b {putusan(k['H1b'])}, H2 {putusan(k['H2'])}, H3 {putusan(k['H3'])}")
