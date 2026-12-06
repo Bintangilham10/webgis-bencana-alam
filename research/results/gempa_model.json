@@ -1,0 +1,59 @@
+{
+  "protokol": "PROTOKOL_GEMPA.md v1.1",
+  "dibuat_utc": "2026-12-06T20:58:45Z",
+  "sementara": false,
+  "data": {
+    "arsip_commit": "3fe2d94f6be9b8fa28327bd4638324f30d73f98c",
+    "arsip_waktu": "2026-12-06T20:45:53Z",
+    "sampai": "2026-12-01",
+    "dibuat_utc": "2026-12-06T20:58:34Z",
+    "sha256_kejadian": "48b870783b253debd5ddf6cfd821454c89c4fc24a35abf54c43892c057ca55c5",
+    "sha256_laporan": "45acb44b49047e07ba2e42fc3cd69793eec8faef6c3a203edd7c79990ee4c078",
+    "n_gempa": 204,
+    "n_laporan": 456,
+    "gempa_pertama": "2026-09-21T05:59:25Z",
+    "gempa_terakhir": "2026-11-30T22:18:01Z"
+  },
+  "ipe_id": {
+    "bentuk": "dasar",
+    "koefisien": {
+      "c0": 2.5665651812345223,
+      "c1": 0.4129016215669206,
+      "c2": -0.9703440765549287,
+      "c3": 0.0
+    },
+    "fisis": true,
+    "validasi_silang": {
+      "dasar": {
+        "koefisien": {
+          "c0": 2.5665651812345223,
+          "c1": 0.4129016215669206,
+          "c2": -0.9703440765549287,
+          "c3": 0.0
+        },
+        "fisis": true,
+        "mae_validasi_silang": 0.40874607507014704
+      },
+      "anelastik": {
+        "koefisien": {
+          "c0": 2.178373758562422,
+          "c1": 0.4517085785859261,
+          "c2": -0.7874192873548318,
+          "c3": -0.0011869177113833507
+        },
+        "fisis": true,
+        "mae_validasi_silang": 0.4065255690824993
+      }
+    }
+  },
+  "mmi_rata_pengembangan": 2.6655701754385963,
+  "target_cakupan": 0.8223684210526315,
+  "ambang": {
+    "allen2012": 1.8,
+    "ipe_id": 2.4
+  },
+  "ambang_tercapai": {
+    "allen2012": true,
+    "ipe_id": true
+  }
+}
