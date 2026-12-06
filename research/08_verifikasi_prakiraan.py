@@ -26,7 +26,6 @@ from __future__ import annotations
 
 import argparse
 import calendar
-import html
 import json
 import math
 import subprocess
@@ -36,7 +35,7 @@ from datetime import date, datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
-from sigap_riset import arsip, berita, cews, indikasi, longsor, metrik, rancangan
+from sigap_riset import arsip, berita, cews, formulir_audit, indikasi, longsor, metrik, rancangan
 from sigap_riset.paths import DATA, RESULTS, ROOT
 from sigap_riset.pemicu import pulau
 from sigap_riset.waktu import dasarian
@@ -203,41 +202,22 @@ def lembar_audit(items: list[dict], wilayah: list[dict], table: pd.DataFrame, se
     return pd.DataFrame(rows, columns=['no', 'id', 'nama', 'awal', 'judul', 'tautan', *KOLOM_AUDIT])
 
 
-GAYA_AUDIT = (
-    'body{font-family:system-ui,sans-serif;margin:24px;color:#191919}table{border-collapse:collapse;width:100%}'
-    'td,th{border-bottom:1px solid #ddd;padding:8px;vertical-align:top;text-align:left}ul{margin:0;padding-left:18px}'
-    'span{color:#666;font-size:.9em}a{color:#1a5fb4}'
-)
-
-
 def halaman_audit(items: list[dict], wilayah: list[dict], sheet: pd.DataFrame, bagian: Bagian) -> str:
-    """Halaman HTML pendamping lembar audit: urutan dan nomor yang sama, dengan tiap judul
-    berita hari pertama sebagai tautan yang bisa diklik. Penilaiannya tetap diisi di CSV.
-    Seperti lembarnya, halaman ini tidak memuat skor atau level."""
+    """Halaman HTML untuk mengisi lembar audit (sigap_riset/formulir_audit.py): urutan dan
+    nomor yang sama dengan lembarnya, tiap judul berita hari pertama sebagai tautan, dan
+    isian yang bisa diunduh sebagai CSV berbentuk sama dengan lembar itu. Seperti
+    lembarnya, halaman ini tidak memuat skor atau level."""
     cells = berita.susun_sel(items, berita.peta_satuan(wilayah))
     rows = []
     for row in sheet.itertuples():
         satuan, awal = row.id.rsplit('_', 1)
-        news = list(dict.fromkeys(cells[(satuan, date.fromisoformat(awal))].berita))
-        links = ''.join(
-            f'<li><a href="{html.escape(link, quote=True)}" target="_blank" rel="noopener">{html.escape(title)}</a> <span>{html.escape(source)}</span></li>'
-            for title, source, link in news
-        )
-        rows.append(f'<tr><td>{row.no}</td><td>{html.escape(row.nama)}</td><td>{row.awal}</td><td><ul>{links}</ul></td></tr>')
-    title = f'Audit daftar kejadian longsor, bagian {bagian.nama}'
-    intro = (
-        f'{len(sheet)} episode dalam urutan acak. Untuk tiap nomor: buka beritanya, lalu isi baris bernomor sama di <code>{bagian.stem}_audit.csv</code>: '
-        '<code>longsor_baru</code> (ya/tidak: apakah ini longsor yang baru terjadi, bukan imbauan atau berita lanjutan), '
-        '<code>tanggal_longsor</code> (YYYY-MM-DD menurut isi berita; kosongkan bila tidak disebut), '
-        '<code>kab_kota_benar</code> (ya/tidak: apakah longsornya memang di kab/kota itu), dan <code>catatan</code>.'
-    )
-    return (
-        f'<!DOCTYPE html>\n<html lang="id"><head><meta charset="utf-8"><title>{title}</title><style>{GAYA_AUDIT}</style></head><body>'
-        f'<h1>{title}</h1><p>{intro}</p>'
-        '<table><tr><th>No</th><th>Kab/kota</th><th>Berita pertama</th><th>Judul berita hari itu</th></tr>'
-        + ''.join(rows)
-        + '</table></body></html>\n'
-    )
+        day = date.fromisoformat(awal)
+        rows.append({
+            'no': int(row.no), 'id': row.id, 'nama': row.nama, 'awal': row.awal, 'judul': row.judul, 'tautan': row.tautan,
+            'berita': list(dict.fromkeys(cells[(satuan, day)].berita)),
+            'sebelumnya': (day - timedelta(days=1)).isoformat(),
+        })
+    return formulir_audit.halaman(f'Audit daftar kejadian longsor, bagian {bagian.nama}', bagian.berkas(BERKAS_AUDIT).name, rows)
 
 
 def langkah_inventaris(bagian: Bagian) -> None:
@@ -284,7 +264,7 @@ def langkah_inventaris(bagian: Bagian) -> None:
           f"{meta['tanggal_awal_berbeda']} tanggal awal berbeda; {meta['episode_berujukan']} punya jendela rujukan.")
     print(f"Berita per hari paling sedikit di periode itu: {meta['berita_per_hari_terkecil']}.")
     print(f"Tersimpan: {bagian.berkas(BERKAS_KEJADIAN).name}, {bagian.berkas(BERKAS_INVENTARIS).name}, {audit_file.name}")
-    print(f'Halaman pendamping audit (tautan bisa diklik): {page}')
+    print(f'Formulir audit (buka di peramban, isi, lalu unduh CSV-nya): {page}')
 
 
 # ---------- skor per siklus ----------
