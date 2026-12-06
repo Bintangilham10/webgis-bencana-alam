@@ -161,6 +161,13 @@ def level_v02(p0: float, r3: float, kelas: int) -> int:
 # Matriks v0.2 dipertahankan; yang diganti hanya barisnya: bukan lagi kategori hujan
 # harian (lebat, sangat lebat, ekstrem), melainkan level pemicu SIGAP-L 1, 2, 3.
 V1_MATRIKS = tuple(V02_MATRIKS[nama] for nama, _ in V02_HUJAN)
+# Koefisien (hujan hari itu, hujan dua hari sebelumnya) dan ambang tingkat pemicu
+# seperti yang berjalan di aplikasi sejak v1.0 (7 Des 2026): salinan tetap dari
+# landslideTrigger di recorder/src/lib/rules.json, yaitu model beku yang dibulatkan
+# 6 desimal. Dipakai untuk menghitung ulang indikasi dari arsip (sigap_riset/indikasi.py),
+# supaya hasilnya tidak ikut berubah bila aturan aplikasi kelak diganti.
+V1_KOEFISIEN = (0.46149, 0.380544)
+V1_AMBANG = (2.691682, 3.044819, 3.46699)
 
 
 def level_v1(level_pemicu: int, kelas: int) -> int:

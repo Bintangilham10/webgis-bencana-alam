@@ -1,0 +1,214 @@
+"""Arsip indikasi SIGAP per siklus model (folder `sigap-indikasi/` di branch `arsip-data`)
+dan hitung ulang skor longsor per kab/kota dari hujan yang ikut diarsipkan
+(PROTOKOL_LONGSOR_PROSPEKTIF.md bagian 4).
+
+Tiap siklus punya dua berkas: ringkasan `<HH>Z.json` (tanggal, versi aturan, dan level
+per kab/kota yang waktu itu ditampilkan) dan `<HH>Z-hujan.jsonl` (hujan harian di tiap
+titik pantau: 3 hari lalu + 4 hari prakiraan). Dari hujan itu dihitung, per kab/kota
+per hari prakiraan:
+
+    skor_pemicu   skor pemicu SIGAP-L tertinggi di titik pantau longsor kab/kota itu
+    hujan_1hari   hujan harian tertinggi di titik yang sama (mm)
+    level_v1      level indikasi aturan v1.0 (tingkat pemicu x kelas bahaya)
+    level_v02     level indikasi aturan v0.2 (kategori hujan x kelas bahaya)
+
+dengan cara yang sama seperti aplikasi (recorder/src/lib/outlook.js): level kab/kota
+adalah level tertinggi dari titik pantau longsornya. Tidak ada data kejadian yang
+dibaca di sini.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from dataclasses import dataclass
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from .paths import ROOT
+from .pemicu import V1_AMBANG, V1_KOEFISIEN, level_v1, level_v02
+
+TITIK = ROOT.parent / 'recorder' / 'data' / 'titik-pantau.json'
+ATURAN_V02, ATURAN_V1 = 'v0.2', 'v1.0'
+KOLOM_SKOR = ('skor_pemicu', 'hujan_1hari', 'level_v1', 'level_v02', 'level_arsip')
+
+
+@dataclass(frozen=True)
+class Pemicu:
+    """Koefisien dan ambang pemicu SIGAP-L (hujan hari itu dan dua hari sebelumnya)."""
+
+    koef_hari: float
+    koef_dua_hari: float
+    ambang: tuple[float, ...]
+
+    def skor(self, p0: float, p12: float) -> float:
+        return self.koef_hari * math.log1p(p0) + self.koef_dua_hari * math.log1p(p12)
+
+    def tingkat(self, skor: float) -> int:
+        return sum(skor >= batas for batas in self.ambang)
+
+
+# Pemicu seperti yang berjalan di aplikasi sejak aturan v1.0.
+PEMICU_V1 = Pemicu(V1_KOEFISIEN[0], V1_KOEFISIEN[1], V1_AMBANG)
+
+
+def muat_titik(file: Path = TITIK) -> list[dict]:
+    """Titik pantau aplikasi: [{kode, hazard: 'acuan'|'banjir'|'longsor', urutan, kelas, lat, lon}]."""
+    return json.loads(file.read_text(encoding='utf-8'))
+
+
+def sidik_titik(points: list[dict]) -> str:
+    """Sidik daftar titik seperti yang dicatat perekam di tiap siklus (sha256 dari JSON
+    berkunci terurut tanpa spasi)."""
+    return hashlib.sha256(json.dumps(points, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
+
+
+def kunci_titik(lat: float, lon: float) -> str:
+    return f'{lat:.3f},{lon:.3f}'
+
+
+@dataclass(frozen=True)
+class Siklus:
+    init: datetime                     # waktu inisialisasi model, UTC
+    aturan: str                        # versi aturan yang berjalan saat siklus direkam
+    sidik_titik: str | None
+    hilang: int                        # titik tanpa hujan ketika siklus disimpan
+    lalu: tuple[date, ...]             # tanggal hujan yang sudah lewat (WIB)
+    tanggal: tuple[date, ...]          # tanggal prakiraan (WIB); yang pertama = tanggal inisialisasi
+    level_arsip: dict                  # kode -> level longsor per tanggal prakiraan (None = tanpa data)
+    hujan: dict                        # kunci titik -> hujan [lalu..., prakiraan...] (mm, nan = kosong)
+
+    @property
+    def jam(self) -> int:
+        return self.init.hour
+
+
+def daftar_siklus(folder: Path) -> list[Path]:
+    """Berkas ringkasan siklus (`.../YYYY/MM/DD/<HH>Z.json`), urut waktu inisialisasi."""
+    return sorted(folder.glob('*/*/*/*Z.json'))
+
+
+def baca_siklus(ringkasan: Path) -> Siklus:
+    meta = json.loads(ringkasan.read_text(encoding='utf-8'))
+    lalu = tuple(date.fromisoformat(d) for d in meta.get('past_dates', []))
+    tanggal = tuple(date.fromisoformat(d) for d in meta['dates'])
+    width = len(lalu) + len(tanggal)
+    hujan = {}
+    rain_file = ringkasan.with_name(meta.get('hujan_file') or ringkasan.name.replace('.json', '-hujan.jsonl'))
+    for line in rain_file.read_text(encoding='utf-8').splitlines():
+        if not line.strip():
+            continue
+        lat, lon, *values = json.loads(line)
+        row = np.array([np.nan if v is None else float(v) for v in values], float)
+        if len(row) != width:
+            raise ValueError(f'{rain_file}: {len(row)} kolom hujan, seharusnya {width}.')
+        # Baris yang seluruhnya kosong = titik yang hujannya tidak terambil di siklus itu.
+        if np.isfinite(row).any():
+            hujan[kunci_titik(lat, lon)] = row
+    return Siklus(
+        init=datetime.fromisoformat(meta['model_init'].replace('Z', '+00:00')).astimezone(timezone.utc),
+        aturan=meta.get('rules_version', ''),
+        sidik_titik=(meta.get('titik_pantau') or {}).get('sha256'),
+        hilang=int(meta.get('locations_missing', meta.get('locations_failed', 0)) or 0),
+        lalu=lalu,
+        tanggal=tanggal,
+        level_arsip={entry['kode']: tuple(entry['longsor']) for entry in meta['wilayah']},
+        hujan=hujan,
+    )
+
+
+def titik_per_kode(points: list[dict]) -> dict[str, list[dict]]:
+    by_code: dict[str, list[dict]] = {}
+    for point in points:
+        by_code.setdefault(point['kode'], []).append({**point, 'kunci': kunci_titik(point['lat'], point['lon'])})
+    return by_code
+
+
+def _terhitung(values) -> float:
+    """Jumlah nilai yang ada, dalam urutan yang diberikan (hari yang kosong dihitung 0,
+    seperti di aplikasi)."""
+    total = 0.0
+    for value in values:
+        if math.isfinite(value):
+            total += value
+    return total
+
+
+KOLOM_HITUNG = ('skor_pemicu', 'hujan_1hari', 'level_v1', 'level_v02')
+
+
+def _nilai_titik(rain: np.ndarray, i: int, kelas: int, pemicu: Pemicu) -> dict | None:
+    """Skor dan level satu titik pantau pada kolom hujan ke-i; None bila hujan hari itu
+    kosong. Urutan penjumlahan mengikuti aplikasi (recorder/src/lib/warning-rules.js),
+    supaya pembulatan di dekat ambang sama."""
+    if not math.isfinite(rain[i]):
+        return None
+    p0 = float(rain[i])
+    p12 = _terhitung(rain[max(0, i - 2) : i][::-1])     # hari sebelumnya, lalu dua hari sebelumnya
+    r3 = _terhitung(rain[max(0, i - 2) : i + 1])        # akumulasi 3 hari aturan v0.2
+    score = pemicu.skor(p0, p12)
+    return {
+        'skor_pemicu': score,
+        'hujan_1hari': p0,
+        'level_v1': level_v1(pemicu.tingkat(score), kelas),
+        'level_v02': level_v02(p0, r3, kelas),
+    }
+
+
+def _nilai_kab(points: list[dict], berzona: bool, hujan: dict, i: int, pemicu: Pemicu) -> dict:
+    """Nilai tertinggi dari titik-titik satu kab/kota pada kolom hujan ke-i; nan bila
+    tidak ada titiknya yang berhujan hari itu."""
+    best = dict.fromkeys(KOLOM_HITUNG, np.nan)
+    for point in points:
+        rain = hujan.get(point['kunci'])
+        values = None if rain is None else _nilai_titik(rain, i, int(point['kelas']) if berzona else 0, pemicu)
+        for name, value in (values or {}).items():
+            if not best[name] >= value:      # juga benar selama best[name] masih nan
+                best[name] = value
+    return best
+
+
+def hitung_siklus(siklus: Siklus, by_code: dict[str, list[dict]], pemicu: Pemicu = PEMICU_V1) -> pd.DataFrame:
+    """Satu baris per kab/kota per tanggal prakiraan.
+
+    Kolom: kode, tanggal, k (urutan tanggal prakiraan, mulai 0), zona (punya titik pantau
+    longsor), skor_pemicu, hujan_1hari, level_v1, level_v02, level_arsip. Level kosong
+    (nan) berarti hujan tidak tersedia, sama seperti `null` di arsip. Kab/kota tanpa
+    titik pantau longsor selalu berlevel 0 di aplikasi; skor_pemicu dan hujan_1hari-nya
+    dihitung dari titik pantau lain (acuan dan banjir) supaya tetap punya skor."""
+    n_past = len(siklus.lalu)
+    rows = []
+    for kode, points in by_code.items():
+        zone = [p for p in points if p['hazard'] == 'longsor']
+        ada_hujan = any(p['kunci'] in siklus.hujan for p in points)
+        archived = siklus.level_arsip.get(kode)
+        for k, day in enumerate(siklus.tanggal):
+            best = _nilai_kab(zone or points, bool(zone), siklus.hujan, n_past + k, pemicu)
+            if not zone:
+                # Tanpa zona longsor: Normal selama ada titiknya yang berhujan.
+                best['level_v1'] = best['level_v02'] = 0.0 if ada_hujan else np.nan
+            level_arsip = np.nan if archived is None or archived[k] is None else float(archived[k])
+            rows.append({'kode': kode, 'tanggal': day, 'k': k, 'zona': bool(zone), **best, 'level_arsip': level_arsip})
+    return pd.DataFrame(rows)
+
+
+def beda_dari_arsip(siklus: Siklus, table: pd.DataFrame) -> pd.DataFrame:
+    """Baris yang level hitung-ulangnya (menurut versi aturan siklus itu) tidak sama dengan
+    level yang diarsipkan. Kosong = hitung ulang ini persis seperti aplikasi."""
+    column = {ATURAN_V02: 'level_v02', ATURAN_V1: 'level_v1'}.get(siklus.aturan)
+    if column is None:
+        raise ValueError(f'Versi aturan tidak dikenal di siklus {siklus.init:%Y-%m-%d %HZ}: {siklus.aturan!r}')
+    ours, theirs = table[column], table['level_arsip']
+    same = (ours == theirs) | (ours.isna() & theirs.isna())
+    return table.loc[~same, ['kode', 'tanggal', 'k', column, 'level_arsip']]
+
+
+def skor_satuan(table: pd.DataFrame, peta: dict[str, str]) -> pd.DataFrame:
+    """Skor per satuan wilayah per tanggal: nilai tertinggi dari kab/kota anggotanya
+    (kabupaten dan kota bernama sama digabung, lihat berita.peta_satuan)."""
+    out = table.assign(satuan=table['kode'].map(peta))
+    return out.groupby(['satuan', 'tanggal'], as_index=False)[list(KOLOM_SKOR)].max()
