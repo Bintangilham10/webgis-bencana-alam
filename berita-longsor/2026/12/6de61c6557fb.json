@@ -1,0 +1,33 @@
+{
+  "guid": "CBMi2wFBVV95cUxQQ21fdnM2Z0RzVHB5NUk1bzRocXp4X0lrWDd2OGg0cjNfYmlrSFp5bUhZZHBoTkVPb09pb0VMUURUdVktekp2TFNTc0kzVHp2ZERidjdUcnlBd0tqbi1kcVR2X3EtdENoOTFlQ2R3TUh2SXZTS1hlbm41S1liX3hxSmlzYXNCWkVLX2FoQlB0QS1xbXVaVG53b1VFMVFoUXBYc1hnOHh4VlYxUnlMZ3Nwc051Z1FGZmlkQmQ0enpzUDh4dFRXQjRIeEp6OS1yRWloU2dLOVFlYzhlbGfSAeABQVVfeXFMUFhmb2p6eWFmaExSbFpTcWduMU5CNFVoRElfTWdtMnplMTBza0ZTcEdkX3U0eUplVXlJcllscFROanI1V2RPQ2ZoSTNnR25HN0owVGJTNVdSbE1fX3gwaVZzSVBxTjRxY0Y5R095QXV2V2JhaDNSZWFkMnk2bVRMSGxwN3FnMFh4a29xZ2tmaXBkR293c2xiOVgtSGN3TzFlcnJ1cDBHSnZFZW5MOVgzWldOUXEwQlJacDFUTlJaWkZlMlVza28tdTk4LTdiZmJnVHhnaFZjdHg2d2dkTHgzb1E",
+  "title": "Banjir dan Longsor Terjang Bengkulu, 300 KK Terisolasi akibat Jalan dan Jembatan Putus - Suara Merdeka Pekalongan - Suara Merdeka Pekalongan",
+  "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQQ21fdnM2Z0RzVHB5NUk1bzRocXp4X0lrWDd2OGg0cjNfYmlrSFp5bUhZZHBoTkVPb09pb0VMUURUdVktekp2TFNTc0kzVHp2ZERidjdUcnlBd0tqbi1kcVR2X3EtdENoOTFlQ2R3TUh2SXZTS1hlbm41S1liX3hxSmlzYXNCWkVLX2FoQlB0QS1xbXVaVG53b1VFMVFoUXBYc1hnOHh4VlYxUnlMZ3Nwc051Z1FGZmlkQmQ0enpzUDh4dFRXQjRIeEp6OS1yRWloU2dLOVFlYzhlbGfSAeABQVVfeXFMUFhmb2p6eWFmaExSbFpTcWduMU5CNFVoRElfTWdtMnplMTBza0ZTcEdkX3U0eUplVXlJcllscFROanI1V2RPQ2ZoSTNnR25HN0owVGJTNVdSbE1fX3gwaVZzSVBxTjRxY0Y5R095QXV2V2JhaDNSZWFkMnk2bVRMSGxwN3FnMFh4a29xZ2tmaXBkR293c2xiOVgtSGN3TzFlcnJ1cDBHSnZFZW5MOVgzWldOUXEwQlJacDFUTlJaWkZlMlVza28tdTk4LTdiZmJnVHhnaFZjdHg2d2dkTHgzb1E?oc=5",
+  "source": "Suara Merdeka Pekalongan",
+  "source_url": "https://pekalongan.suaramerdeka.com",
+  "published_at": "2026-12-06T13:32:24.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-06T16:00:55.839Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.26",
+      "nama": "Kabupaten Pekalongan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.75",
+      "nama": "Kota Pekalongan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "17.71",
+      "nama": "Kota Bengkulu",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu"
+  ]
+}

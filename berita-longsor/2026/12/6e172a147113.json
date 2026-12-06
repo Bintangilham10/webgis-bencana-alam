@@ -1,0 +1,29 @@
+{
+  "guid": "CBMixwFBVV95cUxNUzR5Tklzajh2eERhU1JGWlhXTFFJUlZpb2tIaEFXWlM3eE1ael9ZZzc1MFNmNDJXdE5sZWNZa05WSDVaUG9scDFmbDBqWnNoMnJlSjNzb094RVhnYVd4WWtnTDVXY3F1c05PWF83WUlJYU9JNkQ4dV8yOWc0Y0pIRHdpclV3cjVKUnBKX2RWMzh2cXBJWUc1d21WWFR2NXZBRjFjeFkzNGRKQWk1eGZQN2tFeVdac21xa0F3M0VJN2oyRkFPN1o40gHMAUFVX3lxTFBLR1g2MHNfazExME5IdDI4OF9QQ3JINUVBR1RueHd6QWF1eFV6dXFsc1lSS2xOWUhfOERqVGx3d0dURXBMTDFfMmVvMmRwRGVVNVVXaGFma0UzeTEyYU5IbXE2RGJoWEl3cUpnWlk0dEZQZy1wM1dUOGhQckpKRTlFbHpkWFp2UmFIWEROWWo5cnBsT2txRTZDLUJzVEd6dV9KMWhSU3BpTFFsZHVMY3ZjT2NyZzdaVUIzTW5qSEI3X2lMVFRVMmc4Tm95dg",
+  "title": "BNPB Melaporkan Banjir dan Longsor di Bengkulu, Sekitar 300 KK di Seluma Terisolasi - Hallo Sulsel - Hallo Sulsel",
+  "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNUzR5Tklzajh2eERhU1JGWlhXTFFJUlZpb2tIaEFXWlM3eE1ael9ZZzc1MFNmNDJXdE5sZWNZa05WSDVaUG9scDFmbDBqWnNoMnJlSjNzb094RVhnYVd4WWtnTDVXY3F1c05PWF83WUlJYU9JNkQ4dV8yOWc0Y0pIRHdpclV3cjVKUnBKX2RWMzh2cXBJWUc1d21WWFR2NXZBRjFjeFkzNGRKQWk1eGZQN2tFeVdac21xa0F3M0VJN2oyRkFPN1o40gHMAUFVX3lxTFBLR1g2MHNfazExME5IdDI4OF9QQ3JINUVBR1RueHd6QWF1eFV6dXFsc1lSS2xOWUhfOERqVGx3d0dURXBMTDFfMmVvMmRwRGVVNVVXaGFma0UzeTEyYU5IbXE2RGJoWEl3cUpnWlk0dEZQZy1wM1dUOGhQckpKRTlFbHpkWFp2UmFIWEROWWo5cnBsT2txRTZDLUJzVEd6dV9KMWhSU3BpTFFsZHVMY3ZjT2NyZzdaVUIzTW5qSEI3X2lMVFRVMmc4Tm95dg?oc=5",
+  "source": "Hallo Sulsel",
+  "source_url": "https://sulsel.hallo.id",
+  "published_at": "2026-12-06T14:58:31.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-06T16:00:55.839Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "17.71",
+      "nama": "Kota Bengkulu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "17.05",
+      "nama": "Kabupaten Seluma",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu",
+    "Sulawesi Selatan"
+  ]
+}
