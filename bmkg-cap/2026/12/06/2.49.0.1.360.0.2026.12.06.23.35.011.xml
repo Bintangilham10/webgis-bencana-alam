@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.06.23.35.011</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-07T05:30:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-07T05:40:00+07:00</effective>
+    <expires>2026-12-07T07:40:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 07 December 2026, 05:40 WIB di sebagian wilayah Jawa Timur, khususnya di GAYAM, NONGGUNONG.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 07 December 2026, 07:40 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/07/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-7.109,114.372 -7.116,114.374 -7.134,114.389 -7.154,114.391 -7.161,114.395 -7.166,114.404 -7.170,114.403 -7.182,114.384 -7.179,114.364 -7.164,114.328 -7.156,114.332 -7.157,114.321 -7.144,114.309 -7.150,114.304 -7.117,114.278 -7.099,114.271 -7.094,114.273 -7.094,114.292 -7.105,114.311 -7.097,114.331 -7.100,114.340 -7.111,114.342 -7.109,114.372</polygon>
+      <polygon>-7.109,114.372 -7.111,114.342 -7.100,114.340 -7.097,114.331 -7.105,114.311 -7.094,114.292 -7.094,114.273 -7.066,114.295 -7.057,114.327 -7.062,114.338 -7.090,114.371 -7.103,114.375 -7.109,114.372</polygon>
+      <polygon>-6.838,114.433 -6.852,114.435 -6.858,114.431 -6.842,114.424 -6.832,114.430 -6.838,114.433</polygon>
+      <polygon>-6.895,114.508 -6.893,114.505 -6.875,114.510 -6.872,114.514 -6.879,114.520 -6.895,114.508</polygon>
+    </area>
+  </info>
+</alert>
