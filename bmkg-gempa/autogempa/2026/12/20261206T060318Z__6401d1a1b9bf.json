@@ -1,0 +1,19 @@
+{
+  "feed": "autogempa",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+  "first_seen_at": "2026-12-06T06:45:35.951Z",
+  "data": {
+    "Tanggal": "06 Des 2026",
+    "Jam": "13:03:18 WIB",
+    "DateTime": "2026-12-06T06:03:18+00:00",
+    "Coordinates": "-6.25,113.07",
+    "Lintang": "6.25 LS",
+    "Bujur": "113.07 BT",
+    "Magnitude": "5.1",
+    "Kedalaman": "595 km",
+    "Wilayah": "Pusat gempa berada di laut 89 km timur laut Bangkalan",
+    "Potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "Dirasakan": "III Kab. Badung, II Kota Denpasar",
+    "Shakemap": "20261206130318.mmi.jpg"
+  }
+}
