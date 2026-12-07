@@ -6,7 +6,16 @@ import { memoize } from '../src/lib/cache.js';
 import { createGazetteer, fetchDasarian } from '../src/lib/recorder.js';
 import { slopeClass } from '../src/lib/warning-rules.js';
 import { buildRiskProfile } from '../src/risk/profile.js';
-import { codeLevels, dasarianRange, levelFor } from '../src/sources/bmkg-cews.js';
+import {
+  ARCHIVE_STATUS_URL,
+  RETRY_AFTER_FAILURE_MS,
+  archiveListUrl,
+  codeLevels,
+  createRainWarnings,
+  dasarianRange,
+  fetchArchivedLevels,
+  levelFor,
+} from '../src/sources/bmkg-cews.js';
 import { parseForecast, slopeDegrees, slopeStencil } from '../src/sources/open-meteo.js';
 import { fetchLatestHimawari, HIMAWARI, latestTime, recentTimes, tileUrl } from '../src/sources/gibs.js';
 import { HttpError } from '../src/lib/http.js';
@@ -91,6 +100,100 @@ describe('BMKG CEWS', () => {
     assert.equal(levelFor(warnings, '32.05'), 0);
     assert.equal(levelFor({ published: false, by_code: {} }, '13.06'), null);
     assert.equal(levelFor(warnings, null), null);
+  });
+
+  // Layanan peringatan dengan sumber buatan: BMKG, gazeter, arsip perekam, dan jam.
+  const AGAM = { aman: [], waspada: [{ provinsi: 'SUMATERA BARAT', kab_kota: 'AGAM' }], siaga: [], awas: [] };
+  const gazetteer = async () => createGazetteer(wilayah);
+  const at = new Date('2026-12-07T10:00:00Z'); // dasarian I Desember 2026
+  const rejected = new HttpError('https://cews.bmkg.go.id/areacoverage.php?req=getareacoverage', 403);
+
+  test('BMKG bisa dihubungi: arsip perekam tidak disentuh', async () => {
+    let archived = 0;
+    const rainWarnings = createRainWarnings({
+      fetch: async () => AGAM,
+      gazetteer,
+      archive: async () => {
+        archived++;
+        return null;
+      },
+    });
+    const warnings = await rainWarnings(at);
+    assert.equal(warnings.by_code['13.06'], 1);
+    assert.equal(warnings.source, undefined);
+    assert.equal(archived, 0);
+  });
+
+  test('BMKG menolak server: level dibaca dari arsip perekam dan ditandai', async () => {
+    let asked = 0;
+    const rainWarnings = createRainWarnings({
+      fetch: async () => {
+        asked++;
+        throw rejected;
+      },
+      gazetteer,
+      archive: async (dasarian) => {
+        assert.deepEqual(dasarian, { year: 2026, month: 12, num: 1 });
+        return { levels: AGAM, recorded_at: '2026-12-04T06:45:43.747Z', checked_at: '2026-12-07T09:00:00.000Z' };
+      },
+    });
+    const warnings = await rainWarnings(at);
+    assert.equal(warnings.published, true);
+    assert.equal(warnings.by_code['13.06'], 1);
+    // fetched_at = saat perekam terakhir memeriksa BMKG, bukan saat server membaca arsip.
+    assert.deepEqual([warnings.source, warnings.recorded_at, warnings.fetched_at], ['arsip', '2026-12-04T06:45:43.747Z', '2026-12-07T09:00:00.000Z']);
+    // Hasil dari arsip di-cache, jadi permintaan berikutnya tidak bertanya ke BMKG lagi.
+    await rainWarnings(at);
+    assert.equal(asked, 1);
+  });
+
+  test('BMKG dan arsip sama-sama gagal: galat BMKG dilaporkan, lalu sumber diistirahatkan', async () => {
+    let asked = 0;
+    let now = 1_000_000;
+    const rainWarnings = createRainWarnings({
+      fetch: async () => {
+        asked++;
+        throw rejected;
+      },
+      gazetteer,
+      archive: async () => null,
+      clock: () => now,
+    });
+    await assert.rejects(rainWarnings(at), /HTTP 403/);
+    await assert.rejects(rainWarnings(at), /HTTP 403/);
+    assert.equal(asked, 1);
+    now += RETRY_AFTER_FAILURE_MS + 1;
+    await assert.rejects(rainWarnings(at), /HTTP 403/);
+    assert.equal(asked, 2);
+  });
+
+  test('arsip perekam: revisi terakhir dasarian itu yang dipakai', async () => {
+    const dasarian = { year: 2026, month: 12, num: 1 };
+    const raw = (name) => `https://raw.githubusercontent.com/x/y/arsip-data/bmkg-cews/2026/12/${name}`;
+    const files = {
+      [archiveListUrl(dasarian)]: [
+        { name: 'dasarian-1__aaa.json', download_url: raw('dasarian-1__aaa.json') },
+        { name: 'dasarian-1__bbb.json', download_url: raw('dasarian-1__bbb.json') },
+        { name: 'dasarian-2__ccc.json', download_url: raw('dasarian-2__ccc.json') },
+      ],
+      [raw('dasarian-1__aaa.json')]: { first_seen_at: '2026-12-04T06:45:43.747Z', levels: { ...AGAM, siaga: [{ provinsi: 'ACEH', kab_kota: 'ACEH BARAT' }] } },
+      [raw('dasarian-1__bbb.json')]: { first_seen_at: '2026-12-02T03:00:00.000Z', levels: AGAM },
+      [ARCHIVE_STATUS_URL]: { checked_at: '2026-12-07T16:00:49.752Z' },
+    };
+    const calls = [];
+    const fetch = async (url) => {
+      calls.push(url);
+      if (!(url in files)) throw new HttpError(url, 404);
+      return files[url];
+    };
+    const archived = await fetchArchivedLevels(dasarian, fetch);
+    assert.equal(archived.recorded_at, '2026-12-04T06:45:43.747Z');
+    assert.equal(archived.checked_at, '2026-12-07T16:00:49.752Z');
+    assert.equal(archived.levels.siaga.length, 1);
+    assert.ok(!calls.includes(raw('dasarian-2__ccc.json')), 'dasarian lain tidak diunduh');
+    // Dasarian yang belum ada di arsip, dan bulan yang foldernya belum ada (404).
+    assert.equal(await fetchArchivedLevels({ year: 2026, month: 12, num: 3 }, fetch), null);
+    assert.equal(await fetchArchivedLevels({ year: 2027, month: 1, num: 1 }, fetch), null);
   });
 });
 
