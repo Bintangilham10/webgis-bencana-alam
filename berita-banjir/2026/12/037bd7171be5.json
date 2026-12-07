@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivgFBVV95cUxQdUY3bGZ3eDk3MlhWcVIzTkExSFZLdk5IV0RjOXhZdk1KNzlSdDluVW54RWxvX0RBMUVJcUI0SUJlQXNENlMwRE1SZWRIVGhoX1o1cUxLNjh0VWtSX212RjlaVEFJRmxpWnIxbWVTX2hzeVhfa0Vub3VzTkQwTTNrN3V3SEpDRmRrYnNoR2NkQlBFbWkzMjdPSHRwTWFGUHpuN3NtT3VkVnF2Q1lzbFJMYjdUMFlYUjdpOTktUGJR",
+  "title": "Banjir Bandang Terjang Lampahan Timur Bener Meriah, Jalan Nasional Bireuen-Takengon Sempat Lumpuh - Waspada Aceh",
+  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQdUY3bGZ3eDk3MlhWcVIzTkExSFZLdk5IV0RjOXhZdk1KNzlSdDluVW54RWxvX0RBMUVJcUI0SUJlQXNENlMwRE1SZWRIVGhoX1o1cUxLNjh0VWtSX212RjlaVEFJRmxpWnIxbWVTX2hzeVhfa0Vub3VzTkQwTTNrN3V3SEpDRmRrYnNoR2NkQlBFbWkzMjdPSHRwTWFGUHpuN3NtT3VkVnF2Q1lzbFJMYjdUMFlYUjdpOTktUGJR?oc=5",
+  "source": "Waspada Aceh",
+  "source_url": "https://waspadaaceh.com",
+  "published_at": "2026-12-07T01:45:35.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-07T14:45:48.395Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.11",
+      "nama": "Kabupaten Bireuen",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

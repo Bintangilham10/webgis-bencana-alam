@@ -1,0 +1,33 @@
+{
+  "guid": "CBMi1wFBVV95cUxQYWFuclJXZDloeUJRQUJjbF8xelFHMk9FWklMLTladmRMRnZPV192QWROQ1ZuYUZhMFZTQTM4X0lsQzAzWDdNWUdGQWk1bUYyRTE5bVRZVjVKRjRpWEdodzBKVjJ3b05BWVdhODdmdjg2M3hvVEpuNnBMUFZaaDdIV1FnTjlBbjI0T3p5RjB6cFl0ak1kY29nYjc4aFo4THU4MzhOemJGeEJZaWQwZEJnajktZzU4VnNRYXpUMVN1YjNPNUd2d3h3THQ3Vi12ekhuYWJHS3ViWQ",
+  "title": "Jalan Tol Semarang–Demak Terintegrasi Tanggul Laut, Dukung Pengendalian Banjir Rob di Jawa Tengah - Sahabat PU",
+  "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQYWFuclJXZDloeUJRQUJjbF8xelFHMk9FWklMLTladmRMRnZPV192QWROQ1ZuYUZhMFZTQTM4X0lsQzAzWDdNWUdGQWk1bUYyRTE5bVRZVjVKRjRpWEdodzBKVjJ3b05BWVdhODdmdjg2M3hvVEpuNnBMUFZaaDdIV1FnTjlBbjI0T3p5RjB6cFl0ak1kY29nYjc4aFo4THU4MzhOemJGeEJZaWQwZEJnajktZzU4VnNRYXpUMVN1YjNPNUd2d3h3THQ3Vi12ekhuYWJHS3ViWQ?oc=5",
+  "source": "Sahabat PU",
+  "source_url": "https://sahabat.pu.go.id",
+  "published_at": "2026-12-07T09:29:56.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-07T14:45:48.395Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.21",
+      "nama": "Kabupaten Demak",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Tengah"
+  ]
+}

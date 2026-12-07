@@ -1,0 +1,23 @@
+{
+  "guid": "CBMixgFBVV95cUxPWTRid1lBRHlfNzdwbUdpZkoyNmwyZWhzd0d4ME1MVXBhY0dmQ3Q0dnRlNlNQZm5SRmU1b1hLeXBJT3RyTUFXWGhySEZGbUR2LUFwMlpSU01GQ2FaME4yR2tyUkw4Wk1HbldUX1VRRnVtRXNfcjJOQl8tUjRNQ0h1LS1vOE42blFfX2hpSlRXQTViTklYMy1mVUg5SmtLYUQ2TXMwUGhIUEc2aVFwSlFMUlRFMmlMa0hkdE5sZFpqUEhSMkl4Unc",
+  "title": "Banjir Bandang Terjang Bener Meriah Aceh, Pemkab Tetapkan Status Tanggap Darurat Selama 14 Hari - MPN Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPWTRid1lBRHlfNzdwbUdpZkoyNmwyZWhzd0d4ME1MVXBhY0dmQ3Q0dnRlNlNQZm5SRmU1b1hLeXBJT3RyTUFXWGhySEZGbUR2LUFwMlpSU01GQ2FaME4yR2tyUkw4Wk1HbldUX1VRRnVtRXNfcjJOQl8tUjRNQ0h1LS1vOE42blFfX2hpSlRXQTViTklYMy1mVUg5SmtLYUQ2TXMwUGhIUEc2aVFwSlFMUlRFMmlMa0hkdE5sZFpqUEhSMkl4Unc?oc=5",
+  "source": "MPN Indonesia",
+  "source_url": "https://mpnindonesia.com",
+  "published_at": "2026-12-07T04:17:57.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-07T14:45:48.395Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

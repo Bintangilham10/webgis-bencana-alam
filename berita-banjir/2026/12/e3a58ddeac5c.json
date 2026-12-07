@@ -1,0 +1,23 @@
+{
+  "guid": "CBMi1AFBVV95cUxQN3Fkb0xnVWFGMDZBZ18zS2Z4ME4yWG1OekZFemtOY0RXR18wWXJPak1LcEZGcmE2R2JObWh6NDRfR1UyRVlBYU1zZmdvVnFMc2U2VjF1TXB1dWdva1JIMjBJUmRuNTlNVm1TdjNyWlVVaHRTOFJWY25wUVppb0VSWUVjVDJIXzhhWHNudDcwa0RoS1hZemhQOVNYQlFTQ21ZR1dxYkp2c0ZPXzl3RURsY19ZX2JnSU94aEc2Y1doSng3NTJHNkIxRHJPVDNTTDBjYjdKSA",
+  "title": "Banjir Bandang Terjang 7 Kecamatan di Bener Meriah Aceh, Jembatan Putus dan Ribuan Warga Terdampak - Pewarta Nusantara",
+  "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQN3Fkb0xnVWFGMDZBZ18zS2Z4ME4yWG1OekZFemtOY0RXR18wWXJPak1LcEZGcmE2R2JObWh6NDRfR1UyRVlBYU1zZmdvVnFMc2U2VjF1TXB1dWdva1JIMjBJUmRuNTlNVm1TdjNyWlVVaHRTOFJWY25wUVppb0VSWUVjVDJIXzhhWHNudDcwa0RoS1hZemhQOVNYQlFTQ21ZR1dxYkp2c0ZPXzl3RURsY19ZX2JnSU94aEc2Y1doSng3NTJHNkIxRHJPVDNTTDBjYjdKSA?oc=5",
+  "source": "Pewarta Nusantara",
+  "source_url": "https://www.pewartanusantara.com",
+  "published_at": "2026-12-07T08:55:32.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-07T14:45:48.395Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "guid": "CBMipwFBVV95cUxOcWx5clRSM0NOblY2TnVfN1MzQ3Y2SHVNVFlOQ2lWaWtxQ29EeFJDN1pOdDFsdk5aaWx5RlVvVi1hclgzTzlaNXFOMXY5MFJzakRGSnctRTJTXzl1S0xoci01NmFIdzlXUDFzLW40NUJUMnpDT2p1VDBlankwU2RkVUZtMDRORzFfYXZ2TW5YbENZR0MxaWFvRklfOGJMLTA4MktnbEZGOA",
+  "title": "BNPB Catat Banjir dan Longsor di Bengkulu hingga Riau, Ratusan Rumah Terdampak - Sinar Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOcWx5clRSM0NOblY2TnVfN1MzQ3Y2SHVNVFlOQ2lWaWtxQ29EeFJDN1pOdDFsdk5aaWx5RlVvVi1hclgzTzlaNXFOMXY5MFJzakRGSnctRTJTXzl1S0xoci01NmFIdzlXUDFzLW40NUJUMnpDT2p1VDBlankwU2RkVUZtMDRORzFfYXZ2TW5YbENZR0MxaWFvRklfOGJMLTA4MktnbEZGOA?oc=5",
+  "source": "Sinar Indonesia",
+  "source_url": "https://sinarindonesia.id",
+  "published_at": "2026-12-06T14:51:05.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-07T14:45:48.395Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "17.71",
+      "nama": "Kota Bengkulu",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Riau",
+    "Bengkulu"
+  ]
+}

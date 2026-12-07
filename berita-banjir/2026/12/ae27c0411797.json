@@ -1,0 +1,23 @@
+{
+  "guid": "CBMiwgFBVV95cUxOODhTdlRCM1pHSVZlazk3dGRqWERSZkxySGx3SXJpWWVqTGdWcHV0MXpKa21BRWRMTmFra2FQNU5lNU5vQndJc0ZNLWhCNWJyRk9KYnF0RjBzRlJFTXhGUzlMTFJBQ1ZoTlFFczBLMnRXMFl0U0IyNGNaRW9QamRSSjFXTkhtcUVSY00zUmJrNG9RdjBLc3hIT21oYnVPYTVVYmdId2RCZDgxQWJTempZbmN4ZFNKV0R4VmhZM0I2a2U4QQ",
+  "title": "Kenali Sumber Ancaman Banjir, BNPB dan BPBD Aceh Tenggara Bahas Kesiapan Sistem Peringatan Dini - Badan Nasional Penanggulangan Bencana",
+  "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOODhTdlRCM1pHSVZlazk3dGRqWERSZkxySGx3SXJpWWVqTGdWcHV0MXpKa21BRWRMTmFra2FQNU5lNU5vQndJc0ZNLWhCNWJyRk9KYnF0RjBzRlJFTXhGUzlMTFJBQ1ZoTlFFczBLMnRXMFl0U0IyNGNaRW9QamRSSjFXTkhtcUVSY00zUmJrNG9RdjBLc3hIT21oYnVPYTVVYmdId2RCZDgxQWJTempZbmN4ZFNKV0R4VmhZM0I2a2U4QQ?oc=5",
+  "source": "Badan Nasional Penanggulangan Bencana",
+  "source_url": "https://www.bnpb.go.id",
+  "published_at": "2026-12-07T10:48:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-07T14:45:48.395Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "11.02",
+      "nama": "Kabupaten Aceh Tenggara",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
