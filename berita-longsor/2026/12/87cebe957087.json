@@ -1,0 +1,28 @@
+{
+  "guid": "CBMiqAFBVV95cUxQNG9BRUp4U3FCZGtSVE1NcFlpdThEV0Z4bVpmR01iSUEwcTBMWEI5Y2JBLS0yRk04NGVIQ2JIYmxDY1VVSV9vYzFaWkgtRG9pRVpEX25aWnEtRzBrNHY5NktzR0NrTmFLZ0UxWFpoS2M1ZFptYU1HU25WM0RpNVN0ZmtTNHEzYU42UV9adHNpSXZXanVkcXNpRm02T3ROVEl1TmVicFV4TUk",
+  "title": "Banjir dan Longsor Terjang Aceh, 6.620 Warga Terdampak di Bener Meriah dan Aceh Utara - SINATA.ID",
+  "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNG9BRUp4U3FCZGtSVE1NcFlpdThEV0Z4bVpmR01iSUEwcTBMWEI5Y2JBLS0yRk04NGVIQ2JIYmxDY1VVSV9vYzFaWkgtRG9pRVpEX25aWnEtRzBrNHY5NktzR0NrTmFLZ0UxWFpoS2M1ZFptYU1HU25WM0RpNVN0ZmtTNHEzYU42UV9adHNpSXZXanVkcXNpRm02T3ROVEl1TmVicFV4TUk?oc=5",
+  "source": "SINATA.ID",
+  "source_url": "https://www.sinata.id",
+  "published_at": "2026-12-07T06:05:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-07T08:00:43.571Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.08",
+      "nama": "Kabupaten Aceh Utara",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
