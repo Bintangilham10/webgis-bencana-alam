@@ -6,7 +6,7 @@ import { WARNING_LEVELS } from '../lib/warning-rules.js';
 import { OUTLOOK_HAZARDS, OUTLOOK_WINDOW_DAYS, summarizeDays } from '../risk/outlook.js';
 
 export const ATTRIBUTION =
-  'Indikasi SIGAP (aturan awal, belum dikalibrasi): prakiraan hujan Open-Meteo (CC BY 4.0) × kelas bahaya InaRISK BNPB. Bukan peringatan resmi.';
+  'Indikasi SIGAP: prakiraan hujan Open-Meteo (CC BY 4.0) × kelas bahaya InaRISK BNPB. Aturan longsor diuji pada longsor 2022–2025, aturan banjir baru diperiksa pada banjir Okt–Nov 2026, aturan hujan lebat belum dikalibrasi. Bukan peringatan resmi.';
 const COUNT_KEYS = ['normal', 'waspada', 'siaga', 'awas'];
 const EXPIRED_REASON = 'Prakiraan run terakhir sudah lewat; indikasi baru dihitung pada run berikutnya';
 

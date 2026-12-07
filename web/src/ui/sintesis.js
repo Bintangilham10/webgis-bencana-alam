@@ -231,7 +231,7 @@ Gabungan = max(Status, Indikasi) = ${r.gabungan ?? '–'}</pre>
               }).join('')}</ul>`
             : '<p class="sx-card__text">Indikasi untuk kab/kota ini belum dihitung.</p>'
         }
-        <p class="sx-card__meta">Indikasi sistem (hujan ECMWF × zona bahaya InaRISK). Baru aturan longsornya yang sudah diuji; tidak ikut status resmi.</p>
+        <p class="sx-card__meta">Indikasi sistem (hujan ECMWF × zona bahaya InaRISK). Aturan longsor sudah diuji, aturan banjir baru diperiksa pada banjir Okt–Nov 2026; tidak ikut status resmi.</p>
       </div>
       ${
         r.kerentanan

@@ -70,7 +70,7 @@ export const outlookLegend = (viewId) => () => `
   ${[3, 2, 1, 0].map((level) => `<div class="legend-row">${swatch(level)}${WARNING_LEVEL_STYLES[level].label}</div>`).join('')}
   <div class="legend-row">${swatch(null)}${NO_DATA_STYLE.label}</div>
   <p class="legend-note">${escapeHtml(OUTLOOK_VIEWS.find((v) => v.id === viewId).note)}</p>
-  <p class="legend-note">Indikasi sistem, bukan peringatan resmi. Aturan longsor sudah diuji pada longsor 2022–2025; hujan lebat dan banjir masih aturan awal.</p>`;
+  <p class="legend-note">Indikasi sistem, bukan peringatan resmi. Aturan longsor sudah diuji pada longsor 2022–2025; aturan banjir memakai pemicu yang sama dan baru diperiksa pada banjir Okt–Nov 2026; hujan lebat masih aturan awal.</p>`;
 
 function hazardRow(region, hazard, view) {
   const h = region.hazards[hazard];
@@ -104,8 +104,8 @@ function popupHtml(region, { view, data, official }) {
       ${officialRow}
       ${point ? `<button type="button" class="btn btn-secondary btn-block" data-action="outlook-check">${icons.pin}Cek risiko di titik pantau</button>` : ''}
       <p class="popup-source">
-        Indikasi sistem ${escapeHtml(run.rules_version)}; bukan peringatan resmi. Aturan longsor diuji pada longsor 2022–2025, aturan hujan lebat dan
-        banjir belum dikalibrasi. Dihitung ${escapeHtml(wib(run.finished_at))} WIB;
+        Indikasi sistem ${escapeHtml(run.rules_version)}; bukan peringatan resmi. Aturan longsor diuji pada longsor 2022–2025; aturan banjir memakai
+        pemicu yang sama dan baru diperiksa pada banjir Okt–Nov 2026; aturan hujan lebat belum dikalibrasi. Dihitung ${escapeHtml(wib(run.finished_at))} WIB;
         cek risiko memakai prakiraan terbaru. Hujan: Open-Meteo · zona bahaya: InaRISK BNPB.
       </p>
     </div>`;
