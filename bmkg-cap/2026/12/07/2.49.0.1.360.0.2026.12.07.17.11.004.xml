@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.07.16.11.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-07T22:27:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-07T22:37:00+07:00</effective>
+    <expires>2026-12-08T01:57:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Aceh</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 07 December 2026, 22:37 WIB di sebagian wilayah Aceh, khususnya di PENANGGALAN, SULTAN DAULAT.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 08 December 2026, 01:57 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CAH/2026/12/07/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Aceh</areaDesc>
+      <polygon>2.802,98.105 2.792,98.107 2.785,98.117 2.776,98.108 2.775,98.095 2.764,98.069 2.757,98.073 2.736,98.072 2.726,98.075 2.682,98.104 2.630,98.106 2.611,98.111 2.604,98.107 2.601,98.084 2.583,98.079 2.587,98.036 2.599,98.004 2.610,97.988 2.620,97.977 2.622,98.000 2.647,98.025 2.679,98.041 2.711,98.041 2.721,98.040 2.730,98.044 2.771,98.042 2.799,98.030 2.823,98.028 2.833,98.034 2.838,98.044 2.825,98.052 2.819,98.063 2.822,98.102 2.802,98.105</polygon>
+      <polygon>2.990,97.935 2.985,97.953 2.979,97.959 2.964,97.960 2.934,97.955 2.929,97.949 2.915,97.949 2.905,97.946 2.898,97.951 2.881,97.996 2.861,98.026 2.845,98.043 2.838,98.044 2.833,98.034 2.823,98.028 2.799,98.030 2.771,98.042 2.730,98.044 2.721,98.040 2.711,98.041 2.701,98.000 2.713,97.962 2.713,97.942 2.709,97.934 2.712,97.898 2.723,97.872 2.750,97.845 2.760,97.838 2.764,97.844 2.782,97.844 2.792,97.827 2.814,97.813 2.834,97.849 2.846,97.860 2.882,97.858 2.894,97.886 2.907,97.902 2.931,97.908 2.955,97.906 2.966,97.900 2.967,97.872 2.982,97.815 3.002,97.833 3.001,97.851 3.007,97.867 3.009,97.888 3.008,97.902 2.990,97.935</polygon>
+    </area>
+  </info>
+</alert>
