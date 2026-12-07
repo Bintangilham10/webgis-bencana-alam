@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.07.03.31.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-07T09:55:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-07T10:05:00+07:00</effective>
+    <expires>2026-12-07T12:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jakarta</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 07 December 2026, 10:05 WIB di sebagian wilayah Jakarta, khususnya di CIMANGGIS, CIPAYUNG, CIPAYUNG, CIRACAS, PANCORAN MAS.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 07 December 2026, 12:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJK/2026/12/07/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jakarta</areaDesc>
+      <polygon>-6.306,106.884 -6.371,106.896 -6.370,106.883 -6.353,106.870 -6.311,106.862 -6.300,106.869 -6.291,106.872 -6.301,106.874 -6.306,106.879 -6.306,106.884</polygon>
+      <polygon>-6.333,106.920 -6.366,106.914 -6.363,106.910 -6.371,106.896 -6.306,106.884 -6.302,106.883 -6.300,106.893 -6.290,106.891 -6.284,106.909 -6.293,106.911 -6.303,106.922 -6.333,106.920</polygon>
+      <polygon>-6.389,106.833 -6.396,106.829 -6.399,106.834 -6.405,106.834 -6.406,106.820 -6.413,106.818 -6.415,106.786 -6.399,106.775 -6.394,106.766 -6.386,106.767 -6.384,106.795 -6.383,106.801 -6.389,106.802 -6.389,106.833</polygon>
+      <polygon>-6.353,106.870 -6.370,106.883 -6.371,106.896 -6.363,106.910 -6.366,106.914 -6.371,106.908 -6.389,106.904 -6.384,106.880 -6.387,106.875 -6.396,106.873 -6.398,106.865 -6.381,106.867 -6.373,106.862 -6.373,106.842 -6.370,106.838 -6.367,106.840 -6.355,106.836 -6.346,106.839 -6.345,106.835 -6.337,106.840 -6.337,106.845 -6.358,106.863 -6.353,106.870</polygon>
+      <polygon>-6.413,106.818 -6.422,106.822 -6.430,106.814 -6.444,106.812 -6.444,106.812 -6.443,106.805 -6.450,106.802 -6.450,106.794 -6.438,106.788 -6.434,106.790 -6.415,106.786 -6.413,106.818</polygon>
+    </area>
+  </info>
+</alert>
