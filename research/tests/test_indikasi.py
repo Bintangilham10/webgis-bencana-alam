@@ -158,6 +158,68 @@ class HitungTest(unittest.TestCase):
         self.assertTrue(math.isnan(units.loc[('C', TANGGAL[0]), 'level_v1']))
 
 
+class BanjirTest(unittest.TestCase):
+    """Hitung ulang untuk banjir (PROTOKOL_BANJIR.md bagian 4.2): titik pantau banjir, kelas
+    bahaya banjir, aturan yang berjalan tanpa akumulasi 3 hari, dan calon aturan."""
+
+    # E: satu titik banjir kelas tinggi dengan hujan yang sama seperti titik longsor A.
+    TITIK_BANJIR = TITIK + [{'kode': 'E', 'hazard': 'banjir', 'urutan': 1, 'kelas': 3, 'lat': 1.1, 'lon': 100.1}]
+
+    def hitung(self, cycle: indikasi.Siklus | None = None):
+        table = indikasi.hitung_siklus(cycle or siklus(), indikasi.titik_per_kode(self.TITIK_BANJIR), bahaya=indikasi.BANJIR)
+        return table.set_index(['kode', 'k'])
+
+    def test_level_dari_titik_banjir_dan_kelas_banjirnya(self):
+        table = self.hitung()
+        trigger = indikasi.PEMICU_V1
+        # Hari ke-0: 40 mm setelah 20+30 mm. Aturan yang berjalan butuh >= 50 mm: Normal. Calon aturan: tingkat pemicu 2 x kelas tinggi.
+        first = table.loc[('E', 0)]
+        self.assertTrue(first['zona'])
+        self.assertAlmostEqual(first['skor_pemicu'], trigger.skor(40, 50), places=12)
+        self.assertEqual((first['level_v02'], first['level_v1']), (0, 2))
+        # Hari ke-1: 160 mm (ekstrem) setelah 60 mm: keduanya level 3.
+        self.assertEqual(tuple(table.loc[('E', 1), ['level_v02', 'level_v1']]), (3, 3))
+        # B: 200 mm setelah dua hari kering di kelas sedang. Aturan yang berjalan: ekstrem x sedang = 2; pemicunya di bawah ambang.
+        self.assertEqual(tuple(table.loc[('B', 1), ['level_v02', 'level_v1']]), (2, 0))
+        self.assertEqual(table.loc[('B', 1), 'hujan_1hari'], 200)
+
+    def test_aturan_banjir_tanpa_akumulasi_tiga_hari(self):
+        banjir = self.hitung()
+        # Hari ke-2: 5 mm setelah 160+40 mm. Untuk banjir tidak ada aturan akumulasi, jadi aturan yang berjalan Normal ...
+        self.assertEqual(banjir.loc[('E', 2), 'level_v02'], 0)
+        # ... sedangkan calon aturan masih menyala karena hujan dua hari sebelumnya (tingkat pemicu 1 x kelas tinggi).
+        self.assertEqual(banjir.loc[('E', 2), 'level_v1'], 1)
+        # Titik yang sama dihitung sebagai titik longsor (A): aturan v0.2 longsor menghitung akumulasi 3 hari sebagai "lebat".
+        self.assertEqual(hitung().loc[('A', 2), 'level_v02'], 1)
+
+    def test_tanpa_titik_banjir_selalu_normal_tetapi_tetap_berskor(self):
+        table = self.hitung()
+        row = table.loc[('A', 1)]                     # A hanya punya titik longsor dan acuan
+        self.assertFalse(row['zona'])
+        self.assertEqual((row['level_v1'], row['level_v02']), (0, 0))
+        self.assertEqual(row['hujan_1hari'], 160)
+        self.assertTrue(math.isnan(table.loc[('D', 0), 'level_v02']))       # tidak ada hujan sama sekali
+
+    def test_dicocokkan_dengan_level_banjir_terarsip_di_kedua_versi_aturan(self):
+        by_code = indikasi.titik_per_kode(self.TITIK_BANJIR)
+        table = indikasi.hitung_siklus(siklus(), by_code, bahaya=indikasi.BANJIR)
+        arsip = {kode: tuple(None if math.isnan(v) else int(v) for v in group.sort_values('k')['level_v02']) for kode, group in table.groupby('kode')}
+        self.assertEqual(arsip['E'], (0, 3, 0, 0))
+        for aturan in (indikasi.ATURAN_V02, indikasi.ATURAN_V1):
+            # Level longsor terarsip sengaja diisi lain: untuk banjir yang dibaca hanya level banjir.
+            base = siklus(aturan, {kode: (9, 9, 9, 9) for kode in arsip})
+            cycle = indikasi.Siklus(base.init, base.aturan, base.sidik_titik, base.hilang, base.lalu, base.tanggal, base.level_arsip, base.hujan, level_arsip_banjir=arsip)
+            again = indikasi.hitung_siklus(cycle, by_code, bahaya=indikasi.BANJIR)
+            self.assertTrue(indikasi.beda_dari_arsip(cycle, again, indikasi.BANJIR).empty, aturan)
+            berubah = indikasi.Siklus(base.init, base.aturan, base.sidik_titik, base.hilang, base.lalu, base.tanggal, base.level_arsip, base.hujan,
+                                      level_arsip_banjir={**arsip, 'E': (1, 3, 0, 0)})
+            diff = indikasi.beda_dari_arsip(berubah, indikasi.hitung_siklus(berubah, by_code, bahaya=indikasi.BANJIR), indikasi.BANJIR)
+            self.assertEqual(sorted(zip(diff['kode'], diff['k'])), [('E', 0)], aturan)
+        tak_dikenal = siklus('v9')
+        with self.assertRaises(ValueError):
+            indikasi.beda_dari_arsip(tak_dikenal, table, indikasi.BANJIR)
+
+
 class BacaTest(unittest.TestCase):
     def tulis(self, folder: Path, jam: str, meta: dict, rows: list) -> Path:
         target = folder / '2026' / '11' / '10'
@@ -173,7 +235,7 @@ class BacaTest(unittest.TestCase):
             meta = {
                 'model_init': '2026-11-10T12:00:00.000Z', 'rules_version': 'v0.2', 'titik_pantau': {'count': 2, 'sha256': 'abc'}, 'locations_missing': 1,
                 'past_dates': ['2026-11-08', '2026-11-09', '2026-11-10'], 'dates': ['2026-11-11', '2026-11-12', '2026-11-13', '2026-11-14'],
-                'hujan_file': '12Z-hujan.jsonl', 'wilayah': [{'kode': 'A', 'longsor': [0, 1, None, 0]}],
+                'hujan_file': '12Z-hujan.jsonl', 'wilayah': [{'kode': 'A', 'longsor': [0, 1, None, 0], 'banjir': [1, 0, None, 2]}, {'kode': 'B', 'longsor': [0, 0, 0, 0]}],
             }
             file = self.tulis(folder, '12Z', meta, [[1.1, 100.1, 0, 1.5, 2, 3, 4, 5, 6], [1.2, 100.2, None, None, None, None, None, None, None]])
             (folder / 'status.json').write_text('{}', encoding='utf-8')
@@ -183,6 +245,7 @@ class BacaTest(unittest.TestCase):
         # Siklus 12Z baru tersedia lewat tengah malam WIB: tanggal prakiraan pertamanya hari berikutnya.
         self.assertEqual(cycle.tanggal[0], date(2026, 11, 11))
         self.assertEqual(cycle.level_arsip['A'], (0, 1, None, 0))
+        self.assertEqual(cycle.level_arsip_banjir, {'A': (1, 0, None, 2)})      # B tidak punya level banjir di berkas
         self.assertEqual(list(cycle.hujan), ['1.100,100.100'])       # baris yang seluruhnya kosong tidak ikut
         self.assertEqual(cycle.hujan['1.100,100.100'][1], 1.5)
 

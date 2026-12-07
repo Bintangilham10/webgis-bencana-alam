@@ -70,6 +70,27 @@ class HalamanTest(unittest.TestCase):
         self.assertNotIn('__', re.sub(r'/\*.*?\*/', '', script.split('function selCsv')[0]))     # semua tempat isian sudah diganti
 
 
+class BanjirTest(unittest.TestCase):
+    """Formulir yang sama untuk lembar audit banjir: hanya nama kolom isian dan kalimatnya yang berbeda."""
+
+    def test_kolom_dan_kalimat_mengikuti_jenis_bahaya(self):
+        self.assertEqual(formulir_audit.kolom_isian(), formulir_audit.KOLOM_ISIAN)
+        self.assertEqual(formulir_audit.kolom_isian('banjir'), ['banjir_baru', 'tanggal_banjir', 'kab_kota_benar', 'catatan'])
+        page = formulir_audit.halaman('Audit daftar kejadian banjir, bagian A', 'rq_f_audit.csv', BARIS, 'banjir')
+        for no in (1, 2):
+            for nilai in ('ya', 'tidak'):
+                self.assertEqual(page.count(f'<input type="radio" name="banjir_baru-{no}" value="{nilai}" data-kolom="banjir_baru">'), 1)
+            self.assertEqual(page.count(f'name="tanggal-{no}" data-kolom="tanggal_banjir"'), 1)
+        self.assertIn('Banjir yang baru terjadi?', page)
+        self.assertIn('<button type="button" id="unduh">Unduh rq_f_audit.csv</button>', page)
+        self.assertNotIn('longsor_baru', page)
+        self.assertNotIn('tanggal_longsor', page)
+        script = formulir_audit.skrip(BARIS, 'rq_f_audit.csv', 'banjir')
+        kolom = json.loads(re.search(r'^const KOLOM = (.*);$', script, re.MULTILINE).group(1))
+        self.assertEqual(kolom, ['no', 'id', 'nama', 'awal', 'judul', 'tautan', 'banjir_baru', 'tanggal_banjir', 'kab_kota_benar', 'catatan'])
+        self.assertEqual(json.loads(re.search(r'^const ISIAN = (.*);$', script, re.MULTILINE).group(1)), kolom[6:])
+
+
 @unittest.skipUnless(shutil.which('node'), 'Node tidak terpasang')
 class SkripTest(unittest.TestCase):
     """Fungsi CSV di skrip halaman, dijalankan di luar peramban (bagian DOM dilewati)."""

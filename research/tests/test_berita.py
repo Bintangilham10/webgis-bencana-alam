@@ -3,7 +3,9 @@
 Jalankan dari root repo: research/.venv/Scripts/python -m unittest discover -s research/tests
 """
 
+import json
 import sys
+import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
@@ -170,6 +172,148 @@ class LokasiTest(unittest.TestCase):
     def test_satuan_disebut_tanpa_saringan(self):
         news = item('Jalur Medan–Berastagi Tertimbun Longsor di Garut', tag('12.71'), tag('32.05'))
         self.assertEqual(berita.satuan_disebut(news, PETA), {'12.71', '32.05'})
+
+
+class BanjirTest(unittest.TestCase):
+    """Aturan baca judul untuk berita banjir (PROTOKOL_BANJIR.md bagian 3), dengan daftar
+    wilayah perekam yang sebenarnya karena singkatan kabupaten merujuk ke kodenya."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.wilayah = berita.muat_wilayah()
+        cls.peta = berita.peta_satuan(cls.wilayah)
+        cls.kode = {w['nama']: w['kode'] for w in cls.wilayah}
+
+    def tanda(self, nama: str, tinggi: bool = False) -> dict:
+        return {'kode': self.kode[nama], 'nama': nama, 'keyakinan': 'tinggi' if tinggi else 'rendah'}
+
+    def ketat(self, title: str) -> bool:
+        return berita.kejadian_ketat(item(title), berita.SARINGAN_BANJIR)
+
+    def satuan(self, title: str, *names: str, saringan=berita.SARINGAN_BANJIR):
+        return berita.satuan_item(item(title, *(self.tanda(name) for name in names)), self.peta, saringan)
+
+    def test_laporan_banjir_baru_lolos(self):
+        for title in (
+            'Banjir Rendam Dua Desa di Nias Selatan, 75 KK Terdampak',
+            'Hujan Deras Picu Banjir di Padang, Warga Dievakuasi',
+            'Banjir Bandang Terjang Deli Serdang, Ribuan Rumah Terendam',
+            'Tanggul Sungai Plumbon Jebol, 440 Rumah di Semarang Terendam Banjir',
+            # Kata benda prasarana sebagai sebab kejadian tidak menyaring.
+            'Drainase Tersumbat Sampah, Rumah Warga di Ketangga Lombok Timur Terendam Banjir',
+            'Bendungan Meluap, Ratusan Rumah di Cilacap Terendam Banjir',
+            'BPBD Sumut catat 128 kepala keluarga terdampak banjir di Simalungun',
+        ):
+            self.assertTrue(self.ketat(title), title)
+
+    def test_lanjutan_kebijakan_dan_bantuan_tidak_dihitung(self):
+        for title in (
+            'Banjir di Medan Mulai Surut, Warga Bersihkan Rumah',
+            'Pemkot Mataram Siapkan Dapur Umum Terpusat Korban Banjir',
+            'Wali Kota Janji Normalisasi Sungai Usai Banjir Rendam Bandung',
+            'Pakar Soroti Infrastruktur Pengendali Banjir Usai Air Rendam Padang',
+            'Update Banjir di Padang: 498 Jiwa Terdampak, 120 Rumah Terendam',
+            'Pidie Jaya Tetapkan Tanggap Darurat Banjir 14 Hari, 4 Kecamatan Terdampak',
+            'Penyebab Gedung Kopdes di Sumut Terendam Banjir, Lokasi Ternyata Dekat Sungai',
+            'Pertamina Kirim Makanan untuk Korban Banjir Bandang Padang',
+            'KemenPU Sediakan Sanitasi Darurat-Air Bersih bagi Korban Banjir Gayo Lues',
+            'Mengenang Banjir Bandang Aceh Tamiang yang Terjang Ratusan Rumah',
+            'Gibran Salurkan Bantuan Logistik Korban Banjir Padang',          # dari daftar longsor
+            'BMKG: Waspada Banjir Rendam Pesisir Selatan Akhir Pekan Ini',     # imbauan
+        ):
+            self.assertFalse(self.ketat(title), title)
+
+    def test_rob_lahar_tambang_dan_kiasan_bukan_banjir_yang_dimaksud(self):
+        for title in (
+            'Banjir Rob Rendam Pantai Marunda, Aktivitas Warga Jakarta Utara Terganggu',
+            'Banjir Lahar Semeru Rendam Tiga Kecamatan di Lumajang',
+            'Warga Hanyut di Banjir Kanal Timur Semarang',
+            'Tambang Emas Ilegal di Bogor Terendam Banjir, 26 Penambang Terjebak',
+            'Toko Roti di Garut Banjir Pesanan Akibat Viral',
+        ):
+            self.assertFalse(self.ketat(title), title)
+            self.assertTrue(berita.kejadian_luas(item(title)), title)        # tetap menyingkirkan hari rujukan
+
+    def test_saringan_longsor_tidak_ikut_berubah(self):
+        # Tanda khas berita banjir tidak menyaring berita longsor, dan sebaliknya saringan bawaan tetap saringan longsor.
+        title = 'Longsor di Garut Timbun Dua Rumah, Posko Didirikan'
+        self.assertTrue(berita.kejadian_ketat(item(title)))
+        self.assertTrue(berita.kejadian_ketat(item(title), berita.SARINGAN_LONGSOR))
+        self.assertFalse(berita.kejadian_ketat(item(title), berita.SARINGAN_BANJIR))
+        self.assertEqual(berita.SARINGAN_LONGSOR.singkatan, berita.SINGKATAN)
+        self.assertIsNone(berita.SARINGAN_LONGSOR.perairan)
+
+    def test_nama_perairan_bukan_tempat_banjir(self):
+        title = 'Sungai Kapuas Meluap, Putussibau Terendam Banjir'
+        self.assertIsNone(self.satuan(title, 'Kabupaten Kapuas'))
+        self.assertEqual(self.satuan(title, 'Kabupaten Kapuas', saringan=berita.SARINGAN_LONGSOR), self.kode['Kabupaten Kapuas'])
+        self.assertIsNone(self.satuan('Danau Toba Meluap, Permukiman Terendam', 'Kabupaten Toba'))
+        self.assertIsNone(self.satuan('Batang Agam Meluap Rendam Puluhan Rumah', 'Kabupaten Agam'))
+        # Nama yang juga muncul sebagai tempat tetap dipakai.
+        self.assertEqual(self.satuan('Sungai Asahan Meluap, Ratusan Rumah di Asahan Terendam', 'Kabupaten Asahan'), self.kode['Kabupaten Asahan'])
+        self.assertEqual(self.satuan('Banjir Rendam 9 Desa di Rokan Hilir', 'Kabupaten Rokan Hilir'), self.kode['Kabupaten Rokan Hilir'])
+
+    def test_singkatan_kabupaten(self):
+        tapteng = self.kode['Kabupaten Tapanuli Tengah']
+        self.assertEqual(self.satuan('Banjir Selutut Rendam Tapteng, Rumah Rusak'), tapteng)
+        self.assertEqual(self.satuan('Hujan Deras Guyur Pessel, Puluhan Rumah Terendam Banjir'), self.kode['Kabupaten Pesisir Selatan'])
+        self.assertEqual(self.satuan('Banjir Rendam Perumahan di Tangsel'), self.kode['Kota Tangerang Selatan'])
+        # Banjir di satu tempat dan longsor di tempat lain: dua satuan disebut, jadi tidak dipakai.
+        campur = 'Sumut Diterjang Cuaca Ekstrem: Tebing Samosir Longsor, Banjir Selutut Rendam Tapteng'
+        self.assertIsNone(self.satuan(campur, 'Kabupaten Samosir'))
+        self.assertEqual(self.satuan(campur, 'Kabupaten Samosir', saringan=berita.SARINGAN_LONGSOR), self.kode['Kabupaten Samosir'])
+        # "Loteng" di sini lantai atas rumah, bukan Lombok Tengah.
+        self.assertEqual(self.satuan('Banjir Bandang Terjang Padang, Warga Naik ke Loteng', 'Kota Padang'), self.kode['Kota Padang'])
+        # Singkatan Jakarta tetap berlaku untuk banjir.
+        self.assertEqual(self.satuan('Banjir Rendam Kemang Jaksel Setinggi 1 Meter'), self.kode['Kota Administrasi Jakarta Selatan'])
+
+    def test_daftar_singkatan_merujuk_ke_kab_kota_yang_ada(self):
+        codes = berita.kode_singkatan(berita.SINGKATAN_KABUPATEN, self.wilayah)
+        self.assertEqual(len(codes), len(berita.SINGKATAN_KABUPATEN))
+        self.assertLessEqual(set(codes.values()), set(self.peta))
+        self.assertEqual(len(set(codes.values())), len(codes))                    # tiap singkatan satu kab/kota berbeda
+        self.assertEqual(berita.SARINGAN_BANJIR.singkatan, {**berita.SINGKATAN, **codes})
+        # Kata biasa dan awal nama kabupaten lain tidak boleh jadi singkatan.
+        self.assertFalse({'loteng', 'palas', 'mitra', 'benteng', 'tala', 'bolmong', 'oku'} & set(codes))
+        self.assertTrue(all(word == word.lower() and word.isalpha() for word in codes))
+        with self.assertRaises(KeyError):
+            berita.kode_singkatan({'xyz': 'Kabupaten Tidak Ada'}, self.wilayah)
+
+
+class BerkasTest(unittest.TestCase):
+    def test_berkas_status_bukan_berita(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / 'berita-banjir'
+            (folder / '2026' / '11').mkdir(parents=True)
+            (folder / '2026' / '11' / 'abc.json').write_text(json.dumps(item('Banjir Rendam Garut')), encoding='utf-8')
+            (folder / 'status.json').write_text('{"checked_at": "2026-12-07T00:00:00Z"}', encoding='utf-8')
+            (folder / 'status-mundur.json').write_text('{"selesai": {}}', encoding='utf-8')
+            self.assertEqual([i['title'] for i in berita.muat_berita(folder)], ['Banjir Rendam Garut - Media A'])
+            self.assertEqual(berita.muat_berita(Path(tmp) / 'tidak-ada'), [])
+
+    def test_berita_beku_selalu_sama_dan_hanya_kolom_analisis(self):
+        items = [
+            {**item('Banjir Rendam Garut', tag('32.05'), when='2026-11-10T07:00:00.000Z'), 'hari_kueri': '2026-11-09', 'jam_terbit_persis': False, 'isi_mundur': True,
+             'first_seen_at': '2026-12-06T22:20:00.000Z', 'query': 'banjir after:2026-11-09 before:2026-11-10'},
+            {**item('Banjir Rendam Medan', tag('12.71'), when='2026-11-08T02:15:00.000Z'), 'hari_kueri': '2026-11-07', 'jam_terbit_persis': True, 'isi_mundur': True},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = Path(tmp) / 'a.jsonl.gz', Path(tmp) / 'sub' / 'b.jsonl.gz'
+            berita.simpan_berita_beku(items, a)
+            berita.simpan_berita_beku(list(reversed(items)), b)
+            self.assertEqual(a.read_bytes(), b.read_bytes())                       # urutan masukan dan waktu tulis tidak berpengaruh
+            frozen = berita.muat_berita_beku(a)
+        self.assertEqual([i['title'] for i in frozen], ['Banjir Rendam Medan - Media A', 'Banjir Rendam Garut - Media A'])     # urut waktu terbit
+        self.assertLessEqual(set(frozen[1]), set(berita.KOLOM_BEKU))
+        self.assertNotIn('link', frozen[1])
+        self.assertEqual((frozen[1]['hari_kueri'], frozen[1]['jam_terbit_persis'], frozen[1]['first_seen_at']), ('2026-11-09', False, '2026-12-06T22:20:00.000Z'))
+        # Tautan disusun ulang dari guid; hasil saringan dan lokasi sama dengan berita aslinya.
+        self.assertEqual(berita.tautan(frozen[1]), f"https://news.google.com/rss/articles/{frozen[1]['guid']}?oc=5")
+        self.assertEqual(berita.tautan(items[0]), items[0]['link'])
+        self.assertEqual(berita.tautan({}), '')
+        for original, kept in zip(sorted(items, key=lambda i: i['published_at']), frozen):
+            self.assertEqual(berita.satuan_item(kept, PETA, berita.SARINGAN_BANJIR), berita.satuan_item(original, PETA, berita.SARINGAN_BANJIR))
+            self.assertEqual(berita.kejadian_ketat(kept, berita.SARINGAN_BANJIR), berita.kejadian_ketat(original, berita.SARINGAN_BANJIR))
 
 
 def laporan(day: int, source: str, title: str = 'Longsor Timbun Jalan di Garut', kode: str = '32.05', month: int = 11) -> dict:

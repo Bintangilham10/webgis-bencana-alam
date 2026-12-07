@@ -6,6 +6,7 @@ Jalankan dari root repo: research/.venv/Scripts/python -m unittest discover -s r
 """
 
 import importlib.util
+import json
 import math
 import sys
 import tempfile
@@ -270,6 +271,14 @@ class AnalisisTest(unittest.TestCase):
         self.assertTrue((self.per_kasus['konkordansi'] == 1.0).all())
         self.assertTrue((self.per_kasus['skor_pemicu'] == 3.5).all())
 
+    def test_kajian_longsor_tanpa_tambahan_kajian_banjir(self):
+        self.assertIs(v.KAJIAN, v.KAJIAN_LONGSOR)
+        self.assertEqual(list(self.per_kasus.columns), ['id', 'nama', 'awal', 'n_penerbit', *indikasi.KOLOM_SKOR, 'cews', 'konkordansi', 'n_kontrol'])
+        self.assertNotIn('ens_p90', set(self.table['skor']) | set(self.table['pembanding']))
+        self.assertFalse({'bukan banjir bandang', 'tanpa yang bertepatan dengan longsor'} & set(self.table['analisis']))
+        pairs = self.table.loc[self.table['bagian'] == 'selisih', ['skor', 'pembanding']].apply(tuple, axis=1).tolist()
+        self.assertEqual(pairs, [('skor_pemicu', 'hujan_1hari'), ('level_v1', 'level_v02'), ('skor_pemicu', 'cews'), ('skor_pemicu', 'level_v1')])
+
     def test_skor_tanpa_hubungan_tidak_terdukung(self):
         rng = np.random.default_rng(3)
         noise = {}
@@ -298,7 +307,7 @@ class AnalisisTest(unittest.TestCase):
             sheet.reset_index()[['no', 'id', 'nama', 'awal', 'judul', 'tautan', *v.KOLOM_AUDIT]].to_csv(file, index=False, encoding='utf-8-sig')
             audit = v.baca_audit(file)
         ringkas = v.ringkas_audit(audit)
-        self.assertEqual((ringkas['n'], ringkas['longsor_baru'], ringkas['kab_kota_benar'], ringkas['bertanggal'], ringkas['dalam_jendela'], ringkas['lolos']), (5, 4, 3, 3, 2, 2))
+        self.assertEqual((ringkas['n'], ringkas['kejadian_baru'], ringkas['kab_kota_benar'], ringkas['bertanggal'], ringkas['dalam_jendela'], ringkas['lolos']), (5, 4, 3, 3, 2, 2))
         self.assertEqual(ringkas['selang'], {0: 1, 1: 1, 4: 1})
         with mock.patch.object(v, 'N_ACAK', 20):
             table, _, _ = v.analisis(BAGIAN, self.items, WILAYAH, self.scores, self.cews, audit)
@@ -322,7 +331,7 @@ class AnalisisTest(unittest.TestCase):
         self.assertIn('| 00Z+1 (utama) | +10.3 jam |', text)
         self.assertIn('Belum diisi.', text)
         self.assertIn('| penerbit >= 3 | – [–, –] | – [–, –] | – [–, –] | 0 (0) |', text)
-        with_audit = v.markdown(self.table, self.keputusan, {**meta, 'audit': {'n': 5, 'longsor_baru': 4, 'kab_kota_benar': 3, 'bertanggal': 3, 'dalam_jendela': 2, 'selang': {0: 1, 1: 1, 4: 1}, 'lolos': 2}})
+        with_audit = v.markdown(self.table, self.keputusan, {**meta, 'audit': {'n': 5, 'kejadian_baru': 4, 'kab_kota_benar': 3, 'bertanggal': 3, 'dalam_jendela': 2, 'selang': {0: 1, 1: 1, 4: 1}, 'lolos': 2}})
         self.assertIn('5 episode sudah dinilai', with_audit)
         self.assertNotIn('Belum diisi.', with_audit)
 
@@ -400,6 +409,268 @@ class SkorSiklusTest(unittest.TestCase):
         self.assertEqual(dict(zip(indikasi.KOLOM_SKOR, bogor))['level_v02'], 3)
         self.assertEqual(dict(zip(indikasi.KOLOM_SKOR, bogor))['hujan_1hari'], 160)
         v.pastikan_cocok(cycles)
+
+
+# ---------- kajian banjir (RQ-F) ----------
+
+def berita_banjir(kode: str, day: date, source: str, title: str | None = None) -> dict:
+    return berita_buatan(kode, day, source, title or f'Banjir Rendam Permukiman di {POLOS[kode]}')
+
+
+def semua_berita_banjir(bandang: tuple = ()) -> list[dict]:
+    """Dua laporan banjir per kejadian buatan; kejadian bernomor di `bandang` diberitakan
+    sebagai banjir bandang oleh salah satu penerbitnya."""
+    items = []
+    for no, (kode, day) in enumerate(KEJADIAN):
+        kedua = f'Banjir Bandang Terjang {POLOS[kode]}, Puluhan Rumah Rusak' if no in bandang else None
+        items += [berita_banjir(kode, day, 'Media A'), berita_banjir(kode, day, 'Media B', kedua)]
+    # Berita lanjutan di Garut seminggu setelah banjir pertama: bukan kasus, tetapi menyingkirkan jendela rujukan.
+    items.append(berita_banjir('32.05', date(2026, 10, 13), 'Media A', 'Banjir di Garut Mulai Surut, Warga Bersihkan Rumah'))
+    return items
+
+
+def ensemble_buatan(tinggi: set, awal: date = date(2026, 9, 25), akhir: date = date(2026, 12, 5)) -> dict:
+    """Rekaman ensemble harian per kab/kota: 50 mm pada (satuan, tanggal) di `tinggi`, 1 mm di hari lain."""
+    peta = berita.peta_satuan(WILAYAH)
+    data = {}
+    for j in range((akhir - awal).days + 1):
+        rekam = awal + timedelta(days=j)
+        for kode, satuan in peta.items():
+            data[(kode, rekam)] = {rekam + timedelta(days=k): 50.0 if (satuan, rekam + timedelta(days=k)) in tinggi else 1.0 for k in range(3)}
+    return data
+
+
+class BanjirTest(unittest.TestCase):
+    def setUp(self):
+        v.pilih_kajian('banjir')
+        self.addCleanup(v.pilih_kajian, 'longsor')
+        self.bagian = v.Bagian('uji', date(2026, 10, 3), date(2026, 11, 30), None, 'rq_f_uji')
+        self.items = semua_berita_banjir()
+
+    def analisis(self, items=None, nilai=(3.5, 40.0, 2.0, 0.0, 0.0), ens=True, daftar_longsor=None):
+        events = hari_kejadian()
+        scores = skor_buatan(lambda unit, day: (unit, day) in events, nilai=nilai)
+        with mock.patch.object(v, 'N_ACAK', 5):
+            return v.analisis(self.bagian, items or self.items, WILAYAH, scores, None, None, ensemble_buatan(events) if ens else None, daftar_longsor)
+
+    def test_kajian_banjir_dan_nama_berkasnya(self):
+        self.assertIs(v.KAJIAN, v.KAJIAN_BANJIR)
+        self.assertEqual((v.KAJIAN.hipotesis, v.KAJIAN.bahaya, v.KAJIAN.rq), (('HFa', 'HFb'), indikasi.BANJIR, 'RQ-F'))
+        self.assertIs(v.KAJIAN.saringan, berita.SARINGAN_BANJIR)
+        self.assertEqual(v.KAJIAN.protokol.name, 'PROTOKOL_BANJIR.md')
+        a = v.bagian_dari('a', None)
+        self.assertEqual((a.nama, a.awal, a.akhir, a.arsip, a.stem), ('A', v.BAGIAN_A.awal, v.BAGIAN_A.akhir, v.BAGIAN_A.arsip, 'rq_f'))
+        self.assertEqual(a.berkas(v.BERKAS_KEJADIAN).name, 'rq_f_kejadian.csv')
+        self.assertEqual(v.bagian_dari('b', '2026-12-31').stem, 'rq_f_b')
+        self.assertEqual((v.berkas_berita_beku().name, v.berkas_berita_beku(True).name), ('rq_f_berita.jsonl.gz', 'rq_f_b_berita.jsonl.gz'))
+        v.pilih_kajian('longsor')
+        self.assertIs(v.KAJIAN, v.KAJIAN_LONGSOR)
+        self.assertIs(v.bagian_dari('a', None), v.BAGIAN_A)
+
+    def test_daftar_kejadian_dan_lembar_audit_banjir(self):
+        table = v.tabel_inventaris(self.items, WILAYAH, self.bagian).set_index('id')
+        self.assertEqual(len(table), len(KEJADIAN))
+        # Berita "mulai surut" 13 Okt bukan kasus, tetapi jendela rujukan 13 Okt dibuang.
+        self.assertEqual(table.loc['32.05_2026-10-06', 'rujukan'], '2026-10-20;2026-10-27')
+        self.assertEqual(table.loc['32.05_2026-11-12', 'judul'], 'Banjir Rendam Permukiman di Garut')
+        sheet = v.lembar_audit(self.items, WILAYAH, table.reset_index())
+        self.assertEqual(list(sheet.columns), ['no', 'id', 'nama', 'awal', 'judul', 'tautan', 'banjir_baru', 'tanggal_banjir', 'kab_kota_benar', 'catatan'])
+        page = v.halaman_audit(self.items, WILAYAH, sheet, self.bagian)
+        self.assertIn('Audit daftar kejadian banjir, bagian uji', page)
+        self.assertIn('data-kolom="banjir_baru"', page)
+        self.assertIn('data-kolom="tanggal_banjir"', page)
+        self.assertIn('Unduh rq_f_uji_audit.csv', page)
+        self.assertNotIn('longsor_baru', page)
+        self.assertNotRegex(page, r'skor|level_v|hujan_1hari')
+
+    def test_isi_mundur_dibagi_menurut_hari_kueri(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / '2026' / '12').mkdir(parents=True)
+            for name, hari in (('a', '2026-11-30'), ('b', '2026-12-02'), ('c', '2026-12-03')):
+                (folder / '2026' / '12' / f'{name}.json').write_text(json.dumps({'guid': name, 'hari_kueri': hari}), encoding='utf-8')
+            (folder / 'status-mundur.json').write_text('{"selesai": {}}', encoding='utf-8')
+            self.assertEqual([i['guid'] for i in v.isi_mundur(False, folder)], ['a', 'b'])
+            self.assertEqual([i['guid'] for i in v.isi_mundur(True, folder)], ['c'])
+            self.assertEqual(v.isi_mundur(False, folder / 'tidak-ada'), [])
+
+    def test_berita_langsung_didahulukan_dari_berkas_beku(self):
+        langsung = [{'guid': 'g1', 'published_at': '2026-12-08T03:21:00.000Z'}, {'guid': 'g3', 'published_at': '2026-12-09T01:00:00.000Z'}]
+        beku = [{'guid': 'g1', 'published_at': '2026-12-08T08:00:00.000Z'}, {'guid': 'g2', 'published_at': '2026-12-02T08:00:00.000Z'}]
+        merged = v.gabung_berita(langsung, beku)
+        self.assertEqual([i['guid'] for i in merged], ['g1', 'g3', 'g2'])
+        self.assertEqual(merged[0]['published_at'], '2026-12-08T03:21:00.000Z')
+        self.assertEqual(v.gabung_berita([], beku), beku)
+
+    def test_cap_tanggal(self):
+        def mundur(guid: str, stamp: str, persis: bool = False) -> dict:
+            return {'guid': guid, 'published_at': stamp, 'jam_terbit_persis': persis}
+
+        items = [
+            mundur('sama', '2026-11-10T08:00:00.000Z'), mundur('lebih-awal', '2026-11-10T08:00:00.000Z'),
+            mundur('berjam', '2026-11-10T03:15:00.000Z', True),       # sudah berjam persis: tidak dibandingkan
+            mundur('tidak-terekam', '2026-11-10T08:00:00.000Z'),
+        ]
+        langsung = [
+            {'guid': 'sama', 'published_at': '2026-11-10T15:30:00.000Z'},            # 22.30 WIB pada hari yang sama
+            {'guid': 'lebih-awal', 'published_at': '2026-11-10T18:00:00.000Z'},      # 01.00 WIB keesokan harinya
+            {'guid': 'berjam', 'published_at': '2026-11-12T03:15:00.000Z'},
+            {'guid': 'tanpa-waktu', 'published_at': None},
+        ]
+        self.assertEqual(v.cap_tanggal(items, langsung), {'dibandingkan': 2, 'sama': 1, 'selisih_hari': {'-1': 1, '0': 1}})
+        self.assertEqual(v.cap_tanggal(items, []), {'dibandingkan': 0, 'sama': 0, 'selisih_hari': {}})
+        self.assertEqual(v.teks_cap_tanggal({}), '')
+        self.assertEqual(v.teks_cap_tanggal({'berita_beku': {'cap_tanggal': {'dibandingkan': 0, 'sama': 0, 'selisih_hari': {}}}}), '')
+        self.assertIn('pada 355 (96.7%)', v.teks_cap_tanggal({'berita_beku': {'cap_tanggal': {'dibandingkan': 367, 'sama': 355}}}))
+
+    def test_berita_dibaca_dari_berkas_beku(self):
+        def mundur(guid: str, hari: str, stamp: str) -> dict:
+            return {**berita_banjir('32.05', date.fromisoformat(stamp[:10]), 'Media A'), 'guid': guid, 'published_at': stamp, 'hari_kueri': hari, 'jam_terbit_persis': False, 'isi_mundur': True}
+
+        info = v.arsip.Arsip('c' * 40, '2026-12-06T18:45:44Z')
+        bagian_a, bagian_b = v.bagian_dari('a', None), v.bagian_dari('b', '2026-12-31')
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            backfill = root / 'data' / 'arsip-mundur' / 'berita-banjir' / '2026' / '11'
+            with mock.patch.object(v, 'RESULTS', root / 'results'), mock.patch.object(v, 'DATA', root / 'data'), \
+                    mock.patch.object(v.arsip, 'ARCHIVE_DIR', root / 'arsip'), mock.patch.object(v, 'salin_arsip', return_value=info) as salin:
+                with self.assertRaises(SystemExit):
+                    v.muat_berita_kajian(bagian_a, info.commit, bekukan=True)          # belum ada berkas beku maupun isi mundur
+                backfill.mkdir(parents=True)
+                for item in (mundur('g1', '2026-11-09', '2026-11-10T08:00:00.000Z'), mundur('g2', '2026-12-02', '2026-12-03T08:00:00.000Z'),
+                             mundur('g3', '2026-12-04', '2026-12-05T08:00:00.000Z')):
+                    (backfill / f"{item['guid']}.json").write_text(json.dumps(item), encoding='utf-8')
+                items, got = v.muat_berita_kajian(bagian_a, info.commit, bekukan=True)
+                self.assertEqual(([i['guid'] for i in items], got), (['g1', 'g2'], info))
+                salin.assert_called_with('sigap-indikasi', info.commit)                 # arsip berita perekam tidak disentuh untuk bagian A
+                frozen = v.berkas_berita_beku().read_bytes()
+                self.assertFalse(v.berkas_berita_beku(True).exists())
+
+                # Di komputer tanpa isi mundur, berkas beku yang ada dipakai dan tidak diganti berkas kosong.
+                for file in backfill.iterdir():
+                    file.rename(root / file.name)
+                self.assertEqual([i['guid'] for i in v.muat_berita_kajian(bagian_a, info.commit, bekukan=True)[0]], ['g1', 'g2'])
+                self.assertEqual(v.berkas_berita_beku().read_bytes(), frozen)
+                for name in ('g1', 'g2', 'g3'):
+                    (root / f'{name}.json').rename(backfill / f'{name}.json')
+
+                # Bagian B: rekaman langsung + berkas beku bagian A + pengisian celah; berita yang sama dipakai dari rekaman langsung.
+                live = root / 'arsip' / 'berita-banjir' / '2026' / '12'
+                live.mkdir(parents=True)
+                (live / 'x.json').write_text(json.dumps({**mundur('g3', '', '2026-12-05T02:10:00.000Z'), 'jam_terbit_persis': True}), encoding='utf-8')
+                (live / 'y.json').write_text(json.dumps(mundur('g4', '', '2026-12-09T02:10:00.000Z')), encoding='utf-8')
+                items, _ = v.muat_berita_kajian(bagian_b, None, bekukan=True)
+                self.assertEqual(sorted(i['guid'] for i in items), ['g1', 'g2', 'g3', 'g4'])
+                self.assertEqual(next(i for i in items if i['guid'] == 'g3')['published_at'], '2026-12-05T02:10:00.000Z')
+                self.assertEqual([i['guid'] for i in berita.muat_berita_beku(v.berkas_berita_beku(True))], ['g3'])
+                self.assertEqual(v.berkas_berita_beku().read_bytes(), frozen)           # berkas bagian A tidak berubah
+
+    def test_skor_ensemble_dari_rekaman_sehari_sebelum_jendela(self):
+        data = {('32.05', date(2026, 11, 10)): {date(2026, 11, 10): 99.0, date(2026, 11, 11): 12.0, date(2026, 11, 12): 30.0},
+                ('32.05', date(2026, 11, 11)): {date(2026, 11, 11): 77.0, date(2026, 11, 12): 77.0, date(2026, 11, 13): 77.0}}
+        self.assertEqual(v.ens_jendela(data, '32.05', date(2026, 11, 12), 2), 30.0)       # jendela 11-12 Nov, rekaman 10 Nov
+        self.assertEqual(v.ens_jendela(data, '32.05', date(2026, 11, 12), 1), 77.0)       # jendela 12 Nov, rekaman 11 Nov
+        self.assertTrue(math.isnan(v.ens_jendela(data, '32.05', date(2026, 11, 12), 3)))  # rekaman 9 Nov tidak ada
+        self.assertTrue(math.isnan(v.ens_jendela(data, '32.05', date(2026, 11, 13), 3)))  # rekaman 10 Nov tidak menjangkau 13 Nov
+        self.assertTrue(math.isnan(v.ens_jendela(None, '32.05', date(2026, 11, 12), 2)))
+
+    def test_tanda_banjir_bandang_dan_bertepatan_dengan_longsor(self):
+        items = semua_berita_banjir(bandang=(1, 9))
+        table = v.tabel_inventaris(items, WILAYAH, self.bagian)
+        cells = berita.susun_sel(items, berita.peta_satuan(WILAYAH), berita.SARINGAN_BANJIR)
+        flash = v.tanda_bandang(table, cells)
+        self.assertEqual(sorted(flash[flash].index), ['13.06_2026-11-26', '32.05_2026-11-12'])
+        self.assertEqual(len(flash), len(KEJADIAN))
+        daftar = pd.DataFrame({'id': ['x', 'y', 'z'], 'satuan': ['32.05', '13.06', BOGOR], 'awal': ['2026-11-10', '2026-11-30', '2026-10-14']})
+        sama = v.tanda_longsor(table, daftar)
+        self.assertEqual(sorted(sama[sama].index), [f'{BOGOR}_2026-10-14', '32.05_2026-11-12'])       # Agam 26 Nov berselang 4 hari
+        self.assertIn('13.06_2026-11-26', v.tanda_longsor(table, daftar, selang=4)[lambda s: s].index)
+        self.assertFalse(v.tanda_longsor(table, daftar.iloc[:0]).any())
+
+    def test_analisis_banjir(self):
+        daftar = pd.DataFrame({'id': ['x'], 'satuan': ['32.05'], 'awal': ['2026-09-01']})
+        table, keputusan, per_kasus = self.analisis(daftar_longsor=daftar)
+        # Calon aturan menyala di hari kejadian, aturan yang berjalan tidak pernah: keduanya terdukung.
+        self.assertTrue(keputusan['HFa'])
+        self.assertTrue(keputusan['HFb'])
+        self.assertEqual(set(table.loc[table['bagian'] == 'hipotesis', 'skor']), {'HFa', 'HFb'})
+        auc = table[table['bagian'] == 'auc'].set_index('skor')
+        self.assertEqual(list(auc.index), list(v.NAMA_SKOR_BANJIR))
+        self.assertEqual((auc.loc['ens_p90', 'nilai'], auc.loc['ens_p90', 'n_kasus']), (1.0, len(KEJADIAN)))
+        self.assertEqual((auc.loc['level_v1', 'nilai'], auc.loc['level_v02', 'nilai']), (1.0, 0.5))
+        diff = table[(table['bagian'] == 'selisih') & (table['pembanding'] == 'ens_p90')].iloc[0]
+        self.assertEqual((diff['skor'], diff['nilai'], diff['n_kasus']), ('skor_pemicu', 0.0, len(KEJADIAN)))
+        names = set(table.loc[table['bagian'] == 'sensitivitas', 'analisis'])
+        # Kelompok hanya dilaporkan bila kasusnya sekurangnya 10: di sini semuanya bukan banjir bandang dan tidak bertepatan.
+        self.assertLessEqual({'bukan banjir bandang', 'tanpa yang bertepatan dengan longsor', 'jendela 1 hari', 'penerbit >= 3'}, names)
+        self.assertFalse({'banjir bandang', 'bertepatan dengan episode longsor'} & names)
+        self.assertLessEqual({'ens_p90', 'bandang', 'longsor', 'cews', 'skor_pemicu'}, set(per_kasus.columns))
+        self.assertFalse(per_kasus['bandang'].any() or per_kasus['longsor'].any())
+        self.assertTrue((per_kasus['ens_p90'] == 50.0).all())
+
+    def test_tanpa_ensemble_dan_daftar_longsor_analisis_tetap_jalan(self):
+        table, keputusan, per_kasus = self.analisis(ens=False)
+        self.assertTrue(keputusan['HFa'])
+        ens = table[(table['bagian'] == 'auc') & (table['skor'] == 'ens_p90')].iloc[0]
+        self.assertEqual(ens['n_kasus'], 0)
+        self.assertTrue(math.isnan(ens['nilai']))
+        self.assertNotIn('longsor', per_kasus.columns)
+        self.assertNotIn('tanpa yang bertepatan dengan longsor', set(table['analisis']))
+
+    def test_tulisan_hasil_banjir(self):
+        table, keputusan, _ = self.analisis()
+        meta = {
+            'bagian': self.bagian, 'dihitung': '2026-12-07 00:00 UTC', 'n_siklus': 133, 'sel': 100, 'sel_cocok': 100, 'siklus_hilang': '', 'aturan': {'v0.2': 133}, 'audit': None,
+            'kunci': {name: {'commit': 'a' * 40, 'waktu': '2026-12-07T07:00:00+07:00'} for name in ('protokol', 'kejadian', 'inventaris', 'berita')},
+            'inventaris': {'arsip': {'commit': 'b' * 40, 'waktu': '2026-12-06T18:45:44Z'}, 'definisi': {'min_penerbit': 2}, 'berita': 21, 'kejadian_luas': 21, 'kejadian_ketat': 20,
+                           'sel': 10, 'sel_cukup_penerbit': 10, 'episode': 10, 'satuan': 4, 'tanggal_awal_berbeda': 8, 'episode_berujukan': 10,
+                           'berita_beku': {'cap_tanggal': {'dibandingkan': 367, 'sama': 355, 'selisih_hari': {'0': 355}}}},
+        }
+        text = v.markdown(table, keputusan, meta)
+        self.assertNotRegex(text, r'\bnan\b')
+        self.assertIn('# Hasil RQ-F — indikasi banjir pada prakiraan yang terekam', text)
+        self.assertIn('`research/PROTOKOL_BANJIR.md`', text)
+        self.assertIn('| HFa | AUC pemicu SIGAP-L di titik banjir | 10 (8) | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | batas bawah > 0,5 | terdukung |', text)
+        self.assertIn('| HFb | AUC level calon aturan − AUC level aturan yang berjalan (1.000 − 0.500) |', text)
+        self.assertIn('| Ensemble ECMWF: persentil ke-90 hujan 1 hari | 1.000 [1.000, 1.000] | 10 (8) |', text)
+        self.assertIn('cap tanggalnya sama dengan tanggal terbit WIB pada 355 (96.7%)', text)
+        self.assertIn('banjir rob', text)
+        self.assertIn('| bukan banjir bandang |', text)
+        self.assertNotIn('longsoran galian', text)
+
+    def test_kunci_uji_memuat_berita_beku_dan_daftar_longsor(self):
+        seen = []
+
+        def kunci(file):
+            seen.append(Path(file).name)
+            return {'commit': 'a' * 40, 'waktu': 'w'}
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(v, 'RESULTS', Path(tmp)), mock.patch.object(longsor, 'kunci_berkas', side_effect=kunci):
+            hasil = v.kunci_uji(v.bagian_dari('a', None))
+            self.assertEqual(seen, ['PROTOKOL_BANJIR.md', 'rq_f_kejadian.csv', 'rq_f_inventaris.json', 'rq_f_berita.jsonl.gz'])
+            self.assertEqual(list(hasil), ['protokol', 'kejadian', 'inventaris', 'berita'])
+            # Daftar kejadian longsor ikut dikunci bila ada, juga berkas beku tambahan bagian B.
+            for name in ('rq_l4_kejadian.csv', 'rq_l4_b_kejadian.csv'):
+                (Path(tmp) / name).write_text('id,satuan,awal\n', encoding='utf-8')
+            (Path(tmp) / 'rq_f_b_berita.jsonl.gz').write_bytes(b'')
+            seen.clear()
+            v.kunci_uji(v.bagian_dari('a', None))
+            self.assertEqual(seen[-2:], ['rq_f_berita.jsonl.gz', 'rq_l4_kejadian.csv'])
+            seen.clear()
+            v.kunci_uji(v.bagian_dari('b', '2026-12-31'))
+            self.assertEqual(seen, ['PROTOKOL_BANJIR.md', 'rq_f_b_kejadian.csv', 'rq_f_b_inventaris.json', 'rq_f_berita.jsonl.gz', 'rq_f_b_berita.jsonl.gz', 'rq_l4_b_kejadian.csv'])
+            # Kajian longsor tidak ikut berubah.
+            v.pilih_kajian('longsor')
+            seen.clear()
+            v.kunci_uji(v.BAGIAN_A)
+            self.assertEqual(seen, ['PROTOKOL_LONGSOR_PROSPEKTIF.md', 'rq_l4_kejadian.csv', 'rq_l4_inventaris.json'])
+
+    def test_uji_banjir_menolak_sebelum_protokol_dikunci(self):
+        bagian = v.bagian_dari('a', None)
+        with mock.patch.object(longsor, 'kunci_berkas', side_effect=longsor.ProtokolBelumDikunci('belum dikomit')), \
+                mock.patch.object(v, 'salin_arsip', side_effect=AssertionError('tidak boleh membaca arsip')), self.assertRaises(SystemExit) as raised:
+            v.langkah_uji(bagian, acak=False, timpa=False)
+        self.assertIn('belum dikomit', str(raised.exception))
 
 
 if __name__ == '__main__':
