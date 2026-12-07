@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.07.14.31.007</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-07T20:25:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-07T20:35:00+07:00</effective>
+    <expires>2026-12-07T22:35:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jakarta</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 07 December 2026, 20:35 WIB di sebagian wilayah Jakarta, khususnya di CENGKARENG, KALIDERES, KOSAMBI, PENJARINGAN.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 07 December 2026, 22:35 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJK/2026/12/07/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jakarta</areaDesc>
+      <polygon>-6.116,106.808 -6.131,106.810 -6.134,106.801 -6.142,106.801 -6.142,106.789 -6.145,106.775 -6.142,106.776 -6.135,106.751 -6.122,106.732 -6.096,106.711 -6.092,106.719 -6.092,106.727 -6.102,106.740 -6.103,106.764 -6.110,106.785 -6.107,106.790 -6.094,106.790 -6.094,106.797 -6.104,106.796 -6.095,106.804 -6.116,106.808</polygon>
+      <polygon>-6.122,106.732 -6.135,106.751 -6.142,106.776 -6.145,106.775 -6.158,106.768 -6.159,106.759 -6.158,106.748 -6.190,106.716 -6.187,106.717 -6.177,106.700 -6.174,106.711 -6.164,106.716 -6.127,106.720 -6.122,106.732</polygon>
+      <polygon>-6.096,106.711 -6.122,106.732 -6.127,106.720 -6.164,106.716 -6.174,106.711 -6.177,106.700 -6.173,106.689 -6.154,106.687 -6.133,106.691 -6.114,106.689 -6.113,106.694 -6.097,106.687 -6.096,106.711</polygon>
+      <polygon>-6.045,106.714 -6.050,106.710 -6.069,106.713 -6.087,106.725 -6.092,106.719 -6.096,106.711 -6.097,106.687 -6.098,106.677 -6.106,106.671 -6.117,106.643 -6.108,106.642 -6.106,106.638 -6.110,106.657 -6.102,106.656 -6.098,106.669 -6.083,106.666 -6.078,106.657 -6.064,106.665 -6.042,106.697 -6.045,106.714</polygon>
+    </area>
+  </info>
+</alert>
