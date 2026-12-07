@@ -22,16 +22,20 @@ export function parseFeatureInfoText(text, point) {
   return parseFeatureInfo(JSON.parse(text), point);
 }
 
-// Prakiraan bulan ini; pada awal bulan layer baru kadang belum terbit (404),
-// maka dipakai bulan sebelumnya dan ditandai `current: false`.
-export async function fetchLandslidePotential(lat, lon, now = new Date()) {
+// Prakiraan bulan ini; pada awal bulan layer baru kadang belum terbit, maka dipakai
+// bulan sebelumnya dan ditandai `current: false`. Layer yang belum terbit dijawab 404
+// oleh GeoServer; sejak akhir November 2026 gerbang situs ESDM menjawab 403 untuk
+// layer yang belum ada (dicek 7 Des 2026), jadi 403 untuk bulan ini dibaca sama.
+// Untuk bulan lalu, yang layernya ada, 403 tetap galat. `fetch` bisa diganti di tes.
+export async function fetchLandslidePotential(lat, lon, now = new Date(), fetch = fetchText) {
   const thisMonth = monthOf(now);
   for (const month of [thisMonth, previousMonth(thisMonth)]) {
     let text;
     try {
-      text = await fetchText(featureInfoUrl(layerName(month), { lat, lon }), { timeoutMs: 15_000, retries: 0 });
+      text = await fetch(featureInfoUrl(layerName(month), { lat, lon }), { timeoutMs: 15_000, retries: 0 });
     } catch (err) {
-      if (err instanceof HttpError && err.status === 404) continue;
+      const notPublished = err instanceof HttpError && (err.status === 404 || (err.status === 403 && month === thisMonth));
+      if (notPublished) continue;
       throw err;
     }
     const info = parseFeatureInfoText(text, { lat, lon });
