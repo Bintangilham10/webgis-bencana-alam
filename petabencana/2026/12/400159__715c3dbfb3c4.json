@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-07T06:00:45.035Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        101.4170587957,
+        0.4643830883
+      ]
+    },
+    "properties": {
+      "pkey": "400159",
+      "created_at": "2026-12-07T05:54:00.277Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "fab8e101-6fdc-4d1d-bae8-659f127cafa5",
+      "image_url": "https://images.petabencana.id/fab8e101-6fdc-4d1d-bae8-659f127cafa5.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 49
+      },
+      "tags": {
+        "city": "KOTA PEKANBARU",
+        "district_id": null,
+        "region_code": "1471",
+        "local_area_id": null,
+        "instance_region_code": "ID-RI"
+      },
+      "title": null,
+      "text": "Pergi ke pasar membeli ikan,\nSinggah sebentar membeli jamu.\nHujan sebentar langsung kebanjiran,\nBeginilah nasib kota Pekanbaru.",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}

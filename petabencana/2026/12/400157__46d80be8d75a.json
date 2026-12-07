@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-07T06:00:45.035Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        101.4178325556,
+        0.4643179386
+      ]
+    },
+    "properties": {
+      "pkey": "400157",
+      "created_at": "2026-12-07T05:49:44.127Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "da1038a2-2be2-439f-8efb-68735c56cd16",
+      "image_url": "https://images.petabencana.id/da1038a2-2be2-439f-8efb-68735c56cd16.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 46
+      },
+      "tags": {
+        "city": "KOTA PEKANBARU",
+        "district_id": null,
+        "region_code": "1471",
+        "local_area_id": null,
+        "instance_region_code": "ID-RI"
+      },
+      "title": null,
+      "text": "Hujan deras yang mengguyur Kota Pekanbaru pada Senin (7/12) pagi, membuat sejumlah ruas jalan kembali terendam banjir.",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
