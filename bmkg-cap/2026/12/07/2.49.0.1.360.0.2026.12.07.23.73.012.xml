@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.07.23.73.012</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-08T04:30:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-08T05:00:00+08:00</effective>
+    <expires>2026-12-08T07:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sulawesi Selatan</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 08 December 2026, 05:00 WITA di sebagian wilayah Sulawesi Selatan, khususnya di SINJAI  SELATAN, TELLU LIMPOE.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 08 December 2026, 07:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSL/2026/12/08/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sulawesi Selatan</areaDesc>
+      <polygon>-5.230,120.220 -5.226,120.198 -5.232,120.178 -5.245,120.175 -5.261,120.162 -5.280,120.157 -5.288,120.141 -5.310,120.125 -5.316,120.103 -5.309,120.095 -5.307,120.084 -5.301,120.084 -5.296,120.091 -5.280,120.084 -5.273,120.090 -5.267,120.077 -5.252,120.070 -5.234,120.102 -5.221,120.135 -5.204,120.143 -5.180,120.140 -5.174,120.144 -5.165,120.174 -5.167,120.189 -5.157,120.190 -5.160,120.204 -5.171,120.211 -5.176,120.234 -5.193,120.245 -5.197,120.244 -5.204,120.233 -5.216,120.224 -5.230,120.220</polygon>
+      <polygon>-5.227,120.312 -5.251,120.324 -5.288,120.334 -5.298,120.307 -5.297,120.302 -5.292,120.302 -5.289,120.297 -5.287,120.288 -5.300,120.276 -5.297,120.260 -5.302,120.253 -5.297,120.230 -5.303,120.221 -5.304,120.198 -5.310,120.181 -5.311,120.169 -5.288,120.141 -5.280,120.157 -5.261,120.162 -5.245,120.175 -5.232,120.178 -5.226,120.198 -5.230,120.220 -5.228,120.223 -5.231,120.230 -5.227,120.237 -5.232,120.248 -5.228,120.254 -5.229,120.270 -5.226,120.275 -5.216,120.278 -5.227,120.300 -5.227,120.312</polygon>
+    </area>
+  </info>
+</alert>
