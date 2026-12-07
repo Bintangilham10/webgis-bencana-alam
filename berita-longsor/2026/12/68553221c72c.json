@@ -1,0 +1,21 @@
+{
+  "guid": "CBMilwFBVV95cUxPMTY5blZRUXRTUjR1YmZNM3I4bS1xYTNXVzR6QVJURkFSS1YtaFVCZERSb2NMYUJKWlRDdlNFVmg4R245ZDhXQVRUTFkxNHdCbkVET1VnaWFPSHlqVlJPRXdpRXZQMGFsNWVLN1RLT09INDZhRVRYakdqQUhiRS1LeGhNZ0dIVlI5d1doY0dFV2g0SFQ4SDJ3",
+  "title": "Dandim 0702/Purbalingga Tinjau Lokasi Bencana Tanah Longsor - PPID TNI AD",
+  "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPMTY5blZRUXRTUjR1YmZNM3I4bS1xYTNXVzR6QVJURkFSS1YtaFVCZERSb2NMYUJKWlRDdlNFVmg4R245ZDhXQVRUTFkxNHdCbkVET1VnaWFPSHlqVlJPRXdpRXZQMGFsNWVLN1RLT09INDZhRVRYakdqQUhiRS1LeGhNZ0dIVlI5d1doY0dFV2g0SFQ4SDJ3?oc=5",
+  "source": "PPID TNI AD",
+  "source_url": "https://ppid.tniad.mil.id",
+  "published_at": "2026-12-07T03:37:03.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-07T04:45:34.281Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "33.03",
+      "nama": "Kabupaten Purbalingga",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
