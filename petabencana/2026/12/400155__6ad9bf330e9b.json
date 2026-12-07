@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-07T03:45:31.876Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        101.4185481686,
+        0.4662743649
+      ]
+    },
+    "properties": {
+      "pkey": "400155",
+      "created_at": "2026-12-07T03:36:12.674Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "0bd61ef1-b32d-4835-a174-024fc0e7f363",
+      "image_url": "https://images.petabencana.id/0bd61ef1-b32d-4835-a174-024fc0e7f363.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 70
+      },
+      "tags": {
+        "city": "KOTA PEKANBARU",
+        "district_id": null,
+        "region_code": "1471",
+        "local_area_id": null,
+        "instance_region_code": "ID-RI"
+      },
+      "title": null,
+      "text": "Banjir menggenangi persimpangan empat Flyover Pasar Pagi Arengka, Kota Pekanbaru, Riau, pada Senin pagi (7/12/2026)",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
