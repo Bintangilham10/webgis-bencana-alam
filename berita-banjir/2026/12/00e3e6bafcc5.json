@@ -1,0 +1,21 @@
+{
+  "guid": "CBMi9AFBVV95cUxNMEExeTdLaVFaSkE0aHhoa3N4WmVzWGMwMVMtSlhKUjYtRlVXTHRwYTFFUE40QktmV3NlTDdkeS14WDlxMlFHMTU5ZkFybUJwSEhoT0plZUVTZG4tQUY0a0ZWVGVmRkc1dEpBNkZvY1J6MUs0ZmJwVi01TUFyMVZVTWF0cXlQX3o5LVRwWmlJZ3dya1NMa3k0dS1UNlRZQkx4MVhaMG5QVVRCVnNNYVE3WEJyMWhPejdBMjZPWUVYRTBPblNuVFRsdkFGM3EzYUs4Q1hQeHlacm1hS0V3Y291QzdSZ2w3OHBxM0Y1X25jM2E3UUxQ",
+  "title": "Perkuat Mitigasi Banjir, Satgas Penanggulangan Bencana Kota Cilegon Tertibkan Aktivitas Pertambangan - Berita Cilegon",
+  "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNMEExeTdLaVFaSkE0aHhoa3N4WmVzWGMwMVMtSlhKUjYtRlVXTHRwYTFFUE40QktmV3NlTDdkeS14WDlxMlFHMTU5ZkFybUJwSEhoT0plZUVTZG4tQUY0a0ZWVGVmRkc1dEpBNkZvY1J6MUs0ZmJwVi01TUFyMVZVTWF0cXlQX3o5LVRwWmlJZ3dya1NMa3k0dS1UNlRZQkx4MVhaMG5QVVRCVnNNYVE3WEJyMWhPejdBMjZPWUVYRTBPblNuVFRsdkFGM3EzYUs4Q1hQeHlacm1hS0V3Y291QzdSZ2w3OHBxM0Y1X25jM2E3UUxQ?oc=5",
+  "source": "Berita Cilegon",
+  "source_url": "https://berita.cilegon.go.id",
+  "published_at": "2026-12-07T17:23:28.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-07T18:00:48.525Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "36.72",
+      "nama": "Kota Cilegon",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}
