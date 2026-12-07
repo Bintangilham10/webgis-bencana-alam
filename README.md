@@ -222,6 +222,7 @@ Indonesia has official landslide products: the monthly landslide potential forec
 | **RQ-L2** | Does soil moisture before the triggering rain add anything to rainfall alone for telling landslide days from other days? | **Not supported.** On the 2022–2025 landslides the model with soil moisture was no better than rainfall alone (AUC difference 0.000 [−0.002, 0.001]) |
 | **RQ-L3** | Does a daily SIGAP-L model, built on 2017–2021 landslides and then frozen, tell *when* landslides happened in 2022–2025 better than the two official products, and does that hold with rain forecasts issued 1 and 2 days ahead? | **Supported** (temporal stage, 7 Dec 2026): AUC 0.72 against 0.56 and 0.58 for the two official products, and 0.77–0.80 with ECMWF forecasts issued 1 and 2 days earlier. Spatial analysis still to come |
 | **RQ-L4** | Does the SIGAP-L trigger, driven by rain forecasts recorded in real time, tell landslide days from other days in the same regency in the 2026 rainy season, and does app rule v1.0 do it better than v0.2? | **Supported** for October–November 2026 (7 Dec 2026): paired AUC 0.72 [0.62, 0.80] on 101 landslides reported in the news; the v1.0 levels beat the v0.2 levels by 0.10 [0.04, 0.16]. The event list has not been checked by hand yet, and the months from December on are still to come |
+| **RQ-F** | Does the same trigger, without any refitting, tell flood days from other days in the same regency when driven by the forecasts recorded in real time, and would a flood rule built on it do better than the flood rule the app runs now? | **Protocol and event list locked** (7 Dec 2026), test not run yet: 115 flood episodes of October–November 2026 from news headlines, in 73 regency units ([`research/PROTOKOL_BANJIR.md`](research/PROTOKOL_BANJIR.md)) |
 
 The analysis plan was written and committed **before any result was computed** ([`research/PROTOKOL.md`](research/PROTOKOL.md), commits `88819cd` and `9da4339`). Version 1.1 added one rule after a data check: 83 of 788 PVMBG field reports fall on 1 January, a placeholder for "year only", so those dates are kept out of the main monthly analysis.
 
@@ -332,6 +333,7 @@ flowchart LR
 | 3-day rainfall ensemble | Open-Meteo (ECMWF, 51 members) | The API keeps only 3 past days |
 | Weekly disaster events | BNPB | Kept in case the service resumes |
 | Landslide news headlines | Google News RSS | Independent ground truth, matched to regencies |
+| Flood news headlines (since December 2026) | Google News RSS | Same use for the flood outlook. October and November 2026 were filled in afterwards from dated searches and are kept as a frozen file in `research/results/` |
 | Weather station reports (SYNOP), with measured rainfall | BMKG stations through the NOAA/NWS gateway | The gateway keeps about 25 hours, and NOAA's public station archive stopped carrying Indonesian stations in August 2025 |
 | SIGAP 3-day outlook, with the rain at all 3,219 monitoring points | SIGAP rules on Open-Meteo ECMWF IFS | One file per model cycle (00Z and 12Z), so every forecast is timestamped before the events and can be recomputed exactly |
 
