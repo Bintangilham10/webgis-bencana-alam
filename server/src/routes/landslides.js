@@ -69,11 +69,14 @@ async function warningRegions(warnings) {
     .sort((a, b) => b.level - a.level || a.nama.localeCompare(b.nama, 'id'));
 }
 
+// `source: 'arsip'` dan `recorded_at` hanya ada bila BMKG tidak bisa dihubungi dari
+// server dan level dibaca dari arsip perekam SIGAP (lihat sources/bmkg-cews.js).
 const header = (warnings) => ({
   dasarian: warnings.dasarian,
   published: warnings.published,
   counts: warnings.counts,
   fetched_at: warnings.fetched_at,
+  ...(warnings.source ? { source: warnings.source, recorded_at: warnings.recorded_at } : {}),
 });
 
 // rainNow dan cloudsNow dapat diganti saat test supaya tidak memanggil NASA GIBS.

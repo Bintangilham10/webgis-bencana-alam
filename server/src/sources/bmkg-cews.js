@@ -1,6 +1,6 @@
 import { query } from '../db.js';
 import { memoize } from '../lib/cache.js';
-import { postForm } from '../lib/http.js';
+import { fetchJson, HttpError, postForm } from '../lib/http.js';
 import { CEWS_LEVELS, createGazetteer, dasarianOf, fetchDasarian, pad2, wibDate } from '../lib/recorder.js';
 
 // Peringatan Dini Curah Hujan Tinggi BMKG (CEWS): level per kab/kota untuk satu
@@ -15,8 +15,45 @@ export const PAGE_URL = 'https://cews.bmkg.go.id/';
 // lagi tiap 30 menit supaya peringatan yang baru terbit tidak tertahan cache.
 const CACHE_TTL_MS = 3 * 60 * 60 * 1000;
 const UNPUBLISHED_TTL_MS = 30 * 60 * 1000;
+// Data dari arsip perekam (lihat fetchArchivedLevels) disimpan 1 jam, lalu BMKG dicoba lagi.
+const ARCHIVE_TTL_MS = 60 * 60 * 1000;
+// Sesudah gagal (BMKG dan arsip), sumber baru dihubungi lagi setelah jeda ini.
+// Tanpa jeda, tiap cek risiko dan tiap pemuatan peta mengirim permintaan baru ke BMKG.
+export const RETRY_AFTER_FAILURE_MS = 10 * 60 * 1000;
 const PAUSE_MS = 300;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Arsip perekam SIGAP (cabang arsip-data di repo ini) menyimpan produk CEWS yang sama,
+// direkam dari GitHub Actions tiap beberapa jam. Dipakai sebagai cadangan bila BMKG
+// menolak server ini: pada 7 Des 2026 cews.bmkg.go.id menjawab 403 untuk server
+// produksi, sementara perekam dan komputer lain tetap dilayani.
+export const ARCHIVE_REPO = process.env.SIGAP_ARCHIVE_REPO ?? 'Bintangilham10/webgis-bencana-alam';
+const ARCHIVE_BRANCH = 'arsip-data';
+export const archiveListUrl = ({ year, month }) =>
+  `https://api.github.com/repos/${ARCHIVE_REPO}/contents/bmkg-cews/${year}/${pad2(month)}?ref=${ARCHIVE_BRANCH}`;
+export const ARCHIVE_STATUS_URL = `https://raw.githubusercontent.com/${ARCHIVE_REPO}/${ARCHIVE_BRANCH}/bmkg-cews/status.json`;
+
+// Level satu dasarian dari arsip perekam: { levels, recorded_at, checked_at }, atau
+// null bila arsip belum punya dasarian itu. Tiap revisi produk disimpan sebagai berkas
+// `dasarian-{num}__{hash}.json`; yang dipakai revisi yang terakhir terlihat.
+// `checked_at` = kapan perekam terakhir memeriksa BMKG, jadi umur data tetap jujur.
+export async function fetchArchivedLevels(dasarian, fetch = fetchJson) {
+  const options = { timeoutMs: 15_000, retries: 0 };
+  let files;
+  try {
+    files = await fetch(archiveListUrl(dasarian), options);
+  } catch (err) {
+    if (err instanceof HttpError && err.status === 404) return null;
+    throw err;
+  }
+  const prefix = `dasarian-${dasarian.num}__`;
+  const matches = (Array.isArray(files) ? files : []).filter((file) => file.name?.startsWith(prefix) && file.download_url);
+  const records = await Promise.all(matches.map((file) => fetch(file.download_url, options)));
+  const latest = records.filter((record) => record?.levels).sort((a, b) => String(a.first_seen_at).localeCompare(String(b.first_seen_at))).at(-1);
+  if (!latest) return null;
+  const status = await fetch(ARCHIVE_STATUS_URL, options).catch(() => null);
+  return { levels: latest.levels, recorded_at: latest.first_seen_at ?? null, checked_at: status?.checked_at ?? null };
+}
 
 export function dasarianRange({ year, month, num }) {
   const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
@@ -56,15 +93,32 @@ export async function loadGazetteer() {
 const fetchLevels = (dasarian) =>
   fetchDasarian({ postForm: (url, fields) => postForm(url, fields, { timeoutMs: 20_000 }) }, dasarian, () => sleep(PAUSE_MS));
 
-// Layanan bersama untuk cek risiko dan layer peta. fetchLevels dan gazetteer
-// bisa diganti saat test supaya tidak memanggil BMKG.
-export function createRainWarnings({ fetch = fetchLevels, gazetteer = loadGazetteer } = {}) {
+const ttlOf = (warnings) => {
+  if (warnings.source === 'arsip') return ARCHIVE_TTL_MS;
+  return warnings.published ? CACHE_TTL_MS : UNPUBLISHED_TTL_MS;
+};
+
+// Layanan bersama untuk cek risiko dan layer peta. fetch, gazetteer, archive, dan
+// clock bisa diganti saat test supaya tidak memanggil BMKG atau GitHub.
+// Bila BMKG tidak bisa dihubungi, level dibaca dari arsip perekam dan hasilnya
+// ditandai `source: 'arsip'` dengan `recorded_at`. Bila arsip juga tidak punya
+// dasarian itu, galat BMKG yang dilaporkan, dan selama RETRY_AFTER_FAILURE_MS
+// berikutnya galat yang sama dikembalikan tanpa menghubungi sumber lagi.
+export function createRainWarnings({ fetch = fetchLevels, gazetteer = loadGazetteer, archive = fetchArchivedLevels, clock = Date.now } = {}) {
   const getGazetteer = memoize(gazetteer, 24 * 60 * 60 * 1000);
   const load = memoize(async (key) => {
     const [year, month, num] = key.split('-').map(Number);
     const dasarian = { year, month, num };
-    const [levels, names] = await Promise.all([fetch(dasarian), getGazetteer()]);
-    const { byCode, unmatched } = codeLevels(levels, names);
+    let levels;
+    let archived = null;
+    try {
+      levels = await fetch(dasarian);
+    } catch (err) {
+      archived = await archive(dasarian).catch(() => null);
+      if (!archived) throw err;
+      levels = archived.levels;
+    }
+    const { byCode, unmatched } = codeLevels(levels, await getGazetteer());
     const counts = Object.fromEntries(CEWS_LEVELS.map((name) => [name, levels[name]?.length ?? 0]));
     return {
       dasarian: { ...dasarian, ...dasarianRange(dasarian) },
@@ -73,13 +127,22 @@ export function createRainWarnings({ fetch = fetchLevels, gazetteer = loadGazett
       counts,
       by_code: byCode,
       unmatched,
-      fetched_at: new Date().toISOString(),
+      // Dari arsip: saat perekam terakhir memeriksa BMKG, bukan saat server membaca arsip.
+      fetched_at: archived?.checked_at ?? new Date().toISOString(),
+      ...(archived ? { source: 'arsip', recorded_at: archived.recorded_at } : {}),
     };
-  }, CACHE_TTL_MS, { ttlFor: (warnings) => (warnings.published ? CACHE_TTL_MS : UNPUBLISHED_TTL_MS) });
+  }, CACHE_TTL_MS, { ttlFor: ttlOf });
 
+  const failures = new Map();
   return (now = new Date()) => {
     const { year, month, num } = dasarianOf(wibDate(now));
-    return load(`${year}-${month}-${num}`);
+    const key = `${year}-${month}-${num}`;
+    const failed = failures.get(key);
+    if (failed && failed.until > clock()) return Promise.reject(failed.error);
+    return load(key).catch((err) => {
+      failures.set(key, { error: err, until: clock() + RETRY_AFTER_FAILURE_MS });
+      throw err;
+    });
   };
 }
 

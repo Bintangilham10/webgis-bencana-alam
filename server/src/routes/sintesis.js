@@ -451,6 +451,8 @@ export async function buildSintesis({ rainWarnings, today, now = new Date(), loa
             sebelumnya: Boolean(cews.sebelumnya),
             dasarian_berjalan: cews.dasarian_berjalan ?? null,
             unmatched: cews.unmatched ?? [],
+            // Hanya bila BMKG tidak bisa dihubungi dan level dibaca dari arsip perekam.
+            ...(cews.source ? { source: cews.source, recorded_at: cews.recorded_at } : {}),
           },
       indikasi: outlook
         ? { id: 'indikasi-sigap', finished_at: outlook.run.finished_at, rules_version: outlook.run.rules_version, window: outlook.window }
