@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-07T06:15:33.932Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        101.4388432231,
+        0.4976233726
+      ]
+    },
+    "properties": {
+      "pkey": "400164",
+      "created_at": "2026-12-07T06:13:33.864Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "9802067d-5e59-43a8-abd3-edde7a0dc1fa",
+      "image_url": "https://images.petabencana.id/9802067d-5e59-43a8-abd3-edde7a0dc1fa.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 29
+      },
+      "tags": {
+        "city": "KOTA PEKANBARU",
+        "district_id": null,
+        "region_code": "1471",
+        "local_area_id": null,
+        "instance_region_code": "ID-RI"
+      },
+      "title": null,
+      "text": "banjir jl puas\n",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
