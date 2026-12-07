@@ -9,7 +9,8 @@ import { buildRiskProfile } from '../src/risk/profile.js';
 import { codeLevels, dasarianRange, levelFor } from '../src/sources/bmkg-cews.js';
 import { parseForecast, slopeDegrees, slopeStencil } from '../src/sources/open-meteo.js';
 import { fetchLatestHimawari, HIMAWARI, latestTime, recentTimes, tileUrl } from '../src/sources/gibs.js';
-import { monthOf, parseFeatureInfoText } from '../src/sources/pvmbg.js';
+import { HttpError } from '../src/lib/http.js';
+import { fetchLandslidePotential, monthOf, parseFeatureInfoText } from '../src/sources/pvmbg.js';
 
 // Fixture = respons asli sumber, sama dengan fixture perekam (diambil 27 Sep 2026).
 const fixture = (name) => readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8');
@@ -40,6 +41,26 @@ describe('PVMBG prakiraan gerakan tanah', () => {
   test('bulan prakiraan mengikuti tanggal WIB', () => {
     assert.deepEqual(monthOf('2026-09-30T16:59:00Z'), { year: 2026, month: 9 });
     assert.deepEqual(monthOf('2026-09-30T17:00:00Z'), { year: 2026, month: 10 });
+  });
+
+  test('layer bulan ini yang belum terbit (404, atau 403 dari gerbang situs) memakai bulan lalu', async () => {
+    const garut = fixture('pvmbg-prakiraan-garut.json');
+    for (const status of [404, 403]) {
+      const calls = [];
+      const fetch = async (url) => {
+        calls.push(url);
+        if (url.includes('prakiraan_2027_1&')) throw new HttpError(url, status);
+        return garut;
+      };
+      const potential = await fetchLandslidePotential(-7.2297, 107.9322, '2027-01-02T03:00:00Z', fetch);
+      assert.deepEqual(potential, { month: '2026-12', current: false, potensi: 'Menengah', zkgt: 'Menengah' });
+      assert.equal(calls.length, 2);
+    }
+    // Layer bulan lalu pasti ada, jadi 403 di sana berarti diblokir dan tidak ditelan.
+    const blocked = async (url) => {
+      throw new HttpError(url, 403);
+    };
+    await assert.rejects(fetchLandslidePotential(-7.2297, 107.9322, '2027-01-02T03:00:00Z', blocked), /HTTP 403/);
   });
 });
 

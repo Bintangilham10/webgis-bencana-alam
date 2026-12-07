@@ -296,6 +296,63 @@ describe('PVMBG prakiraan bulanan', () => {
     assert.equal(pointCalls.length, 1);
     assert.equal(pointCalls[0], featureInfoUrl('pmbgi:prakiraan_2026_9', POINTS[1]));
   });
+
+  // Sejak akhir November 2026 gerbang PVMBG menjawab 403 untuk layer yang belum ada.
+  const rejected = (url) => new HttpError(url, 403);
+
+  test('bulan depan yang ditolak gerbang (403) dianggap belum terbit dan baru ditanyakan lagi sesudah 6 jam', async () => {
+    await archive.writeJson('pvmbg-prakiraan/status.json', {
+      months: { '2026-12': { layer: 'pmbgi:prakiraan_2026_12', total: 2, done: 2, pembaca: PARSER_VERSION, completed_at: '2026-12-01T05:00:00.000Z' } },
+    });
+    let terbit = false;
+    const http = fakeHttp({ get: [[isPvmbg('2027_1'), (url) => (terbit ? fixture('pvmbg-prakiraan-garut.json') : rejected(url))]] });
+    const run = (now) => recordPvmbgPrakiraan({ archive, http, now, data: DATA, pause: noPause });
+
+    assert.deepEqual(await run('2026-12-07T15:00:00.000Z'), { items: 0, new: 0, errors: [] });
+    assert.equal(http.calls.length, 1);
+    assert.equal((await archive.readJson('pvmbg-prakiraan/status.json')).unpublished['2027-01'], '2026-12-07T15:00:00.000Z');
+
+    // Run 15 menit dan 5 jam 45 menit kemudian tidak bertanya lagi; sesudah 6 jam baru bertanya.
+    await run('2026-12-07T15:15:00.000Z');
+    await run('2026-12-07T20:45:00.000Z');
+    assert.equal(http.calls.length, 1);
+    assert.deepEqual(await run('2026-12-07T21:00:00.000Z'), { items: 0, new: 0, errors: [] });
+    assert.equal(http.calls.length, 2);
+
+    // Begitu layernya terbit, bulan itu direkam dan catatan "belum terbit"-nya dihapus.
+    terbit = true;
+    const result = await run('2026-12-31T04:00:00.000Z');
+    assert.equal(result.new, 2);
+    const status = await archive.readJson('pvmbg-prakiraan/status.json');
+    assert.ok(status.months['2027-01'].completed_at);
+    assert.deepEqual(status.unpublished, {});
+  });
+
+  test('bulan berjalan yang belum bisa diambil sesudah tanggal 5 tercatat sebagai galat di tiap run', async () => {
+    const http = fakeHttp({ get: [[isPvmbg('2027_1'), rejected], [isPvmbg('2027_2'), rejected]] });
+    const run = (now) => recordPvmbgPrakiraan({ archive, http, now, data: DATA, pause: noPause });
+    // 3 Januari (WIB): belum terbit, belum dianggap terlambat.
+    assert.deepEqual(await run('2027-01-03T03:00:00.000Z'), { items: 0, new: 0, errors: [] });
+    // 6 Januari: bulan berjalan belum juga bisa diambil.
+    const late = /2027-01: prakiraan bulan berjalan belum terbit atau ditolak sampai tanggal 6/;
+    await assert.rejects(run('2027-01-06T03:00:00.000Z'), late);
+    // Run berikutnya tidak bertanya ke server, tetapi tetap tercatat gagal.
+    const before = http.calls.length;
+    await assert.rejects(run('2027-01-06T03:15:00.000Z'), late);
+    assert.equal(http.calls.length, before);
+  });
+
+  test('403 untuk bulan lama yang sedang direkam ulang tetap galat', async () => {
+    await archive.writeJson('pvmbg-prakiraan/status.json', {
+      months: {
+        '2026-09': { layer: 'pmbgi:prakiraan_2026_9', total: 2, done: 1, pembaca: PARSER_VERSION },
+        '2026-10': { layer: 'pmbgi:prakiraan_2026_10', total: 2, done: 2, pembaca: PARSER_VERSION, completed_at: '2026-10-01T05:00:35.448Z' },
+      },
+    });
+    const http = fakeHttp({ get: [[isPvmbg('2026_9'), rejected], [isPvmbg('2026_11'), notFound]] });
+    await assert.rejects(recordPvmbgPrakiraan({ archive, http, now: '2026-10-07T04:00:00.000Z', data: DATA, pause: noPause }), /2026-09: HTTP 403/);
+    assert.equal((await archive.readJson('pvmbg-prakiraan/status.json')).unpublished['2026-09'], undefined);
+  });
 });
 
 describe('PVMBG laporan lapangan', () => {
