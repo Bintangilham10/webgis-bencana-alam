@@ -1,0 +1,116 @@
+id,satuan,nama,awal,akhir,n_hari,n_penerbit,n_berita,rujukan,judul
+11.01_2026-10-25,11.01,Kabupaten Aceh Selatan,2026-10-25,2026-11-04,9,5,5,2026-10-04;2026-10-11;2026-10-18,BPBD: Banjir rendam empat gampong di Aceh Selatan
+11.01_2026-11-15,11.01,Kabupaten Aceh Selatan,2026-11-15,2026-11-18,3,2,2,,"Banjir Kembali Rendam Lhok Raya Aceh Selatan, TNI Bantu Evakuasi Warga"
+11.02_2026-10-10,11.02,Kabupaten Aceh Tenggara,2026-10-10,2026-10-12,2,2,2,2026-10-03,"Banjir dan Longsor Terjang Aceh Tenggara, Tanggul Sungai Jebol-SPAM Hanyut"
+11.02_2026-10-21,11.02,Kabupaten Aceh Tenggara,2026-10-21,2026-10-21,1,3,3,2026-10-07,Banjir Rendam Tiga Desa di Aceh Tenggara
+11.02_2026-10-28,11.02,Kabupaten Aceh Tenggara,2026-10-28,2026-10-30,3,4,4,2026-10-07,"BANJIR MELANDA SEJUMLAH WILAYAH DI KABUPATEN ACEH TENGGARA, TANGGUL SUNGAI JEBOL DAN JEMBATAN AMBLAS"
+11.02_2026-11-12,11.02,Kabupaten Aceh Tenggara,2026-11-12,2026-11-12,1,3,3,2026-11-05;2026-11-19;2026-11-26,Banjir Luapan Sungai Rendam Dua Kampung di Aceh Tenggara
+11.04_2026-11-10,11.04,Kabupaten Aceh Tengah,2026-11-10,2026-11-10,1,2,2,2026-11-17,Dua jembatan darurat di Aceh Tengah ambruk akibat banjir
+11.04_2026-11-25,11.04,Kabupaten Aceh Tengah,2026-11-25,2026-11-25,1,2,2,2026-11-18,"BANJIR DAN TANAH LONGSOR TERJADI DI ACEH TENGAH, 9 KK MENGUNGSI DAN SEJUMLAH AKSES JALAN TERPUTUS"
+11.04_2026-11-30,11.04,Kabupaten Aceh Tengah,2026-11-30,2026-12-03,2,2,2,2026-11-02;2026-11-16,3 Desa di Aceh Tengah Diterjang Banjir dan Longsor
+11.05_2026-10-24,11.05,Kabupaten Aceh Barat,2026-10-24,2026-10-26,2,2,2,2026-10-03;2026-10-10;2026-10-17,Tiga Desa di Aceh Barat Terendam Banjir
+11.05_2026-11-01,11.05,Kabupaten Aceh Barat,2026-11-01,2026-11-03,3,19,28,2026-11-15;2026-11-22,Aceh Barat Terendam Banjir Luas
+11.05_2026-11-11,11.05,Kabupaten Aceh Barat,2026-11-11,2026-11-11,1,6,6,2026-11-25,Banjir Rendam 5 Desa di Aceh Barat
+11.05_2026-11-28,11.05,Kabupaten Aceh Barat,2026-11-28,2026-11-30,2,3,3,2026-11-14;2026-11-21,"Banjir Meluas di Aceh Barat, Sejumlah Rumah Warga Terdampak"
+11.06_2026-10-23,11.06,Kabupaten Aceh Besar,2026-10-23,2026-10-23,1,2,4,2026-10-02;2026-10-09;2026-10-16;2026-10-30,Reukih Dayah dan Lam Ara Tunong Aceh Besar Terendam Banjir Genangan Usai Diguyur Hujan Lebat
+11.07_2026-11-11,11.07,Kabupaten Pidie,2026-11-11,2026-11-11,1,2,2,2026-11-04;2026-11-18;2026-11-25,Banjir Kembali Menerjang Tiga Kecamatan di Pidie
+11.08_2026-10-26,11.08,Kabupaten Aceh Utara,2026-10-26,2026-10-26,1,2,2,2026-10-05,"Krueng Keureuto dan Krueng Pirak Meluap, 12 Gampong di Matangkuli Aceh Utara Terendam Banjir"
+11.08_2026-11-16,11.08,Kabupaten Aceh Utara,2026-11-16,2026-11-16,1,2,2,2026-11-02;2026-11-09;2026-11-30,Sembilan Gampong di Pirak Timur Aceh Utara Terendam Banjir
+11.10_2026-11-14,11.10,Kabupaten Aceh Singkil,2026-11-14,2026-11-17,3,2,2,2026-11-07,Sejumlah Pemukiman di Kabupaten Aceh Singkil Terendam Banjir
+11.10_2026-11-30,11.10,Kabupaten Aceh Singkil,2026-11-30,2026-11-30,1,2,3,2026-11-09,"Banjir Rendam Akses Jalan Aceh Singkil, Dishub Pantau Arus Lalu Lintas"
+11.11_2026-11-10,11.11,Kabupaten Bireuen,2026-11-10,2026-11-10,1,2,3,2026-11-17;2026-11-24,Berita BANJIR LUAPAN RENDAM DELAPAN GAMPONG DI KABUPATEN BIREUEN
+11.12_2026-10-19,11.12,Kabupaten Aceh Barat Daya,2026-10-19,2026-10-19,1,2,2,2026-10-05;2026-10-12;2026-10-26,Banjir Rendam Empat Kecamatan di Aceh Barat Daya
+11.13_2026-10-28,11.13,Kabupaten Gayo Lues,2026-10-28,2026-11-02,5,8,10,2026-10-21,"Sungai Kuala Tripa Meluap, Puluhan Rumah di Kampung Badak Gayo Lues Terendam Banjir hingga 1,5 Meter"
+11.13_2026-11-08,11.13,Kabupaten Gayo Lues,2026-11-08,2026-11-13,5,12,14,2026-11-29,"Banjir Melanda Kabupaten Gayo Lues, Sejumlah Rumah dan Fasilitas Umum Mengalami Kerusakan"
+11.13_2026-11-25,11.13,Kabupaten Gayo Lues,2026-11-25,2026-11-25,1,3,3,,"Banjir Terjang Lima Kecamatan di Gayo Lues, Delapan Rumah Rusak"
+11.14_2026-11-01,11.14,Kabupaten Aceh Jaya,2026-11-01,2026-11-01,1,6,6,2026-11-08;2026-11-15;2026-11-22;2026-11-29,BPBK: 10 gampong di Aceh Jaya terendam banjir
+11.15_2026-10-26,11.15,Kabupaten Nagan Raya,2026-10-26,2026-10-26,1,5,6,2026-10-12;2026-10-19,11 Gampong di Nagan Raya Terendam Banjir
+11.15_2026-11-01,11.15,Kabupaten Nagan Raya,2026-11-01,2026-11-02,2,4,4,2026-11-08;2026-11-22,Banjir Rendam 15 Desa di Nagan Raya Aceh
+11.16_2026-10-11,11.16,Kabupaten Aceh Tamiang,2026-10-11,2026-10-15,5,2,4,,"ACEH TAMIANG — Banjir kembali dilaporkan merendam kawasan Pulau Tiga, Kabupaten Aceh Tamiang, Aceh, pada Senin malam (12/10/2026). Kondisi tersebut menambah kekhawatiran warga yang kembali menghadapi genangan air di lingkungan tempa"
+11.16_2026-10-25,11.16,Kabupaten Aceh Tamiang,2026-10-25,2026-10-25,1,3,3,,"Tanggul Jebol, Petani Aceh Tamiang Panen Padi di Tengah Banjir"
+11.16_2026-11-13,11.16,Kabupaten Aceh Tamiang,2026-11-13,2026-11-17,5,6,8,2026-11-06;2026-11-27,"Banjir Kembali Rendam Permukiman di Aceh Tamiang, Ratusan Jiwa Terdampak"
+11.18_2026-10-26,11.18,Kabupaten Pidie Jaya,2026-10-26,2026-10-26,1,6,6,2026-10-05;2026-10-19,Lima Gampong di Pidie Jaya Terendam Banjir
+11.18_2026-11-01,11.18,Kabupaten Pidie Jaya,2026-11-01,2026-11-02,2,7,7,2026-11-29,17 Gampong di Pidie Jaya Terendam Banjir
+11.18_2026-11-09,11.18,Kabupaten Pidie Jaya,2026-11-09,2026-11-12,4,6,7,2026-11-30,"Banjir kembali melanda Gampong Dayah Usen, Kecamatan Meurah Dua, Kabupaten Pidie Jaya, Aceh, Senin malam (9/11/2026). Dalam video yang beredar di media sosial, terlihat derasnya arus banjir menggenangi kawasan permukiman. Sejumlah warga t"
+11.18_2026-11-23,11.18,Kabupaten Pidie Jaya,2026-11-23,2026-11-23,1,11,12,2026-11-30,"Banjir Rendam 16 Gampong di Pidie Jaya, Dua Warga Terdampak"
+11.74_2026-11-05,11.74,Kota Langsa,2026-11-05,2026-11-05,1,3,4,2026-11-12;2026-11-19;2026-11-26,"BPBD Kota Langsa Lakukan Pendataan Banjir Genangan di Dua Gampong, Ketinggian Air Capai 30 Sentimeter"
+11.75_2026-10-26,11.75,Kota Subulussalam,2026-10-26,2026-11-05,6,3,4,2026-10-12;2026-10-19,"BANJIR RENDAM 342 RUMAH DI KOTA SUBULUSSALAM, BPBD LAKUKAN PENDATAAN DAN PEMANTAUAN"
+11.75_2026-11-14,11.75,Kota Subulussalam,2026-11-14,2026-11-16,2,10,10,2026-11-07,"654 Rumah Terendam Banjir di Subulussalam Aceh, BNPB: Belum Ada Warga yang Mengungsi"
+11.75_2026-11-23,11.75,Kota Subulussalam,2026-11-23,2026-11-23,1,2,2,2026-11-09,10.999 Warga Subulussalam Terdampak Banjir
+12.01_2026-11-29,12.01,Kabupaten Tapanuli Tengah,2026-11-29,2026-12-01,2,2,2,2026-11-01;2026-11-08;2026-11-15;2026-11-22,"Banjir Bandang Terjang Tapanuli Tengah, Tanggul Jebol dan 252 KK Terdampak! - Victory News"
+12.05_2026-10-06,12.05,Kabupaten Langkat,2026-10-06,2026-10-06,1,2,2,2026-10-20;2026-10-27,Banjir Kepung 2 Kecamatan di Langkat Sumut
+12.05_2026-10-12,12.05,Kabupaten Langkat,2026-10-12,2026-10-12,1,3,3,2026-10-19;2026-10-26,Ratusan Warga Mengungsi Akibat Banjir Melanda Kecamatan Besitang Kabupaten Langkat
+12.05_2026-11-13,12.05,Kabupaten Langkat,2026-11-13,2026-11-14,2,4,5,2026-11-06;2026-11-20;2026-11-27,"Desa Sekoci di Langkat Kembali Terendam Banjir Setinggi 2,5 Meter, Ribuan Jiwa Terdampak"
+12.07_2026-10-29,12.07,Kabupaten Deli Serdang,2026-10-29,2026-10-30,2,2,2,2026-10-01;2026-10-08;2026-10-15;2026-10-22,"Banjir Bandang Terjang Deli Serdang Sumut, Ribuan Rumah Terendam"
+12.08_2026-10-17,12.08,Kabupaten Simalungun,2026-10-17,2026-10-17,1,5,5,2026-10-03;2026-10-10;2026-10-24;2026-10-31,"Banjir Simalungun Sumut Rendam 90 Rumah, 128 KK Terdampak"
+12.09_2026-10-31,12.09,Kabupaten Asahan,2026-10-31,2026-10-31,1,2,2,2026-10-03;2026-10-10;2026-10-17;2026-10-24,Ratusan Rumah di Kabupaten Asahan Terendam Banjir Luapan Sungai Silau
+12.14_2026-10-03,12.14,Kabupaten Nias Selatan,2026-10-03,2026-10-03,1,3,3,2026-10-10;2026-10-17;2026-10-24;2026-10-31,"Banjir Rendam Dua Desa di Nias Selatan, 75 KK Terdampak"
+12.71_2026-10-12,12.71,Kota Medan,2026-10-12,2026-10-12,1,2,2,2026-10-19,"Banjir Rendam Tiga Kecamatan di Medan, 1.607 Warga Terdampak"
+12.71_2026-10-17,12.71,Kota Medan,2026-10-17,2026-10-17,1,2,2,2026-10-24,"Di Tengah Genangan Banjir, Kanit Lantas Polsek Medan Tembung Sigap Atur Arus Lalu Lintas"
+12.71_2026-10-29,12.71,Kota Medan,2026-10-29,2026-10-30,2,10,16,2026-10-01;2026-10-08;2026-10-15;2026-10-22,"Tiga Sungai Meluap, Banjir Rendam Empat Kecamatan di Medan: 562 Warga Mengungsi, 22 Dievakuasi"
+12.71_2026-11-16,12.71,Kota Medan,2026-11-16,2026-11-16,1,5,5,2026-11-09;2026-11-23;2026-11-30,"Banjir Sungai Deli Rendam Medan Maimun, Sejumlah Gang di Katamso Terdampak - SuaraGlobal.id"
+12.71_2026-11-21,12.71,Kota Medan,2026-11-21,2026-11-21,1,2,3,2026-11-28,"Hujan deras yang mengguyur Kota Medan pada Sabtu (21/11/2026) menyebabkan kawasan Amplas kembali terendam banjir. Kondisi terparah terlihat di sekitar bawah jembatan layang (flyover) Amplas, dengan genangan air yang cukup tinggi hingga menyu"
+12.75_2026-10-13,12.75,Kota Binjai,2026-10-13,2026-10-13,1,4,4,2026-10-06;2026-10-20;2026-10-27,"Banjir Rendam Binjai Sumut, Ribuan KK Mengungsi"
+13.01_2026-10-09,13.01,Kabupaten Pesisir Selatan,2026-10-09,2026-10-14,3,2,2,2026-10-02;2026-10-16;2026-10-23;2026-10-30,Video: Banjir Rendam Sejumlah Ruas Jalan di Pesisir Selatan
+13.01_2026-11-14,13.01,Kabupaten Pesisir Selatan,2026-11-14,2026-11-14,1,2,2,2026-11-21,"Banjir Rendam Sejumlah Rumah di Pesisir Selatan, Dua Kecamatan Terdampak"
+13.01_2026-11-18,13.01,Kabupaten Pesisir Selatan,2026-11-18,2026-11-18,1,2,2,2026-11-11;2026-11-25,BPBD: Ribuan Rumah dan Lahan Pertanian di Pesisir Selatan Terdampak Banjir dan Longsor
+13.01_2026-11-27,13.01,Kabupaten Pesisir Selatan,2026-11-27,2026-11-27,1,2,2,2026-11-20,"Banjir Melanda Pesisir Selatan Sumbar, 1.190 Rumah Terendam"
+13.04_2026-11-01,13.04,Kabupaten Tanah Datar,2026-11-01,2026-11-02,2,2,2,2026-11-15;2026-11-22;2026-11-29,"Banjir Terjang Nagari Pandai Sikek Tanah Datar, 15 Rumah Terendam dan 15 KK Mengungsi"
+13.05_2026-11-07,13.05,Kabupaten Padang Pariaman,2026-11-07,2026-11-07,1,2,2,2026-11-14;2026-11-21;2026-11-28,Banjir Rendam Puluhan Rumah dan Jalan Provinsi di Padang Pariaman
+13.06_2026-11-01,13.06,Kabupaten Agam,2026-11-01,2026-11-02,2,4,5,2026-11-08;2026-11-22,Banjir Bandang Agam Sumatera Barat Rendam 30 Hektare Lahan Pertanian
+13.06_2026-11-18,13.06,Kabupaten Agam,2026-11-18,2026-11-18,1,6,6,2026-11-11;2026-11-25,"Banjir dan Longsor Terjang Agam, 2 Sekolah Terendam hingga Jalan Tertutup"
+13.10_2026-11-18,13.10,Kabupaten Dharmasraya,2026-11-18,2026-11-19,2,3,3,2026-11-04;2026-11-11;2026-11-25,"Banjir Rendam Tiga Jorong di Dharmasraya, 125 KK Terdampak"
+13.12_2026-11-16,13.12,Kabupaten Pasaman Barat,2026-11-16,2026-11-21,3,2,2,2026-11-02;2026-11-09;2026-11-23;2026-11-30,"Banjir Rendam 92 Rumah di Sinuruik Pasaman Barat, 20 Hektare Sawah Rusak"
+13.71_2026-10-10,13.71,Kota Padang,2026-10-10,2026-10-17,7,45,56,2026-10-03,"Banjir Rendam Sejumlah Wilayah di Padang, Warga Sebut Kondisi Lebih Parah dari Tahun Lalu - Pandeglang News"
+14.07_2026-11-21,14.07,Kabupaten Rokan Hilir,2026-11-21,2026-11-21,1,2,2,2026-11-07;2026-11-14,Sebanyak 4.403 kepala keluarga di Rokan Hilir Riau terdampak banjir
+14.71_2026-11-19,14.71,Kota Pekanbaru,2026-11-19,2026-11-20,2,3,3,2026-11-26,"Hujan Semalaman, Jalan HR Soebrantas Pekanbaru Terendam, Lalu Lintas Tersendat"
+14.71_2026-11-30,14.71,Kota Pekanbaru,2026-11-30,2026-12-01,2,19,23,2026-11-02;2026-11-09;2026-11-16;2026-11-23,"Banjir Rendam Sejumlah Perumahan di Pekanbaru, Ada Ular Muncul di Tengah Genangan"
+16.05_2026-11-12,16.05,Kabupaten Musi Rawas,2026-11-12,2026-11-12,1,2,2,2026-11-05;2026-11-19;2026-11-26,"Pintu Irigasi Terkunci Saat Hujan Lebat, Puluhan Rumah di Desa A Widodo Musi Rawas Terendam Air"
+16.13_2026-11-17,16.13,Kabupaten Musi Rawas Utara,2026-11-17,2026-11-17,1,2,3,2026-11-03;2026-11-10;2026-11-24,"Penampakan Banjir Setinggi 4 Meter di Ulu Rawas Muratara Sumatera Selatan, 40 Rumah Warga Terendam"
+16.71_2026-11-26,16.71,Kota Palembang,2026-11-26,2026-11-26,1,6,12,2026-11-05;2026-11-12;2026-11-19,"Palembang Diguyur Hujan Semalam, Jalanan Macet hingga Pemukiman di Sekip Terendam Banjir"
+17.03_2026-11-19,17.03,Kabupaten Bengkulu Utara,2026-11-19,2026-11-19,1,2,3,2026-11-05;2026-11-12;2026-11-26,"Banjir Rendam 7 Desa di Batik Nau Bengkulu Utara, 230 Keluarga Terdampak - rbtv.disway.id"
+17.09_2026-11-19,17.09,Kabupaten Bengkulu Tengah,2026-11-19,2026-11-19,1,2,2,2026-11-05;2026-11-12;2026-11-26,"Detik-detik Evakuasi Korban Banjir di Bengkulu Tengah, 255 Rumah Terendam, Longsor Rusak Jalan"
+17.71_2026-11-17,17.71,Kota Bengkulu,2026-11-17,2026-11-19,3,6,7,2026-11-03;2026-11-10;2026-11-24,Banjir Rendam Kota Bengkulu - radarutara.disway.id
+32.01+32.71_2026-10-25,32.01+32.71,Bogor (kabupaten dan kota),2026-10-25,2026-10-25,1,2,2,2026-10-11;2026-10-18,"Tanggul Kali Sugu Tamu Jebol Usai Hujan Deras, 113 KK di Bogor Terdampak Banjir"
+32.01+32.71_2026-11-19,32.01+32.71,Bogor (kabupaten dan kota),2026-11-19,2026-11-19,1,4,4,2026-11-05;2026-11-12,Banjir Bandang Hanyutkan Wisatawan di Curug Cikuluwung Bogor
+32.02+32.72_2026-11-10,32.02+32.72,Sukabumi (kabupaten dan kota),2026-11-10,2026-11-10,1,2,2,2026-11-17;2026-11-24,"Banjir Lumpur Rendam Sekolah dan Lumpuhkan Jalan di Cikembar Sukabumi, Warga Sebut Dampak Proyek - Sukabumi Update"
+32.02+32.72_2026-11-29,32.02+32.72,Sukabumi (kabupaten dan kota),2026-11-29,2026-11-29,1,2,2,2026-11-01;2026-11-08;2026-11-15;2026-11-22,"Jembatan Putus hingga Rumah Rusak, Banjir dan Longsor Terjang Sukabumi"
+32.03_2026-11-11,32.03,Kabupaten Cianjur,2026-11-11,2026-11-12,2,3,3,2026-11-18;2026-11-25,"Banjir Rendam 55 Rumah Warga di Kecamatan Cidaun Cianjur, Ketinggian Air Capai 80 Sentimeter akibat Sungai Meluap - Ayo Bandung"
+32.04+32.73_2026-10-29,32.04+32.73,Bandung (kabupaten dan kota),2026-10-29,2026-11-02,4,2,2,2026-10-08;2026-10-15;2026-10-22,"Hujan Deras Guyur Bandung, Jalan Raya Cibaduyut Terendam Banjir"
+32.04+32.73_2026-11-16,32.04+32.73,Bandung (kabupaten dan kota),2026-11-16,2026-11-18,3,5,6,2026-11-09,Banjir Rendam Kawasan Cihampelas Bandung | Liputan6 - SCTV
+32.04+32.73_2026-11-26,32.04+32.73,Bandung (kabupaten dan kota),2026-11-26,2026-11-27,2,6,6,2026-11-05,"SMPN 55 Bandung Terapkan PJJ Imbas Sekolah Terendam Banjir, Siswa Tetap ke Sekolah untuk Bawa MBG"
+32.06+32.78_2026-11-15,32.06+32.78,Tasikmalaya (kabupaten dan kota),2026-11-15,2026-11-16,2,2,2,2026-11-01;2026-11-08,"Banjir di Cipatujah Tasikmalaya, Jalan Raya dan Permukiman Warga Terendam"
+32.06+32.78_2026-11-23,32.06+32.78,Tasikmalaya (kabupaten dan kota),2026-11-23,2026-11-25,2,2,2,2026-11-02;2026-11-09,"Tasikmalaya Dikepung Longsor dan Banjir Lumpur, 2 Orang Hilang"
+32.13_2026-10-31,32.13,Kabupaten Subang,2026-10-31,2026-10-31,1,3,4,2026-10-03;2026-10-10;2026-10-17;2026-10-24,"Banjir Bandang di Subang, 7 Rumah dan Sekolah TK Terendam Lumpur"
+32.76_2026-10-27,32.76,Kota Depok,2026-10-27,2026-10-27,1,4,5,2026-10-06;2026-10-13;2026-10-20,"Sejumlah Sekolah di Kota Depok Terendam Banjir, Dua Ruang Kelas SMPN 2 Depok Terdampak - Radar Depok"
+33.01_2026-10-31,33.01,Kabupaten Cilacap,2026-10-31,2026-10-31,1,4,4,2026-10-03;2026-10-10;2026-10-17;2026-10-24,"Hujan Semalam, Sejumlah Wilayah di Cilacap Terendam Banjir"
+33.01_2026-11-27,33.01,Kabupaten Cilacap,2026-11-27,2026-12-03,7,2,4,2026-11-06;2026-11-13;2026-11-20,"Banjir Rendam 2 Ruang Kelas SMP Negeri 4 Kroya Cilacap, Siswa Belajar Daring"
+33.02_2026-10-31,33.02,Kabupaten Banyumas,2026-10-31,2026-11-01,2,3,3,2026-10-03;2026-10-10;2026-10-17;2026-10-24,"19 Rumah Terendam Banjir di Wangon Banyumas, Hujan Deras Picu Sungai Meluap"
+33.02_2026-11-16,33.02,Kabupaten Banyumas,2026-11-16,2026-11-16,1,4,4,2026-11-09;2026-11-23,Video: Momen Evakuasi 13 Pelajar di Banyumas Terjebak Banjir saat Berkemah
+33.02_2026-11-28,33.02,Kabupaten Banyumas,2026-11-28,2026-11-30,3,8,8,2026-11-07;2026-11-21,"RSUD Banyumas Terendam Banjir, Pasien Dievakuasi"
+33.09_2026-11-19,33.09,Kabupaten Boyolali,2026-11-19,2026-11-20,2,3,3,2026-11-05;2026-11-12;2026-11-26,Banjir Kalikijing Rendam 50 Rumah di Boyolali hingga 1 Meter
+33.22+33.74_2026-11-19,33.22+33.74,Semarang (kabupaten dan kota),2026-11-19,2026-11-20,2,5,7,2026-11-12,"Tanggul Sungai Jebol 15 Meter di Mangkang Kulon Semarang, Banjir Rendam Permukiman"
+33.27_2026-11-29,33.27,Kabupaten Pemalang,2026-11-29,2026-12-01,3,4,4,2026-11-01;2026-11-08;2026-11-15;2026-11-22,Banjir Bandang Terjang Pulosari dan Moga di Pemalang Usai Hujan Lebat di Gunung Slamet
+33.28+33.76_2026-11-26,33.28+33.76,Tegal (kabupaten dan kota),2026-11-26,2026-11-26,1,2,2,2026-11-05;2026-11-12;2026-11-19,"Video: Lagi, Kawasan Wisata Guci Tegal Diterjang Banjir Bandang"
+35.03_2026-10-30,35.03,Kabupaten Trenggalek,2026-10-30,2026-10-30,1,2,2,2026-10-02;2026-10-09;2026-10-16;2026-10-23,"Viral Banjir Bandang dan Longsor Terjang Munjungan Trenggalek, Sekolah Terendam hingga Rumah Rusak"
+35.03_2026-11-28,35.03,Kabupaten Trenggalek,2026-11-28,2026-11-28,1,4,4,2026-11-07;2026-11-14;2026-11-21,Puluhan Rumah hingga Sekolah di Trenggalek Terendam Banjir
+35.04_2026-10-31,35.04,Kabupaten Tulungagung,2026-10-31,2026-11-05,5,2,2,2026-10-03;2026-10-10;2026-10-17;2026-10-24,Banjir Terjang 2 Desa di Tulungagung
+35.07+35.73_2026-11-02,35.07+35.73,Malang (kabupaten dan kota),2026-11-02,2026-11-04,3,4,4,2026-11-09;2026-11-16;2026-11-23,"Malang Selatan Diterjang Banjir dan Longsor, Jalur Poros Gunung Gatel Terputus Total"
+35.08_2026-11-02,35.08,Kabupaten Lumajang,2026-11-02,2026-11-04,3,2,2,2026-11-16;2026-11-23;2026-11-30,1.100 Warga Terdampak dan 117 KK Terisolasi Imbas Banjir-Longsor di Lumajang
+35.10_2026-11-19,35.10,Kabupaten Banyuwangi,2026-11-19,2026-11-20,2,3,4,2026-11-05;2026-11-12;2026-11-26,"Sungai Meluap, Banjir Rendam Karangdoro Banyuwangi"
+35.24_2026-11-20,35.24,Kabupaten Lamongan,2026-11-20,2026-11-21,2,3,3,2026-11-06;2026-11-13;2026-11-27,"Diguyur Hujan Deras 2 Jam, Sejumlah Jalan Protokol Lamongan Terendam Banjir"
+35.79_2026-10-28,35.79,Kota Batu,2026-10-28,2026-10-29,2,2,2,2026-10-07;2026-10-14;2026-10-21,Banjir Melanda Sejumlah Titik di Kota Batu
+51.05_2026-11-29,51.05,Kabupaten Klungkung,2026-11-29,2026-11-30,2,2,2,2026-11-01;2026-11-08;2026-11-15;2026-11-22,Banjir Rendam Puluhan Kios dan Los Pasar Semarapura Klungkung
+51.07_2026-11-23,51.07,Kabupaten Karangasem,2026-11-23,2026-11-23,1,2,2,2026-11-09;2026-11-16;2026-11-30,"Banjir Bandang dan Longsor Terjang Karangasem, Rumah Hancur dan Lansia Tewas Tertimbun Lumpur"
+52.06+52.72_2026-11-30,52.06+52.72,Bima (kabupaten dan kota),2026-11-30,2026-11-30,1,2,2,2026-11-02;2026-11-09;2026-11-16,"Banjir Rendam 6 Kelurahan di Kota Bima, 1.906 Jiwa Terdampak"
+52.71_2026-11-17,52.71,Kota Mataram,2026-11-17,2026-11-19,3,7,8,2026-11-03;2026-11-10,Dua Kelurahan di Mataram Terendam Banjir
+61.01_2026-11-13,61.01,Kabupaten Sambas,2026-11-13,2026-11-17,3,2,3,2026-11-06;2026-11-27,"Banjir Rendam Jalan Raya Depan SMPN 1 Subah Sambas, Akses Mobilitas Warga Setempat Terganggu"
+61.03_2026-11-05,61.03,Kabupaten Sanggau,2026-11-05,2026-11-05,1,2,2,2026-11-12;2026-11-19;2026-11-26,"Banjir Bandang dan Longsor Terjang Entikong Sanggau, Rumah Warga di Dua Dusun Desa Nekan Rusak - Halaman 4"
+61.06_2026-11-22,61.06,Kabupaten Kapuas Hulu,2026-11-22,2026-11-23,2,3,3,2026-11-01;2026-11-08;2026-11-29,"Banjir Meluas di Kapuas Hulu, Jalan dan Permukiman Terendam"
+61.10_2026-11-17,61.10,Kabupaten Melawi,2026-11-17,2026-11-17,1,2,2,2026-11-03;2026-11-10;2026-11-24,"Banjir Bandang Terjang Melawi Kalbar, 178 KK Terdampak"
+61.71_2026-11-16,61.71,Kota Pontianak,2026-11-16,2026-11-17,2,2,2,2026-11-02;2026-11-30,"Hujan Deras, Sungai Meluap dan Drainase Rendam Ratusan Rumah di Pontianak Halaman 1"
+61.72_2026-11-20,61.72,Kota Singkawang,2026-11-20,2026-11-20,1,2,2,2026-11-06;2026-11-27,"Kondisi Jalan Dr Supomo - Antasari Singkawang Dikepung Banjir, Pengendara Terpaksa Terobos Genangan"
+61.72_2026-11-30,61.72,Kota Singkawang,2026-11-30,2026-12-01,2,4,5,2026-11-02;2026-11-09;2026-11-16,"Banjir Rendam Singkawang Tengah, 23 Anak dan Dua Bayi Ikut Mengungsi"
+62.03_2026-11-30,62.03,Kabupaten Kapuas,2026-11-30,2026-12-03,3,3,3,2026-11-02;2026-11-09,"Banjir Rendam 875 Rumah di Tiga Desa Kapuas Tengah, 5.252 Jiwa Terdampak"
+64.71_2026-11-16,64.71,Kota Balikpapan,2026-11-16,2026-11-16,1,3,3,2026-11-02;2026-11-09;2026-11-23;2026-11-30,"Hujan Deras Rendam Balikpapan, Jalan MT Haryono Banjir hingga Setinggi Betis, Sejumlah Motor Mogok"
+91.03+91.71_2026-10-09,91.03+91.71,Jayapura (kabupaten dan kota),2026-10-09,2026-10-09,1,8,9,2026-10-02;2026-10-16;2026-10-23;2026-10-30,"Pasar Youtefa Jayapura Terendam Banjir, Mama-mama Papua Terpaksa Jajakan Hasil Kebun di Badan Jalan"
