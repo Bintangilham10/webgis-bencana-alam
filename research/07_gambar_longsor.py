@@ -10,7 +10,8 @@ kejadian, lalu pemicu SIGAP-L menurut waktu terbit prakiraannya.
 
 SIGAP-L diberi warna, pembandingnya abu-abu. Gambar tidak menghitung apa pun; semua
 angkanya dibaca dari berkas hasil, dan tabel lengkapnya ada di rq_l23_ringkasan.md dan
-rq_l4_ringkasan.md.
+rq_l4_ringkasan.md. Panel dan susunan dua panelnya ada di sigap_riset/gambar_auc.py, yang
+juga dipakai gambar banjir dan hujan lebat (15_gambar_prakiraan.py).
 
 Jalankan dari root repo:
     research/.venv/Scripts/python research/07_gambar_longsor.py                  # RQ-L2/L3, data utama (arsip ECMWF IFS)
@@ -31,7 +32,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from sigap_riset.gambar import FONT, TEMA, VARIAN, angka  # noqa: E402
+from sigap_riset.gambar import FONT, TEMA, VARIAN  # noqa: E402
+from sigap_riset.gambar_auc import Susunan, gambar_kasus_silang, label_baris, panel, simpan  # noqa: E402
 from sigap_riset.paths import RESULTS  # noqa: E402
 
 BARIS = ['skor_sigap', 'p0', 'ar3', 'skor_bilews', 'skor_v1', 'skor_v02', 'skor_cews', 'skor_potensi']
@@ -82,6 +84,8 @@ TERBITAN_L4 = ['12Z+2', '00Z+2', '12Z+1', '00Z+1', '12Z+0']
 TERBITAN_UTAMA_L4 = '00Z+1'
 BERANGKA_TERBITAN_L4 = {'12Z+2', TERBITAN_UTAMA_L4, '12Z+0'}
 XLIM_L4 = (0.38, 0.90)
+SUSUNAN_L4 = Susunan(utama=PEMICU_L4, baris=tuple(BARIS_L4), berangka=frozenset(BERANGKA_L4), terbitan=tuple(TERBITAN_L4),
+                     terbitan_utama=TERBITAN_UTAMA_L4, terbitan_berangka=frozenset(BERANGKA_TERBITAN_L4), xlim=XLIM_L4)
 TEKS_L4 = {
     'id': {
         'judul': 'Seberapa baik tiap skor membedakan hari longsor pada prakiraan yang terekam, Okt–Nov 2026',
@@ -114,44 +118,6 @@ TEKS_L4 = {
 }
 
 
-def panel(ax, rows: pd.DataFrame, judul: str, teks: dict, warna: dict, baris=BARIS, aksen=AKSEN, berangka=BERANGKA, xlim=XLIM) -> None:
-    """Satu panel: titik dan selang tiap baris (indeks `rows`), dengan garis acuan di 0,5.
-    Baris di `aksen` diberi warna aksen; nilai baris di `berangka` ditulis di ujung selangnya."""
-    for y, skor in enumerate(baris):
-        if skor not in rows.index:
-            continue
-        r = rows.loc[skor]
-        color = warna['aksen'] if skor in aksen else warna['abu']
-        if r['atas'] > r['bawah']:
-            ax.hlines(y, r['bawah'], r['atas'], color=color, linewidth=2, capstyle='round', zorder=2)
-        # Titik 8 px dengan cincin 2 px sewarna latar, supaya terbaca di atas garisnya.
-        ax.plot(r['nilai'], y, 'o', color=color, markersize=7.5, markeredgecolor=warna['latar'], markeredgewidth=1.6, zorder=3)
-        if skor in berangka:
-            ax.annotate(angka(r['nilai'], teks['desimal']), (max(r['atas'], r['nilai']), y), xytext=(6, 0), textcoords='offset points',
-                        va='center', ha='left', color=warna['tinta'], fontsize=9)
-    ax.axvline(0.5, color=warna['sumbu'], linewidth=1, zorder=1)
-    ax.set_xlim(*xlim)
-    ticks = (0.5, 0.6, 0.7, 0.8)
-    ax.set_xticks(ticks, [angka(v, teks['desimal'], 1) for v in ticks])
-    ax.set_ylim(len(baris) - 0.4, -0.6)
-    ax.grid(axis='x', color=warna['kisi'], linewidth=0.8)
-    ax.set_axisbelow(True)
-    ax.set_facecolor(warna['latar'])
-    ax.tick_params(axis='both', length=0, colors=warna['tinta2'])
-    for side in ('top', 'right', 'left', 'bottom'):
-        ax.spines[side].set_visible(False)
-    ax.set_title(judul, loc='left', fontsize=9.5, color=warna['tinta'], pad=8)
-    ax.set_xlabel('AUC', color=warna['tinta2'])
-
-
-def label_baris(ax, labels: list[str], tebal: set[int], warna: dict) -> None:
-    """Nama baris di sumbu y, dengan baris di `tebal` (urutan dari atas) dicetak tebal."""
-    ax.set_yticks(range(len(labels)), labels)
-    for i, label in enumerate(ax.get_yticklabels()):
-        label.set_color(warna['tinta'])
-        label.set_fontweight('bold' if i in tebal else 'normal')
-
-
 def gambar(table: pd.DataFrame, bahasa: str = 'id', sumber: str = 'ifs', tema: str = 'terang'):
     """Gambar dua panel RQ-L2/L3 dari tabel hasil (kolom seperti rq_l23_ringkasan.csv)."""
     teks, warna = TEKS[bahasa], TEMA[tema]
@@ -161,7 +127,7 @@ def gambar(table: pd.DataFrame, bahasa: str = 'id', sumber: str = 'ifs', tema: s
     for ax, kontrol in zip(axes, KONTROL):
         rows = part[part['kontrol'] == kontrol].set_index('skor')
         n_cases = int(rows.loc['skor_sigap', 'n_kasus']) if 'skor_sigap' in rows.index else 0
-        panel(ax, rows, f"{teks['panel'][kontrol]} (n = {n_cases} {teks['kasus']})", teks, warna)
+        panel(ax, rows, f"{teks['panel'][kontrol]} (n = {n_cases} {teks['kasus']})", teks, warna, BARIS, AKSEN, BERANGKA, XLIM)
     label_baris(axes[0], [teks['baris'][s] for s in BARIS], {BARIS.index('skor_sigap')}, warna)
     fig.suptitle(teks['judul'], x=0.012, y=0.985, ha='left', fontsize=11.5, fontweight='bold', color=warna['tinta'])
     fig.text(0.012, 0.915, teks['sub'].format(hujan=teks['hujan'][sumber]), ha='left', va='top', fontsize=8.5, color=warna['tinta2'])
@@ -170,47 +136,10 @@ def gambar(table: pd.DataFrame, bahasa: str = 'id', sumber: str = 'ifs', tema: s
     return fig
 
 
-def jam_terbitan(analisis: str) -> int:
-    """Jarak terbit dalam jam bulat dari kolom `analisis` tabel RQ-L4 ('+10.3 jam' -> 10)."""
-    return round(float(str(analisis).split()[0]))
-
-
-def label_terbitan(nama: str, jam: int, teks: dict) -> str:
-    text = teks['sebelum'].format(jam=jam) if jam >= 0 else teks['sesudah'].format(jam=-jam)
-    return text + (teks['utama'] if nama == TERBITAN_UTAMA_L4 else '')
-
-
 def gambar_l4(table: pd.DataFrame, bahasa: str = 'id', tema: str = 'terang'):
     """Gambar dua panel RQ-L4 dari tabel hasil (kolom seperti rq_l4_ringkasan.csv): atas
-    tiap skor pada terbitan utama, bawah pemicu SIGAP-L menurut waktu terbit. Kedua panel
-    bersusun pada sumbu AUC yang sama, supaya barisnya bisa dibandingkan lurus ke bawah."""
-    teks, warna = TEKS_L4[bahasa], TEMA[tema]
-    skor = table[(table['bagian'] == 'auc') & (table['analisis'] == 'utama')].set_index('skor')
-    terbitan = table[(table['bagian'] == 'terbitan') & (table['skor'] == PEMICU_L4)].set_index('terbitan')
-    jam = {name: jam_terbitan(terbitan.loc[name, 'analisis']) for name in TERBITAN_L4 if name in terbitan.index}
-    n_cases = int(skor.loc[PEMICU_L4, 'n_kasus']) if PEMICU_L4 in skor.index else 0
-    n_cews = int(skor.loc['cews', 'n_kasus']) if 'cews' in skor.index else 0
-
-    plt.rcParams.update(FONT)
-    fig, axes = plt.subplots(2, 1, figsize=(7.6, 5.4), sharex=True, facecolor=warna['latar'])
-    judul_skor = f"{teks['panel_skor'].format(jam=jam.get(TERBITAN_UTAMA_L4, 0))} (n = {n_cases} {teks['kasus']})"
-    panel(axes[0], skor, judul_skor, teks, warna, BARIS_L4, {PEMICU_L4}, BERANGKA_L4, XLIM_L4)
-    label_baris(axes[0], [teks['baris'][s] for s in BARIS_L4], {BARIS_L4.index(PEMICU_L4)}, warna)
-    axes[0].set_xlabel('')
-    # Panel bawah: satu skor (pemicu) di semua baris, jadi semuanya berwarna aksen.
-    panel(axes[1], terbitan, teks['panel_terbitan'], teks, warna, TERBITAN_L4, set(TERBITAN_L4), BERANGKA_TERBITAN_L4, XLIM_L4)
-    label_baris(axes[1], [label_terbitan(name, jam.get(name, 0), teks) for name in TERBITAN_L4], {TERBITAN_L4.index(TERBITAN_UTAMA_L4)}, warna)
-    fig.suptitle(teks['judul'], x=0.012, y=0.985, ha='left', fontsize=11.5, fontweight='bold', color=warna['tinta'])
-    fig.text(0.012, 0.936, teks['sub'], ha='left', va='top', fontsize=8.5, color=warna['tinta2'])
-    fig.text(0.012, 0.012, teks['catatan'].format(n_cews=n_cews), ha='left', va='bottom', fontsize=8, color=warna['tinta2'])
-    fig.subplots_adjust(left=0.30, right=0.955, top=0.845, bottom=0.125, hspace=0.34)
-    return fig
-
-
-def simpan(fig, name: str) -> None:
-    fig.savefig(RESULTS / name, dpi=200, facecolor=fig.get_facecolor())
-    plt.close(fig)
-    print(f'Tersimpan: {RESULTS / name}')
+    tiap skor pada terbitan utama, bawah pemicu SIGAP-L menurut waktu terbit."""
+    return gambar_kasus_silang(table, SUSUNAN_L4, TEKS_L4[bahasa], TEMA[tema])
 
 
 def main() -> None:

@@ -18,8 +18,9 @@ dibaca di sini.
 
 Dengan `bahaya=BANJIR` hitungan yang sama dilakukan di titik pantau banjir dengan kelas
 bahaya banjirnya (PROTOKOL_BANJIR.md bagian 4): `level_v02` menjadi aturan banjir yang
-berjalan di aplikasi (kategori hujan hari itu x kelas bahaya, tanpa akumulasi 3 hari)
-dan `level_v1` calon penggantinya (tingkat pemicu x kelas bahaya).
+berjalan di aplikasi sampai v1.0 (kategori hujan hari itu x kelas bahaya, tanpa
+akumulasi 3 hari) dan `level_v1` calon penggantinya (tingkat pemicu x kelas bahaya),
+yang berjalan di aplikasi sejak aturan v1.1.
 """
 
 from __future__ import annotations
@@ -38,9 +39,15 @@ from .paths import ROOT
 from .pemicu import V1_AMBANG, V1_KOEFISIEN, level_v1, level_v02
 
 TITIK = ROOT.parent / 'recorder' / 'data' / 'titik-pantau.json'
-ATURAN_V02, ATURAN_V1 = 'v0.2', 'v1.0'
+ATURAN_V02, ATURAN_V1, ATURAN_V11 = 'v0.2', 'v1.0', 'v1.1'
 # Jenis bahaya yang levelnya dihitung dari hujan dan kelas bahaya di titik pantau.
 LONGSOR, BANJIR = 'longsor', 'banjir'
+# Kolom hitung ulang yang harus sama dengan level terarsip, per jenis bahaya dan versi
+# aturan siklusnya. Longsor memakai tingkat pemicu sejak v1.0, banjir sejak v1.1.
+KOLOM_ARSIP = {
+    LONGSOR: {ATURAN_V02: 'level_v02', ATURAN_V1: 'level_v1', ATURAN_V11: 'level_v1'},
+    BANJIR: {ATURAN_V02: 'level_v02', ATURAN_V1: 'level_v02', ATURAN_V11: 'level_v1'},
+}
 KOLOM_SKOR = ('skor_pemicu', 'hujan_1hari', 'level_v1', 'level_v02', 'level_arsip')
 
 
@@ -216,9 +223,9 @@ def hitung_siklus(siklus: Siklus, by_code: dict[str, list[dict]], pemicu: Pemicu
 
 def beda_dari_arsip(siklus: Siklus, table: pd.DataFrame, bahaya: str = LONGSOR) -> pd.DataFrame:
     """Baris yang level hitung-ulangnya (menurut versi aturan siklus itu) tidak sama dengan
-    level yang diarsipkan. Kosong = hitung ulang ini persis seperti aplikasi. Aturan banjir
-    sama di v0.2 dan v1.0, jadi untuk banjir yang dicocokkan selalu `level_v02`."""
-    column = ({ATURAN_V02: 'level_v02', ATURAN_V1: 'level_v1'} if bahaya == LONGSOR else {ATURAN_V02: 'level_v02', ATURAN_V1: 'level_v02'}).get(siklus.aturan)
+    level yang diarsipkan. Kosong = hitung ulang ini persis seperti aplikasi. Kolom yang
+    dicocokkan bergantung pada versi aturan siklus itu (KOLOM_ARSIP)."""
+    column = KOLOM_ARSIP[bahaya].get(siklus.aturan)
     if column is None:
         raise ValueError(f'Versi aturan tidak dikenal di siklus {siklus.init:%Y-%m-%d %HZ}: {siklus.aturan!r}')
     ours, theirs = table[column], table['level_arsip']
