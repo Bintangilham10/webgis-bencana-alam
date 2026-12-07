@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiU0FVX3lxTE1FOFlHVG1jcE45MVpEN3k4UE9oWW43YjMzYkRTYmFLXzhzRW1XUTNKQ0tiQTBfbDVtRHFWT1ExZ3ZiT3RtNzNROW1iNC1UbzhJXzFj",
+  "title": "Pemkab Batang Petakan Wilayah Rawan Banjir dan Longsor - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1FOFlHVG1jcE45MVpEN3k4UE9oWW43YjMzYkRTYmFLXzhzRW1XUTNKQ0tiQTBfbDVtRHFWT1ExZ3ZiT3RtNzNROW1iNC1UbzhJXzFj?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-07T16:37:43.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-07T17:30:52.574Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "33.25",
+      "nama": "Kabupaten Batang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
