@@ -2,8 +2,10 @@ import rules from './rules.json' with { type: 'json' };
 
 // Logika peringatan dini berbasis aturan (plan §8). Semua ambang ada di
 // rules.json (folder ini) supaya bisa diganti tanpa mengubah kode. Sejak v1.0
-// indikasi tanah longsor memakai pemicu SIGAP-L hasil riset (RQ-L2/L3); indikasi
-// hujan lebat dan banjir masih aturan awal yang belum dikalibrasi.
+// indikasi tanah longsor memakai pemicu SIGAP-L hasil riset (RQ-L2/L3). Sejak v1.1
+// indikasi banjir memakai pemicu yang sama: untuk banjir ia tidak dikalibrasi,
+// hanya diverifikasi pada banjir Okt–Nov 2026 (RQ-F). Indikasi hujan lebat masih
+// aturan awal yang belum dikalibrasi.
 // Fungsi di sini dipakai bersama oleh cek risiko titik dan indikasi kab/kota di
 // server (server/src/lib/warning-rules.js mengekspor ulang) serta arsip indikasi
 // di perekam (sources/sigap-indikasi.js), jadi semuanya memakai aturan yang sama.
@@ -42,13 +44,7 @@ export function slopeClass(degrees) {
   return rules.slopeClasses.classes.findLast((c) => degrees >= c.min) ?? null;
 }
 
-export function warningLevel(rainCategoryId, hazardClassId) {
-  const row = rules.rainHazardMatrix.levels[rainCategoryId];
-  const column = CLASS_IDS.indexOf(hazardClassId);
-  return row && column !== -1 ? row[column] : 0;
-}
-
-// Pemicu longsor SIGAP-L untuk satu hari: skor dari hujan hari itu dan jumlah hujan
+// Pemicu SIGAP-L untuk satu hari: skor dari hujan hari itu dan jumlah hujan
 // dua hari sebelumnya (mm), dan tingkat pemicu 0–3 = banyaknya ambang yang tercapai.
 // Koefisien dan ambang ada di rules.landslideTrigger, disalin dari model yang
 // dibekukan di research/results/longsor_model.json.
@@ -58,8 +54,9 @@ export function landslideTrigger(dayMm, previousTwoDaysMm) {
   return { score, level: thresholds.filter((threshold) => score >= threshold).length };
 }
 
-// Level indikasi longsor dari tingkat pemicu (1–3) dan kelas bahaya; tingkat 0,
-// kelas tak dikenal, atau di luar zona bahaya = Normal.
+// Level indikasi dari tingkat pemicu (1–3) dan kelas bahaya; tingkat 0, kelas tak
+// dikenal, atau di luar zona bahaya = Normal. Dipakai untuk tanah longsor dengan
+// kelas bahaya longsor dan, sejak v1.1, untuk banjir dengan kelas bahaya banjir.
 export function landslideLevel(triggerLevel, hazardClassId) {
   const row = rules.landslideTrigger.levels[triggerLevel - 1];
   const column = CLASS_IDS.indexOf(hazardClassId);
@@ -75,7 +72,7 @@ const formatIndex = (index) => indexFormat.format(index);
 const known = (days) => days.filter((d) => Number.isFinite(d.precipitationMm));
 const peakDay = (days) => days.reduce((max, d) => (d.precipitationMm > max.precipitationMm ? d : max));
 
-// Hari prakiraan dengan skor pemicu longsor tertinggi. Hujan dua hari sebelumnya
+// Hari prakiraan dengan skor pemicu tertinggi. Hujan dua hari sebelumnya
 // diambil dari hari prakiraan yang lebih awal dan dari hujan beberapa hari terakhir
 // (pastDays). Hari sebelumnya yang datanya tidak ada dihitung 0 mm, jadi skornya
 // batas bawah; hari prakiraan yang hujannya tidak ada dilewati.
@@ -92,9 +89,9 @@ function strongestTrigger(pastDays, days) {
   return best;
 }
 
-const TRIGGER_TEXT = ['di bawah ambang pemicu longsor', 'pemicu longsor tingkat 1 dari 3', 'pemicu longsor tingkat 2 dari 3', 'pemicu longsor tingkat 3 dari 3'];
+const TRIGGER_TEXT = ['di bawah ambang pemicu', 'pemicu hujan tingkat 1 dari 3', 'pemicu hujan tingkat 2 dari 3', 'pemicu hujan tingkat 3 dari 3'];
 
-// "hujan 40 mm pada hari itu dan 50 mm dalam dua hari sebelumnya (pemicu longsor tingkat 2 dari 3)".
+// "hujan 40 mm pada hari itu dan 50 mm dalam dua hari sebelumnya (pemicu hujan tingkat 2 dari 3)".
 const triggerText = (rainy, trigger) =>
   `${rainy.length > 1 ? 'pemicu tertinggi: ' : ''}hujan ${formatMm(trigger.rainMm)} pada hari itu dan ${formatMm(trigger.beforeMm)} dalam dua hari sebelumnya (${TRIGGER_TEXT[trigger.level]})`;
 
@@ -119,11 +116,10 @@ export function heavyRainIndication(days) {
   };
 }
 
-// Indikasi banjir dan longsor per titik.
-// - Banjir: kategori hujan harian tertinggi × kelas bahaya.
-// - Longsor (sejak v1.0): tingkat pemicu SIGAP-L tertinggi × kelas bahaya. Pemicunya
-//   dihitung dari hujan hari itu dan dua hari sebelumnya, jadi hujan yang sudah
-//   turun (pastDays) ikut menentukan.
+// Indikasi banjir dan longsor per titik: tingkat pemicu tertinggi × kelas bahaya
+// jenis itu. Pemicunya dihitung dari hujan hari itu dan dua hari sebelumnya, jadi
+// hujan yang sudah turun (pastDays) ikut menentukan. Sampai v1.0 banjir memakai
+// kategori hujan harian tertinggi × kelas bahaya.
 // hazards: { banjir: { index } | { class } | { error }, longsor: ... } — index dari
 // identify InaRISK (cek risiko) atau class dari raster kelas (indikasi kab/kota).
 // error = identify gagal: kelasnya tidak diketahui, bukan "di luar zona bahaya".
@@ -134,29 +130,23 @@ export const UNKNOWN_LEVEL_LABEL = 'Tidak diketahui';
 export function rainHazardIndications(hazards, days, pastDays = []) {
   const rainy = known(days);
   if (!rainy.length) return [];
-  const peak = peakDay(rainy);
-  const rain = rainCategory(peak.precipitationMm);
   const trigger = strongestTrigger(pastDays, days);
+  const why = triggerText(rainy, trigger);
+  const found = { peakDate: trigger.date, rainMm: trigger.rainMm };
 
-  return rules.rainHazardMatrix.hazards.map((hazard) => {
+  return rules.landslideTrigger.hazards.map((hazard) => {
     const index = hazards[hazard]?.index ?? null;
     const cls = hazards[hazard]?.class ?? hazardClass(index);
-    const landslide = hazard === 'longsor';
-    const why = landslide ? triggerText(rainy, trigger) : rainText(rainy, peak);
-    const peakDate = landslide ? trigger.date : peak.date;
-    const rainMm = landslide ? trigger.rainMm : peak.precipitationMm;
-    const levelIn = (classId) => (landslide ? landslideLevel(trigger.level, classId) : warningLevel(rain?.id, classId));
-
-    const level = cls ? levelIn(cls.id) : 0;
+    const level = cls ? landslideLevel(trigger.level, cls.id) : 0;
     let hazardText = 'lokasi di luar zona bahaya InaRISK';
     if (cls) hazardText = index == null ? `zona bahaya ${cls.label.toLowerCase()} (InaRISK)` : `indeks bahaya ${cls.label.toLowerCase()} (${formatIndex(index)})`;
     else if (hazards[hazard]?.error) {
       hazardText = 'kelas bahaya InaRISK tidak tersedia saat ini';
-      if (CLASS_IDS.some((classId) => levelIn(classId) > 0)) {
-        return { hazard, level: null, label: UNKNOWN_LEVEL_LABEL, reason: `${why}; ${hazardText}`, peakDate, rainMm };
+      if (CLASS_IDS.some((classId) => landslideLevel(trigger.level, classId) > 0)) {
+        return { hazard, level: null, label: UNKNOWN_LEVEL_LABEL, reason: `${why}; ${hazardText}`, ...found };
       }
     }
-    return { hazard, level, label: WARNING_LEVELS[level], reason: `${why}; ${hazardText}`, peakDate, rainMm };
+    return { hazard, level, label: WARNING_LEVELS[level], reason: `${why}; ${hazardText}`, ...found };
   });
 }
 
