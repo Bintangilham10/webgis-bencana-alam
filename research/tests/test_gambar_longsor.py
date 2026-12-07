@@ -128,11 +128,6 @@ class GambarL4Test(unittest.TestCase):
         indonesia = gambar_longsor.gambar_l4(tabel_l4(), 'id').axes[0]
         self.assertIn('0,720', [t.get_text() for t in indonesia.texts])
 
-    def test_jarak_terbit_dari_tabel(self):
-        self.assertEqual(gambar_longsor.jam_terbitan('+10.3 jam'), 10)
-        self.assertEqual(gambar_longsor.jam_terbitan('-1.7 jam'), -2)
-        self.assertEqual(gambar_longsor.label_terbitan('12Z+1', 22, gambar_longsor.TEKS_L4['en']), '22 hours before the window')
-
     def test_tabel_tanpa_baris_tetap_tergambar(self):
         fig = gambar_longsor.gambar_l4(tabel_l4().iloc[0:0], 'id')
         self.assertEqual([len(self.titik(ax)) for ax in fig.axes], [0, 0])

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { hazardClass, rainCategory, rainHazardIndications, warningLevel } from '../src/lib/warning-rules.js';
+import { hazardClass, rainCategory, rainHazardIndications } from '../src/lib/warning-rules.js';
 import { regionStatus } from '../src/risk/profile.js';
 import { recommendations } from '../src/risk/recommendations.js';
 import { matchesWordStart, rankResults } from '../src/routes/geocode.js';
@@ -10,7 +10,7 @@ import { parseForecast } from '../src/sources/open-meteo.js';
 
 const day = (precipitationMm, date = '2026-09-26') => ({ date, precipitationMm, probabilityPct: 80 });
 
-describe('aturan peringatan (baseline v0)', () => {
+describe('aturan peringatan', () => {
   test('kelas indeks bahaya BNPB: sepertiga dengan batas atas inklusif', () => {
     assert.equal(hazardClass(null), null);
     assert.equal(hazardClass(0), null);
@@ -34,29 +34,23 @@ describe('aturan peringatan (baseline v0)', () => {
     assert.equal(rainCategory(150).id, 'ekstrem');
   });
 
-  test('matriks hujan × bahaya sesuai plan', () => {
-    assert.equal(warningLevel('sedang', 'tinggi'), 0);
-    assert.equal(warningLevel('lebat', 'rendah'), 0);
-    assert.equal(warningLevel('lebat', 'sedang'), 1);
-    assert.equal(warningLevel('sangat_lebat', 'tinggi'), 2);
-    assert.equal(warningLevel('ekstrem', 'tinggi'), 3);
-    assert.equal(warningLevel(undefined, 'tinggi'), 0);
-  });
-
-  test('hujan tertinggi dalam prakiraan menentukan indikasi banjir', () => {
+  test('hari dengan pemicu tertinggi menentukan indikasi banjir', () => {
     const [banjir] = rainHazardIndications({ banjir: { index: 0.8 }, longsor: { index: null } }, [day(12), day(160), day(3)]);
     assert.equal(banjir.hazard, 'banjir');
-    assert.equal(banjir.label, 'Awas');
-    assert.match(banjir.reason, /160 mm\/hari \(hujan ekstrem\).*tinggi \(0,8\)/);
+    // Hari kedua: 160 mm sesudah 12 mm = pemicu tingkat 2; di zona tinggi = Siaga.
+    assert.equal(banjir.label, 'Siaga');
+    assert.match(banjir.reason, /hujan 160 mm pada hari itu dan 12 mm dalam dua hari sebelumnya \(pemicu hujan tingkat 2 dari 3\); indeks bahaya tinggi \(0,8\)/);
   });
 
-  test('hujan beberapa hari berturut-turut memicu indikasi longsor walau hujan hariannya tidak lebat', () => {
+  test('hujan beberapa hari berturut-turut memicu indikasi banjir dan longsor walau hujan hariannya tidak lebat', () => {
     const indications = rainHazardIndications({ banjir: { index: 0.5 }, longsor: { index: 0.5 } }, [day(40), day(35), day(30)]);
     const byHazard = Object.fromEntries(indications.map((i) => [i.hazard, i]));
-    assert.equal(byHazard.banjir.label, 'Normal');
     // Hari ketiga: 30 mm sesudah 75 mm dalam dua hari = pemicu tingkat 2; di zona sedang = Waspada.
+    assert.equal(byHazard.banjir.label, 'Waspada');
     assert.equal(byHazard.longsor.label, 'Waspada');
-    assert.match(byHazard.longsor.reason, /hujan 30 mm pada hari itu dan 75 mm dalam dua hari sebelumnya \(pemicu longsor tingkat 2 dari 3\); indeks bahaya sedang \(0,5\)/);
+    for (const hazard of ['banjir', 'longsor']) {
+      assert.match(byHazard[hazard].reason, /hujan 30 mm pada hari itu dan 75 mm dalam dua hari sebelumnya \(pemicu hujan tingkat 2 dari 3\); indeks bahaya sedang \(0,5\)/);
+    }
   });
 
   test('lokasi di luar zona bahaya selalu Normal', () => {
@@ -71,8 +65,8 @@ describe('aturan peringatan (baseline v0)', () => {
     const failed = { banjir: { index: null, error: 'timeout' }, longsor: { index: null, error: 'timeout' } };
     const heavy = rainHazardIndications(failed, [day(10), day(73.3)]);
     assert.deepEqual(heavy.map((i) => [i.hazard, i.level, i.label]), [['banjir', null, 'Tidak diketahui'], ['longsor', null, 'Tidak diketahui']]);
-    assert.match(heavy[0].reason, /73,3 mm\/hari \(hujan lebat\); kelas bahaya InaRISK tidak tersedia/);
-    // Hujan di bawah lebat tidak memicu indikasi di zona mana pun, jadi tetap Normal.
+    assert.match(heavy[0].reason, /hujan 73,3 mm pada hari itu dan 10 mm dalam dua hari sebelumnya \(pemicu hujan tingkat 1 dari 3\); kelas bahaya InaRISK tidak tersedia/);
+    // Hujan di bawah ambang pemicu tidak memberi indikasi di zona mana pun, jadi tetap Normal.
     const [light] = rainHazardIndications(failed, [day(12), day(20)]);
     assert.deepEqual([light.level, light.label], [0, 'Normal']);
     assert.match(light.reason, /kelas bahaya InaRISK tidak tersedia/);

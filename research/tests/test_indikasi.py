@@ -70,8 +70,8 @@ class PemicuTest(unittest.TestCase):
 
     def test_sama_dengan_rules_json_selama_masih_v1(self):
         rules = json.loads((RESEARCH.parent / 'recorder' / 'src' / 'lib' / 'rules.json').read_text(encoding='utf-8'))
-        if rules.get('version') != indikasi.ATURAN_V1:
-            self.skipTest('rules.json sudah bukan v1.0; salinan di pemicu.py sengaja tetap')
+        if rules.get('version') not in (indikasi.ATURAN_V1, indikasi.ATURAN_V11):
+            self.skipTest('rules.json sudah bukan v1.0 atau v1.1; salinan di pemicu.py sengaja tetap')
         trigger = rules['landslideTrigger']
         self.assertEqual(pemicu.V1_KOEFISIEN, (trigger['coefficients']['day'], trigger['coefficients']['previousTwoDays']))
         self.assertEqual(pemicu.V1_AMBANG, tuple(trigger['thresholds']))
@@ -139,7 +139,7 @@ class HitungTest(unittest.TestCase):
         arsip_v02 = {kode: tuple(None if math.isnan(v) else int(v) for v in group.sort_values('k')['level_v02']) for kode, group in table.groupby('kode')}
         arsip_v1 = {kode: tuple(None if math.isnan(v) else int(v) for v in group.sort_values('k')['level_v1']) for kode, group in table.groupby('kode')}
         by_code = indikasi.titik_per_kode(TITIK)
-        for aturan, level in ((indikasi.ATURAN_V02, arsip_v02), (indikasi.ATURAN_V1, arsip_v1)):
+        for aturan, level in ((indikasi.ATURAN_V02, arsip_v02), (indikasi.ATURAN_V1, arsip_v1), (indikasi.ATURAN_V11, arsip_v1)):
             cycle = siklus(aturan, level)
             self.assertTrue(indikasi.beda_dari_arsip(cycle, indikasi.hitung_siklus(cycle, by_code)).empty, aturan)
         self.assertEqual(arsip_v02['A'], (1, 3, 1, 1))      # hari terakhir: 0 mm, tetapi 165 mm dalam 3 hari
@@ -218,6 +218,28 @@ class BanjirTest(unittest.TestCase):
         tak_dikenal = siklus('v9')
         with self.assertRaises(ValueError):
             indikasi.beda_dari_arsip(tak_dikenal, table, indikasi.BANJIR)
+
+    def test_sejak_v11_level_banjir_terarsip_adalah_tingkat_pemicu_kali_kelas_bahaya(self):
+        by_code = indikasi.titik_per_kode(self.TITIK_BANJIR)
+        table = indikasi.hitung_siklus(siklus(), by_code, bahaya=indikasi.BANJIR)
+
+        def level(column: str) -> dict:
+            return {kode: tuple(None if math.isnan(v) else int(v) for v in group.sort_values('k')[column]) for kode, group in table.groupby('kode')}
+
+        lama, baru = level('level_v02'), level('level_v1')
+        self.assertNotEqual(lama['E'], baru['E'])
+        base = siklus(indikasi.ATURAN_V11, {kode: (9, 9, 9, 9) for kode in baru})
+
+        def cycle(arsip_banjir: dict) -> indikasi.Siklus:
+            return indikasi.Siklus(base.init, base.aturan, base.sidik_titik, base.hilang, base.lalu, base.tanggal, base.level_arsip, base.hujan,
+                                   level_arsip_banjir=arsip_banjir)
+
+        cocok = cycle(baru)
+        self.assertTrue(indikasi.beda_dari_arsip(cocok, indikasi.hitung_siklus(cocok, by_code, bahaya=indikasi.BANJIR), indikasi.BANJIR).empty)
+        # Siklus v1.1 yang masih menyimpan level aturan lama harus terlihat berbeda.
+        salah = cycle(lama)
+        diff = indikasi.beda_dari_arsip(salah, indikasi.hitung_siklus(salah, by_code, bahaya=indikasi.BANJIR), indikasi.BANJIR)
+        self.assertIn('E', set(diff['kode']))
 
 
 class BacaTest(unittest.TestCase):
