@@ -1,0 +1,19 @@
+{
+  "feed": "autogempa",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+  "first_seen_at": "2026-12-07T03:00:45.662Z",
+  "data": {
+    "Tanggal": "07 Des 2026",
+    "Jam": "07:49:06 WIB",
+    "DateTime": "2026-12-07T00:49:06+00:00",
+    "Coordinates": "-1.05,134.64",
+    "Lintang": "1.05 LS",
+    "Bujur": "134.64 BT",
+    "Magnitude": "4.3",
+    "Kedalaman": "11 km",
+    "Wilayah": "Pusat gempa berada di laut 21 km Barat Daya PulauNumfor",
+    "Potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "Dirasakan": "II Kab. Biak Numfor",
+    "Shakemap": "20261207074906.mmi.jpg"
+  }
+}
