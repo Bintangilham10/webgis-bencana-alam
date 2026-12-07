@@ -1,0 +1,25 @@
+{
+ "bagian": "A",
+ "awal": "2026-11-10",
+ "akhir": "2026-11-30",
+ "arsip": {
+  "commit": "5b0aef1066327b3b3f10d2aa533683b75d41df9d",
+  "waktu": "2026-12-06T18:45:44Z"
+ },
+ "stasiun": 56,
+ "kab_kota": 56,
+ "hari": 21,
+ "hari_stasiun": 1175,
+ "hari_per_stasiun": {
+  "min": 20,
+  "median": 21.0,
+  "maks": 21
+ },
+ "kejadian": {
+  "20": 159,
+  "50": 46,
+  "100": 9
+ },
+ "stasiun_dengan_kejadian": 26,
+ "hari_dengan_kejadian": 20
+}
