@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-07T01:45:30.691Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        97.4819539878,
+        3.974016283
+      ]
+    },
+    "properties": {
+      "pkey": "400154",
+      "created_at": "2026-12-07T01:31:39.758Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "a40aafd3-4482-46e5-92e6-68edecec8586",
+      "image_url": "https://images.petabencana.id/a40aafd3-4482-46e5-92e6-68edecec8586.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 54
+      },
+      "tags": {
+        "city": "GAYO LUES",
+        "district_id": null,
+        "region_code": "1113",
+        "local_area_id": null,
+        "instance_region_code": "ID-AC"
+      },
+      "title": null,
+      "text": "Banjir kembali melanda kawasan Jalan Badak, Kecamatan Dabun Gelang, Kabupaten Gayo Lues, Aceh",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
