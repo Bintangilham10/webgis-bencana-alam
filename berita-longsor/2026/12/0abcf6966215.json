@@ -1,0 +1,28 @@
+{
+  "guid": "CBMi1wFBVV95cUxPM0t2ajliV19vZkJZcEc0YWU4VmF3MGhWSGNnclFUNHVpTnRnTmlmMVd0N1Ftc0d4VDA0VEpTT3doUkRQX3QyZFBjLUQ3a1Q0YzR1R3ZNeWdzN0RzVHFGc2tUdlhmckRrMnJPajRTTjQzTnBKSnlXeFlVcC1oTkxCcGJaLTZDd05Hbk9xUjVicUFNcmptd2pONW9lWlhCaWVSOTRYNkhnTENUM3ZLeG1PQ3hpQjU3RTZuX050YWZqTzh6SFB0NFY2TmhpbTA4U3RYSm0tSDYwRQ",
+  "title": "Update Banjir dan Longsor: Ribuan Warga Bener Meriah Terdampak hingga 35 Desa di Aceh Utara Terendam - Berita Nasional - Media Pencerah Bangsa",
+  "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPM0t2ajliV19vZkJZcEc0YWU4VmF3MGhWSGNnclFUNHVpTnRnTmlmMVd0N1Ftc0d4VDA0VEpTT3doUkRQX3QyZFBjLUQ3a1Q0YzR1R3ZNeWdzN0RzVHFGc2tUdlhmckRrMnJPajRTTjQzTnBKSnlXeFlVcC1oTkxCcGJaLTZDd05Hbk9xUjVicUFNcmptd2pONW9lWlhCaWVSOTRYNkhnTENUM3ZLeG1PQ3hpQjU3RTZuX050YWZqTzh6SFB0NFY2TmhpbTA4U3RYSm0tSDYwRQ?oc=5",
+  "source": "Berita Nasional - Media Pencerah Bangsa",
+  "source_url": "https://beritanasional.com",
+  "published_at": "2026-12-07T10:21:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-07T11:00:51.675Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.08",
+      "nama": "Kabupaten Aceh Utara",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

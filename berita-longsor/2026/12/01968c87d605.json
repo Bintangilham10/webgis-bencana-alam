@@ -1,0 +1,33 @@
+{
+  "guid": "CBMitgFBVV95cUxNYUJFLWxyb2cwZDdpTjJOQjJtZTV1YkJoMExLZ2ZqNmdINWg0VE02WUtTV2ZBaGVzYWhBR0p1aVNjSUNZMUNBZ01sWG1mb3lrTklQbGJmMVVRSGdTT1l3c3NucktlNXpUdjY0OVZNTGR2cFZ3bUxEU1JwakdZcV9WUFNCeXlTbzAxa0tUYWVGWEt0RkRiU01uemIxOUZIZzNZTWM4OF83V1RFR0otRU1jWlhqVGFuZ9IBtgFBVV95cUxNYUJFLWxyb2cwZDdpTjJOQjJtZTV1YkJoMExLZ2ZqNmdINWg0VE02WUtTV2ZBaGVzYWhBR0p1aVNjSUNZMUNBZ01sWG1mb3lrTklQbGJmMVVRSGdTT1l3c3NucktlNXpUdjY0OVZNTGR2cFZ3bUxEU1JwakdZcV9WUFNCeXlTbzAxa0tUYWVGWEt0RkRiU01uemIxOUZIZzNZTWM4OF83V1RFR0otRU1jWlhqVGFuZw",
+  "title": "Sebagian Badan Jalan Aceh Tengah-Gayo Lues-Aceh Tenggara Tertimbun Tanah Longsor - AJNN.net",
+  "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNYUJFLWxyb2cwZDdpTjJOQjJtZTV1YkJoMExLZ2ZqNmdINWg0VE02WUtTV2ZBaGVzYWhBR0p1aVNjSUNZMUNBZ01sWG1mb3lrTklQbGJmMVVRSGdTT1l3c3NucktlNXpUdjY0OVZNTGR2cFZ3bUxEU1JwakdZcV9WUFNCeXlTbzAxa0tUYWVGWEt0RkRiU01uemIxOUZIZzNZTWM4OF83V1RFR0otRU1jWlhqVGFuZ9IBtgFBVV95cUxNYUJFLWxyb2cwZDdpTjJOQjJtZTV1YkJoMExLZ2ZqNmdINWg0VE02WUtTV2ZBaGVzYWhBR0p1aVNjSUNZMUNBZ01sWG1mb3lrTklQbGJmMVVRSGdTT1l3c3NucktlNXpUdjY0OVZNTGR2cFZ3bUxEU1JwakdZcV9WUFNCeXlTbzAxa0tUYWVGWEt0RkRiU01uemIxOUZIZzNZTWM4OF83V1RFR0otRU1jWlhqVGFuZw?oc=5",
+  "source": "AJNN.net",
+  "source_url": "https://www.ajnn.net",
+  "published_at": "2026-12-07T08:38:44.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-07T11:00:51.675Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.02",
+      "nama": "Kabupaten Aceh Tenggara",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.13",
+      "nama": "Kabupaten Gayo Lues",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
