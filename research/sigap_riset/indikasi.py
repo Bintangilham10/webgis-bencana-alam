@@ -15,6 +15,11 @@ per hari prakiraan:
 dengan cara yang sama seperti aplikasi (recorder/src/lib/outlook.js): level kab/kota
 adalah level tertinggi dari titik pantau longsornya. Tidak ada data kejadian yang
 dibaca di sini.
+
+Dengan `bahaya=BANJIR` hitungan yang sama dilakukan di titik pantau banjir dengan kelas
+bahaya banjirnya (PROTOKOL_BANJIR.md bagian 4): `level_v02` menjadi aturan banjir yang
+berjalan di aplikasi (kategori hujan hari itu x kelas bahaya, tanpa akumulasi 3 hari)
+dan `level_v1` calon penggantinya (tingkat pemicu x kelas bahaya).
 """
 
 from __future__ import annotations
@@ -22,7 +27,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -34,6 +39,8 @@ from .pemicu import V1_AMBANG, V1_KOEFISIEN, level_v1, level_v02
 
 TITIK = ROOT.parent / 'recorder' / 'data' / 'titik-pantau.json'
 ATURAN_V02, ATURAN_V1 = 'v0.2', 'v1.0'
+# Jenis bahaya yang levelnya dihitung dari hujan dan kelas bahaya di titik pantau.
+LONGSOR, BANJIR = 'longsor', 'banjir'
 KOLOM_SKOR = ('skor_pemicu', 'hujan_1hari', 'level_v1', 'level_v02', 'level_arsip')
 
 
@@ -81,6 +88,7 @@ class Siklus:
     tanggal: tuple[date, ...]          # tanggal prakiraan (WIB); yang pertama = tanggal inisialisasi
     level_arsip: dict                  # kode -> level longsor per tanggal prakiraan (None = tanpa data)
     hujan: dict                        # kunci titik -> hujan [lalu..., prakiraan...] (mm, nan = kosong)
+    level_arsip_banjir: dict = field(default_factory=dict)   # kode -> level banjir per tanggal prakiraan
 
     @property
     def jam(self) -> int:
@@ -118,6 +126,7 @@ def baca_siklus(ringkasan: Path) -> Siklus:
         tanggal=tanggal,
         level_arsip={entry['kode']: tuple(entry['longsor']) for entry in meta['wilayah']},
         hujan=hujan,
+        level_arsip_banjir={entry['kode']: tuple(entry['banjir']) for entry in meta['wilayah'] if 'banjir' in entry},
     )
 
 
@@ -141,15 +150,18 @@ def _terhitung(values) -> float:
 KOLOM_HITUNG = ('skor_pemicu', 'hujan_1hari', 'level_v1', 'level_v02')
 
 
-def _nilai_titik(rain: np.ndarray, i: int, kelas: int, pemicu: Pemicu) -> dict | None:
+def _nilai_titik(rain: np.ndarray, i: int, kelas: int, pemicu: Pemicu, bahaya: str = LONGSOR) -> dict | None:
     """Skor dan level satu titik pantau pada kolom hujan ke-i; None bila hujan hari itu
     kosong. Urutan penjumlahan mengikuti aplikasi (recorder/src/lib/warning-rules.js),
-    supaya pembulatan di dekat ambang sama."""
+    supaya pembulatan di dekat ambang sama. Untuk banjir, `level_v02` adalah aturan yang
+    berjalan di aplikasi (kategori hujan hari itu x kelas bahaya banjir, tanpa akumulasi
+    3 hari), dan `level_v1` adalah calon penggantinya (tingkat pemicu x kelas bahaya banjir)."""
     if not math.isfinite(rain[i]):
         return None
     p0 = float(rain[i])
     p12 = _terhitung(rain[max(0, i - 2) : i][::-1])     # hari sebelumnya, lalu dua hari sebelumnya
-    r3 = _terhitung(rain[max(0, i - 2) : i + 1])        # akumulasi 3 hari aturan v0.2
+    # Akumulasi 3 hari hanya dipakai aturan longsor v0.2.
+    r3 = _terhitung(rain[max(0, i - 2) : i + 1]) if bahaya == LONGSOR else 0.0
     score = pemicu.skor(p0, p12)
     return {
         'skor_pemicu': score,
@@ -159,21 +171,27 @@ def _nilai_titik(rain: np.ndarray, i: int, kelas: int, pemicu: Pemicu) -> dict |
     }
 
 
-def _nilai_kab(points: list[dict], berzona: bool, hujan: dict, i: int, pemicu: Pemicu) -> dict:
+def _nilai_kab(points: list[dict], berzona: bool, hujan: dict, i: int, pemicu: Pemicu, bahaya: str = LONGSOR) -> dict:
     """Nilai tertinggi dari titik-titik satu kab/kota pada kolom hujan ke-i; nan bila
     tidak ada titiknya yang berhujan hari itu."""
     best = dict.fromkeys(KOLOM_HITUNG, np.nan)
     for point in points:
         rain = hujan.get(point['kunci'])
-        values = None if rain is None else _nilai_titik(rain, i, int(point['kelas']) if berzona else 0, pemicu)
+        values = None if rain is None else _nilai_titik(rain, i, int(point['kelas']) if berzona else 0, pemicu, bahaya)
         for name, value in (values or {}).items():
             if not best[name] >= value:      # juga benar selama best[name] masih nan
                 best[name] = value
     return best
 
 
-def hitung_siklus(siklus: Siklus, by_code: dict[str, list[dict]], pemicu: Pemicu = PEMICU_V1) -> pd.DataFrame:
-    """Satu baris per kab/kota per tanggal prakiraan.
+def _level_terarsip(archived: tuple | None, k: int) -> float:
+    """Level terarsip hari prakiraan ke-k; nan bila kab/kota itu tidak ada di arsip atau levelnya `null`."""
+    return np.nan if archived is None or archived[k] is None else float(archived[k])
+
+
+def hitung_siklus(siklus: Siklus, by_code: dict[str, list[dict]], pemicu: Pemicu = PEMICU_V1, bahaya: str = LONGSOR) -> pd.DataFrame:
+    """Satu baris per kab/kota per tanggal prakiraan, untuk satu jenis bahaya (bawaan: longsor;
+    untuk banjir yang dipakai titik pantau di zona bahaya banjir dan level banjir terarsip).
 
     Kolom: kode, tanggal, k (urutan tanggal prakiraan, mulai 0), zona (punya titik pantau
     longsor), skor_pemicu, hujan_1hari, level_v1, level_v02, level_arsip. Level kosong
@@ -181,25 +199,26 @@ def hitung_siklus(siklus: Siklus, by_code: dict[str, list[dict]], pemicu: Pemicu
     titik pantau longsor selalu berlevel 0 di aplikasi; skor_pemicu dan hujan_1hari-nya
     dihitung dari titik pantau lain (acuan dan banjir) supaya tetap punya skor."""
     n_past = len(siklus.lalu)
+    arsip = siklus.level_arsip if bahaya == LONGSOR else siklus.level_arsip_banjir
     rows = []
     for kode, points in by_code.items():
-        zone = [p for p in points if p['hazard'] == 'longsor']
-        ada_hujan = any(p['kunci'] in siklus.hujan for p in points)
-        archived = siklus.level_arsip.get(kode)
+        zone = [p for p in points if p['hazard'] == bahaya]
+        # Tanpa zona bahaya itu: Normal selama ada titiknya yang berhujan.
+        tanpa_zona = 0.0 if any(p['kunci'] in siklus.hujan for p in points) else np.nan
+        archived = arsip.get(kode)
         for k, day in enumerate(siklus.tanggal):
-            best = _nilai_kab(zone or points, bool(zone), siklus.hujan, n_past + k, pemicu)
+            best = _nilai_kab(zone or points, bool(zone), siklus.hujan, n_past + k, pemicu, bahaya)
             if not zone:
-                # Tanpa zona longsor: Normal selama ada titiknya yang berhujan.
-                best['level_v1'] = best['level_v02'] = 0.0 if ada_hujan else np.nan
-            level_arsip = np.nan if archived is None or archived[k] is None else float(archived[k])
-            rows.append({'kode': kode, 'tanggal': day, 'k': k, 'zona': bool(zone), **best, 'level_arsip': level_arsip})
+                best['level_v1'] = best['level_v02'] = tanpa_zona
+            rows.append({'kode': kode, 'tanggal': day, 'k': k, 'zona': bool(zone), **best, 'level_arsip': _level_terarsip(archived, k)})
     return pd.DataFrame(rows)
 
 
-def beda_dari_arsip(siklus: Siklus, table: pd.DataFrame) -> pd.DataFrame:
+def beda_dari_arsip(siklus: Siklus, table: pd.DataFrame, bahaya: str = LONGSOR) -> pd.DataFrame:
     """Baris yang level hitung-ulangnya (menurut versi aturan siklus itu) tidak sama dengan
-    level yang diarsipkan. Kosong = hitung ulang ini persis seperti aplikasi."""
-    column = {ATURAN_V02: 'level_v02', ATURAN_V1: 'level_v1'}.get(siklus.aturan)
+    level yang diarsipkan. Kosong = hitung ulang ini persis seperti aplikasi. Aturan banjir
+    sama di v0.2 dan v1.0, jadi untuk banjir yang dicocokkan selalu `level_v02`."""
+    column = ({ATURAN_V02: 'level_v02', ATURAN_V1: 'level_v1'} if bahaya == LONGSOR else {ATURAN_V02: 'level_v02', ATURAN_V1: 'level_v02'}).get(siklus.aturan)
     if column is None:
         raise ValueError(f'Versi aturan tidak dikenal di siklus {siklus.init:%Y-%m-%d %HZ}: {siklus.aturan!r}')
     ours, theirs = table[column], table['level_arsip']

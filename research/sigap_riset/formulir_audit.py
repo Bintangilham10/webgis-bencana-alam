@@ -16,6 +16,11 @@ import json
 KOLOM_LEMBAR = ['no', 'id', 'nama', 'awal', 'judul', 'tautan']
 KOLOM_ISIAN = ['longsor_baru', 'tanggal_longsor', 'kab_kota_benar', 'catatan']
 
+
+def kolom_isian(bahaya: str = 'longsor') -> list[str]:
+    """Kolom isian lembar audit untuk satu jenis bahaya ('longsor' atau 'banjir')."""
+    return [f'{bahaya}_baru', f'tanggal_{bahaya}', 'kab_kota_benar', 'catatan']
+
 GAYA = """
 body{font-family:system-ui,sans-serif;margin:0;color:#191919;background:#fff;line-height:1.45}
 header{position:sticky;top:0;background:#fff;border-bottom:1px solid #d0d0d0;padding:10px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
@@ -91,7 +96,7 @@ if (typeof document !== 'undefined') {
   let isi = {};
   try { isi = JSON.parse(localStorage.getItem(KUNCI) || '{}'); } catch (galat) { isi = {}; }
   const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify(isi)); } catch (galat) { /* mode privat: isian hanya ada selama halaman terbuka */ } };
-  const dinilai = (id) => ['ya', 'tidak'].includes((isi[id] || {}).longsor_baru);
+  const dinilai = (id) => ['ya', 'tidak'].includes((isi[id] || {})[ISIAN[0]]);
   const episode = () => [...document.querySelectorAll('.ep')];
 
   function segarkan() {
@@ -177,10 +182,11 @@ def _json(value) -> str:
     return json.dumps(value, ensure_ascii=False).replace('<', '\\u003c')
 
 
-def skrip(rows: list[dict], nama_berkas: str) -> str:
+def skrip(rows: list[dict], nama_berkas: str, bahaya: str = 'longsor') -> str:
     """Skrip halaman dengan data lembar di dalamnya."""
     data = [{k: row[k] for k in KOLOM_LEMBAR} for row in rows]
-    return (SKRIP.replace('__KOLOM__', _json(KOLOM_LEMBAR + KOLOM_ISIAN)).replace('__ISIAN__', _json(KOLOM_ISIAN))
+    isian = kolom_isian(bahaya)
+    return (SKRIP.replace('__KOLOM__', _json(KOLOM_LEMBAR + isian)).replace('__ISIAN__', _json(isian))
             .replace('__BARIS__', _json(data)).replace('__NAMA_BERKAS__', _json(nama_berkas)))
 
 
@@ -189,7 +195,7 @@ def _pilihan(no: int, kolom: str, teks: str) -> str:
     return f'<fieldset><legend>{teks}</legend>{radios}</fieldset>'
 
 
-def _episode(row: dict) -> str:
+def _episode(row: dict, bahaya: str = 'longsor') -> str:
     news = ''.join(
         f'<li><a href="{html.escape(link, quote=True)}" target="_blank" rel="noopener">{html.escape(title)}</a> <span class="sumber">{html.escape(source)}</span></li>'
         for title, source, link in row['berita']
@@ -198,22 +204,22 @@ def _episode(row: dict) -> str:
     return (
         f'<section class="ep" data-id="{html.escape(row["id"], quote=True)}"><div>'
         f'<h2>{no}. {html.escape(row["nama"])} · berita pertama {row["awal"]}</h2><ul>{news}</ul></div><div>'
-        + _pilihan(no, 'longsor_baru', 'Longsor yang baru terjadi?')
-        + f'<fieldset><legend>Tanggal longsor menurut berita</legend><input type="date" name="tanggal-{no}" data-kolom="tanggal_longsor" aria-label="Tanggal longsor"> '
+        + _pilihan(no, f'{bahaya}_baru', f'{bahaya.capitalize()} yang baru terjadi?')
+        + f'<fieldset><legend>Tanggal {bahaya} menurut berita</legend><input type="date" name="tanggal-{no}" data-kolom="tanggal_{bahaya}" aria-label="Tanggal {bahaya}"> '
         f'<button type="button" class="kecil" data-tanggal="{row["awal"]}">hari berita</button> '
         f'<button type="button" class="kecil" data-tanggal="{row["sebelumnya"]}">sehari sebelumnya</button></fieldset>'
-        + _pilihan(no, 'kab_kota_benar', 'Longsornya memang di kab/kota itu?')
+        + _pilihan(no, 'kab_kota_benar', f'{bahaya.capitalize()}nya memang di kab/kota itu?')
         + f'<fieldset><legend>Catatan</legend><input type="text" name="catatan-{no}" data-kolom="catatan" aria-label="Catatan"></fieldset>'
         '<button type="button" class="kecil" data-hapus>kosongkan</button></div></section>'
     )
 
 
-def halaman(judul: str, nama_berkas: str, rows: list[dict]) -> str:
+def halaman(judul: str, nama_berkas: str, rows: list[dict], bahaya: str = 'longsor') -> str:
     """Halaman audit. `rows`: baris lembar (kolom KOLOM_LEMBAR) ditambah `berita`
     (daftar (judul, sumber, tautan) hari pertama) dan `sebelumnya` (sehari sebelum `awal`)."""
     petunjuk = (
-        f'{len(rows)} episode dalam urutan acak. Buka beritanya, lalu isi tiga hal: apakah ini longsor yang baru terjadi (bukan imbauan, berita lanjutan, atau kejadian lain), '
-        'tanggal longsornya menurut isi berita (kosongkan bila tidak disebut), dan apakah longsornya memang di kab/kota itu. Isian tersimpan sendiri di peramban ini. '
+        f'{len(rows)} episode dalam urutan acak. Buka beritanya, lalu isi tiga hal: apakah ini {bahaya} yang baru terjadi (bukan imbauan, berita lanjutan, atau kejadian lain), '
+        f'tanggal {bahaya}nya menurut isi berita (kosongkan bila tidak disebut), dan apakah {bahaya}nya memang di kab/kota itu. Isian tersimpan sendiri di peramban ini. '
         f'Setelah selesai, atau kapan pun ingin menyimpan, tekan tombol unduh dan taruh berkasnya menggantikan <code>research/results/{html.escape(nama_berkas)}</code>.'
     )
     return (
@@ -223,6 +229,6 @@ def halaman(judul: str, nama_berkas: str, rows: list[dict]) -> str:
         f'<button type="button" id="unduh">Unduh {html.escape(nama_berkas)}</button>'
         '<label class="berkas">Lanjutkan dari CSV<input type="file" id="muat" accept=".csv,text/csv"></label></header>'
         f'<main><p class="petunjuk">{petunjuk}</p>'
-        + ''.join(_episode(row) for row in rows)
-        + f'</main><script>{skrip(rows, nama_berkas)}</script></body></html>\n'
+        + ''.join(_episode(row, bahaya) for row in rows)
+        + f'</main><script>{skrip(rows, nama_berkas, bahaya)}</script></body></html>\n'
     )
