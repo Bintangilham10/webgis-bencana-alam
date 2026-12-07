@@ -1,0 +1,14 @@
+{
+ "ambang_mm": 37.5,
+ "skor": "hujan_maks",
+ "terbitan": "00Z+1",
+ "kejadian_mm": 50.0,
+ "bagian": "A",
+ "selang_hari": [
+  35.0,
+  42.4
+ ],
+ "n_kejadian": 46,
+ "n_hari_stasiun": 1175,
+ "arsip": "5b0aef1066327b3b3f10d2aa533683b75d41df9d"
+}
