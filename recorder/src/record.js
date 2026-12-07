@@ -6,6 +6,7 @@ import { http as liveHttp } from './lib/http.js';
 import { datePath } from './lib/paths.js';
 import { createArchive } from './lib/store.js';
 import { createGazetteer, loadWilayah } from './lib/wilayah.js';
+import { recordBeritaBanjir } from './sources/berita-banjir.js';
 import { recordBeritaLongsor } from './sources/berita-longsor.js';
 import { recordBmkgCap } from './sources/bmkg-cap.js';
 import { recordBmkgCews } from './sources/bmkg-cews.js';
@@ -30,6 +31,7 @@ export const SOURCES = {
   'open-meteo-ens': recordOpenMeteoEns,
   'bnpb-mingguan': recordBnpbMingguan,
   'berita-longsor': recordBeritaLongsor,
+  'berita-banjir': recordBeritaBanjir,
   // Laporan stasiun cuaca BMKG lewat gerbang NOAA: berkasnya hanya bertahan ±25 jam.
   synop: recordSynop,
   // Paling akhir: saat ada siklus model baru, run ini butuh ±8 menit (±3.200 titik hujan).

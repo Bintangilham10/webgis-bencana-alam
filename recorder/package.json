@@ -2,13 +2,14 @@
   "name": "sigap-recorder",
   "version": "0.1.0",
   "private": true,
-  "description": "Perekam arsip data bencana terbuka (BMKG CAP, gempa & CEWS, MAGMA, PVMBG gerakan tanah, ensemble hujan, BNPB, berita, PetaBencana, laporan stasiun cuaca SYNOP) untuk riset SIGAP Bencana",
+  "description": "Perekam arsip data bencana terbuka (BMKG CAP, gempa & CEWS, MAGMA, PVMBG gerakan tanah, ensemble hujan, BNPB, berita longsor dan banjir, PetaBencana, laporan stasiun cuaca SYNOP) untuk riset SIGAP Bencana",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "record": "node src/record.js",
+    "berita:mundur": "node scripts/berita-mundur.js",
     "test": "node --test \"test/*.test.js\""
   },
   "dependencies": {
