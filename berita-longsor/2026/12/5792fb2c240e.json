@@ -1,0 +1,23 @@
+{
+  "guid": "CBMimAFBVV95cUxPWmlLQ2YzVENodUl0akR2ejctQ1ZYSWJyaHpjMmpDeFR4N1diTFNwYmN5aXpHa2JyQVFNcnFDWEhHOEJNQ195eGJYX1A2d24tYVV3Q1g1UjI0LVZjUUF0OHBIUjRCTXBhMTBXY3l5eU1DUUh0eFIxMzRTZ014Wi1xNHhoVldrblQ4bWdPODFTaW11cVlWSUEtTw",
+  "title": "Banjir dan Longsor Terjang Aceh Tengah, Sejumlah Ruas Jalan Tertimbun - Waspada Aceh",
+  "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWmlLQ2YzVENodUl0akR2ejctQ1ZYSWJyaHpjMmpDeFR4N1diTFNwYmN5aXpHa2JyQVFNcnFDWEhHOEJNQ195eGJYX1A2d24tYVV3Q1g1UjI0LVZjUUF0OHBIUjRCTXBhMTBXY3l5eU1DUUh0eFIxMzRTZ014Wi1xNHhoVldrblQ4bWdPODFTaW11cVlWSUEtTw?oc=5",
+  "source": "Waspada Aceh",
+  "source_url": "https://waspadaaceh.com",
+  "published_at": "2026-12-06T22:37:11.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-07T01:30:47.935Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "guid": "CBMidkFVX3lxTFBsRUxvTUVSTDV4SGJ4cXVFeE5aSm0yT0FPeGdYNW94a25fMms2WU1QX0lvRllNMGNlN0xqU183ZEpCNFNUWk90c1dPTFFIVDBTMFdsbnkwQlhxVW12QkFjdThWY2RUWm1VZVYwREZWNExIZmRGYUE",
+  "title": "Hujan Petir Ancam Palembang dan Semarang, Longsor Tewaskan Lima Anak di Ekuador - Peradaban.id",
+  "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBsRUxvTUVSTDV4SGJ4cXVFeE5aSm0yT0FPeGdYNW94a25fMms2WU1QX0lvRllNMGNlN0xqU183ZEpCNFNUWk90c1dPTFFIVDBTMFdsbnkwQlhxVW12QkFjdThWY2RUWm1VZVYwREZWNExIZmRGYUE?oc=5",
+  "source": "Peradaban.id",
+  "source_url": "https://peradaban.id",
+  "published_at": "2026-12-07T00:23:17.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-07T01:30:47.935Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "16.71",
+      "nama": "Kota Palembang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
