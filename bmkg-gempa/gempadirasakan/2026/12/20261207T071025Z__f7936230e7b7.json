@@ -1,0 +1,17 @@
+{
+  "feed": "gempadirasakan",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json",
+  "first_seen_at": "2026-12-07T07:30:42.387Z",
+  "data": {
+    "Tanggal": "07 Des 2026",
+    "Jam": "14:10:25 WIB",
+    "DateTime": "2026-12-07T07:10:25+00:00",
+    "Coordinates": "-0.16,123.12",
+    "Lintang": "0.16 LS",
+    "Bujur": "123.12 BT",
+    "Magnitude": "4.7",
+    "Kedalaman": "95 km",
+    "Wilayah": "Pusat gempa berada di 77 km Selatan Bone Bolango",
+    "Dirasakan": "II Kota Gorontalo, II Bone Bolango"
+  }
+}
