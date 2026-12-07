@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.07.19.32.006</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-08T02:33:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-08T02:43:00+07:00</effective>
+    <expires>2026-12-08T05:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 08 December 2026, 02:43 WIB di sebagian wilayah Jawa Barat, khususnya di JUNTINYUAT, KAPETAKAN, KRANGKENG, PASEKAN.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 08 December 2026, 05:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJB/2026/12/08/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Barat</areaDesc>
+      <polygon>-6.616,108.550 -6.617,108.531 -6.610,108.531 -6.619,108.502 -6.619,108.488 -6.615,108.473 -6.593,108.483 -6.584,108.463 -6.571,108.484 -6.559,108.486 -6.534,108.504 -6.518,108.526 -6.516,108.538 -6.537,108.546 -6.586,108.543 -6.616,108.550</polygon>
+      <polygon>-6.516,108.538 -6.518,108.526 -6.534,108.504 -6.559,108.486 -6.558,108.476 -6.569,108.468 -6.571,108.449 -6.537,108.449 -6.526,108.443 -6.520,108.430 -6.497,108.463 -6.491,108.474 -6.486,108.473 -6.482,108.485 -6.461,108.491 -6.487,108.539 -6.498,108.536 -6.516,108.538</polygon>
+      <polygon>-6.450,108.474 -6.452,108.466 -6.445,108.448 -6.460,108.426 -6.466,108.408 -6.472,108.409 -6.471,108.414 -6.472,108.411 -6.473,108.378 -6.474,108.372 -6.462,108.372 -6.464,108.374 -6.462,108.379 -6.451,108.380 -6.442,108.376 -6.430,108.381 -6.399,108.385 -6.398,108.400 -6.387,108.410 -6.431,108.449 -6.450,108.474</polygon>
+      <polygon>-6.295,108.375 -6.289,108.364 -6.289,108.354 -6.301,108.352 -6.306,108.333 -6.314,108.325 -6.302,108.311 -6.299,108.271 -6.276,108.248 -6.267,108.246 -6.263,108.237 -6.252,108.234 -6.244,108.237 -6.242,108.240 -6.239,108.238 -6.248,108.262 -6.249,108.278 -6.246,108.288 -6.249,108.300 -6.260,108.321 -6.275,108.337 -6.259,108.341 -6.246,108.341 -6.246,108.360 -6.295,108.375</polygon>
+    </area>
+  </info>
+</alert>
