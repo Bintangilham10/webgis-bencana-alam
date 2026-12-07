@@ -1,6 +1,6 @@
 import { containsPoint } from '../lib/geo.js';
 import { HttpError } from '../lib/http.js';
-import { nextMonth, pad2, wibDate } from '../lib/time.js';
+import { hoursSince, nextMonth, pad2, wibDate } from '../lib/time.js';
 
 // Prakiraan Wilayah Potensi Terjadi Gerakan Tanah bulanan PVMBG (Portal MBG).
 // Layer WMS `pmbgi:prakiraan_{tahun}_{bulan}` = poligon zona kerentanan (ZKGT)
@@ -13,6 +13,11 @@ export const REFERENCE_POINT = { lat: -7.275, lon: 109.67 };
 const POINTS_PER_RUN = 100;
 const PAUSE_MS = 1_000;
 const HALF_BOX_DEG = 0.01;
+// Bulan yang belum terbit baru ditanyakan lagi sesudah sekian jam, bukan tiap run.
+export const CHECK_UNPUBLISHED_HOURS = 6;
+// Prakiraan terbit menjelang atau pada awal bulannya. Bila bulan berjalan belum juga
+// bisa diambil sesudah tanggal ini (WIB), itu dicatat sebagai galat.
+export const LATE_AFTER_DAY = 5;
 
 // Versi pembaca GetFeatureInfo yang dicatat di arsip. Versi 1 selalu memakai
 // poligon pertama; versi 2 (1 Okt 2026) memakai poligon yang memuat titik. Bulan
@@ -65,18 +70,24 @@ export function parseFeatureInfo(json, point) {
   };
 }
 
-// 404 "Layer not found" = prakiraan bulan itu belum terbit.
-async function isPublished(http, layer) {
+// 404 "Layer not found" = prakiraan bulan itu belum terbit. Sejak akhir November 2026
+// gerbang di depan GeoServer PVMBG menjawab 403 "Request Rejected" untuk layer yang
+// belum ada dan menganggap permintaan itu mencurigakan (dicek 7 Des 2026: layer
+// 2027_1 dan 2031_5 ditolak 403, layer 2026_12 tidak). Karena itu 403 untuk bulan
+// berjalan atau bulan depan (`upcoming`) juga dibaca "belum terbit". Untuk bulan lama,
+// yang layernya pasti ada, 403 tetap galat.
+async function isPublished(http, layer, upcoming) {
   try {
     await http.fetchJson(featureInfoUrl(layer, REFERENCE_POINT));
     return true;
   } catch (err) {
-    if (err instanceof HttpError && err.status === 404) return false;
+    if (err instanceof HttpError && (err.status === 404 || (upcoming && err.status === 403))) return false;
     throw err;
   }
 }
 
 const monthKey = ({ year, month }) => `${year}-${pad2(month)}`;
+const monthIndex = ({ year, month }) => year * 12 + month;
 const monthFile = ({ year, month }) => `pvmbg-prakiraan/${year}/${pad2(month)}.jsonl`;
 
 // Kode yang sudah direkam dengan pembaca versi sekarang.
@@ -93,12 +104,45 @@ const parseMonthKey = (key) => {
   return { year, month };
 };
 
+// true bila layer bulan itu sudah terbit dan boleh direkam di run ini. Bila belum
+// terbit, waktunya dicatat di status.unpublished supaya baru ditanyakan lagi sesudah
+// CHECK_UNPUBLISHED_HOURS; gerbang PVMBG menganggap permintaan untuk layer yang belum
+// ada mencurigakan, jadi tidak ditanyakan tiap run.
+async function readyToRecord({ http, status, target, current, day, now, errors }) {
+  const key = monthKey(target);
+  // Bulan berjalan yang belum juga bisa diambil sesudah LATE_AFTER_DAY tetap tercatat
+  // sebagai galat di tiap run, juga di run yang tidak bertanya ke server.
+  const noteLate = () => {
+    if (key === monthKey(current) && day > LATE_AFTER_DAY) {
+      errors.push(`${key}: prakiraan bulan berjalan belum terbit atau ditolak sampai tanggal ${day}`);
+    }
+  };
+  if (hoursSince(status.unpublished[key], now) < CHECK_UNPUBLISHED_HOURS) {
+    noteLate();
+    return false;
+  }
+  try {
+    if (await isPublished(http, layerName(target), monthIndex(target) >= monthIndex(current))) {
+      delete status.unpublished[key];
+      return true;
+    }
+  } catch (err) {
+    errors.push(`${key}: ${err.message}`);
+    return false;
+  }
+  status.unpublished[key] = now;
+  noteLate();
+  return false;
+}
+
 export async function recordPvmbgPrakiraan({ archive, http, now, data = {}, pause = async () => {} }) {
   const points = data.wilayah ?? [];
   if (!points.length) return { items: 0, new: 0, skipped: 'daftar titik kosong' };
 
   const status = (await archive.readJson('pvmbg-prakiraan/status.json')) ?? { months: {} };
-  const [year, month] = wibDate(now).split('-').map(Number);
+  // unpublished: bulan → kapan terakhir kali layernya ternyata belum terbit.
+  status.unpublished ??= {};
+  const [year, month, day] = wibDate(now).split('-').map(Number);
   const current = { year, month };
   let budget = POINTS_PER_RUN;
   let items = 0;
@@ -114,13 +158,8 @@ export async function recordPvmbgPrakiraan({ archive, http, now, data = {}, paus
   for (const target of targets) {
     const key = monthKey(target);
     if (isComplete(status.months[key]) || budget === 0) continue;
+    if (!(await readyToRecord({ http, status, target, current, day, now, errors }))) continue;
     const layer = layerName(target);
-    try {
-      if (!(await isPublished(http, layer))) continue;
-    } catch (err) {
-      errors.push(`${key}: ${err.message}`);
-      continue;
-    }
 
     const done = await doneCodes(archive, target);
     for (const point of points) {
