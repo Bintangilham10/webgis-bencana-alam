@@ -1,0 +1,40 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-08T03:45:33.734Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        96.6553851965,
+        4.5750196924
+      ]
+    },
+    "properties": {
+      "pkey": "400173",
+      "created_at": "2026-12-08T03:44:53.399Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "d6d6e257-9ed3-41dd-9e74-ba6b0eb0f220",
+      "image_url": "https://images.petabencana.id/d6d6e257-9ed3-41dd-9e74-ba6b0eb0f220.jpg",
+      "disaster_type": "earthquake",
+      "is_training": false,
+      "report_data": {
+        "report_type": "road",
+        "accessabilityFailure": 0,
+        "condition": 0
+      },
+      "tags": {
+        "city": "ACEH TENGAH",
+        "district_id": null,
+        "region_code": "1104",
+        "local_area_id": null,
+        "instance_region_code": "ID-AC"
+      },
+      "title": null,
+      "text": "Retakan badan jalan terpantau muncul di kawasan Skep Blang Kekumur, Kecamatan Celala, Kabupaten Aceh Tengah, Aceh, pada Selasa pagi (8/12/",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
