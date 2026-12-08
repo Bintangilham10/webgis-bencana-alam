@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-08T23:45:36.909Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        96.7441079817,
+        4.6183990032
+      ]
+    },
+    "properties": {
+      "pkey": "400191",
+      "created_at": "2026-12-08T23:45:33.182Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "6ca07bb8-10a0-4be7-bb67-cd9dd0887194",
+      "image_url": "https://images.petabencana.id/6ca07bb8-10a0-4be7-bb67-cd9dd0887194.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 100
+      },
+      "tags": {
+        "city": "ACEH TENGAH",
+        "district_id": null,
+        "region_code": "1104",
+        "local_area_id": null,
+        "instance_region_code": "ID-AC"
+      },
+      "title": null,
+      "text": "Banjir bandang dan tanah longsor melanda Kampung Burni Bius, Kecamatan Silih Nara, Kabupaten Aceh Tengah, pada Selasa malam (8/12/2026)",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
