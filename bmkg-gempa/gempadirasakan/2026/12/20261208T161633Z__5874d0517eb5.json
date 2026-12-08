@@ -1,0 +1,17 @@
+{
+  "feed": "gempadirasakan",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json",
+  "first_seen_at": "2026-12-08T16:45:47.555Z",
+  "data": {
+    "Tanggal": "08 Des 2026",
+    "Jam": "23:16:33 WIB",
+    "DateTime": "2026-12-08T16:16:33+00:00",
+    "Coordinates": "-4.10,122.67",
+    "Lintang": "4.10 LS",
+    "Bujur": "122.67 BT",
+    "Magnitude": "2.6",
+    "Kedalaman": "5 km",
+    "Wilayah": "Pusat gempa berada di laut 23 km Tenggara Kendari",
+    "Dirasakan": "II-III Moramo"
+  }
+}
