@@ -1,0 +1,26 @@
+{
+  "guid": "CBMixgFBVV95cUxONHROYXg3RllGSlNQbENfanRmdjZvVl83cm1Pb0N4d2FIbWNWZThKU2UwZ0NqSFBYUk1nb1FjcG54elVvRGZhVFZLN1ZmMXpFNC1LMUVVTURNS2dNNi1OYlZaZHF0akUxSzFKQ0gzdU8tUlNlbDFsMVExUnByZnlhNXJCTDlZUEZpSVUyZzJtQ1RXZHVYbFdubEdQaFNTLWNfWDdvTXRRQW5rT2dER2RMc2pYTWRvRUJ0Z2RFSXVWQXM2eEhvUUHSAcsBQVVfeXFMUEM3UUxXZmpEWlBEajV5cGtvWVg5V3J3bmZ2ZWhTMGlRRUV0QzFBSmZNaGREMFFnWDdTNzJybm1oM3o5TFlaQ3NkRTJFbHNZQXdWQUlZVWZHdmJneHZsZHJ1TGNNbVBVQmxxVXJUSHhBbmw2RGU0OTA4OXNVMzRSOS00WlNIeFZoX1YtWXhCVWZ4MXpLd2xlU1hkSjZqTmtpLWozeUNYRGVUb014ZTh4RURRb2g5aU0yQWQydkl1Wk1XcmoxMU5PbTliSXM",
+  "title": "Kali Cibunar Meluap, Banjir Rendam Perumahan Bumi Parung Panjang Bogor - Radar Bogor",
+  "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxONHROYXg3RllGSlNQbENfanRmdjZvVl83cm1Pb0N4d2FIbWNWZThKU2UwZ0NqSFBYUk1nb1FjcG54elVvRGZhVFZLN1ZmMXpFNC1LMUVVTURNS2dNNi1OYlZaZHF0akUxSzFKQ0gzdU8tUlNlbDFsMVExUnByZnlhNXJCTDlZUEZpSVUyZzJtQ1RXZHVYbFdubEdQaFNTLWNfWDdvTXRRQW5rT2dER2RMc2pYTWRvRUJ0Z2RFSXVWQXM2eEhvUUHSAcsBQVVfeXFMUEM3UUxXZmpEWlBEajV5cGtvWVg5V3J3bmZ2ZWhTMGlRRUV0QzFBSmZNaGREMFFnWDdTNzJybm1oM3o5TFlaQ3NkRTJFbHNZQXdWQUlZVWZHdmJneHZsZHJ1TGNNbVBVQmxxVXJUSHhBbmw2RGU0OTA4OXNVMzRSOS00WlNIeFZoX1YtWXhCVWZ4MXpLd2xlU1hkSjZqTmtpLWozeUNYRGVUb014ZTh4RURRb2g5aU0yQWQydkl1Wk1XcmoxMU5PbTliSXM?oc=5",
+  "source": "Radar Bogor",
+  "source_url": "https://radarbogor.jawapos.com",
+  "published_at": "2026-12-08T05:42:10.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-08T06:15:33.359Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

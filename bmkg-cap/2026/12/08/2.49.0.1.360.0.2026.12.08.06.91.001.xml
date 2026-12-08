@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.08.04.91.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-08T13:28:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-08T13:45:00+09:00</effective>
+    <expires>2026-12-08T15:45:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Papua</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 08 December 2026, 13:45 WIT di sebagian wilayah Papua, khususnya di TELUK AMPIMOI, YAWAKUKAT.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 08 December 2026, 15:45 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CPU/2026/12/08/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Papua</areaDesc>
+      <polygon>-1.798,136.597 -1.802,136.600 -1.843,136.602 -1.864,136.600 -1.864,136.574 -1.868,136.539 -1.866,136.530 -1.857,136.516 -1.849,136.510 -1.849,136.506 -1.858,136.503 -1.892,136.540 -1.890,136.547 -1.896,136.547 -1.899,136.537 -1.893,136.527 -1.895,136.516 -1.881,136.497 -1.885,136.470 -1.845,136.460 -1.835,136.463 -1.829,136.461 -1.822,136.451 -1.815,136.452 -1.794,136.444 -1.798,136.597</polygon>
+      <polygon>-1.787,136.300 -1.787,136.303 -1.788,136.323 -1.788,136.324 -1.843,136.328 -1.853,136.318 -1.847,136.310 -1.852,136.303 -1.866,136.309 -1.883,136.285 -1.884,136.275 -1.786,136.273 -1.787,136.300</polygon>
+    </area>
+  </info>
+</alert>

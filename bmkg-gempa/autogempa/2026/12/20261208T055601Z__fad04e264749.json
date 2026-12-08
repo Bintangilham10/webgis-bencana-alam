@@ -1,0 +1,19 @@
+{
+  "feed": "autogempa",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+  "first_seen_at": "2026-12-08T06:15:33.359Z",
+  "data": {
+    "Tanggal": "08 Des 2026",
+    "Jam": "12:56:01 WIB",
+    "DateTime": "2026-12-08T05:56:01+00:00",
+    "Coordinates": "-7.62,128.15",
+    "Lintang": "7.62 LS",
+    "Bujur": "128.15 BT",
+    "Magnitude": "5.4",
+    "Kedalaman": "150 km",
+    "Wilayah": "71 km TimurLaut MALUKUBRTDAYA",
+    "Potensi": "Tidak berpotensi tsunami",
+    "Dirasakan": "-",
+    "Shakemap": "20261208125837.mmi.jpg"
+  }
+}

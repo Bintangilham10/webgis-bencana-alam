@@ -1,0 +1,23 @@
+{
+  "guid": "CBMikwFBVV95cUxOVU5WUzJyd3RMay1hR3JoRDVDa0VnckdreGowQmFCNU93cHVhM29IcmlTNkFIeXJMNi1NSVlEUVRuclp4b1R4VEMxZm4zRDZWMlZHa1lQMzU3cmFUV19GZGF4TkpvR2VpcEVJbjBLaVVmT0dKX2tlZXZGNDVMTkt6VVoxX2ZVX2JxM0c3bktmVjFHaEk",
+  "title": "BNPB: Banjir Terjang Bener Meriah Aceh, Ribuan Warga Terdampak - Javasatu.com",
+  "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOVU5WUzJyd3RMay1hR3JoRDVDa0VnckdreGowQmFCNU93cHVhM29IcmlTNkFIeXJMNi1NSVlEUVRuclp4b1R4VEMxZm4zRDZWMlZHa1lQMzU3cmFUV19GZGF4TkpvR2VpcEVJbjBLaVVmT0dKX2tlZXZGNDVMTkt6VVoxX2ZVX2JxM0c3bktmVjFHaEk?oc=5",
+  "source": "Javasatu.com",
+  "source_url": "https://javasatu.com",
+  "published_at": "2026-12-08T04:14:07.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-08T06:15:33.359Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
