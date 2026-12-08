@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.08.04.35.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-08T10:30:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-08T11:00:00+07:00</effective>
+    <expires>2026-12-08T14:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 08 December 2026, 11:00 WIB di sebagian wilayah Jawa Timur, khususnya di CAMPLONG, KOKOP, NGRAYUN, OMBEN, SAMPANG.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 08 December 2026, 14:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/08/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-8.060,111.534 -8.073,111.538 -8.081,111.527 -8.105,111.526 -8.110,111.520 -8.109,111.483 -8.123,111.482 -8.145,111.473 -8.170,111.476 -8.175,111.465 -8.166,111.443 -8.170,111.425 -8.171,111.403 -8.159,111.393 -8.160,111.384 -8.164,111.382 -8.160,111.378 -8.138,111.380 -8.131,111.369 -8.124,111.368 -8.121,111.362 -8.114,111.347 -8.107,111.348 -8.107,111.360 -8.090,111.353 -8.076,111.353 -8.070,111.347 -8.068,111.366 -8.080,111.384 -8.080,111.399 -8.072,111.407 -8.070,111.424 -8.058,111.439 -8.058,111.452 -8.064,111.455 -8.064,111.460 -8.054,111.489 -8.048,111.500 -8.047,111.519 -8.052,111.520 -8.060,111.534</polygon>
+      <polygon>-6.946,113.095 -6.956,113.107 -6.965,113.103 -6.975,113.109 -6.987,113.106 -6.989,113.113 -6.976,113.135 -6.985,113.147 -6.990,113.145 -6.997,113.146 -7.005,113.139 -7.010,113.141 -7.034,113.134 -7.036,113.127 -7.032,113.115 -7.023,113.089 -7.010,113.079 -7.010,113.043 -7.017,113.020 -7.010,113.009 -7.011,112.995 -6.995,112.999 -6.977,112.994 -6.967,113.000 -6.955,112.999 -6.940,113.004 -6.926,113.015 -6.935,113.040 -6.934,113.052 -6.926,113.052 -6.926,113.060 -6.929,113.066 -6.937,113.062 -6.941,113.065 -6.945,113.077 -6.946,113.095</polygon>
+      <polygon>-7.137,113.271 -7.140,113.284 -7.169,113.295 -7.174,113.286 -7.179,113.284 -7.190,113.293 -7.200,113.296 -7.208,113.282 -7.209,113.272 -7.217,113.272 -7.225,113.261 -7.220,113.222 -7.222,113.203 -7.210,113.210 -7.197,113.212 -7.195,113.220 -7.185,113.226 -7.177,113.222 -7.169,113.237 -7.141,113.227 -7.112,113.224 -7.118,113.253 -7.138,113.258 -7.137,113.271</polygon>
+      <polygon>-7.307,113.210 -7.311,113.225 -7.315,113.214 -7.310,113.202 -7.306,113.205 -7.307,113.210</polygon>
+      <polygon>-7.176,113.381 -7.198,113.374 -7.210,113.379 -7.203,113.382 -7.191,113.381 -7.190,113.386 -7.206,113.396 -7.218,113.394 -7.215,113.325 -7.219,113.315 -7.217,113.272 -7.209,113.272 -7.208,113.282 -7.200,113.296 -7.190,113.293 -7.179,113.284 -7.174,113.286 -7.169,113.295 -7.157,113.315 -7.158,113.340 -7.153,113.357 -7.149,113.379 -7.173,113.379 -7.176,113.381</polygon>
+      <polygon>-7.073,113.394 -7.081,113.382 -7.093,113.380 -7.100,113.364 -7.106,113.363 -7.114,113.368 -7.138,113.368 -7.145,113.359 -7.153,113.357 -7.158,113.340 -7.157,113.315 -7.169,113.295 -7.140,113.284 -7.137,113.271 -7.108,113.286 -7.080,113.292 -7.077,113.302 -7.065,113.307 -7.055,113.304 -7.051,113.311 -7.053,113.324 -7.047,113.329 -7.041,113.328 -7.040,113.333 -7.038,113.337 -7.060,113.341 -7.065,113.351 -7.077,113.357 -7.058,113.371 -7.064,113.386 -7.073,113.394</polygon>
+    </area>
+  </info>
+</alert>
