@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-08T04:45:36.005Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        96.7036888274,
+        4.6861606322
+      ]
+    },
+    "properties": {
+      "pkey": "400177",
+      "created_at": "2026-12-08T04:35:55.292Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "e57cd867-0c47-4e54-b021-a59dc9e44747",
+      "image_url": "https://images.petabencana.id/e57cd867-0c47-4e54-b021-a59dc9e44747.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 90
+      },
+      "tags": {
+        "city": "ACEH TENGAH",
+        "district_id": null,
+        "region_code": "1104",
+        "local_area_id": null,
+        "instance_region_code": "ID-AC"
+      },
+      "title": null,
+      "text": "Akses menuju Desa Bah dan Serempah Kecamatan Ketol Kabupaten Aceh Tengah terputus akibat aliran sungai yang berpindah, Senin (8/12/2026)",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
