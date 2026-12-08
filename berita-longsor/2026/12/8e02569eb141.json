@@ -1,0 +1,26 @@
+{
+  "guid": "CBMisgFBVV95cUxNaGlrVEx5bTRwVERteE84ZXR2OGMwekNza3g5RWdJcW1wRDF4YUdINnVtNWNJSlAxQ1ZrRnFxd1JtVnFBT2U4S0RFdDBLWWNtSFg1WTdEdmVoYUt4M1QyWEtsTV9ySzB0RHdVeFU4aXRIRV9nT1dLbUZxdVVRYUN3OHN2aXNWeVNFUU9VczE3b25nQUpnZ1lEeGlXVUlmZEE2WTRhS082THdXSVpobllVMGJn",
+  "title": "Antisipasi Longsor, Pemkab Bekasi Hentikan Pembuangan Sampah di Burangkeng - Harian Jogja",
+  "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNaGlrVEx5bTRwVERteE84ZXR2OGMwekNza3g5RWdJcW1wRDF4YUdINnVtNWNJSlAxQ1ZrRnFxd1JtVnFBT2U4S0RFdDBLWWNtSFg1WTdEdmVoYUt4M1QyWEtsTV9ySzB0RHdVeFU4aXRIRV9nT1dLbUZxdVVRYUN3OHN2aXNWeVNFUU9VczE3b25nQUpnZ1lEeGlXVUlmZEE2WTRhS082THdXSVpobllVMGJn?oc=5",
+  "source": "Harian Jogja",
+  "source_url": "https://news.harianjogja.com",
+  "published_at": "2026-12-08T04:07:04.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-08T22:00:46.607Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
