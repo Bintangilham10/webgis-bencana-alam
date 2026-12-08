@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-08T12:15:33.358Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        100.3609274945,
+        -0.9180283804
+      ]
+    },
+    "properties": {
+      "pkey": "400181",
+      "created_at": "2026-12-08T12:08:30.746Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "9dad9706-f32c-463d-8d1b-e1e9d506917b",
+      "image_url": "https://images.petabencana.id/9dad9706-f32c-463d-8d1b-e1e9d506917b.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 32
+      },
+      "tags": {
+        "city": "KOTA PADANG",
+        "district_id": null,
+        "region_code": "1371",
+        "local_area_id": null,
+        "instance_region_code": "ID-SB"
+      },
+      "title": null,
+      "text": "Hati hati lewat Khatib Sulaiman tepatnya depan Hermina Devit air cukup tinggi sanak",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-08T12:15:33.358Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        100.3571270912,
+        -0.912101383
+      ]
+    },
+    "properties": {
+      "pkey": "400184",
+      "created_at": "2026-12-08T12:11:31.871Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "bd17a82c-650e-46ef-a995-4a28b85e55b3",
+      "image_url": "https://images.petabencana.id/bd17a82c-650e-46ef-a995-4a28b85e55b3.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 36
+      },
+      "tags": {
+        "city": "KOTA PADANG",
+        "district_id": null,
+        "region_code": "1371",
+        "local_area_id": null,
+        "instance_region_code": "ID-SB"
+      },
+      "title": null,
+      "text": "",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}

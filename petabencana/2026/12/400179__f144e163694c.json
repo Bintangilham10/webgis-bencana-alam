@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-08T12:15:33.358Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        100.3486210005,
+        -0.8969554084
+      ]
+    },
+    "properties": {
+      "pkey": "400179",
+      "created_at": "2026-12-08T12:03:58.100Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "20423127-6546-4c98-8ce2-4d9563d9e489",
+      "image_url": "https://images.petabencana.id/20423127-6546-4c98-8ce2-4d9563d9e489.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 38
+      },
+      "tags": {
+        "city": "KOTA PADANG",
+        "district_id": null,
+        "region_code": "1371",
+        "local_area_id": null,
+        "instance_region_code": "ID-SB"
+      },
+      "title": null,
+      "text": "Hujan deras sejak siang hingga sore mengakibatkan genangan air merendam sejumlah titik di lingkungan kampus Universitas Negeri Padang ",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}

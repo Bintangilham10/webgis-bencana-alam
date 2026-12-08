@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-08T12:15:33.358Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        100.3507268801,
+        -0.8976409775
+      ]
+    },
+    "properties": {
+      "pkey": "400178",
+      "created_at": "2026-12-08T12:02:46.364Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "ed76ba02-c398-4e4e-ad9d-a84d502d7144",
+      "image_url": "https://images.petabencana.id/ed76ba02-c398-4e4e-ad9d-a84d502d7144.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 41
+      },
+      "tags": {
+        "city": "KOTA PADANG",
+        "district_id": null,
+        "region_code": "1371",
+        "local_area_id": null,
+        "instance_region_code": "ID-SB"
+      },
+      "title": null,
+      "text": "banjir rendam kawasan kampus UNP sore ini",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
