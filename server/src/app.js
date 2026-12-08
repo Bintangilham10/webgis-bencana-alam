@@ -17,6 +17,7 @@ import { createRiverRouter } from './routes/river.js';
 import { createRouteRouter } from './routes/route.js';
 import { createSeaLevelRouter } from './routes/sea-level.js';
 import { createSintesisRouter } from './routes/sintesis.js';
+import { createStatistikRouter } from './routes/statistik.js';
 import { createV1Router } from './routes/v1.js';
 import { volcanoesRouter } from './routes/volcanoes.js';
 import { createWeatherRouter } from './routes/weather.js';
@@ -126,6 +127,7 @@ export function createApp({ services = {} } = {}) {
     landslideRouter,
     outlookRouter,
     createSintesisRouter({ rainWarnings, ...services.sintesis }),
+    createStatistikRouter(),
     createGeocodeRouter(services.geocode),
     createGdacsRouter(services.gdacs),
     createRiverRouter(services.river),
