@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.08.03.19.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-08T10:00:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-08T10:05:00+07:00</effective>
+    <expires>2026-12-08T12:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kep. Bangka Belitung</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 08 December 2026, 10:05 WIB di sebagian wilayah Kep. Bangka Belitung, khususnya di TUKAK SADAI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 08 December 2026, 12:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CBB/2026/12/08/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kep. Bangka Belitung</areaDesc>
+      <polygon>-3.078,106.581 -3.044,106.561 -3.027,106.558 -2.980,106.556 -2.974,106.567 -2.964,106.612 -2.961,106.624 -2.963,106.629 -2.969,106.628 -2.974,106.636 -2.976,106.672 -3.003,106.695 -3.006,106.741 -3.013,106.744 -3.032,106.729 -3.049,106.735 -3.057,106.743 -3.074,106.733 -3.086,106.740 -3.083,106.721 -3.096,106.702 -3.090,106.686 -3.102,106.659 -3.087,106.654 -3.083,106.645 -3.082,106.629 -3.088,106.610 -3.076,106.596 -3.078,106.581</polygon>
+    </area>
+  </info>
+</alert>

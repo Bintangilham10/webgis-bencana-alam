@@ -1,0 +1,51 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-08T04:00:49.554Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        114.7212040354,
+        -3.5250982884
+      ]
+    },
+    "properties": {
+      "pkey": "400174",
+      "created_at": "2026-12-08T03:51:22.478Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "8746aabd-9632-4cef-8adb-48332d74ce68",
+      "image_url": "https://images.petabencana.id/8746aabd-9632-4cef-8adb-48332d74ce68.jpg",
+      "disaster_type": "fire",
+      "is_training": false,
+      "report_data": {
+        "report_type": "fire",
+        "fireDistance": 96.60572264568717,
+        "fireLocation": {
+          "lng": 114.72120403544392,
+          "lat": -3.5250982884149806
+        },
+        "personLocation": {
+          "lat": "-3.5250501",
+          "lng": "114.7220838"
+        },
+        "fireRadius": {
+          "lng": 114.72034572855983,
+          "lat": -3.5252428536485354
+        }
+      },
+      "tags": {
+        "city": "TANAH LAUT",
+        "district_id": null,
+        "region_code": "6301",
+        "local_area_id": null,
+        "instance_region_code": "ID-KS"
+      },
+      "title": null,
+      "text": "Kebakaran dilaporkan terjadi di Desa Pandahan, Kecamatan Bati-Bati, Kabupaten Tanah Laut, Kalimantan Selatan, pada Selasa (8/12/2026). ",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
