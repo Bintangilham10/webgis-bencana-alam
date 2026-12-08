@@ -1,0 +1,51 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-08T03:30:38.560Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        103.5278190238,
+        -1.6154128817
+      ]
+    },
+    "properties": {
+      "pkey": "400171",
+      "created_at": "2026-12-08T03:26:05.272Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "5dbdd16a-ded1-4e34-ade0-697078370d3d",
+      "image_url": "https://images.petabencana.id/5dbdd16a-ded1-4e34-ade0-697078370d3d.jpg",
+      "disaster_type": "fire",
+      "is_training": false,
+      "report_data": {
+        "report_type": "fire",
+        "fireDistance": 87.80418986529837,
+        "fireLocation": {
+          "lng": 103.52781902380508,
+          "lat": -1.6154128817291564
+        },
+        "personLocation": {
+          "lat": "-1.6152681",
+          "lng": "103.5285915"
+        },
+        "fireRadius": {
+          "lng": 103.52705727644422,
+          "lat": -1.615622010872741
+        }
+      },
+      "tags": {
+        "city": "MUARO JAMBI",
+        "district_id": null,
+        "region_code": "1505",
+        "local_area_id": null,
+        "instance_region_code": "ID-JA"
+      },
+      "title": null,
+      "text": "Kebakaran melanda sejumlah lapak dan kios pedagang bermaterial kayu di kawasan Mendalo, Kabupaten Muaro Jambi, Jambi, pada Selasa pagi (8/12",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
