@@ -1,0 +1,23 @@
+{
+  "guid": "CBMi0AFBVV95cUxPaFp6QzFLTkp4SEZLZjRiVExiY3ZQMkpkSDJQamVvVEh3R3hzMXJnNFZ2dTZfclk2YVFmTW9jQ2JuejR5TEtHRmlhVkxRRzA3ckE3UnphZ1RGVm5XM0ViNEsyRUJSNXBjNUItMlF2SHJ6VGl2Q0Y5OG04ZzkwRlpqaXlsYVNWN3FGaGRjeFV1LXRYUkdnZDAxWnN4X2REM19YTEVFejhJTHZXV2IxcldzaU5qY0dRdjNDY0NWT01qOFZLMWRWQWdjVlNGMmZrWWtG",
+  "title": "Banjir Bandang dan Longsor Terjang Bener Meriah Aceh, 20 Desa Terisolasi dan 28.460 Jiwa Terdampak - pantau.com",
+  "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPaFp6QzFLTkp4SEZLZjRiVExiY3ZQMkpkSDJQamVvVEh3R3hzMXJnNFZ2dTZfclk2YVFmTW9jQ2JuejR5TEtHRmlhVkxRRzA3ckE3UnphZ1RGVm5XM0ViNEsyRUJSNXBjNUItMlF2SHJ6VGl2Q0Y5OG04ZzkwRlpqaXlsYVNWN3FGaGRjeFV1LXRYUkdnZDAxWnN4X2REM19YTEVFejhJTHZXV2IxcldzaU5qY0dRdjNDY0NWT01qOFZLMWRWQWdjVlNGMmZrWWtG?oc=5",
+  "source": "pantau.com",
+  "source_url": "https://www.pantau.com",
+  "published_at": "2026-12-08T12:22:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-08T12:30:42.608Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

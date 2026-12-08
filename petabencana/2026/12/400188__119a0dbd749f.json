@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-08T12:30:42.608Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        100.414681478,
+        -0.9489637624
+      ]
+    },
+    "properties": {
+      "pkey": "400188",
+      "created_at": "2026-12-08T12:18:20.238Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "afc2c0ca-b654-4f40-a9eb-095fe19255cc",
+      "image_url": "https://images.petabencana.id/afc2c0ca-b654-4f40-a9eb-095fe19255cc.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 36
+      },
+      "tags": {
+        "city": "KOTA PADANG",
+        "district_id": null,
+        "region_code": "1371",
+        "local_area_id": null,
+        "instance_region_code": "ID-SB"
+      },
+      "title": null,
+      "text": "jl tunggul hitam padang",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiU0FVX3lxTE5GaFAtamhSTGtESlZ1WjhQMnRITDNKNHVvOFRVakdaQXp4UHFPVy1YaUk4LU51TEpvNGN2LTJGX2JDNzhNRjE5dGhWSGJXcWFwaHZV",
+  "title": "Hindari Longsor, TPA Burangkeng Bekasi Ditutup Sementara - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5GaFAtamhSTGtESlZ1WjhQMnRITDNKNHVvOFRVakdaQXp4UHFPVy1YaUk4LU51TEpvNGN2LTJGX2JDNzhNRjE5dGhWSGJXcWFwaHZV?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-08T04:01:39.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-08T12:30:42.608Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

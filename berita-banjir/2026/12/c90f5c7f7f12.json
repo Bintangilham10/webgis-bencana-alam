@@ -1,0 +1,21 @@
+{
+  "guid": "CBMilwFBVV95cUxNQ1hXVXdpRnNCWkFJSWNramE3bmdaY08ydHpIUmlNOUQyakdDZXFhbW5DQ1FianpSN2YycTEySXV0TXRXMDgtVGIybnZONGNIUXNaMEZkbDNNcWRtZ2VRNnRaVGF0NmVwamJnQ1FNRWVGX2tvUGFhZDkwWWtWanVlN2pyUUFTOEZjNDlJdkFQRGgtMEdxblM0",
+  "title": "Hujan Deras, Kota Malang Dikepung Banjir - TIMES Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQ1hXVXdpRnNCWkFJSWNramE3bmdaY08ydHpIUmlNOUQyakdDZXFhbW5DQ1FianpSN2YycTEySXV0TXRXMDgtVGIybnZONGNIUXNaMEZkbDNNcWRtZ2VRNnRaVGF0NmVwamJnQ1FNRWVGX2tvUGFhZDkwWWtWanVlN2pyUUFTOEZjNDlJdkFQRGgtMEdxblM0?oc=5",
+  "source": "TIMES Indonesia",
+  "source_url": "https://timesindonesia.co.id",
+  "published_at": "2026-12-08T11:08:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-08T12:30:42.608Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.73",
+      "nama": "Kota Malang",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

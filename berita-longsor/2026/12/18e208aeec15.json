@@ -1,0 +1,33 @@
+{
+  "guid": "CBMiygFBVV95cUxQelJpNG5EbDZWajBoekh0a1kyMzVNSHN5bDJqUzR3UTFESi01UWdibDI3a1dKZHZfenRJc2llbjFXM1U4d2tGbjRVSl80Y3h4R1lhT1htSE9PbjFOX2gwLWVuaG43aTN1NUhoalBQVHh5enB3cjFYeU03b2stVk5sR2M3TFluZS1fWkgySjVhX3pFTGRES0NpTnBSaGM2ZXA1czRHQjVUSzQ2Wk1XTTNCYlVuLXNXUlNXdThMT0ZnNHhEenFIN0JtNjd3",
+  "title": "Siaga Penuh di Medan Longsor, PLN Bergerak Cepat Pulihkan Listrik Gayo Lues dan Aceh Tengah - Kontras Aceh",
+  "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQelJpNG5EbDZWajBoekh0a1kyMzVNSHN5bDJqUzR3UTFESi01UWdibDI3a1dKZHZfenRJc2llbjFXM1U4d2tGbjRVSl80Y3h4R1lhT1htSE9PbjFOX2gwLWVuaG43aTN1NUhoalBQVHh5enB3cjFYeU03b2stVk5sR2M3TFluZS1fWkgySjVhX3pFTGRES0NpTnBSaGM2ZXA1czRHQjVUSzQ2Wk1XTTNCYlVuLXNXUlNXdThMT0ZnNHhEenFIN0JtNjd3?oc=5",
+  "source": "Kontras Aceh",
+  "source_url": "https://www.kontrasaceh.net",
+  "published_at": "2026-12-08T12:10:13.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-08T12:30:42.608Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.13",
+      "nama": "Kabupaten Gayo Lues",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "12.71",
+      "nama": "Kota Medan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
