@@ -1579,3 +1579,24 @@
     width: auto;
   }
 }
+
+/* Tautan ke halaman Statistik (statistik.html) di bawah kartu statistik Ikhtisar. */
+.stats-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.stats-link::after {
+  content: '→';
+  margin-left: 6px;
+}
+
+.stats-link:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,260 @@
+/* Halaman Statistik (statistik.html). Memakai kerangka halaman pengembang
+   (pengembang.css) dan token warna aplikasi; di sini hanya kartu dan grafik. */
+.dev-top.dev-top,
+.dev-main.st-main,
+.dev .dev-footer {
+  width: min(1180px, 100%);
+}
+
+.st-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.st-seg {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.st-seg button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.st-seg button[aria-pressed='true'] {
+  background: var(--primary-fill);
+  color: var(--primary-ink);
+}
+
+.st-seg button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+#st-body[aria-busy='true'] {
+  opacity: 0.6;
+}
+
+.st-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.st-card {
+  min-width: 0;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.st-card h2 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.st-card h3 {
+  margin: 16px 0 6px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.st-fig {
+  margin: 6px 0 12px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.st-fig strong {
+  margin-right: 4px;
+  font-size: 30px;
+  font-weight: 750;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-text,
+.st-note {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.st-note {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.st-text strong {
+  color: var(--ink);
+}
+
+/* Grafik batang harian. */
+.st-chart {
+  position: relative;
+  height: 140px;
+  padding-top: 18px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.st-chart--small {
+  height: 90px;
+}
+
+.st-max {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 12px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-cols {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 100%;
+  border-top: 1px dashed var(--line);
+}
+
+.st-col {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column-reverse;
+  min-width: 0;
+  height: 100%;
+}
+
+.st-col i {
+  display: block;
+  width: 100%;
+  min-height: 1px;
+}
+
+.st-col:hover {
+  background: var(--surface-2);
+}
+
+.st-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.st-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.st-legend b {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+
+.st-smalls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.st-small h3 {
+  margin-top: 0;
+}
+
+.st-small .st-text {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+/* Baris angka dengan batang mendatar. */
+.st-rows {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.st-rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.st-rows__name {
+  overflow: hidden;
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.st-rows__bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.st-rows__bar i {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+}
+
+.st-rows__n {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .st-smalls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .st-rows li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .st-rows__bar {
+    display: none;
+  }
+}
+
+/* 90 batang di kotak sempit: tanpa jarak, supaya batang tidak menyusut jadi nol. */
+.st-chart--small .st-cols {
+  gap: 0;
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#141518" />
+    <title>Statistik SIGAP Bencana</title>
+    <meta
+      name="description"
+      content="Statistik harian gempa, peringatan dini cuaca, gunung api, indikasi SIGAP, notifikasi, dan keandalan sinkronisasi SIGAP Bencana."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Tema mengikuti pilihan di aplikasi peta.
+      try {
+        const saved = localStorage.getItem("sigap-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.dataset.theme = saved;
+          if (saved === "light") document.querySelector('meta[name="theme-color"]').content = "#ffffff";
+        }
+      } catch {}
+    </script>
+  </head>
+  <body class="dev">
+    <a class="skip-link" href="#isi">Lewati ke isi</a>
+
+    <!-- Statistik dari data yang disimpan SIGAP (GET /api/statistik?hari=7|30|90),
+         diisi oleh src/statistik.js. -->
+    <header class="dev-top">
+      <a class="dev-brand" href="/">
+        <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="15" fill="#2a64dc" />
+          <g transform="translate(32 32) scale(0.82) translate(-32 -32)">
+            <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+              <path d="M37.6 18.5A6.6 6.6 0 1 0 32 28.6A14.4 14.4 0 1 1 19.79 49.63" />
+              <path d="M44.21 14.37A14.4 14.4 0 1 0 32 36.4A6.6 6.6 0 1 1 26.4 45.5" />
+            </g>
+            <circle cx="32" cy="22" r="2.8" fill="#f59e0b" />
+          </g>
+        </svg>
+        <span>SIGAP Bencana</span>
+      </a>
+      <a class="btn btn-secondary" href="/">Buka peta</a>
+    </header>
+
+    <main id="isi" class="dev-main st-main">
+      <div class="st-head">
+        <div>
+          <h1>Statistik</h1>
+          <p class="dev-lead" id="st-lead">Hitungan harian dari data yang disimpan SIGAP.</p>
+        </div>
+        <div class="st-seg" role="group" aria-label="Periode">
+          <button type="button" data-hari="7" aria-pressed="false">7 hari</button>
+          <button type="button" data-hari="30" aria-pressed="true">30 hari</button>
+          <button type="button" data-hari="90" aria-pressed="false">90 hari</button>
+        </div>
+      </div>
+
+      <div id="st-body" aria-live="polite"><p class="st-note">Memuat statistik…</p></div>
+
+      <p class="notice">
+        <span>
+          Layanan riset mahasiswa, <strong>bukan peringatan resmi</strong>. Angka dihitung dari data BMKG, PVMBG (MAGMA),
+          dan Open-Meteo yang tersimpan di server SIGAP; hari dihitung dalam WIB.
+        </span>
+      </p>
+    </main>
+
+    <footer class="dev-footer">
+      <p>
+        SIGAP Bencana · Tugas Besar TPBW, Telkom University ·
+        <a href="https://github.com/Bintangilham10/webgis-bencana-alam" target="_blank" rel="noopener">Kode sumber</a>
+      </p>
+    </footer>
+
+    <script type="module" src="/src/statistik.js"></script>
+  </body>
+</html>

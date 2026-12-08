@@ -8,9 +8,9 @@ export default defineConfig({
   preview: { port: 4173, proxy: apiProxy },
   // three.js untuk latar halaman depan (ui/globe-scene.js) ±540 kB, tetapi dimuat
   // terpisah setelah halaman tampil. Dua halaman: peta (index.html) dan dokumentasi
-  // API untuk pengembang (pengembang.html).
+  // API untuk pengembang (pengembang.html), dan statistik (statistik.html).
   build: {
     chunkSizeWarningLimit: 600,
-    rollupOptions: { input: { main: 'index.html', pengembang: 'pengembang.html' } },
+    rollupOptions: { input: { main: 'index.html', pengembang: 'pengembang.html', statistik: 'statistik.html' } },
   },
 });
