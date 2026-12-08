@@ -1,0 +1,28 @@
+{
+  "guid": "CBMimgFBVV95cUxQMW1iUVd4N2pFQVBoS1JQX3hPSGhYQkRfbzE5RVZiX09MZzFQeU5seG4wZ3U2WVpqRDZhM3pRWlVmellVTlRlcWxoelBUUzA3a0NHQUM1cjlSdWlYQ3ZNb3JEa3cwNDl1QnpxRnFXZGdPNHpuUGpDS2FEZG4tMFhQeHJDMzI4aGpYMFFsajRiQmlNYjltVElnd1RB",
+  "title": "Polda NTB Selidiki Penyebab Terjadinya Banjir di Bima - Tribratanews",
+  "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQMW1iUVd4N2pFQVBoS1JQX3hPSGhYQkRfbzE5RVZiX09MZzFQeU5seG4wZ3U2WVpqRDZhM3pRWlVmellVTlRlcWxoelBUUzA3a0NHQUM1cjlSdWlYQ3ZNb3JEa3cwNDl1QnpxRnFXZGdPNHpuUGpDS2FEZG4tMFhQeHJDMzI4aGpYMFFsajRiQmlNYjltVElnd1RB?oc=5",
+  "source": "Tribratanews",
+  "source_url": "https://tribratanews.polri.go.id",
+  "published_at": "2026-12-07T18:09:48.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-08T00:01:00.841Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Nusa Tenggara Barat"
+  ]
+}

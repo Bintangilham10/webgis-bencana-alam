@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiwAFBVV95cUxOVmxobkRVLVhod3JsMWpDV1FSZE0xLVhQSVNGdjd3Z2xrUGxfZkNyZTVzRWhpcktadGZmeEhVTDRKNGxtcEpRUkswZk5ZWW5GRDBPMHphY1A4Zl9sQUk4YkFfVWtRV0x4Tm1WZlMzbTdLSV9jZ3RPQTUxbmlld21ZQldtcUwwblZsVU0zbmpQTFBrMkhzWHRnWnBDblRTT2dfXzRoY1FaREVpazFSdTR4VmoxaEN0RFpUNVJ3YXVrZGc",
+  "title": "Banjir Flyover Cimindi Menahun, Cimahi Dorong Koordinasi dengan Bandung - Pikiran Rakyat Koran",
+  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOVmxobkRVLVhod3JsMWpDV1FSZE0xLVhQSVNGdjd3Z2xrUGxfZkNyZTVzRWhpcktadGZmeEhVTDRKNGxtcEpRUkswZk5ZWW5GRDBPMHphY1A4Zl9sQUk4YkFfVWtRV0x4Tm1WZlMzbTdLSV9jZ3RPQTUxbmlld21ZQldtcUwwblZsVU0zbmpQTFBrMkhzWHRnWnBDblRTT2dfXzRoY1FaREVpazFSdTR4VmoxaEN0RFpUNVJ3YXVrZGc?oc=5",
+  "source": "Pikiran Rakyat Koran",
+  "source_url": "https://koran.pikiran-rakyat.com",
+  "published_at": "2026-12-07T22:00:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-08T00:01:00.841Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.77",
+      "nama": "Kota Cimahi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

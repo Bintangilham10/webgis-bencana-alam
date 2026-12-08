@@ -1,0 +1,23 @@
+{
+  "guid": "CBMifkFVX3lxTE9nb3BiWmRIaThUTE0wS0R3WHlGWU54RGFhZmZEb21RM21Wa2lndDJ2WVRxQmpHUUhqSVRUQU5kaGN0a1RqUVNSRjNDa1oxNHp3UVM4ZEJTMmxzM1ZIY2l2SmZvUnp2UTdCSEJsWUV4a0s2c1Y4Q3d6M0tBVXBEUdIBfkFVX3lxTE9nb3BiWmRIaThUTE0wS0R3WHlGWU54RGFhZmZEb21RM21Wa2lndDJ2WVRxQmpHUUhqSVRUQU5kaGN0a1RqUVNSRjNDa1oxNHp3UVM4ZEJTMmxzM1ZIY2l2SmZvUnp2UTdCSEJsWUV4a0s2c1Y4Q3d6M0tBVXBEUQ",
+  "title": "Mencekam! Bener Meriah Aceh Diterjang Banjir Dan Longsor - USMTV Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9nb3BiWmRIaThUTE0wS0R3WHlGWU54RGFhZmZEb21RM21Wa2lndDJ2WVRxQmpHUUhqSVRUQU5kaGN0a1RqUVNSRjNDa1oxNHp3UVM4ZEJTMmxzM1ZIY2l2SmZvUnp2UTdCSEJsWUV4a0s2c1Y4Q3d6M0tBVXBEUdIBfkFVX3lxTE9nb3BiWmRIaThUTE0wS0R3WHlGWU54RGFhZmZEb21RM21Wa2lndDJ2WVRxQmpHUUhqSVRUQU5kaGN0a1RqUVNSRjNDa1oxNHp3UVM4ZEJTMmxzM1ZIY2l2SmZvUnp2UTdCSEJsWUV4a0s2c1Y4Q3d6M0tBVXBEUQ?oc=5",
+  "source": "USMTV Indonesia",
+  "source_url": "https://usmtv.id",
+  "published_at": "2026-12-07T01:37:32.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-08T00:01:00.841Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
