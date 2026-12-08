@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi0AFBVV95cUxORGRNNDZubDE5RXdZZ1RvbGctZnJYVmMzT2FiVi04RkhaaVBJN3BtbVdQbUktU29VaVdRbDdQUDEyUFpscDFMbURBNDZfSXh6TjA1Q0lFcFd0Qi1UdlBFc19EUDk5M1BxYkdCNjJER3JnYzVZNGc5SHJtaXVNeE5qZUR1VzBpdXp6OWdPbTkwNmpWOEdDSThDSjBqUzRFVGUxejlHZVFJa09WcEdEaWZSWFlHOGtyeEc2RjdaR3hPQ1ZLbktpWWxfY2Fkd3ZLOHZL",
+  "title": "Banjir Bandang Bener Meriah Putus Jembatan dan Tutup Jalan Bireuen-Takengon, Tanggap Darurat 14 Hari - Indonews",
+  "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxORGRNNDZubDE5RXdZZ1RvbGctZnJYVmMzT2FiVi04RkhaaVBJN3BtbVdQbUktU29VaVdRbDdQUDEyUFpscDFMbURBNDZfSXh6TjA1Q0lFcFd0Qi1UdlBFc19EUDk5M1BxYkdCNjJER3JnYzVZNGc5SHJtaXVNeE5qZUR1VzBpdXp6OWdPbTkwNmpWOEdDSThDSjBqUzRFVGUxejlHZVFJa09WcEdEaWZSWFlHOGtyeEc2RjdaR3hPQ1ZLbktpWWxfY2Fkd3ZLOHZL?oc=5",
+  "source": "Indonews",
+  "source_url": "https://indonews.id",
+  "published_at": "2026-12-08T02:44:00.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-08T03:15:31.214Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.11",
+      "nama": "Kabupaten Bireuen",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
