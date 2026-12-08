@@ -1,0 +1,26 @@
+{
+  "guid": "CBMihgFBVV95cUxNM05JVmRaVW1yZWpxcElEaDJlOXRTaHBHSHlfc3hHNnAxZzVzcmRhVVFXck1qR2JjT0JKTGR6Z1VORk93LWlKekoxX0RKeWVHN3E3YjMzbXAyZlgxcGEyWWktYkZXMFNBREJPZVhBVEZSZVNYc2JvV3RqTTJGQk1HeUx5MEVfQQ",
+  "title": "Malang Kota Dikepung Banjir Dan Pohon Tumbang - Zona Jatim",
+  "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNM05JVmRaVW1yZWpxcElEaDJlOXRTaHBHSHlfc3hHNnAxZzVzcmRhVVFXck1qR2JjT0JKTGR6Z1VORk93LWlKekoxX0RKeWVHN3E3YjMzbXAyZlgxcGEyWWktYkZXMFNBREJPZVhBVEZSZVNYc2JvV3RqTTJGQk1HeUx5MEVfQQ?oc=5",
+  "source": "Zona Jatim",
+  "source_url": "https://zonajatim.com",
+  "published_at": "2026-12-08T13:39:28.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-08T15:45:40.854Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.07",
+      "nama": "Kabupaten Malang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.73",
+      "nama": "Kota Malang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

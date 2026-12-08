@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiU0FVX3lxTE5rRlRlVG9obXJkLTNPN2llRXdpaFFjaDZjQUJsNEctWEF1aUZCS19ERVNwci0tQ2FSaTU5N1NLZ253aWxjQ0MtUGY3ODgydk9BT1ZJ",
+  "title": "Sejumlah Titik di Kota Padang Kembali Terendam Banjir - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5rRlRlVG9obXJkLTNPN2llRXdpaFFjaDZjQUJsNEctWEF1aUZCS19ERVNwci0tQ2FSaTU5N1NLZ253aWxjQ0MtUGY3ODgydk9BT1ZJ?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-08T12:56:30.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-08T15:45:40.854Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}
