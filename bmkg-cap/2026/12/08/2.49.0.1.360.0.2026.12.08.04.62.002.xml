@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.08.03.62.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-08T10:31:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-08T10:35:00+07:00</effective>
+    <expires>2026-12-08T12:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Tengah</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 08 December 2026, 10:35 WIB di sebagian wilayah Kalimantan Tengah, khususnya di TUALAN HULU.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 08 December 2026, 12:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKG/2026/12/08/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Tengah</areaDesc>
+      <polygon>-1.747,112.867 -1.759,112.867 -1.759,112.867 -1.759,112.867 -1.759,112.866 -1.756,112.852 -1.770,112.855 -1.771,112.855 -1.790,112.860 -1.791,112.860 -1.791,112.860 -1.792,112.883 -1.792,112.883 -1.806,112.883 -1.820,112.882 -1.833,112.864 -1.847,112.861 -1.857,112.872 -1.857,112.873 -1.860,112.883 -1.861,112.887 -1.859,112.919 -1.874,112.917 -1.878,112.917 -1.880,112.917 -1.896,112.916 -1.907,112.915 -1.909,112.915 -1.907,112.805 -1.892,112.809 -1.893,112.824 -1.880,112.823 -1.881,112.805 -1.899,112.792 -1.898,112.734 -1.906,112.708 -1.900,112.700 -1.905,112.673 -1.898,112.671 -1.896,112.671 -1.886,112.668 -1.860,112.661 -1.859,112.661 -1.814,112.651 -1.757,112.655 -1.595,112.738 -1.576,112.749 -1.570,112.752 -1.558,112.761 -1.540,112.773 -1.528,112.783 -1.521,112.789 -1.517,112.792 -1.502,112.805 -1.488,112.814 -1.456,112.835 -1.443,112.842 -1.442,112.843 -1.453,112.844 -1.481,112.849 -1.503,112.853 -1.509,112.855 -1.519,112.856 -1.529,112.857 -1.591,112.863 -1.605,112.875 -1.647,112.917 -1.660,112.929 -1.669,112.929 -1.670,112.929 -1.670,112.929 -1.676,112.928 -1.677,112.931 -1.681,112.931 -1.683,112.931 -1.683,112.931 -1.689,112.917 -1.694,112.906 -1.709,112.890 -1.710,112.889 -1.723,112.866 -1.738,112.866 -1.747,112.867</polygon>
+    </area>
+  </info>
+</alert>
