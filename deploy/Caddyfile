@@ -17,7 +17,7 @@
 		# langsung terpakai. Service worker (/sw.js) juga, supaya perbaikannya segera sampai
 		# ke perangkat yang sudah berlangganan push.
 		header /assets/* Cache-Control "public, max-age=31536000, immutable"
-		@page path / /index.html /pengembang.html /sw.js
+		@page path / /index.html /pengembang.html /statistik.html /sw.js
 		header @page Cache-Control "no-cache"
 		file_server
 	}
