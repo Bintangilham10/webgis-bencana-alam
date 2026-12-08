@@ -1,0 +1,17 @@
+{
+  "feed": "gempadirasakan",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json",
+  "first_seen_at": "2026-12-08T01:30:37.390Z",
+  "data": {
+    "Tanggal": "08 Des 2026",
+    "Jam": "08:03:46 WIB",
+    "DateTime": "2026-12-08T01:03:46+00:00",
+    "Coordinates": "-8.26,116.69",
+    "Lintang": "8.26 LS",
+    "Bujur": "116.69 BT",
+    "Magnitude": "5.3",
+    "Kedalaman": "10 km",
+    "Wilayah": "Pusat gempa berada di laut 31 km barat laut Pulau Panjang",
+    "Dirasakan": "III Kab. Lombok Utara, III Kab. Lombok Timur, III Kota Mataram, III Kab. Lombok Barat, III Kab. Sumbawa Barat, III Kab. Sumbawa, II-III Kab. Lombok Tengah, II-III Bima"
+  }
+}
