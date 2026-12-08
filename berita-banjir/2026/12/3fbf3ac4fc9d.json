@@ -1,0 +1,28 @@
+{
+  "guid": "CBMi0wFBVV95cUxPMGpFT25uUmpBcmVraGdaajU5TUZJVF9oQUtHYWpVd3JpWU85RExMWFBlZ3ZuSEpCQXZSZTR4TjJkZHR0NGxwLXZkYTBENDlZZEJwcHBMYTFqX0xnOTE4NVFWTnA5TW1zUU5EU2hnUGNRVlFiM2JIWnpHOHlIeU9lSEJsRzNmLUpLenhRT0EwQy1pcW5ocGxGbGNSdlNxZkxoWkJqRFVkRERnalFnV29UZ3o0SDhPOWY5ZngxY2tKTm1MN3hZSV9zRWhSUWlIbEJibXVN",
+  "title": "Jalan Nasional Genting Gerbang-Celala Terendam Banjir, Akses Aceh Tengah-Nagan Raya Terputus - tribungayo.com",
+  "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPMGpFT25uUmpBcmVraGdaajU5TUZJVF9oQUtHYWpVd3JpWU85RExMWFBlZ3ZuSEpCQXZSZTR4TjJkZHR0NGxwLXZkYTBENDlZZEJwcHBMYTFqX0xnOTE4NVFWTnA5TW1zUU5EU2hnUGNRVlFiM2JIWnpHOHlIeU9lSEJsRzNmLUpLenhRT0EwQy1pcW5ocGxGbGNSdlNxZkxoWkJqRFVkRERnalFnV29UZ3o0SDhPOWY5ZngxY2tKTm1MN3hZSV9zRWhSUWlIbEJibXVN?oc=5",
+  "source": "tribungayo.com",
+  "source_url": "https://gayo.tribunnews.com",
+  "published_at": "2026-12-08T07:53:46.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-08T09:15:44.907Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.15",
+      "nama": "Kabupaten Nagan Raya",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
