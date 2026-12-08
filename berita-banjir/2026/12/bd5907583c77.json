@@ -1,0 +1,28 @@
+{
+  "guid": "CBMiuwFBVV95cUxPMDA1bDI0RllRVllQMVItdkowWHhOVFhOdThFcUtlMDY3UGx0S2FLTjdMNE11bjBaYVZsa0VSbFFQa1Rqc2ZLTlI2Ty1Sc3FMR0tqVXAwdm10QVRQUUZtT3ppREJxMDhsWURacTBnRnN5UkVuenN2RkRGdHdiRHZ6clJIZ1FHZlBvQjRMYnYyemwtUkF0SEl6Q0ROSjl5YUhWUGdMTkJwRXZTM0ZCZmlpTlhMTm5SRC1Qa0440gHAAUFVX3lxTE9HM0lRUnhDaENtYlF0LTdjTTRXdlRxWmM2QWlTMVlCQ3NpTF9tZk0tOXlERloydmw5SDVyZWRvM2xNRkMtR29qNDdqM1EweGxjNzdvaU5DdHhrTndGbFprYlZDSE82bi1ZVHZFZkc1V1ZCOTNSdTBBM3R4ZmhVdzhxYy1aNEQ2czJPMERpT2hQT0d6NjJ1eEphclhiWVUxVDJmYm1tTlFwTG5wTWxGamFpTC1yN0h0ZHd1ZFM2dmVPNQ",
+  "title": "Jalan Aceh Utara-Bener Meriah Terendam Banjir, Pengendara Diminta Hati-hati - detikcom",
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPMDA1bDI0RllRVllQMVItdkowWHhOVFhOdThFcUtlMDY3UGx0S2FLTjdMNE11bjBaYVZsa0VSbFFQa1Rqc2ZLTlI2Ty1Sc3FMR0tqVXAwdm10QVRQUUZtT3ppREJxMDhsWURacTBnRnN5UkVuenN2RkRGdHdiRHZ6clJIZ1FHZlBvQjRMYnYyemwtUkF0SEl6Q0ROSjl5YUhWUGdMTkJwRXZTM0ZCZmlpTlhMTm5SRC1Qa0440gHAAUFVX3lxTE9HM0lRUnhDaENtYlF0LTdjTTRXdlRxWmM2QWlTMVlCQ3NpTF9tZk0tOXlERloydmw5SDVyZWRvM2xNRkMtR29qNDdqM1EweGxjNzdvaU5DdHhrTndGbFprYlZDSE82bi1ZVHZFZkc1V1ZCOTNSdTBBM3R4ZmhVdzhxYy1aNEQ2czJPMERpT2hQT0d6NjJ1eEphclhiWVUxVDJmYm1tTlFwTG5wTWxGamFpTC1yN0h0ZHd1ZFM2dmVPNQ?oc=5",
+  "source": "detikcom",
+  "source_url": "https://www.detik.com",
+  "published_at": "2026-12-08T16:16:30.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-08T19:00:42.947Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.08",
+      "nama": "Kabupaten Aceh Utara",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

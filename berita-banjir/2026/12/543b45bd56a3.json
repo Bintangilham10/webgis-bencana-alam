@@ -1,0 +1,28 @@
+{
+  "guid": "CBMib0FVX3lxTE82Wmd0LUN2clhSUFhERVpCS2xQMm5MUHczQ2hEQk5VMVgyM1Z1Yzg3WUNvTGxCY1FJcVR3TlFGQmFyQ0hEYWlQLWFCc184ZzFxQ1JnUE9kVnFCQVVFZnQ4MVJ4Q1lzM2ZJeWlxWFZ1bw",
+  "title": "Banjir Rendam Jalan Lintas KKA Aceh Utara Bener Meriah - MediaKompeten",
+  "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE82Wmd0LUN2clhSUFhERVpCS2xQMm5MUHczQ2hEQk5VMVgyM1Z1Yzg3WUNvTGxCY1FJcVR3TlFGQmFyQ0hEYWlQLWFCc184ZzFxQ1JnUE9kVnFCQVVFZnQ4MVJ4Q1lzM2ZJeWlxWFZ1bw?oc=5",
+  "source": "MediaKompeten",
+  "source_url": "https://www.mediakompeten.co.id",
+  "published_at": "2026-12-08T16:20:06.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-08T19:00:42.947Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.08",
+      "nama": "Kabupaten Aceh Utara",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
