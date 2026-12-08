@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.08.15.95.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-08T23:54:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-08T23:55:00+09:00</effective>
+    <expires>2026-12-09T00:55:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Papua Pegunungan</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 08 December 2026, 23:55 WIT di sebagian wilayah Papua Pegunungan, khususnya di ABOY, BATOM, MOFINOP, OKBEMTAU.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 09 December 2026, 00:55 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CPP/2026/12/08/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Papua Pegunungan</areaDesc>
+      <polygon>-3.931,141.000 -4.205,141.000 -4.245,140.942 -4.267,140.898 -4.270,140.876 -4.277,140.855 -4.279,140.799 -4.278,140.799 -4.196,140.744 -4.148,140.731 -4.102,140.724 -4.100,140.831 -4.078,140.824 -4.027,140.823 -4.006,140.831 -3.971,140.852 -3.949,140.856 -3.935,140.855 -3.933,140.865 -3.938,140.875 -3.935,140.885 -3.941,140.887 -3.936,140.904 -3.938,140.909 -3.946,140.912 -3.946,140.916 -3.944,140.919 -3.922,140.917 -3.928,140.932 -3.917,140.936 -3.914,140.943 -3.918,140.952 -3.915,140.958 -3.925,140.967 -3.916,140.983 -3.931,141.000</polygon>
+      <polygon>-4.102,140.724 -4.148,140.731 -4.196,140.744 -4.278,140.799 -4.278,140.749 -4.283,140.728 -4.293,140.710 -4.314,140.690 -4.421,140.638 -4.435,140.618 -4.439,140.600 -4.413,140.570 -4.381,140.543 -4.413,140.534 -4.442,140.497 -4.481,140.463 -4.433,140.426 -4.404,140.430 -4.382,140.421 -4.385,140.446 -4.391,140.452 -4.375,140.468 -4.360,140.472 -4.335,140.493 -4.291,140.452 -4.250,140.421 -4.224,140.407 -4.189,140.395 -4.152,140.466 -4.101,140.518 -4.095,140.544 -4.078,140.586 -4.075,140.609 -4.017,140.701 -4.102,140.724</polygon>
+      <polygon>-4.474,141.000 -4.475,140.965 -4.498,140.866 -4.491,140.806 -4.363,140.822 -4.338,140.822 -4.279,140.799 -4.277,140.855 -4.270,140.876 -4.267,140.898 -4.245,140.942 -4.205,141.000 -4.474,141.000</polygon>
+      <polygon>-4.279,140.799 -4.338,140.822 -4.363,140.822 -4.491,140.806 -4.498,140.866 -4.475,140.965 -4.474,141.000 -4.644,141.000 -4.646,140.964 -4.641,140.953 -4.641,140.932 -4.656,140.910 -4.662,140.883 -4.662,140.861 -4.639,140.822 -4.625,140.813 -4.544,140.800 -4.549,140.773 -4.575,140.741 -4.588,140.703 -4.601,140.704 -4.618,140.648 -4.635,140.622 -4.620,140.622 -4.564,140.632 -4.509,140.622 -4.471,140.625 -4.435,140.618 -4.421,140.638 -4.314,140.690 -4.293,140.710 -4.283,140.728 -4.278,140.749 -4.278,140.799 -4.279,140.799</polygon>
+    </area>
+  </info>
+</alert>
