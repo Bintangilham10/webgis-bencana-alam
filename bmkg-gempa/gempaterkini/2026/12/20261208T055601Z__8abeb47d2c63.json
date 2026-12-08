@@ -1,0 +1,17 @@
+{
+  "feed": "gempaterkini",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json",
+  "first_seen_at": "2026-12-08T06:00:42.888Z",
+  "data": {
+    "Tanggal": "08 Des 2026",
+    "Jam": "12:56:01 WIB",
+    "DateTime": "2026-12-08T05:56:01+00:00",
+    "Coordinates": "-7.62,128.15",
+    "Lintang": "7.62 LS",
+    "Bujur": "128.15 BT",
+    "Magnitude": "5.4",
+    "Kedalaman": "150 km",
+    "Wilayah": "71 km TimurLaut MALUKUBRTDAYA",
+    "Potensi": "Tidak berpotensi tsunami"
+  }
+}
