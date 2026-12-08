@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.08.13.35.008</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-08T20:40:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-08T21:00:00+07:00</effective>
+    <expires>2026-12-08T23:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 08 December 2026, 21:00 WIB di sebagian wilayah Jawa Timur, khususnya di KEMBANGBAHU, LAMONGAN, PUCUK, SUGIO, SUKODADI, TIKUNG.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 08 December 2026, 23:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/08/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-7.124,112.314 -7.147,112.323 -7.152,112.321 -7.157,112.316 -7.177,112.316 -7.192,112.309 -7.194,112.311 -7.205,112.309 -7.225,112.298 -7.217,112.287 -7.216,112.275 -7.226,112.266 -7.245,112.264 -7.245,112.243 -7.248,112.240 -7.249,112.231 -7.217,112.240 -7.178,112.239 -7.164,112.245 -7.160,112.234 -7.144,112.233 -7.142,112.248 -7.135,112.253 -7.136,112.268 -7.141,112.279 -7.127,112.287 -7.126,112.295 -7.131,112.296 -7.132,112.299 -7.124,112.314</polygon>
+      <polygon>-7.046,112.330 -7.053,112.327 -7.056,112.337 -7.063,112.334 -7.063,112.329 -7.074,112.316 -7.087,112.308 -7.124,112.314 -7.132,112.299 -7.131,112.296 -7.126,112.295 -7.127,112.287 -7.141,112.279 -7.136,112.268 -7.135,112.253 -7.108,112.266 -7.095,112.261 -7.081,112.261 -7.078,112.269 -7.084,112.280 -7.079,112.287 -7.043,112.298 -7.046,112.330</polygon>
+      <polygon>-7.063,112.334 -7.074,112.338 -7.072,112.342 -7.098,112.357 -7.102,112.357 -7.125,112.358 -7.140,112.370 -7.164,112.368 -7.154,112.349 -7.152,112.321 -7.147,112.323 -7.124,112.314 -7.087,112.308 -7.074,112.316 -7.063,112.329 -7.063,112.334</polygon>
+      <polygon>-7.152,112.321 -7.154,112.349 -7.164,112.368 -7.156,112.388 -7.182,112.392 -7.192,112.388 -7.192,112.371 -7.196,112.368 -7.210,112.390 -7.220,112.393 -7.229,112.387 -7.240,112.391 -7.244,112.395 -7.244,112.404 -7.248,112.406 -7.265,112.397 -7.262,112.362 -7.255,112.349 -7.244,112.344 -7.225,112.359 -7.221,112.358 -7.196,112.338 -7.191,112.322 -7.194,112.311 -7.192,112.309 -7.177,112.316 -7.157,112.316 -7.152,112.321</polygon>
+      <polygon>-7.095,112.421 -7.100,112.420 -7.101,112.424 -7.122,112.432 -7.133,112.422 -7.140,112.421 -7.154,112.406 -7.156,112.388 -7.164,112.368 -7.140,112.370 -7.125,112.358 -7.102,112.357 -7.098,112.388 -7.103,112.400 -7.092,112.413 -7.095,112.421</polygon>
+      <polygon>-7.133,112.442 -7.155,112.435 -7.169,112.451 -7.171,112.440 -7.192,112.426 -7.191,112.419 -7.201,112.419 -7.209,112.421 -7.217,112.441 -7.229,112.434 -7.233,112.418 -7.248,112.410 -7.248,112.406 -7.244,112.404 -7.244,112.395 -7.240,112.391 -7.229,112.387 -7.220,112.393 -7.210,112.390 -7.196,112.368 -7.192,112.371 -7.192,112.388 -7.182,112.392 -7.156,112.388 -7.154,112.406 -7.140,112.421 -7.133,112.422 -7.122,112.432 -7.133,112.442</polygon>
+    </area>
+  </info>
+</alert>
