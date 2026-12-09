@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.09.05.92.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-09T13:22:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-09T13:35:00+09:00</effective>
+    <expires>2026-12-09T16:35:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Papua Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 09 December 2026, 13:35 WIT di sebagian wilayah Papua Barat, khususnya di FAK-FAK TIMUR, FAKFAK TIMUR TENGAH.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 09 December 2026, 16:35 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CPB/2026/12/09/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Papua Barat</areaDesc>
+      <polygon>-3.010,132.783 -3.018,132.796 -3.029,132.815 -3.059,132.863 -3.060,132.868 -3.126,132.797 -3.239,132.714 -3.305,132.654 -3.290,132.649 -3.277,132.639 -3.274,132.644 -3.271,132.642 -3.237,132.600 -3.228,132.598 -3.225,132.598 -3.224,132.614 -3.226,132.627 -3.221,132.642 -3.210,132.649 -3.199,132.647 -3.183,132.633 -3.186,132.618 -3.178,132.600 -3.174,132.599 -3.172,132.610 -3.167,132.606 -3.171,132.594 -3.167,132.584 -3.155,132.578 -3.159,132.576 -3.165,132.580 -3.166,132.578 -3.157,132.561 -3.149,132.555 -3.137,132.556 -3.136,132.565 -3.139,132.570 -3.135,132.577 -3.111,132.560 -3.079,132.518 -2.956,132.689 -3.010,132.783</polygon>
+      <polygon>-3.098,132.448 -3.102,132.470 -3.108,132.476 -3.123,132.520 -3.133,132.532 -3.137,132.544 -3.149,132.544 -3.147,132.531 -3.136,132.517 -3.130,132.475 -3.119,132.457 -3.097,132.439 -3.098,132.448</polygon>
+      <polygon>-2.820,132.424 -2.821,132.429 -2.821,132.431 -2.830,132.493 -2.845,132.536 -2.852,132.553 -2.885,132.594 -2.906,132.630 -2.915,132.640 -2.918,132.644 -2.942,132.671 -2.956,132.689 -3.079,132.518 -3.043,132.481 -3.000,132.419 -2.995,132.419 -2.985,132.386 -2.969,132.352 -2.963,132.348 -2.959,132.359 -2.949,132.365 -2.947,132.366 -2.947,132.366 -2.820,132.404 -2.820,132.405 -2.819,132.411 -2.820,132.424</polygon>
+    </area>
+  </info>
+</alert>
