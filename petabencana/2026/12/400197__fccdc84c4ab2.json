@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-09T23:00:47.389Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        102.2619111977,
+        0.2388216411
+      ]
+    },
+    "properties": {
+      "pkey": "400197",
+      "created_at": "2026-12-09T22:46:58.597Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "97c91ed8-2648-41f6-bba8-700f5eeb0402",
+      "image_url": "https://images.petabencana.id/97c91ed8-2648-41f6-bba8-700f5eeb0402.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 120
+      },
+      "tags": {
+        "city": "PELALAWAN",
+        "district_id": null,
+        "region_code": "1405",
+        "local_area_id": null,
+        "instance_region_code": "ID-RI"
+      },
+      "title": null,
+      "text": "Riau (Kab. Pelalawan), banjir dengan tinggi muka air 80–120 cm melanda 4 kecamatan, 7 desa, dan 2 kelurahan (update 4-9 Des 2026)",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}

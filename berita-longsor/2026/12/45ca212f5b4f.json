@@ -1,0 +1,28 @@
+{
+  "guid": "CBMinwFBVV95cUxObVVfSGVzRVhRQi1WMVE2dkRoZm5MTmVWcXh1eHJja19yUnU4ZmxxbF9CeEk2S2wtNGZwNWpwSzN2WnYtVWJDbnJnYnFQOHVkMEQ4VGdqcXVuM1d5WTV4VEx0bWkySEFaSVFOR1RrYjl3akMtYkNsNXpRWE1FNmdWU1pYaHp0Y3VNUnllUE9BMk5YNGgwUGZwRDBDZmJBNkE",
+  "title": "Longsor dan Jalan Amblas Terjang Aceh Tengah, Akses ke Nagan Raya Kembali Dibuka - rentak.id",
+  "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxObVVfSGVzRVhRQi1WMVE2dkRoZm5MTmVWcXh1eHJja19yUnU4ZmxxbF9CeEk2S2wtNGZwNWpwSzN2WnYtVWJDbnJnYnFQOHVkMEQ4VGdqcXVuM1d5WTV4VEx0bWkySEFaSVFOR1RrYjl3akMtYkNsNXpRWE1FNmdWU1pYaHp0Y3VNUnllUE9BMk5YNGgwUGZwRDBDZmJBNkE?oc=5",
+  "source": "rentak.id",
+  "source_url": "https://rentak.id",
+  "published_at": "2026-12-09T21:30:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-09T23:00:47.389Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.15",
+      "nama": "Kabupaten Nagan Raya",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
