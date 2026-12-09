@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwwFBVV95cUxPVDNHNjl3Z0RPSmsyZFgyN1NFWlFvWk51WmJXUFd6RnhsWGFtNWc4dGYtdmN0T0I0ckRRNGhJdjFpbXJiQ2p5aGVYMkdMcWJjSVU4bmNSVm55blUzc2tYZHdpbExqTXIwc01US2c0aVFDdG1UYjliWWwzOU9WUGlOWWZDUGU0RTBzdDBpTnN6Y2FSYjJrVjdyTkpsUUhXTmpOMXVZSXRqQkRicGpPalJuYzFIZW56MS1yVHR3VUI2M21GaGc",
+  "title": "Jalan di Tasikmalaya Selatan Tertutup Longsor, Pengendara Diminta Waspada Saat Turun Hujan - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPVDNHNjl3Z0RPSmsyZFgyN1NFWlFvWk51WmJXUFd6RnhsWGFtNWc4dGYtdmN0T0I0ckRRNGhJdjFpbXJiQ2p5aGVYMkdMcWJjSVU4bmNSVm55blUzc2tYZHdpbExqTXIwc01US2c0aVFDdG1UYjliWWwzOU9WUGlOWWZDUGU0RTBzdDBpTnN6Y2FSYjJrVjdyTkpsUUhXTmpOMXVZSXRqQkRicGpPalJuYzFIZW56MS1yVHR3VUI2M21GaGc?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://bandung.kompas.com",
+  "published_at": "2026-12-09T06:49:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-09T07:15:33.610Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.06",
+      "nama": "Kabupaten Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.78",
+      "nama": "Kota Tasikmalaya",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

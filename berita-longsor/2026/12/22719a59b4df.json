@@ -1,0 +1,23 @@
+{
+  "guid": "CBMiwwFBVV95cUxPXzdBQjJaLUdOZ3YwNURFQW9sVmVaZjRCQTVxV250dkI0bVBmaHpRZTA3S0lyX1lFejFnX3NlZjhocGo0X3NOQzB2OEI1c2U3Z2xzWkV3RU9iM0RIRFNwVVUxdWFRdTVCZ0pIeEVkeXFDQ1BTYTJWVWVPQnR5amk2U3d2OU9BUzI0eXdyNU1EYVg4Zk5IRzFGQnBCeFE0WGNxN2wza2Z1UzBhdGgxYUg0WVR2aHlISVN3WW1RRnl2ck9ELXM",
+  "title": "Kementerian PU Pastikan Akses Jalan Terdampak Longsor di Aceh Tengah Kembali Terbuka - Berita Nasional - Media Pencerah Bangsa",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPXzdBQjJaLUdOZ3YwNURFQW9sVmVaZjRCQTVxV250dkI0bVBmaHpRZTA3S0lyX1lFejFnX3NlZjhocGo0X3NOQzB2OEI1c2U3Z2xzWkV3RU9iM0RIRFNwVVUxdWFRdTVCZ0pIeEVkeXFDQ1BTYTJWVWVPQnR5amk2U3d2OU9BUzI0eXdyNU1EYVg4Zk5IRzFGQnBCeFE0WGNxN2wza2Z1UzBhdGgxYUg0WVR2aHlISVN3WW1RRnl2ck9ELXM?oc=5",
+  "source": "Berita Nasional - Media Pencerah Bangsa",
+  "source_url": "https://beritanasional.com",
+  "published_at": "2026-12-09T05:02:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-09T07:15:33.610Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
