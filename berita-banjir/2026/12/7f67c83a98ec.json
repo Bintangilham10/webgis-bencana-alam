@@ -1,0 +1,23 @@
+{
+  "guid": "CBMiwwFBVV95cUxQbUlwekp3TkU4MnIydTZKRWMzZWlwQXQ3cjJBVU81S1VGQ29Vb1plNHE3WWQtWWRtZUUweG93M2l0X3FXQmgtaHgydmxUa1N5aTl2NWQ0cmkwYkhNZ3VWLUNZblFKU3JGZG1jdFNrTnMwWTNfdExXWE5mY0dZbzh2RDFoTC0tajVBUHJqSlhoSE5zQlhreFgtSDJsbkpEZjBIdUJaZ2lTakQyX2VCMF9LbEM3UmxjYi1LMEtLSktWQ3d3NU0",
+  "title": "BNPB Catat Jumlah Korban Bencana Banjir di Bener Meriah Aceh Bertambah Jadi 28.460 Jiwa - Radarbangsa.com",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQbUlwekp3TkU4MnIydTZKRWMzZWlwQXQ3cjJBVU81S1VGQ29Vb1plNHE3WWQtWWRtZUUweG93M2l0X3FXQmgtaHgydmxUa1N5aTl2NWQ0cmkwYkhNZ3VWLUNZblFKU3JGZG1jdFNrTnMwWTNfdExXWE5mY0dZbzh2RDFoTC0tajVBUHJqSlhoSE5zQlhreFgtSDJsbkpEZjBIdUJaZ2lTakQyX2VCMF9LbEM3UmxjYi1LMEtLSktWQ3d3NU0?oc=5",
+  "source": "Radarbangsa.com",
+  "source_url": "https://www.radarbangsa.com",
+  "published_at": "2026-12-09T00:01:00.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-09T16:45:32.269Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "guid": "CBMirgFBVV95cUxPVjcwX3hPOEVZU3RlR2FJMzRFbnYxUU9WM3BJTnhzN2YzdG9ZWlptNnZueVhxdlNkUmNSenJlMXgydjNrUnBUVklCN0o4dFFWMWowbHpvMnhSenQtRlI1RFJoTnQwTVJLN3RwTlQtME5ZY2VoQzBFZGo0S0NnSm9VeHY4Q0hQc2I4amU3RjIyNXJLZ3BGT290aDF3bGV4OTdicTBXLUJKV3d4ZENMa0E",
+  "title": "KSP Tinjau Kesiapan Irigasi Air Tanah dan Pengendalian Banjir Cimanuk di Indramayu - Kantor Staf Presiden (KSP)",
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPVjcwX3hPOEVZU3RlR2FJMzRFbnYxUU9WM3BJTnhzN2YzdG9ZWlptNnZueVhxdlNkUmNSenJlMXgydjNrUnBUVklCN0o4dFFWMWowbHpvMnhSenQtRlI1RFJoTnQwTVJLN3RwTlQtME5ZY2VoQzBFZGo0S0NnSm9VeHY4Q0hQc2I4amU3RjIyNXJLZ3BGT290aDF3bGV4OTdicTBXLUJKV3d4ZENMa0E?oc=5",
+  "source": "Kantor Staf Presiden (KSP)",
+  "source_url": "https://www.ksp.go.id",
+  "published_at": "2026-12-09T14:14:15.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-09T16:45:32.269Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.12",
+      "nama": "Kabupaten Indramayu",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
