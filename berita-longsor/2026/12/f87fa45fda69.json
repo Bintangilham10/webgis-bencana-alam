@@ -1,0 +1,28 @@
+{
+  "guid": "CBMihAFBVV95cUxOX2JOZ2lCRU1Bb2t4dWU2cXA2WTBqQnA5dXZKYXFNQ0tOTUNMWWhqZW1xWkJoTmY2U0FHV1Z5ZFVHaGp6YmwxdkR1T3V4VG4ybmlhN0FEZ0szenhNWC0tcGJ0N3VWcHNoNTF5RE1tWEUxVkxDdUp1R05BbnRVNHlLb1RkWGo",
+  "title": "Banjir dan Longsor Rusak 41 Jembatan di Aceh Tengah dan Bener Meriah - Gemarnews",
+  "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOX2JOZ2lCRU1Bb2t4dWU2cXA2WTBqQnA5dXZKYXFNQ0tOTUNMWWhqZW1xWkJoTmY2U0FHV1Z5ZFVHaGp6YmwxdkR1T3V4VG4ybmlhN0FEZ0szenhNWC0tcGJ0N3VWcHNoNTF5RE1tWEUxVkxDdUp1R05BbnRVNHlLb1RkWGo?oc=5",
+  "source": "Gemarnews",
+  "source_url": "https://www.gemarnews.com",
+  "published_at": "2026-12-09T01:17:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-09T04:15:32.964Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
