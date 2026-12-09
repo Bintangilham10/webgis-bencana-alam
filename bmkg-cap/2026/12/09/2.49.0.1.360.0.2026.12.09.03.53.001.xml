@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.09.03.53.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-09T10:30:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-09T10:45:00+08:00</effective>
+    <expires>2026-12-09T12:00:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Nusa Tenggara Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 09 December 2026, 10:45 WITA di sebagian wilayah Nusa Tenggara Timur, khususnya di ADONARA TENGAH, ADONARA TIMUR, BUYASURI, ILE BOLENG, KELUBAGOLIT, OMESURI, WITIHAMA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 09 December 2026, 12:00 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CNT/2026/12/09/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Nusa Tenggara Timur</areaDesc>
+      <polygon>-8.304,123.179 -8.311,123.184 -8.323,123.209 -8.343,123.253 -8.387,123.218 -8.385,123.179 -8.391,123.163 -8.391,123.130 -8.402,123.110 -8.402,123.101 -8.385,123.097 -8.364,123.103 -8.347,123.120 -8.353,123.126 -8.364,123.148 -8.347,123.158 -8.341,123.174 -8.334,123.179 -8.311,123.176 -8.304,123.179</polygon>
+      <polygon>-8.343,123.253 -8.323,123.209 -8.304,123.199 -8.268,123.212 -8.259,123.225 -8.252,123.254 -8.245,123.267 -8.258,123.264 -8.285,123.245 -8.294,123.245 -8.303,123.252 -8.331,123.246 -8.343,123.253</polygon>
+      <polygon>-8.315,123.304 -8.342,123.266 -8.343,123.253 -8.331,123.246 -8.303,123.252 -8.294,123.245 -8.285,123.245 -8.258,123.264 -8.245,123.267 -8.245,123.267 -8.251,123.290 -8.247,123.302 -8.254,123.309 -8.258,123.326 -8.264,123.334 -8.275,123.332 -8.285,123.323 -8.296,123.305 -8.315,123.304</polygon>
+      <polygon>-8.256,123.338 -8.251,123.332 -8.246,123.334 -8.251,123.339 -8.256,123.338</polygon>
+      <polygon>-8.387,123.218 -8.343,123.253 -8.342,123.266 -8.315,123.304 -8.360,123.308 -8.388,123.294 -8.394,123.278 -8.396,123.231 -8.387,123.218</polygon>
+      <polygon>-8.304,123.179 -8.311,123.176 -8.334,123.179 -8.341,123.174 -8.347,123.158 -8.364,123.148 -8.353,123.126 -8.326,123.140 -8.287,123.123 -8.272,123.152 -8.282,123.160 -8.292,123.177 -8.298,123.182 -8.304,123.179</polygon>
+      <polygon>-8.272,123.790 -8.274,123.786 -8.277,123.790 -8.279,123.787 -8.284,123.770 -8.299,123.753 -8.319,123.740 -8.346,123.731 -8.376,123.705 -8.406,123.695 -8.418,123.682 -8.366,123.691 -8.357,123.688 -8.330,123.670 -8.311,123.651 -8.251,123.639 -8.238,123.627 -8.229,123.606 -8.222,123.605 -8.219,123.611 -8.223,123.619 -8.214,123.632 -8.214,123.646 -8.221,123.657 -8.229,123.660 -8.241,123.656 -8.245,123.651 -8.243,123.644 -8.247,123.644 -8.253,123.668 -8.254,123.693 -8.249,123.702 -8.238,123.704 -8.237,123.713 -8.223,123.697 -8.215,123.698 -8.210,123.729 -8.181,123.758 -8.219,123.782 -8.272,123.790</polygon>
+      <polygon>-8.272,123.790 -8.219,123.782 -8.181,123.758 -8.167,123.782 -8.175,123.806 -8.188,123.817 -8.198,123.838 -8.215,123.853 -8.224,123.855 -8.221,123.860 -8.213,123.861 -8.210,123.868 -8.211,123.905 -8.244,123.925 -8.253,123.918 -8.272,123.864 -8.278,123.835 -8.269,123.805 -8.272,123.790</polygon>
+    </area>
+  </info>
+</alert>
