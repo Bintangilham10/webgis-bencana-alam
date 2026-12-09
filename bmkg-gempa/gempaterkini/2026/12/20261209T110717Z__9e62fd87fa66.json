@@ -1,0 +1,17 @@
+{
+  "feed": "gempaterkini",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json",
+  "first_seen_at": "2026-12-09T11:15:31.945Z",
+  "data": {
+    "Tanggal": "09 Des 2026",
+    "Jam": "18:07:17 WIB",
+    "DateTime": "2026-12-09T11:07:17+00:00",
+    "Coordinates": "3.80,123.06",
+    "Lintang": "3.80 LU",
+    "Bujur": "123.06 BT",
+    "Magnitude": "5.3",
+    "Kedalaman": "534 km",
+    "Wilayah": "270 km BaratLaut TAHUNA-KEP.SANGIHE-SULUT",
+    "Potensi": "Tidak berpotensi tsunami"
+  }
+}
