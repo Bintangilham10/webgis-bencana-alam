@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.09.10.62.005</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-09T17:22:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-09T17:30:00+07:00</effective>
+    <expires>2026-12-09T19:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Tengah</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 09 December 2026, 17:30 WIB di sebagian wilayah Kalimantan Tengah, khususnya di PULAU MALAN.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 09 December 2026, 19:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKG/2026/12/09/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Tengah</areaDesc>
+      <polygon>-1.589,113.459 -1.616,113.419 -1.691,113.324 -1.758,113.206 -1.760,113.197 -1.782,113.164 -1.815,113.127 -1.795,113.097 -1.768,113.027 -1.718,112.990 -1.689,113.014 -1.603,113.068 -1.563,113.100 -1.542,113.124 -1.516,113.154 -1.440,113.309 -1.485,113.339 -1.526,113.361 -1.561,113.430 -1.578,113.435 -1.589,113.459</polygon>
+    </area>
+  </info>
+</alert>
