@@ -1,0 +1,19 @@
+{
+  "feed": "autogempa",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+  "first_seen_at": "2026-12-09T12:30:40.983Z",
+  "data": {
+    "Tanggal": "09 Des 2026",
+    "Jam": "19:03:12 WIB",
+    "DateTime": "2026-12-09T12:03:12+00:00",
+    "Coordinates": "-6.20,104.83",
+    "Lintang": "6.20 LS",
+    "Bujur": "104.83 BT",
+    "Magnitude": "4.6",
+    "Kedalaman": "8 km",
+    "Wilayah": "Pusat gempa berada di laut 82 km Selatan Tanggamus",
+    "Potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "Dirasakan": "II Bandar Lampung, II Pesawaran",
+    "Shakemap": "20261209190312.mmi.jpg"
+  }
+}
