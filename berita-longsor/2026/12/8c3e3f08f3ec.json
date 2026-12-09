@@ -1,0 +1,23 @@
+{
+  "guid": "CBMimAFBVV95cUxObzJOMEZ6V0o5MUxhMThnV3VaQ0I4RUFuZk93ODhDMG5MbllrT3kwQ3hCeGFXbENDTjNKWVZYUTFSd3VwVE4xeDB6Tjg3dmk0dk5LZ1FubjMyRENxbmdBOEVxbkpJZGRuX2NwcW5YRHd6d1VXX3JjOW4tclZ5ZGhicTB3YjdUU05qZV9SZlc2ZlRjT1RCeDNNRA",
+  "title": "Jalan Nasional Terdampak Longsor di Aceh Tengah Kembali Dibuka - Majalah Lintas",
+  "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObzJOMEZ6V0o5MUxhMThnV3VaQ0I4RUFuZk93ODhDMG5MbllrT3kwQ3hCeGFXbENDTjNKWVZYUTFSd3VwVE4xeDB6Tjg3dmk0dk5LZ1FubjMyRENxbmdBOEVxbkpJZGRuX2NwcW5YRHd6d1VXX3JjOW4tclZ5ZGhicTB3YjdUU05qZV9SZlc2ZlRjT1RCeDNNRA?oc=5",
+  "source": "Majalah Lintas",
+  "source_url": "https://www.majalahlintas.com",
+  "published_at": "2026-12-09T10:01:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-09T10:30:38.793Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

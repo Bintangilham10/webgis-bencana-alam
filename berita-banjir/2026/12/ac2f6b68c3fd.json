@@ -1,0 +1,21 @@
+{
+  "guid": "CBMif0FVX3lxTE9ZVWduUUtxZ3g5NUdmbTdZdGdDMzdBZlhkUHdidmtrYmUwWXVRanVDRUlZSnNVLUtCUWtaemVnVW11cUdGT1NueVkxcGZJWVJic19zYVlJcXpCT1R0bk5ZbGxKUTkxOVQ0aEtSLVNUMy1uZkYxRzJGT0pkT3pYZUk",
+  "title": "4 Kecamatan di Kota Padang Terendam Banjir - Holopis",
+  "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9ZVWduUUtxZ3g5NUdmbTdZdGdDMzdBZlhkUHdidmtrYmUwWXVRanVDRUlZSnNVLUtCUWtaemVnVW11cUdGT1NueVkxcGZJWVJic19zYVlJcXpCT1R0bk5ZbGxKUTkxOVQ0aEtSLVNUMy1uZkYxRzJGT0pkT3pYZUk?oc=5",
+  "source": "Holopis",
+  "source_url": "https://holopis.com",
+  "published_at": "2026-12-09T08:55:39.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-09T10:30:38.793Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

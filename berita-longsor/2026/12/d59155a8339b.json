@@ -1,0 +1,28 @@
+{
+  "guid": "CBMi1AFBVV95cUxQMElnQmU0Q0trQkFBZmt1MTctVUlmVjVHdjI1cVF2SU9USUN0R2cxVENzTDh0YXFmUGNodDRZUmtCcHFnNC16RHVGYnVKLU9jTmxoNjZadlo3VkdwbklZMEIzUWZoSTVSbTliUzExMGlwX3Q3U3I3OFQ3czhyUVBZZWhPLWhFYVpySGxWM1NEODFzdFk2V0lSc2FzZVhReUFlTG9QWkJaX1hMSDlmOWJkMkRiSnlkR1RHX1NWcFNSb2l3Z3ZZUnpuX0E1b3d3Snl4bUpmeQ",
+  "title": "Jalan di Sungai Gelam Putus Akibat Longsor, Polda Jambi Selidiki Dugaan Aktivitas Tambang Batu Bara - MakalamNews",
+  "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQMElnQmU0Q0trQkFBZmt1MTctVUlmVjVHdjI1cVF2SU9USUN0R2cxVENzTDh0YXFmUGNodDRZUmtCcHFnNC16RHVGYnVKLU9jTmxoNjZadlo3VkdwbklZMEIzUWZoSTVSbTliUzExMGlwX3Q3U3I3OFQ3czhyUVBZZWhPLWhFYVpySGxWM1NEODFzdFk2V0lSc2FzZVhReUFlTG9QWkJaX1hMSDlmOWJkMkRiSnlkR1RHX1NWcFNSb2l3Z3ZZUnpuX0E1b3d3Snl4bUpmeQ?oc=5",
+  "source": "MakalamNews",
+  "source_url": "https://www.makalamnews.id",
+  "published_at": "2026-12-09T09:40:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-09T10:30:38.793Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "12.19",
+      "nama": "Kabupaten Batu Bara",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}
