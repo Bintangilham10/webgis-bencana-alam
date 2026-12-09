@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.09.07.33.005</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-09T14:28:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-09T14:38:00+07:00</effective>
+    <expires>2026-12-09T17:58:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Tengah</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 09 December 2026, 14:38 WIB di sebagian wilayah Jawa Tengah, khususnya di KAJEN.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 09 December 2026, 17:58 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJH/2026/12/09/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Tengah</areaDesc>
+      <polygon>-6.992,109.603 -7.014,109.595 -7.019,109.601 -7.048,109.600 -7.058,109.606 -7.080,109.603 -7.118,109.620 -7.125,109.620 -7.119,109.596 -7.101,109.559 -7.098,109.545 -7.087,109.535 -7.077,109.535 -7.072,109.531 -7.071,109.525 -7.066,109.525 -7.052,109.544 -7.028,109.539 -7.030,109.545 -7.042,109.543 -7.041,109.550 -7.031,109.554 -7.022,109.551 -7.013,109.557 -7.006,109.551 -7.008,109.564 -6.991,109.581 -6.989,109.595 -6.992,109.603</polygon>
+    </area>
+  </info>
+</alert>
