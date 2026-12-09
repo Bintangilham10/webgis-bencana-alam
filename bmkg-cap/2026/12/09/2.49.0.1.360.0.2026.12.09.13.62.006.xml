@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.09.12.62.006</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-09T19:20:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-09T19:30:00+07:00</effective>
+    <expires>2026-12-09T21:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Tengah</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 09 December 2026, 19:30 WIB di sebagian wilayah Kalimantan Tengah, khususnya di BASARANG, KAPUAS KUALA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 09 December 2026, 21:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKG/2026/12/09/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Tengah</areaDesc>
+      <polygon>-3.285,114.382 -3.300,114.380 -3.308,114.372 -3.320,114.372 -3.343,114.354 -3.353,114.346 -3.386,114.359 -3.411,114.356 -3.421,114.346 -3.436,114.347 -3.442,114.352 -3.462,114.349 -3.456,114.339 -3.456,114.320 -3.396,114.251 -3.387,114.250 -3.383,114.259 -3.374,114.263 -3.365,114.245 -3.380,114.209 -3.236,114.281 -3.257,114.325 -3.234,114.364 -3.253,114.380 -3.275,114.362 -3.285,114.382</polygon>
+      <polygon>-2.940,114.372 -2.961,114.382 -2.999,114.360 -3.019,114.370 -3.040,114.316 -3.044,114.307 -3.043,114.284 -2.953,114.223 -2.921,114.256 -2.911,114.265 -2.874,114.275 -2.897,114.302 -2.913,114.309 -2.915,114.362 -2.940,114.372</polygon>
+    </area>
+  </info>
+</alert>

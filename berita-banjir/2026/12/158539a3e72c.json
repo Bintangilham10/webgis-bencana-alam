@@ -1,0 +1,28 @@
+{
+  "guid": "CBMi-AFBVV95cUxOV1Y5MGMwdS1iaC1oc0Z2QTlMU1dPUjZDLWpIbWNGZlh5VXdmcktuZ3Z3LWRjb1NmeVVsZEVVQjd6dUgtc3h1OGRkZDNoU3JkNTBuWUxjajVhN3FnVUpSWmpDaU0taVlBWnltSGkxRGR6VFBYNDQxRW1XemVjUDZjaGZuU0J3N3E5OW04UjNiYWJGZXowQWlVR0I5S3dwT1VDTG93UXNFbTN2WEZra1g1NjVXd2lJQjg0bzFQX1VvQTRuRkZULTJFc2hqVk13ZjUxX3ZZRmdVRy1FOWtJRlJWRFpoQXhVOEQ2WDVpSmpuN1JvN08tVzRPWQ",
+  "title": "Kurangi Risiko Banjir di Denpasar dan Badung, BWS Bali Penida Susun Masterplan Pengendalian Banjir Tukad Badung - Ditjen SDA",
+  "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOV1Y5MGMwdS1iaC1oc0Z2QTlMU1dPUjZDLWpIbWNGZlh5VXdmcktuZ3Z3LWRjb1NmeVVsZEVVQjd6dUgtc3h1OGRkZDNoU3JkNTBuWUxjajVhN3FnVUpSWmpDaU0taVlBWnltSGkxRGR6VFBYNDQxRW1XemVjUDZjaGZuU0J3N3E5OW04UjNiYWJGZXowQWlVR0I5S3dwT1VDTG93UXNFbTN2WEZra1g1NjVXd2lJQjg0bzFQX1VvQTRuRkZULTJFc2hqVk13ZjUxX3ZZRmdVRy1FOWtJRlJWRFpoQXhVOEQ2WDVpSmpuN1JvN08tVzRPWQ?oc=5",
+  "source": "Ditjen SDA",
+  "source_url": "https://sda.pu.go.id",
+  "published_at": "2026-12-09T10:29:37.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-09T13:30:51.806Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "51.71",
+      "nama": "Kota Denpasar",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "51.03",
+      "nama": "Kabupaten Badung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bali"
+  ]
+}

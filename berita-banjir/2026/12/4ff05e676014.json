@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiU0FVX3lxTE85MEFHMmk4UTVxT0QxVzJGTmdpRGMwa3N5NUNyT0RJWlVRRFJyNlhCN0psSEc3dlA2clZhcXBnVmhIOHR5Y3c5QlBNUmFzOHJsNTFn",
+  "title": "TNI AD Kerahkan 1.100 Personel Bantu Korban Banjir Bener Meriah - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE85MEFHMmk4UTVxT0QxVzJGTmdpRGMwa3N5NUNyT0RJWlVRRFJyNlhCN0psSEc3dlA2clZhcXBnVmhIOHR5Y3c5QlBNUmFzOHJsNTFn?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-09T12:11:35.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-09T13:30:51.806Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
