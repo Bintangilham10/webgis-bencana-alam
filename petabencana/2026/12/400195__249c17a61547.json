@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-09T13:00:48.384Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        125.4816541925,
+        3.6033147799
+      ]
+    },
+    "properties": {
+      "pkey": "400195",
+      "created_at": "2026-12-09T12:46:56.142Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "4e37ba24-a59d-4de3-931b-4db621247b9f",
+      "image_url": "https://images.petabencana.id/4e37ba24-a59d-4de3-931b-4db621247b9f.jpg",
+      "disaster_type": "earthquake",
+      "is_training": false,
+      "report_data": {
+        "report_type": "structure",
+        "structureFailure": 0
+      },
+      "tags": {
+        "city": "KEPULAUAN SANGIHE",
+        "district_id": null,
+        "region_code": "7103",
+        "local_area_id": null,
+        "instance_region_code": null
+      },
+      "title": null,
+      "text": "terjadi gempa 5.3 mag. di laut barat Tahuna, Kep. Sangihe, Sulawesi Utara (09/12)",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
