@@ -1,0 +1,23 @@
+{
+  "guid": "CBMimwFBVV95cUxNQWw1bkhTM1BoVjJtYTl6ci0yU2w4R1M4c1o2Um16VVBqUXJzclZNSmQtU0lRYkV3c1hsd2xMLTdNOGdaZ1g4aTlsemFVOUFweWNTeVJWeFdNWXRKMFJuODk1UjBHV3Z6TU5ndFZBTGhuNXdSS1ZvZEh3VS1qQ2ZCNUxzcjJhN1Y4ckx1Um1JUzJVcEdxb1RPd0ZmUQ",
+  "title": "SAR Padang Pantau Dampak Banjir dan Longsor di Sumbar - RRI.co.id",
+  "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNQWw1bkhTM1BoVjJtYTl6ci0yU2w4R1M4c1o2Um16VVBqUXJzclZNSmQtU0lRYkV3c1hsd2xMLTdNOGdaZ1g4aTlsemFVOUFweWNTeVJWeFdNWXRKMFJuODk1UjBHV3Z6TU5ndFZBTGhuNXdSS1ZvZEh3VS1qQ2ZCNUxzcjJhN1Y4ckx1Um1JUzJVcEdxb1RPd0ZmUQ?oc=5",
+  "source": "RRI.co.id",
+  "source_url": "https://rri.co.id",
+  "published_at": "2026-12-09T17:42:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-09T19:45:34.903Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Sumatera Barat"
+  ]
+}

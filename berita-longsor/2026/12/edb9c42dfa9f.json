@@ -1,0 +1,28 @@
+{
+  "guid": "CBMimAFBVV95cUxPa255VVRTLThNMHdJX2lmVFlXYVFYeWhiUjV4Zm5ZSXZNanBVTEd4UThqVjUxYk5SM1VvMWE4VTBJWXdVcTdLNHBZOWlCa0prRTY5aWl4YTVpdzZ5bElnVTBlOHJlVDJfTWwtQXlCdWZvbWY1X3BDZGhHY2plMDlRTWdIUHJDNWRzZHhUSDJQbjdrWXc1RDNlOQ",
+  "title": "Polda Jambi Selidiki Penyebab Longsor hingga Jalan Putus di Muaro Jambi - Ungkap News",
+  "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPa255VVRTLThNMHdJX2lmVFlXYVFYeWhiUjV4Zm5ZSXZNanBVTEd4UThqVjUxYk5SM1VvMWE4VTBJWXdVcTdLNHBZOWlCa0prRTY5aWl4YTVpdzZ5bElnVTBlOHJlVDJfTWwtQXlCdWZvbWY1X3BDZGhHY2plMDlRTWdIUHJDNWRzZHhUSDJQbjdrWXc1RDNlOQ?oc=5",
+  "source": "Ungkap News",
+  "source_url": "https://ungkap.co.id",
+  "published_at": "2026-12-09T13:50:34.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-09T19:45:34.903Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "15.05",
+      "nama": "Kabupaten Muaro Jambi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}

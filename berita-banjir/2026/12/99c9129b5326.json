@@ -1,0 +1,23 @@
+{
+  "guid": "CBMijwFBVV95cUxQWkduZnBFbllQSUxLMndZVzBaTEJUZFlPLXZKM0hFc1ZMYVpHS2JGOHdHRGp5VExlYVZJUFUxUGd6THl2bHhpRVBIOWJNSDBfY2p0eEpKVTJiZkRQMXRiQktIWGVMVzZjNkRpQ08yWW4yS0hPeVIzTVRmRUYtU1B2OV9kQnBTam1fWFlNclh1Yw",
+  "title": "Banjir Bandang dan Longsor Terjang Aceh Tengah, 12 Desa Terisolir - Inipasti",
+  "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQWkduZnBFbllQSUxLMndZVzBaTEJUZFlPLXZKM0hFc1ZMYVpHS2JGOHdHRGp5VExlYVZJUFUxUGd6THl2bHhpRVBIOWJNSDBfY2p0eEpKVTJiZkRQMXRiQktIWGVMVzZjNkRpQ08yWW4yS0hPeVIzTVRmRUYtU1B2OV9kQnBTam1fWFlNclh1Yw?oc=5",
+  "source": "Inipasti",
+  "source_url": "https://inipasti.com",
+  "published_at": "2026-12-09T13:51:04.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-09T19:45:34.903Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

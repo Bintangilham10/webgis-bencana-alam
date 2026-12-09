@@ -1,0 +1,23 @@
+{
+  "guid": "CBMiU0FVX3lxTE14ZDRkay1tZGd3cGhpSjFuTWVoN1E0bHluRmlvbzh3WU80YUt6NmpkV05hQXFZZ0xSNFBfYWpkYkEyT1N3SHZUQ3FtVDRyemlkcEtj",
+  "title": "Safrizal Kerahkan Alat Berat Tangani Longsor di Aceh Tengah - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE14ZDRkay1tZGd3cGhpSjFuTWVoN1E0bHluRmlvbzh3WU80YUt6NmpkV05hQXFZZ0xSNFBfYWpkYkEyT1N3SHZUQ3FtVDRyemlkcEtj?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-09T17:22:49.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-09T19:45:34.903Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
