@@ -1,0 +1,28 @@
+{
+  "guid": "CBMiwgFBVV95cUxNanZSZzNhTE5jeEt0bUJqNzVzek5laFg0QlduS3o5WjdyZXlzV0hiLWx6RmpjdTM3Q0xfUElwZGNiRGd4NWxBNmZySVJELUlsTUdCbnkwekExVTMwQ2FIc1Yzb0JkUzN6M1lqYmpiNm9pMGdPREFvOXpOZ1FYQUI2T1lGeFpMS0loeEpmMFZ2Y2hGOW5aanJoQk9sMkVXZjdER21xUTJRcGJ6TVNURzk1TExVZDBwMHl1eEhZbjZUMkJnZw",
+  "title": "Banjir Picu Kerusakan Infrastruktur di Aceh Tengah dan Bener Meriah, 41 Jembatan Rusak - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNanZSZzNhTE5jeEt0bUJqNzVzek5laFg0QlduS3o5WjdyZXlzV0hiLWx6RmpjdTM3Q0xfUElwZGNiRGd4NWxBNmZySVJELUlsTUdCbnkwekExVTMwQ2FIc1Yzb0JkUzN6M1lqYmpiNm9pMGdPREFvOXpOZ1FYQUI2T1lGeFpMS0loeEpmMFZ2Y2hGOW5aanJoQk9sMkVXZjdER21xUTJRcGJ6TVNURzk1TExVZDBwMHl1eEhZbjZUMkJnZw?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://regional.kompas.com",
+  "published_at": "2026-12-08T22:16:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-09T01:15:30.167Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

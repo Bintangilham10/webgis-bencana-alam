@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiswFBVV95cUxPdjdaX1B5cHJzdGZnQnJQTHJzRmNLWVdNZnFTRlNNU1NwQTFUZXRhZXNTeF9MZ0hyNFVXQVo1TmxIb3VJS29td0pBTGNGNGdkWUVmaXBjR0s2c0l0WkYzdDJIV2VHQWRYd3BqXzFFNGNrTThhcmNJWDFWa29zVXdNdmhGdEJ2Y1RINExpYWd4NDJPa2pTTmd1VnZVQ2huaEhwWF9BQm4zZW1xSmV1QmxrNUdrQQ",
+  "title": "Tim SAR Gabungan Evakuasi 41 Warga Terdampak Banjir di Padang - TVRI Sumatera Barat",
+  "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdjdaX1B5cHJzdGZnQnJQTHJzRmNLWVdNZnFTRlNNU1NwQTFUZXRhZXNTeF9MZ0hyNFVXQVo1TmxIb3VJS29td0pBTGNGNGdkWUVmaXBjR0s2c0l0WkYzdDJIV2VHQWRYd3BqXzFFNGNrTThhcmNJWDFWa29zVXdNdmhGdEJ2Y1RINExpYWd4NDJPa2pTTmd1VnZVQ2huaEhwWF9BQm4zZW1xSmV1QmxrNUdrQQ?oc=5",
+  "source": "TVRI Sumatera Barat",
+  "source_url": "https://www.tvrisumbar.co.id",
+  "published_at": "2026-12-08T22:27:28.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-09T01:15:30.167Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
