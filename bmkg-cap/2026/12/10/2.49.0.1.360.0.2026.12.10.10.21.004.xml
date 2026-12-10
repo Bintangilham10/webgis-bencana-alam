@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.10.10.21.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-10T15:37:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-10T15:47:00+07:00</effective>
+    <expires>2026-12-10T18:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kep. Riau</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 10 December 2026, 15:47 WIB di sebagian wilayah Kep. Riau, khususnya di BATU AJI, BATU AMPAR, BUKIT BESTARI, KUNDUR, KUNDUR BARAT, LUBUK BAJA, SEKUPANG.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 10 December 2026, 18:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKR/2026/12/10/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kep. Riau</areaDesc>
+      <polygon>0.748,103.457 0.737,103.456 0.730,103.461 0.719,103.486 0.716,103.502 0.718,103.504 0.638,103.457 0.638,103.430 0.649,103.412 0.649,103.402 0.671,103.401 0.682,103.394 0.704,103.421 0.715,103.427 0.731,103.425 0.743,103.434 0.748,103.457</polygon>
+      <polygon>0.885,103.397 0.843,103.382 0.836,103.388 0.799,103.392 0.780,103.391 0.767,103.416 0.758,103.419 0.743,103.418 0.743,103.434 0.731,103.425 0.715,103.427 0.704,103.421 0.682,103.394 0.711,103.369 0.740,103.352 0.780,103.350 0.801,103.342 0.819,103.351 0.834,103.351 0.861,103.368 0.890,103.371 0.896,103.378 0.885,103.397</polygon>
+      <polygon>1.176,104.025 1.162,104.016 1.153,104.020 1.147,104.016 1.150,104.001 1.153,103.996 1.178,103.998 1.184,104.002 1.190,104.012 1.191,104.025 1.176,104.025</polygon>
+      <polygon>1.127,103.995 1.122,104.002 1.108,104.005 1.115,104.016 1.103,104.021 1.071,103.999 1.075,103.991 1.084,103.988 1.091,103.980 1.092,103.969 1.078,103.975 1.068,103.974 1.053,103.953 1.059,103.934 1.064,103.928 1.074,103.927 1.084,103.937 1.106,103.929 1.111,103.930 1.110,103.933 1.114,103.935 1.127,103.924 1.139,103.919 1.143,103.921 1.139,103.943 1.143,103.950 1.138,103.957 1.143,103.961 1.139,103.967 1.126,103.968 1.136,103.973 1.127,103.995</polygon>
+      <polygon>1.119,103.916 1.111,103.920 1.105,103.917 1.101,103.902 1.106,103.900 1.111,103.909 1.123,103.914 1.119,103.916</polygon>
+      <polygon>1.143,104.023 1.134,104.023 1.121,104.015 1.115,104.016 1.108,104.005 1.122,104.002 1.127,103.995 1.142,103.988 1.148,103.992 1.150,104.001 1.147,104.016 1.153,104.020 1.143,104.023</polygon>
+      <polygon>1.149,103.976 1.143,103.975 1.148,103.972 1.149,103.976</polygon>
+      <polygon>1.074,103.927 1.064,103.928 1.059,103.934 1.053,103.953 1.068,103.974 1.078,103.975 1.092,103.969 1.091,103.980 1.084,103.988 1.075,103.991 1.071,103.999 1.055,104.010 1.044,104.005 1.039,103.997 1.051,103.953 1.047,103.942 1.053,103.929 1.026,103.926 1.040,103.910 1.065,103.907 1.083,103.893 1.095,103.890 1.096,103.909 1.071,103.924 1.074,103.927</polygon>
+      <polygon>1.061,103.898 1.039,103.900 1.041,103.893 1.060,103.893 1.064,103.894 1.061,103.898</polygon>
+      <polygon>1.045,103.880 1.041,103.890 1.032,103.888 1.036,103.879 1.045,103.876 1.045,103.880</polygon>
+      <polygon>0.883,104.539 0.877,104.534 0.862,104.532 0.854,104.516 0.844,104.514 0.841,104.500 0.851,104.490 0.847,104.483 0.851,104.475 0.866,104.479 0.871,104.489 0.871,104.501 0.874,104.505 0.878,104.501 0.874,104.493 0.876,104.484 0.884,104.480 0.883,104.485 0.886,104.485 0.881,104.493 0.883,104.539</polygon>
+      <polygon>0.930,104.469 0.917,104.466 0.911,104.469 0.909,104.492 0.897,104.481 0.889,104.481 0.885,104.478 0.901,104.456 0.915,104.452 0.929,104.455 0.933,104.466 0.930,104.469</polygon>
+      <polygon>0.885,104.459 0.871,104.485 0.867,104.473 0.860,104.466 0.869,104.447 0.869,104.433 0.876,104.419 0.887,104.452 0.885,104.459</polygon>
+      <polygon>0.855,104.456 0.855,104.451 0.858,104.455 0.855,104.456</polygon>
+    </area>
+  </info>
+</alert>
