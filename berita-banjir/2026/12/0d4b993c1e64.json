@@ -1,0 +1,23 @@
+{
+  "guid": "CBMiU0FVX3lxTE5ieUFtWlJ4SldoNXBhcTZibHBRaWVGWkJnTmdjcGN2N1RENFlxTXNZTXRBRHVYQ2hxS1BaX3kwdll4R2xtNEliX253T2RrY0RqakRv",
+  "title": "Banjir dan Longsor Putus 18 Jembatan di Aceh Tengah - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5ieUFtWlJ4SldoNXBhcTZibHBRaWVGWkJnTmdjcGN2N1RENFlxTXNZTXRBRHVYQ2hxS1BaX3kwdll4R2xtNEliX253T2RrY0RqakRv?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-10T01:35:47.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-10T02:15:33.161Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
