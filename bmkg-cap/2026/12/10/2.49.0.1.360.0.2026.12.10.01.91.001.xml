@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.10.01.91.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-10T10:00:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-10T10:10:00+09:00</effective>
+    <expires>2026-12-10T12:10:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Papua</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 10 December 2026, 10:10 WIT di sebagian wilayah Papua, khususnya di ANGKAISERA, ANOTAUREI, BIAK KOTA, BIAK TIMUR, SWANDIWE, YAPEN SELATAN, YAWAKUKAT.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 10 December 2026, 12:10 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CPU/2026/12/10/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Papua</areaDesc>
+      <polygon>-1.887,136.251 -1.887,136.244 -1.890,136.239 -1.903,136.229 -1.910,136.230 -1.907,136.229 -1.908,136.224 -1.902,136.222 -1.883,136.226 -1.870,136.237 -1.868,136.244 -1.876,136.244 -1.887,136.251</polygon>
+      <polygon>-1.794,136.444 -1.815,136.452 -1.822,136.451 -1.829,136.461 -1.835,136.463 -1.845,136.460 -1.885,136.470 -1.895,136.467 -1.883,136.450 -1.889,136.437 -1.883,136.425 -1.878,136.423 -1.873,136.412 -1.883,136.408 -1.887,136.398 -1.873,136.387 -1.875,136.382 -1.881,136.379 -1.882,136.373 -1.881,136.368 -1.870,136.362 -1.864,136.344 -1.867,136.323 -1.863,136.313 -1.866,136.309 -1.852,136.303 -1.847,136.310 -1.853,136.318 -1.843,136.328 -1.788,136.324 -1.794,136.444</polygon>
+      <polygon>-1.879,136.350 -1.876,136.344 -1.872,136.349 -1.876,136.355 -1.879,136.350</polygon>
+      <polygon>-1.765,136.217 -1.780,136.258 -1.786,136.273 -1.884,136.275 -1.896,136.265 -1.911,136.263 -1.911,136.258 -1.887,136.251 -1.876,136.244 -1.868,136.244 -1.870,136.237 -1.883,136.226 -1.875,136.215 -1.874,136.215 -1.867,136.215 -1.863,136.214 -1.862,136.214 -1.862,136.215 -1.853,136.216 -1.850,136.216 -1.846,136.217 -1.824,136.216 -1.809,136.211 -1.791,136.205 -1.773,136.207 -1.764,136.208 -1.765,136.217</polygon>
+      <polygon>-1.787,136.300 -1.787,136.303 -1.788,136.323 -1.788,136.324 -1.843,136.328 -1.853,136.318 -1.847,136.310 -1.852,136.303 -1.866,136.309 -1.883,136.285 -1.884,136.275 -1.786,136.273 -1.787,136.300</polygon>
+      <polygon>-1.181,136.157 -1.186,136.162 -1.195,136.154 -1.200,136.142 -1.186,136.077 -1.175,136.053 -1.156,136.047 -1.147,136.036 -1.139,136.039 -1.149,136.065 -1.171,136.067 -1.179,136.081 -1.176,136.114 -1.183,136.135 -1.181,136.157</polygon>
+      <polygon>-1.042,136.195 -1.062,136.209 -1.081,136.209 -1.091,136.217 -1.083,136.235 -1.133,136.252 -1.163,136.259 -1.171,136.241 -1.173,136.207 -1.186,136.162 -1.181,136.157 -1.119,136.133 -1.037,136.164 -1.045,136.176 -1.042,136.195</polygon>
+      <polygon>-1.230,136.224 -1.232,136.231 -1.239,136.227 -1.257,136.205 -1.258,136.199 -1.248,136.189 -1.234,136.201 -1.230,136.224</polygon>
+      <polygon>-1.313,136.210 -1.307,136.205 -1.307,136.210 -1.313,136.210</polygon>
+      <polygon>-0.782,135.825 -0.788,135.838 -0.795,135.840 -0.814,135.838 -0.846,135.856 -0.856,135.858 -0.871,135.857 -0.893,135.880 -0.911,135.873 -0.919,135.877 -0.931,135.876 -0.962,135.863 -0.965,135.833 -0.982,135.794 -0.966,135.789 -0.941,135.788 -0.934,135.782 -0.890,135.767 -0.874,135.770 -0.812,135.742 -0.804,135.731 -0.802,135.724 -0.806,135.714 -0.803,135.709 -0.794,135.739 -0.757,135.784 -0.782,135.825</polygon>
+    </area>
+  </info>
+</alert>
