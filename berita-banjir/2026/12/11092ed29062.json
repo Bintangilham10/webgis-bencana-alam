@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiwwFBVV95cUxPVWpaZWJ3cHZPMHZSYzltZXBOUTg5YWY1Uk1DeVRKSDJNbEV5QmF1T05PaVN1RW1zbUNwcnZVRDk2WWhCX1BIeEZac2MtYWZyNk5oZUp4M05SVG51eDVHN0k1LTJENlZrWDBEQWlSMDJVcEQ3QWRvRlBlTVlpaVMyOGxHcUR3SzlSS1hwM2d1UHJpMWlGQ0RtZ3ozRXdtVUFJblpsNlBCOFFsQzZlSUx2TjFRaVd3S2t4b1ktcDFlTDFPbE0",
+  "title": "Hadapi Musim Hujan, BPBD Kota Serang Perkuat Mitigasi dan Petakan Wilayah Rawan Banjir - kim.serangkota.go.id",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPVWpaZWJ3cHZPMHZSYzltZXBOUTg5YWY1Uk1DeVRKSDJNbEV5QmF1T05PaVN1RW1zbUNwcnZVRDk2WWhCX1BIeEZac2MtYWZyNk5oZUp4M05SVG51eDVHN0k1LTJENlZrWDBEQWlSMDJVcEQ3QWRvRlBlTVlpaVMyOGxHcUR3SzlSS1hwM2d1UHJpMWlGQ0RtZ3ozRXdtVUFJblpsNlBCOFFsQzZlSUx2TjFRaVd3S2t4b1ktcDFlTDFPbE0?oc=5",
+  "source": "kim.serangkota.go.id",
+  "source_url": "https://kim.serangkota.go.id",
+  "published_at": "2026-12-10T07:33:02.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-10T08:45:32.624Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "36.73",
+      "nama": "Kota Serang",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

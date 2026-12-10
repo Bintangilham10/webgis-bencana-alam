@@ -1,0 +1,23 @@
+{
+  "guid": "CBMiuwFBVV95cUxPczB4cnltako1bllERXVNcUczZDc1MWNLWVV5S254Z0JWTXJMVkEwNEx0N2RuRi1VdlpzRlhpT1N2OFFucElwczRDVHA5a2VlczdCRUhwbnViWV90VWRZblctMWIzWlVVTnVDZmpGZ0NqcDU5enVEUUVnUGhxUjZZcEJ3S1hjcEhiQy1qdFBXTTlQY2Z6Nmw2WjdJc2N1U3R2MmNsTllCNDJMSUpUZkJhV3FXVDk1aHo4NTZF",
+  "title": "Berita BPBD Aceh Besar Susun Dokumen Rencana Kontigensi Bencana Banjir - Pemerintah Kabupaten Aceh Besar",
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPczB4cnltako1bllERXVNcUczZDc1MWNLWVV5S254Z0JWTXJMVkEwNEx0N2RuRi1VdlpzRlhpT1N2OFFucElwczRDVHA5a2VlczdCRUhwbnViWV90VWRZblctMWIzWlVVTnVDZmpGZ0NqcDU5enVEUUVnUGhxUjZZcEJ3S1hjcEhiQy1qdFBXTTlQY2Z6Nmw2WjdJc2N1U3R2MmNsTllCNDJMSUpUZkJhV3FXVDk1aHo4NTZF?oc=5",
+  "source": "Pemerintah Kabupaten Aceh Besar",
+  "source_url": "https://acehbesarkab.go.id",
+  "published_at": "2026-12-10T07:51:12.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-10T08:45:32.624Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "11.06",
+      "nama": "Kabupaten Aceh Besar",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

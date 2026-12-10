@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiqgFBVV95cUxOVDF2a0NKb2lIWDY5c21mT2JxUElrOWZiaEVwVXZfUnZWdzd4bFE5Y1htay1uOGgtVWl5Q25rUFRaSWpBOEdaZjlqcGlydF9mdVZPSTltb3ROUmU5ekpVRm5pUjNxSXVaWDFORmUxNTVmSmp6M1UxamF6ZEdBTkFSNjNoNEs4VmFKTmpoRk94aTRNTVc5SnV2U2tyZzhCelc0ZkYtZ2hFVWFXUdIBrwFBVV95cUxQR19MMVdxdGJXNXRuUDZRZnJtVmZ4WGxLYlBRZHhMUU1jZjIyMFAyQWlfOFdPX28zU2E3dnBaMkJSRDJ5V0lOLVRLSXNLVldKdjVCb2lmeDBrRHJsTVJDR2NUeVRSaGNKSk5MMnZiLWgyN1o0Q1RnVG1veGFSUFRJLU05b2FXU3RqM3VaXzctUHBvVFBKanVUQWU5Tms5QWpoYzNNU1NMdXlWZzZNSUtN",
+  "title": "Tergenang Banjir, Jalan Nasional di Cimahi Arah Bandung Lumpuh - detikcom",
+  "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVDF2a0NKb2lIWDY5c21mT2JxUElrOWZiaEVwVXZfUnZWdzd4bFE5Y1htay1uOGgtVWl5Q25rUFRaSWpBOEdaZjlqcGlydF9mdVZPSTltb3ROUmU5ekpVRm5pUjNxSXVaWDFORmUxNTVmSmp6M1UxamF6ZEdBTkFSNjNoNEs4VmFKTmpoRk94aTRNTVc5SnV2U2tyZzhCelc0ZkYtZ2hFVWFXUdIBrwFBVV95cUxQR19MMVdxdGJXNXRuUDZRZnJtVmZ4WGxLYlBRZHhMUU1jZjIyMFAyQWlfOFdPX28zU2E3dnBaMkJSRDJ5V0lOLVRLSXNLVldKdjVCb2lmeDBrRHJsTVJDR2NUeVRSaGNKSk5MMnZiLWgyN1o0Q1RnVG1veGFSUFRJLU05b2FXU3RqM3VaXzctUHBvVFBKanVUQWU5Tms5QWpoYzNNU1NMdXlWZzZNSUtN?oc=5",
+  "source": "detikcom",
+  "source_url": "https://www.detik.com",
+  "published_at": "2026-12-10T08:20:29.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-10T08:45:32.624Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.77",
+      "nama": "Kota Cimahi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

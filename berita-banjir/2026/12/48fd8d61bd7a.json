@@ -1,0 +1,23 @@
+{
+  "guid": "CBMi1AFBVV95cUxNdE5HTjdETkhNbDR6bTNpcTNqUkJvQ1JsQzc4Tlo0VkNiY0JCclM0TlRlZVdBbmx5a3hsSmtmZTgyYWpkLXYtcUhFN1hvWHI2ZnVNT0JEanJTR29vYUpwLWVXT3BCbEc1RkJ2bHN4NEt4ZkR4SnFXbXBvbmVJejZxanFKM1l2aTBlM2ZKZWhkSTU2cjRSdWlvX0Qzbzk0YWR1ZUxocl95R2hlOVVIS3BmS2x4OElPallSLUlCMEliS0ZsdjFhM19YcTRzRUZlSkFta1VKbA",
+  "title": "BPBD Aceh Tengah Segera Salurkan Bantuan Sembako ke 12 Kampung yang Terisolir akibat Banjir Bandang - pantau.com",
+  "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNdE5HTjdETkhNbDR6bTNpcTNqUkJvQ1JsQzc4Tlo0VkNiY0JCclM0TlRlZVdBbmx5a3hsSmtmZTgyYWpkLXYtcUhFN1hvWHI2ZnVNT0JEanJTR29vYUpwLWVXT3BCbEc1RkJ2bHN4NEt4ZkR4SnFXbXBvbmVJejZxanFKM1l2aTBlM2ZKZWhkSTU2cjRSdWlvX0Qzbzk0YWR1ZUxocl95R2hlOVVIS3BmS2x4OElPallSLUlCMEliS0ZsdjFhM19YcTRzRUZlSkFta1VKbA?oc=5",
+  "source": "pantau.com",
+  "source_url": "https://www.pantau.com",
+  "published_at": "2026-12-09T12:26:00.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-10T08:45:32.624Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
