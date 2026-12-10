@@ -1,0 +1,23 @@
+{
+  "guid": "CBMitgFBVV95cUxQZS1va3VxYnVRWm9vMU9PQmZaWjFuYnhEX1M0ZGVCQU5GTnZ0TmJ6cldzSUFCbGdfeVNJQW42VXU2MmgwTFFHR1hZdUZvcDhPMnlvc1FKbFJzU1VCN2ZEUEhsaFR6NTRORWpQaXVVWnZ3YTNFTGQ4bEFTSkp3cm1ydEd1dHhpdktBV0t4WFRSNTN0SWxQcDdKQS1KY1A1QlB5M0ttVzFHU0NWc3JWVVFsVnFOcHlaQdIBtgFBVV95cUxQZS1va3VxYnVRWm9vMU9PQmZaWjFuYnhEX1M0ZGVCQU5GTnZ0TmJ6cldzSUFCbGdfeVNJQW42VXU2MmgwTFFHR1hZdUZvcDhPMnlvc1FKbFJzU1VCN2ZEUEhsaFR6NTRORWpQaXVVWnZ3YTNFTGQ4bEFTSkp3cm1ydEd1dHhpdktBV0t4WFRSNTN0SWxQcDdKQS1KY1A1QlB5M0ttVzFHU0NWc3JWVVFsVnFOcHlaQQ",
+  "title": "Kapolda Aceh dan Menhut Tinjau Wilayah Terdampak Banjir Bandang di Gayo Lues - Kabar Tamiang",
+  "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZS1va3VxYnVRWm9vMU9PQmZaWjFuYnhEX1M0ZGVCQU5GTnZ0TmJ6cldzSUFCbGdfeVNJQW42VXU2MmgwTFFHR1hZdUZvcDhPMnlvc1FKbFJzU1VCN2ZEUEhsaFR6NTRORWpQaXVVWnZ3YTNFTGQ4bEFTSkp3cm1ydEd1dHhpdktBV0t4WFRSNTN0SWxQcDdKQS1KY1A1QlB5M0ttVzFHU0NWc3JWVVFsVnFOcHlaQdIBtgFBVV95cUxQZS1va3VxYnVRWm9vMU9PQmZaWjFuYnhEX1M0ZGVCQU5GTnZ0TmJ6cldzSUFCbGdfeVNJQW42VXU2MmgwTFFHR1hZdUZvcDhPMnlvc1FKbFJzU1VCN2ZEUEhsaFR6NTRORWpQaXVVWnZ3YTNFTGQ4bEFTSkp3cm1ydEd1dHhpdktBV0t4WFRSNTN0SWxQcDdKQS1KY1A1QlB5M0ttVzFHU0NWc3JWVVFsVnFOcHlaQQ?oc=5",
+  "source": "Kabar Tamiang",
+  "source_url": "https://kabartamiang.com",
+  "published_at": "2026-12-10T14:00:05.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-10T21:15:34.812Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.13",
+      "nama": "Kabupaten Gayo Lues",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiqwFBVV95cUxOLUFSV2VGSXNxUTJ3OV83dnE3YzZ1Ql9ERHU0dTB4YWk4anJlQzNrc0o5d2tsdElkOXZrb1JsN0VBZDNyUzFrX0RJQUVIZFltUkM1OVhkS3V1V04xTnFoZ3luZUpSSU56R1lJU0xkWGlwOTFobzNCTDQ2VlhOY0dvMGE5ZkZ6ZVh5Y01UYlhvQ1NQY0tUY0wwVUJxX3E3TUNZVVNJMlU0Z1dMMVk",
+  "title": "Pemkab Barito Selatan Tetapkan Status Siaga Bencana Banjir Selama 30 Hari - kalselpos",
+  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOLUFSV2VGSXNxUTJ3OV83dnE3YzZ1Ql9ERHU0dTB4YWk4anJlQzNrc0o5d2tsdElkOXZrb1JsN0VBZDNyUzFrX0RJQUVIZFltUkM1OVhkS3V1V04xTnFoZ3luZUpSSU56R1lJU0xkWGlwOTFobzNCTDQ2VlhOY0dvMGE5ZkZ6ZVh5Y01UYlhvQ1NQY0tUY0wwVUJxX3E3TUNZVVNJMlU0Z1dMMVk?oc=5",
+  "source": "kalselpos",
+  "source_url": "https://kalselpos.com",
+  "published_at": "2026-12-10T20:33:15.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-10T21:15:34.812Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "62.04",
+      "nama": "Kabupaten Barito Selatan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
