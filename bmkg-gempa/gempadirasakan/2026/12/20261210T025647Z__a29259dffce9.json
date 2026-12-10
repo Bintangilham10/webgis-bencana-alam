@@ -1,0 +1,17 @@
+{
+  "feed": "gempadirasakan",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json",
+  "first_seen_at": "2026-12-10T03:30:49.845Z",
+  "data": {
+    "Tanggal": "10 Des 2026",
+    "Jam": "09:56:47 WIB",
+    "DateTime": "2026-12-10T02:56:47+00:00",
+    "Coordinates": "5.30,95.69",
+    "Lintang": "5.30 LU",
+    "Bujur": "95.69 BT",
+    "Magnitude": "4.6",
+    "Kedalaman": "12 km",
+    "Wilayah": "Pusat gempa berada di darat 11 km timur laut Jantho, Aceh Besar",
+    "Dirasakan": "IV Banda Aceh, IV Aceh Besar, III Aceh Jaya, III Sigli"
+  }
+}
