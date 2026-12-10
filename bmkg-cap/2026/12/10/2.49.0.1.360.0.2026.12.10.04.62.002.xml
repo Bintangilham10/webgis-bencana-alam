@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.10.04.62.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-10T10:40:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-10T10:50:00+07:00</effective>
+    <expires>2026-12-10T13:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Tengah</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 10 December 2026, 10:50 WIB di sebagian wilayah Kalimantan Tengah, khususnya di AWANG, DUSUN TENGAH, DUSUN UTARA, GN. BINTANG AWAI, RAREN BATUAH.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 10 December 2026, 13:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKG/2026/12/10/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Tengah</areaDesc>
+      <polygon>-1.307,115.162 -1.337,115.157 -1.354,115.168 -1.400,115.175 -1.428,115.186 -1.460,115.173 -1.466,115.139 -1.497,115.144 -1.510,115.035 -1.522,115.003 -1.541,114.977 -1.564,114.967 -1.584,114.967 -1.611,114.983 -1.619,114.962 -1.582,114.919 -1.566,114.889 -1.551,114.849 -1.523,114.823 -1.515,114.811 -1.524,114.708 -1.522,114.674 -1.426,114.662 -1.392,114.670 -1.317,114.668 -1.340,114.739 -1.348,114.794 -1.342,114.834 -1.360,114.852 -1.358,114.876 -1.338,114.948 -1.320,114.990 -1.308,115.052 -1.304,115.097 -1.311,115.119 -1.331,115.127 -1.307,115.162</polygon>
+      <polygon>-1.360,115.459 -1.413,115.472 -1.416,115.476 -1.429,115.445 -1.425,115.414 -1.637,115.350 -1.630,115.284 -1.630,115.246 -1.645,115.215 -1.649,115.131 -1.671,115.099 -1.679,115.082 -1.640,115.064 -1.599,115.007 -1.611,114.983 -1.584,114.967 -1.564,114.967 -1.541,114.977 -1.522,115.003 -1.510,115.035 -1.497,115.144 -1.466,115.139 -1.460,115.173 -1.428,115.186 -1.400,115.175 -1.354,115.168 -1.337,115.157 -1.307,115.162 -1.312,115.236 -1.333,115.237 -1.336,115.315 -1.329,115.412 -1.340,115.434 -1.360,115.459</polygon>
+      <polygon>-1.892,115.320 -1.926,115.324 -1.960,115.305 -2.035,115.282 -2.029,115.267 -2.027,115.231 -2.001,115.194 -1.982,115.186 -1.973,115.165 -1.961,115.169 -1.942,115.201 -1.954,115.214 -1.956,115.229 -1.950,115.239 -1.920,115.236 -1.920,115.255 -1.913,115.263 -1.857,115.302 -1.852,115.316 -1.878,115.321 -1.892,115.320</polygon>
+      <polygon>-1.727,115.336 -1.748,115.334 -1.766,115.322 -1.801,115.310 -1.825,115.313 -1.825,115.302 -1.846,115.308 -1.843,115.262 -1.837,115.243 -1.844,115.222 -1.860,115.198 -1.851,115.167 -1.874,115.124 -1.892,115.102 -1.866,115.079 -1.864,115.084 -1.833,115.103 -1.775,115.118 -1.766,115.118 -1.766,115.135 -1.753,115.188 -1.742,115.219 -1.719,115.242 -1.697,115.247 -1.702,115.257 -1.720,115.252 -1.724,115.261 -1.719,115.273 -1.729,115.280 -1.727,115.336</polygon>
+      <polygon>-1.637,115.350 -1.654,115.355 -1.663,115.344 -1.678,115.349 -1.710,115.338 -1.716,115.334 -1.727,115.336 -1.729,115.280 -1.719,115.273 -1.724,115.261 -1.720,115.252 -1.702,115.257 -1.697,115.247 -1.719,115.242 -1.742,115.219 -1.753,115.188 -1.766,115.135 -1.766,115.118 -1.711,115.115 -1.684,115.101 -1.671,115.099 -1.649,115.131 -1.645,115.215 -1.630,115.246 -1.630,115.284 -1.637,115.350</polygon>
+    </area>
+  </info>
+</alert>
