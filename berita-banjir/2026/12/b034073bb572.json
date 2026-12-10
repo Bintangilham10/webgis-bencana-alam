@@ -1,0 +1,28 @@
+{
+  "guid": "CBMixAFBVV95cUxPSGptVFBHNGFZSzZQMXBSV0VxRXlBQTZ1b0FfTUNNYUJORVlrdHc2RGlHTFJxY2ExOXNubjQ5Y29wUDBnV1BYa0dobVI2SmpZcERGSm9STDQzVXgxVHJLYklIZGFoVDFNTnYtbjQ2UW9HUGs0c3NQbklGZXluUU9sSWtXMVVjUTNlSTgzeDV1Zmd2Q2NjYWt0STlmbmJyalAzUWNSenZtanNpQm5jS0hKYzRTbWc5Q2lodWtTRlFzS3ZYTW1D",
+  "title": "Herwan Antoni Pastikan Pemprov Bengkulu Upayakan Perbaikan Rumah Warga Terdampak Banjir di Lebong - Berita terbit",
+  "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPSGptVFBHNGFZSzZQMXBSV0VxRXlBQTZ1b0FfTUNNYUJORVlrdHc2RGlHTFJxY2ExOXNubjQ5Y29wUDBnV1BYa0dobVI2SmpZcERGSm9STDQzVXgxVHJLYklIZGFoVDFNTnYtbjQ2UW9HUGs0c3NQbklGZXluUU9sSWtXMVVjUTNlSTgzeDV1Zmd2Q2NjYWt0STlmbmJyalAzUWNSenZtanNpQm5jS0hKYzRTbWc5Q2lodWtTRlFzS3ZYTW1D?oc=5",
+  "source": "Berita terbit",
+  "source_url": "https://www.beritaterbit.com",
+  "published_at": "2026-12-10T12:07:11.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-10T18:00:49.730Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "17.71",
+      "nama": "Kota Bengkulu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "17.07",
+      "nama": "Kabupaten Lebong",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu"
+  ]
+}

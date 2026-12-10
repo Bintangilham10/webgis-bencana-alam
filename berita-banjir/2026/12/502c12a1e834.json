@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwAFBVV95cUxPTmh2cXhXRFduQ0hmYjBEQllXeFE0S0QyMTljYk9mdzlneGlvRFJ3UnExNUlzZVRPb2xfOWVUdnZrQ09jVXpJNXBocFZBM2x1aW1OclctSC03VXBuNDctRUF6VVpFSzZCcVRSRUxKVjFwSEk0N25PUU84UWVDOTR3SnBOQ2JvY0YxaW8tY0lxMmhQRmJIQzdPMzdnd1ZQSndXNlVtcW1kTHFQTVA0U3docGJpdXhGdlY0WV8tNTFyQTE",
+  "title": "Banjir Bandang Terjang Madapangga Bima, 49 Rumah dan Tiga Sekolah Terendam - NTBSatu",
+  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPTmh2cXhXRFduQ0hmYjBEQllXeFE0S0QyMTljYk9mdzlneGlvRFJ3UnExNUlzZVRPb2xfOWVUdnZrQ09jVXpJNXBocFZBM2x1aW1OclctSC03VXBuNDctRUF6VVpFSzZCcVRSRUxKVjFwSEk0N25PUU84UWVDOTR3SnBOQ2JvY0YxaW8tY0lxMmhQRmJIQzdPMzdnd1ZQSndXNlVtcW1kTHFQTVA0U3docGJpdXhGdlY0WV8tNTFyQTE?oc=5",
+  "source": "NTBSatu",
+  "source_url": "https://ntbsatu.com",
+  "published_at": "2026-12-10T15:43:26.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-10T18:00:49.730Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
