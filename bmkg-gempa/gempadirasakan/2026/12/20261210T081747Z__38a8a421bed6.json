@@ -1,0 +1,17 @@
+{
+  "feed": "gempadirasakan",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json",
+  "first_seen_at": "2026-12-10T09:00:46.757Z",
+  "data": {
+    "Tanggal": "10 Des 2026",
+    "Jam": "15:17:47 WIB",
+    "DateTime": "2026-12-10T08:17:47+00:00",
+    "Coordinates": "-5.34,104.63",
+    "Lintang": "5.34 LS",
+    "Bujur": "104.63 BT",
+    "Magnitude": "3.3",
+    "Kedalaman": "5 km",
+    "Wilayah": "Pusat gempa berada di darat 16 km utara Tanggamus",
+    "Dirasakan": "II Tanggamus"
+  }
+}
