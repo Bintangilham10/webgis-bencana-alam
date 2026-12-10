@@ -1,0 +1,28 @@
+{
+  "guid": "CBMiqwFBVV95cUxQdWZXNGVDYnIzSW9udGM3WHlaaEdaYUl5TlVJdk9TdEMyclA3LXhDRjJkemRiN0JPWVhxOEFvT01YNHRZWlI5cFBkSFVaeXhYbXJBWURDMHZ6c1FNM2Z2VWhZcmY0ZV81TnFBUm0yNzlxMjI5bEVxZUU3ckgyd2hTcXJPS29ITFh4cVk1V1JtNFFnbE5vU3VsRW5tRENRalVfZ3hpZ1FnNFNkYXc",
+  "title": "20 Desa di Aceh Tengah dan Bener Meriah Masih Terisolasi Akibat Banjir dan Longsor - Waspada Aceh",
+  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdWZXNGVDYnIzSW9udGM3WHlaaEdaYUl5TlVJdk9TdEMyclA3LXhDRjJkemRiN0JPWVhxOEFvT01YNHRZWlI5cFBkSFVaeXhYbXJBWURDMHZ6c1FNM2Z2VWhZcmY0ZV81TnFBUm0yNzlxMjI5bEVxZUU3ckgyd2hTcXJPS29ITFh4cVk1V1JtNFFnbE5vU3VsRW5tRENRalVfZ3hpZ1FnNFNkYXc?oc=5",
+  "source": "Waspada Aceh",
+  "source_url": "https://waspadaaceh.com",
+  "published_at": "2026-12-10T03:05:25.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-10T05:30:49.905Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

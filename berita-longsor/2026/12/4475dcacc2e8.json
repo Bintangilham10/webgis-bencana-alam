@@ -1,0 +1,23 @@
+{
+  "guid": "CBMi2AFBVV95cUxQZ0NHNHkxaUd3aGR5U293TVlDRHE5cGI3ZTJHSURNRjgwUXo4NUppSmNMT29VZXNyRndEUjk1QjNrbkdoUUN1cDRVSHc1QVJ2Y0tqT19JWWFiTEFRcllzNnpZMWJjVDdNc09rb1piMHhBcEZMaFViNExPX2p1dkRKVjJWUEtucy0xZnI1WklJUUZIb3gxbXYxZWp1OWIzWVYtNlFWbXhzTUFXTXgyTkIxQ0tSMXNsbmFNR3RRT2VWLWFSUzVCTHVpeWFyTlRlQnVZNldPaW5KYkI",
+  "title": "Pemerintah Siapkan Bantuan Tangani 14 Desa di Aceh Tengah Terdampak Bencana Banjir dan Tanah Longsor - Berita Nasional - Media Pencerah Bangsa",
+  "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQZ0NHNHkxaUd3aGR5U293TVlDRHE5cGI3ZTJHSURNRjgwUXo4NUppSmNMT29VZXNyRndEUjk1QjNrbkdoUUN1cDRVSHc1QVJ2Y0tqT19JWWFiTEFRcllzNnpZMWJjVDdNc09rb1piMHhBcEZMaFViNExPX2p1dkRKVjJWUEtucy0xZnI1WklJUUZIb3gxbXYxZWp1OWIzWVYtNlFWbXhzTUFXTXgyTkIxQ0tSMXNsbmFNR3RRT2VWLWFSUzVCTHVpeWFyTlRlQnVZNldPaW5KYkI?oc=5",
+  "source": "Berita Nasional - Media Pencerah Bangsa",
+  "source_url": "https://beritanasional.com",
+  "published_at": "2026-12-10T02:58:45.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-10T05:30:49.905Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
