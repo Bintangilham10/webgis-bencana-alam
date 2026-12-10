@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-10T04:00:46.575Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        95.5903397135,
+        5.3035380906
+      ]
+    },
+    "properties": {
+      "pkey": "400198",
+      "created_at": "2026-12-10T03:47:40.858Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "31b2a92c-c936-48d8-998a-56cbac4eff05",
+      "image_url": "https://images.petabencana.id/31b2a92c-c936-48d8-998a-56cbac4eff05.jpg",
+      "disaster_type": "earthquake",
+      "is_training": false,
+      "report_data": {
+        "report_type": "structure",
+        "structureFailure": 0
+      },
+      "tags": {
+        "city": "ACEH BESAR",
+        "district_id": null,
+        "region_code": "1106",
+        "local_area_id": null,
+        "instance_region_code": "ID-AC"
+      },
+      "title": null,
+      "text": "Gempa bumi berkekuatan magnitudo 4,6 mengguncang wilayah Kecamatan Kota Jantho, Kabupaten Aceh Besar, Aceh, pada Kamis pagi (10/12/2026) ",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
