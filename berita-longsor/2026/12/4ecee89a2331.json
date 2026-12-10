@@ -1,0 +1,23 @@
+{
+  "guid": "CBMifkFVX3lxTE1oYU5WMXFQOGN4T29Lei03M0UtNktOZ0d3WTdNc1Q4N2s1SXZhVmZCYTdWTng2cUZOU2hCamZnU2V1bkFxMnRQZ29paEF4eFJyT0RNMzlpcDk5N2ljdmdIalhnT2dSai14bU5KV0RDM3BqQlNCRkx1Y2lSTmpDQQ",
+  "title": "Banjir Longsor Aceh Tengah, 781 Keluarga Terdampak - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1oYU5WMXFQOGN4T29Lei03M0UtNktOZ0d3WTdNc1Q4N2s1SXZhVmZCYTdWTng2cUZOU2hCamZnU2V1bkFxMnRQZ29paEF4eFJyT0RNMzlpcDk5N2ljdmdIalhnT2dSai14bU5KV0RDM3BqQlNCRkx1Y2lSTmpDQQ?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-10T07:00:14.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-10T14:45:42.875Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

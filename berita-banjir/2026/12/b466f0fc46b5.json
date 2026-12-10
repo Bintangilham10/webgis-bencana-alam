@@ -1,0 +1,23 @@
+{
+  "guid": "CBMioAFBVV95cUxPSXluQmhiTldSVXItdWtxeThlUE14TEIyT3p2TW1BaF9GRzFHMnE1b2ItWkp0cTlicEFyc3VPV0JveTBoNGhBU0tWNTB2WFRJbnhpUmdCUExsYlBuOWY0M05Lb1hxLVlZZzhuV28yc1VZU0JBN0daODRxV0ZOMzBuRDhfVl9iMldxNHdTUVVwSE5hOUo4d1l5NVhLVXlEXzk1",
+  "title": "Kapolda Aceh dan Menhut Tinjau Wilayah Terdampak Banjir Bandang di Gayo Lues - Waspada Online",
+  "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPSXluQmhiTldSVXItdWtxeThlUE14TEIyT3p2TW1BaF9GRzFHMnE1b2ItWkp0cTlicEFyc3VPV0JveTBoNGhBU0tWNTB2WFRJbnhpUmdCUExsYlBuOWY0M05Lb1hxLVlZZzhuV28yc1VZU0JBN0daODRxV0ZOMzBuRDhfVl9iMldxNHdTUVVwSE5hOUo4d1l5NVhLVXlEXzk1?oc=5",
+  "source": "Waspada Online",
+  "source_url": "https://waspada.co.id",
+  "published_at": "2026-12-10T13:27:54.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-10T14:45:42.875Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.13",
+      "nama": "Kabupaten Gayo Lues",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

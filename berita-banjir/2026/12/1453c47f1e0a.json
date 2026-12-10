@@ -1,0 +1,23 @@
+{
+  "guid": "CBMi0gFBVV95cUxONUdaUFlpX243NjduVFJ3eWQyQlhwaWtLTVFraTVOX0Z5aV9Mb0NYSS04TWh6SzVWSko5T0Q2YUYwOUxVX1JnVDM2c3BXMnppTEFXYWxzYkgwSDlEZUhJc2c3bkt0VmNmNHl5NGdCUGJMTEFUMUQweXdJQkw2eWdiZklfLXZIMWl5NWtVd0hMRlh1ai0xT3JxZGNFRXRqMGthUWphOEJyb2Y5ckFqcDdHV2dSSWxKZGNsaG1kd2ZVZ2RaOW1Eelg5Q3pMMFU3QUkzVmc",
+  "title": "Berita Perkuat Kesiapsiagaan Banjir, Pemkab Aceh Besar Susun Dokumen Rencana Kontingensi - Pemerintah Kabupaten Aceh Besar",
+  "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxONUdaUFlpX243NjduVFJ3eWQyQlhwaWtLTVFraTVOX0Z5aV9Mb0NYSS04TWh6SzVWSko5T0Q2YUYwOUxVX1JnVDM2c3BXMnppTEFXYWxzYkgwSDlEZUhJc2c3bkt0VmNmNHl5NGdCUGJMTEFUMUQweXdJQkw2eWdiZklfLXZIMWl5NWtVd0hMRlh1ai0xT3JxZGNFRXRqMGthUWphOEJyb2Y5ckFqcDdHV2dSSWxKZGNsaG1kd2ZVZ2RaOW1Eelg5Q3pMMFU3QUkzVmc?oc=5",
+  "source": "Pemerintah Kabupaten Aceh Besar",
+  "source_url": "https://acehbesarkab.go.id",
+  "published_at": "2026-12-10T13:15:35.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-10T14:45:42.875Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "11.06",
+      "nama": "Kabupaten Aceh Besar",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
