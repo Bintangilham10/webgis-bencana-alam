@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="https://cuaca.bmkg.go.id/data/public/cap/cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.10.04.34.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-10T11:35:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-10T11:40:00+07:00</effective>
+    <expires>2026-12-10T13:10:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di DI Yogyakarta</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 10 December 2026, 11:40 WIB di sebagian wilayah DI Yogyakarta, khususnya di KOKAP, PUNDONG.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 10 December 2026, 13:10 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CYG/2026/12/10/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>DI Yogyakarta</areaDesc>
+      <polygon>-7.777,110.111 -7.788,110.123 -7.797,110.123 -7.797,110.129 -7.783,110.129 -7.786,110.132 -7.787,110.138 -7.799,110.147 -7.801,110.137 -7.808,110.131 -7.864,110.125 -7.873,110.130 -7.881,110.111 -7.870,110.111 -7.861,110.094 -7.870,110.088 -7.871,110.044 -7.866,110.043 -7.814,110.062 -7.809,110.078 -7.790,110.089 -7.777,110.102 -7.777,110.111</polygon>
+      <polygon>-7.945,110.366 -7.956,110.363 -7.973,110.367 -7.983,110.364 -7.979,110.352 -7.989,110.354 -7.995,110.348 -7.998,110.332 -8.006,110.329 -7.990,110.317 -7.979,110.327 -7.977,110.321 -7.973,110.323 -7.969,110.326 -7.963,110.321 -7.938,110.333 -7.946,110.350 -7.945,110.366</polygon>
+    </area>
+  </info>
+</alert>
