@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-11T14:00:50.499Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        107.301322753,
+        -6.2737013772
+      ]
+    },
+    "properties": {
+      "pkey": "400210",
+      "created_at": "2026-12-11T14:00:09.479Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "51dc8ceb-0755-4cbd-b152-2e8bd330512f",
+      "image_url": "https://images.petabencana.id/51dc8ceb-0755-4cbd-b152-2e8bd330512f.jpg",
+      "disaster_type": "wind",
+      "is_training": false,
+      "report_data": {
+        "report_type": "wind",
+        "impact": 2
+      },
+      "tags": {
+        "city": "KARAWANG",
+        "district_id": null,
+        "region_code": "3215",
+        "local_area_id": null,
+        "instance_region_code": "ID-JB"
+      },
+      "title": null,
+      "text": "Atap Puskesmas Jatisari, Karawang ambruk pada Jumat, 11 Desember 2026 sekitar pukul 14.07 WIB ",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
