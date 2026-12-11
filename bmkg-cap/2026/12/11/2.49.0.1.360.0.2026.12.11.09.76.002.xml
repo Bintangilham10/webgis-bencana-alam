@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.11.09.76.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-11T15:15:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-11T15:27:00+08:00</effective>
+    <expires>2026-12-11T17:15:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sulawesi Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 11 December 2026, 15:27 WITA di sebagian wilayah Sulawesi Barat, khususnya di BAMBALAMOTU, PASANGKAYU, ULUMANDA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 11 December 2026, 17:15 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSK/2026/12/11/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sulawesi Barat</areaDesc>
+      <polygon>-1.025,119.576 -1.047,119.574 -1.078,119.581 -1.093,119.588 -1.124,119.593 -1.118,119.602 -1.120,119.609 -1.135,119.611 -1.147,119.608 -1.159,119.603 -1.149,119.572 -1.150,119.544 -1.139,119.527 -1.138,119.518 -1.143,119.511 -1.137,119.497 -1.149,119.483 -1.163,119.483 -1.169,119.454 -1.178,119.453 -1.139,119.394 -1.127,119.404 -1.122,119.417 -1.112,119.422 -1.103,119.440 -1.097,119.445 -1.062,119.467 -1.021,119.474 -1.027,119.492 -1.027,119.509 -1.025,119.516 -1.013,119.523 -1.013,119.541 -1.024,119.561 -1.025,119.576</polygon>
+      <polygon>-1.149,119.572 -1.181,119.570 -1.201,119.565 -1.205,119.554 -1.201,119.542 -1.224,119.540 -1.275,119.506 -1.260,119.483 -1.259,119.448 -1.249,119.434 -1.247,119.425 -1.234,119.417 -1.243,119.399 -1.251,119.392 -1.249,119.373 -1.239,119.372 -1.237,119.366 -1.237,119.353 -1.244,119.351 -1.247,119.339 -1.245,119.314 -1.188,119.337 -1.168,119.340 -1.174,119.359 -1.171,119.367 -1.153,119.381 -1.138,119.387 -1.142,119.391 -1.139,119.394 -1.178,119.453 -1.169,119.454 -1.163,119.483 -1.149,119.483 -1.137,119.497 -1.143,119.511 -1.138,119.518 -1.139,119.527 -1.150,119.544 -1.149,119.572</polygon>
+      <polygon>-3.004,119.097 -3.013,119.082 -3.030,119.081 -3.037,119.076 -3.050,119.059 -3.056,119.059 -3.066,119.065 -3.087,119.067 -3.091,119.069 -3.104,119.067 -3.109,119.071 -3.086,119.043 -3.091,119.026 -3.088,119.005 -3.096,118.976 -3.087,118.962 -3.088,118.956 -3.106,118.946 -3.126,118.953 -3.155,118.954 -3.171,118.909 -3.187,118.901 -3.201,118.901 -3.227,118.916 -3.246,118.909 -3.239,118.909 -3.236,118.895 -3.212,118.894 -3.189,118.885 -3.177,118.885 -3.170,118.884 -3.159,118.873 -3.155,118.843 -3.112,118.839 -3.088,118.830 -3.081,118.840 -3.039,118.857 -3.030,118.890 -3.033,118.898 -3.041,118.903 -3.043,118.910 -3.033,118.943 -3.014,118.962 -3.032,118.977 -3.022,118.999 -3.007,119.007 -3.001,119.022 -3.005,119.056 -3.004,119.097</polygon>
+    </area>
+  </info>
+</alert>
