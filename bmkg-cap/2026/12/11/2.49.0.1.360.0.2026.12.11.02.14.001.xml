@@ -1,0 +1,50 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.11.02.14.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-11T08:50:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-11T09:00:00+07:00</effective>
+    <expires>2026-12-11T11:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Riau</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 11 December 2026, 09:00 WIB di sebagian wilayah Riau, khususnya di RUPAT, RUPAT UTARA, SINABOI, SUNGAI SEMBILAN.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 11 December 2026, 11:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CRU/2026/12/11/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Riau</areaDesc>
+      <polygon>2.044,101.722 2.045,101.732 2.040,101.740 1.989,101.777 1.937,101.785 1.933,101.776 1.926,101.778 1.920,101.775 1.891,101.754 1.797,101.741 1.763,101.732 1.757,101.719 1.742,101.706 1.734,101.680 1.715,101.654 1.712,101.644 1.688,101.616 1.696,101.555 1.726,101.453 1.779,101.429 1.843,101.415 1.906,101.384 1.950,101.398 1.999,101.398 1.928,101.578 2.004,101.659 2.008,101.656 2.021,101.709 2.028,101.709 2.036,101.723 2.039,101.715 2.046,101.711 2.044,101.722</polygon>
+      <polygon>1.889,101.361 1.872,101.370 1.875,101.361 1.884,101.353 1.888,101.354 1.889,101.361</polygon>
+      <polygon>1.760,101.407 1.758,101.404 1.795,101.393 1.821,101.394 1.828,101.402 1.821,101.407 1.797,101.412 1.766,101.411 1.760,101.407</polygon>
+      <polygon>1.765,101.381 1.769,101.376 1.786,101.372 1.800,101.372 1.805,101.377 1.802,101.382 1.765,101.381</polygon>
+      <polygon>1.754,101.412 1.751,101.411 1.754,101.409 1.756,101.412 1.754,101.412</polygon>
+      <polygon>2.044,101.722 2.046,101.711 2.039,101.715 2.036,101.723 2.028,101.709 2.021,101.709 2.008,101.656 2.004,101.659 1.928,101.578 1.999,101.398 2.005,101.398 2.030,101.414 2.054,101.441 2.062,101.462 2.064,101.477 2.061,101.485 2.049,101.508 2.036,101.519 2.035,101.525 2.044,101.553 2.042,101.565 2.069,101.573 2.075,101.583 2.089,101.589 2.100,101.604 2.112,101.635 2.125,101.655 2.107,101.689 2.090,101.711 2.044,101.722</polygon>
+      <polygon>2.118,101.635 2.115,101.635 2.115,101.626 2.123,101.631 2.125,101.640 2.118,101.635</polygon>
+      <polygon>2.115,101.635 2.121,101.637 2.122,101.641 2.118,101.642 2.115,101.635</polygon>
+      <polygon>2.104,101.575 2.101,101.577 2.102,101.574 2.104,101.575</polygon>
+      <polygon>2.094,101.556 2.089,101.551 2.094,101.543 2.100,101.553 2.094,101.556</polygon>
+      <polygon>2.075,101.574 2.075,101.571 2.078,101.577 2.075,101.574</polygon>
+      <polygon>2.073,101.576 2.070,101.572 2.077,101.580 2.073,101.576</polygon>
+      <polygon>2.275,101.062 2.267,101.055 2.243,101.050 2.216,101.036 2.146,101.013 2.120,101.009 2.096,101.015 2.096,100.955 2.104,100.927 2.159,100.904 2.248,100.900 2.270,100.890 2.303,100.887 2.305,100.946 2.293,100.988 2.293,101.047 2.291,101.052 2.275,101.062</polygon>
+      <polygon>2.310,101.026 2.309,101.036 2.305,101.037 2.299,101.020 2.302,100.980 2.306,100.985 2.310,101.026</polygon>
+      <polygon>1.722,101.387 1.699,101.378 1.686,101.357 1.653,101.348 1.616,101.335 1.604,101.315 1.585,101.312 1.571,101.304 1.589,101.300 1.655,101.269 1.750,101.205 1.822,101.145 1.840,101.131 1.867,101.118 1.897,101.095 1.916,101.085 1.919,101.079 1.955,101.060 1.989,101.055 2.004,101.049 2.076,101.019 2.090,101.019 2.096,101.015 2.120,101.009 2.146,101.013 2.216,101.036 2.243,101.050 2.267,101.055 2.275,101.062 2.262,101.058 2.249,101.060 2.214,101.080 2.123,101.187 2.096,101.232 2.081,101.268 2.057,101.285 2.041,101.305 2.003,101.320 1.892,101.337 1.874,101.346 1.844,101.354 1.832,101.364 1.795,101.356 1.778,101.358 1.759,101.365 1.722,101.387</polygon>
+    </area>
+  </info>
+</alert>
