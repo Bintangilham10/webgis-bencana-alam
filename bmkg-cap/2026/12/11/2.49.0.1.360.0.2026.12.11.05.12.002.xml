@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.11.05.12.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-11T11:00:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-11T11:30:00+07:00</effective>
+    <expires>2026-12-11T14:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sumatera Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 11 December 2026, 11:30 WIB di sebagian wilayah Sumatera Utara, khususnya di ALASA TALUMUZOI, KUALUH HULU, LAHEWA TIMUR, MEDAN AREA, MEDAN KOTA, MEDAN MAIMUN, MEDAN POLONIA, NAMOHALU ESIWA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 11 December 2026, 14:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSU/2026/12/11/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sumatera Utara</areaDesc>
+      <polygon>2.600,99.831 2.575,99.830 2.574,99.878 2.560,99.880 2.541,99.874 2.539,99.853 2.530,99.822 2.554,99.793 2.551,99.777 2.545,99.767 2.549,99.749 2.526,99.733 2.527,99.714 2.535,99.703 2.524,99.688 2.533,99.665 2.535,99.620 2.544,99.598 2.538,99.559 2.543,99.553 2.542,99.548 2.530,99.545 2.533,99.531 2.511,99.531 2.490,99.515 2.473,99.514 2.467,99.523 2.455,99.525 2.441,99.521 2.427,99.526 2.411,99.524 2.401,99.529 2.396,99.525 2.396,99.510 2.426,99.472 2.460,99.425 2.478,99.438 2.501,99.456 2.544,99.459 2.551,99.464 2.585,99.500 2.591,99.520 2.592,99.538 2.603,99.543 2.606,99.556 2.604,99.560 2.585,99.570 2.590,99.587 2.575,99.621 2.586,99.665 2.587,99.686 2.607,99.710 2.701,99.813 2.708,99.821 2.694,99.828 2.672,99.826 2.653,99.830 2.600,99.831</polygon>
+      <polygon>1.347,97.471 1.337,97.479 1.313,97.488 1.305,97.495 1.305,97.495 1.290,97.459 1.274,97.442 1.278,97.411 1.276,97.400 1.278,97.391 1.295,97.380 1.303,97.384 1.323,97.375 1.341,97.356 1.344,97.343 1.367,97.336 1.375,97.359 1.356,97.381 1.358,97.395 1.371,97.423 1.381,97.425 1.393,97.446 1.392,97.454 1.382,97.457 1.370,97.447 1.367,97.448 1.347,97.471</polygon>
+      <polygon>1.274,97.510 1.261,97.494 1.252,97.494 1.238,97.501 1.219,97.488 1.225,97.482 1.218,97.449 1.215,97.444 1.209,97.443 1.188,97.447 1.188,97.421 1.197,97.418 1.213,97.435 1.224,97.441 1.244,97.426 1.246,97.414 1.255,97.401 1.276,97.400 1.278,97.411 1.274,97.442 1.290,97.459 1.305,97.495 1.274,97.510</polygon>
+      <polygon>1.367,97.336 1.344,97.343 1.341,97.356 1.323,97.375 1.303,97.384 1.295,97.380 1.291,97.372 1.279,97.371 1.271,97.342 1.292,97.334 1.292,97.313 1.314,97.297 1.317,97.278 1.324,97.276 1.357,97.285 1.368,97.282 1.387,97.260 1.405,97.256 1.409,97.245 1.421,97.279 1.430,97.286 1.448,97.291 1.450,97.299 1.410,97.328 1.393,97.333 1.374,97.325 1.367,97.336</polygon>
+      <polygon>1.466,97.257 1.464,97.260 1.461,97.256 1.458,97.242 1.451,97.234 1.453,97.232 1.462,97.237 1.461,97.251 1.466,97.257</polygon>
+      <polygon>1.439,97.231 1.441,97.229 1.442,97.232 1.439,97.231</polygon>
+      <polygon>3.568,98.706 3.553,98.707 3.553,98.690 3.564,98.690 3.585,98.682 3.591,98.684 3.593,98.696 3.572,98.691 3.568,98.706</polygon>
+      <polygon>3.588,98.704 3.575,98.710 3.570,98.710 3.568,98.706 3.572,98.691 3.593,98.696 3.588,98.704</polygon>
+      <polygon>3.553,98.690 3.549,98.689 3.545,98.683 3.564,98.686 3.571,98.683 3.576,98.675 3.584,98.675 3.584,98.677 3.585,98.682 3.564,98.690 3.553,98.690</polygon>
+      <polygon>3.584,98.675 3.576,98.675 3.571,98.683 3.564,98.686 3.545,98.683 3.542,98.661 3.547,98.660 3.562,98.665 3.567,98.662 3.577,98.669 3.584,98.668 3.584,98.675</polygon>
+    </area>
+  </info>
+</alert>
