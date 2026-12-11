@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiyAFBVV95cUxQbjlpdmNlMXFrck1oc3gxNC1HZVdSd2xmdks5NUlTT1doWTlqT1lvazliTXpoWTVkakJmdjh3MjdnM1FxQl9BVWd5Y2tPWFJWYWotU3JMODVtbTQzY2tmX09pVkhJSTBrSGtwUG1Uc2VhMFdHQldBSmkzMExJRXpZMjg1dkxyYXVoS3dHbmNWVEI0d0NmUzUxZW54dlVGM0ZCbGpaSzhNTlNvNklMakNWejcxNDVvNnRSQVI2VDBJMUJwQW9XX2ZFWA",
+  "title": "Foto : Banjir Rendam 468 Rumah di Parung Panjang Bogor, 1.780 Warga Terdampak Halaman 1 - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQbjlpdmNlMXFrck1oc3gxNC1HZVdSd2xmdks5NUlTT1doWTlqT1lvazliTXpoWTVkakJmdjh3MjdnM1FxQl9BVWd5Y2tPWFJWYWotU3JMODVtbTQzY2tmX09pVkhJSTBrSGtwUG1Uc2VhMFdHQldBSmkzMExJRXpZMjg1dkxyYXVoS3dHbmNWVEI0d0NmUzUxZW54dlVGM0ZCbGpaSzhNTlNvNklMakNWejcxNDVvNnRSQVI2VDBJMUJwQW9XX2ZFWA?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://bandung.kompas.com",
+  "published_at": "2026-12-11T06:25:04.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-11T09:30:45.400Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

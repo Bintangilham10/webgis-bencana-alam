@@ -1,0 +1,26 @@
+{
+  "guid": "CBMib0FVX3lxTE1YV2dZY0FNQlN4d2dxbmVtY1Y3aFI1TEtoQVo5U3RjcXRIYlFsZ1dIcThjLUd5WHdKYjQxeEhwZ3FOVmdkazA2bjNuZ2JoOExqZVdqc2xfeHNSc3dOeTV2WndvMWhoeVZ6Slltdm52cw",
+  "title": "Banjir Rendam Jalan Setiabudi Bandung, Pengendara Terseret Arus - MediaKompeten",
+  "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1YV2dZY0FNQlN4d2dxbmVtY1Y3aFI1TEtoQVo5U3RjcXRIYlFsZ1dIcThjLUd5WHdKYjQxeEhwZ3FOVmdkazA2bjNuZ2JoOExqZVdqc2xfeHNSc3dOeTV2WndvMWhoeVZ6Slltdm52cw?oc=5",
+  "source": "MediaKompeten",
+  "source_url": "https://www.mediakompeten.co.id",
+  "published_at": "2026-12-11T08:48:08.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-11T09:30:45.400Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

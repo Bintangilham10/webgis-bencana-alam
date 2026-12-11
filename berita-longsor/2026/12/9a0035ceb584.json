@@ -1,0 +1,31 @@
+{
+  "guid": "CBMizAFBVV95cUxNNDNNeEtfZ0FMWHhwRUU5RVJOUGQtcUFwZjdtZ0trUGd1N3UyZTZuVW54UEhzcWFGT1JNY2hzaEhHUmtCM0ZYalJfWHBrdE1YR1oxOGxaZnhJRTJzcDBrOUtfZUFYYlN4VDdaakFFUWxraF9FRTRzZVpDZWZYbDZvWVZLMmRJcEhiaktsZERJVEF4M0ExRzQzSnJNSk9Qa0JsMEVUVEtOZ1RHczhNRWFwTEg1YVJnNTRyaHdwaG90djFNUVY3eFNkb01ia3A",
+  "title": "Antisipasi Banjir dan Longsor di Perbatasan Tangsel, Wali Kota Depok Tinjau Jembatan Jalan Bandung Cinere - Harian Depok",
+  "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNNDNNeEtfZ0FMWHhwRUU5RVJOUGQtcUFwZjdtZ0trUGd1N3UyZTZuVW54UEhzcWFGT1JNY2hzaEhHUmtCM0ZYalJfWHBrdE1YR1oxOGxaZnhJRTJzcDBrOUtfZUFYYlN4VDdaakFFUWxraF9FRTRzZVpDZWZYbDZvWVZLMmRJcEhiaktsZERJVEF4M0ExRzQzSnJNSk9Qa0JsMEVUVEtOZ1RHczhNRWFwTEg1YVJnNTRyaHdwaG90djFNUVY3eFNkb01ia3A?oc=5",
+  "source": "Harian Depok",
+  "source_url": "https://www.hariandepok.id",
+  "published_at": "2026-12-11T06:37:27.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-11T09:30:45.400Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.76",
+      "nama": "Kota Depok",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
