@@ -1,0 +1,19 @@
+{
+  "feed": "autogempa",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+  "first_seen_at": "2026-12-11T16:30:53.217Z",
+  "data": {
+    "Tanggal": "11 Des 2026",
+    "Jam": "23:24:55 WIB",
+    "DateTime": "2026-12-11T16:24:55+00:00",
+    "Coordinates": "4.36,125.86",
+    "Lintang": "4.36 LU",
+    "Bujur": "125.86 BT",
+    "Magnitude": "5.3",
+    "Kedalaman": "43 km",
+    "Wilayah": "92 km TimurLaut TAHUNA-KEP.SANGIHE-SULUT",
+    "Potensi": "Tidak berpotensi tsunami",
+    "Dirasakan": "",
+    "Shakemap": "20261211232746.mmi.jpg"
+  }
+}
