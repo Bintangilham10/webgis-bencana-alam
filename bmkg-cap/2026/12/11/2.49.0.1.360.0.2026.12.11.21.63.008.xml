@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.11.21.63.008</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-12T04:30:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-12T04:45:00+08:00</effective>
+    <expires>2026-12-12T06:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Selatan</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 12 December 2026, 04:45 WITA di sebagian wilayah Kalimantan Selatan, khususnya di ANJIR PASAR, BARAMBAI, BELAWANG, CANDI LARAS UTARA, DAHA UTARA, MARABAHAN, PAMINGGIR, TABUKAN, WANARAYA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 12 December 2026, 06:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKS/2026/12/12/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Selatan</areaDesc>
+      <polygon>-3.069,114.547 -3.107,114.585 -3.119,114.582 -3.131,114.573 -3.126,114.563 -3.128,114.550 -3.157,114.522 -3.212,114.457 -3.210,114.450 -3.174,114.429 -3.162,114.445 -3.143,114.456 -3.068,114.546 -3.069,114.547</polygon>
+      <polygon>-3.095,114.657 -3.121,114.642 -3.130,114.650 -3.143,114.644 -3.182,114.623 -3.157,114.577 -3.137,114.589 -3.131,114.573 -3.119,114.582 -3.107,114.585 -3.069,114.547 -3.067,114.562 -3.097,114.586 -3.097,114.591 -3.087,114.619 -3.070,114.620 -3.040,114.628 -3.053,114.642 -3.090,114.660 -3.095,114.657</polygon>
+      <polygon>-2.807,114.735 -2.896,114.627 -2.930,114.575 -2.947,114.546 -2.927,114.524 -2.924,114.542 -2.880,114.562 -2.866,114.568 -2.887,114.607 -2.883,114.618 -2.815,114.599 -2.799,114.666 -2.782,114.679 -2.768,114.678 -2.752,114.671 -2.738,114.680 -2.735,114.692 -2.741,114.716 -2.721,114.760 -2.728,114.759 -2.730,114.750 -2.742,114.733 -2.785,114.708 -2.795,114.699 -2.807,114.735</polygon>
+      <polygon>-2.975,114.711 -3.017,114.707 -3.055,114.726 -3.057,114.708 -3.044,114.691 -3.044,114.684 -3.048,114.677 -3.060,114.688 -3.069,114.686 -3.093,114.672 -3.095,114.657 -3.090,114.660 -3.053,114.642 -3.040,114.628 -2.994,114.629 -2.994,114.636 -2.990,114.636 -2.930,114.575 -2.896,114.627 -2.975,114.711</polygon>
+      <polygon>-2.998,114.783 -3.010,114.775 -2.997,114.762 -3.000,114.744 -2.990,114.728 -2.976,114.726 -2.975,114.711 -2.896,114.627 -2.807,114.735 -2.932,114.773 -2.948,114.754 -2.957,114.764 -2.971,114.754 -2.980,114.774 -2.998,114.783</polygon>
+      <polygon>-3.040,114.628 -3.070,114.620 -3.087,114.619 -3.097,114.591 -3.097,114.586 -3.067,114.562 -3.069,114.547 -3.068,114.546 -3.015,114.496 -2.987,114.515 -2.947,114.546 -2.930,114.575 -2.990,114.636 -2.994,114.636 -2.994,114.629 -3.040,114.628</polygon>
+      <polygon>-2.532,114.867 -2.582,114.896 -2.735,114.980 -2.771,115.013 -2.772,115.015 -2.789,114.974 -2.819,114.929 -2.820,114.915 -2.853,114.891 -2.859,114.888 -2.879,114.935 -2.884,114.931 -2.975,114.921 -3.015,114.827 -3.007,114.815 -2.990,114.815 -2.970,114.805 -2.941,114.802 -2.930,114.815 -2.871,114.840 -2.807,114.812 -2.743,114.804 -2.522,114.860 -2.532,114.867</polygon>
+      <polygon>-2.506,115.016 -2.507,115.020 -2.508,115.024 -2.515,115.043 -2.517,115.048 -2.517,115.048 -2.558,115.175 -2.580,115.161 -2.599,115.162 -2.611,115.158 -2.610,115.154 -2.618,115.141 -2.614,115.131 -2.630,115.119 -2.632,115.101 -2.608,115.011 -2.602,114.994 -2.578,114.960 -2.518,114.903 -2.520,114.915 -2.500,114.996 -2.506,115.016</polygon>
+      <polygon>-2.350,115.083 -2.411,115.084 -2.435,115.060 -2.431,115.052 -2.467,115.026 -2.506,115.016 -2.500,114.996 -2.520,114.915 -2.518,114.903 -2.515,114.889 -2.532,114.867 -2.522,114.860 -2.522,114.860 -2.504,114.886 -2.473,114.901 -2.460,114.913 -2.420,114.979 -2.400,115.003 -2.359,115.033 -2.338,115.063 -2.350,115.083</polygon>
+    </area>
+  </info>
+</alert>
