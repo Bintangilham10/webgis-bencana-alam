@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiqgFBVV95cUxQdHY3RU1OdlZzbEFFYXFOckVJaHhqSndEWG9CbWtoTm12TS05Z1RTRGt6bzBaU1VYdUV2ZTdHZ2U0eVN3bDdMWDZ2TFpDTl9Vck5fOUV0UlVZa0R0aXIwc1R6aE83a2RaVTl6RDBZWWU1dzBtWk9lY1JDT1U1M0h3WFBvUjIzOURCUXJMUE9tcFV5MXN0elVoMUZoUllOdk1pSlJrLWhfanNlUQ",
+  "title": "Wali Kota Depok Tinjau Jembatan Jalan Bandung, Banjir dan Longsor Jadi Perhatian - Pemerintah Kota Depok",
+  "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQdHY3RU1OdlZzbEFFYXFOckVJaHhqSndEWG9CbWtoTm12TS05Z1RTRGt6bzBaU1VYdUV2ZTdHZ2U0eVN3bDdMWDZ2TFpDTl9Vck5fOUV0UlVZa0R0aXIwc1R6aE83a2RaVTl6RDBZWWU1dzBtWk9lY1JDT1U1M0h3WFBvUjIzOURCUXJMUE9tcFV5MXN0elVoMUZoUllOdk1pSlJrLWhfanNlUQ?oc=5",
+  "source": "Pemerintah Kota Depok",
+  "source_url": "https://berita.depok.go.id",
+  "published_at": "2026-12-11T04:22:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-11T06:30:43.005Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.76",
+      "nama": "Kota Depok",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

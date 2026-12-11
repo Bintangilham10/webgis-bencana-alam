@@ -1,0 +1,28 @@
+{
+  "guid": "CBMi2AFBVV95cUxObXhrOTR5c1lZODBtMFV6VGUxYlliOXhhb09iVkJTaXNTa1drbjZEUmZxelZKdkpJUWVWYzFrRmdhSG1SVXNCc2tmU3MzM3V1SV92NUFrUUVEbnFRUzl6VUtBcnVkeDRiTEJUdUFzQlgzRmRKX1NlNk1hQ1hLYTE0aDBYaFZ3NENrOVhrVndSZk05anFKLUFZQ05RQkpQWG9UelBKX1BlNmpTN2lBNmY3SnhGVVVQZXp2V1BvZXVicDRZZDVBZ1lkeTFsd2VzazQ3R1gwUkU5eGE",
+  "title": "Banjir Aceh Kembali Landa Tujuh Daerah, 28.460 Jiwa Terdampak di Bener Meriah, 5.034 Terisolir di Aceh Tengah - Indonews",
+  "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxObXhrOTR5c1lZODBtMFV6VGUxYlliOXhhb09iVkJTaXNTa1drbjZEUmZxelZKdkpJUWVWYzFrRmdhSG1SVXNCc2tmU3MzM3V1SV92NUFrUUVEbnFRUzl6VUtBcnVkeDRiTEJUdUFzQlgzRmRKX1NlNk1hQ1hLYTE0aDBYaFZ3NENrOVhrVndSZk05anFKLUFZQ05RQkpQWG9UelBKX1BlNmpTN2lBNmY3SnhGVVVQZXp2V1BvZXVicDRZZDVBZ1lkeTFsd2VzazQ3R1gwUkU5eGE?oc=5",
+  "source": "Indonews",
+  "source_url": "https://indonews.id",
+  "published_at": "2026-12-11T05:52:00.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-11T06:30:43.005Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.04",
+      "nama": "Kabupaten Aceh Tengah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

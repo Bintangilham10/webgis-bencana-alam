@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiywFBVV95cUxQZi1fZUl2VHJ5UHQyenBjaGhBMlhqckN3TjY1WlRUYUltT0ZZclpMT055NlZYb2hRNklFX0dJanRlZWRwSUs5a01XRERTSzZ0X1E3SG5mY1ZBSkNzeWI5alpPZEJQUXFkY2lfU1hpWG10bjhlOHJGakJ0OXNLZEFReVpWTnZKT0VBcGpJa2tFalh4LTFuNVFyV2lqMWMzSDhsQVY5bkM2bWFPS0QxRVpPZW9GNlk0eTdUZTFHMDRnX01nWmZQdXYyd2kxTdIB0AFBVV95cUxNS281a0ZKTEtpd1U2TzR2ZER0Vlhudm9pcVFxS0dVeEI3MkFqTzQ3aGVCLS11SUFjS0dtX1pmSG10LWxRUVdxQVFCbWNKdTFjUUFpa3Q1N0hUY0hFc2NxVXJvVk1kYmNaNjJRT0FrQXdXNC1PbFI1dGVMSFF2S0k0VVU1dFJFajJsaERTN21FUnl6dndtQVhGNTRTakRzWS1MbElDcGhGNG1STGIwZElySFY5cnBWQk1yZlVMcHUyLUpvZm1xekN5M2RpQ2tQQ2RF",
+  "title": "Perumahan Bumi Parung Panjang Bogor Terendam Banjir Besar, Warga Mengungsi - Radar Bogor",
+  "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQZi1fZUl2VHJ5UHQyenBjaGhBMlhqckN3TjY1WlRUYUltT0ZZclpMT055NlZYb2hRNklFX0dJanRlZWRwSUs5a01XRERTSzZ0X1E3SG5mY1ZBSkNzeWI5alpPZEJQUXFkY2lfU1hpWG10bjhlOHJGakJ0OXNLZEFReVpWTnZKT0VBcGpJa2tFalh4LTFuNVFyV2lqMWMzSDhsQVY5bkM2bWFPS0QxRVpPZW9GNlk0eTdUZTFHMDRnX01nWmZQdXYyd2kxTdIB0AFBVV95cUxNS281a0ZKTEtpd1U2TzR2ZER0Vlhudm9pcVFxS0dVeEI3MkFqTzQ3aGVCLS11SUFjS0dtX1pmSG10LWxRUVdxQVFCbWNKdTFjUUFpa3Q1N0hUY0hFc2NxVXJvVk1kYmNaNjJRT0FrQXdXNC1PbFI1dGVMSFF2S0k0VVU1dFJFajJsaERTN21FUnl6dndtQVhGNTRTakRzWS1MbElDcGhGNG1STGIwZElySFY5cnBWQk1yZlVMcHUyLUpvZm1xekN5M2RpQ2tQQ2RF?oc=5",
+  "source": "Radar Bogor",
+  "source_url": "https://radarbogor.jawapos.com",
+  "published_at": "2026-12-11T03:29:37.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-11T06:30:43.005Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

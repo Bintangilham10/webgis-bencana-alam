@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiO0FVX3lxTE5ENU15aTFnMGhXMkFqN2RpTld6UkluaTV2NUlfUTZOeWtYSkRoTEhsa1FEeDZub2UxcWZ3",
+  "title": "Banjir Lahar Gunung Lewotobi Mengancam, Warga Flores Timur Diminta Waspada - Howl.Link",
+  "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5ENU15aTFnMGhXMkFqN2RpTld6UkluaTV2NUlfUTZOeWtYSkRoTEhsa1FEeDZub2UxcWZ3?oc=5",
+  "source": "Howl.Link",
+  "source_url": "https://t.co",
+  "published_at": "2026-12-11T05:37:49.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-11T06:30:43.005Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "53.06",
+      "nama": "Kabupaten Flores Timur",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

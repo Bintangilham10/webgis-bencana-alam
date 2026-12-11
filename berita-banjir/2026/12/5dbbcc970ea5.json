@@ -1,0 +1,26 @@
+{
+  "guid": "CBMitgFBVV95cUxNWG5BcEJxTWszTE1INEtXajNmNXdHY3FOa2d6SUYxSC12YmlPUVRFSnhfNXZOTjJxa25pd08yMS1hUkRtX1dGeHpaSm9tTlZZeEEwc1huRjhIS1FuOV81enZNMElpcUtmVTBEaXBYRG1JeVNaamJhazgwbmFtS3dRa0U5U3VBU2dneW5HZjhyblFZdDVDeXdKZWZjQTBXdVNabUh0Slk5cFpkR3hKbHlGZUcyZVEyZ9IBtgFBVV95cUxNWG5BcEJxTWszTE1INEtXajNmNXdHY3FOa2d6SUYxSC12YmlPUVRFSnhfNXZOTjJxa25pd08yMS1hUkRtX1dGeHpaSm9tTlZZeEEwc1huRjhIS1FuOV81enZNMElpcUtmVTBEaXBYRG1JeVNaamJhazgwbmFtS3dRa0U5U3VBU2dneW5HZjhyblFZdDVDeXdKZWZjQTBXdVNabUh0Slk5cFpkR3hKbHlGZUcyZVEyZw",
+  "title": "300 Rumah Terendam Banjir di Parung Panjang Bogor, 1.178 Warga Terdampak - detikNews",
+  "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWG5BcEJxTWszTE1INEtXajNmNXdHY3FOa2d6SUYxSC12YmlPUVRFSnhfNXZOTjJxa25pd08yMS1hUkRtX1dGeHpaSm9tTlZZeEEwc1huRjhIS1FuOV81enZNMElpcUtmVTBEaXBYRG1JeVNaamJhazgwbmFtS3dRa0U5U3VBU2dneW5HZjhyblFZdDVDeXdKZWZjQTBXdVNabUh0Slk5cFpkR3hKbHlGZUcyZVEyZ9IBtgFBVV95cUxNWG5BcEJxTWszTE1INEtXajNmNXdHY3FOa2d6SUYxSC12YmlPUVRFSnhfNXZOTjJxa25pd08yMS1hUkRtX1dGeHpaSm9tTlZZeEEwc1huRjhIS1FuOV81enZNMElpcUtmVTBEaXBYRG1JeVNaamJhazgwbmFtS3dRa0U5U3VBU2dneW5HZjhyblFZdDVDeXdKZWZjQTBXdVNabUh0Slk5cFpkR3hKbHlGZUcyZVEyZw?oc=5",
+  "source": "detikNews",
+  "source_url": "https://news.detik.com",
+  "published_at": "2026-12-11T02:45:37.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-11T06:30:43.005Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
