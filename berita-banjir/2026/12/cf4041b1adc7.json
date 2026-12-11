@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiggFBVV95cUxOaGFRb3gyWTJfWTYwU2loLXd4Ny15YkpKeGNXZVBDSG1yR3ZjU1E2Q0hiY1JYNlU5MjNGdEhlN3pNS0xqRzlkYXJ1aG9GeDR6RDdyTGRJLXRNMmxvX08tbFl6NzgyOTZKWk9sSVlONGR0WGZURXBoNktEVzY1ZFBDTTVn",
+  "title": "Pemko Padangsidimpuan Serahkan Bantuan kepada Masyarakat Terdampak Banjir di Manegen dan Goti - Pemerintah Kota Padangsidimpuan",
+  "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOaGFRb3gyWTJfWTYwU2loLXd4Ny15YkpKeGNXZVBDSG1yR3ZjU1E2Q0hiY1JYNlU5MjNGdEhlN3pNS0xqRzlkYXJ1aG9GeDR6RDdyTGRJLXRNMmxvX08tbFl6NzgyOTZKWk9sSVlONGR0WGZURXBoNktEVzY1ZFBDTTVn?oc=5",
+  "source": "Pemerintah Kota Padangsidimpuan",
+  "source_url": "https://web.padangsidimpuankota.go.id",
+  "published_at": "2026-12-10T22:31:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-11T03:30:37.600Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "12.77",
+      "nama": "Kota Padangsidimpuan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

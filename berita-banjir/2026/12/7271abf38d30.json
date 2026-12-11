@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiqgFBVV95cUxOaWxlUHhWaEplSHNjY0hwbmdMeXlSQmhQVkZRb2ZidmxTRDIyc3ZCczJISHpDYjhEdUZzUTdNNUVWc05HaHdsRVRpOGwxa3doYUN2cXNxOXBiS0JFdmYtaTB0T25EQXpYTjBIemlVcG5yWG5wMVQybmY0TXE5LVoxU3Rheno1YXU3MEQyVEdLUTJlclJCaEY1RlFEZ21EVmFTVXJBd3QxeGo1Zw",
+  "title": "BPBD Garut Gelar Simulasi Kesiapsiagaan Hadapi Bencana Banjir Bandang - Jabarprov",
+  "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOaWxlUHhWaEplSHNjY0hwbmdMeXlSQmhQVkZRb2ZidmxTRDIyc3ZCczJISHpDYjhEdUZzUTdNNUVWc05HaHdsRVRpOGwxa3doYUN2cXNxOXBiS0JFdmYtaTB0T25EQXpYTjBIemlVcG5yWG5wMVQybmY0TXE5LVoxU3Rheno1YXU3MEQyVEdLUTJlclJCaEY1RlFEZ21EVmFTVXJBd3QxeGo1Zw?oc=5",
+  "source": "Jabarprov",
+  "source_url": "https://jabarprov.go.id",
+  "published_at": "2026-12-11T00:17:33.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-11T03:30:37.600Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.05",
+      "nama": "Kabupaten Garut",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
