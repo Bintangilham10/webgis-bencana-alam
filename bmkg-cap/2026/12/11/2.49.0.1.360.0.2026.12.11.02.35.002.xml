@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.11.02.35.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-11T09:10:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-11T09:20:00+07:00</effective>
+    <expires>2026-12-11T12:20:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 11 December 2026, 09:20 WIB di sebagian wilayah Jawa Timur, khususnya di OMBEN, PANGARENGAN, TORJUN.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 11 December 2026, 12:20 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/11/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-7.112,113.224 -7.141,113.227 -7.169,113.237 -7.177,113.222 -7.185,113.226 -7.195,113.220 -7.197,113.212 -7.174,113.200 -7.179,113.188 -7.167,113.178 -7.166,113.163 -7.162,113.159 -7.150,113.171 -7.150,113.182 -7.143,113.195 -7.123,113.191 -7.098,113.181 -7.100,113.192 -7.097,113.206 -7.112,113.224</polygon>
+      <polygon>-7.073,113.394 -7.081,113.382 -7.093,113.380 -7.100,113.364 -7.106,113.363 -7.114,113.368 -7.138,113.368 -7.145,113.359 -7.153,113.357 -7.158,113.340 -7.157,113.315 -7.169,113.295 -7.140,113.284 -7.137,113.271 -7.108,113.286 -7.080,113.292 -7.077,113.302 -7.065,113.307 -7.055,113.304 -7.051,113.311 -7.053,113.324 -7.047,113.329 -7.041,113.328 -7.040,113.333 -7.038,113.337 -7.060,113.341 -7.065,113.351 -7.077,113.357 -7.058,113.371 -7.064,113.386 -7.073,113.394</polygon>
+      <polygon>-7.162,113.159 -7.166,113.163 -7.167,113.178 -7.179,113.188 -7.174,113.200 -7.197,113.212 -7.210,113.210 -7.222,113.203 -7.227,113.170 -7.207,113.159 -7.207,113.152 -7.214,113.145 -7.211,113.138 -7.188,113.143 -7.169,113.133 -7.156,113.138 -7.157,113.152 -7.162,113.159</polygon>
+    </area>
+  </info>
+</alert>
