@@ -1,0 +1,26 @@
+{
+  "guid": "CBMixwFBVV95cUxQX2JkWE5MaWpydGJyRmwzZ0VISDhMbWVkalUtQ0MydERMTmx5c2R2UEtPRWhhRnIxRnRlSnpSU2g2Tmt6YnRfdVVjU3lYU1dGaWdKc1FKNmhGbFhJeTVPTFJEZ1lqbXMxS0Z2YUxQcGpJWHdvbFJXZllsa0Z4WEF2MWFZbldvWnBWQzNNdHUxV1N0cUVkdkYzSEFOTVpsWW51ZjZBSFAtaGtUS2NPXzhWWGxvSDNmVVQ0c0tkT0M0anEwR2JGamRj",
+  "title": "Belum Selesai Dibangun, Benteng Penahan Banjir SMPN 55 Bandung Kembali Jebol - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQX2JkWE5MaWpydGJyRmwzZ0VISDhMbWVkalUtQ0MydERMTmx5c2R2UEtPRWhhRnIxRnRlSnpSU2g2Tmt6YnRfdVVjU3lYU1dGaWdKc1FKNmhGbFhJeTVPTFJEZ1lqbXMxS0Z2YUxQcGpJWHdvbFJXZllsa0Z4WEF2MWFZbldvWnBWQzNNdHUxV1N0cUVkdkYzSEFOTVpsWW51ZjZBSFAtaGtUS2NPXzhWWGxvSDNmVVQ0c0tkT0M0anEwR2JGamRj?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://bandung.kompas.com",
+  "published_at": "2026-12-11T10:58:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-11T12:30:47.354Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

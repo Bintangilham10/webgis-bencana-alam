@@ -1,0 +1,26 @@
+{
+  "guid": "CBMinwFBVV95cUxObDkxX29wam5INnpsX21wWVZUMGNJT0k3bnlnVW5EZi1jVVNTbTFMWWZUZjR4a0djVkhOOEJPTmx4OEJYcU1ZZ09UYTRtUGlVdl9mbmxoU1oxd3FiVm1oZ2JYbFEtdWlONUU3M2t3WDZ6MXF5cDZzZVN6UVIyWVpRSG9GSWFvb0NGdkhNYVdjbXc3d1kxYzN2b3NaOGh2VDg",
+  "title": "Pasteur Bandung Terendam Banjir, Pengendara Diminta Cari Jalur Alternatif - beritabandung.id",
+  "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxObDkxX29wam5INnpsX21wWVZUMGNJT0k3bnlnVW5EZi1jVVNTbTFMWWZUZjR4a0djVkhOOEJPTmx4OEJYcU1ZZ09UYTRtUGlVdl9mbmxoU1oxd3FiVm1oZ2JYbFEtdWlONUU3M2t3WDZ6MXF5cDZzZVN6UVIyWVpRSG9GSWFvb0NGdkhNYVdjbXc3d1kxYzN2b3NaOGh2VDg?oc=5",
+  "source": "beritabandung.id",
+  "source_url": "https://beritabandung.id",
+  "published_at": "2026-12-11T09:05:15.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-11T12:30:47.354Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

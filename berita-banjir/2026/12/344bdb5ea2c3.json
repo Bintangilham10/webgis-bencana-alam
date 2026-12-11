@@ -1,0 +1,26 @@
+{
+  "guid": "CBMibkFVX3lxTE5JalQ0dFlOYVBxTlBzZ0o5TmI5WnRzaXpTaTdTX3B6dmI1VWhucGVyT2ZYMS1INmt3ellKbXpPd3hhSTd0VHpLZ1BuM2U2ZS1kOTlrMEVEMHVxbmtUa3RfZEpiTlRKazhXXzJqUnhn",
+  "title": "Banjir Rendam Permukiman Purwodadi dan Lumpuhkan Jalan Malang - MediaKompeten",
+  "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5JalQ0dFlOYVBxTlBzZ0o5TmI5WnRzaXpTaTdTX3B6dmI1VWhucGVyT2ZYMS1INmt3ellKbXpPd3hhSTd0VHpLZ1BuM2U2ZS1kOTlrMEVEMHVxbmtUa3RfZEpiTlRKazhXXzJqUnhn?oc=5",
+  "source": "MediaKompeten",
+  "source_url": "https://www.mediakompeten.co.id",
+  "published_at": "2026-12-11T12:10:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-11T12:30:47.354Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.07",
+      "nama": "Kabupaten Malang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.73",
+      "nama": "Kota Malang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

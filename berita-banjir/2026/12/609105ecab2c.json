@@ -1,0 +1,28 @@
+{
+  "guid": "CBMiyAFBVV95cUxNdHlBd09jS0E4WFFTdWVSTUoxdTY1bncyZUlRRWttN2d4VmliX1FvTmxhSmJQWkpLMDJJMFJCa3JPTGZBTFk5TVJnUUpqVTdHUGRGaXFYUFdENkpWQVVrSnBOWmc2cUh6NHA5VjZCeDRzZ2c5bzI5Xy1LZWZjUzBWWmRURGxCaFdrb3ZSMHhsQzFBLU5zTldPTEtYbVhYLTNlVUFNam5EUkVVaUdqMC1EalZ3aG1rSWtNalJRelo4OWcwaXB0VGxoWA",
+  "title": "Jalan Penghubung Rokan Hulu dan Bengkalis Riau Terendam Banjir, Aktivitas Warga Terganggu - Tribun Video",
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNdHlBd09jS0E4WFFTdWVSTUoxdTY1bncyZUlRRWttN2d4VmliX1FvTmxhSmJQWkpLMDJJMFJCa3JPTGZBTFk5TVJnUUpqVTdHUGRGaXFYUFdENkpWQVVrSnBOWmc2cUh6NHA5VjZCeDRzZ2c5bzI5Xy1LZWZjUzBWWmRURGxCaFdrb3ZSMHhsQzFBLU5zTldPTEtYbVhYLTNlVUFNam5EUkVVaUdqMC1EalZ3aG1rSWtNalJRelo4OWcwaXB0VGxoWA?oc=5",
+  "source": "Tribun Video",
+  "source_url": "https://video.tribunnews.com",
+  "published_at": "2026-12-11T10:37:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-11T12:30:47.354Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "14.06",
+      "nama": "Kabupaten Rokan Hulu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "14.03",
+      "nama": "Kabupaten Bengkalis",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Riau"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiygFBVV95cUxOQVZBSnU0MWVVTUhlNi11Q1FYMlBzQXpGWm54ejA3MUJaZzA1eTJTOUxNbXJFOV9hSmF2dmR2MWgtWjVlRTdUOWNPeWNCdDIyQ1ZJV29aRHlrbm5pR0FCa0VaM3Fxb3R3TE14OWM4cWdrRFcyWm10a29veEV4cGl4RUFodFI5azNuNHdIR281WEJsNXdScWxjRkQyTnJsS2xEOG1zcEJOZURhQUhiY2MxU0RLU2JKaUZRZE5aMUxEMDU0VXZFOTBVbDhn",
+  "title": "Hujan Deras 30 Menit di Bandung, Jalan Pagarsih Banjir, Akses Jalan Sempat Terputus - republika.co.id",
+  "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOQVZBSnU0MWVVTUhlNi11Q1FYMlBzQXpGWm54ejA3MUJaZzA1eTJTOUxNbXJFOV9hSmF2dmR2MWgtWjVlRTdUOWNPeWNCdDIyQ1ZJV29aRHlrbm5pR0FCa0VaM3Fxb3R3TE14OWM4cWdrRFcyWm10a29veEV4cGl4RUFodFI5azNuNHdIR281WEJsNXdScWxjRkQyTnJsS2xEOG1zcEJOZURhQUhiY2MxU0RLU2JKaUZRZE5aMUxEMDU0VXZFOTBVbDhn?oc=5",
+  "source": "republika.co.id",
+  "source_url": "https://rejabar.republika.co.id",
+  "published_at": "2026-12-11T12:10:19.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-11T12:30:47.354Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

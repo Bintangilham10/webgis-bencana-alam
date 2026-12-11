@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi0wFBVV95cUxNRTFjUGl2bEJ2QnE5Z2NyRU5mcWtHcEUxMm82QkJHTERLaTlhRVBJX2RxSEZ6MGtDbzNEV1FxbnVjSm5ZVVlwVGtlZzB2QzlyMTVYRk0zb1kwWHc4b2Z6S3BjQmtlX3htTjVSemNURmhhTWR6T1doQzVyaXd3eVlKb1liUC0xSDUxTzd6WFNrekhKUVBUM1FSeExUNTJYNTUtNVRmMWp6UDJSYmFrNGhxSTNUeWFoUEI0ZG11d0ZmZGFkQy1JM2kybnBhLW1pTURicUhN",
+  "title": "Pasteur Bandung Banjir, Material Proyek Diduga Hambat Drainase - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNRTFjUGl2bEJ2QnE5Z2NyRU5mcWtHcEUxMm82QkJHTERLaTlhRVBJX2RxSEZ6MGtDbzNEV1FxbnVjSm5ZVVlwVGtlZzB2QzlyMTVYRk0zb1kwWHc4b2Z6S3BjQmtlX3htTjVSemNURmhhTWR6T1doQzVyaXd3eVlKb1liUC0xSDUxTzd6WFNrekhKUVBUM1FSeExUNTJYNTUtNVRmMWp6UDJSYmFrNGhxSTNUeWFoUEI0ZG11d0ZmZGFkQy1JM2kybnBhLW1pTURicUhN?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://bandung.kompas.com",
+  "published_at": "2026-12-11T10:26:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-11T12:30:47.354Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

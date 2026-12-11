@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiwgFBVV95cUxPMXFjYmoteGE0U0pMcGthaTc2VlRxVENtRGNwb2tfNFI5SFpCd2tYMmJDUEV6TVRHbW10bEFtRTVRTGh4Sm95X1ZNWlFyeG1qUTZWeS1CVVFITHZmOGpLb2VZZ01rbmt5WF9PaXBVSXBfVy1fR0R5SkFDYk9xQ21HUVJkRXlJakNKVS1PWnRMSm4tVjVnTjBFSTBfNG1PY0RscmNnaEhFVnRwOE9yNDF6MFZXaDliUG9VWXlGbkgwdVZDdw",
+  "title": "Waspada Longsor, 15 Kecamatan di Jakarta Selatan dan Timur Masuk Peta Rawan - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPMXFjYmoteGE0U0pMcGthaTc2VlRxVENtRGNwb2tfNFI5SFpCd2tYMmJDUEV6TVRHbW10bEFtRTVRTGh4Sm95X1ZNWlFyeG1qUTZWeS1CVVFITHZmOGpLb2VZZ01rbmt5WF9PaXBVSXBfVy1fR0R5SkFDYk9xQ21HUVJkRXlJakNKVS1PWnRMSm4tVjVnTjBFSTBfNG1PY0RscmNnaEhFVnRwOE9yNDF6MFZXaDliUG9VWXlGbkgwdVZDdw?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://megapolitan.kompas.com",
+  "published_at": "2026-12-11T09:34:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-11T12:30:47.354Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "31.74",
+      "nama": "Kota Administrasi Jakarta Selatan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

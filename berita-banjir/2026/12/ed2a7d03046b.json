@@ -1,0 +1,23 @@
+{
+  "guid": "CBMikwFBVV95cUxObllzNnRfaXRCN0x0QXJfM25GbEliQ1JGT1RRNGh3R3VyQ0V5N1RteGZnQ3FraXdVSEJVZlBTcGlhZ29lS2JzV01wQ0RZakV3eng4U0F0WGZPUTJqMlpUXzBQTXFveDNfcV9adXRsbElLdFl2U01OSE55SHVyUzVqTEM1WWVwWHhiekxOSm5UTzdrQzA",
+  "title": "Seluruh Wilayah Kaltim Rawan Banjir, Paser dan Kukar Jadi Perhatian - Katakaltim.com",
+  "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObllzNnRfaXRCN0x0QXJfM25GbEliQ1JGT1RRNGh3R3VyQ0V5N1RteGZnQ3FraXdVSEJVZlBTcGlhZ29lS2JzV01wQ0RZakV3eng4U0F0WGZPUTJqMlpUXzBQTXFveDNfcV9adXRsbElLdFl2U01OSE55SHVyUzVqTEM1WWVwWHhiekxOSm5UTzdrQzA?oc=5",
+  "source": "Katakaltim.com",
+  "source_url": "https://katakaltim.com",
+  "published_at": "2026-12-11T09:55:19.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-11T12:30:47.354Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "64.01",
+      "nama": "Kabupaten Paser",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Kalimantan Timur"
+  ]
+}

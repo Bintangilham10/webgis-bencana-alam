@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivAFBVV95cUxQdW9kOTltS2c3cXZDRmpoSlpJOE9pTFdyRWl6M0pIc2owMndIMDFwVjhaQU94YUxab0NWWFBsbDBGN1plallPV1c3RjQxbU9tYUxFWlJqeV9zeVYwNVc4Wm5yOGtTa2Q4TkViU0lnVHNRVm1Qc2Q5WU1kZWRBVVhnZUFKRDdRWkF0bnNoTVA4dlJOTW81YVluZi1NeTVWME53UkViZkNjX0JhTEpmeHV3TzZ4ckRqSXJqSzYtOQ",
+  "title": "TPA Sumurbatu Bekasi kembali beroperasi usai penanganan insiden longsor - ANTARA News Megapolitan",
+  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQdW9kOTltS2c3cXZDRmpoSlpJOE9pTFdyRWl6M0pIc2owMndIMDFwVjhaQU94YUxab0NWWFBsbDBGN1plallPV1c3RjQxbU9tYUxFWlJqeV9zeVYwNVc4Wm5yOGtTa2Q4TkViU0lnVHNRVm1Qc2Q5WU1kZWRBVVhnZUFKRDdRWkF0bnNoTVA4dlJOTW81YVluZi1NeTVWME53UkViZkNjX0JhTEpmeHV3TzZ4ckRqSXJqSzYtOQ?oc=5",
+  "source": "ANTARA News Megapolitan",
+  "source_url": "https://megapolitan.antaranews.com",
+  "published_at": "2026-12-11T10:05:37.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-11T12:30:47.354Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

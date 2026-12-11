@@ -1,0 +1,26 @@
+{
+  "guid": "CBMijAFBVV95cUxNNDNQNy1zTlNWSmg3ZWotNHVjMnNFVU9FM0lvcEdUYVpPWDJIZDc4RGJqVDlTNFVEdWFpRFZFTWpNX2RIMlBZcFE0WFZZNUNzTEN2M1A1cGtwTjV0bzg3WVlvRkpGZTF1akl5RERGZG1UdlRwOEFFck94d0RzQkRXZE1heXFQci1rOThLcw",
+  "title": "Banjir Rendam Pagarsih Bandung, Jalan Ditutup Sementara - Topikini",
+  "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNNDNQNy1zTlNWSmg3ZWotNHVjMnNFVU9FM0lvcEdUYVpPWDJIZDc4RGJqVDlTNFVEdWFpRFZFTWpNX2RIMlBZcFE0WFZZNUNzTEN2M1A1cGtwTjV0bzg3WVlvRkpGZTF1akl5RERGZG1UdlRwOEFFck94d0RzQkRXZE1heXFQci1rOThLcw?oc=5",
+  "source": "Topikini",
+  "source_url": "https://topikini.com",
+  "published_at": "2026-12-11T10:33:50.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-11T12:30:47.354Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
