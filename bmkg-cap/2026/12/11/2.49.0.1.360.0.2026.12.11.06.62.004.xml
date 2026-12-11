@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.11.06.62.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-11T13:20:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-11T13:30:00+07:00</effective>
+    <expires>2026-12-11T15:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Tengah</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 11 December 2026, 13:30 WIB di sebagian wilayah Kalimantan Tengah, khususnya di MENTAYA HILIR UTARA, SERUYAN HILIR TIMUR, SERUYAN RAYA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 11 December 2026, 15:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKG/2026/12/11/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Tengah</areaDesc>
+      <polygon>-2.568,112.649 -2.613,112.802 -2.631,112.845 -2.642,112.864 -2.659,112.875 -2.676,112.879 -2.683,112.873 -2.691,112.876 -2.696,112.892 -2.704,112.898 -2.716,112.920 -2.713,112.927 -2.715,112.938 -2.715,112.937 -2.742,112.916 -2.757,112.914 -2.798,112.948 -2.809,112.923 -2.800,112.868 -2.801,112.846 -2.807,112.829 -2.805,112.826 -2.784,112.788 -2.722,112.688 -2.683,112.607 -2.658,112.578 -2.636,112.543 -2.631,112.535 -2.628,112.530 -2.617,112.513 -2.584,112.483 -2.582,112.481 -2.581,112.481 -2.550,112.474 -2.545,112.474 -2.553,112.565 -2.563,112.608 -2.568,112.649</polygon>
+      <polygon>-2.805,112.826 -2.807,112.829 -2.813,112.840 -2.817,112.847 -2.823,112.858 -2.828,112.866 -2.831,112.871 -2.840,112.869 -2.848,112.867 -2.851,112.866 -2.864,112.863 -2.870,112.862 -2.884,112.859 -2.885,112.859 -2.896,112.857 -2.907,112.854 -2.923,112.851 -2.925,112.850 -2.933,112.848 -2.936,112.848 -2.937,112.848 -2.938,112.847 -2.948,112.844 -2.951,112.843 -2.955,112.841 -2.957,112.840 -2.979,112.833 -2.988,112.830 -2.989,112.829 -3.034,112.813 -3.043,112.810 -3.064,112.815 -3.112,112.827 -3.150,112.837 -3.196,112.851 -3.203,112.853 -3.203,112.853 -3.236,112.864 -3.261,112.873 -3.265,112.874 -3.348,112.722 -3.365,112.680 -3.381,112.659 -3.408,112.636 -3.409,112.624 -3.431,112.571 -3.396,112.555 -3.378,112.555 -3.363,112.568 -3.358,112.558 -3.353,112.556 -3.354,112.569 -3.346,112.573 -3.345,112.556 -3.331,112.556 -3.317,112.538 -3.282,112.524 -3.265,112.503 -3.243,112.500 -3.247,112.493 -3.260,112.487 -3.250,112.470 -3.252,112.461 -3.189,112.503 -3.131,112.551 -3.095,112.569 -3.020,112.633 -2.951,112.672 -2.796,112.784 -2.784,112.788 -2.805,112.826</polygon>
+      <polygon>-2.383,112.435 -2.391,112.435 -2.401,112.455 -2.405,112.459 -2.405,112.459 -2.405,112.459 -2.422,112.461 -2.427,112.462 -2.432,112.462 -2.451,112.465 -2.475,112.467 -2.499,112.470 -2.521,112.472 -2.522,112.472 -2.536,112.473 -2.539,112.473 -2.545,112.474 -2.550,112.474 -2.581,112.481 -2.582,112.481 -2.584,112.483 -2.617,112.513 -2.628,112.530 -2.631,112.535 -2.636,112.543 -2.651,112.534 -2.656,112.535 -2.671,112.523 -2.683,112.514 -2.715,112.490 -2.681,112.417 -2.680,112.405 -2.638,112.345 -2.564,112.280 -2.527,112.292 -2.482,112.303 -2.446,112.294 -2.378,112.293 -2.385,112.363 -2.375,112.380 -2.356,112.395 -2.347,112.398 -2.333,112.419 -2.329,112.429 -2.357,112.435 -2.383,112.435</polygon>
+    </area>
+  </info>
+</alert>
