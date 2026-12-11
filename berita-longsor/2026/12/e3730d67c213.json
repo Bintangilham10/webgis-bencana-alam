@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiQ0FVX3lxTE8xTDdxWGQyQnRSMHllVU5DeGd3UHB4WDQtZTYyQ3NmNElfRHhIMUxDMktWSm1nWGFPUjlwZWRJcktsd0U",
+  "title": "Musim Penghujan, BPBD Ngawi Imbau Warga Waspada Banjir dan Tanah Longsor - JTV Madiun",
+  "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE8xTDdxWGQyQnRSMHllVU5DeGd3UHB4WDQtZTYyQ3NmNElfRHhIMUxDMktWSm1nWGFPUjlwZWRJcktsd0U?oc=5",
+  "source": "JTV Madiun",
+  "source_url": "https://jtvmadiun.com",
+  "published_at": "2026-12-11T02:10:03.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-11T22:00:50.392Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "35.21",
+      "nama": "Kabupaten Ngawi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
