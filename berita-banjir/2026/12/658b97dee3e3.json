@@ -1,0 +1,26 @@
+{
+  "guid": "CBMisgFBVV95cUxPZzdrbnhSWUJMYmpSakJuUDFGYmZRb2J4UTJMMkJmRmlGVXhfVHVSNnFsMzh2Q0hERlJBYlFYdFhEZHpNN1o2YUFFZUZqakhOSWY4Wnp4dTJ6WGcycEd5SnNIMWU5WWRlUUNhRlhlRkVkMWotYTltbGIwc0hKTzAxMDFnNjhTTURqSWFaRlZqMWpjMm9ZOVZOVXR3Z3VpaW1BSndhSV80VTZ0NWpMcGxjeS1n0gG3AUFVX3lxTFBtQlhuajBBZkg3eE0xMzRNWlFNUExXRWZCeHVoc1QwMXBtZ1pfOGoydmZtaC1uNk15N2RWMDR0d282MS1yRzI1NG93ZEZJZXNzTi1VNFVONGV0UWZiWm1VLTZxNmc0c3JZWXFlc0kxTW9uRnNHTnFNeUN0MVpGNTh2Q3ZJb3FHMmN1UlFPUVgyWS1hV3hYdS1RUUFhZGlsc201MDdxUFFhaU96cnhXaHhOaDlmdW00aw",
+  "title": "1.178 Warga Parung Panjang Bogor Terdampak Banjir - CNN Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZzdrbnhSWUJMYmpSakJuUDFGYmZRb2J4UTJMMkJmRmlGVXhfVHVSNnFsMzh2Q0hERlJBYlFYdFhEZHpNN1o2YUFFZUZqakhOSWY4Wnp4dTJ6WGcycEd5SnNIMWU5WWRlUUNhRlhlRkVkMWotYTltbGIwc0hKTzAxMDFnNjhTTURqSWFaRlZqMWpjMm9ZOVZOVXR3Z3VpaW1BSndhSV80VTZ0NWpMcGxjeS1n0gG3AUFVX3lxTFBtQlhuajBBZkg3eE0xMzRNWlFNUExXRWZCeHVoc1QwMXBtZ1pfOGoydmZtaC1uNk15N2RWMDR0d282MS1yRzI1NG93ZEZJZXNzTi1VNFVONGV0UWZiWm1VLTZxNmc0c3JZWXFlc0kxTW9uRnNHTnFNeUN0MVpGNTh2Q3ZJb3FHMmN1UlFPUVgyWS1hV3hYdS1RUUFhZGlsc201MDdxUFFhaU96cnhXaHhOaDlmdW00aw?oc=5",
+  "source": "CNN Indonesia",
+  "source_url": "https://www.cnnindonesia.com",
+  "published_at": "2026-12-11T15:16:06.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-11T15:45:36.118Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

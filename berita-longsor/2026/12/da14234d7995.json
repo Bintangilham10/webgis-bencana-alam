@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiggFBVV95cUxPeWdVa3FFUFRvMU43ejdQZU5vT09tVnZWWXNEaFBiSzJ2T1pXYm5ocUE5QzRMeVluOXVhR1NjM3pYbTcwaFROQXhveEV6UWR5RXBwOVJmZHozMWpWcHJxeHJicFBZNWU1eGR0RlZpeFk0T1FacE5rWHd2N2JPcFJER2tB",
+  "title": "Waspada, Kota Bekasi Siaga Darurat Banjir dan Longsor - Bekasi Satu",
+  "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPeWdVa3FFUFRvMU43ejdQZU5vT09tVnZWWXNEaFBiSzJ2T1pXYm5ocUE5QzRMeVluOXVhR1NjM3pYbTcwaFROQXhveEV6UWR5RXBwOVJmZHozMWpWcHJxeHJicFBZNWU1eGR0RlZpeFk0T1FacE5rWHd2N2JPcFJER2tB?oc=5",
+  "source": "Bekasi Satu",
+  "source_url": "https://bekasisatu.com",
+  "published_at": "2026-12-11T07:57:29.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-11T15:45:36.118Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,28 @@
+{
+  "guid": "CBMirgFBVV95cUxOQUtYcnpKeFNPYzlKUGRXd1pUU3ZoVXdOejlMb011RUJ2dndPV1lkNVJyQTU0M0puSTA4a1Fqdk91VFlVU1IwMTN4YWRuN21tRGJWZldCYmhIc20wVkducWthUnBONC1jaWJwdlhkNk9fNnh3VFNtLWxWdUdYVE56cWNYUDc3QmFyQm56b3lid3hIamoxVERzR2JNbmJYRFVlcDFCREc3Z3c4SnQtTEE",
+  "title": "Pemprov Bengkulu Siapkan Perbaikan Rumah Korban Banjir dan Longsor di Lebong - Teropong Publik",
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOQUtYcnpKeFNPYzlKUGRXd1pUU3ZoVXdOejlMb011RUJ2dndPV1lkNVJyQTU0M0puSTA4a1Fqdk91VFlVU1IwMTN4YWRuN21tRGJWZldCYmhIc20wVkducWthUnBONC1jaWJwdlhkNk9fNnh3VFNtLWxWdUdYVE56cWNYUDc3QmFyQm56b3lid3hIamoxVERzR2JNbmJYRFVlcDFCREc3Z3c4SnQtTEE?oc=5",
+  "source": "Teropong Publik",
+  "source_url": "https://www.teropongpublik.co.id",
+  "published_at": "2026-12-11T12:32:21.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-11T15:45:36.118Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "17.71",
+      "nama": "Kota Bengkulu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "17.07",
+      "nama": "Kabupaten Lebong",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu"
+  ]
+}

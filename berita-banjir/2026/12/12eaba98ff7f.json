@@ -1,0 +1,26 @@
+{
+  "guid": "CBMixAFBVV95cUxPazdrcUtPdDZSWFFhZHY3LUVHbDRkSzhNdkRaYXE1NnRjc1hBdjNPR3VvV01DdFdLZlhlLXJ1VmIzWWVISDFQdnBES1Z0cndWVEhtdk1MWUZHVGw3b01JSXNFZWdzTFRQb1BpWDk2OVY3MWhEMVpuSnJBZjNKaEtCN2M1c2pOQlJSWXpMYjVSdXRDdVNTbkVwTzVZTWtoU0NsQ05FbFN1ejF0WTN4dlc3LWppcTlqTjRwb19CWDVwckROR2cw",
+  "title": "BMKG Ungkap Penyebab Hujan Lebat di Bandung Picu Pohon Tumbang dan Banjir - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPazdrcUtPdDZSWFFhZHY3LUVHbDRkSzhNdkRaYXE1NnRjc1hBdjNPR3VvV01DdFdLZlhlLXJ1VmIzWWVISDFQdnBES1Z0cndWVEhtdk1MWUZHVGw3b01JSXNFZWdzTFRQb1BpWDk2OVY3MWhEMVpuSnJBZjNKaEtCN2M1c2pOQlJSWXpMYjVSdXRDdVNTbkVwTzVZTWtoU0NsQ05FbFN1ejF0WTN4dlc3LWppcTlqTjRwb19CWDVwckROR2cw?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://bandung.kompas.com",
+  "published_at": "2026-12-11T13:03:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-11T15:45:36.118Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

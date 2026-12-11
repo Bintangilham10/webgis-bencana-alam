@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiswFBVV95cUxNczRRYmtBQWllWmFWTjVfSmkyLTBybU1kSmFwdGNmSHZvb01GSEE0VHRta2JBcEI0WHplYThEQ2Ftc3BMeHk1eFp2QnBPZWdXVHprMVFpUnZVQUlqVWw0eFQyaVo1NHdfaXZ3c08weGNsbTRGZHFJT1NkTGc1NzI1ZkE4a3BVMWw4Y3g4b0RUV2NTUWMwWmNobjQwcHFxTG1oTWxkTERMb05YZ0dqMmtKdm9xWQ",
+  "title": "Penyebab Banjir Rendam 3 Desa di Parungpanjang Bogor, Tanggul Jebol dan Kali Cibunar Meluap - juru ketik",
+  "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNczRRYmtBQWllWmFWTjVfSmkyLTBybU1kSmFwdGNmSHZvb01GSEE0VHRta2JBcEI0WHplYThEQ2Ftc3BMeHk1eFp2QnBPZWdXVHprMVFpUnZVQUlqVWw0eFQyaVo1NHdfaXZ3c08weGNsbTRGZHFJT1NkTGc1NzI1ZkE4a3BVMWw4Y3g4b0RUV2NTUWMwWmNobjQwcHFxTG1oTWxkTERMb05YZ0dqMmtKdm9xWQ?oc=5",
+  "source": "juru ketik",
+  "source_url": "https://juruketik.com",
+  "published_at": "2026-12-11T12:30:08.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-11T15:45:36.118Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

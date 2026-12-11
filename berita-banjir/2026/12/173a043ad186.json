@@ -1,0 +1,23 @@
+{
+  "guid": "CBMipAFBVV95cUxQYjdseWdhN3hxMmhYWG10WDJIOGo0eXVVLWpnaWQzMTNHLUVCXzJrRnltRDJsVGVTQkVLZ2xEWjNCSjhSQ0FIckZIMjVlR0g1V1VaWE00YmxmQ081cnR4M0Rpb2RYd28zcWd3bkRSUjhXcVBSelFzclNoZDRqV1I4cE9wbnhLaTgyWmxMQlZrNXZmZGRoNnZTWUZlVmdiVHI3TXktSg",
+  "title": "Kapolda Aceh dan Menhut Tinjau Wilayah Terdampak Banjir Bandang di Gayo Lues - Kabar Bireuen",
+  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQYjdseWdhN3hxMmhYWG10WDJIOGo0eXVVLWpnaWQzMTNHLUVCXzJrRnltRDJsVGVTQkVLZ2xEWjNCSjhSQ0FIckZIMjVlR0g1V1VaWE00YmxmQ081cnR4M0Rpb2RYd28zcWd3bkRSUjhXcVBSelFzclNoZDRqV1I4cE9wbnhLaTgyWmxMQlZrNXZmZGRoNnZTWUZlVmdiVHI3TXktSg?oc=5",
+  "source": "Kabar Bireuen",
+  "source_url": "https://kabarbireuen.com",
+  "published_at": "2026-12-11T09:15:33.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-11T15:45:36.118Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.13",
+      "nama": "Kabupaten Gayo Lues",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

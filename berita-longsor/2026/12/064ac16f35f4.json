@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivAFBVV95cUxORXlMeEVSU0piVC10TWJwVGFMZXQxdHZNMkJsX2poT0R2dUFIaDgyXzRGUWp5V0RKdEUwR1RwZXJUdktEcVRkT0pZWC1RX3ZBT2F6M0I2bGN0a1dGM0NyNkF2alJCS1ZyYkFNNV9hSVozenowMmdodlJ6Q1lvVjFNWGU3SUlhU0tGUE1ITEJ2U3h6YXl4dFVYQ3ZjTDBuZGJBdmptc1FTTVBBWHNxdWY2cUU5OER1N1l3bXJPZQ",
+  "title": "BAZNAS Sukabumi Lakukan Assessment Longsor Cisolok, Data Kerusakan Mulai Dihimpun - Radar Sukabumi",
+  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxORXlMeEVSU0piVC10TWJwVGFMZXQxdHZNMkJsX2poT0R2dUFIaDgyXzRGUWp5V0RKdEUwR1RwZXJUdktEcVRkT0pZWC1RX3ZBT2F6M0I2bGN0a1dGM0NyNkF2alJCS1ZyYkFNNV9hSVozenowMmdodlJ6Q1lvVjFNWGU3SUlhU0tGUE1ITEJ2U3h6YXl4dFVYQ3ZjTDBuZGJBdmptc1FTTVBBWHNxdWY2cUU5OER1N1l3bXJPZQ?oc=5",
+  "source": "Radar Sukabumi",
+  "source_url": "https://radarsukabumi.com",
+  "published_at": "2026-12-11T14:00:17.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-11T15:45:36.118Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
