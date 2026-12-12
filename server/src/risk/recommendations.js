@@ -1,8 +1,9 @@
 import { localClock, zoneName } from '../lib/time.js';
 
 // Saran kesiapsiagaan umum (mengacu panduan BNPB) untuk bahaya yang relevan
-// di lokasi. Bukan pengganti arahan resmi BPBD setempat.
-const BY_HAZARD = {
+// di lokasi. Bukan pengganti arahan resmi BPBD setempat. Dipakai juga oleh
+// asisten (asisten/alat.js), supaya sarannya sama dengan kartu cek risiko.
+export const BY_HAZARD = {
   gempa:
     'Gempa bumi: kenali tempat berlindung (di bawah meja kokoh) dan jalur keluar, kencangkan lemari dan rak ke dinding, serta siapkan tas siaga.',
   cuaca:
