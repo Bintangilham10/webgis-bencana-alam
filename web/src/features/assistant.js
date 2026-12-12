@@ -105,7 +105,8 @@ function messageHtml(message, index) {
     </div>`;
 }
 
-const introHtml = () => `
+// provider = nama penyedia model menurut server (GET /api/asisten).
+const introHtml = (provider) => `
   <div class="chat-intro">
     <p class="chat-intro__lead">Tanyakan keadaan terkini atau risiko suatu tempat. Jawaban disusun dari data yang sama dengan peta ini, lengkap dengan sumbernya.</p>
     <p class="chat-intro__label">Contoh pertanyaan</p>
@@ -114,7 +115,7 @@ const introHtml = () => `
     </div>
     <p class="notice">
       ${icons.info}
-      <span>Pertanyaanmu dikirim ke layanan AI Google (Gemini) untuk disusun jawabannya, dan dapat dipakai Google untuk memperbaiki layanannya. Jangan menulis data pribadi. SIGAP tidak menyimpan isi percakapan.</span>
+      <span>Pertanyaanmu dikirim ke layanan AI ${escapeHtml(provider)} untuk disusun jawabannya, dan dapat dipakai penyedia layanan itu untuk memperbaiki layanannya. Jangan menulis data pribadi. SIGAP tidak menyimpan isi percakapan.</span>
     </p>
   </div>`;
 
@@ -128,6 +129,7 @@ export function createAssistant({ view, entry, sidebar, onShow, onActive, onOpen
   const messages = [];
   let controller = null;
   let maxChars = 500;
+  let provider = 'pihak ketiga';
   let log;
   let scroller;
   let textarea;
@@ -210,7 +212,7 @@ export function createAssistant({ view, entry, sidebar, onShow, onActive, onOpen
   }
 
   function render() {
-    log.innerHTML = messages.length ? messages.map(messageHtml).join('') : introHtml();
+    log.innerHTML = messages.length ? messages.map(messageHtml).join('') : introHtml(provider);
     sendButton.textContent = pending() ? 'Batal' : 'Kirim';
     view.querySelector('.chat-reset').hidden = messages.length === 0;
   }
@@ -313,6 +315,7 @@ export function createAssistant({ view, entry, sidebar, onShow, onActive, onOpen
     .then((status) => {
       if (!status.aktif) return;
       maxChars = status.maks_karakter ?? maxChars;
+      provider = status.penyedia ?? provider;
       input.maxLength = maxChars;
       entry.hidden = false;
       onActive?.();
