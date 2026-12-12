@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.12.06.71.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-12T14:00:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-12T14:12:00+08:00</effective>
+    <expires>2026-12-12T16:15:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sulawesi Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 12 December 2026, 14:12 WITA di sebagian wilayah Sulawesi Utara, khususnya di TOMOHON BARAT.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 12 December 2026, 16:15 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSR/2026/12/12/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sulawesi Utara</areaDesc>
+      <polygon>1.351,124.779 1.325,124.790 1.325,124.812 1.330,124.819 1.313,124.826 1.311,124.803 1.290,124.771 1.279,124.755 1.287,124.744 1.301,124.742 1.303,124.742 1.305,124.742 1.308,124.741 1.308,124.741 1.309,124.741 1.313,124.740 1.317,124.741 1.319,124.741 1.323,124.742 1.324,124.742 1.337,124.748 1.338,124.749 1.355,124.769 1.359,124.774 1.351,124.779</polygon>
+    </area>
+  </info>
+</alert>
