@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-12T00:15:32.154Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        108.3537610823,
+        -7.3213208652
+      ]
+    },
+    "properties": {
+      "pkey": "400212",
+      "created_at": "2026-12-12T00:02:04.491Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "d0a893b0-4719-464e-a841-bd8be089e540",
+      "image_url": "https://images.petabencana.id/d0a893b0-4719-464e-a841-bd8be089e540.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 93
+      },
+      "tags": {
+        "city": "CIAMIS",
+        "district_id": null,
+        "region_code": "3207",
+        "local_area_id": null,
+        "instance_region_code": "ID-JB"
+      },
+      "title": null,
+      "text": "Longsor di Dusun Cicurug, Desa Mekarsari, Kec. Cipaku, Kab. Ciamis, Jawa Barat menewaskan 2 warga, ditemukan 11-12-2026",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
