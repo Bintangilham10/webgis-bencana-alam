@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwgFBVV95cUxOc1dkd1ZvSEo0ZDFiRnljaVdnSlBkOTllVWJDZGNFRTg0SWRkbkl3bllITi1LVmlRUTZBeHhPaGY5ZG5PbUtjT1NrS2FvY0JtQUtoRVEzUENxaEEzSnVzRTRRaVl2ejZoZnE5TWRrZWVvdV9YMTMxbFN3R1ZVakRGYUhVYi1zc2luQUFIS0tUbTNfTXp4b1FVdUpoMkxvTWNZbzBVTnp1MEt2bi1rQW9NQTJKYmZpeHQ4NmsyYnEwcGNxZw",
+  "title": "Pantau Dampak Banjir di Kel. Sarae, Dandim 1608/Bima Dampingi Wali Kota Bima dan Forkopimda - Suararossa",
+  "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOc1dkd1ZvSEo0ZDFiRnljaVdnSlBkOTllVWJDZGNFRTg0SWRkbkl3bllITi1LVmlRUTZBeHhPaGY5ZG5PbUtjT1NrS2FvY0JtQUtoRVEzUENxaEEzSnVzRTRRaVl2ejZoZnE5TWRrZWVvdV9YMTMxbFN3R1ZVakRGYUhVYi1zc2luQUFIS0tUbTNfTXp4b1FVdUpoMkxvTWNZbzBVTnp1MEt2bi1rQW9NQTJKYmZpeHQ4NmsyYnEwcGNxZw?oc=5",
+  "source": "Suararossa",
+  "source_url": "https://suararossa.com",
+  "published_at": "2026-12-12T01:35:06.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-12T07:30:44.730Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

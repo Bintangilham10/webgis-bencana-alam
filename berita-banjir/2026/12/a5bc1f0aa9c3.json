@@ -1,0 +1,31 @@
+{
+  "guid": "CBMi5wFBVV95cUxOZ0hwcmNYaXBSc1hQTThJakpPWnFpU2lrbnB3N2JJUm5Za0lYM20yYzdmWG5SdHNRMVpFdHdhTEE3MHF4ZWtONXJKVmQwUnMwNVZfOFo5YnpwMW9XRWpCVUIwQjBWNFpwMlZDX2x5bVNUUEZRaWJjMGhsRXhWU0JUck5NZVJSbWlkQlJjX3Rtb3U5VHZvYmRBNjdBREY2Y3dRQmtwdG5ONDBEbkJHU3RjZlFxaGhNWl9vcC02LWk2ZnF4V1BQTG92N1VCZDlvRTAzb1FiU0NZY19ZMkxoNi1DV1V0TFNLNkk",
+  "title": "Pastikan Saluran Air Optimal, Kepala BBWS C3 Turun Langsung Tinjau Titik Rawan Banjir di Serang dan Cilegon - Ditjen SDA",
+  "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOZ0hwcmNYaXBSc1hQTThJakpPWnFpU2lrbnB3N2JJUm5Za0lYM20yYzdmWG5SdHNRMVpFdHdhTEE3MHF4ZWtONXJKVmQwUnMwNVZfOFo5YnpwMW9XRWpCVUIwQjBWNFpwMlZDX2x5bVNUUEZRaWJjMGhsRXhWU0JUck5NZVJSbWlkQlJjX3Rtb3U5VHZvYmRBNjdBREY2Y3dRQmtwdG5ONDBEbkJHU3RjZlFxaGhNWl9vcC02LWk2ZnF4V1BQTG92N1VCZDlvRTAzb1FiU0NZY19ZMkxoNi1DV1V0TFNLNkk?oc=5",
+  "source": "Ditjen SDA",
+  "source_url": "https://sda.pu.go.id",
+  "published_at": "2026-12-12T04:43:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-12T07:30:44.730Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "36.72",
+      "nama": "Kota Cilegon",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.04",
+      "nama": "Kabupaten Serang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.73",
+      "nama": "Kota Serang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

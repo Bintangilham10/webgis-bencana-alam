@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiqAFBVV95cUxPOUpjM2xUZnY0bHA0MGNaaDV6aUkyd1RhUlUwWFEwWGVQQ2NhNkJmeVBxeDNfTFZKLUhqbzVXbnFHZ1FUZFdTdi1sd2gzTVowc3FCUERBcG1LY2Y1alJlVUFieU05RjZWTlhUVWllZWVMNjQ0OFV4T1pOMUlvU3JOLTVybU9EdlVMV2Z1LTNqZXBTV2tPUHlOX0l0Sk1zVlBfWXpiUTBtUFXSAacBQVVfeXFMTjhuRU1UVHFnaEpQV2hFaFBDZjBDakJiNXFUbG8zbktENkY1TmdTamIzSmpVTTlBY0d3VHV1QVFZbzlxTFZucUxPVHp4VEtva3BVZUgyaFVWT3BmXzBhTUtFaGdQSlNLM0g1b0lQQzN1cmctdzlKdFZ1eTRmeUZnaEpzQmMtak00UThtV1Y2bWIyX082OVpfQlVVOU1CczJUN3RkUDVfM0U",
+  "title": "Hujan Lebat Guyur Bogor, Wilayah Depok dan Jakarta Siaga Banjir Kiriman - iNews.ID",
+  "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPOUpjM2xUZnY0bHA0MGNaaDV6aUkyd1RhUlUwWFEwWGVQQ2NhNkJmeVBxeDNfTFZKLUhqbzVXbnFHZ1FUZFdTdi1sd2gzTVowc3FCUERBcG1LY2Y1alJlVUFieU05RjZWTlhUVWllZWVMNjQ0OFV4T1pOMUlvU3JOLTVybU9EdlVMV2Z1LTNqZXBTV2tPUHlOX0l0Sk1zVlBfWXpiUTBtUFXSAacBQVVfeXFMTjhuRU1UVHFnaEpQV2hFaFBDZjBDakJiNXFUbG8zbktENkY1TmdTamIzSmpVTTlBY0d3VHV1QVFZbzlxTFZucUxPVHp4VEtva3BVZUgyaFVWT3BmXzBhTUtFaGdQSlNLM0g1b0lQQzN1cmctdzlKdFZ1eTRmeUZnaEpzQmMtak00UThtV1Y2bWIyX082OVpfQlVVOU1CczJUN3RkUDVfM0U?oc=5",
+  "source": "iNews.ID",
+  "source_url": "https://depok.inews.id",
+  "published_at": "2026-12-12T04:57:07.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-12T07:30:44.730Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.76",
+      "nama": "Kota Depok",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,23 @@
+{
+  "guid": "CBMilAFBVV95cUxPQWwwSFJjUEUzQjdhUjVpVHdQZ0ZjSWpTeWw5eGE1LTJ1MlR5ZTZmaUI3UDNYOXBIUjdTc1E2MUItckY2NkNMLVZlT2dMS1liQzJzNk1VZ1hHa2xsV0xFVENucUZsV3BBV1FnbW1KSFVsbVlMZk5paFhkMnpGOVAxMDZDRmIxUXoxcXVEcEdydEdaeGRm",
+  "title": "Banjir Rendam Tujuh Kecamatan di Aceh Utara, Ribuan Warga Terdampak - RMOLAceh",
+  "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPQWwwSFJjUEUzQjdhUjVpVHdQZ0ZjSWpTeWw5eGE1LTJ1MlR5ZTZmaUI3UDNYOXBIUjdTc1E2MUItckY2NkNMLVZlT2dMS1liQzJzNk1VZ1hHa2xsV0xFVENucUZsV3BBV1FnbW1KSFVsbVlMZk5paFhkMnpGOVAxMDZDRmIxUXoxcXVEcEdydEdaeGRm?oc=5",
+  "source": "RMOLAceh",
+  "source_url": "https://www.rmolaceh.id",
+  "published_at": "2026-12-12T05:30:24.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-12T07:30:44.730Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.08",
+      "nama": "Kabupaten Aceh Utara",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwgFBVV95cUxNRV9WRUFFaDBIWGRUUWdQOFpMX3JDY3ExN21tUHZ1V3FmclF0LXMzQVRGUHJMeFdTUTlsNEF6eHBSQWZvTU1DMWhkMFJNM29yTTVRVWIzcktYUmJ6RlZlZllhd3F2Zi1jWHk5M2tnYjRUYkthV3JMNllBa3NSRFRvcUN1VHd5TEpQNm1HRHg3elc2U0VUMUdMZGZmamJnMDZvRW8zM0J5ckRWYmVxbXd2T2JqNENSejFyQloxek5ZM0U1QQ",
+  "title": "Banjir Rob Genangi Margomulyo-Branjangan Surabaya, Lalu Lintas ke Gresik Macet - Suara Surabaya",
+  "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNRV9WRUFFaDBIWGRUUWdQOFpMX3JDY3ExN21tUHZ1V3FmclF0LXMzQVRGUHJMeFdTUTlsNEF6eHBSQWZvTU1DMWhkMFJNM29yTTVRVWIzcktYUmJ6RlZlZllhd3F2Zi1jWHk5M2tnYjRUYkthV3JMNllBa3NSRFRvcUN1VHd5TEpQNm1HRHg3elc2U0VUMUdMZGZmamJnMDZvRW8zM0J5ckRWYmVxbXd2T2JqNENSejFyQloxek5ZM0U1QQ?oc=5",
+  "source": "Suara Surabaya",
+  "source_url": "https://www.suarasurabaya.net",
+  "published_at": "2026-12-11T12:27:03.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-12T07:30:44.730Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.78",
+      "nama": "Kota Surabaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.25",
+      "nama": "Kabupaten Gresik",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
