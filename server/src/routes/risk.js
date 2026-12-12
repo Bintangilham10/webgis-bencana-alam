@@ -21,9 +21,11 @@ export function inRegion(lat, lon) {
 
 const failed = (err) => ({ error: err.message });
 
+// Pemuat profil risiko satu titik: (lat, lon) → profil. Dipakai rute /risk dan
+// asisten (asisten/alat.js) lewat satu cache yang sama, jadi isi keduanya sama.
 // Layanan luar bisa diganti saat test supaya tidak memanggil layanan asli.
 // rainWarnings dipakai bersama dengan layer peta (lihat app.js).
-export function createRiskRouter({
+export function createRiskLoader({
   identify = identifyHazards,
   forecast = fetchForecast,
   potential = fetchLandslidePotential,
@@ -31,8 +33,6 @@ export function createRiskRouter({
   ensemble = fetchEnsemble,
   rainWarnings,
 } = {}) {
-  const router = Router();
-
   // Kunci cache = koordinat dibulatkan 3 desimal (±100 m, seukuran piksel InaRISK),
   // jadi klik berulang di sekitar titik yang sama tidak membebani server BNPB.
   const loadProfile = memoize(
@@ -62,6 +62,14 @@ export function createRiskRouter({
     CACHE_TTL_MS,
     { maxEntries: 1000 },
   );
+  return (lat, lon) => loadProfile(`${lat.toFixed(3)},${lon.toFixed(3)}`);
+}
+
+// `load` = pemuat yang sudah dibuat (app.js membaginya dengan asisten); tanpa itu
+// router membuat pemuatnya sendiri dari layanan yang diberikan.
+export function createRiskRouter({ load, ...services } = {}) {
+  const router = Router();
+  const loadProfile = load ?? createRiskLoader(services);
 
   router.get('/risk', async (req, res) => {
     const lat = Number(req.query.lat);
@@ -69,7 +77,7 @@ export function createRiskRouter({
     if (!inRegion(lat, lon)) {
       return res.status(400).json({ error: 'Koordinat harus berupa angka di kawasan Indonesia (lat -12..7, lon 94..142)' });
     }
-    res.json(await loadProfile(`${lat.toFixed(3)},${lon.toFixed(3)}`));
+    res.json(await loadProfile(lat, lon));
   });
 
   return router;
