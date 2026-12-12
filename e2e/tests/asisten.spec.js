@@ -11,12 +11,12 @@ const sse = (events) => events.map(([event, data]) => `event: ${event}\ndata: ${
 
 // reply(body, nomor) → daftar kejadian, atau { status, json } untuk jawaban galat,
 // atau { tunda } (ms) sebelum menjawab. Mengembalikan daftar isi permintaan.
-async function stubAssistant(page, { aktif = true, reply = () => [] } = {}) {
+async function stubAssistant(page, { aktif = true, penyedia = 'Google Gemini', reply = () => [] } = {}) {
   const asked = [];
   await page.route('**/api/asisten', async (route) => {
     const request = route.request();
     if (request.method() === 'GET') {
-      return route.fulfill({ json: aktif ? { aktif: true, penyedia: 'Google Gemini', model: 'model-uji', maks_karakter: 500 } : { aktif: false } });
+      return route.fulfill({ json: aktif ? { aktif: true, penyedia, model: 'model-uji', maks_karakter: 500 } : { aktif: false } });
     }
     asked.push(request.postDataJSON());
     const answer = await reply(asked.at(-1), asked.length);
@@ -171,6 +171,7 @@ test.describe('Tanya SIGAP (asisten)', () => {
   test('galat server, galat model, dan pembatalan ditampilkan dengan jelas', async ({ page }) => {
     const errors = pageErrors(page);
     const asked = await stubAssistant(page, {
+      penyedia: 'SEA-LION (AI Singapore)',
       reply: (body, n) => {
         if (n === 1) return { status: 429, json: { error: 'Kuota pertanyaan asisten hari ini sudah habis. Coba lagi besok, atau pakai pencarian dan cek risiko di peta.' } };
         if (n === 2) return [['status', { teks: 'Membaca data gempa BMKG…' }], ['galat', { pesan: 'Layanan AI sedang tidak menjawab. Coba lagi sebentar lagi.' }]];
@@ -180,9 +181,10 @@ test.describe('Tanya SIGAP (asisten)', () => {
       },
     });
     await openMap(page);
-    // Kolom kosong: percakapan dibuka dengan contoh pertanyaan dan catatan privasi.
+    // Kolom kosong: percakapan dibuka dengan contoh pertanyaan dan catatan privasi,
+    // yang menyebut penyedia model menurut server.
     await page.locator('#ask-entry .ask-send').click();
-    await expect(page.locator('.chat-intro .notice')).toContainText('dikirim ke layanan AI Google (Gemini)');
+    await expect(page.locator('.chat-intro .notice')).toContainText('dikirim ke layanan AI SEA-LION (AI Singapore) untuk disusun jawabannya');
     await expect(page.locator('.chat-examples button')).toHaveCount(4);
 
     await page.locator('.chat-examples button').first().click();
