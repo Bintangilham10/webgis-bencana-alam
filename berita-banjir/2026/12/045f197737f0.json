@@ -1,0 +1,26 @@
+{
+  "guid": "CBMijwFBVV95cUxQYklOdTJvU1BVRnFyakdabGs5cEFydUthMzRURlozUWJucFZjc0ZpdkZQSGxGWXVScVVhU2lzbFZWNGpsZ29QeDhmNFgxcWNianphWkZyUi00a1ZZa0RjRTRFM01OYjVWZnUwb2V6NFJyXzZ3VFlVb1hVUE1odk1GQnEzZVRoSkV0ekN2ZGVWWQ",
+  "title": "FOTO BANJIR Bandung, Hujan Deras Rendam Sejumlah Jalan - pasjabar",
+  "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQYklOdTJvU1BVRnFyakdabGs5cEFydUthMzRURlozUWJucFZjc0ZpdkZQSGxGWXVScVVhU2lzbFZWNGpsZ29QeDhmNFgxcWNianphWkZyUi00a1ZZa0RjRTRFM01OYjVWZnUwb2V6NFJyXzZ3VFlVb1hVUE1odk1GQnEzZVRoSkV0ekN2ZGVWWQ?oc=5",
+  "source": "pasjabar",
+  "source_url": "https://pasjabar.com",
+  "published_at": "2026-12-12T08:10:56.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-12T10:37:07.887Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

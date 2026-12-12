@@ -1,0 +1,28 @@
+{
+  "guid": "CBMif0FVX3lxTFBjT045Mm83SHdlR01IbnhaM2dpRE9VYUJHbzFLdm5aZWNlOGNTV2JQUGtCM1J4OWFGX2xNNWhsRnhhVDNxOEFXRE5KSVVzWTJuZF9Qa01VckJPUVpOY19EUWJHZEdrVkUzMldGMEtPSE0tYXI0dHRSQ3NZcVhmaEk",
+  "title": "Banjir Rendam Wilayah Pasteur Bandung, Jawa Barat - Lingkar",
+  "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBjT045Mm83SHdlR01IbnhaM2dpRE9VYUJHbzFLdm5aZWNlOGNTV2JQUGtCM1J4OWFGX2xNNWhsRnhhVDNxOEFXRE5KSVVzWTJuZF9Qa01VckJPUVpOY19EUWJHZEdrVkUzMldGMEtPSE0tYXI0dHRSQ3NZcVhmaEk?oc=5",
+  "source": "Lingkar",
+  "source_url": "https://lingkar.co",
+  "published_at": "2026-12-12T05:58:07.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-12T10:37:07.887Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Barat"
+  ]
+}
