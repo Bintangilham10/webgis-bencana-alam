@@ -2,8 +2,9 @@
 # sendiri dan mengalihkan HTTP ke HTTPS. ":80" = uji lokal tanpa HTTPS.
 {$SITE_ADDRESS} {
 	# Aliran notifikasi (SSE) tidak dikompresi supaya tiap notifikasi langsung terkirim;
-	# /api/v1/stream adalah aliran yang sama untuk pengembang berkunci API.
-	@compress not path /api/stream /api/v1/stream
+	# /api/v1/stream adalah aliran yang sama untuk pengembang berkunci API. Jawaban
+	# asisten (/api/asisten) juga berupa aliran kejadian.
+	@compress not path /api/stream /api/v1/stream /api/asisten
 	encode @compress zstd gzip
 
 	handle /api/* {
