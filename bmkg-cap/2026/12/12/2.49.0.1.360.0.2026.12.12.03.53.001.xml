@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.12.03.53.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-12T09:45:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-12T10:15:00+08:00</effective>
+    <expires>2026-12-12T12:00:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Nusa Tenggara Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 12 December 2026, 10:15 WITA di sebagian wilayah Nusa Tenggara Timur, khususnya di HAWU MEHARA, SABU LIAE.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 12 December 2026, 12:00 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CNT/2026/12/12/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Nusa Tenggara Timur</areaDesc>
+      <polygon>-10.558,121.934 -10.563,121.938 -10.589,121.913 -10.595,121.897 -10.617,121.874 -10.622,121.860 -10.621,121.849 -10.626,121.838 -10.611,121.804 -10.597,121.806 -10.577,121.837 -10.574,121.877 -10.570,121.883 -10.558,121.890 -10.557,121.911 -10.542,121.919 -10.558,121.934</polygon>
+      <polygon>-10.597,121.806 -10.611,121.804 -10.607,121.796 -10.608,121.782 -10.615,121.749 -10.603,121.736 -10.592,121.707 -10.578,121.684 -10.549,121.728 -10.536,121.761 -10.564,121.778 -10.581,121.795 -10.597,121.806</polygon>
+    </area>
+  </info>
+</alert>
