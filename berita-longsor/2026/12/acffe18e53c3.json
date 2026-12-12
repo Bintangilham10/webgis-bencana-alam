@@ -1,0 +1,28 @@
+{
+  "guid": "CBMiiwFBVV95cUxQLUZsMEVkOFpEXzRIaE5IQmZRVHNIOG5qUXRjZEZINXBGV09WY2hWSFdtTF9CQjI4UkxsWkdpcGRzbGhtMldrOWNxQmxYa0VzYlpkMm1sZnE0YjM3OGpGRjY3b1h0Z1RfTlJRQ2ItdUdrYUxhWmUwLVJERVJESV9OVkhMRGRDX0lfcC1N",
+  "title": "Waspada, Ini Daftar Wilayah Rawan Banjir dan Longsor di Gorontalo - 60dtk.com -",
+  "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQLUZsMEVkOFpEXzRIaE5IQmZRVHNIOG5qUXRjZEZINXBGV09WY2hWSFdtTF9CQjI4UkxsWkdpcGRzbGhtMldrOWNxQmxYa0VzYlpkMm1sZnE0YjM3OGpGRjY3b1h0Z1RfTlJRQ2ItdUdrYUxhWmUwLVJERVJESV9OVkhMRGRDX0lfcC1N?oc=5",
+  "source": "60dtk.com -",
+  "source_url": "https://60dtk.com",
+  "published_at": "2026-12-12T11:58:37.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-12T13:45:40.706Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "75.01",
+      "nama": "Kabupaten Gorontalo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "75.71",
+      "nama": "Kota Gorontalo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Gorontalo"
+  ]
+}
