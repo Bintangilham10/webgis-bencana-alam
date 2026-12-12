@@ -73,6 +73,7 @@ Supaya angkanya bisa dipertanggungjawabkan:
 | `tests/p8-ketahanan.spec.js` | P8 sisi browser: API gagal, peta rawan InaRISK yang gagal dimuat |
 | `tests/l-posisi.spec.js` | L2 izin ditolak, L3 tanpa Geolocation/HTTPS, L4 waktu di jaringan seluler, L6 laut dan luar Indonesia |
 | `tests/fitur-baru.spec.js` | Peringatan CAP BMKG, notifikasi SSE, evakuasi, rute aman, pantau posisi |
+| `tests/asisten.spec.js` | Tanya SIGAP: tombol di bilah alat dan kolom tanya, jawaban dengan baris rujukan dan sumbernya, peta menuju objek yang ditunjuk, galat dan pembatalan, tata letak di HP. Jawaban server ditiru di browser, jadi model AI tidak dipanggil dan kuotanya tidak terpakai |
 | `scripts/akurasi.mjs` | P3 akurasi data |
 | `scripts/kinerja.mjs` | P6 kinerja |
 | `scripts/galat-gps.mjs` | L1 galat posisi per titik dan per perangkat, dari pengukuran di lapangan |
