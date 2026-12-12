@@ -1,0 +1,50 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.12.22.12.006</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-13T04:30:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-13T05:00:00+07:00</effective>
+    <expires>2026-12-13T08:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sumatera Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 13 December 2026, 05:00 WIB di sebagian wilayah Sumatera Utara, khususnya di BERINGIN, LUBUK PAKAM, PERBAUNGAN, PULAU-PULAU BATU TIMUR, TANJUNG MORAWA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 13 December 2026, 08:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSU/2026/12/13/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sumatera Utara</areaDesc>
+      <polygon>3.599,98.866 3.556,98.862 3.543,98.852 3.493,98.855 3.480,98.838 3.450,98.809 3.489,98.769 3.499,98.743 3.528,98.744 3.537,98.743 3.546,98.742 3.592,98.783 3.585,98.807 3.586,98.825 3.593,98.837 3.608,98.851 3.599,98.866</polygon>
+      <polygon>3.593,98.904 3.588,98.910 3.565,98.908 3.538,98.887 3.538,98.877 3.556,98.862 3.599,98.866 3.593,98.904</polygon>
+      <polygon>3.638,98.912 3.593,98.904 3.599,98.866 3.608,98.851 3.626,98.851 3.656,98.843 3.650,98.869 3.639,98.887 3.644,98.896 3.638,98.912</polygon>
+      <polygon>0.181,98.613 0.175,98.627 0.176,98.655 0.170,98.676 0.177,98.704 0.173,98.712 0.161,98.714 0.157,98.723 0.165,98.740 0.158,98.755 0.174,98.774 0.166,98.789 0.169,98.801 0.135,98.842 0.118,98.854 0.084,98.849 0.079,98.831 0.092,98.818 0.090,98.795 0.096,98.789 0.096,98.783 0.090,98.770 0.080,98.766 0.073,98.749 0.076,98.744 0.073,98.731 0.080,98.706 0.076,98.693 0.080,98.672 0.074,98.665 0.073,98.656 0.081,98.644 0.084,98.620 0.090,98.608 0.097,98.570 0.091,98.556 0.101,98.537 0.138,98.525 0.145,98.528 0.153,98.544 0.173,98.565 0.181,98.613</polygon>
+      <polygon>0.088,98.896 0.091,98.894 0.092,98.897 0.088,98.896</polygon>
+      <polygon>0.065,98.630 0.069,98.629 0.073,98.640 0.069,98.639 0.065,98.630</polygon>
+      <polygon>0.048,98.932 0.048,98.928 0.054,98.928 0.048,98.932</polygon>
+      <polygon>-0.051,98.506 -0.071,98.500 -0.065,98.493 -0.049,98.489 -0.036,98.486 -0.028,98.492 -0.038,98.503 -0.051,98.506</polygon>
+      <polygon>-0.033,98.530 -0.056,98.536 -0.062,98.544 -0.069,98.542 -0.056,98.527 -0.038,98.528 -0.032,98.525 -0.033,98.530</polygon>
+      <polygon>-0.181,98.484 -0.181,98.472 -0.151,98.454 -0.123,98.447 -0.093,98.430 -0.081,98.444 -0.076,98.450 -0.093,98.470 -0.108,98.469 -0.135,98.487 -0.148,98.476 -0.176,98.486 -0.181,98.484</polygon>
+      <polygon>-0.112,98.494 -0.114,98.498 -0.115,98.493 -0.110,98.489 -0.098,98.488 -0.112,98.494</polygon>
+      <polygon>-0.122,98.484 -0.109,98.471 -0.100,98.472 -0.100,98.477 -0.112,98.486 -0.122,98.484</polygon>
+      <polygon>-0.114,98.515 -0.109,98.511 -0.109,98.514 -0.114,98.515</polygon>
+      <polygon>-0.148,98.528 -0.143,98.518 -0.136,98.515 -0.142,98.527 -0.148,98.528</polygon>
+      <polygon>3.593,99.092 3.574,99.117 3.568,99.119 3.573,99.093 3.564,99.084 3.560,99.061 3.541,99.049 3.527,99.042 3.530,98.999 3.559,99.003 3.555,98.993 3.546,98.991 3.546,98.980 3.551,98.980 3.552,98.975 3.546,98.969 3.546,98.957 3.535,98.958 3.523,98.953 3.522,98.962 3.538,98.966 3.538,98.983 3.508,98.981 3.506,98.985 3.498,98.985 3.512,98.961 3.512,98.954 3.481,98.941 3.481,98.931 3.483,98.930 3.496,98.936 3.504,98.933 3.518,98.937 3.543,98.928 3.567,98.934 3.580,98.921 3.579,98.937 3.590,98.939 3.590,98.944 3.601,98.945 3.601,98.953 3.593,98.953 3.596,98.966 3.614,98.967 3.614,98.975 3.604,98.975 3.601,99.010 3.598,99.016 3.597,99.023 3.604,99.023 3.605,99.035 3.600,99.045 3.597,99.040 3.592,99.043 3.586,99.053 3.593,99.059 3.580,99.072 3.580,99.078 3.593,99.092</polygon>
+    </area>
+  </info>
+</alert>
