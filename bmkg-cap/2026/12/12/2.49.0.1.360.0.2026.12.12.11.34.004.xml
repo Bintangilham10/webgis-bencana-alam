@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.12.11.34.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-12T17:15:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-12T17:25:00+07:00</effective>
+    <expires>2026-12-12T19:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di DI Yogyakarta</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 12 December 2026, 17:25 WIB di sebagian wilayah DI Yogyakarta, khususnya di KASIHAN, NGAGLIK, SLEMAN, TURI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 12 December 2026, 19:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CYG/2026/12/12/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>DI Yogyakarta</areaDesc>
+      <polygon>-7.768,110.351 -7.793,110.349 -7.808,110.345 -7.814,110.352 -7.826,110.352 -7.832,110.353 -7.846,110.346 -7.850,110.342 -7.848,110.328 -7.850,110.325 -7.853,110.329 -7.858,110.328 -7.861,110.324 -7.855,110.318 -7.852,110.306 -7.852,110.297 -7.858,110.291 -7.857,110.287 -7.836,110.284 -7.833,110.288 -7.821,110.312 -7.806,110.316 -7.805,110.326 -7.792,110.343 -7.768,110.351</polygon>
+      <polygon>-7.687,110.408 -7.690,110.423 -7.685,110.426 -7.689,110.436 -7.709,110.440 -7.709,110.435 -7.721,110.427 -7.722,110.412 -7.747,110.409 -7.749,110.403 -7.732,110.401 -7.749,110.394 -7.735,110.385 -7.744,110.381 -7.755,110.373 -7.754,110.368 -7.743,110.367 -7.734,110.375 -7.720,110.370 -7.696,110.380 -7.689,110.381 -7.683,110.374 -7.672,110.377 -7.675,110.390 -7.689,110.404 -7.702,110.399 -7.687,110.408</polygon>
+      <polygon>-7.683,110.374 -7.689,110.381 -7.696,110.380 -7.720,110.370 -7.726,110.357 -7.717,110.344 -7.706,110.339 -7.702,110.325 -7.697,110.315 -7.698,110.309 -7.694,110.307 -7.680,110.316 -7.679,110.330 -7.664,110.344 -7.668,110.365 -7.672,110.370 -7.676,110.369 -7.683,110.374</polygon>
+      <polygon>-7.672,110.377 -7.683,110.374 -7.676,110.369 -7.672,110.370 -7.668,110.365 -7.664,110.344 -7.629,110.357 -7.617,110.371 -7.615,110.365 -7.589,110.396 -7.565,110.413 -7.575,110.419 -7.600,110.414 -7.672,110.377</polygon>
+    </area>
+  </info>
+</alert>
