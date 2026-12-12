@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-12T18:15:33.588Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        98.8628671116,
+        1.6894947977
+      ]
+    },
+    "properties": {
+      "pkey": "400218",
+      "created_at": "2026-12-12T18:01:25.031Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "9595fff4-dce6-44a0-8096-87242185ac4a",
+      "image_url": "https://images.petabencana.id/9595fff4-dce6-44a0-8096-87242185ac4a.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 89
+      },
+      "tags": {
+        "city": "TAPANULI TENGAH",
+        "district_id": null,
+        "region_code": "1201",
+        "local_area_id": null,
+        "instance_region_code": "ID-SU"
+      },
+      "title": null,
+      "text": "Hujan deras mengakibatkan tanggul sungai di Kel. Bonalumban kec. Tukka kab. Tapanuli tengah jebol",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
