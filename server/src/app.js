@@ -1,6 +1,7 @@
 import compression from 'compression';
 import express from 'express';
 import { rateLimit } from './lib/rate-limit.js';
+import { createAsistenRouter } from './routes/asisten.js';
 import { capRouter } from './routes/cap.js';
 import { earthquakesRouter } from './routes/earthquakes.js';
 import { facilitiesRouter } from './routes/facilities.js';
@@ -12,7 +13,7 @@ import { createNotificationsRouter } from './routes/notifications.js';
 import { createOutlookRouter } from './routes/outlook.js';
 import { createPushRouter } from './routes/push.js';
 import { referenceRouter } from './routes/reference.js';
-import { createRiskRouter } from './routes/risk.js';
+import { createRiskLoader, createRiskRouter } from './routes/risk.js';
 import { createRiverRouter } from './routes/river.js';
 import { createRouteRouter } from './routes/route.js';
 import { createSeaLevelRouter } from './routes/sea-level.js';
@@ -23,7 +24,8 @@ import { volcanoesRouter } from './routes/volcanoes.js';
 import { createWeatherRouter } from './routes/weather.js';
 import { createRainWarnings } from './sources/bmkg-cews.js';
 
-const STREAM_PATHS = new Set(['/api/stream', '/api/v1/stream']);
+// Jawaban asisten (POST /api/asisten) juga berupa aliran kejadian.
+const STREAM_PATHS = new Set(['/api/stream', '/api/v1/stream', '/api/asisten']);
 
 // `services` memungkinkan test mengganti layanan luar (InaRISK, Open-Meteo,
 // Nominatim, PVMBG, BMKG CEWS, NASA GIBS) dengan versi palsu.
@@ -106,6 +108,8 @@ export function createApp({ services = {} } = {}) {
   const outlookRouter = createOutlookRouter(services.outlook);
   const weatherRouter = createWeatherRouter(services.weather);
   const notificationsRouter = createNotificationsRouter(services.notifications);
+  // Satu pemuat profil risiko (dan satu cache) untuk rute /risk dan asisten.
+  const loadRisk = createRiskLoader({ rainWarnings, ...services.risk });
 
   // API untuk pengembang luar, dengan kunci API (routes/v1.js). Memakai router data
   // yang sama dengan aplikasi; hanya endpoint yang terdaftar di sana yang dibuka.
@@ -123,7 +127,7 @@ export function createApp({ services = {} } = {}) {
     earthquakesRouter,
     volcanoesRouter,
     referenceRouter,
-    createRiskRouter({ rainWarnings, ...services.risk }),
+    createRiskRouter({ load: loadRisk }),
     landslideRouter,
     outlookRouter,
     createSintesisRouter({ rainWarnings, ...services.sintesis }),
@@ -136,6 +140,7 @@ export function createApp({ services = {} } = {}) {
     capRouter,
     notificationsRouter,
     createPushRouter(services.push),
+    createAsistenRouter({ loadRisk, ...services.asisten }),
     facilitiesRouter,
     createRouteRouter(services.route),
   );
