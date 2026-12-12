@@ -54,13 +54,9 @@ const NEAREST_FACILITIES = `
   WHERE f.distance_m <= c.max_m
   ORDER BY f.distance_m`;
 
-// Titik evakuasi dan fasilitas penting terdekat dari satu titik (cek risiko, rute aman).
-facilitiesRouter.get('/evacuation', async (req, res) => {
-  const lat = Number(req.query.lat);
-  const lon = Number(req.query.lon);
-  if (!inRegion(lat, lon)) {
-    return res.status(400).json({ error: 'Koordinat harus berupa angka di kawasan Indonesia (lat -12..7, lon 94..142)' });
-  }
+// Titik evakuasi dan fasilitas penting terdekat dari satu titik (cek risiko, rute
+// aman, asisten).
+export async function nearestFacilities(lat, lon) {
   const { rows: nearest } = await query(NEAREST_FACILITIES, [
     lat, lon, NEAREST.map((c) => c.category), NEAREST.map((c) => c.n * 2), NEAREST.map((c) => c.maxKm * 1000),
   ]);
@@ -69,13 +65,22 @@ facilitiesRouter.get('/evacuation', async (req, res) => {
   const kept = nearestWithoutDuplicates(nearest);
   const zones = await highZonesAt(kept);
   const rows = kept.map((row, i) => ({ ...row, zona_tinggi: zones[i] }));
-  res.set('Cache-Control', 'public, max-age=600').json({
+  return {
     attribution: ATTRIBUTION,
     evacuation: rows.filter((r) => EVACUATION.has(r.category)).slice(0, MAX_EVACUATION_SITES),
     facilities: rows.filter((r) => !EVACUATION.has(r.category)),
     radius_km: Object.fromEntries(NEAREST.map((c) => [c.category, c.maxKm])),
     synced_at: await lastSuccessfulSync('osm-fasilitas'),
-  });
+  };
+}
+
+facilitiesRouter.get('/evacuation', async (req, res) => {
+  const lat = Number(req.query.lat);
+  const lon = Number(req.query.lon);
+  if (!inRegion(lat, lon)) {
+    return res.status(400).json({ error: 'Koordinat harus berupa angka di kawasan Indonesia (lat -12..7, lon 94..142)' });
+  }
+  res.set('Cache-Control', 'public, max-age=600').json(await nearestFacilities(lat, lon));
 });
 
 // Semua titik evakuasi dan titik kumpul (±1.600) untuk lapisan peta nasional.
