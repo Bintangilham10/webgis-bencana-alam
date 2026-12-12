@@ -45,6 +45,11 @@ services:
       VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
       VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
       VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+      # Asisten tanya-jawab (Tanya SIGAP) memakai model Gemini. Kosong = asisten tidak aktif.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      ASISTEN_MODEL: ${ASISTEN_MODEL:-}
+      ASISTEN_PIKIR: ${ASISTEN_PIKIR:-}
+      ASISTEN_BATAS_HARIAN: ${ASISTEN_BATAS_HARIAN:-}
     depends_on:
       db:
         condition: service_healthy
