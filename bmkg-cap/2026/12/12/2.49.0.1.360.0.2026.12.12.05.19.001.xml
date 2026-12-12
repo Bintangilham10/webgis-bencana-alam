@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.12.05.19.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-12T11:20:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-12T11:30:00+07:00</effective>
+    <expires>2026-12-12T13:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kep. Bangka Belitung</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 12 December 2026, 11:30 WIB di sebagian wilayah Kep. Bangka Belitung, khususnya di DENDANG.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 12 December 2026, 13:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CBB/2026/12/12/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kep. Bangka Belitung</areaDesc>
+      <polygon>-2.877,107.838 -2.883,107.879 -2.897,107.908 -2.903,107.933 -2.917,107.949 -2.929,107.929 -2.952,107.931 -2.961,107.940 -2.995,107.931 -3.005,107.936 -3.007,107.939 -3.004,107.968 -3.009,107.990 -3.013,107.996 -3.043,108.001 -3.054,107.984 -3.060,107.964 -3.076,107.958 -3.087,107.948 -3.090,107.932 -3.104,107.926 -3.131,107.923 -3.123,107.919 -3.115,107.905 -3.118,107.886 -3.111,107.883 -3.105,107.896 -3.097,107.899 -3.084,107.889 -3.074,107.867 -3.059,107.858 -3.060,107.848 -3.048,107.851 -3.036,107.863 -3.031,107.864 -3.015,107.861 -3.009,107.853 -2.997,107.857 -2.976,107.848 -2.943,107.818 -2.894,107.751 -2.880,107.756 -2.875,107.777 -2.866,107.785 -2.865,107.792 -2.877,107.822 -2.877,107.838</polygon>
+    </area>
+  </info>
+</alert>
