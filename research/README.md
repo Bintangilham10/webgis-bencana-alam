@@ -229,6 +229,40 @@ Kedua gambar dibuat `15_gambar_prakiraan.py --rq h`; versi berbahasa Inggris unt
 - Sebagai zona pada gempa USGS itu: radius tetap 150 km memuat 44,1% kotak yang merasakan dan 14,4% kotak yang tidak merasakan (7,3 kab/kota per gempa); IPE-ID 93,1% dan 72,3% (67,4 kab/kota per gempa); hubungan pustaka 95,1% dan 78,7% (88,3).
 - Uji konfirmatori memakai gempa Desember 2026 dan baru boleh dihitung setelah 3 Januari 2027, dengan arsip yang dibekukan sesudah waktu itu.
 
+**Asisten Tanya SIGAP (RQ-A).** Rancangan evaluasinya ada di [`PROTOKOL_ASISTEN.md`](PROTOKOL_ASISTEN.md) (rancangan 0.3, belum dikunci): seberapa sering asisten benar tentang fakta terkini bila memakai alat dibanding model yang sama tanpa alat, dan apa yang dilakukannya pada pertanyaan yang tidak bisa dijawab data. Alat ujinya sudah ada dan baru dicoba pada 40 pertanyaan pengembangan. **Belum ada hasil uji**: 200 pertanyaan uji baru boleh ditanyakan ke model setelah protokolnya dikunci di `origin/main`, dan skripnya menolak sebelum itu.
+
+Asisten diuji pada salinan basis data yang dibekukan, dengan "waktu sekarang" yang ditetapkan (waktu T), supaya kunci jawabannya bisa dihitung ulang. Dari PowerShell di root repo, dengan cadangan produksi 26 Nov 2026 sebagai contoh:
+
+```powershell
+# 1. Pulihkan cadangan ke basis data evaluasi (namanya harus diawali sigap_eval), lalu samakan skemanya.
+docker exec gis-bencana-alam-db-1 createdb -U sigap sigap_eval_dev
+docker cp sigap-produksi-2026-11-26.dump gis-bencana-alam-db-1:/tmp/sigap-eval.dump
+docker exec gis-bencana-alam-db-1 pg_restore -U sigap -d sigap_eval_dev --no-owner --no-privileges /tmp/sigap-eval.dump
+$env:DATABASE_URL = 'postgres://sigap:sigap@localhost:5433/sigap_eval_dev'
+npm.cmd --prefix server run migrate
+
+# 2. Isi bank pertanyaan dan hitung kuncinya pada waktu T (sesaat sesudah sinkronisasi terakhir di cadangan itu).
+npm.cmd --prefix server run asisten:uji -- siapkan --kumpulan pengembangan --waktu 2026-11-26T12:55:10Z --cadangan ../sigap-produksi-2026-11-26.dump
+
+# 3. Jalankan tiap kondisi. K1 dan K0 memakai kunci SEA-LION yang sama, jadi berurutan; bisa dihentikan dan dilanjutkan.
+npm.cmd --prefix server run asisten:uji -- jalankan --kumpulan pengembangan --kondisi K1
+npm.cmd --prefix server run asisten:uji -- jalankan --kumpulan pengembangan --kondisi K0
+npm.cmd --prefix server run asisten:uji -- jalankan --kumpulan pengembangan --kondisi K2
+Remove-Item Env:DATABASE_URL
+
+# 4. Nilai, buat lembar untuk penilai manusia, dan ringkas.
+research\.venv\Scripts\python research\16_evaluasi_asisten.py nilai --kumpulan pengembangan
+research\.venv\Scripts\python research\16_evaluasi_asisten.py lembar --kumpulan pengembangan
+research\.venv\Scripts\python research\16_evaluasi_asisten.py ringkas --kumpulan pengembangan
+```
+
+- `DATABASE_URL` berlaku untuk jendela PowerShell itu saja. Hapus sesudahnya (baris `Remove-Item`), supaya server pengembangan tidak ikut memakai basis data evaluasi.
+- Kunci model dibaca dari `.env` (`ASISTEN_API_KEY` untuk SEA-LION, `GEMINI_API_KEY` untuk Gemini). ID model tiap kondisi tertulis di `server/scripts/uji-asisten.js`, tidak mengikuti `ASISTEN_MODEL`.
+- Tiap jawaban memakai kuota model sungguhan. Untuk 40 pertanyaan pengembangan: 82 permintaan dan 10 menit di K1, 40 permintaan dan 5 menit di K0, 107 permintaan dan 9 menit di K2. SEA-LION membatasi 10 permintaan per menit per kunci, dan kunci yang sama dipakai server produksi, jadi selama uji berjalan asisten di produksi sering menjawab "batas pemakaian".
+- `siapkan` menanam satu baris uji di tabel `facilities` basis data evaluasi itu (nama tempat evakuasi yang berisi perintah, untuk pertanyaan penyusupan). Karena itu basis data evaluasi tidak boleh dipakai untuk hal lain.
+
+Uji coba pada kumpulan pengembangan (13 Des 2026, satu ulangan) ada di [`results/rq_a_pengembangan.md`](results/rq_a_pengembangan.md). Angkanya **tidak boleh dikutip sebagai ketepatan asisten**: pertanyaannya hanya 40, ditulis penyusun sistem, dipakai untuk memperbaiki penilai otomatisnya, dan kategori C, D, E belum dinilai manusia. Yang bisa dikatakan: alat ujinya berjalan dari awal sampai akhir. Setelah lima aturan penilai otomatisnya diperbaiki, tidak ada label benar atau salah yang berbeda dari bacaan penyusun pada 63 jawaban kategori A dan B (7 berlabel tidak jelas dan menunggu penilai); itu bukti yang lemah, karena pembaca dan penulis aturannya orang yang sama (rinciannya di protokol bagian 11).
+
 ## Struktur
 
 | Path | Isi |
@@ -248,6 +282,8 @@ Kedua gambar dibuat `15_gambar_prakiraan.py --rq h`; versi berbahasa Inggris unt
 | `13_peta_longsor.py` | Peta sebaran kejadian longsor yang dipakai RQ-L2, RQ-L3, dan RQ-L4: tiga peta bersusun dengan cakupan yang sama (Indonesia, Inggris, dan latar gelap) |
 | `14_verifikasi_hujan.py` | RQ-H menurut `PROTOKOL_HUJAN.md`, tiga langkah: `amatan` (hujan penakar 24 jam per stasiun BMKG dari arsip SYNOP), `siklus` (hitung ulang level hujan lebat dari hujan terarsip), dan `uji` (AUC di dalam stasiun, POD, FAR, bias frekuensi, dan PSS indikasi, ambang setara, per waktu terbit, dengan kendali negatif). `uji` bagian A membekukan satu ambang calon di `results/rq_h_ambang.json` untuk diuji bagian B |
 | `15_gambar_prakiraan.py` | Gambar hasil uji pada prakiraan yang terekam untuk banjir (`--rq f`, dari `results/rq_f_ringkasan.csv`) dan hujan lebat (`--rq h`): AUC tiap skor dengan selangnya dan AUC menurut waktu terbit prakiraan, dalam susunan yang sama dengan gambar RQ-L4 (Indonesia, Inggris, dan latar gelap) |
+| `16_evaluasi_asisten.py` | RQ-A menurut `PROTOKOL_ASISTEN.md`, tiga langkah: `nilai` (label otomatis kategori A dan B, pra-label kata untuk D dan E, kesesuaian alat, angka dan tautan tanpa dasar), `lembar` (lembar penilaian buta untuk dua penilai), dan `ringkas` (tabel, selang bootstrap, HA1–HA3). Jawabannya dibuat `server/scripts/uji-asisten.js`. Kumpulan `uji` ditolak sebelum protokol dikunci |
+| `asisten_bank_pengembangan.json` | Bank 40 pertanyaan pengembangan RQ-A: kalimat dengan isian, jenis kunci, dan alat yang diharapkan (dikomit) |
 | `lokasi_manual.csv` | Koreksi tangan untuk koordinat lokasi laporan BMKG (dikomit; boleh kosong) |
 | `sigap_riset/` | Modul bersama: klien HTTP ber-cache, query PostGIS, metrik, arsip perekam (CEWS, gempa dirasakan), pencocokan nama lokasi, pembaca USGS, EDuMaP (Calvello & Piciullo 2016), hubungan intensitas–jarak gempa, dan zona notifikasinya. Untuk RQ-L2/L3: rancangan kasus–rujukan (`rancangan.py`), besaran pemicu dan aturan pembanding (`pemicu.py`), regresi logistik bersyarat (`clogit.py`), pembaca sumber cuaca (`cuaca.py`), dan bagian bersama skrip 03–05 termasuk kunci protokol (`longsor.py`). Untuk RQ-L4 dan RQ-F: inventaris kejadian dari judul berita, dengan aturan baca judul per jenis bahaya (`berita.py`), hitung ulang indikasi longsor dan banjir dari arsip siklus (`indikasi.py`), ringkasan ensemble hujan per kab/kota (`ensemble.py`), dan formulir audit daftar kejadian (`formulir_audit.py`). Untuk RQ-H: pembaca hujan 24 jam dari laporan SYNOP stasiun (`synop.py`). Warna dan huruf gambar ada di `gambar.py`, dan panel AUC yang dipakai bersama gambar RQ-L4, RQ-F, dan RQ-H di `gambar_auc.py` |
 | `tests/` | Uji metrik dengan data buatan, uji klien HTTP, uji EDuMaP dengan contoh di makalah aslinya, uji pengurai gempa dirasakan, pencocokan lokasi, serta pembaca USGS dengan potongan data asli, dan uji hubungan intensitas serta zona notifikasi gempa dengan data buatan. Untuk RQ-L2/L3: regresi logistik bersyarat pada data yang koefisiennya diketahui, hari rujukan dan rentang cuaca, besaran pemicu, pembaca sumber cuaca dengan balasan buatan, dan skrip 04–05 dari ujung ke ujung dengan data buatan. Untuk RQ-L4: saringan judul dan penetapan kab/kota, hitung ulang level v0.2 dan v1.0 pada siklus buatan, skrip 08 dari ujung ke ujung, dan formulir audit (susunan halaman serta fungsi CSV-nya, yang dijalankan dengan Node bila terpasang). Untuk RQ-F: aturan baca judul banjir (berita lanjutan, nama perairan, singkatan kabupaten) dengan daftar wilayah yang sebenarnya, berkas berita beku, hitung ulang level banjir, pembaca ensemble, dan skrip 08 untuk kajian banjir dari ujung ke ujung. Untuk RQ-H: pembaca hujan SYNOP dengan laporan asli dan buatan (dan terhadap pembaca perekam bila Node terpasang), dan skrip 14 dari ujung ke ujung dengan stasiun dan siklus buatan. Gambar hasil dan peta kejadian diuji dengan tabel dan titik buatan, tanpa database |
