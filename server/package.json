@@ -15,6 +15,7 @@
     "indikasi": "node scripts/run-indikasi.js",
     "kunci": "node scripts/kunci-api.js",
     "kunci:push": "node scripts/kunci-push.js",
+    "asisten:cek": "node scripts/cek-asisten.js",
     "build:plates": "node scripts/build-plates.js",
     "build:stasiun": "node scripts/build-stasiun-cuaca.js",
     "build:seismik": "node scripts/build-stasiun-seismik.js",
