@@ -114,7 +114,7 @@ Baris terakhir keluarannya harus `push: 200`. Sesudah itu, di aplikasi: lonceng 
 
 ## Asisten (Tanya SIGAP)
 
-Asisten tanya-jawab memakai model Gemini dari Google, jadi server butuh satu kunci API di `deploy/.env` (`GEMINI_API_KEY`). Tanpa kunci itu asisten tidak aktif dan sisanya berjalan seperti biasa: `GET /api/asisten` menjawab `{"aktif": false}` dan kolom "Tanya SIGAP" tidak tampil di aplikasi.
+Asisten tanya-jawab memakai model Gemini dari Google, jadi server butuh satu kunci API di `deploy/.env` (`GEMINI_API_KEY`), atau kunci penyedia lain bila Google menolak alamat servernya (lihat di bawah). Tanpa kunci itu asisten tidak aktif dan sisanya berjalan seperti biasa: `GET /api/asisten` menjawab `{"aktif": false}` dan kolom "Tanya SIGAP" tidak tampil di aplikasi.
 
 1. Buat kunci di <https://aistudio.google.com> (menu API key), dan catat batas kuota yang tampil di sana untuk model yang dipakai.
 2. Masuk ke server, tambahkan satu baris `GEMINI_API_KEY=...` ke `/opt/sigap/deploy/.env` (misalnya dengan `nano`), lalu jalankan ulang dari `/opt/sigap`: `git pull && docker compose -f deploy/compose.yaml up -d --build`. Migrasi `014_asisten.sql` ikut dijalankan.
@@ -124,7 +124,37 @@ Asisten tanya-jawab memakai model Gemini dari Google, jadi server butuh satu kun
 - **Pengaturan lain** (opsional, di `deploy/.env`): `ASISTEN_MODEL` (bawaan `gemini-3.5-flash-lite`; `gemini-3.8-flash` lebih besar tetapi pada kuota gratis butuh 9–14 detik per panggilan, diukur 12 Des 2026), `ASISTEN_PIKIR` (tingkat berpikir model, bawaan `LOW`; `bawaan` = tidak dikirim), dan `ASISTEN_BATAS_HARIAN` (pertanyaan per hari UTC untuk semua pengguna, bawaan 200; samakan dengan kuota kunci, karena satu pertanyaan memakai 1 sampai 4 panggilan model).
 - **Batas lain di kode:** 30 pertanyaan per 10 menit per jaringan, 6 pertanyaan dijawab bersamaan, pertanyaan paling panjang 500 karakter, dan paling banyak 4 panggilan model per pertanyaan.
 - **Yang dicatat server** (tabel `asisten_log`): waktu, model, versi petunjuk, status, jumlah putaran, nama alat yang dipanggil, pemakaian token, dan lama menjawab. Isi pertanyaan, isi jawaban, alamat IP, dan lokasi tidak disimpan.
-- **Yang keluar dari server:** isi percakapan dikirim ke Gemini API untuk disusun jawabannya. Pada kuota gratis, Google dapat memakainya untuk memperbaiki layanannya; aplikasi menuliskan hal itu di layar percakapan sebelum pengguna bertanya.
+- **Yang keluar dari server:** isi percakapan dikirim ke penyedia model (Gemini API, atau layanan di `ASISTEN_API_URL`) untuk disusun jawabannya. Pada kuota gratis, penyedia dapat memakainya untuk memperbaiki layanannya; aplikasi menuliskan hal itu, dengan nama penyedianya, di layar percakapan sebelum pengguna bertanya.
+
+### Bila Google menolak alamat server
+
+Gemini API memeriksa alamat jaringan pengirim. Dari sebagian alamat pusat data ia menjawab HTTP 400 `User location is not supported for the API use.`, walau negara servernya ada di daftar wilayah yang dilayani. Server SIGAP di Azure Malaysia West termasuk yang ditolak (12 Des 2026): kunci dan model yang sama berjalan dari laptop di Indonesia, sedangkan di server log `api` mencatat `Asisten: Gemini menolak permintaan (400): User location is not supported for the API use.` dan pengguna membaca "Asisten sedang tidak dapat dipakai". Yang ditolak adalah alamat servernya, bukan kuncinya. Laporan yang sama untuk VM Azure Malaysia West ada di forum pengembang Google sejak September 2026 (<https://discuss.ai.google.dev/t/gemini-api-rejects-azure-malaysiawest-ip-as-unsupported-location/184007>); di sana staf Google menjawab bahwa alamat itu terpetakan ke wilayah yang tidak dilayani dan menyarankan memakai alamat lain.
+
+Karena itu asisten dapat memakai penyedia model lain yang menerima format chat completions OpenAI (`server/src/asisten/kompatibel-openai.js`), misalnya SEA-LION dari AI Singapore:
+
+1. Periksa dari server bahwa layanannya terjangkau: `curl -s -o /dev/null -w '%{http_code}\n' -H 'Authorization: Bearer uji' https://api.sea-lion.ai/v1/models` harus menjawab `401` (kunci uji ditolak, jadi permintaannya sampai).
+2. Buat kunci di penyedia itu (SEA-LION: <https://playground.sea-lion.ai>, masuk dengan akun Google).
+3. Di `/opt/sigap/deploy/.env`, isi `ASISTEN_API_URL`, `ASISTEN_API_KEY`, `ASISTEN_API_NAMA`, `ASISTEN_MODEL`, dan `ASISTEN_PIKIR` (contoh di `deploy/.env.example`), lalu jalankan `docker compose -f deploy/compose.yaml up -d api`.
+4. `GET /api/asisten` harus menyebut penyedia dan model itu. Satu pertanyaan sungguhan: `docker compose -f deploy/compose.yaml exec api node scripts/cek-asisten.js`.
+
+- Petunjuk, alat, dan batas di kode sama untuk semua penyedia. Yang berbeda modelnya, jadi mutu jawaban tiap model harus diukur sendiri.
+- Bila `ASISTEN_API_URL` diisi tetapi kunci atau modelnya kosong, asisten mati dan log `api` menyebut bagian yang kurang.
+- `ASISTEN_PIKIR` untuk penyedia ini dikirim sebagai `reasoning_effort`, hanya bila diisi. `none` (atau `mati`) mematikan catatan berpikir model penalaran.
+- Batas laju penyedia ikut membatasi asisten. SEA-LION mengizinkan 10 permintaan per menit per kunci (halaman dokumentasinya, 4 Jun 2026), sedangkan satu pertanyaan memakai 1 sampai 4 permintaan. Saat batas itu tercapai, pengguna membaca "Layanan AI sedang mencapai batas pemakaiannya".
+
+Model SEA-LION yang dicoba dengan kunci uji coba pada 12 Des 2026, dari laptop. Yang diukur putaran pertama satu pertanyaan (petunjuk, sebelas alat, "Gempa terakhir di mana?"); kecuali baris pertama, tiap model diukur sekali atau dua kali, jadi angkanya hanya petunjuk kasar:
+
+| `ASISTEN_MODEL` | Waktu per permintaan | Memanggil alat |
+|---|---|---|
+| `aisingapore/Qwen-SEA-LION-v5-397B-A17B-Plus-NVFP4` dengan `ASISTEN_PIKIR=none` | 1,3–3,4 detik (13 permintaan) | ya |
+| model yang sama tanpa `ASISTEN_PIKIR` | ±3 detik | ya |
+| `aisingapore/Qwen-SEA-LION-v4-32B-IT` | ±6 detik | ya |
+| `aisingapore/Nemotron-SEA-LION-v4.8-120B-A12B` | ±9 detik | ya |
+| `aisingapore/Qwen-SEA-LION-v4.5-27B-IT` | 3–14 detik | ya |
+| `aisingapore/Qwen-SEA-LION-v5-27B` | ±18 detik | ya |
+| `aisingapore/Gemma-SEA-LION-v4-27B-IT` | ±4 detik | **tidak**: menjawab dengan gempa karangan, jadi jangan dipakai |
+
+Dengan baris pertama, enam pertanyaan coba dijawab dalam 2–6 detik per pertanyaan. Ketepatan jawabannya belum diukur (`research/PROTOKOL_ASISTEN.md`).
 
 ## Membangun server dari nol
 
