@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.12.22.74.007</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-13T05:00:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-13T05:30:00+08:00</effective>
+    <expires>2026-12-13T07:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sulawesi Tenggara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 13 December 2026, 05:30 WITA di sebagian wilayah Sulawesi Tenggara, khususnya di WANGI WANGI SELATAN, WANGI-WANGI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 13 December 2026, 07:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CST/2026/12/13/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sulawesi Tenggara</areaDesc>
+      <polygon>-5.297,123.649 -5.307,123.612 -5.307,123.600 -5.316,123.581 -5.324,123.535 -5.317,123.530 -5.293,123.527 -5.267,123.519 -5.257,123.521 -5.248,123.532 -5.249,123.589 -5.272,123.629 -5.297,123.649</polygon>
+      <polygon>-5.324,123.535 -5.316,123.581 -5.307,123.600 -5.307,123.612 -5.297,123.649 -5.313,123.648 -5.340,123.638 -5.369,123.642 -5.385,123.620 -5.382,123.609 -5.388,123.610 -5.388,123.596 -5.384,123.581 -5.351,123.546 -5.324,123.535</polygon>
+      <polygon>-5.308,123.663 -5.301,123.660 -5.288,123.662 -5.299,123.667 -5.308,123.663</polygon>
+      <polygon>-5.330,123.480 -5.336,123.496 -5.354,123.509 -5.365,123.527 -5.376,123.531 -5.373,123.540 -5.378,123.541 -5.380,123.527 -5.374,123.520 -5.360,123.480 -5.331,123.463 -5.326,123.467 -5.330,123.480</polygon>
+      <polygon>-5.349,123.537 -5.352,123.539 -5.356,123.532 -5.348,123.529 -5.346,123.535 -5.349,123.537</polygon>
+      <polygon>-5.394,123.638 -5.390,123.629 -5.384,123.640 -5.386,123.642 -5.394,123.638</polygon>
+      <polygon>-5.400,123.602 -5.401,123.591 -5.396,123.591 -5.392,123.599 -5.400,123.602</polygon>
+      <polygon>-5.405,123.620 -5.422,123.644 -5.435,123.636 -5.429,123.610 -5.412,123.586 -5.408,123.589 -5.407,123.611 -5.402,123.613 -5.405,123.620</polygon>
+    </area>
+  </info>
+</alert>
