@@ -1,0 +1,17 @@
+{
+  "feed": "gempaterkini",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json",
+  "first_seen_at": "2026-12-12T09:45:40.585Z",
+  "data": {
+    "Tanggal": "12 Des 2026",
+    "Jam": "16:27:48 WIB",
+    "DateTime": "2026-12-12T09:27:48+00:00",
+    "Coordinates": "5.42,125.70",
+    "Lintang": "5.42 LU",
+    "Bujur": "125.70 BT",
+    "Magnitude": "5.5",
+    "Kedalaman": "178 km",
+    "Wilayah": "169 km BaratLaut PULAUKARATUNG-SULUT",
+    "Potensi": "Tidak berpotensi tsunami"
+  }
+}
