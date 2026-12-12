@@ -35,6 +35,9 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
   const services = {
     // Test API v1 mendaftarkan beberapa kunci dari satu alamat IP.
     v1: { registerLimit: { limit: 100 } },
+    // Asisten mati di aplikasi test utama, apa pun isi .env pengembang; blok tes
+    // asisten membuat aplikasinya sendiri dengan model palsu.
+    asisten: { settings: null },
     outlook: { today: () => outlookToday },
     route: {
       valhalla: (...args) => routeFakes.valhalla(...args),
@@ -159,7 +162,7 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
     const { migrate } = await import('../db/migrate.js');
     await migrate();
     await pool.query(
-      'TRUNCATE events, volcanoes, sync_logs, faults, wilayah, wilayah_bahaya, titik_pantau, bahaya_raster, indikasi_run, indikasi_wilayah, indikasi_hari, glofas_thresholds, cap_alerts, cap_alert_wilayah, notifications, facilities, synop_reports, api_keys, api_usage, push_subscriptions, push_deliveries',
+      'TRUNCATE events, volcanoes, sync_logs, faults, wilayah, wilayah_bahaya, titik_pantau, bahaya_raster, indikasi_run, indikasi_wilayah, indikasi_hari, glofas_thresholds, cap_alerts, cap_alert_wilayah, notifications, facilities, synop_reports, api_keys, api_usage, push_subscriptions, push_deliveries, asisten_log',
     );
     ({ syncEarthquakes } = await import('../src/jobs/sync-earthquakes.js'));
     ({ syncVolcanoes } = await import('../src/jobs/sync-volcanoes.js'));
@@ -1830,6 +1833,342 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
       assert.equal(await count('push_subscriptions'), 0);
       // Menghapus yang sudah tidak ada tetap 204.
       assert.equal((await request('DELETE', '/subscriptions', { endpoint: subscription('bandung').endpoint })).status, 204);
+    });
+  });
+
+  describe('asisten: alat membaca data yang sama dengan peta', () => {
+    let tools;
+    let createTools;
+    let ToolInputError;
+    let app;
+    let url;
+    // Waktu rujukan tetap, jauh sebelum data test lain: alat hanya melihat data
+    // sampai waktu ini, seperti saat evaluasi memakai salinan basis data beku.
+    const now = new Date('2020-03-10T05:00:00Z');
+    const ctx = { now };
+    // Naskah model palsu untuk test endpoint.
+    const steps = [];
+    const model = {
+      provider: 'uji',
+      model: 'model-uji',
+      start: () => ({ send: async () => steps.shift() }),
+    };
+
+    before(async () => {
+      ({ createTools, ToolInputError } = await import('../src/asisten/alat.js'));
+      const { createRiskLoader } = await import('../src/routes/risk.js');
+      tools = createTools({
+        loadRisk: createRiskLoader({ ...services.risk, rainWarnings: services.rainWarnings }),
+        searchPlaces: services.geocode.searchPlaces,
+      });
+      await syncEarthquakes({
+        fetchEvents: async () => ({
+          events: [
+            quake({
+              id: 'bmkg:asisten-1', magnitude: 5.4, depthKm: 12, occurredAt: '2020-03-10T03:30:00Z', lat: -7.2, lon: 107.1,
+              props: { wilayah: 'Pusat gempa berada di darat 20 km selatan Kabupaten Uji', dirasakan: 'III Kabupaten Uji', potensi: 'Tidak berpotensi tsunami' },
+            }),
+            quake({ id: 'bmkg:asisten-2', magnitude: 4.1, depthKm: 30, occurredAt: '2020-03-08T01:00:00Z', lat: 1.5, lon: 125, props: { wilayah: 'Pusat gempa berada di laut 40 km utara Kota Jauh' } }),
+            quake({ id: 'bmkg:asisten-lama', magnitude: 6, occurredAt: '2020-01-20T00:00:00Z', lat: -7.2, lon: 107.1 }),
+          ],
+          errors: [],
+        }),
+      });
+      // Peringatan cuaca yang berlaku pada waktu rujukan, di dalam Kota Hujan.
+      await pool.query(`
+        INSERT INTO cap_alerts (identifier, event, severity, headline, area_desc, url, sent, effective, expires, utc_offset, geom) VALUES
+          ('CAP-ASISTEN', 'Hujan Lebat dan Petir', 'Moderate', 'Hujan Lebat disertai Petir di Provinsi Cuaca', 'Provinsi Cuaca',
+           'https://contoh/CAP-ASISTEN.xml', '2020-03-10T04:00:00Z', '2020-03-10T04:10:00Z', '2020-03-10T07:00:00Z', 480,
+           ST_Multi(ST_MakeEnvelope(120.2, -5.8, 120.4, -5.6, 4326)));
+        INSERT INTO cap_alert_wilayah (identifier, kode) VALUES ('CAP-ASISTEN', '97.01');`);
+      // Satu run indikasi untuk 10–13 Mar 2020: Kabupaten Uji Siaga longsor pada 11 Mar.
+      const { rows: [run] } = await pool.query(`
+        INSERT INTO indikasi_run (started_at, finished_at, rules_version, forecast_from, forecast_to, locations, locations_failed)
+        VALUES ('2020-03-09T23:00:00Z', '2020-03-09T23:10:00Z', 'uji', '2020-03-10', '2020-03-13', 2, 0) RETURNING id`);
+      const point = 'ST_SetSRID(ST_MakePoint(107, -7), 4326)';
+      for (const [kode, hazard, level, reason] of [
+        ['99.01', 'hujan', 1, 'hujan 60 mm'],
+        ['99.01', 'banjir', 0, 'di luar zona bahaya'],
+        ['99.01', 'longsor', 2, 'hujan 60 mm pada hari itu; indeks bahaya tinggi'],
+        ['97.01', 'hujan', 0, 'hujan 3 mm'],
+        ['97.01', 'banjir', 0, 'hujan 3 mm'],
+        ['97.01', 'longsor', 0, 'hujan 3 mm'],
+      ]) {
+        await pool.query(`INSERT INTO indikasi_wilayah (run_id, kode, hazard, level, peak_date, reason, titik) VALUES ($1, $2, $3, $4, '2020-03-11', $5, ${point})`, [run.id, kode, hazard, level, reason]);
+        await pool.query(`INSERT INTO indikasi_hari (run_id, kode, hazard, tanggal, level, hujan_mm, reason, titik) VALUES ($1, $2, $3, '2020-03-11', $4, 60, $5, ${point})`, [run.id, kode, hazard, level, reason]);
+      }
+
+      const { createApp } = await import('../src/app.js');
+      const settings = { apiKey: 'kunci-uji', model: 'model-uji', thinkingLevel: 'LOW', dailyLimit: 2 };
+      app = createApp({ services: { ...services, asisten: { settings, model, now: () => now } } }).listen(0);
+      url = `http://localhost:${app.address().port}/api/asisten`;
+    });
+
+    after(() => app?.close());
+
+    test('gempa terbaru: urut dari yang paling baru, dibatasi rentang, magnitudo, dan jarak', async () => {
+      const { data, refs, source } = await tools.run('gempa_terbaru', {}, ctx);
+      assert.equal(data.jumlah_dalam_rentang, 2);
+      assert.deepEqual(data.gempa.map((g) => g.id), ['bmkg:asisten-1', 'bmkg:asisten-2']);
+      assert.deepEqual(data.gempa[0], {
+        id: 'bmkg:asisten-1', magnitudo: 5.4, kedalaman_km: 12, waktu: '10 Mar 2020 10.30 WIB', berapa_lama: '1 jam 30 menit lalu',
+        lokasi: 'Darat 20 km selatan Kabupaten Uji', dirasakan: 'III Kabupaten Uji', keterangan_bmkg: 'Tidak berpotensi tsunami', lat: -7.2, lon: 107.1,
+      });
+      assert.match(data.catatan, /Hanya gempa yang dirasakan dan gempa M 5 ke atas/);
+      assert.deepEqual(refs[0], {
+        jenis: 'gempa', id: 'bmkg:asisten-1', judul: 'M 5,4 · Darat 20 km selatan Kabupaten Uji', rincian: '10 Mar 2020 10.30 WIB · kedalaman 12 km', lat: -7.2, lon: 107.1,
+      });
+      assert.equal(source.name, 'BMKG');
+
+      const near = await tools.run('gempa_terbaru', { lat: '-7', lon: 107, radius_km: 100 }, ctx);
+      assert.deepEqual(near.data.gempa.map((g) => [g.id, g.jarak_km]), [['bmkg:asisten-1', 25]]);
+      assert.equal(near.data.radius_km, 100);
+      // Rentang dibatasi 30 hari, jadi gempa 20 Januari tidak ikut walau diminta 90 hari.
+      const strong = await tools.run('gempa_terbaru', { hari: 90, magnitudo_min: 5 }, ctx);
+      assert.deepEqual([strong.data.rentang_hari, strong.data.gempa.map((g) => g.id)], [30, ['bmkg:asisten-1']]);
+      const none = await tools.run('gempa_terbaru', { hari: 1, magnitudo_min: 7 }, ctx);
+      assert.deepEqual([none.data.jumlah_dalam_rentang, none.data.gempa, none.refs], [0, [], []]);
+      await assert.rejects(tools.run('gempa_terbaru', { lat: 48.8, lon: 2.3 }, ctx), ToolInputError);
+      await assert.rejects(tools.run('gempa_terbaru', { lat: -7 }, ctx), /berpasangan/);
+    });
+
+    test('status gunung api: menurut nama atau yang terdekat dari satu titik', async () => {
+      const byName = await tools.run('status_gunung_api', { nama: 'Gunung Uji' }, ctx);
+      assert.equal(byName.data.gunung_api.length, 1);
+      const [uji] = byName.data.gunung_api;
+      assert.equal(uji.kode, 'UJI');
+      assert.match(uji.status, /^Level (I|II|III|IV) \((Normal|Waspada|Siaga|Awas)\)$/);
+      assert.equal(byName.refs[0].jenis, 'gunung_api');
+      assert.equal(byName.source.name, 'PVMBG (MAGMA Indonesia)');
+      const total = Object.values(byName.data.jumlah_per_level).reduce((a, b) => a + b, 0);
+      assert.equal(total, (await pool.query('SELECT count(*)::int AS n FROM volcanoes')).rows[0].n);
+
+      const near = await tools.run('status_gunung_api', { lat: -7, lon: 107 }, ctx);
+      assert.deepEqual([near.data.gunung_api[0].kode, near.data.gunung_api[0].jarak_km], ['UJI', 33]);
+      const missing = await tools.run('status_gunung_api', { nama: 'Tidak Ada' }, ctx);
+      assert.deepEqual(missing.data.gunung_api, []);
+      assert.match(missing.data.petunjuk, /Tidak ada gunung api bernama "Tidak Ada"/);
+    });
+
+    test('peringatan cuaca: hanya yang berlaku pada waktu rujukan, menurut titik atau kode wilayah', async () => {
+      const national = await tools.run('peringatan_cuaca', {}, ctx);
+      assert.equal(national.data.jumlah_berlaku_se_indonesia, 1);
+      assert.deepEqual(national.data.peringatan, [
+        {
+          id: 'CAP-ASISTEN', kejadian: 'Hujan Lebat dan Petir', tingkat: 'Moderate', judul: 'Hujan Lebat disertai Petir di Provinsi Cuaca',
+          berlaku_sampai: '10 Mar 2020 15.00 WITA', kab_kota: ['Kota Hujan'], jumlah_kab_kota: 1,
+        },
+      ]);
+      assert.deepEqual(national.refs, [{ jenis: 'peringatan_cuaca', id: 'CAP-ASISTEN', judul: 'Hujan Lebat dan Petir · Kota Hujan', rincian: 'Berlaku sampai 15.00 WITA' }]);
+
+      const ids = async (args, at = ctx) => (await tools.run('peringatan_cuaca', args, at)).data.peringatan.map((a) => a.id);
+      assert.deepEqual(await ids({ lat: -5.7, lon: 120.3 }), ['CAP-ASISTEN']);
+      assert.deepEqual(await ids({ lat: -5.2, lon: 120.3 }), []);
+      assert.deepEqual(await ids({ kode_wilayah: '97.01' }), ['CAP-ASISTEN']);
+      assert.deepEqual(await ids({ kode_wilayah: '97' }), ['CAP-ASISTEN']);
+      const other = await tools.run('peringatan_cuaca', { kode_wilayah: '97.02' }, ctx);
+      assert.deepEqual(other.data.peringatan, []);
+      assert.match(other.data.catatan, /bukan jaminan cuaca aman/);
+      // Sebelum diterbitkan dan sesudah berakhir, peringatan itu tidak ikut.
+      assert.deepEqual(await ids({}, { now: new Date('2020-03-10T03:59:00Z') }), []);
+      assert.deepEqual(await ids({}, { now: new Date('2020-03-10T07:00:00Z') }), []);
+      await assert.rejects(tools.run('peringatan_cuaca', { kode_wilayah: 'Bandung' }, ctx), /kode_wilayah harus berupa kode/);
+    });
+
+    test('indikasi 3 hari: satu wilayah, daftar nasional, dan run yang belum ada', async () => {
+      const region = await tools.run('indikasi_3_hari', { kode_wilayah: '99.01' }, ctx);
+      assert.equal(region.data.periode, '2020-03-10 sampai 2020-03-12');
+      assert.equal(region.data.dihitung, '10 Mar 2020 06.10 WIB');
+      assert.match(region.data.catatan, /Bukan peringatan resmi/);
+      assert.deepEqual(region.data.wilayah, {
+        kode_wilayah: '99.01', nama: 'Kabupaten Uji', provinsi: 'Provinsi Uji',
+        hujan_lebat: { level: 'Waspada', alasan: 'hujan 60 mm', puncak: '2020-03-11' },
+        banjir: { level: 'Normal' },
+        tanah_longsor: { level: 'Siaga', alasan: 'hujan 60 mm pada hari itu; indeks bahaya tinggi', puncak: '2020-03-11' },
+      });
+      assert.deepEqual(region.refs, [
+        { jenis: 'wilayah', id: '99.01', judul: 'Kabupaten Uji · Siaga', rincian: 'Indikasi SIGAP 3 hari · Provinsi Uji', batas: [[-7.5, 106.5], [-6.5, 107.5]] },
+      ]);
+
+      const national = await tools.run('indikasi_3_hari', { level_min: 2 }, ctx);
+      assert.deepEqual(national.data.jumlah_kab_kota, { Awas: 0, Siaga: 1, Waspada: 0, Normal: 1, 'tanpa data': 0 });
+      assert.deepEqual(national.data.wilayah.map((w) => w.kode_wilayah), ['99.01']);
+      assert.equal(national.data.cakupan, 'se-Indonesia');
+      const flood = await tools.run('indikasi_3_hari', { bahaya: 'banjir' }, ctx);
+      assert.deepEqual([flood.data.jumlah_cocok, flood.data.wilayah], [0, []]);
+      const province = await tools.run('indikasi_3_hari', { kode_wilayah: '99' }, ctx);
+      assert.deepEqual([province.data.cakupan, province.data.wilayah.map((w) => w.nama)], ['provinsi 99', ['Kabupaten Uji']]);
+      await assert.rejects(tools.run('indikasi_3_hari', { kode_wilayah: '12.34' }, ctx), /tidak ada di data indikasi/);
+
+      const early = await tools.run('indikasi_3_hari', {}, { now: new Date('2019-01-01T00:00:00Z') });
+      assert.match(early.data.error, /belum tersedia/);
+      // Lima hari kemudian prakiraan run itu sudah lewat.
+      const late = await tools.run('indikasi_3_hari', {}, { now: new Date('2020-03-15T05:00:00Z') });
+      assert.match(late.data.error, /sudah lewat/);
+    });
+
+    test('cek risiko: ringkasan profil yang sama dengan /api/risk', async () => {
+      const { data, refs, source } = await tools.run('cek_risiko', { lat: -7, lon: 107 }, ctx);
+      const { body: profile } = await getJson('/risk?lat=-7&lon=107');
+      assert.deepEqual(data.lokasi, { kab_kota: 'Kabupaten Uji', provinsi: 'Provinsi Uji', status: 'indonesia', elevasi_m: 120 });
+      assert.deepEqual(data.kelas_bahaya_inarisk, [
+        { bahaya: 'Gempa bumi', kelas: 'Tinggi' },
+        { bahaya: 'Cuaca ekstrem', kelas: 'Rendah' },
+        { bahaya: 'Banjir', kelas: 'Tinggi' },
+        { bahaya: 'Tanah longsor', kelas: 'di luar zona bahaya' },
+        { bahaya: 'Gunung api', kelas: 'tidak diketahui (peta InaRISK gagal dimuat)' },
+      ]);
+      assert.deepEqual(data.prakiraan_hujan[0], { tanggal: '2026-09-26', mm: 60, peluang_persen: 90, kategori: 'Hujan lebat' });
+      assert.deepEqual(data.indikasi_3_hari.map((i) => [i.bahaya, i.level]), profile.indications.map((i) => [{ hujan: 'hujan lebat', banjir: 'banjir', longsor: 'tanah longsor' }[i.hazard], i.label]));
+      assert.match(data.cakupan, /satu titik saja, bukan untuk seluruh kabupaten\/kota/);
+      assert.match(data.ringkasan_indikasi_sigap, /^Di atas Normal: .*banjir Siaga/);
+      assert.equal(data.potensi_gerakan_tanah_bulan_ini_pvmbg, 'Tinggi');
+      assert.equal(data.peringatan_hujan_tinggi_bmkg, 'Siaga');
+      assert.deepEqual(data.sesar_aktif_terdekat, { nama: 'Uji Fault', jarak_km: profile.nearest_fault.distance_km });
+      assert.equal(data.gunung_api_terdekat[0].nama, 'Uji');
+      assert.deepEqual(data.saran, profile.recommendations);
+      assert.deepEqual(refs, [
+        // Peta gunung api gagal dimuat di data uji: tidak boleh terbaca sebagai "tidak ada bahaya".
+        { jenis: 'titik', id: '-7.0000,107.0000', judul: 'Kabupaten Uji, Provinsi Uji', rincian: 'Kelas bahaya tinggi: gempa bumi, banjir; sebagian peta belum dapat dimuat', lat: -7, lon: 107 },
+      ]);
+      const offline = createTools({ loadRisk: async () => ({ ...profile, hazards: profile.hazards.map((h) => ({ ...h, class: null, error: 'timeout' })) }) });
+      assert.equal((await offline.run('cek_risiko', { lat: -7, lon: 107 }, ctx)).refs[0].rincian, 'Kelas bahaya belum dapat dimuat');
+      assert.ok(!Number.isNaN(Date.parse(source.at)));
+      await assert.rejects(tools.run('cek_risiko', {}, ctx), /Cari dulu tempatnya dengan cari_lokasi/);
+    });
+
+    test('zona bahaya per kab/kota: luas tiap kelas dan bagiannya dari luas wilayah', async () => {
+      await pool.query(`
+        INSERT INTO wilayah_bahaya (kode, hazard, rendah_km2, sedang_km2, tinggi_km2) VALUES
+          ('99.01', 'longsor', 100, 200, 300.4), ('99.01', 'banjir', 0, 50, 0)
+        ON CONFLICT (kode, hazard) DO UPDATE SET rendah_km2 = EXCLUDED.rendah_km2, sedang_km2 = EXCLUDED.sedang_km2, tinggi_km2 = EXCLUDED.tinggi_km2`);
+      const { rows: [{ km2 }] } = await pool.query("SELECT ST_Area(geom::geography) / 1e6 AS km2 FROM wilayah WHERE kode = '99.01'");
+      const share = (x) => Math.round((x / km2) * 1000) / 10;
+      const { data, refs, source } = await tools.run('zona_bahaya_wilayah', { kode_wilayah: '99.01' }, ctx);
+      assert.deepEqual(data.wilayah, { kode_wilayah: '99.01', nama: 'Kabupaten Uji', provinsi: 'Provinsi Uji', luas_km2: Math.round(km2) });
+      assert.deepEqual(data.zona_rawan, [
+        { bahaya: 'banjir', tinggi_km2: 0, sedang_km2: 50, rendah_km2: 0, persen_wilayah_kelas_tinggi: 0, persen_wilayah_kelas_sedang_atau_tinggi: share(50) },
+        { bahaya: 'tanah longsor', tinggi_km2: 300.4, sedang_km2: 200, rendah_km2: 100, persen_wilayah_kelas_tinggi: share(300.4), persen_wilayah_kelas_sedang_atau_tinggi: share(500.4) },
+      ]);
+      assert.match(data.catatan, /bukan kejadian yang sedang berlangsung/);
+      assert.deepEqual(refs, [
+        { jenis: 'wilayah', id: '99.01', judul: 'Kabupaten Uji', rincian: 'Zona kelas tinggi: banjir 0,0 km² · tanah longsor 300,4 km²', batas: [[-7.5, 106.5], [-6.5, 107.5]] },
+      ]);
+      assert.deepEqual(source, { name: 'InaRISK BNPB', at: null });
+      // Wilayah tanpa hitungan zona, kode provinsi, dan kode yang tidak ada.
+      const empty = await tools.run('zona_bahaya_wilayah', { kode_wilayah: '97.02' }, ctx);
+      assert.deepEqual([empty.data.zona_rawan, empty.data.petunjuk, empty.refs[0].rincian], [[], 'Luas zona untuk wilayah ini belum dihitung.', 'Luas zona belum dihitung']);
+      await assert.rejects(tools.run('zona_bahaya_wilayah', { kode_wilayah: '99' }, ctx), /harus kode kabupaten\/kota/);
+      await assert.rejects(tools.run('zona_bahaya_wilayah', { kode_wilayah: '12.34' }, ctx), /tidak ditemukan/);
+      await assert.rejects(tools.run('zona_bahaya_wilayah', {}, ctx), /harus kode kabupaten\/kota/);
+    });
+
+    test('tempat evakuasi dan hujan terukur', async () => {
+      const slope = await tools.run('tempat_evakuasi', { lat: -7.03, lon: 110.03 }, ctx);
+      assert.deepEqual(slope.data.tempat_evakuasi.map((f) => [f.nama, f.jenis, f.berada_di_zona_tinggi]), [['Balai Lereng', 'tempat evakuasi', ['longsor']]]);
+      assert.match(slope.refs[0].rincian, /^Tempat evakuasi · .+ · di zona longsor tinggi$/);
+      assert.match(slope.data.catatan, /tidak dinilai keamanannya/);
+      const town = await tools.run('tempat_evakuasi', { lat: -5.7, lon: 120.3 }, ctx);
+      assert.deepEqual(town.data.tempat_evakuasi.map((f) => f.nama), ['Masjid Raya', 'Lapangan', 'Sekolah']);
+      assert.equal(town.source.name, 'OpenStreetMap');
+
+      const at = { now: new Date('2026-11-11T13:10:00Z') };
+      const rain = await tools.run('hujan_terukur', {}, at);
+      assert.equal(rain.data.periode, '24 jam sampai 11 Nov 2026 19.00 WIB');
+      // Kualanamu baru punya 6 jam laporan, jadi belum dihitung.
+      assert.deepEqual(rain.data.stasiun, [{ nama: 'Fatmawati Soekarno', hujan_mm: 102, kategori: 'Hujan sangat lebat' }]);
+      assert.deepEqual(rain.refs[0], { jenis: 'stasiun', id: '96253', judul: 'Fatmawati Soekarno · 102,0 mm', rincian: '24 jam sampai 11 Nov 2026 19.00 WIB', lat: -3.8833, lon: 102.3333 });
+      const near = await tools.run('hujan_terukur', { lat: -3.8, lon: 102.3 }, at);
+      assert.deepEqual([near.data.stasiun[0].nama, near.data.stasiun[0].jarak_km], ['Fatmawati Soekarno', 10]);
+      // Dua hari tanpa laporan sama sekali (waktu rujukan jauh sesudah data terakhir).
+      assert.match((await tools.run('hujan_terukur', {}, { now: new Date('2030-01-01T00:00:00Z') })).data.error, /Belum ada laporan hujan 24 jam/);
+    });
+
+    test('cari lokasi: nama wilayah di awal kata lebih dulu, tempat OSM dilengkapi kab/kotanya', async () => {
+      const { data } = await tools.run('cari_lokasi', { nama: 'Uji' }, ctx);
+      assert.deepEqual(data.kandidat.map((k) => [k.nama, k.jenis, k.kode_wilayah]), [
+        ['Provinsi Uji', 'provinsi', '99'],
+        ['Kabupaten Uji', 'kabupaten', '99.01'],
+        ['OSM uji', 'suburb', '99.01'],
+      ]);
+      assert.deepEqual(data.kandidat[1], { nama: 'Kabupaten Uji', jenis: 'kabupaten', kode_wilayah: '99.01', provinsi: 'Provinsi Uji', lat: -7, lon: 107 });
+      assert.equal(data.kandidat[2].kab_kota, 'Kabupaten Uji');
+
+      placesShouldFail = true;
+      const offline = await tools.run('cari_lokasi', { nama: 'Kota Hujan' }, ctx);
+      placesShouldFail = false;
+      assert.deepEqual(offline.data.kandidat.map((k) => k.nama), ['Kota Hujan']);
+      assert.match(offline.data.catatan, /OpenStreetMap sedang tidak tersedia/);
+      await assert.rejects(tools.run('cari_lokasi', { nama: ' ' }, ctx), /nama harus diisi/);
+    });
+
+    test('tampilkan di peta dan panduan', async () => {
+      const region = await tools.run('tampilkan_di_peta', { jenis: 'wilayah', id: '99.01' }, ctx);
+      assert.deepEqual(region.action, { jenis: 'wilayah', id: '99.01', tingkat: 'kabupaten', label: 'Kabupaten Uji', batas: [[-7.5, 106.5], [-6.5, 107.5]] });
+      const quakeAction = await tools.run('tampilkan_di_peta', { jenis: 'gempa', id: 'bmkg:asisten-1' }, ctx);
+      assert.deepEqual(quakeAction.action, { jenis: 'gempa', id: 'bmkg:asisten-1', lat: -7.2, lon: 107.1, label: 'Gempa M 5,4 · Darat 20 km selatan Kabupaten Uji' });
+      assert.deepEqual((await tools.run('tampilkan_di_peta', { jenis: 'gunung_api', id: 'UJI' }, ctx)).action, { jenis: 'gunung_api', id: 'UJI', lat: -7.3, lon: 107, label: 'Gunung Uji' });
+      assert.deepEqual((await tools.run('tampilkan_di_peta', { jenis: 'peringatan_cuaca', id: 'CAP-ASISTEN' }, ctx)).action.batas, [[-5.8, 120.2], [-5.6, 120.4]]);
+      assert.deepEqual((await tools.run('tampilkan_di_peta', { jenis: 'titik', lat: -6.8, lon: 107.6, label: 'Lembang' }, ctx)).action, { jenis: 'titik', lat: -6.8, lon: 107.6, label: 'Lembang' });
+      await assert.rejects(tools.run('tampilkan_di_peta', { jenis: 'gempa', id: 'bmkg:tidak-ada' }, ctx), /tidak ditemukan/);
+      await assert.rejects(tools.run('tampilkan_di_peta', { jenis: 'gempa' }, ctx), /id harus diisi/);
+      await assert.rejects(tools.run('tampilkan_di_peta', { jenis: 'titik', lat: 40, lon: -74 }, ctx), /di luar kawasan Indonesia/);
+      await assert.rejects(tools.run('tampilkan_di_peta', { jenis: 'planet', id: 'x' }, ctx), /jenis harus salah satu/);
+
+      const quakeTips = await tools.run('panduan', { bahaya: 'gempa' }, ctx);
+      assert.match(quakeTips.data.saran_sigap, /^Gempa bumi: kenali tempat berlindung/);
+      assert.equal(quakeTips.data.nomor_darurat[112], 'panggilan darurat terpadu');
+      const tsunami = await tools.run('panduan', { bahaya: 'tsunami' }, ctx);
+      assert.equal(tsunami.data.saran_sigap, null);
+      assert.match(tsunami.data.catatan, /belum punya teks saran/);
+      await assert.rejects(tools.run('panduan', { bahaya: 'meteor' }, ctx), /bahaya harus salah satu/);
+    });
+
+    test('endpoint: jawaban mengalir tanpa kompresi, dicatat, dan dibatasi per hari', async () => {
+      const ask = (text) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pesan: [{ peran: 'pengguna', isi: text }] }) });
+      const usage = { input: 500, output: 40, thinking: 10 };
+      steps.push(
+        { text: '', calls: [{ id: null, name: 'gempa_terbaru', args: { jumlah: 1 } }, { id: null, name: 'tampilkan_di_peta', args: { jenis: 'gempa', id: 'bmkg:asisten-1' } }], stop: 'alat', usage },
+        { text: 'Gempa terakhir M 5,4 di selatan Kabupaten Uji menurut BMKG.', calls: [], stop: 'selesai', usage },
+      );
+      assert.deepEqual(await (await fetch(url)).json(), { aktif: true, penyedia: 'Google Gemini', model: 'model-uji', maks_karakter: 500 });
+      // Aplikasi tanpa pengaturan asisten (seperti server tanpa kunci): mati.
+      assert.deepEqual(await (await fetch(`${baseUrl}/asisten`)).json(), { aktif: false });
+
+      const res = await ask('gempa terakhir di mana?');
+      assert.equal(res.status, 200);
+      // Aliran kejadian tidak boleh dikompresi, supaya tiap kejadian langsung terkirim.
+      assert.equal(res.headers.get('content-encoding'), null);
+      const events = (await res.text())
+        .split('\n\n')
+        .filter((block) => block.startsWith('event:'))
+        .map((block) => [/^event: (.+)$/m.exec(block)[1], JSON.parse(/^data: (.+)$/m.exec(block)[1])]);
+      assert.deepEqual(events.map(([event]) => event).sort(), ['aksi', 'rujukan', 'selesai', 'status', 'status', 'status', 'teks']);
+      const rujukan = events.find(([event]) => event === 'rujukan')[1];
+      assert.deepEqual([rujukan.alat, rujukan.sumber, rujukan.daftar.map((r) => r.id)], ['gempa_terbaru', 'BMKG', ['bmkg:asisten-1']]);
+      assert.deepEqual(events.find(([event]) => event === 'aksi')[1], { jenis: 'gempa', id: 'bmkg:asisten-1', lat: -7.2, lon: 107.1, label: 'Gempa M 5,4 · Darat 20 km selatan Kabupaten Uji' });
+      assert.deepEqual(events.find(([event]) => event === 'teks')[1], { isi: 'Gempa terakhir M 5,4 di selatan Kabupaten Uji menurut BMKG.' });
+
+      const logged = async () => (await pool.query('SELECT model, status, putaran, alat, token_masuk, token_keluar, token_pikir FROM asisten_log ORDER BY id')).rows;
+      // Catatan disimpan sesudah jawaban selesai dikirim; tunggu sebentar.
+      for (let i = 0; i < 50 && (await logged()).length < 1; i++) await new Promise((resolve) => setTimeout(resolve, 20));
+      assert.deepEqual(await logged(), [
+        { model: 'model-uji', status: 'ok', putaran: 2, alat: ['gempa_terbaru', 'tampilkan_di_peta'], token_masuk: 1000, token_keluar: 80, token_pikir: 20 },
+      ]);
+      const { rows: columns } = await pool.query("SELECT column_name FROM information_schema.columns WHERE table_name = 'asisten_log'");
+      // Isi pertanyaan, jawaban, dan alamat IP tidak punya kolom.
+      assert.deepEqual(columns.map((c) => c.column_name).sort(), [
+        'alat', 'created_at', 'id', 'model', 'ms_alat', 'ms_model', 'ms_total', 'prompt_versi', 'putaran', 'status', 'token_keluar', 'token_masuk', 'token_pikir',
+      ]);
+
+      // Batas harian dihitung pada hari waktu rujukan (2020); baris tadi bertanggal
+      // hari ini, jadi belum terhitung. Dua baris pada hari itu menghabiskan kuotanya.
+      await pool.query(`
+        INSERT INTO asisten_log (created_at, model, prompt_versi, status, putaran, ms_total)
+        VALUES ('2020-03-10T00:00:01Z', 'model-uji', 'x', 'ok', 1, 10), ('2020-03-10T04:59:00Z', 'model-uji', 'x', 'ok', 1, 10), ('2020-03-09T23:59:59Z', 'model-uji', 'x', 'ok', 1, 10)`);
+      const blocked = await ask('satu lagi');
+      assert.equal(blocked.status, 429);
+      assert.match((await blocked.json()).error, /Kuota pertanyaan asisten hari ini sudah habis/);
     });
   });
 });
