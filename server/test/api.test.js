@@ -1899,7 +1899,7 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
       }
 
       const { createApp } = await import('../src/app.js');
-      const settings = { apiKey: 'kunci-uji', model: 'model-uji', thinkingLevel: 'LOW', dailyLimit: 2 };
+      const settings = { provider: 'gemini', label: 'Google Gemini', apiKey: 'kunci-uji', model: 'model-uji', thinkingLevel: 'LOW', dailyLimit: 2 };
       app = createApp({ services: { ...services, asisten: { settings, model, now: () => now } } }).listen(0);
       url = `http://localhost:${app.address().port}/api/asisten`;
     });
