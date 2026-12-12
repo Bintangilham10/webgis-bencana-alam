@@ -112,6 +112,20 @@ Baris terakhir keluarannya harus `push: 200`. Sesudah itu, di aplikasi: lonceng 
 - **Data riset (RQ2).** `push_deliveries` mencatat tiap pesan: layanan push, status, lama sampai layanan push menjawab (`accepted_ms`), dan saat service worker melapor sudah menerima (`received_at`, jam server). `received_at − sent_at` adalah batas atas waktu sampai ke perangkat.
 - Server hanya mengirim ke layanan push yang dikenal (Google FCM, Mozilla, Microsoft WNS, Apple), lewat HTTPS, tanpa mengikuti pengalihan.
 
+## Asisten (Tanya SIGAP)
+
+Asisten tanya-jawab memakai model Gemini dari Google, jadi server butuh satu kunci API di `deploy/.env` (`GEMINI_API_KEY`). Tanpa kunci itu asisten tidak aktif dan sisanya berjalan seperti biasa: `GET /api/asisten` menjawab `{"aktif": false}` dan kolom "Tanya SIGAP" tidak tampil di aplikasi.
+
+1. Buat kunci di <https://aistudio.google.com> (menu API key), dan catat batas kuota yang tampil di sana untuk model yang dipakai.
+2. Masuk ke server, tambahkan satu baris `GEMINI_API_KEY=...` ke `/opt/sigap/deploy/.env` (misalnya dengan `nano`), lalu jalankan ulang dari `/opt/sigap`: `git pull && docker compose -f deploy/compose.yaml up -d --build`. Migrasi `014_asisten.sql` ikut dijalankan.
+3. Periksa: `curl -s https://sigap-bencana.malaysiawest.cloudapp.azure.com/api/asisten` harus memuat `"aktif":true`. Satu pertanyaan sungguhan bisa dicoba dari server dengan `docker compose -f deploy/compose.yaml exec api node scripts/cek-asisten.js "Gempa terakhir di mana?"`.
+
+- **Kunci adalah rahasia server.** Jangan dimasukkan ke commit, tangkapan layar, atau percakapan. Kunci yang bocor dicabut di AI Studio, lalu diganti di `deploy/.env`.
+- **Pengaturan lain** (opsional, di `deploy/.env`): `ASISTEN_MODEL` (bawaan `gemini-3.5-flash-lite`; `gemini-3.8-flash` lebih besar tetapi pada kuota gratis butuh 9–14 detik per panggilan, diukur 12 Des 2026), `ASISTEN_PIKIR` (tingkat berpikir model, bawaan `LOW`; `bawaan` = tidak dikirim), dan `ASISTEN_BATAS_HARIAN` (pertanyaan per hari UTC untuk semua pengguna, bawaan 200; samakan dengan kuota kunci, karena satu pertanyaan memakai 1 sampai 4 panggilan model).
+- **Batas lain di kode:** 30 pertanyaan per 10 menit per jaringan, 6 pertanyaan dijawab bersamaan, pertanyaan paling panjang 500 karakter, dan paling banyak 4 panggilan model per pertanyaan.
+- **Yang dicatat server** (tabel `asisten_log`): waktu, model, versi petunjuk, status, jumlah putaran, nama alat yang dipanggil, pemakaian token, dan lama menjawab. Isi pertanyaan, isi jawaban, alamat IP, dan lokasi tidak disimpan.
+- **Yang keluar dari server:** isi percakapan dikirim ke Gemini API untuk disusun jawabannya. Pada kuota gratis, Google dapat memakainya untuk memperbaiki layanannya; aplikasi menuliskan hal itu di layar percakapan sebelum pengguna bertanya.
+
 ## Membangun server dari nol
 
 Langkah ini dipakai pada 13 Okt 2026 dan diulang pada 11 Nov 2026. Prasyarat di laptop: Azure CLI (`winget install --exact --id Microsoft.AzureCLI`), `az login`, dan kunci SSH (`ssh-keygen -t ed25519 -f ~/.ssh/sigap_azure`).
