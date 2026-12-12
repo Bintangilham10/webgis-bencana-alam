@@ -1,0 +1,26 @@
+{
+  "guid": "CBMizwFBVV95cUxOTGFDdHJnQVlrMG0yQ3hwcFg2U3FZSXk3ZXd6bnJmcmJGdjhSN0JKRUtOWmM3UUhSMVZHdXNwbWdoRUxNV0Rjb2V0czc0WHRmQUh3TjB0eHRVMmNseC13N2daV1dfRkZ4NHNmSlFQZjUtcTNwZmdiZlpzX3BFcHVYaEE3UXF5RHFlZkJuaFlDODRmU1ZNNENqdFRRMm5WU0JMNEc2bW5ma01aS3VKaW5oSzJOUmEyaXVpQnZ6MkZsazNxSlpSek1WdUJoN2VYZ3M",
+  "title": "Banjir Bandung Rendam Setiabudi dan Pasteur, Pengendara Motor Sempat Terseret Arus - Pikiran Rakyat Koran",
+  "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOTGFDdHJnQVlrMG0yQ3hwcFg2U3FZSXk3ZXd6bnJmcmJGdjhSN0JKRUtOWmM3UUhSMVZHdXNwbWdoRUxNV0Rjb2V0czc0WHRmQUh3TjB0eHRVMmNseC13N2daV1dfRkZ4NHNmSlFQZjUtcTNwZmdiZlpzX3BFcHVYaEE3UXF5RHFlZkJuaFlDODRmU1ZNNENqdFRRMm5WU0JMNEc2bW5ma01aS3VKaW5oSzJOUmEyaXVpQnZ6MkZsazNxSlpSek1WdUJoN2VYZ3M?oc=5",
+  "source": "Pikiran Rakyat Koran",
+  "source_url": "https://koran.pikiran-rakyat.com",
+  "published_at": "2026-12-11T22:00:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-12T01:15:29.899Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

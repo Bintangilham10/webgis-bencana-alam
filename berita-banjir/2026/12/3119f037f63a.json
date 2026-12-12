@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiuwFBVV95cUxQaFBaS0VpM0tZRlYtSkdOdTZad05lSVloQkJnejVvRzdxNXJ6b3FJUU1QaEQycm9ERmlZWDRObzU1ZVk2QzRDSW50MEJVaUhqUU5FTi11RUZOTDJVVTJ3VWRONElVRkFWTXc1WnhuYjVBWXh6N1MtbTBoYzNtZ1gxWWFIdU1xMkUyVmlYSExyblF4LVFCY2Fnc0NUZWRSTWV4OTVmSWU5cU53czBzanlyTGhySVp2TVlTMXhn",
+  "title": "Tanggul Irigasi Jebol Lagi, SMPN 55 Bandung Kembali Terendam Banjir - Pikiran Rakyat Koran",
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQaFBaS0VpM0tZRlYtSkdOdTZad05lSVloQkJnejVvRzdxNXJ6b3FJUU1QaEQycm9ERmlZWDRObzU1ZVk2QzRDSW50MEJVaUhqUU5FTi11RUZOTDJVVTJ3VWRONElVRkFWTXc1WnhuYjVBWXh6N1MtbTBoYzNtZ1gxWWFIdU1xMkUyVmlYSExyblF4LVFCY2Fnc0NUZWRSTWV4OTVmSWU5cU53czBzanlyTGhySVp2TVlTMXhn?oc=5",
+  "source": "Pikiran Rakyat Koran",
+  "source_url": "https://koran.pikiran-rakyat.com",
+  "published_at": "2026-12-11T22:00:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-12T01:15:29.899Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

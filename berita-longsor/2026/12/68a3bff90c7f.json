@@ -1,0 +1,31 @@
+{
+  "guid": "CBMioAFBVV95cUxPU1hZWElnOWExcVJjTWZ4OXZGWHZHN2hLclFvZE9xVmt0MkpIM01nLVQ2cW5YbVBuYjFpQ3llMDlsRUJSSVcxY0lzT05MQkViazlYMzU3TF9KWVZLRGcxdlpEXzZrR1dOMUpTNEFzQk9uU2NGcFBiOGxsdTRaeDg4bEpwTDJSeDdiZGc4R2JCbS1aN1FENzB0REJRVWRHWmtP",
+  "title": "Longsor Timbun Jalan Provinsi di Matur Agam, Akses Pasaman Barat-Bukittinggi Terganggu - Salingka Media",
+  "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPU1hZWElnOWExcVJjTWZ4OXZGWHZHN2hLclFvZE9xVmt0MkpIM01nLVQ2cW5YbVBuYjFpQ3llMDlsRUJSSVcxY0lzT05MQkViazlYMzU3TF9KWVZLRGcxdlpEXzZrR1dOMUpTNEFzQk9uU2NGcFBiOGxsdTRaeDg4bEpwTDJSeDdiZGc4R2JCbS1aN1FENzB0REJRVWRHWmtP?oc=5",
+  "source": "Salingka Media",
+  "source_url": "https://salingkamedia.com",
+  "published_at": "2026-12-12T00:00:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-12T01:15:29.899Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.12",
+      "nama": "Kabupaten Pasaman Barat",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.75",
+      "nama": "Kota Bukittinggi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.06",
+      "nama": "Kabupaten Agam",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
