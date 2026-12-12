@@ -9,6 +9,7 @@ import "./styles/components.css";
 import "./styles/sintesis.css";
 import "./styles/map.css";
 import "./styles/detail.css";
+import "./styles/assistant.css";
 import "./styles/landing.css";
 
 import L from "leaflet";
@@ -18,6 +19,7 @@ import {
   evacuationSitesLegend,
   facilityName,
 } from "./features/evacuation.js";
+import { createAssistant } from "./features/assistant.js";
 import { createNotifications } from "./features/notifications.js";
 import { createRiskCheck } from "./features/risk-check.js";
 import { createSafeRoute } from "./features/safe-route.js";
@@ -81,7 +83,7 @@ import {
 } from "./layers/volcanoes.js";
 import { getJson } from "./lib/api.js";
 import { beachballUrl } from "./lib/beachball.js";
-import { formatDasarian } from "./lib/format.js";
+import { escapeHtml, formatDasarian } from "./lib/format.js";
 import { icons } from "./lib/icons.js";
 import { flyToBounds } from "./lib/motion.js";
 import {
@@ -135,6 +137,7 @@ const sidebar = createSidebar({
   handle: $("#sheet-handle"),
   mainView: $("#main-view"),
   detailView: $("#detail-view"),
+  chatView: $("#chat-view"),
 });
 createTabs($(".tabs"), {
   onChange(id) {
@@ -234,6 +237,7 @@ const toolbar = new MapToolbar({
   onLocate: locateUser,
   onPick: togglePicking,
   onTrack: toggleTracking,
+  onAsk: () => assistant.toggle(),
 }).addTo(map);
 const ctaPick = $('[data-action="pick"]');
 const risk = createRiskCheck({
@@ -962,19 +966,26 @@ const overview = createOverview({
     });
     flyToBounds(map, region.bounds, { maxZoom: 10, ...markerPadding() });
   },
-  // Kab/kota dari daftar indikasi SIGAP: tampilan "Tertinggi" dinyalakan bila
-  // belum ada tampilan indikasi, lalu popup dibuka setelah peta dan batas siap.
-  async onSelectOutlook(kode) {
-    const region = outlookData?.regions.find((r) => r.kode === kode);
-    if (!region) return;
+  // Kab/kota dari daftar indikasi SIGAP.
+  onSelectOutlook(kode) {
+    if (!outlookData?.regions.some((r) => r.kode === kode)) return;
     sidebar.collapse();
-    if (!outlook.activeView) map.addLayer(outlook.views.tertinggi);
-    const arrived = new Promise((resolve) => map.once("moveend", resolve));
-    flyToBounds(map, region.bounds, { maxZoom: 9, ...markerPadding() });
-    await Promise.all([arrived, outlook.whenLoaded()]);
-    outlook.openPopup(kode);
+    showOutlookRegion(kode);
   },
 });
+
+// Kab/kota pada lapisan indikasi SIGAP: tampilan "Tertinggi" dinyalakan bila
+// belum ada tampilan indikasi, lalu popup dibuka setelah peta dan batas siap.
+// false bila wilayahnya tidak ada di data indikasi.
+function showOutlookRegion(kode) {
+  const region = outlookData?.regions.find((r) => r.kode === kode);
+  if (!region) return false;
+  if (!outlook.activeView) map.addLayer(outlook.views.tertinggi);
+  const arrived = new Promise((resolve) => map.once("moveend", resolve));
+  flyToBounds(map, region.bounds, { maxZoom: 9, ...markerPadding() });
+  Promise.all([arrived, outlook.whenLoaded()]).then(() => outlook.openPopup(kode));
+  return true;
+}
 
 let rainSummary = null;
 async function refreshRainWarnings() {
@@ -1090,6 +1101,67 @@ const notifications = createNotifications({
     else if (n.kind === "gunung_api") refreshVolcanoes();
     else if (n.kind === "cuaca") refreshCap();
   },
+});
+
+// ---------- Tanya SIGAP (asisten) ----------
+// Penanda sementara untuk titik yang ditunjuk asisten (tempat evakuasi, stasiun
+// hujan, titik bebas); diganti tiap kali asisten menunjuk titik lain.
+const assistantPin = L.layerGroup().addTo(map);
+function pinFromAssistant({ lat, lon, label }) {
+  const target = L.latLng(lat, lon);
+  assistantPin.clearLayers();
+  L.circleMarker(target, {
+    pane: "analysis",
+    radius: 7,
+    color: "#fff",
+    weight: 2,
+    fillColor: cssVar("--primary-fill"),
+    fillOpacity: 1,
+    interactive: false,
+  })
+    .bindTooltip(`<span class="distance-label__inner">${escapeHtml(label)}</span>`, {
+      permanent: true,
+      direction: "top",
+      offset: [0, -8],
+      className: "distance-label",
+    })
+    .addTo(assistantPin);
+  flyToBounds(map, target.toBounds(3_000), { maxZoom: PLACE_ZOOM, ...markerPadding() });
+}
+
+// Objek yang ditunjuk asisten. fromList = baris rujukan yang diklik pengguna: di
+// HP lembar bawah dikecilkan supaya petanya terlihat. Perintah dari model sendiri
+// (fromList false) tidak mengecilkannya, karena jawabannya sedang dibaca.
+function showFromAssistant(target, { fromList }) {
+  const { jenis, id, lat, lon } = target;
+  const label = target.label ?? target.judul;
+  // Titik hasil cek risiko yang diklik di daftar: kartu risikonya dibuka.
+  if (jenis === "titik" && fromList) {
+    const point = L.latLng(lat, lon);
+    flyToBounds(map, point.toBounds(2_000), { maxZoom: PLACE_ZOOM, ...viewPadding({ detail: true }) });
+    risk.check(point, { label });
+    return;
+  }
+  if (fromList) sidebar.collapse();
+  if (jenis === "gempa" && earthquakes.focus(id)) return;
+  if (jenis === "gunung_api" && volcanoes.focus(id)) return;
+  if (jenis === "peringatan_cuaca" && cap.focus(id)) return;
+  if (jenis === "wilayah" && showOutlookRegion(id)) return;
+  // Objek yang tidak ada di lapisan yang sedang dimuat (mis. gempa lebih dari 7
+  // hari lalu, provinsi): peta menuju titik atau batasnya.
+  if (Number.isFinite(lat) && Number.isFinite(lon)) pinFromAssistant({ lat, lon, label });
+  else if (target.batas) flyToBounds(map, L.latLngBounds(target.batas), { maxZoom: 10, ...markerPadding() });
+}
+
+// Dua pintu masuk: kolom tanya di Ikhtisar dan tombol di bilah alat peta, yang
+// selalu terlihat di tab mana pun dan di HP.
+const assistant = createAssistant({
+  view: $("#chat-view"),
+  entry: $("#ask-entry"),
+  sidebar,
+  onShow: showFromAssistant,
+  onActive: () => toolbar.setAskVisible(true),
+  onOpenChange: (open) => toolbar.setAsking(open),
 });
 
 // Layar pembuka hilang setelah data gempa dan gunung api pertama selesai dimuat;

@@ -668,6 +668,26 @@
               <a class="stats-link" href="/statistik.html">Statistik harian 7, 30, dan 90 hari</a>
             </div>
 
+            <!-- Tanya SIGAP (features/assistant.js): tampil bila asisten aktif di server. -->
+            <div class="section" id="ask-entry" hidden>
+              <div class="section-head">
+                <h2 class="section-title">Tanya SIGAP</h2>
+                <span class="section-meta">Asisten AI</span>
+              </div>
+              <form class="ask-form">
+                <input
+                  type="text"
+                  name="q"
+                  placeholder="Mis. gempa terakhir di mana?"
+                  aria-label="Pertanyaan untuk asisten SIGAP"
+                  autocomplete="off"
+                  maxlength="500"
+                  enterkeyhint="send"
+                />
+                <button type="submit" class="ask-send">Tanya</button>
+              </form>
+            </div>
+
             <div class="section">
               <div class="cta">
                 <h2 class="cta-title">Cek risiko lokasi</h2>
@@ -1144,6 +1164,7 @@
       </div>
 
       <div id="detail-view" class="view" hidden></div>
+      <div id="chat-view" class="view" hidden></div>
     </aside>
 
     <script type="module" src="/src/main.js"></script>
