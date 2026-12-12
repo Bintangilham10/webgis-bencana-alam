@@ -1,0 +1,21 @@
+{
+  "guid": "CBMie0FVX3lxTE9fRkpSWmJTdFFYRERTWVgzdW1wZDI4Skg0MEVyaVpXazdYQVA0NXNkd3NwLXlOdlRieVBDMnkxdFFuT25GcDVzZWVxVTFnRUU4b0NWc1lwM0o5SlVNbi1JMjNvcTN6bmxOSjRDalZ2ZlB3Sms1YzlHclY4SQ",
+  "title": "SDN 188 dan SDN 147 Pekanbaru Terendam Banjir - Radargep.com",
+  "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9fRkpSWmJTdFFYRERTWVgzdW1wZDI4Skg0MEVyaVpXazdYQVA0NXNkd3NwLXlOdlRieVBDMnkxdFFuT25GcDVzZWVxVTFnRUU4b0NWc1lwM0o5SlVNbi1JMjNvcTN6bmxOSjRDalZ2ZlB3Sms1YzlHclY4SQ?oc=5",
+  "source": "Radargep.com",
+  "source_url": "https://radargep.com",
+  "published_at": "2026-12-12T02:29:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-12T04:15:43.586Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "14.71",
+      "nama": "Kota Pekanbaru",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

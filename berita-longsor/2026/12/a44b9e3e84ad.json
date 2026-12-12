@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiqgFBVV95cUxNZldzMlZzVmY5dWp5LW11TnU5WUlGajUtcldZQjVGLXZnSFpLaTRyb2p5VmEwSHgxamZkWjZ6RjgySENWR0xlQjZhQnRqdENGR3hnaHdER0poZ1EybWRlRnMwX3I1RFltUVlDTE1qay1aemt0di1rcXJCekhKOVdENzVwbExhZnBvQWJvdkFyMUVsQ0RnNGs2VHdpMndET1cwRC0td1l4a2JWdw",
+  "title": "Cuaca Ekstrem Landa Kabupaten Bogor, Banjir dan Longsor Terjadi di Sejumlah Wilayah - Pakuan Raya",
+  "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZldzMlZzVmY5dWp5LW11TnU5WUlGajUtcldZQjVGLXZnSFpLaTRyb2p5VmEwSHgxamZkWjZ6RjgySENWR0xlQjZhQnRqdENGR3hnaHdER0poZ1EybWRlRnMwX3I1RFltUVlDTE1qay1aemt0di1rcXJCekhKOVdENzVwbExhZnBvQWJvdkFyMUVsQ0RnNGs2VHdpMndET1cwRC0td1l4a2JWdw?oc=5",
+  "source": "Pakuan Raya",
+  "source_url": "https://pakuanraya.com",
+  "published_at": "2026-12-12T03:53:46.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-12T04:15:43.586Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

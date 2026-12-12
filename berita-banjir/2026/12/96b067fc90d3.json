@@ -1,0 +1,23 @@
+{
+  "guid": "CBMilgFBVV95cUxQV0RtbDBFVkVIaHVzMDBiX0xzLUNZai1yRk9DNXpkeXp1eFhqWGNLbmlVMHljUTZkNWplV1NoNFhhSTFkd25Fb3BIdUxQRl8wNENnbWNpbjFjVXZfZDBGTFdHZ3ZNLTFMSk5wbWEtR0RaUUxDMlJ6NEp4S3FQR0JmeFlTeWdSVzBvYVQ5Vmd0dVFlclNyamc",
+  "title": "Pertamina Peduli Bantu Korban Banjir dan Longsor Aceh Singkil - Waspada.id",
+  "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQV0RtbDBFVkVIaHVzMDBiX0xzLUNZai1yRk9DNXpkeXp1eFhqWGNLbmlVMHljUTZkNWplV1NoNFhhSTFkd25Fb3BIdUxQRl8wNENnbWNpbjFjVXZfZDBGTFdHZ3ZNLTFMSk5wbWEtR0RaUUxDMlJ6NEp4S3FQR0JmeFlTeWdSVzBvYVQ5Vmd0dVFlclNyamc?oc=5",
+  "source": "Waspada.id",
+  "source_url": "https://www.waspada.id",
+  "published_at": "2026-12-12T02:52:13.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-12T04:15:43.586Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.10",
+      "nama": "Kabupaten Aceh Singkil",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
