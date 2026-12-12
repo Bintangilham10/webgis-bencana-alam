@@ -1,8 +1,8 @@
 import express, { Router } from 'express';
 import { createTools } from '../asisten/alat.js';
-import { createGeminiModel, ModelError } from '../asisten/gemini.js';
 import { answer } from '../asisten/jawab.js';
 import * as assistantLog from '../asisten/log.js';
+import { createModel, ModelError } from '../asisten/model.js';
 import { promptVersion } from '../asisten/prompt.js';
 import { config } from '../config.js';
 import { rateLimit } from '../lib/rate-limit.js';
@@ -17,8 +17,8 @@ import { rateLimit } from '../lib/rate-limit.js';
 //   galat    { pesan }
 // Server tidak menyimpan percakapan: browser mengirim ulang beberapa pesan
 // terakhir tiap bertanya. Hanya untuk aplikasi web SIGAP (tidak dibuka di
-// /api/v1). Tanpa GEMINI_API_KEY, GET menjawab { aktif: false } dan aplikasi web
-// menyembunyikan asistennya.
+// /api/v1). Tanpa penyedia model (readAssistant di config.js), GET menjawab
+// { aktif: false } dan aplikasi web menyembunyikan asistennya.
 export const MAX_QUESTION_CHARS = 500;
 const MAX_REPLY_CHARS = 2_000;
 const MAX_MESSAGES = 12;
@@ -29,7 +29,11 @@ const MODEL_ERRORS = {
   batas: 'Layanan AI sedang mencapai batas pemakaiannya. Coba lagi beberapa menit lagi, atau pakai pencarian dan cek risiko di peta.',
   kunci: 'Asisten sedang tidak dapat dipakai (kunci layanan AI ditolak).',
   sibuk: 'Layanan AI sedang tidak menjawab. Coba lagi sebentar lagi.',
-  permintaan: 'Layanan AI menolak pertanyaan itu. Coba tulis dengan kalimat lain.',
+  // Penolakan 4xx dari penyedia berasal dari pengaturan atau alamat server (model,
+  // wilayah, bentuk permintaan), bukan dari kalimat pengguna: Gemini menjawab
+  // pertanyaan yang ditolak karena isinya dengan 200 dan alasan blokir (lihat
+  // readResponse di gemini.js).
+  permintaan: 'Asisten sedang tidak dapat dipakai (layanan AI menolak permintaan dari server ini). Pakai pencarian dan cek risiko di peta.',
 };
 
 // { pesan: [{ peran: 'pengguna' | 'asisten', isi }] } → riwayat untuk model.
@@ -67,7 +71,7 @@ export function createAsistenRouter({
   const logFailedAttempt = ({ attempt, ms, status, kind }) => {
     if (kind) console.warn(`Asisten: percobaan ${attempt} ke model gagal (${status ?? 'tanpa jawaban'}, ${kind}) setelah ${ms} ms`);
   };
-  const engine = settings ? (model ?? createGeminiModel({ ...settings, onAttempt: logFailedAttempt })) : null;
+  const engine = settings ? (model ?? createModel(settings, { onAttempt: logFailedAttempt })) : null;
   const toolset = settings ? (tools ?? createTools({ loadRisk })) : null;
   const version = toolset ? promptVersion(toolset.declarations) : null;
   let running = 0;
@@ -75,7 +79,7 @@ export function createAsistenRouter({
   router.get('/asisten', (req, res) => {
     res.set('Cache-Control', 'no-store').json(
       settings
-        ? { aktif: true, penyedia: 'Google Gemini', model: engine.model, maks_karakter: MAX_QUESTION_CHARS }
+        ? { aktif: true, penyedia: settings.label, model: engine.model, maks_karakter: MAX_QUESTION_CHARS }
         : { aktif: false },
     );
   });

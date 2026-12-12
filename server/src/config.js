@@ -30,18 +30,74 @@ function readVapid(env) {
   return problem ? null : vapid;
 }
 
-// Asisten tanya-jawab (routes/asisten.js) memakai model Gemini lewat kunci API dari
-// Google AI Studio. Tanpa GEMINI_API_KEY asisten tidak aktif dan sisanya berjalan
-// seperti biasa. Model bawaannya gemini-3.5-flash-lite: pada kuota gratis (12 Des
-// 2026) ia menjawab satu permintaan dalam ±1 detik, sedangkan gemini-3.8-flash
-// butuh 9–14 detik, dan satu pertanyaan memakai 1 sampai 4 permintaan.
-// ASISTEN_PIKIR = tingkat berpikir model ("bawaan" = tidak dikirim, untuk model
-// yang tidak mengenal pengaturan ini).
+// Asisten tanya-jawab (routes/asisten.js) butuh satu penyedia model:
+// - Gemini lewat kunci API dari Google AI Studio (GEMINI_API_KEY). Model bawaannya
+//   gemini-3.5-flash-lite: pada kuota gratis (12 Des 2026) ia menjawab satu
+//   permintaan dalam ±1 detik, sedangkan gemini-3.8-flash butuh 9–14 detik, dan satu
+//   pertanyaan memakai 1 sampai 4 permintaan. ASISTEN_PIKIR = tingkat berpikir model
+//   ("bawaan" = tidak dikirim, untuk model yang tidak mengenal pengaturan ini).
+// - Layanan lain yang memakai format chat completions OpenAI: ASISTEN_API_URL
+//   (mis. https://api.sea-lion.ai/v1), ASISTEN_API_KEY, ASISTEN_MODEL, dan
+//   ASISTEN_API_NAMA (nama penyedia yang ditampilkan ke pengguna). Bila
+//   ASISTEN_API_URL diisi, layanan ini yang dipakai. Jalan ini ada karena Gemini
+//   menolak alamat sebagian server (lihat deploy/README.md). Di sini ASISTEN_PIKIR
+//   dikirim sebagai reasoning_effort, hanya bila diisi ("none" atau "mati"
+//   mematikan catatan berpikir model penalaran, yang mempercepat jawabannya).
+// Tanpa keduanya asisten tidak aktif dan sisanya berjalan seperti biasa.
 const THINKING_LEVELS = new Set(['MINIMAL', 'LOW', 'MEDIUM', 'HIGH', 'XHIGH']);
+const REASONING_EFFORTS = new Set(['none', 'minimal', 'low', 'medium', 'high', 'xhigh']);
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+// Penyedia berformat OpenAI, atau { problem } bila pengaturannya tidak bisa dipakai.
+function readCompatibleProvider(env) {
+  let url;
+  try {
+    url = new URL(env.ASISTEN_API_URL.trim());
+  } catch {
+    return { problem: 'ASISTEN_API_URL bukan alamat yang sah' };
+  }
+  // Kunci ikut di kepala permintaan, jadi hanya lewat HTTPS (kecuali server model
+  // di mesin yang sama).
+  const local = url.protocol === 'http:' && LOCAL_HOSTS.has(url.hostname);
+  if (url.protocol !== 'https:' && !local) return { problem: 'ASISTEN_API_URL harus memakai https' };
+  const apiKey = env.ASISTEN_API_KEY?.trim();
+  if (!apiKey) return { problem: 'ASISTEN_API_KEY belum diisi' };
+  const model = env.ASISTEN_MODEL?.trim();
+  if (!model) return { problem: 'ASISTEN_MODEL belum diisi (penyedia ini tidak punya model bawaan)' };
+  let reasoningEffort = env.ASISTEN_PIKIR?.trim().toLowerCase() || null;
+  if (reasoningEffort === 'bawaan') reasoningEffort = null;
+  else if (reasoningEffort === 'mati') reasoningEffort = 'none';
+  else if (reasoningEffort && !REASONING_EFFORTS.has(reasoningEffort)) {
+    console.warn(`ASISTEN_PIKIR "${env.ASISTEN_PIKIR}" tidak dikenal; tidak dikirim ke penyedia.`);
+    reasoningEffort = null;
+  }
+  return {
+    provider: 'openai-kompatibel',
+    label: env.ASISTEN_API_NAMA?.trim() || url.hostname,
+    apiKey,
+    baseUrl: `${url.origin}${url.pathname}`.replace(/\/+$/, ''),
+    model,
+    reasoningEffort,
+  };
+}
+
 export function readAssistant(env) {
+  const dailyLimit = Number.parseInt(env.ASISTEN_BATAS_HARIAN ?? '', 10);
+  // Jumlah pertanyaan per hari (UTC) untuk semua pengguna, supaya kuota gratis
+  // penyedia tidak habis oleh satu orang atau satu skrip.
+  const limits = { dailyLimit: Number.isSafeInteger(dailyLimit) && dailyLimit >= 0 ? dailyLimit : 200 };
+
+  if (env.ASISTEN_API_URL?.trim()) {
+    const { problem, ...provider } = readCompatibleProvider(env);
+    if (problem) {
+      console.warn(`Asisten dimatikan: ${problem}.`);
+      return null;
+    }
+    return { ...provider, ...limits };
+  }
+
   const apiKey = env.GEMINI_API_KEY?.trim();
   if (!apiKey) return null;
-  const dailyLimit = Number.parseInt(env.ASISTEN_BATAS_HARIAN ?? '', 10);
   // Nilai kosong (compose meneruskan variabel yang tidak diisi sebagai "") = bawaan.
   let thinkingLevel = (env.ASISTEN_PIKIR?.trim() || 'LOW').toUpperCase();
   if (thinkingLevel === 'BAWAAN') thinkingLevel = null;
@@ -50,12 +106,12 @@ export function readAssistant(env) {
     thinkingLevel = 'LOW';
   }
   return {
+    provider: 'gemini',
+    label: 'Google Gemini',
     apiKey,
     model: env.ASISTEN_MODEL?.trim() || 'gemini-3.5-flash-lite',
     thinkingLevel,
-    // Jumlah pertanyaan per hari (UTC) untuk semua pengguna, supaya kuota gratis
-    // Gemini tidak habis oleh satu orang atau satu skrip.
-    dailyLimit: Number.isSafeInteger(dailyLimit) && dailyLimit >= 0 ? dailyLimit : 200,
+    ...limits,
   };
 }
 

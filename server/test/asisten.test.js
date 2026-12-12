@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import express from 'express';
 import { ago, DECLARATIONS, localStamp, ToolInputError } from '../src/asisten/alat.js';
-import { buildRequest, createGeminiModel, ModelError, readResponse, toContents } from '../src/asisten/gemini.js';
+import { buildRequest, createGeminiModel, readResponse, toContents } from '../src/asisten/gemini.js';
 import { answer, FALLBACK } from '../src/asisten/jawab.js';
+import { buildChatRequest, createOpenAiCompatibleModel, readChatResponse, toMessages } from '../src/asisten/kompatibel-openai.js';
+import { createModel, ModelError } from '../src/asisten/model.js';
 import { promptVersion, SYSTEM_PROMPT, timeContext } from '../src/asisten/prompt.js';
 import { parseEnvFile, readAssistant } from '../src/config.js';
 import { createAsistenRouter, validateConversation } from '../src/routes/asisten.js';
@@ -187,6 +189,186 @@ describe('asisten: penghubung Gemini (generateContent)', () => {
     const pending = session.send(undefined, { signal: controller.signal });
     controller.abort();
     await assert.rejects(pending, (err) => !(err instanceof ModelError) && err.name === 'AbortError');
+  });
+});
+
+describe('asisten: penghubung berformat chat completions OpenAI', () => {
+  const tools = [{ name: 'gempa_terbaru', description: 'Gempa terbaru', parameters: { type: 'object', properties: {} }, lain: 'tidak dikirim' }];
+  const chatUsage = { prompt_tokens: 900, completion_tokens: 35, completion_tokens_details: { reasoning_tokens: 15 } };
+  // Panggilan pertama membawa isian titipan penyedia, yang kedua tanpa id dan
+  // dengan argumen berupa objek (bukan teks JSON).
+  const CHAT_CALLS = {
+    choices: [
+      {
+        finish_reason: 'tool_calls',
+        message: {
+          role: 'assistant',
+          content: null,
+          reasoning: 'catatan berpikir penyedia',
+          tool_calls: [
+            { id: 'call_1', type: 'function', function: { name: 'gempa_terbaru', arguments: '{"hari": 7}' }, extra_content: { google: { thought_signature: 'SIG-A' } } },
+            { function: { name: 'status_gunung_api', arguments: { level_min: 3 } } },
+          ],
+        },
+      },
+    ],
+    usage: chatUsage,
+  };
+  const CHAT_TEXT = { choices: [{ finish_reason: 'stop', message: { role: 'assistant', content: 'Gempa terakhir M 5,2 menurut BMKG.' } }], usage: { prompt_tokens: 1200, completion_tokens: 30 } };
+  const start = (replies, options = {}) => {
+    const fake = fakeFetch(replies);
+    const attempts = [];
+    const model = createOpenAiCompatibleModel({
+      apiKey: 'kunci-uji',
+      baseUrl: 'https://api.contoh.test/v1/',
+      model: 'model-terbuka',
+      label: 'Penyedia Uji',
+      fetch: fake.fetch,
+      retryDelayMs: 1,
+      onAttempt: ({ ms, ...rest }) => attempts.push(rest),
+      ...options,
+    });
+    return { ...fake, attempts, session: model.start({ system: 'petunjuk', tools, history: [{ role: 'user', text: 'gempa terakhir?' }] }) };
+  };
+
+  test('riwayat: petunjuk di depan, dimulai dari pengguna, giliran berselang', () => {
+    assert.deepEqual(
+      toMessages('petunjuk', [
+        { role: 'assistant', text: 'sapaan lama' },
+        { role: 'user', text: 'satu' },
+        { role: 'user', text: 'dua' },
+        { role: 'assistant', text: 'jawab' },
+        { role: 'user', text: 'tiga' },
+      ]),
+      [
+        { role: 'system', content: 'petunjuk' },
+        { role: 'user', content: 'satu\n\ndua' },
+        { role: 'assistant', content: 'jawab' },
+        { role: 'user', content: 'tiga' },
+      ],
+    );
+  });
+
+  test('permintaan: model, alat, batas token, dan alat dimatikan di putaran terakhir', () => {
+    const messages = [{ role: 'user', content: 'hai' }];
+    assert.deepEqual(buildChatRequest({ model: 'm', messages, tools, maxOutputTokens: 2048, temperature: 0.2 }), {
+      model: 'm',
+      messages,
+      max_tokens: 2048,
+      temperature: 0.2,
+      tools: [{ type: 'function', function: { name: 'gempa_terbaru', description: 'Gempa terbaru', parameters: { type: 'object', properties: {} } } }],
+      tool_choice: 'auto',
+    });
+    assert.equal(buildChatRequest({ model: 'm', messages, tools, final: true, maxOutputTokens: 1 }).tool_choice, 'none');
+    assert.deepEqual(buildChatRequest({ model: 'm', messages, tools: [], maxOutputTokens: 1, temperature: null }), { model: 'm', messages, max_tokens: 1 });
+    // Tingkat berpikir model penalaran hanya dikirim bila diatur.
+    assert.deepEqual(buildChatRequest({ model: 'm', messages, tools: [], maxOutputTokens: 1, reasoningEffort: 'none' }), { model: 'm', messages, max_tokens: 1, reasoning_effort: 'none' });
+  });
+
+  test('jawaban dibaca: panggilan alat, teks, pemakaian token, dan alasan berhenti', () => {
+    const calls = readChatResponse(CHAT_CALLS);
+    assert.equal(calls.stop, 'alat');
+    assert.deepEqual(calls.calls, [
+      { id: 'call_1', name: 'gempa_terbaru', args: { hari: 7 } },
+      { id: 'panggilan_2', name: 'status_gunung_api', args: { level_min: 3 } },
+    ]);
+    // completion_tokens termasuk token berpikir; keduanya dipisah.
+    assert.deepEqual(calls.usage, { input: 900, output: 20, thinking: 15 });
+    // Yang dikirim balik: panggilan utuh dengan isian titipannya, id dan argumen
+    // dibetulkan, tanpa isian lain di pesan (mis. catatan berpikir).
+    assert.deepEqual(calls.content, {
+      role: 'assistant',
+      content: null,
+      tool_calls: [
+        CHAT_CALLS.choices[0].message.tool_calls[0],
+        { id: 'panggilan_2', type: 'function', function: { name: 'status_gunung_api', arguments: '{"level_min":3}' } },
+      ],
+    });
+
+    const reply = (message, finish_reason = 'stop') => readChatResponse({ choices: [{ finish_reason, message }] });
+    // Argumen yang bukan JSON: alat tetap dipanggil dengan isian kosong (alatnya
+    // sendiri yang menolak), dan teks rusaknya tidak dikirim balik.
+    const broken = reply({ tool_calls: [{ id: 'c', function: { name: 'cari_lokasi', arguments: '{"nama": "Lemb' } }, { id: 'd', function: {} }] }, 'tool_calls');
+    assert.deepEqual(broken.calls, [{ id: 'c', name: 'cari_lokasi', args: {} }]);
+    assert.equal(broken.content.tool_calls[0].function.arguments, '{}');
+    assert.equal(reply({ tool_calls: [{ id: 'c', function: { name: 'panduan', arguments: '' } }] }).calls[0].args.constructor, Object);
+
+    // Catatan berpikir di dalam <think> dan bagian yang bukan teks tidak ikut ke jawaban.
+    assert.equal(reply({ content: '<think>\nmenimbang data\n</think>\n\nJawaban akhir.' }).text, 'Jawaban akhir.');
+    assert.equal(reply({ content: [{ type: 'thinking', thinking: [] }, { type: 'text', text: 'Jawaban ' }, { type: 'text', text: 'akhir.' }] }).text, 'Jawaban akhir.');
+    assert.deepEqual(reply({ content: 'Halo.' }).usage, { input: 0, output: 0, thinking: 0 });
+
+    assert.deepEqual([reply({ content: 'Halo.' }).stop, reply({ content: 'terpot' }, 'length').stop, reply({ content: '' }, 'content_filter').stop], ['selesai', 'terpotong', 'diblokir']);
+    assert.equal(reply({ content: 'x' }, 'model_length').stop, 'terpotong');
+    assert.equal(reply({ content: 'x' }, 'error').stop, 'galat');
+    assert.equal(readChatResponse({ choices: [{ finish_reason: 'content_filter' }] }).stop, 'diblokir');
+    assert.deepEqual([readChatResponse({}).stop, readChatResponse({}).content], ['galat', null]);
+  });
+
+  test('hasil alat dikirim balik sebagai pesan tool, sesudah pesan model dengan panggilannya', async () => {
+    const { requests, session } = start([jsonResponse(CHAT_CALLS), jsonResponse(CHAT_TEXT)]);
+    const first = await session.send();
+    assert.equal(first.stop, 'alat');
+    const second = await session.send(
+      [
+        { id: 'call_1', name: 'gempa_terbaru', response: { gempa: [] } },
+        { id: 'panggilan_2', name: 'status_gunung_api', response: { gunung_api: [] } },
+      ],
+      { final: true },
+    );
+    assert.deepEqual([second.stop, second.text], ['selesai', 'Gempa terakhir M 5,2 menurut BMKG.']);
+
+    // Garis miring di akhir alamat dasar tidak digandakan; kunci dikirim sebagai Bearer.
+    assert.equal(requests[0].url, 'https://api.contoh.test/v1/chat/completions');
+    assert.equal(requests[0].headers.Authorization, 'Bearer kunci-uji');
+    assert.deepEqual([requests[0].body.model, requests[0].body.tool_choice, requests[0].body.temperature], ['model-terbuka', 'auto', 0.2]);
+    assert.equal('reasoning_effort' in requests[0].body, false);
+    assert.deepEqual(requests[0].body.messages, [
+      { role: 'system', content: 'petunjuk' },
+      { role: 'user', content: 'gempa terakhir?' },
+    ]);
+    assert.equal(requests[1].body.tool_choice, 'none');
+    assert.deepEqual(requests[1].body.messages.slice(2), [
+      first.content,
+      { role: 'tool', tool_call_id: 'call_1', content: '{"gempa":[]}' },
+      { role: 'tool', tool_call_id: 'panggilan_2', content: '{"gunung_api":[]}' },
+    ]);
+  });
+
+  test('galat penyedia: jenisnya dikenali dari status, pesannya dari beberapa bentuk galat', async () => {
+    const failure = async (replies) => {
+      const run = start(replies);
+      const err = await run.session.send().then(() => null, (e) => e);
+      assert.ok(err instanceof ModelError, String(err));
+      return { kind: err.kind, message: err.message, requests: run.requests.length, attempts: run.attempts };
+    };
+
+    const quota = await failure([jsonResponse({ error: { message: 'Rate limit reached', type: 'rate_limit' } }, 429)]);
+    assert.deepEqual([quota.kind, quota.requests, quota.message], ['batas', 1, 'Penyedia Uji menolak permintaan (429): Rate limit reached']);
+    // 402 = saldo atau jatah gratis habis.
+    assert.equal((await failure([jsonResponse({ message: 'Payment required' }, 402)])).kind, 'batas');
+    const key = await failure([jsonResponse({ detail: 'Invalid API Key' }, 401)]);
+    assert.deepEqual([key.kind, key.message], ['kunci', 'Penyedia Uji menolak permintaan (401): Invalid API Key']);
+    const bad = await failure([jsonResponse({ detail: [{ loc: ['body', 'model'], msg: 'Field required' }] }, 422)]);
+    assert.equal(bad.kind, 'permintaan');
+    assert.match(bad.message, /\(422\): \[\{"loc":\["body","model"\],"msg":"Field required"\}\]$/);
+    assert.match((await failure([new Response('<html>Bad gateway</html>', { status: 400 })])).message, /\(400\): HTTP 400$/);
+
+    // Galat sementara diulang sekali, lalu menyerah.
+    const down = await failure([jsonResponse({ error: 'overloaded' }, 503), new TypeError('fetch failed')]);
+    assert.deepEqual([down.kind, down.requests, down.message], ['sibuk', 2, 'Penyedia Uji tidak menjawab: fetch failed']);
+    assert.deepEqual(down.attempts, [{ attempt: 1, status: 503, kind: 'sibuk' }, { attempt: 2, status: null, kind: 'sibuk' }]);
+    const recovered = start([jsonResponse({ error: 'overloaded' }, 500), jsonResponse(CHAT_TEXT)]);
+    assert.equal((await recovered.session.send()).stop, 'selesai');
+    assert.equal(recovered.requests.length, 2);
+  });
+
+  test('penghubung dipilih menurut pengaturan', () => {
+    assert.equal(createModel({ provider: 'gemini', apiKey: 'k', model: 'gemini-uji' }).provider, 'gemini');
+    // Pengaturan lama tanpa nama penyedia tetap berarti Gemini.
+    assert.equal(createModel({ apiKey: 'k' }).model, 'gemini-3.5-flash-lite');
+    const other = createModel({ provider: 'openai-kompatibel', apiKey: 'k', baseUrl: 'https://api.contoh.test/v1', model: 'model-terbuka', label: 'Penyedia Uji' });
+    assert.deepEqual([other.provider, other.model], ['openai-kompatibel', 'model-terbuka']);
   });
 });
 
@@ -420,17 +602,54 @@ describe('asisten: pengaturan dan isi permintaan', () => {
     t.mock.method(console, 'warn', () => {});
     assert.equal(readAssistant({}), null);
     assert.equal(readAssistant({ GEMINI_API_KEY: '  ' }), null);
-    assert.deepEqual(readAssistant({ GEMINI_API_KEY: ' abc ' }), { apiKey: 'abc', model: 'gemini-3.5-flash-lite', thinkingLevel: 'LOW', dailyLimit: 200 });
+    const gemini = { provider: 'gemini', label: 'Google Gemini', apiKey: 'abc', model: 'gemini-3.5-flash-lite', thinkingLevel: 'LOW', dailyLimit: 200 };
+    assert.deepEqual(readAssistant({ GEMINI_API_KEY: ' abc ' }), gemini);
     assert.deepEqual(
       readAssistant({ GEMINI_API_KEY: 'abc', ASISTEN_MODEL: 'gemini-3.8-flash', ASISTEN_PIKIR: 'minimal', ASISTEN_BATAS_HARIAN: '0' }),
-      { apiKey: 'abc', model: 'gemini-3.8-flash', thinkingLevel: 'MINIMAL', dailyLimit: 0 },
+      { ...gemini, model: 'gemini-3.8-flash', thinkingLevel: 'MINIMAL', dailyLimit: 0 },
     );
     assert.equal(readAssistant({ GEMINI_API_KEY: 'abc', ASISTEN_PIKIR: 'bawaan' }).thinkingLevel, null);
     // Docker Compose meneruskan variabel yang tidak diisi sebagai teks kosong.
-    assert.deepEqual(readAssistant({ GEMINI_API_KEY: 'abc', ASISTEN_MODEL: '', ASISTEN_PIKIR: '', ASISTEN_BATAS_HARIAN: '' }), { apiKey: 'abc', model: 'gemini-3.5-flash-lite', thinkingLevel: 'LOW', dailyLimit: 200 });
+    const empty = { ASISTEN_MODEL: '', ASISTEN_PIKIR: '', ASISTEN_BATAS_HARIAN: '', ASISTEN_API_URL: '', ASISTEN_API_KEY: '', ASISTEN_API_NAMA: '' };
+    assert.deepEqual(readAssistant({ GEMINI_API_KEY: 'abc', ...empty }), gemini);
+    assert.equal(readAssistant({ GEMINI_API_KEY: '', ...empty }), null);
     assert.equal(console.warn.mock.callCount(), 0);
     assert.equal(readAssistant({ GEMINI_API_KEY: 'abc', ASISTEN_PIKIR: 'cepat', ASISTEN_BATAS_HARIAN: '-3' }).thinkingLevel, 'LOW');
     assert.equal(console.warn.mock.callCount(), 1);
+  });
+
+  test('penyedia berformat OpenAI dipakai bila alamatnya diisi, dan harus lengkap', (t) => {
+    t.mock.method(console, 'warn', () => {});
+    const env = { ASISTEN_API_URL: ' https://api.sea-lion.ai/v1/ ', ASISTEN_API_KEY: ' sk-uji ', ASISTEN_MODEL: 'aisingapore/model-uji', ASISTEN_API_NAMA: 'SEA-LION (AI Singapore)' };
+    const expected = { provider: 'openai-kompatibel', label: 'SEA-LION (AI Singapore)', apiKey: 'sk-uji', baseUrl: 'https://api.sea-lion.ai/v1', model: 'aisingapore/model-uji', reasoningEffort: null, dailyLimit: 200 };
+    assert.deepEqual(readAssistant(env), expected);
+    // Didahulukan dari Gemini; tanpa nama, nama host yang ditampilkan.
+    assert.deepEqual(readAssistant({ ...env, GEMINI_API_KEY: 'abc', ASISTEN_BATAS_HARIAN: '40', ASISTEN_API_NAMA: '' }), { ...expected, label: 'api.sea-lion.ai', dailyLimit: 40 });
+    // Server model di mesin yang sama boleh tanpa HTTPS.
+    assert.equal(readAssistant({ ...env, ASISTEN_API_URL: 'http://localhost:11434/v1' }).baseUrl, 'http://localhost:11434/v1');
+    // Tingkat berpikir dikirim sebagai reasoning_effort hanya bila diisi; "mati" = none.
+    const effortOf = (value) => readAssistant({ ...env, ASISTEN_PIKIR: value }).reasoningEffort;
+    assert.deepEqual(['none', ' Mati ', 'LOW', 'bawaan', ''].map(effortOf), ['none', 'none', 'low', null, null]);
+    assert.equal(console.warn.mock.callCount(), 0);
+    assert.equal(effortOf('cepat'), null);
+    assert.match(console.warn.mock.calls.at(-1).arguments[0], /ASISTEN_PIKIR "cepat" tidak dikenal/);
+    console.warn.mock.resetCalls();
+
+    // Pengaturan yang tidak lengkap mematikan asisten (dengan peringatan), tidak
+    // diam-diam beralih ke Gemini.
+    const broken = [
+      [{ ASISTEN_API_KEY: '' }, /ASISTEN_API_KEY belum diisi/],
+      [{ ASISTEN_MODEL: ' ' }, /ASISTEN_MODEL belum diisi/],
+      [{ ASISTEN_API_URL: 'api.sea-lion.ai/v1' }, /bukan alamat yang sah/],
+      [{ ASISTEN_API_URL: 'http://api.sea-lion.ai/v1' }, /harus memakai https/],
+    ];
+    for (const [change, warning] of broken) {
+      assert.equal(readAssistant({ ...env, GEMINI_API_KEY: 'abc', ...change }), null, JSON.stringify(change));
+      assert.match(console.warn.mock.calls.at(-1).arguments[0], warning);
+    }
+    assert.equal(console.warn.mock.callCount(), broken.length);
+    // Peringatan tidak memuat kuncinya.
+    assert.doesNotMatch(console.warn.mock.calls.map((call) => call.arguments[0]).join('\n'), /sk-uji|abc/);
   });
 
   test('percakapan: hanya pesan terakhir yang dipakai, pertanyaan dibatasi panjangnya', () => {
@@ -459,7 +678,7 @@ describe('asisten: pengaturan dan isi permintaan', () => {
 });
 
 describe('asisten: endpoint /api/asisten', () => {
-  const settings = { apiKey: 'kunci', model: 'model-uji', thinkingLevel: 'LOW', dailyLimit: 5 };
+  const settings = { provider: 'gemini', label: 'Penyedia Uji', apiKey: 'kunci', model: 'model-uji', thinkingLevel: 'LOW', dailyLimit: 5 };
   const ask = (text) => ({ pesan: [{ peran: 'pengguna', isi: text }] });
 
   // Menjalankan router di server sementara; store palsu mencatat barisnya.
@@ -498,7 +717,8 @@ describe('asisten: endpoint /api/asisten', () => {
       gempa_terbaru: async () => ({ data: { gempa: [] }, refs: [{ jenis: 'gempa', id: 'bmkg:1', judul: 'M 5,2 · Uji' }], source: { name: 'BMKG', at: null } }),
     });
     await withServer({ settings, model, tools }, async ({ url, post, rows }) => {
-      assert.deepEqual(await (await fetch(url)).json(), { aktif: true, penyedia: 'Google Gemini', model: 'model-uji', maks_karakter: 500 });
+      // Nama penyedia dari pengaturan: browser menuliskannya di catatan privasi.
+      assert.deepEqual(await (await fetch(url)).json(), { aktif: true, penyedia: 'Penyedia Uji', model: 'model-uji', maks_karakter: 500 });
 
       const res = await post(ask('gempa terakhir di mana? rumah saya di Jalan Uji 5'));
       assert.equal(res.status, 200);
@@ -561,6 +781,14 @@ describe('asisten: endpoint /api/asisten', () => {
       assert.match(events[0][1].pesan, /mencapai batas pemakaiannya/);
       assert.doesNotMatch(events[0][1].pesan, /12345/);
       assert.equal(rows[0].status, 'galat_batas');
+    });
+    // Penolakan 4xx bukan soal kalimat pengguna, jadi pengguna tidak disuruh menulis ulang.
+    const rejected = new ModelError('Gemini menolak permintaan (400): User location is not supported for the API use.', { kind: 'permintaan', status: 400 });
+    await withServer({ settings, model: scriptedModel([rejected]), tools: fakeTools({}) }, async ({ post, rows }) => {
+      const events = await readEvents(await post(ask('halo')));
+      assert.match(events[0][1].pesan, /sedang tidak dapat dipakai/);
+      assert.doesNotMatch(events[0][1].pesan, /kalimat lain|location/i);
+      assert.equal(rows[0].status, 'galat_permintaan');
     });
     await withServer({ settings, model: scriptedModel([new Error('bug tak terduga')]), tools: fakeTools({}) }, async ({ post, rows }) => {
       const events = await readEvents(await post(ask('halo')));

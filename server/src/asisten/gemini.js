@@ -9,29 +9,23 @@
 // panggilannya. Tanpa itu API menjawab 400.
 //
 // Modul lain hanya memakai bentuk { start({ system, tools, history }) → { send } },
-// jadi penyedia model lain bisa ditambahkan tanpa mengubah perulangan alatnya.
-const BASE_URL = 'https://generativelanguage.googleapis.com/v1beta';
-const RETRY_DELAY_MS = 700;
+// jadi penyedia model lain bisa ditambahkan tanpa mengubah perulangan alatnya
+// (lihat kompatibel-openai.js dan model.js).
+//
+// Google memeriksa alamat jaringan pengirim: dari sebagian alamat pusat data ia
+// menjawab 400 "User location is not supported for the API use", walau negaranya
+// ada di daftar wilayah yang dilayani. Server produksi SIGAP (Azure Malaysia West)
+// termasuk yang ditolak (12 Des 2026); lihat deploy/README.md.
+import { createCaller, kindOfStatus } from './panggil.js';
 
-// kind: 'batas' (kuota/laju penyedia), 'kunci' (kunci API ditolak), 'sibuk'
-// (penyedia galat atau tidak menjawab), 'permintaan' (permintaan ditolak).
-export class ModelError extends Error {
-  constructor(message, { kind, status = null } = {}) {
-    super(message);
-    this.name = 'ModelError';
-    this.kind = kind;
-    this.status = status;
-  }
-}
+const BASE_URL = 'https://generativelanguage.googleapis.com/v1beta';
 
 // Kunci yang salah atau kedaluwarsa dijawab Gemini dengan 400 dan reason
 // API_KEY_INVALID (dicek 12 Des 2026), bukan 401 atau 403.
-const kindOf = (status, error) => {
-  if (status === 429) return 'batas';
-  const invalidKey = Array.isArray(error?.details) && error.details.some((detail) => detail?.reason === 'API_KEY_INVALID');
-  if (status === 401 || status === 403 || invalidKey) return 'kunci';
-  if (status >= 500 || status === 408) return 'sibuk';
-  return 'permintaan';
+const kindOf = (status, payload) => {
+  const details = payload?.error?.details;
+  const invalidKey = Array.isArray(details) && details.some((detail) => detail?.reason === 'API_KEY_INVALID');
+  return invalidKey && status !== 429 ? 'kunci' : kindOfStatus(status);
 };
 
 // Riwayat dari browser hanya teks. Gemini meminta giliran pertama dari pengguna;
@@ -104,67 +98,20 @@ const toFunctionResponse = ({ id, name, response }) => ({
   functionResponse: { name, response, ...(id ? { id } : {}) },
 });
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
 export function createGeminiModel({
   apiKey,
   model = 'gemini-3.5-flash-lite',
   thinkingLevel = 'LOW',
   maxOutputTokens = 2048,
-  timeoutMs = 30_000,
-  retryDelayMs = RETRY_DELAY_MS,
+  timeoutMs,
+  retryDelayMs,
   baseUrl = BASE_URL,
-  fetch: fetchImpl = globalThis.fetch,
-  // onAttempt({ attempt, ms, status, kind }): dipanggil sesudah tiap permintaan HTTP;
-  // kind null = berhasil, selain itu jenis galatnya (lihat ModelError).
+  fetch: fetchImpl,
+  // onAttempt({ attempt, ms, status, kind }): lihat createCaller di panggil.js.
   onAttempt,
 } = {}) {
   const url = `${baseUrl}/models/${encodeURIComponent(model)}:generateContent`;
-
-  async function post(body, signal, attempt) {
-    const started = performance.now();
-    const report = (status, kind) => onAttempt?.({ attempt, ms: Math.round(performance.now() - started), status, kind });
-    const timeout = AbortSignal.timeout(timeoutMs);
-    let res;
-    try {
-      res = await fetchImpl(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-        body: JSON.stringify(body),
-        signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
-      });
-    } catch (err) {
-      // Dibatalkan pemanggil (pengguna menutup percakapan): diteruskan apa adanya.
-      if (signal?.aborted) throw err;
-      report(null, 'sibuk');
-      throw new ModelError(`Gemini tidak menjawab: ${err.cause?.message ?? err.message}`, { kind: 'sibuk' });
-    }
-    const payload = await res.json().catch(() => null);
-    if (!res.ok) {
-      const detail = payload?.error?.message ?? `HTTP ${res.status}`;
-      const kind = kindOf(res.status, payload?.error);
-      report(res.status, kind);
-      throw new ModelError(`Gemini menolak permintaan (${res.status}): ${detail}`, { kind, status: res.status });
-    }
-    if (!payload) {
-      report(res.status, 'sibuk');
-      throw new ModelError('Jawaban Gemini bukan JSON.', { kind: 'sibuk', status: res.status });
-    }
-    report(res.status, null);
-    return payload;
-  }
-
-  // Galat sementara penyedia dicoba sekali lagi; batas kuota (429) tidak, karena
-  // percobaan ulang hanya menghabiskan jatah yang sama.
-  async function call(body, signal) {
-    try {
-      return await post(body, signal, 1);
-    } catch (err) {
-      if (!(err instanceof ModelError) || err.kind !== 'sibuk' || signal?.aborted) throw err;
-      await sleep(retryDelayMs);
-      return post(body, signal, 2);
-    }
-  }
+  const call = createCaller({ name: 'Gemini', kindOf, detailOf: (payload) => payload?.error?.message, timeoutMs, retryDelayMs, fetch: fetchImpl, onAttempt });
 
   return {
     provider: 'gemini',
@@ -175,7 +122,7 @@ export function createGeminiModel({
         // results = hasil alat dari langkah sebelumnya: [{ id, name, response }].
         async send(results, { final = false, signal } = {}) {
           if (results?.length) contents.push({ role: 'user', parts: results.map(toFunctionResponse) });
-          const reply = readResponse(await call(buildRequest({ system, contents, tools, final, maxOutputTokens, thinkingLevel }), signal));
+          const reply = readResponse(await call(url, { 'x-goog-api-key': apiKey }, buildRequest({ system, contents, tools, final, maxOutputTokens, thinkingLevel }), signal));
           if (reply.content) contents.push(reply.content);
           return reply;
         },
