@@ -97,6 +97,7 @@ Pick a point by search, GPS, right-click, or long press. SIGAP runs 12 lookups i
 - Dark and light themes, flat colours, and one blue accent. Bright colours are reserved for hazard data.
 - Cartographic essentials: collapsible legend, scale bar with a 1:n reading, north arrow, and cursor coordinates in WGS84, UTM, and EPSG:3857.
 - Animations switch off when the system asks for reduced motion.
+- **Ask SIGAP (assistant).** A chat panel, opened from a button at the top of the map toolbar or from a field in the Overview tab, answers questions in Indonesian about recent earthquakes, volcano levels, weather warnings, the 3-day outlook, the risk at a place, measured rain, and nearby evacuation sites. The language model (Google Gemini) reads current facts only through eleven read-only tools that call the same functions as the map, and under each answer the app itself lists the data rows those tools returned, with their source and data time. The model can also move the map to the earthquake, volcano, regency, or point in question. Limits live in server code, not only in the instructions to the model: tool rounds per question, a daily question cap, a per-network rate limit. The server stores no question or answer text. The assistant is off unless the server has a `GEMINI_API_KEY`; how well it answers has not been measured yet.
 - **Data for other apps.** A developer API (`/api/v1`) with free API keys and a documentation page lets other teams read the earthquakes, volcano levels, weather warnings, outlook, and notification stream the map itself uses.
 
 </td>
@@ -507,6 +508,8 @@ Every endpoint returns JSON; spatial data is GeoJSON with `[lon, lat]` coordinat
 | `POST /api/push/subscriptions` | Registers or updates a browser's push subscription: the push service address and its keys, the "only around my location" choice, and the area (rounded to 0.1° by the server). Only known push service addresses are accepted. `DELETE` with `endpoint` removes it |
 | `POST /api/push/test` | Sends one test message to the subscription that asks for it |
 | `POST /api/push/ack` | Receipt report from the service worker, used to measure push latency |
+| `GET /api/asisten` | Whether the assistant is enabled on this server, with the model name and the question length limit |
+| `POST /api/asisten` | Asks the assistant: `{"pesan": [{"peran": "pengguna", "isi": "..."}]}` with the last messages of the conversation. The answer is a Server-Sent Events stream in the same response: `status`, `rujukan` (data rows with source and time), `aksi` (move the map), `teks` (the answer), then `selesai` or `galat`. 503 without a key; 429 at the daily cap or the per-network limit |
 | `GET /api/evacuation?lat=-6.22&lon=106.87` | Nearest OpenStreetMap evacuation sites and assembly points (up to 6), hospitals, clinics, police, and fire stations, each with the high hazard classes at its location (`zona_tinggi`) |
 | `GET /api/evacuation-sites` | All OpenStreetMap evacuation sites and assembly points in Indonesia (about 1,600) |
 | `POST /api/route` | Safe route for `{"from": {"lat", "lon"}, "to": {"lat", "lon"}, "mode"}` with mode `jalan_kaki`, `motor`, or `mobil`: candidate routes with metres per hazard class, the fastest and the suggested one, and high zones at the start or destination. At most 30 requests per 10 minutes from one IP address |
