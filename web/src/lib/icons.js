@@ -21,6 +21,8 @@ export const icons = {
   // Rumah dengan panah naik (tempat evakuasi).
   shelter: icon('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M12 17.5v-6"/><path d="m9.5 14 2.5-2.5 2.5 2.5"/>'),
   building: icon('<path d="M5 21V4.5L12 2l7 2.5V21"/><path d="M3 21h18"/><path d="M9 8h.01M15 8h.01M9 12h.01M15 12h.01M9 16h.01M15 16h.01"/>'),
+  // Gelembung percakapan dengan tiga titik (Tanya SIGAP).
+  chat: icon('<path d="M5.5 4.5h13A2.5 2.5 0 0 1 21 7v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h-1A2.5 2.5 0 0 1 3 14V7a2.5 2.5 0 0 1 2.5-2.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>'),
   check: icon('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
   chevronDown: icon('<path d="m6 9 6 6 6-6"/>'),
   external: icon('<path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>'),

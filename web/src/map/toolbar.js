@@ -60,13 +60,19 @@ function retryThumbnail(img) {
 }
 
 // Bilah alat di kanan peta dengan tombol seragam: zoom, seluruh Indonesia,
-// cek risiko (lokasi saya / pilih titik), pantau posisi, filter penanda, dan peta dasar.
+// cek risiko (lokasi saya / pilih titik), pantau posisi, filter penanda, peta
+// dasar, dan Tanya SIGAP (tersembunyi sampai asisten dinyatakan aktif).
 export const MapToolbar = L.Control.extend({
-  options: { position: 'topright', basemaps: [], onHome() {}, onLocate() {}, onPick() {}, onTrack() {} },
+  options: { position: 'topright', basemaps: [], onHome() {}, onLocate() {}, onPick() {}, onTrack() {}, onAsk() {} },
 
   onAdd(map) {
     const el = L.DomUtil.create('div', 'map-toolbar');
+    // Tanya SIGAP di paling atas: di HP bagian bawah bilah alat tertutup lembar bawah
+    // yang diperluas, sedangkan bagian atasnya selalu terlihat.
     el.innerHTML = `
+      <div class="tool-group glass" data-group="ask" hidden>
+        ${toolButton('ask', 'Tanya SIGAP (asisten AI)', icons.chat, 'aria-pressed="false"')}
+      </div>
       <div class="tool-group glass">
         ${toolButton('zoom-in', 'Perbesar', icons.plus)}
         ${toolButton('zoom-out', 'Perkecil', icons.minus)}
@@ -92,6 +98,7 @@ export const MapToolbar = L.Control.extend({
     this._map = map;
     this._pick = el.querySelector('[data-tool="pick"]');
     this._track = el.querySelector('[data-tool="track"]');
+    this._ask = el.querySelector('[data-tool="ask"]');
     this._menus = MENUS.map((name) => ({
       name,
       button: el.querySelector(`[data-tool="${name}"]`),
@@ -112,6 +119,7 @@ export const MapToolbar = L.Control.extend({
       else if (tool === 'locate') this.options.onLocate();
       else if (tool === 'pick') this.options.onPick();
       else if (tool === 'track') this.options.onTrack();
+      else if (tool === 'ask') this.options.onAsk();
       else if (MENUS.includes(tool)) this._toggleMenu(tool);
     });
     this._basemapMenu.addEventListener('change', (event) => this._setBasemap(event.target.value));
@@ -152,6 +160,16 @@ export const MapToolbar = L.Control.extend({
   setTracking(active) {
     this._track?.setAttribute('aria-pressed', String(active));
     this._track?.setAttribute('title', active ? 'Berhenti memantau posisi' : 'Pantau posisi saya');
+  },
+
+  // Tombol Tanya SIGAP baru tampil setelah server menyatakan asistennya aktif.
+  setAskVisible(visible) {
+    if (this._ask) this._ask.parentElement.hidden = !visible;
+  },
+
+  setAsking(active) {
+    this._ask?.setAttribute('aria-pressed', String(active));
+    this._ask?.setAttribute('title', active ? 'Tutup Tanya SIGAP' : 'Tanya SIGAP (asisten AI)');
   },
 
   // Titik penanda di tombol filter selama ada penanda yang disembunyikan.

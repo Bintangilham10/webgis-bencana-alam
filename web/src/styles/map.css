@@ -111,6 +111,10 @@
   border-radius: var(--radius);
 }
 
+.tool-group[hidden] {
+  display: none;
+}
+
 .tool {
   position: relative;
   display: grid;
@@ -159,6 +163,12 @@
 .tool .icon {
   width: 20px;
   height: 20px;
+}
+
+/* Tombol Tanya SIGAP memakai warna aksen supaya mudah ditemukan di antara tombol
+   lain; saat percakapan terbuka ia terisi biru seperti tombol aktif lainnya. */
+.tool[data-tool='ask']:not([aria-pressed='true']) {
+  color: var(--primary);
 }
 
 /* Titik biru di tombol filter selama ada penanda yang disembunyikan. */
