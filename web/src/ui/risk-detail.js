@@ -471,7 +471,7 @@ function nearbyRow({ icon, title, meta, distance }) {
     </li>`;
 }
 
-function nearby({ nearest_fault: fault, nearest_volcanoes: volcanoes, recent_quakes: quakes }) {
+function nearby({ nearest_fault: fault, nearest_volcanoes: volcanoes, recent_quakes: quakes, location }) {
   const faultRows = fault
     ? nearbyRow({
         icon: icons.fault,
@@ -506,7 +506,15 @@ function nearby({ nearest_fault: fault, nearest_volcanoes: volcanoes, recent_qua
     <div class="nearby-group"><h3>Gunung api terdekat</h3><ul class="nearby-list">${volcanoRows}</ul></div>
     <div class="nearby-group"><h3>Gempa ${quakes.days} hari terakhir, radius ${quakes.radius_km} km</h3><ul class="nearby-list">${quakeRow}</ul></div>
     <button type="button" class="btn btn-secondary btn-block" data-action="fit">${icons.map}Tampilkan jarak di peta</button>
-    <button type="button" class="btn btn-secondary btn-block" data-action="terrain">${icons.mountain}Lihat medan 3D di sekitar titik ini</button>`;
+    <button type="button" class="btn btn-secondary btn-block" data-action="terrain">${icons.mountain}Lihat medan 3D di sekitar titik ini</button>
+    ${regionButton(location?.wilayah)}`;
+}
+
+// Dari satu titik ke seluruh kab/kotanya: sebaran kelas bahaya, riwayat, dan indikasi
+// wilayah itu (features/analisis-wilayah.js). Titik di luar semua batas tidak punya wilayah.
+function regionButton(wilayah) {
+  if (!wilayah?.kode) return '';
+  return `<button type="button" class="btn btn-secondary btn-block" data-action="analyze" data-kode="${escapeHtml(wilayah.kode)}" data-nama="${escapeHtml(wilayah.nama)}" data-provinsi="${escapeHtml(wilayah.provinsi ?? '')}">${icons.region}Analisis wilayah ${escapeHtml(wilayah.nama)}</button>`;
 }
 
 function section(title, meta, body) {
@@ -578,13 +586,14 @@ function stateCard(message, { retry = false } = {}) {
 
 // Detail cek risiko menggantikan isi panel samping (seperti detail tempat di
 // Google Maps), jadi peta di kanan tidak tertutup.
-export function createRiskDetail(element, { sidebar, onClose, onFit, onTerrain, onRetry, onRoute, onRouteMode, onClearRoute, onTrack }) {
+export function createRiskDetail(element, { sidebar, onClose, onFit, onTerrain, onRetry, onRoute, onRouteMode, onClearRoute, onTrack, onAnalyze }) {
   element.addEventListener('click', (event) => {
     const button = event.target.closest('[data-action]');
     const action = button?.dataset.action;
     if (action === 'close') onClose();
     else if (action === 'fit') onFit();
     else if (action === 'terrain') onTerrain?.();
+    else if (action === 'analyze') onAnalyze?.({ kode: button.dataset.kode, nama: button.dataset.nama, provinsi: button.dataset.provinsi });
     else if (action === 'retry') onRetry();
     else if (action === 'route') onRoute(button.dataset.facility);
     else if (action === 'clear-route') onClearRoute();
