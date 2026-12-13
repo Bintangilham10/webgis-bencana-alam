@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.13.07.64.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-13T14:25:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-13T14:35:00+08:00</effective>
+    <expires>2026-12-13T16:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 13 December 2026, 14:35 WITA di sebagian wilayah Kalimantan Timur, khususnya di PENAJAM, WARU.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 13 December 2026, 16:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKT/2026/12/13/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Timur</areaDesc>
+      <polygon>-0.920,116.477 -0.969,116.534 -0.977,116.536 -0.987,116.567 -1.018,116.573 -1.027,116.579 -1.035,116.592 -1.036,116.606 -1.051,116.615 -1.098,116.630 -1.105,116.636 -1.106,116.643 -1.131,116.656 -1.148,116.671 -1.150,116.690 -1.128,116.737 -1.139,116.757 -1.188,116.775 -1.212,116.766 -1.236,116.792 -1.240,116.796 -1.295,116.781 -1.314,116.763 -1.333,116.761 -1.356,116.765 -1.369,116.750 -1.376,116.721 -1.403,116.653 -1.376,116.644 -1.299,116.578 -1.284,116.538 -1.254,116.508 -1.225,116.487 -1.190,116.449 -1.187,116.413 -1.172,116.376 -1.144,116.371 -1.132,116.376 -1.105,116.404 -1.072,116.427 -1.059,116.443 -1.044,116.454 -1.021,116.453 -0.985,116.442 -0.970,116.442 -0.971,116.439 -0.966,116.440 -0.950,116.461 -0.920,116.477</polygon>
+      <polygon>-1.403,116.653 -1.409,116.626 -1.422,116.595 -1.448,116.556 -1.460,116.543 -1.436,116.514 -1.382,116.422 -1.310,116.335 -1.284,116.335 -1.248,116.344 -1.219,116.360 -1.199,116.378 -1.172,116.376 -1.187,116.413 -1.190,116.449 -1.225,116.487 -1.254,116.508 -1.284,116.538 -1.299,116.578 -1.376,116.644 -1.403,116.653</polygon>
+    </area>
+  </info>
+</alert>
