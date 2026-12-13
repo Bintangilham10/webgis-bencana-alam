@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.13.18.91.005</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-14T03:00:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-14T03:08:00+09:00</effective>
+    <expires>2026-12-14T05:00:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Papua</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 14 December 2026, 03:08 WIT di sebagian wilayah Papua, khususnya di HERAM, SENTANI TIMUR.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 14 December 2026, 05:00 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CPU/2026/12/14/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Papua</areaDesc>
+      <polygon>-2.520,140.631 -2.532,140.625 -2.549,140.623 -2.581,140.626 -2.613,140.614 -2.615,140.621 -2.704,140.627 -2.716,140.632 -2.721,140.624 -2.714,140.608 -2.701,140.597 -2.712,140.584 -2.708,140.569 -2.713,140.555 -2.665,140.560 -2.613,140.571 -2.602,140.554 -2.591,140.539 -2.574,140.537 -2.557,140.550 -2.512,140.574 -2.520,140.631</polygon>
+      <polygon>-2.583,140.665 -2.601,140.668 -2.611,140.655 -2.650,140.654 -2.661,140.651 -2.685,140.658 -2.725,140.658 -2.723,140.633 -2.716,140.632 -2.704,140.627 -2.615,140.621 -2.613,140.614 -2.581,140.626 -2.549,140.623 -2.558,140.640 -2.583,140.665</polygon>
+    </area>
+  </info>
+</alert>

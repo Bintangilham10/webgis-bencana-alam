@@ -1,0 +1,26 @@
+{
+  "guid": "CBMicEFVX3lxTE5rWFY2MTJhZkZDVGotMlhPdEVwRU9Nc1JLWUpab3hCbnhpaWFGNHVjTWNac0Y0TXAxU01vVkhSeHdRbWZmOUNYVVZUTThNbHl1U29LcXVCTXoxWTRKU0VtWGFwVjBOZHZ4TXpvZTV3SW0",
+  "title": "Banjir Rendam Tujuh Kelas SD Negeri Perumnas BP Bogor - MediaKompeten",
+  "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5rWFY2MTJhZkZDVGotMlhPdEVwRU9Nc1JLWUpab3hCbnhpaWFGNHVjTWNac0Y0TXAxU01vVkhSeHdRbWZmOUNYVVZUTThNbHl1U29LcXVCTXoxWTRKU0VtWGFwVjBOZHZ4TXpvZTV3SW0?oc=5",
+  "source": "MediaKompeten",
+  "source_url": "https://www.mediakompeten.co.id",
+  "published_at": "2026-12-13T15:52:28.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-13T18:15:33.249Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMia0FVX3lxTFBSanRpLTUtYzk5MUU4bFVaYkxKXzZuQkFTdXcyR0NFV01iR3FhUHdNNlZoeGNzRUZLSjJobnAwb1ZiVzhfQ2pYM0FoVzBQRnZaZXVIUm1mX3FWZGZ6djR1MjdHR3pjemljWVJn",
+  "title": "Banjir Sungai Cipayaeun Rendam Perumahan Grand Daru Tangerang - Lensa Hukum",
+  "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBSanRpLTUtYzk5MUU4bFVaYkxKXzZuQkFTdXcyR0NFV01iR3FhUHdNNlZoeGNzRUZLSjJobnAwb1ZiVzhfQ2pYM0FoVzBQRnZaZXVIUm1mX3FWZGZ6djR1MjdHR3pjemljWVJn?oc=5",
+  "source": "Lensa Hukum",
+  "source_url": "https://lensahukum.co.id",
+  "published_at": "2026-12-13T12:12:55.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-13T18:15:33.249Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

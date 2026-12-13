@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiyAFBVV95cUxORlNOTHlPSU41OXR6LThkd0llT2FQZzhBN2g1Y05ISVk3U2t4X3VENGhSUEJQT1RoSFYwMUNfWEJzUjJkUDVMdmQzcmp0Rk5CNk9UTUlld2pTSy1MV202bWFkWlZ1YWFSSUpDUkpZODlYaWhkNExkNHVCWlZQY1RNdTJJQmRkQWU0XzdWOWQ0SGszMzZZalNEa3lONHhqTGpRaF9Pak1HQ1FmbjlDRUpOSm1ja0VuQjYzbGV5YlhjZEZRMnhwdGVrTA",
+  "title": "Banjir di Perumahan Tangerang, Warga Mengungsi ke Kantor Marketing dan Rumah Penduduk - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxORlNOTHlPSU41OXR6LThkd0llT2FQZzhBN2g1Y05ISVk3U2t4X3VENGhSUEJQT1RoSFYwMUNfWEJzUjJkUDVMdmQzcmp0Rk5CNk9UTUlld2pTSy1MV202bWFkWlZ1YWFSSUpDUkpZODlYaWhkNExkNHVCWlZQY1RNdTJJQmRkQWU0XzdWOWQ0SGszMzZZalNEa3lONHhqTGpRaF9Pak1HQ1FmbjlDRUpOSm1ja0VuQjYzbGV5YlhjZEZRMnhwdGVrTA?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://regional.kompas.com",
+  "published_at": "2026-12-13T15:06:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-13T18:15:33.249Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi1AFBVV95cUxQTjg4WmRNZEtMcEJPdGJJeUxOWF9xVFUxRWpnYm9QSWZneVlsVDF6YWIzRVkxRF9FdS1vb3ZIWUt4SHNHcmszMFkzODllMzdWTHBUUUhibWRvUTB6Y0hIYkp3bDNRc0RPeS1qRGRldmFsTV9xMkxIU2I3ZktEMkxVX0lPNEdoMmhQTmhXeWtVMFBvSVFUbldfZ280ZVZOSFphTndUWE54T0hXUDZselhhQW9EdGpFbDJreXA4RWlmREpJb0NlMzhhNWRSVGVGaDMzb0JPWA",
+  "title": "BANJIR GENANGI PERUMAHAN DARU PERMAI TANGERANG, 100 KK TERDAMPAK, TNI DAN TIM GABUNGAN TURUN TANGANI WARGA - PPID TNI AD",
+  "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQTjg4WmRNZEtMcEJPdGJJeUxOWF9xVFUxRWpnYm9QSWZneVlsVDF6YWIzRVkxRF9FdS1vb3ZIWUt4SHNHcmszMFkzODllMzdWTHBUUUhibWRvUTB6Y0hIYkp3bDNRc0RPeS1qRGRldmFsTV9xMkxIU2I3ZktEMkxVX0lPNEdoMmhQTmhXeWtVMFBvSVFUbldfZ280ZVZOSFphTndUWE54T0hXUDZselhhQW9EdGpFbDJreXA4RWlmREpJb0NlMzhhNWRSVGVGaDMzb0JPWA?oc=5",
+  "source": "PPID TNI AD",
+  "source_url": "https://ppid.tniad.mil.id",
+  "published_at": "2026-12-13T14:41:09.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-13T18:15:33.249Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
