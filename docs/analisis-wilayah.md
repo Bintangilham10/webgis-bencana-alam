@@ -132,6 +132,28 @@ Hasil uji pemicu yang dikutip di panel (dari `research/results`, 7 Desember 2026
 
 AUC ini mengukur pemicu hujan (kapan), bukan ketepatan peta kelas (di mana), dan bukan peluang kejadian. Model beku dan hasil ujinya tidak disentuh oleh fitur ini.
 
+## Peta, legenda, dan medan 3D
+
+Dua hal di tampilan peta diperbaiki pada malam yang sama, sesudah build pertama dilihat lagi di layar.
+
+**Legenda di samping wilayah.** Selama analisis terbuka, legenda peta ikut terbuka di kiri bawah, karena kunci warna kelas, simbol catatan, dan titik pantau ada di sana. Build pertama membidik wilayah tanpa menghitung legenda itu, jadi sisi barat wilayah tertutup. Sekarang legenda dihitung sebagai ruang tertutup dan wilayah dibidik di sebelah kanannya, juga di medan 3D. Bila sisa lebar peta di samping legenda kurang dari 440 px (jendela di bawah kira-kira 1.215 px), legenda tidak dibuka sendiri dan wilayah dibidik seperti biasa; legenda tetap bisa dibuka dari tombolnya.
+
+Diukur di Chrome dari kotak elemen di halaman (tepi kanan legenda terhadap tepi kiri garis batas wilayah):
+
+| Wilayah, lebar jendela | Sebelum: lebar wilayah di bawah legenda | Sesudah: jarak legenda ke wilayah | Lebar wilayah di layar |
+|---|---:|---:|---|
+| Kab. Bandung Barat, 1.440 px | 183 px | 67 px | 821 px menjadi 580 px |
+| Kota Padang, 1.440 px | 84 px | 45 px | 623 px, tetap |
+| Kab. Merauke, 1.440 px | 207 px | 50 px | 870 px menjadi 615 px |
+| Kab. Bandung Barat, 1.280 px | 142 px | 72 px | 580 px menjadi 410 px |
+| Kab. Bandung Barat, 1.100 px | 232 px | legenda terlipat | 580 px, tetap |
+
+Harganya terlihat di kolom terakhir: wilayah yang lebar tampil satu langkah zoom lebih kecil (peta memakai langkah zoom setengah tingkat), sebagai ganti seluruh wilayahnya terlihat.
+
+**Kelas bahaya di medan 3D.** Build pertama menggambar isi kelas di atas bayangan relief dengan kepekatan 80%, jadi bentuk medan di dalam wilayah tidak terbaca, padahal adegan "Bentuk medan" mengajak membandingkan keduanya. Sekarang isi kelas dicat di permukaan medan, di bawah bayangan relief, seperti peta rawan InaRISK, dan tidak ikut dipudarkan saat didekati seperti isian tematik lain.
+
+Klik pada bidang kelas di medan tetap menyorot kelasnya di panel. Segitiga catatan longsor dan titik pantau berada di atas bidang itu dan menangkap klik lebih dulu, sama seperti di peta 2D. Uji kisi klik pada build lama dan baru memberi pola yang sama, jadi perubahan ini tidak mengurangi yang bisa diklik.
+
 ## Cerita Peta
 
 Adegan disusun `web/src/lib/cerita-wilayah.js` dari satu potret data: temuan utama, sebaran kelas, bentuk medan (bila didukung), catatan longsor, indikasi tiga hari, perbandingan (bila pembanding dipilih), dan cara membaca hasil. Aturan narasinya:
@@ -230,6 +252,15 @@ Test browser fitur ini terhadap produksi: putaran pertama 10 dari 11. Satu test 
 
 Penyebab jeda itu belum terbukti. Satu hal yang terukur di lokal dan diperbaiki sesudahnya: proses basis data di balik sebuah koneksi tetap menahan memori yang pernah dipakainya selama koneksinya terbuka (34 MB sesudah Raja Ampat, 77 MB sesudah Merauke, di luar pustaka yang dipetakan). Hitungan berat sekarang memakai koneksi tersendiri yang ditutup begitu selesai, jadi memori itu langsung kembali ke sistem. Pool koneksi juga diberi pendengar galat, supaya koneksi menganggur yang terputus tidak menghentikan proses API.
 
+Penguatan kedua itu hidup di produksi antara pukul 22.21 dan 22.26 WIB: pada 22.21 ringkasan Raja Ampat masih dijawab dari simpanan, pada 22.26 dihitung ulang (5,2 s), tanda proses API sudah berganti. Sesudahnya jeda 502 dicari dengan sengaja. Satu hitungan berat diminta, lalu enam rute biasa (`/api/time`, `/api/health`, `/api/earthquakes`, `/api/volcanoes`, `/api/cap`, dan halaman utama) diminta tiap 1,5 detik selama 150 detik:
+
+| Hitungan berat yang diminta | Lama hitung | Data peta | Rute biasa selama pantauan |
+|---|---:|---:|---|
+| Kab. Merauke, banjir | 7,8 s | 3,57 MB | 600 dari 600 dijawab 200; paling lambat 1,3 s |
+| Kab. Asmat, banjir | 4,2 s | 2,34 MB | 600 dari 600 dijawab 200; paling lambat 0,3 s |
+
+Pantauan ketiga (678 permintaan, semuanya 200) berjalan bersamaan dengan test browser fitur ini terhadap produksi, yang lulus 11 dari 11; hitungan yang diminta di pantauan itu ternyata ringan (Merauke, longsor, 2,0 s). Ringkasan Raja Ampat yang tersimpan sebelum ketiga pantauan masih dijawab dari simpanan sesudahnya, jadi proses API tidak dimulai ulang. Jeda 502 tidak muncul lagi. Buktinya dua hitungan berat tanpa jeda, sesudah satu jeda pada kode sebelumnya; penyebab jeda yang pertama tetap belum dibuktikan dari log server.
+
 Di browser (Chrome, build produksi) Merauke tampil lengkap tanpa galat; dari membuka tautan langsung sampai poligon tergambar ±5,6 detik, termasuk memuat aplikasinya. Lapisan analisis terdiri dari tujuh bentuk vektor (peredup, empat kelas, dua garis batas) ditambah titik catatan dan titik pantau.
 
 ## Pengujian
@@ -237,11 +268,12 @@ Di browser (Chrome, build produksi) Merauke tampil lengkap tanpa galat; dari mem
 | Jenis | Hasil | Catatan |
 |---|---|---|
 | Server (`node --test`), basis data uji `sigap_test` | 314 dari 314 lulus | 23 baru: 12 fungsi murni, 11 integrasi (termasuk batas waktu dengan kueri yang sengaja lambat, urutan antrean, dan koneksi yang ditutup sesudah hitungan berat) |
-| Browser, Chrome, terhadap produksi | 11 dari 11 pada putaran kedua | putaran pertama 10 dari 11, lihat "Kejadian di produksi" |
-| Browser, Chrome desktop (`tests/analisis-wilayah.spec.js`) | 11 dari 11 lulus | termasuk PDF satu halaman A4 dan satu test dengan gerakan biasa |
-| Browser, Edge desktop | 11 dari 11 lulus | Edge terpasang (`channel: msedge`), build produksi lokal |
+| Browser, Chrome, terhadap produksi | 11 dari 11 pada putaran kedua, dan 11 dari 11 sesudah penguatan kedua | putaran pertama 10 dari 11, lihat "Kejadian di produksi"; dua test tata letak peta ditambahkan sesudahnya dan belum dijalankan terhadap produksi |
+| Browser, Chrome desktop (`tests/analisis-wilayah.spec.js`) | 13 dari 13 lulus; diulang dua kali, 26 dari 26 | termasuk PDF satu halaman A4, satu test dengan gerakan biasa, dan dua test tata letak peta: legenda di samping wilayah, dan klik bidang kelas di medan 3D |
+| Browser, Edge desktop | 13 dari 13 lulus | Edge terpasang (`channel: msedge`), build produksi lokal |
 | Browser, layar HP 390 × 844 | 1 dari 1 lulus | Chrome sistem meniru HP; profil HP bawaan Playwright butuh Chromium yang belum terpasang |
-| Seluruh test browser di Chrome (44 test) | 41 lulus, 3 gagal | ketiganya batas waktu sumber luar, bukan logika: GDACS tidak terhubung dan ZKGT lambat (P1 lapisan), OpenTopoMap 5,3 s (P1 peta dasar), profil Makassar 5,007 s dari batas 5 s (L4) |
+| Seluruh test browser di Chrome, sore (44 test) | 41 lulus, 3 gagal | ketiganya batas waktu sumber luar, bukan logika: GDACS tidak terhubung dan ZKGT lambat (P1 lapisan), OpenTopoMap 5,3 s (P1 peta dasar), profil Makassar 5,007 s dari batas 5 s (L4) |
+| Seluruh test browser di Chrome, malam (46 test) | 44 lulus, 2 gagal | P1 lapisan lagi (lima lapisan sumber luar melewati batas 3 s), dan test luas gabungan: satu permintaan ke server pratinjau lokal ditolak di tingkat jaringan (`ERR_CONNECTION_REFUSED`); test itu lulus 5 dari 5 saat diulang |
 
 Yang **belum** diuji: Firefox dan Safari (WebKit), karena browser Playwright-nya belum terpasang di laptop ini; HP sungguhan; suara narasi (Chrome tanpa kepala tidak punya suara Indonesia); pembaca layar; hasil cetak di printer fisik.
 
@@ -275,7 +307,7 @@ Pertanyaan yang mungkin muncul:
 
 1. Muat batas DAS dari sumber resmi (KLHK/BPDAS) dengan catatan sumber dan tanggal, lalu buka analisis per DAS dengan mesin yang sama.
 2. Verifikasi metode dan data lima parameter; bila lolos, bangun satu area percontohan berlabel eksperimental dan uji terhadap inventaris.
-3. Uji di Firefox, WebKit, Edge, dan HP sungguhan; uji suara narasi di perangkat yang punya suara Indonesia.
+3. Uji di Firefox, WebKit, dan HP sungguhan; uji suara narasi di perangkat yang punya suara Indonesia.
 4. Infografis potret 4:5 untuk media sosial dan ekspor CSV catatan.
 
 ## Rujukan yang diperiksa untuk bagian "Yang belum ada"
