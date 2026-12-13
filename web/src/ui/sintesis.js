@@ -1,5 +1,6 @@
 import L from 'leaflet';
 import { getJson } from '../lib/api.js';
+import { CEWS_REFUSED, isCewsRefused } from '../lib/cews.js';
 import { escapeHtml, formatClock, formatDasarian, formatDecimal, formatDay, timeAgo } from '../lib/format.js';
 import { icons } from '../lib/icons.js';
 import { NO_DATA_STYLE, pillStyle, WARNING_LEVEL_STYLES } from '../lib/symbology.js';
@@ -144,6 +145,7 @@ function evidenceText(r, key, data) {
   const b = r.bukti;
   const v = r.c[key];
   if (v === null) {
+    if (key === 'cews' && isCewsRefused(data.sources.cews)) return 'Tidak ada data: BMKG sedang menolak akses otomatis ke CEWS.';
     if (key === 'cews') return 'Tidak ada data: produk dasarian belum terbit atau gagal dimuat dari BMKG.';
     return 'Tidak ada data: sinkronisasi sumber ini gagal terlalu lama.';
   }
@@ -260,13 +262,16 @@ function sourceChips(data, now) {
   const s = data.sources;
   const chip = (name, state, detail) => `<span class="sx-source sx-source--${state}"><span class="sx-dot"></span>${name}<span class="sx-source__age">${escapeHtml(detail)}</span></span>`;
   const sync = (src) => (src.last_ok_at ? timeAgo(src.last_ok_at, now) : 'belum pernah');
-  const cews = s.cews.error
-    ? chip('BMKG CEWS', 'bad', 'gagal dimuat')
-    : !s.cews.published
-      ? chip('BMKG CEWS', 'warn', 'dasarian belum terbit')
-      : s.cews.sebelumnya
-        ? chip('BMKG CEWS', 'warn', `dasarian sebelumnya (${formatDasarian(s.cews.dasarian, { short: true })}); dasarian berjalan belum terbit`)
-        : chip('BMKG CEWS', s.cews.unmatched.length ? 'warn' : 'ok', `${formatDasarian(s.cews.dasarian, { short: true })}${s.cews.unmatched.length ? ` · ${s.cews.unmatched.length} nama belum cocok` : ''}`);
+  // BMKG menolak akses otomatis: keadaan yang dikenal, bukan galat (lib/cews.js).
+  const cews = isCewsRefused(s.cews)
+    ? chip('BMKG CEWS', 'warn', `${CEWS_REFUSED.value.toLowerCase()} · ${CEWS_REFUSED.why}`)
+    : s.cews.error
+      ? chip('BMKG CEWS', 'bad', 'gagal dimuat')
+      : !s.cews.published
+        ? chip('BMKG CEWS', 'warn', 'dasarian belum terbit')
+        : s.cews.sebelumnya
+          ? chip('BMKG CEWS', 'warn', `dasarian sebelumnya (${formatDasarian(s.cews.dasarian, { short: true })}); dasarian berjalan belum terbit`)
+          : chip('BMKG CEWS', s.cews.unmatched.length ? 'warn' : 'ok', `${formatDasarian(s.cews.dasarian, { short: true })}${s.cews.unmatched.length ? ` · ${s.cews.unmatched.length} nama belum cocok` : ''}`);
   const indikasi = s.indikasi.error
     ? chip('Indikasi SIGAP', 'bad', 'belum tersedia')
     : chip('Indikasi SIGAP', s.indikasi.window?.expired ? 'warn' : 'ok', s.indikasi.window?.expired ? 'kedaluwarsa' : timeAgo(s.indikasi.finished_at, now));
