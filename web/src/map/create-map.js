@@ -22,6 +22,9 @@ function canvasBasemap({ id, name, tone, service }) {
       L.tileLayer(`${ESRI_TILES}/Canvas/${service}_Base/MapServer/tile/{z}/{y}/{x}`, {
         ...options,
         attribution: `Peta dasar &copy; Esri, HERE, Garmin, ${OSM_ATTRIBUTION}`,
+        // Kanvas polos: di tampilan medan 3D boleh diberi warna menurut elevasi
+        // (map3d/scene.js). Citra satelit dan peta topografi sudah punya warnanya sendiri.
+        relief3d: true,
       }),
       L.tileLayer(`${ESRI_TILES}/Canvas/${service}_Reference/MapServer/tile/{z}/{y}/{x}`, { ...options, pane: 'labels' }),
     ]),

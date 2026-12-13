@@ -71,6 +71,8 @@ function tileRecord(layer) {
     opacity: options.opacity ?? 1,
     resampling: 'linear',
     z: paneZ(layer),
+    // Peta dasar polos yang boleh diwarnai menurut elevasi (options.relief3d).
+    tint: options.relief3d === true,
   };
 }
 
