@@ -22,7 +22,7 @@ Dokumen ini mencatat apa yang dibangun pada 13 Desember 2026, cara hitungnya, bu
 | Analisis temporal | Catatan longsor per tahun dan per bulan kalender; indikasi harian tiga hari; jejak level harian 30 hari dari run yang tersimpan | Tersedia |
 | Penceritaan data geospasial dan peta cerita interaktif | Cerita Peta 6 sampai 7 adegan dari data wilayah itu, dengan mulai, jeda, lanjut, mundur, ulangi, selesai | Tersedia |
 | Visualisasi 3D sinematik | Adegan "Bentuk medan" membuka medan 3D yang sudah ada dan memutarnya pelan | Tersedia di desktop dengan gerakan biasa; dilewati di HP dan saat "kurangi gerakan" |
-| Narasi dari data | Kalimat narasi disusun dari angka ringkasan yang sama dengan panel; adegan tanpa data diganti kalimat jujur | Tersedia. Suara memakai sintesis suara perangkat bila ada suara Indonesia |
+| Narasi dari data | Kalimat narasi disusun dari angka ringkasan yang sama dengan panel; adegan tanpa data diganti kalimat jujur | Tersedia. Suara memakai suara Indonesia yang terpasang di perangkat, atau suara daring browser bila tidak ada (lihat Cerita Peta) |
 | Infografis otomatis | Lembar A4 potret dengan peta SVG mandiri, legenda berpola, skala, panah utara, inset provinsi, tabel, grafik, metode, sumber, waktu | Tersedia; hasil cetak diperiksa (PDF 1 halaman, 595 × 842 pt) |
 | Validasi ilmiah | Catatan per kelas dibandingkan dengan luas kelas, dengan selang Wilson 95%; pembanding nasional; hasil uji pemicu hujan dikutip dengan n, periode, selang, dan berkasnya | Tersedia sebagai deskripsi, bukan klaim akurasi peta |
 | Analisis risiko yang bisa dijelaskan | Level indikasi diurai langkah demi langkah: hujan, skor, ambang, tingkat pemicu, kelas zona, tabel level | Tersedia untuk run beraturan v1.1 |
@@ -163,7 +163,17 @@ Adegan disusun `web/src/lib/cerita-wilayah.js` dari satu potret data: temuan uta
 - banjir tidak meminjam arsip longsor; wilayah tanpa catatan tidak disebut "tidak pernah longsor";
 - indikasi yang kedaluwarsa atau gagal ditulis apa adanya, bukan "Normal".
 
-Cerita hanya berjalan setelah tombol **Putar cerita** ditekan. Suara mati bawaan dan memakai `speechSynthesis` perangkat; narasi tidak dikirim ke layanan mana pun. Bila perangkat tidak punya suara bahasa Indonesia, tombol suara mati dan teks tetap lengkap. Escape atau **Selesai** menghentikan kamera, timer, dan suara.
+Cerita hanya berjalan setelah tombol **Putar cerita** ditekan. Suara mati bawaan dan dibacakan lewat `speechSynthesis` browser, kalimat demi kalimat. Menyalakan suara langsung membacakan adegan yang tampil, juga saat cerita sedang dijeda. Escape atau **Selesai** menghentikan kamera, timer, dan suara.
+
+Dari mana suaranya, dan ke mana teksnya pergi:
+
+- Bila perangkat punya suara bahasa Indonesia terpasang, suara itu yang dipakai dan teks narasi tidak keluar dari perangkat.
+- Bila tidak, browser bisa menawarkan suara daring miliknya sendiri. Dengan suara itu, selama suara menyala browser mengirim teks narasi ke layanan suara pembuat browser. Catatan di bawah kendali cerita menulis hal ini sebelum suara dinyalakan.
+- Bila browser tidak punya suara bahasa Indonesia sama sekali, tombol suara mati dan teks tetap lengkap.
+
+SIGAP sendiri tidak mengirim narasi ke layanan mana pun; yang mengirim adalah browser, dan hanya pada keadaan kedua. Versi pertama dokumen ini dan catatan di aplikasi menulis "narasi tidak dikirim ke layanan mana pun" dan "suara perangkat ini" untuk semua keadaan. Itu keliru untuk suara daring dan sudah dibetulkan pada 14 Desember 2026. Laptop pengembangan termasuk keadaan kedua: Windows-nya hanya punya suara bahasa Inggris (David, Mark, Zira; dibaca dari daftar suara Windows), dan Chrome serta Edge mendaftar ketiganya sebagai suara terpasang.
+
+Dua cacat pada versi pertama, ditemukan saat suara dicoba di browser sungguhan: menyalakan suara ketika cerita dijeda tidak membacakan apa pun (tombol suara menyala, tetapi aplikasi tidak pernah meminta browser berbicara), dan seluruh narasi satu adegan dikirim sebagai satu ucapan, padahal adegan terpanjang 24 detik dan suara daring bisa memotong ucapan panjang. Sekarang bila suara tidak mulai dalam 6 detik, tombol suara mati sendiri, catatannya mengatakan begitu, dan cerita berlanjut sebagai teks.
 
 ## Infografis
 
@@ -269,13 +279,13 @@ Di browser (Chrome, build produksi) Merauke tampil lengkap tanpa galat; dari mem
 |---|---|---|
 | Server (`node --test`), basis data uji `sigap_test` | 314 dari 314 lulus | 23 baru: 12 fungsi murni, 11 integrasi (termasuk batas waktu dengan kueri yang sengaja lambat, urutan antrean, dan koneksi yang ditutup sesudah hitungan berat) |
 | Browser, Chrome, terhadap produksi | 13 dari 13 sesudah perbaikan legenda dan medan 3D hidup di sana (terlihat pukul 23.43 WIB); sebelumnya 11 dari 11 pada putaran kedua dan sesudah penguatan kedua | putaran pertama 10 dari 11, lihat "Kejadian di produksi". Pada putaran terakhir test medan 3D umum (`tests/medan-3d.spec.js`) 5 dari 5 dan tiruan layar HP 1 dari 1 juga dijalankan terhadap produksi, dan empat bundle yang disajikan produksi sama byte demi byte dengan build yang diuji di laptop |
-| Browser, Chrome desktop (`tests/analisis-wilayah.spec.js`) | 13 dari 13 lulus; diulang dua kali, 26 dari 26 | termasuk PDF satu halaman A4, satu test dengan gerakan biasa, dan dua test tata letak peta: legenda di samping wilayah, dan klik bidang kelas di medan 3D |
-| Browser, Edge desktop | 13 dari 13 lulus | Edge terpasang (`channel: msedge`), build produksi lokal |
+| Browser, Chrome desktop (`tests/analisis-wilayah.spec.js`) | 16 dari 16 lulus | termasuk PDF satu halaman A4, satu test dengan gerakan biasa, dua test tata letak peta (legenda di samping wilayah, klik bidang kelas di medan 3D), dan tiga test suara narasi dengan mesin suara tiruan. Sebelum test suara ditambahkan: 13 dari 13, diulang dua kali 26 dari 26 |
+| Browser, Edge desktop | 16 dari 16 lulus | Edge terpasang (`channel: msedge`), build produksi lokal |
 | Browser, layar HP 390 × 844 | 1 dari 1 lulus | Chrome sistem meniru HP; profil HP bawaan Playwright butuh Chromium yang belum terpasang |
 | Seluruh test browser di Chrome, sore (44 test) | 41 lulus, 3 gagal | ketiganya batas waktu sumber luar, bukan logika: GDACS tidak terhubung dan ZKGT lambat (P1 lapisan), OpenTopoMap 5,3 s (P1 peta dasar), profil Makassar 5,007 s dari batas 5 s (L4) |
 | Seluruh test browser di Chrome, malam (46 test) | 44 lulus, 2 gagal | P1 lapisan lagi (lima lapisan sumber luar melewati batas 3 s), dan test luas gabungan: satu permintaan ke server pratinjau lokal ditolak di tingkat jaringan (`ERR_CONNECTION_REFUSED`); test itu lulus 5 dari 5 saat diulang |
 
-Yang **belum** diuji: Firefox dan Safari (WebKit), karena browser Playwright-nya belum terpasang di laptop ini; HP sungguhan; suara narasi (Chrome tanpa kepala tidak punya suara Indonesia); pembaca layar; hasil cetak di printer fisik.
+Yang **belum** diuji: Firefox dan Safari (WebKit), karena browser Playwright-nya belum terpasang di laptop ini; HP sungguhan; bunyi suara narasi (yang diuji adalah apa yang diminta aplikasi kepada mesin suara, dengan mesin suara tiruan; browser yang dijalankan otomatis di laptop ini tidak punya suara Indonesia, jadi bunyinya belum pernah didengar dalam pengujian); pembaca layar; hasil cetak di printer fisik.
 
 ## Naskah demo 90 detik
 
@@ -307,7 +317,7 @@ Pertanyaan yang mungkin muncul:
 
 1. Muat batas DAS dari sumber resmi (KLHK/BPDAS) dengan catatan sumber dan tanggal, lalu buka analisis per DAS dengan mesin yang sama.
 2. Verifikasi metode dan data lima parameter; bila lolos, bangun satu area percontohan berlabel eksperimental dan uji terhadap inventaris.
-3. Uji di Firefox, WebKit, dan HP sungguhan; uji suara narasi di perangkat yang punya suara Indonesia.
+3. Uji di Firefox, WebKit, dan HP sungguhan; dengarkan suara narasi di browser sungguhan, dengan suara terpasang dan dengan suara daring.
 4. Infografis potret 4:5 untuk media sosial dan ekspor CSV catatan.
 
 ## Rujukan yang diperiksa untuk bagian "Yang belum ada"
