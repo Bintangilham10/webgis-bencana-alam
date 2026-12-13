@@ -1,0 +1,51 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-13T11:30:41.566Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        113.9211135775,
+        -2.210659
+      ]
+    },
+    "properties": {
+      "pkey": "400223",
+      "created_at": "2026-12-13T11:26:32.532Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "c8d310b6-b7a7-46cc-aef3-730390fc66b3",
+      "image_url": "https://images.petabencana.id/c8d310b6-b7a7-46cc-aef3-730390fc66b3.jpg",
+      "disaster_type": "fire",
+      "is_training": false,
+      "report_data": {
+        "report_type": "fire",
+        "fireDistance": 77.52355509092634,
+        "fireLocation": {
+          "lat": "-2.2106590",
+          "lng": 113.921113577472
+        },
+        "personLocation": {
+          "lng": 113.92208650375062,
+          "lat": -2.210921660392671
+        },
+        "fireRadius": {
+          "lng": 113.92041620312807,
+          "lat": -2.2106804417000916
+        }
+      },
+      "tags": {
+        "city": "KOTA PALANGKARAYA",
+        "district_id": null,
+        "region_code": "6271",
+        "local_area_id": null,
+        "instance_region_code": "ID-KT"
+      },
+      "title": null,
+      "text": "Kebakaran terjadi di area bagian belakang bangunan RSUD dr. Doris Sylvanus (sekitar kamar jenazah), Kota Palangka Raya",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
