@@ -85,6 +85,7 @@ import {
 } from "./layers/volcanoes.js";
 import { getJson } from "./lib/api.js";
 import { beachballUrl } from "./lib/beachball.js";
+import { CEWS_REFUSED, isCewsRefused } from "./lib/cews.js";
 import { escapeHtml, formatDasarian } from "./lib/format.js";
 import { icons } from "./lib/icons.js";
 import { flyToBounds } from "./lib/motion.js";
@@ -467,8 +468,14 @@ function markerPadding() {
 const earthquakes = createEarthquakeLayer(map, { viewPadding: markerPadding });
 const volcanoes = createVolcanoLayer(map, { viewPadding: markerPadding });
 const reportLoadError = (name) => (err) => freshness.fail(name, err);
+// CEWS yang ditolak BMKG bukan galat pemuatan: dicatat sebagai sumber tidak tersedia,
+// tanpa galat di konsol dan tanpa status "Sebagian data gagal dimuat" (lib/cews.js).
+const reportRainWarningError = (err) =>
+  isCewsRefused(err)
+    ? freshness.unavailable("Peringatan hujan", CEWS_REFUSED.why)
+    : freshness.fail("Peringatan hujan", err);
 const rainWarnings = createRainWarningLayer({
-  onError: reportLoadError("Peringatan hujan"),
+  onError: reportRainWarningError,
 });
 // Waktu IMERG yang gagal dibaca tidak fatal: petanya jatuh ke data terbaru GIBS.
 const rainNow = createImergLayer({
@@ -1030,6 +1037,16 @@ async function refreshRainWarnings() {
     landing.renderRainWarnings(rainSummary);
     freshness.ok("Peringatan hujan", rainSummary.fetched_at);
   } catch (err) {
+    if (isCewsRefused(err)) {
+      rainSummary = null;
+      overview.showRainUnavailable();
+      landing.showUnavailable(
+        "rain",
+        `${CEWS_REFUSED.value.toLowerCase()}: ${CEWS_REFUSED.why}`,
+      );
+      reportRainWarningError(err);
+      return;
+    }
     overview.showError(
       $("#rain-warnings"),
       "Peringatan hujan BMKG gagal dimuat. Dicoba lagi otomatis.",
