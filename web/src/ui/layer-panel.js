@@ -10,8 +10,13 @@ import { escapeHtml } from '../lib/format.js';
 // di fitur berbeda, karena warnanya saling menutupi bila dinyalakan bersamaan.
 // Satu item boleh muncul di beberapa fitur (mis. GDACS); sakelarnya ikut sinkron.
 // Item dengan `on: true` menyala sejak awal. Legenda peta mengikuti layer aktif.
-export function createLayerPanel({ map, container, legend, features, rawanOpacity }) {
+//
+// supports3d(layer) = lapisan itu bisa tampil di tampilan medan 3D. Selama 3D
+// terbuka (setTerrainMode), baris lapisan yang tidak bisa diredupkan dan diberi
+// keterangan, supaya jelas mengapa sakelarnya tidak mengubah tampilan.
+export function createLayerPanel({ map, container, legend, features, rawanOpacity, supports3d = () => true }) {
   const active = new Set();
+  const rows = [];
   const sections = features.flatMap((feature) => feature.sections);
   const items = [...new Set(sections.flatMap((section) => section.items))];
   const rawanItems = items.filter((item) => item.rawan);
@@ -96,6 +101,7 @@ export function createLayerPanel({ map, container, legend, features, rawanOpacit
         </label>`;
       const input = row.querySelector('input');
       switches.get(item).push(input);
+      rows.push({ item, row });
       input.addEventListener('change', () => {
         setActive(item, input.checked);
         render();
@@ -227,8 +233,26 @@ export function createLayerPanel({ map, container, legend, features, rawanOpacit
     select(features[(next + features.length) % features.length], { focus: true });
   });
 
-  container.append(tabList, panels);
+  const terrainNote = document.createElement('p');
+  terrainNote.className = 'panel-note panel-note--3d';
+  terrainNote.textContent = 'Medan 3D aktif. Lapisan yang diredupkan hanya tampil di peta 2D.';
+  terrainNote.hidden = true;
+
+  container.append(tabList, terrainNote, panels);
   items.filter((item) => item.on).forEach((item) => setActive(item, true));
   select(features[0]);
   render();
+
+  return {
+    setTerrainMode(on) {
+      let any = false;
+      for (const { item, row } of rows) {
+        const flat = on && !supports3d(item.layer);
+        row.classList.toggle('is-2d-only', flat);
+        row.title = flat ? 'Hanya tampil di peta 2D' : '';
+        any ||= flat;
+      }
+      terrainNote.hidden = !any;
+    },
+  };
 }
