@@ -17,6 +17,13 @@ export const BACKFILL_FROM = { year: 2022, month: 1, num: 1 };
 // menangkap revisi.
 const CHECK_EVERY_HOURS = 3;
 const CHECK_UNPUBLISHED_HOURS = 1;
+// Sejak 7 Des 2026 16.00 UTC cews.bmkg.go.id menolak perekam ini dengan HTTP 403; pada
+// 13 Des 2026 jawabannya kepada program apa pun berupa halaman pemeriksaan anti-bot
+// ("Just a moment..."). Selama ditolak, mencoba tiap jam hanya menambah permintaan
+// yang pasti gagal, jadi BMKG dicoba lagi tiap 6 jam dengan satu permintaan.
+// Pemeriksaan itu tidak diakali.
+export const CHECK_REFUSED_HOURS = 6;
+const isRefusal = (err) => err?.status === 403;
 const dasarianKey = ({ year, month, num }) => `${year}-${pad2(month)}-${num}`;
 const BACKFILL_PER_RUN = 12;
 const PAUSE_MS = 1_000;
@@ -70,6 +77,12 @@ async function saveDasarian({ archive, gazetteer, now }, dasarian, levels) {
   return (await archive.writeOnce(relPath, `${JSON.stringify(record, null, 2)}\n`)) ? relPath : false;
 }
 
+// status.json mencatat tiga waktu yang artinya berbeda:
+// - checked_at  = percobaan terakhir ke BMKG, berhasil atau tidak (dasar jadwal);
+// - last_ok_at  = pemeriksaan terakhir yang semua dasariannya terbaca. Hanya ini yang
+//                 boleh disebut "data terakhir dicocokkan dengan BMKG": server SIGAP
+//                 memakainya sebagai umur data arsip;
+// - refused_at  = penolakan terakhir, ada hanya selama BMKG menolak.
 export async function recordBmkgCews({ archive, http, now, data = {}, pause = async () => {} }) {
   const status = (await archive.readJson('bmkg-cews/status.json')) ?? {};
   const gazetteer = data.gazetteer;
@@ -77,6 +90,8 @@ export async function recordBmkgCews({ archive, http, now, data = {}, pause = as
   const current = dasarianOf(wibDate(now));
   let items = 0;
   let saved = 0;
+  // Apakah run ini menghubungi BMKG; bila tidak, hasilnya ditandai `skipped`.
+  let asked = false;
   const errors = [];
 
   // Dasarian berjalan dan berikutnya (peringatan terbit sebelum dasarian dimulai).
@@ -84,7 +99,11 @@ export async function recordBmkgCews({ archive, http, now, data = {}, pause = as
   const watched = [current, nextDasarian(current)];
   const seen = Object.fromEntries(Object.entries(status.seen ?? {}).filter(([key]) => key >= dasarianKey(current)));
   const waiting = watched.some((d) => !seen[dasarianKey(d)]);
-  if (hoursSince(status.checked_at, now) >= (waiting ? CHECK_UNPUBLISHED_HOURS : CHECK_EVERY_HOURS)) {
+  let every = waiting ? CHECK_UNPUBLISHED_HOURS : CHECK_EVERY_HOURS;
+  if (status.refused_at) every = CHECK_REFUSED_HOURS;
+  if (hoursSince(status.checked_at, now) >= every) {
+    asked = true;
+    let refused = false;
     for (const dasarian of watched) {
       try {
         const result = await saveDasarian(context, dasarian, await fetchDasarian(http, dasarian, pause));
@@ -95,16 +114,26 @@ export async function recordBmkgCews({ archive, http, now, data = {}, pause = as
         if (result) saved++;
       } catch (err) {
         errors.push(`${dasarianLabel(dasarian)}: ${err.message}`);
+        // Penolakan berlaku untuk seluruh endpoint: dasarian berikutnya tidak ditanyakan.
+        if (isRefusal(err)) {
+          refused = true;
+          break;
+        }
       }
     }
     status.checked_at = now;
+    if (!errors.length) status.last_ok_at = now;
+    if (refused) status.refused_at = now;
+    else delete status.refused_at;
   }
   status.seen = seen;
 
   // Backfill arsip lama, dicicil beberapa dasarian per run supaya tidak membebani server.
+  // Ditunda selama BMKG menolak.
   const backfillFrom = data.cewsBackfillFrom === undefined ? BACKFILL_FROM : data.cewsBackfillFrom;
   let next = status.backfill_next ?? (status.backfill_done_at ? null : backfillFrom);
-  for (let i = 0; next && i < BACKFILL_PER_RUN && compareDasarian(next, current) < 0; i++) {
+  for (let i = 0; !status.refused_at && next && i < BACKFILL_PER_RUN && compareDasarian(next, current) < 0; i++) {
+    asked = true;
     try {
       const result = await saveDasarian(context, next, await fetchDasarian(http, next, pause));
       if (result !== null) items++;
@@ -123,5 +152,13 @@ export async function recordBmkgCews({ archive, http, now, data = {}, pause = as
 
   await archive.writeJson('bmkg-cews/status.json', status);
   if (errors.length && items === 0) throw new Error(errors.join('; '));
+  // Run tanpa permintaan ke BMKG bukan keberhasilan membaca sumber: alasannya dicatat
+  // supaya log _runs/ tetap bisa dipakai menghitung ketersediaan sumber.
+  if (!asked) {
+    const skipped = status.refused_at
+      ? `BMKG menolak (HTTP 403) pada ${status.refused_at}; dicoba lagi tiap ${CHECK_REFUSED_HOURS} jam`
+      : `belum ${every} jam`;
+    return { items, new: saved, errors, skipped };
+  }
   return { items, new: saved, errors };
 }
