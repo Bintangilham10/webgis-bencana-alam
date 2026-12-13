@@ -16,6 +16,7 @@ Earthquakes, volcanoes, floods, landslides, and heavy rain on one map, checked a
 [![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-3c873a?logo=nodedotjs&logoColor=white)](server/package.json)
 [![PostGIS 3.6](https://img.shields.io/badge/PostGIS-3.6-336791?logo=postgresql&logoColor=white)](docker-compose.yml)
 [![Leaflet 1.9](https://img.shields.io/badge/Leaflet-1.9-199900?logo=leaflet&logoColor=white)](web/package.json)
+[![MapLibre GL JS 6](https://img.shields.io/badge/MapLibre_GL_JS-6-396cb2?logo=maplibre&logoColor=white)](web/package.json)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776ab?logo=python&logoColor=white)](research/requirements.txt)
 [![Data recorder](https://github.com/Bintangilham10/webgis-bencana-alam/actions/workflows/rekam-data.yml/badge.svg)](https://github.com/Bintangilham10/webgis-bencana-alam/actions/workflows/rekam-data.yml)
 
@@ -97,6 +98,7 @@ Pick a point by search, GPS, right-click, or long press. SIGAP runs 12 lookups i
 - Dark and light themes, flat colours, and one blue accent. Bright colours are reserved for hazard data.
 - Cartographic essentials: collapsible legend, scale bar with a 1:n reading, north arrow, and cursor coordinates in WGS84, UTM, and EPSG:3857.
 - Animations switch off when the system asks for reduced motion.
+- **3D terrain view.** A **3D** button in the map toolbar redraws the map on a terrain model with MapLibre GL JS. Every base map, the InaRISK hazard maps and ZKGT, faults, boundaries, markers, the risk check, and the safe route appear on the real relief, so a landslide zone can be read against its slope and a volcano hazard zone against its valleys. The Leaflet map stays in charge of layers, popups, and the risk check, and the 3D scene mirrors it, so features work in both views without being written twice. Elevation comes from Terrain Tiles on AWS (SRTM, about 30 m in Indonesia). Relief is exaggerated 1.5× by default, and the factor is always shown. The satellite rain and cloud layers are drawn on a 2D canvas and stay 2D only. The MapLibre code (about 306 kB gzipped) is downloaded only when the view is first opened.
 - **Ask SIGAP (assistant).** A chat panel, opened from a button at the top of the map toolbar or from a field in the Overview tab, answers questions in Indonesian about recent earthquakes, volcano levels, weather warnings, the 3-day outlook, the risk at a place, measured rain, and nearby evacuation sites. The language model (Google Gemini, or another service that speaks the OpenAI chat format, such as SEA-LION) reads current facts only through eleven read-only tools that call the same functions as the map, and under each answer the app itself lists the data rows those tools returned, with their source and data time. The model can also move the map to the earthquake, volcano, regency, or point in question. Limits live in server code, not only in the instructions to the model: tool rounds per question, a daily question cap, a per-network rate limit. The server stores no question or answer text. The assistant is off unless the server has a model provider key (`GEMINI_API_KEY`, or `ASISTEN_API_URL` with its key and model for another provider); how well it answers has not been measured yet.
 - **Data for other apps.** A developer API (`/api/v1`) with free API keys and a documentation page lets other teams read the earthquakes, volcano levels, weather warnings, outlook, and notification stream the map itself uses.
 
@@ -212,7 +214,7 @@ flowchart LR
 ```
 
 - **Server.** Express 5 with plain SQL on PostGIS, so every spatial query can be read and cited. Distances are computed on the ellipsoid (`geography`); nearest neighbours use GiST indexes. External calls are cached, and a slow or failing source never breaks the rest of a response.
-- **Web.** Vanilla JavaScript on Vite and Leaflet, with no CSS framework. The font is self-hosted (±27 KB).
+- **Web.** Vanilla JavaScript on Vite and Leaflet, with no CSS framework. The font is self-hosted (±27 KB). MapLibre GL JS draws the optional 3D terrain view and is loaded on demand.
 - **Recorder.** A separate Node package with no dependency on the server. It writes append-only files, so a revised product shows up as a new file instead of overwriting the old one.
 - **Shared definitions.** The server reuses the recorder's parsers for BMKG CEWS, PVMBG, and the ensemble summary, and the outlook rules and rain reader live in the recorder too. The app and the research archive therefore count things the same way, and the recorder can compute the SIGAP outlook on its own.
 
