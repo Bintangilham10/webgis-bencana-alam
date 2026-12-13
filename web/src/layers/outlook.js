@@ -9,12 +9,37 @@ import { CEWS_LEVELS, NO_DATA_STYLE, pillStyle, WARNING_LEVEL_STYLES } from '../
 // Satu lapisan GeoJSON dipakai bersama oleh empat tampilan yang dipilih di panel
 // Lapisan: level tertinggi, atau salah satu bahaya.
 
+// Pemicu hujan SIGAP-L (recorder/src/lib/rules.json): skor dari hujan hari itu dan
+// jumlah hujan dua hari sebelumnya, dikalikan kelas zona bahaya di titik pantau.
+const triggerNote = (zone) => `Pemicu hujan (hujan hari itu dan dua hari sebelumnya) × kelas zona bahaya ${zone} InaRISK di titik pantau.`;
 export const OUTLOOK_VIEWS = [
   { id: 'tertinggi', label: 'Tertinggi', note: 'Level tertinggi dari hujan lebat, banjir, dan tanah longsor.' },
   { id: 'hujan', label: 'Hujan lebat', note: 'Hujan harian tertinggi (kategori BMKG): lebat Waspada, sangat lebat Siaga, ekstrem Awas.' },
-  { id: 'banjir', label: 'Banjir', note: 'Hujan tertinggi × kelas zona bahaya banjir InaRISK di titik pantau.' },
-  { id: 'longsor', label: 'Tanah longsor', note: 'Hujan tertinggi × kelas zona bahaya longsor InaRISK; akumulasi 3 hari ≥ 100 mm dihitung setara hujan lebat.' },
+  { id: 'banjir', label: 'Banjir', note: triggerNote('banjir') },
+  { id: 'longsor', label: 'Tanah longsor', note: triggerNote('longsor') },
 ];
+
+// Keterangan tampilan mengikuti versi aturan run yang sedang ditampilkan, bukan versi
+// terbaru: tanah longsor memakai pemicu hujan sejak v1.0 dan banjir sejak v1.1. Run
+// lama tetap dijelaskan dengan aturan lamanya. Versi yang belum diketahui (data belum
+// dimuat) dijelaskan dengan aturan yang berlaku sekarang.
+const versionOf = (text) => {
+  const match = /^v(\d+)\.(\d+)/.exec(text ?? '');
+  return match ? [Number(match[1]), Number(match[2])] : [Infinity, 0];
+};
+const atLeast = (version, major, minor) => {
+  const [a, b] = versionOf(version);
+  return a > major || (a === major && b >= minor);
+};
+export function viewNote(viewId, rulesVersion) {
+  if (viewId === 'longsor' && !atLeast(rulesVersion, 1, 0)) {
+    return `Aturan ${rulesVersion}: hujan harian tertinggi × kelas zona bahaya longsor InaRISK; akumulasi 3 hari ≥ 100 mm dihitung setara hujan lebat.`;
+  }
+  if (viewId === 'banjir' && !atLeast(rulesVersion, 1, 1)) {
+    return `Aturan ${rulesVersion}: hujan harian tertinggi × kelas zona bahaya banjir InaRISK di titik pantau.`;
+  }
+  return OUTLOOK_VIEWS.find((v) => v.id === viewId).note;
+}
 export const HAZARD_NAMES = { hujan: 'Hujan lebat', banjir: 'Banjir', longsor: 'Tanah longsor' };
 // Titik yang dibuka "cek risiko": bahaya berzona lebih informatif daripada titik hujan.
 const CHECK_ORDER = ['longsor', 'banjir', 'hujan'];
@@ -54,9 +79,12 @@ function worstPoint(region, view) {
 
 // Teks legenda yang baru diketahui setelah data dimuat diperbarui di legenda yang tampil.
 let legendText = 'Memuat indikasi…';
-function fillLegend(text) {
+let legendRules = null;
+function fillLegend(text, rulesVersion) {
   legendText = text;
+  legendRules = rulesVersion;
   for (const el of document.querySelectorAll('[data-legend-live="outlook"]')) el.textContent = text;
+  for (const el of document.querySelectorAll('[data-legend-note]')) el.textContent = viewNote(el.dataset.legendNote, rulesVersion);
 }
 
 const swatch = (level) => {
@@ -69,7 +97,7 @@ export const outlookLegend = (viewId) => () => `
   <p class="legend-note" data-legend-live="outlook">${escapeHtml(legendText)}</p>
   ${[3, 2, 1, 0].map((level) => `<div class="legend-row">${swatch(level)}${WARNING_LEVEL_STYLES[level].label}</div>`).join('')}
   <div class="legend-row">${swatch(null)}${NO_DATA_STYLE.label}</div>
-  <p class="legend-note">${escapeHtml(OUTLOOK_VIEWS.find((v) => v.id === viewId).note)}</p>
+  <p class="legend-note" data-legend-note="${viewId}">${escapeHtml(viewNote(viewId, legendRules))}</p>
   <p class="legend-note">Indikasi sistem, bukan peringatan resmi. Aturan longsor sudah diuji pada longsor 2022–2025; aturan banjir memakai pemicu yang sama dan baru diperiksa pada banjir Okt–Nov 2026; hujan lebat masih aturan awal.</p>`;
 
 function hazardRow(region, hazard, view) {
@@ -102,7 +130,10 @@ function popupHtml(region, { view, data, official }) {
       <p class="popup-sub">${escapeHtml(region.provinsi)} · indikasi ${escapeHtml(outlookPeriod(data))}</p>
       <ul class="outlook-hazards">${['hujan', 'banjir', 'longsor'].map((hazard) => hazardRow(region, hazard, view)).join('')}</ul>
       ${officialRow}
-      ${point ? `<button type="button" class="btn btn-secondary btn-block" data-action="outlook-check">${icons.pin}Cek risiko di titik pantau</button>` : ''}
+      <div class="popup-actions">
+        ${point ? `<button type="button" class="btn btn-secondary btn-block" data-action="outlook-check">${icons.pin}Cek risiko di titik pantau</button>` : ''}
+        <button type="button" class="btn btn-secondary btn-block" data-action="outlook-analyze">${icons.region}Analisis wilayah</button>
+      </div>
       <p class="popup-source">
         Indikasi sistem ${escapeHtml(run.rules_version)}; bukan peringatan resmi. Aturan longsor diuji pada longsor 2022–2025; aturan banjir memakai
         pemicu yang sama dan baru diperiksa pada banjir Okt–Nov 2026; aturan hujan lebat belum dikalibrasi. Dihitung ${escapeHtml(wib(run.finished_at))} WIB;
@@ -112,8 +143,10 @@ function popupHtml(region, { view, data, official }) {
 }
 
 // officialRain(kode) → { level, period } | null: peringatan CEWS BMKG untuk dibandingkan.
-// onCheckPoint({ lat, lon, hazard, region }) dipanggil dari tombol cek risiko di popup.
-export function createOutlookLayer({ onError, onCheckPoint, officialRain = () => null }) {
+// onCheckPoint({ lat, lon, hazard, region }) dipanggil dari tombol cek risiko di popup;
+// onAnalyze({ kode, nama, provinsi, hazard }) dari tombol analisis wilayah (hazard =
+// bahaya yang sedang ditampilkan, bila tampilannya banjir atau tanah longsor).
+export function createOutlookLayer({ onError, onCheckPoint, onAnalyze, officialRain = () => null }) {
   const renderer = L.canvas({ pane: 'warnings' });
   let data = null;
   let byKode = new Map();
@@ -140,7 +173,8 @@ export function createOutlookLayer({ onError, onCheckPoint, officialRain = () =>
         () =>
           data && regionOf(feature)
             ? popupHtml(regionOf(feature), { view, data, official: officialRain(f.properties.kode) })
-            : `<div class="popup"><h3>${escapeHtml(f.properties.nama)}</h3><p class="popup-sub">Indikasi SIGAP untuk kab/kota ini belum tersedia.</p></div>`,
+            : `<div class="popup"><h3>${escapeHtml(f.properties.nama)}</h3><p class="popup-sub">Indikasi SIGAP untuk kab/kota ini belum tersedia.</p>
+                 <button type="button" class="btn btn-secondary btn-block" data-action="outlook-analyze">${icons.region}Analisis wilayah</button></div>`,
         { maxWidth: 320 },
       );
       feature.on('popupopen', ({ popup }) => {
@@ -149,6 +183,18 @@ export function createOutlookLayer({ onError, onCheckPoint, officialRain = () =>
           const point = worstPoint(region, view);
           feature.closePopup();
           onCheckPoint?.({ ...point, region });
+        });
+        // Analisis wilayah tetap bisa dibuka saat indikasinya kosong: sebaran kelas
+        // bahaya tidak bergantung pada prakiraan.
+        popup.getElement().querySelector('[data-action="outlook-analyze"]')?.addEventListener('click', () => {
+          const region = regionOf(feature);
+          feature.closePopup();
+          onAnalyze?.({
+            kode: f.properties.kode,
+            nama: region?.nama ?? f.properties.nama,
+            provinsi: region?.provinsi ?? '',
+            hazard: view === 'banjir' || view === 'longsor' ? view : undefined,
+          });
         });
       });
       feature.on('mouseover', () => feature.setStyle({ weight: 2.2, fillOpacity: (levelIn(regionOf(feature), view) > 0 ? 0.6 : 0.2) * fade() }));
@@ -219,6 +265,7 @@ export function createOutlookLayer({ onError, onCheckPoint, officialRain = () =>
         data.window?.expired
           ? `Indikasi terakhir (dihitung ${wib(data.run.finished_at)} WIB) sudah kedaluwarsa`
           : `Prakiraan ${outlookPeriod(data)}, dihitung ${wib(data.run.finished_at)} WIB`,
+        data.run.rules_version,
       );
       restyle();
       return data;
