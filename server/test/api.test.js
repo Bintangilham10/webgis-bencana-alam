@@ -2430,6 +2430,42 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
       }
     });
 
+    test('hitungan berat bergiliran di satu koneksi; yang melewati batas waktu menjadi 503 dan tidak merusak antrean', async () => {
+      const { denganKoneksi, muatDasar, tumpangTindih } = await import('../src/risk/analisis-wilayah.js');
+      // Kueri yang sengaja lambat (0,5 detik) dengan batas 50 ms: dibatalkan basis data,
+      // dan galatnya untuk pengguna, bukan pesan basis data.
+      const mulai = Date.now();
+      await assert.rejects(
+        denganKoneksi((tanya) => tanya('SELECT pg_sleep(0.5)'), '50ms'),
+        (err) => err.status === 503 && err.reason === 'terlalu_berat' && !/statement|timeout/i.test(err.message),
+      );
+      assert.ok(Date.now() - mulai < 400, 'dibatalkan sebelum kuerinya selesai');
+      // Batas waktu yang bukan angka dan satuan ditolak sebelum menyentuh basis data.
+      await assert.rejects(muatDasar('96.01', 'longsor', { batasWaktu: "1s'; DROP TABLE wilayah; --" }), /batas waktu tidak sah/);
+      // Hitungan bergiliran: yang kedua baru mulai setelah yang pertama selesai.
+      const urutan = [];
+      await Promise.all([
+        denganKoneksi(async (tanya) => {
+          urutan.push('a-mulai');
+          await tanya('SELECT pg_sleep(0.15)');
+          urutan.push('a-selesai');
+        }),
+        denganKoneksi(async () => {
+          urutan.push('b-mulai');
+        }),
+      ]);
+      assert.deepEqual(urutan, ['a-mulai', 'a-selesai', 'b-mulai']);
+      // Sesudah kegagalan, antrean tetap jalan; beberapa hitungan sekaligus semuanya selesai.
+      const [a, b, c] = await Promise.all([muatDasar('96.01', 'longsor'), muatDasar('96.01', 'banjir'), tumpangTindih('96.01')]);
+      dekat(a.bahaya.kelas.find((k) => k.id === 'tinggi').persen_wilayah, 47.5, 0.05, 'longsor tinggi sesudah antrean');
+      dekat(b.bahaya.kelas.find((k) => k.id === 'tinggi').persen_wilayah, 35, 0.05, 'banjir tinggi sesudah antrean');
+      dekat(c.gabungan.persen_wilayah, 57.5, 0.05, 'gabungan sesudah antrean');
+      // Tanpa kelas adalah sisa wilayah, jadi keempat bagian berjumlah tepat seluas wilayah.
+      const jumlah = a.bahaya.kelas.reduce((total, k) => total + k.luas_km2, 0) + a.bahaya.tanpa_kelas_km2;
+      dekat(jumlah, a.wilayah.luas_km2, 0.0002, 'jumlah bagian');
+      assert.equal(typeof a.zona[0].geometry, 'string');
+    });
+
     test('daftar wilayah untuk pemilih hanya memuat kab/kota beserta provinsinya', async () => {
       const { status, body } = await getJson('/analisis-wilayah');
       assert.equal(status, 200);

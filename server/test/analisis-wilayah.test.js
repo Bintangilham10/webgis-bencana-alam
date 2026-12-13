@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { landslideTrigger, RULES_VERSION } from '../src/lib/warning-rules.js';
-import { BAHAYA, POLA_KODE, selangWilson, susunPeta, susunRingkasan, uraiAlasan } from '../src/risk/analisis-wilayah.js';
+import { BAHAYA, galatTerlaluBerat, POLA_KODE, selangWilson, susunPeta, susunRingkasan, ukuranGeometri, uraiAlasan } from '../src/risk/analisis-wilayah.js';
+import { simpanTerbatas } from '../src/routes/analisis-wilayah.js';
 
 // Bagian analisis wilayah yang tidak membutuhkan basis data. Hitungan luas kelas dan
 // kueri spasialnya diuji di api.test.js (blok "analisis wilayah").
@@ -72,15 +73,16 @@ describe('analisis wilayah: fungsi murni', () => {
     kode: '99.01',
     idBahaya: 'longsor',
     wilayah: { kode: '99.01', nama: 'Kabupaten Contoh', tingkat: 'kabupaten', provinsi: { kode: '99', nama: 'Provinsi Contoh' }, luas_km2: 100, bagian: 2, bbox: [110, -7.1, 110.1, -7], titik: { lat: -7.05, lon: 110.05 }, sumber_batas: 'uji' },
-    batas: { type: 'MultiPolygon', coordinates: [] },
-    induk: { kode: '99', nama: 'Provinsi Contoh', bbox: [109, -8, 111, -6], geometry: { type: 'MultiPolygon', coordinates: [] } },
+    // Geometri disimpan sebagai teks GeoJSON, seperti yang dikembalikan PostGIS.
+    batas: '{"type":"MultiPolygon","coordinates":[]}',
+    induk: { kode: '99', nama: 'Provinsi Contoh', bbox: [109, -8, 111, -6], geometry: '{"type":"MultiPolygon","coordinates":[]}' },
     bahaya: {
       id: 'longsor', nama: 'Tanah longsor', sumber: 'InaRISK BNPB', resolusi_derajat: 0.005, resolusi_m: 550, status: 'ada', metode: 'potong_sel_di_batas',
       kelas: [{ nilai: 1, id: 'rendah', label: 'Rendah', luas_km2: 10, persen_wilayah: 10 }, { nilai: 2, id: 'sedang', label: 'Sedang', luas_km2: 20, persen_wilayah: 20 }, { nilai: 3, id: 'tinggi', label: 'Tinggi', luas_km2: 30, persen_wilayah: 30 }],
       berkelas_km2: 60, berkelas_persen: 60, tanpa_kelas_km2: 40, tanpa_kelas_persen: 40,
       ringkasan_tersimpan: { metode: 'hitung_sel_utuh', rendah_km2: 12, sedang_km2: 40, tinggi_km2: 55, berkelas_km2: 107, selisih_wilayah_km2: -7, melebihi_wilayah: true },
     },
-    zona: [{ kelas: 0, luas_km2: 40, geometry: { type: 'MultiPolygon', coordinates: [] } }, { kelas: 3, luas_km2: 30, geometry: { type: 'MultiPolygon', coordinates: [] } }],
+    zona: [{ kelas: 0, luas_km2: 40, geometry: '{"type":"MultiPolygon","coordinates":[]}' }, { kelas: 3, luas_km2: 30, geometry: '{"type":"Polygon","coordinates":[[[110,-7],[110.1,-7],[110.1,-7.1],[110,-7]]]}' }],
     riwayat: { status: 'ada', jumlah: 2, per_kelas: { rendah: 0, sedang: 0, tinggi: 1, tanpa_nilai: 1 } },
     catatan: [{ id: 'a', tanggal: '2020-01-02', presisi: 'hari', kelas: 'tinggi', lat: -7.05, lon: 110.05 }],
     fasilitas: { status: 'kosong', jumlah: 0, di_kelas_tinggi: 0, per_kategori: [] },
@@ -101,12 +103,61 @@ describe('analisis wilayah: fungsi murni', () => {
     for (const { pesan } of ringkasan.kualitas) assert.doesNotMatch(pesan, /SELECT|ST_|undefined|null/);
   });
 
-  test('peta memakai geometri yang sama dengan ringkasan: kelas 0 menjadi tanpa_kelas', () => {
-    const peta = susunPeta(dasar());
+  test('peta disusun sebagai teks JSON yang sah: kelas 0 menjadi tanpa_kelas, geometri tidak berubah', () => {
+    const teks = susunPeta(dasar());
+    assert.equal(typeof teks, 'string');
+    const peta = JSON.parse(teks);
+    assert.deepEqual(peta.kelas.features[1].geometry.coordinates[0][1], [110.1, -7]);
+    assert.deepEqual([peta.kode, peta.bahaya, peta.resolusi_derajat, peta.batas.properties], ['99.01', 'longsor', 0.005, { kode: '99.01', nama: 'Kabupaten Contoh' }]);
+    // Wilayah tanpa provinsi induk: kunci provinsi tetap ada dan bernilai null.
+    assert.equal(JSON.parse(susunPeta({ ...dasar(), induk: null })).provinsi, null);
     assert.deepEqual(peta.kelas.features.map((f) => [f.properties.kelas, f.properties.nilai, f.properties.luas_km2]), [['tanpa_kelas', 0, 40], ['tinggi', 3, 30]]);
     assert.deepEqual(peta.catatan.features[0].geometry, { type: 'Point', coordinates: [110.05, -7.05] });
     assert.equal(peta.provinsi.properties.nama, 'Provinsi Contoh');
     assert.equal(peta.titik_pantau.features.length, 2);
     assert.equal(RULES_VERSION.startsWith('v'), true);
+  });
+
+  test('ukuran geometri = panjang teks batas, provinsi, dan semua kelas', () => {
+    const d = dasar();
+    assert.equal(ukuranGeometri(d), d.batas.length + d.induk.geometry.length + d.zona[0].geometry.length + d.zona[1].geometry.length);
+    assert.equal(ukuranGeometri(null), 0);
+  });
+
+  test('hitungan yang melewati batas waktu menjadi galat 503 dengan pesan untuk pengguna', () => {
+    const err = galatTerlaluBerat();
+    assert.deepEqual([err.status, err.reason], [503, 'terlalu_berat']);
+    assert.match(err.message, /terlalu berat/);
+    assert.doesNotMatch(err.message, /statement|timeout|SQL/i);
+  });
+
+  test('cache berbatas ukuran: yang tertua dibuang, yang baru dihitung tetap disimpan, yang gagal tidak disimpan', async () => {
+    let panggilan = 0;
+    const ambil = simpanTerbatas(
+      async (kunci) => {
+        panggilan++;
+        if (kunci === 'gagal') throw new Error('gagal');
+        return { besar: Number(kunci) };
+      },
+      { ttlMs: 60_000, maksEntri: 3, maksUkuran: 100, ukuran: (hasil) => hasil.besar },
+    );
+    await ambil('40');
+    await ambil('40');
+    assert.equal(panggilan, 1, 'permintaan kedua dijawab dari simpanan');
+    await ambil('50');
+    assert.deepEqual([ambil.jumlah(), ambil.ukuranTotal()], [2, 90]);
+    // 40 + 50 + 30 = 120 > 100: yang tertua (40) dibuang.
+    await ambil('30');
+    await new Promise((selesai) => setImmediate(selesai));
+    assert.deepEqual([ambil.jumlah(), ambil.ukuranTotal()], [2, 80]);
+    await ambil('40');
+    assert.equal(panggilan, 4, 'yang sudah dibuang dihitung lagi');
+    // Satu hasil yang lebih besar dari seluruh anggaran tetap dijawab dan disimpan sendirian.
+    await ambil('500');
+    await new Promise((selesai) => setImmediate(selesai));
+    assert.deepEqual([ambil.jumlah(), ambil.ukuranTotal()], [1, 500]);
+    await assert.rejects(ambil('gagal'), /gagal/);
+    await new Promise((selesai) => setImmediate(selesai));
+    assert.equal(ambil.jumlah(), 1);
   });
 });
