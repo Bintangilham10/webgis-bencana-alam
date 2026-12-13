@@ -1,0 +1,219 @@
+/* ---------- Tampilan medan 3D (features/terrain.js) ---------- */
+/* Adegan MapLibre berada di dalam elemen peta Leaflet: di atas pane peta 2D
+   (z-index sampai 400) dan di bawah kontrolnya (1000), jadi bilah alat, legenda,
+   panah utara, dan atribusi tetap dipakai apa adanya. */
+.map3d {
+  inset: 0;
+  z-index: 500;
+  background: var(--map-bg);
+}
+
+.map3d[hidden] {
+  display: none;
+}
+
+/* Gaya MapLibre dimuat belakangan dan memasang position: relative serta font
+   sendiri di wadahnya; keduanya ditimpa di sini. */
+.map3d,
+.map3d.maplibregl-map {
+  position: absolute;
+  font: inherit;
+}
+
+/* Peta 2D tetap hidup di belakang adegan, tetapi tidak perlu digambar. Skala
+   batang dan koordinat kursornya milik tampilan 2D; di 3D diganti keterangan
+   elevasi di bawah. */
+#map.is-3d .leaflet-map-pane {
+  visibility: hidden;
+}
+
+#map.is-3d .leaflet-control-scale,
+#map.is-3d .map-readout {
+  display: none;
+}
+
+/* ---------- Tombol bertulisan di bilah alat ---------- */
+.tool-text {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.tool-text--sm {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* Selama kode dan ubin pertama dimuat, tombol 3D berdenyut pelan. */
+.tool[aria-busy='true'] .tool-text {
+  animation: terrain-busy 1s ease-in-out infinite alternate;
+}
+
+@keyframes terrain-busy {
+  to {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- Panah utara ---------- */
+/* Di 3D peta bisa diputar: panahnya ikut berputar dan menjadi tombol untuk
+   meluruskan arah. --bearing diisi dari arah kamera (derajat). */
+.north-arrow svg {
+  transform: rotate(calc(var(--bearing, 0) * -1deg));
+}
+
+.north-arrow.is-button {
+  cursor: pointer;
+}
+
+.north-arrow.is-button:hover {
+  color: var(--ink);
+}
+
+/* ---------- Keterangan elevasi ---------- */
+.map3d-readout {
+  position: absolute;
+  z-index: 1000;
+  right: var(--gap);
+  bottom: 30px;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font: 11px/1.5 var(--mono);
+  color: var(--ink-2);
+  pointer-events: none;
+}
+
+.map3d-readout b {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+#map.is-3d .map3d-readout {
+  display: flex;
+}
+
+/* Petunjuk pilih titik (cek risiko) lebih penting daripada petunjuk 3D. */
+.leaflet-container.is-picking .map3d-hint {
+  display: none;
+}
+
+/* ---------- Penanda dan label salinan dari peta 2D ---------- */
+/* Pembungkus tanpa ukuran tepat di titiknya; ikon Leaflet di dalamnya sudah
+   membawa margin negatif yang menengahkannya. */
+.map3d-marker {
+  width: 0;
+  height: 0;
+}
+
+.map3d-label {
+  pointer-events: none;
+}
+
+.map3d-label > .leaflet-tooltip {
+  top: 0;
+  left: 0;
+}
+
+/* Selama memilih titik cek risiko, klik di atas penanda tetap memilih titik itu
+   (sama dengan peta 2D, lihat styles/map.css). */
+.leaflet-container.is-picking .map3d .maplibregl-canvas-container {
+  cursor: crosshair;
+}
+
+.leaflet-container.is-picking .map3d-marker .leaflet-marker-icon {
+  pointer-events: none;
+}
+
+/* ---------- Popup ---------- */
+/* Isinya elemen popup Leaflet yang dipindahkan, jadi cukup bingkainya yang
+   disamakan dengan .leaflet-popup-content-wrapper. */
+.map3d-popup {
+  z-index: 900;
+}
+
+.map3d-popup .maplibregl-popup-content {
+  padding: 14px 16px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  font: inherit;
+  color: var(--ink);
+  background: var(--glass-strong);
+  box-shadow: var(--shadow-3);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.map3d-popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.map3d-popup.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.map3d-popup.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip {
+  border-top-color: var(--glass-strong);
+}
+
+.map3d-popup.maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.map3d-popup.maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.map3d-popup.maplibregl-popup-anchor-top-right .maplibregl-popup-tip {
+  border-bottom-color: var(--glass-strong);
+}
+
+.map3d-popup.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: var(--glass-strong);
+}
+
+.map3d-popup.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: var(--glass-strong);
+}
+
+.map3d-popup .maplibregl-popup-close-button {
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font: 400 20px/27px var(--font);
+  color: var(--ink-3);
+}
+
+.map3d-popup .maplibregl-popup-close-button:hover {
+  color: var(--ink);
+  background: var(--surface-3);
+}
+
+/* ---------- Panel Lapisan selama 3D terbuka ---------- */
+.switch-list li.is-2d-only .switch-symbol,
+.switch-list li.is-2d-only .switch-text {
+  opacity: 0.45;
+}
+
+.panel-note--3d {
+  margin: 0 0 12px;
+}
+
+/* ---------- Layar sempit ---------- */
+@media (max-width: 767.98px) {
+  /* Bilah alat sudah penuh di HP: pembesaran relief dan putar keliling hanya di
+     layar lebar. */
+  .tool-group[data-group='terrain-tools'] {
+    display: none;
+  }
+
+  /* Di atas lembar bawah yang terlipat, di tempat skala batang peta 2D. Cukup
+     angka elevasinya, supaya tidak menimpa legenda di sebelah kirinya. */
+  .map3d-readout {
+    bottom: calc(var(--sheet-peek) + 44px);
+  }
+
+  .map3d-readout__long {
+    display: none;
+  }
+
+  /* Atribusi bertambah satu baris (sumber elevasi); legenda dinaikkan supaya
+     tidak tertutup. */
+  #map.is-3d .leaflet-bottom.leaflet-left .leaflet-control {
+    margin-bottom: 46px;
+  }
+}
