@@ -125,21 +125,32 @@ export async function buildOutlook(runId, today) {
   };
 }
 
+// Pemuat indikasi run terakhir, atau null bila belum ada run. Dipakai bersama oleh
+// /api/outlook dan analisis wilayah (routes/analisis-wilayah.js), supaya keduanya
+// membaca run dan jendela hari yang sama dari satu cache.
 // today() dapat diganti saat test supaya jendela hari tidak bergantung jam.
-export function createOutlookRouter({ today = () => wibDate(new Date()) } = {}) {
-  const router = Router();
+export function createOutlookLoader({ today = () => wibDate(new Date()) } = {}) {
   // Satu run tidak berubah, tetapi jendelanya bergeser tiap tengah malam WIB.
   const loadOutlook = memoize((key) => {
     const [runId, day] = key.split('|');
     return buildOutlook(Number(runId), day);
   }, 24 * 60 * 60 * 1000, { maxEntries: 4 });
 
-  router.get('/outlook', async (req, res) => {
+  return async () => {
     const { rows } = await query('SELECT max(id) AS id FROM indikasi_run');
-    if (rows[0].id === null) {
+    return rows[0].id === null ? null : loadOutlook(`${rows[0].id}|${today()}`);
+  };
+}
+
+export function createOutlookRouter({ today, load = createOutlookLoader(today ? { today } : {}) } = {}) {
+  const router = Router();
+
+  router.get('/outlook', async (req, res) => {
+    const outlook = await load();
+    if (!outlook) {
       return res.status(404).json({ error: 'Indikasi SIGAP belum tersedia: run pertama belum selesai' });
     }
-    res.set('Cache-Control', 'public, max-age=300').json(await loadOutlook(`${rows[0].id}|${today()}`));
+    res.set('Cache-Control', 'public, max-age=300').json(outlook);
   });
   return router;
 }
