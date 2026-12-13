@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.13.22.17.008</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-14T05:35:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-14T05:40:00+07:00</effective>
+    <expires>2026-12-14T07:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Bengkulu</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 14 December 2026, 05:40 WIB di sebagian wilayah Bengkulu, khususnya di BINDURIANG, SINDANG BELITI ILIR, SINDANG BELITI ULU.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 14 December 2026, 07:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CBK/2026/12/14/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Bengkulu</areaDesc>
+      <polygon>-3.412,102.805 -3.429,102.792 -3.454,102.758 -3.479,102.754 -3.507,102.737 -3.498,102.731 -3.500,102.696 -3.494,102.709 -3.455,102.730 -3.442,102.731 -3.418,102.723 -3.410,102.738 -3.380,102.760 -3.390,102.780 -3.403,102.791 -3.408,102.805 -3.412,102.805</polygon>
+      <polygon>-3.431,102.855 -3.454,102.846 -3.465,102.848 -3.485,102.840 -3.507,102.837 -3.538,102.841 -3.535,102.827 -3.529,102.824 -3.530,102.810 -3.537,102.797 -3.512,102.760 -3.519,102.745 -3.519,102.735 -3.507,102.737 -3.479,102.754 -3.454,102.758 -3.429,102.792 -3.412,102.805 -3.402,102.825 -3.403,102.835 -3.407,102.841 -3.431,102.855</polygon>
+      <polygon>-3.366,102.943 -3.404,102.947 -3.423,102.935 -3.440,102.929 -3.454,102.914 -3.474,102.902 -3.491,102.901 -3.504,102.914 -3.512,102.907 -3.519,102.905 -3.574,102.904 -3.596,102.898 -3.616,102.900 -3.609,102.891 -3.579,102.886 -3.537,102.847 -3.538,102.841 -3.507,102.837 -3.485,102.840 -3.465,102.848 -3.454,102.846 -3.431,102.855 -3.419,102.856 -3.405,102.869 -3.389,102.873 -3.385,102.878 -3.391,102.880 -3.383,102.884 -3.381,102.878 -3.402,102.859 -3.399,102.856 -3.371,102.866 -3.344,102.862 -3.345,102.870 -3.334,102.879 -3.331,102.887 -3.326,102.898 -3.354,102.888 -3.376,102.892 -3.378,102.911 -3.369,102.926 -3.364,102.943 -3.366,102.943</polygon>
+    </area>
+  </info>
+</alert>
