@@ -30,6 +30,8 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
   let placesOverride = null;
   // Tanggal "hari ini" (WIB) untuk jendela indikasi SIGAP.
   let outlookToday = '2026-09-29';
+  // "Sekarang" untuk analisis wilayah (waktu susun ringkasan dan ujung jejak indikasi).
+  let analysisNow = new Date('2026-09-29T03:00:00Z');
   // Layanan rute palsu (Valhalla, OSRM) dan paparan zona bahaya, diatur per test.
   let routeFakes = {};
   const services = {
@@ -39,6 +41,7 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
     // asisten membuat aplikasinya sendiri dengan model palsu.
     asisten: { settings: null },
     outlook: { today: () => outlookToday },
+    analisisWilayah: { now: () => analysisNow },
     route: {
       valhalla: (...args) => routeFakes.valhalla(...args),
       osrm: (...args) => routeFakes.osrm(...args),
@@ -2222,6 +2225,221 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
       const blocked = await ask('satu lagi');
       assert.equal(blocked.status, 429);
       assert.match((await blocked.json()).error, /Kuota pertanyaan asisten hari ini sudah habis/);
+    });
+  });
+  describe('analisis wilayah: kelas bahaya dipotong di batas kab/kota', () => {
+    // Kabupaten Potong = persegi 0,1° × 0,1° (120,0..120,1; −3,1..−3,0). Rasternya
+    // sengaja digeser setengah sel (kiri atas 119,9975; −2,9975), jadi sel di tepi
+    // barat dan utara terpotong garis batas. Longsor: kolom 1–10 tinggi, kolom 11–14
+    // sedang. Banjir: kolom 6–12 tinggi. Lebar tiap jalur terhadap wilayah:
+    //   longsor tinggi 120,0000–120,0475 = 47,5%; sedang 120,0475–120,0675 = 20%;
+    //   tanpa kelas 120,0675–120,1 = 32,5%; banjir tinggi 120,0225–120,0575 = 35%;
+    //   irisan dua kelas tinggi 120,0225–120,0475 = 25%; gabungan 57,5%.
+    // Semua jalur membentang di rentang lintang yang sama, jadi luas geodesiknya
+    // sebanding dengan lebarnya dalam derajat.
+    const dekat = (nilai, harapan, toleransi, pesan) => assert.ok(Math.abs(nilai - harapan) <= toleransi, `${pesan}: ${nilai} (harapan ${harapan} ± ${toleransi})`);
+    let rulesVersion;
+
+    before(async () => {
+      ({ RULES_VERSION: rulesVersion } = await import('../src/lib/warning-rules.js'));
+      outlookToday = '2026-09-29';
+      analysisNow = new Date('2026-09-29T03:00:00Z');
+      const square = (w, s, e, n) => `ST_Multi(ST_MakeEnvelope(${w}, ${s}, ${e}, ${n}, 4326))`;
+      const point = (lon, lat) => `ST_SetSRID(ST_MakePoint(${lon}, ${lat}), 4326)`;
+      await pool.query(`
+        INSERT INTO wilayah (kode, nama, tingkat, induk_kode, titik, geom) VALUES
+          ('96', 'Provinsi Tiga', 'provinsi', NULL, ${point(120.5, -3.5)}, ${square(119.5, -4, 121.5, -2.5)}),
+          ('96.01', 'Kabupaten Potong', 'kabupaten', '96', ${point(120.05, -3.05)}, ${square(120, -3.1, 120.1, -3)}),
+          ('96.02', 'Kota Tanpa Kelas', 'kota', '96', ${point(121.05, -3.05)}, ${square(121, -3.1, 121.1, -3)})`);
+      const kosong = "ST_AddBand(ST_MakeEmptyRaster(40, 40, 119.9975, -2.9975, 0.005, -0.005, 0, 0, 4326), '8BUI'::text, 0, 0)";
+      await pool.query(`
+        INSERT INTO bahaya_raster (hazard, rast) VALUES
+          ('longsor', ST_SetValues(ST_SetValues(${kosong}, 1, 1, 1, 10, 40, 3), 1, 11, 1, 4, 40, 2)),
+          ('banjir', ST_SetValues(${kosong}, 1, 6, 1, 7, 40, 3))`);
+      // Ringkasan hitung sel utuh yang sengaja melebihi luas wilayah (±122,9 km²).
+      await pool.query("INSERT INTO wilayah_bahaya (kode, hazard, rendah_km2, sedang_km2, tinggi_km2) VALUES ('96.01', 'longsor', 0, 30, 100)");
+      await pool.query(`
+        INSERT INTO events (id, source, hazard, occurred_at, props, geom) VALUES
+          ('uji:aw-1', 'pvmbg', 'longsor', '2021-02-03T00:00:00Z', '{"tanggal":"2021-02-03","presisi_tanggal":"hari","kecamatan":"Lereng","desa":"Batu","tipe":"Longsoran","sumber":"pvmbg-lapangan"}', ${point(120.02, -3.05)}),
+          ('uji:aw-2', 'pvmbg', 'longsor', '2021-11-01T00:00:00Z', '{"tanggal":"2021-11-01","presisi_tanggal":"bulan","kecamatan":"LERENG"}', ${point(120.09, -3.05)}),
+          ('uji:aw-3', 'pvmbg', 'longsor', '2019-01-01T00:00:00Z', '{"tanggal":"2019-01-01","presisi_tanggal":"tahun","kecamatan":"B"}', ${point(120, -3.02)}),
+          ('uji:aw-4', 'pvmbg', 'longsor', '2022-05-05T00:00:00Z', '{"tanggal":"2022-05-05","presisi_tanggal":"hari"}', ${point(120.3, -3.05)})`);
+      await pool.query(`
+        INSERT INTO facilities (id, category, name, geom) VALUES
+          ('uji:aw-f1', 'rumah_sakit', 'RS Uji Potong', ${point(120.02, -3.05)}),
+          ('uji:aw-f2', 'evakuasi', 'Lapangan Uji Potong', ${point(120.09, -3.03)})`);
+      await pool.query(`
+        INSERT INTO titik_pantau (kode, hazard, urutan, kelas, piksel, geom) VALUES
+          ('96.01', 'longsor', 1, 3, 100, ${point(120.02, -3.05)}),
+          ('96.01', 'acuan', 1, 0, 0, ${point(120.05, -3.05)})`);
+
+      // Run indikasi terbaru hanya memuat Kabupaten Potong. Alasan ditulis dalam
+      // bentuk yang disimpan aturan bersama, supaya uraiannya bisa diuji.
+      const { rows } = await pool.query(
+        `INSERT INTO indikasi_run (started_at, finished_at, rules_version, forecast_from, forecast_to, locations, locations_failed)
+         VALUES ('2026-09-29T00:00:00Z', '2026-09-29T00:10:00Z', $1, '2026-09-29', '2026-10-02', 1, 0) RETURNING id`,
+        [rulesVersion],
+      );
+      const run = rows[0].id;
+      const alasan = (hari, sebelum, teks) => `hujan ${hari} mm pada hari itu dan ${sebelum} mm dalam dua hari sebelumnya (${teks}); zona bahaya tinggi (InaRISK)`;
+      const titik = point(120.02, -3.05);
+      await pool.query(
+        `INSERT INTO indikasi_wilayah (run_id, kode, hazard, level, peak_date, reason, titik) VALUES
+           ($1, '96.01', 'hujan', 0, '2026-09-30', 'hujan tertinggi 40 mm/hari (hujan sedang)', ${titik}),
+           ($1, '96.01', 'banjir', 0, '2026-09-30', 'lokasi di luar zona bahaya InaRISK', ${titik}),
+           ($1, '96.01', 'longsor', 2, '2026-09-30', $2, ${titik})`,
+        [run, alasan('40', '50', 'pemicu hujan tingkat 2 dari 3')],
+      );
+      await pool.query(
+        `INSERT INTO indikasi_hari (run_id, kode, hazard, tanggal, level, hujan_mm, reason, titik) VALUES
+           ($1, '96.01', 'longsor', '2026-09-29', 0, 5, $2, ${titik}),
+           ($1, '96.01', 'longsor', '2026-09-30', 2, 40, $3, ${titik}),
+           ($1, '96.01', 'longsor', '2026-10-01', 1, 25.9, $4, ${titik}),
+           ($1, '96.01', 'hujan', '2026-09-30', 0, 40, 'hujan 40 mm/hari (hujan sedang)', ${titik})`,
+        [run, alasan('5', '0', 'di bawah ambang pemicu'), alasan('40', '50', 'pemicu hujan tingkat 2 dari 3'), alasan('25,9', '45', 'pemicu hujan tingkat 1 dari 3')],
+      );
+    });
+
+    test('luas tiap kelas mengikuti potongan di batas dan berjumlah tepat seluas wilayah', async () => {
+      const { status, body } = await getJson('/analisis-wilayah/96.01?bahaya=longsor');
+      assert.equal(status, 200);
+      assert.deepEqual(
+        [body.wilayah.kode, body.wilayah.nama, body.wilayah.tingkat, body.wilayah.provinsi, body.wilayah.bagian, body.wilayah.bbox],
+        ['96.01', 'Kabupaten Potong', 'kabupaten', { kode: '96', nama: 'Provinsi Tiga' }, 1, [120, -3.1, 120.1, -3]],
+      );
+      // Persegi 0,1° di lintang −3,05°: ±11,1 km × ±11,06 km.
+      dekat(body.wilayah.luas_km2, 122.9, 0.5, 'luas wilayah');
+      const { bahaya } = body;
+      assert.deepEqual([bahaya.id, bahaya.status, bahaya.metode, bahaya.resolusi_m], ['longsor', 'ada', 'potong_sel_di_batas', 550]);
+      const persen = Object.fromEntries(bahaya.kelas.map((k) => [k.id, k.persen_wilayah]));
+      dekat(persen.tinggi, 47.5, 0.05, 'persen tinggi');
+      dekat(persen.sedang, 20, 0.05, 'persen sedang');
+      assert.equal(persen.rendah, 0);
+      dekat(bahaya.tanpa_kelas_persen, 32.5, 0.05, 'persen tanpa kelas');
+      // Tidak ada luas yang hilang atau terhitung dua kali di garis batas.
+      const jumlah = bahaya.kelas.reduce((total, k) => total + k.luas_km2, 0) + bahaya.tanpa_kelas_km2;
+      dekat(jumlah, body.wilayah.luas_km2, 0.001, 'jumlah luas kelas dan tanpa kelas');
+      dekat(bahaya.berkelas_persen + bahaya.tanpa_kelas_persen, 100, 0.01, 'jumlah persen');
+      assert.equal(body.dibuat_pada, '2026-09-29T03:00:00.000Z');
+    });
+
+    test('ringkasan hitung sel utuh yang melebihi luas wilayah ditandai, tidak diubah', async () => {
+      const { body } = await getJson('/analisis-wilayah/96.01?bahaya=longsor');
+      const tersimpan = body.bahaya.ringkasan_tersimpan;
+      assert.deepEqual([tersimpan.metode, tersimpan.tinggi_km2, tersimpan.sedang_km2, tersimpan.berkelas_km2, tersimpan.melebihi_wilayah], ['hitung_sel_utuh', 100, 30, 130, true]);
+      assert.ok(tersimpan.selisih_wilayah_km2 < 0);
+      assert.ok(body.kualitas.some((k) => k.jenis === 'ringkasan_melebihi'));
+      const { rows } = await pool.query("SELECT tinggi_km2 FROM wilayah_bahaya WHERE kode = '96.01' AND hazard = 'longsor'");
+      assert.equal(rows[0].tinggi_km2, 100);
+    });
+
+    test('catatan longsor: titik di garis batas ikut, titik di luar tidak, kelas dari raster yang sama', async () => {
+      const { body } = await getJson('/analisis-wilayah/96.01?bahaya=longsor');
+      const { riwayat } = body;
+      assert.deepEqual([riwayat.status, riwayat.jumlah, riwayat.rentang], ['ada', 3, { awal: '2019-01-01', akhir: '2021-11-01' }]);
+      assert.deepEqual(riwayat.per_kelas, { rendah: 0, sedang: 0, tinggi: 2, tanpa_nilai: 1 });
+      assert.deepEqual(riwayat.per_tahun, [{ tahun: 2019, jumlah: 1 }, { tahun: 2021, jumlah: 2 }]);
+      // Catatan yang hanya mencatat tahun tidak ikut pola bulanan.
+      assert.deepEqual([riwayat.per_bulan[1], riwayat.per_bulan[10], riwayat.per_bulan[0], riwayat.tanpa_bulan], [1, 1, 0, 1]);
+      // Ejaan kecamatan disamakan; nama yang terpotong ("B") tidak ikut.
+      assert.deepEqual(riwayat.per_kecamatan, [{ nama: 'Lereng', jumlah: 2 }]);
+      const tinggi = riwayat.banding_luas.find((b) => b.kelas === 'tinggi');
+      assert.equal(tinggi.catatan, 2);
+      dekat(tinggi.persen_luas, 47.5, 0.1, 'persen luas kelas tinggi');
+      assert.ok(tinggi.selang95_persen[0] < tinggi.persen_catatan && tinggi.persen_catatan < tinggi.selang95_persen[1]);
+      assert.ok(riwayat.inventaris.jumlah >= 4);
+      assert.ok(riwayat.nasional === null || riwayat.nasional.jumlah >= 4);
+    });
+
+    test('fasilitas, titik pantau, dan peta berasal dari hitungan yang sama', async () => {
+      const { body } = await getJson('/analisis-wilayah/96.01?bahaya=longsor');
+      assert.deepEqual([body.fasilitas.status, body.fasilitas.jumlah, body.fasilitas.di_kelas_tinggi], ['ada', 2, 1]);
+      assert.deepEqual(body.fasilitas.per_kategori.map((k) => [k.kategori, k.jumlah, k.tinggi, k.tanpa_kelas]), [['evakuasi', 1, 0, 1], ['rumah_sakit', 1, 1, 0]]);
+      assert.equal(body.titik_pantau.jumlah, 1);
+
+      const peta = await getJson('/analisis-wilayah/96.01/peta?bahaya=longsor');
+      assert.equal(peta.status, 200);
+      assert.deepEqual(peta.body.kelas.features.map((f) => f.properties.kelas).sort(), ['sedang', 'tanpa_kelas', 'tinggi']);
+      // Luas di peta sama dengan luas di ringkasan, kelas demi kelas.
+      const luasPeta = Object.fromEntries(peta.body.kelas.features.map((f) => [f.properties.kelas, f.properties.luas_km2]));
+      assert.equal(luasPeta.tinggi, body.bahaya.kelas.find((k) => k.id === 'tinggi').luas_km2);
+      assert.equal(luasPeta.tanpa_kelas, body.bahaya.tanpa_kelas_km2);
+      // Poligon kelas tinggi berhenti tepat di batas barat wilayah (bujur 120), bukan di tepi sel (119,9975).
+      const { geometry } = peta.body.kelas.features.find((f) => f.properties.kelas === 'tinggi');
+      const bujur = geometry.coordinates.flat(geometry.type === 'Polygon' ? 1 : 2).map(([lon]) => lon);
+      assert.equal(Math.min(...bujur), 120);
+      dekat(Math.max(...bujur), 120.0475, 1e-6, 'tepi timur kelas tinggi');
+      assert.deepEqual(peta.body.catatan.features.map((f) => f.properties.id).sort(), ['uji:aw-1', 'uji:aw-2', 'uji:aw-3']);
+      assert.equal(peta.body.titik_pantau.features.length, 2);
+      assert.deepEqual([peta.body.batas.properties.kode, peta.body.provinsi.properties.nama], ['96.01', 'Provinsi Tiga']);
+    });
+
+    test('gabungan kelas tinggi banjir dan longsor dihitung sebagai luas unik, bukan jumlah dua persen', async () => {
+      const { status, body } = await getJson('/analisis-wilayah/96.01/tumpang-tindih');
+      assert.equal(status, 200);
+      dekat(body.longsor_tinggi.persen_wilayah, 47.5, 0.05, 'longsor tinggi');
+      dekat(body.banjir_tinggi.persen_wilayah, 35, 0.05, 'banjir tinggi');
+      dekat(body.irisan.persen_wilayah, 25, 0.05, 'irisan');
+      dekat(body.gabungan.persen_wilayah, 57.5, 0.05, 'gabungan');
+      // Menjumlahkan dua persen (82,5%) akan menghitung irisan dua kali.
+      assert.ok(body.gabungan.persen_wilayah < body.longsor_tinggi.persen_wilayah + body.banjir_tinggi.persen_wilayah - 20);
+      dekat(body.gabungan.luas_km2, body.banjir_tinggi.luas_km2 + body.longsor_tinggi.luas_km2 - body.irisan.luas_km2, 0.001, 'gabungan = A + B − irisan');
+    });
+
+    test('indikasi memakai run dan jendela hari yang sama dengan /api/outlook, dengan uraian hitungan', async () => {
+      const [{ body }, outlook] = await Promise.all([getJson('/analisis-wilayah/96.01?bahaya=longsor'), getJson('/outlook')]);
+      const { indikasi } = body;
+      assert.deepEqual([indikasi.status, indikasi.level, indikasi.label, indikasi.puncak], ['ada', 2, 'Siaga', '2026-09-30']);
+      assert.equal(indikasi.run.id, outlook.body.run.id);
+      assert.deepEqual(indikasi.periode, { dari: outlook.body.window.from, sampai: outlook.body.window.to });
+      assert.deepEqual(indikasi.hari.map((h) => [h.tanggal, h.level, h.hujan_mm]), [['2026-09-29', 0, 5], ['2026-09-30', 2, 40], ['2026-10-01', 1, 25.9]]);
+      const puncak = indikasi.hari[1].uraian;
+      assert.deepEqual([puncak.hujan_hari_mm, puncak.hujan_dua_hari_mm, puncak.tingkat_pemicu, puncak.kelas_zona, puncak.cocok], [40, 50, 2, 'tinggi', true]);
+      assert.equal(indikasi.aturan.versi, rulesVersion);
+      assert.equal(indikasi.aturan.ambang.length, 3);
+      // Jejak 30 hari berakhir hari ini (WIB): hanya tanggal yang punya run tersimpan.
+      assert.deepEqual([body.jejak_indikasi.sampai, body.jejak_indikasi.jumlah_hari], ['2026-09-29', 30]);
+      assert.deepEqual(body.jejak_indikasi.hari, [{ tanggal: '2026-09-29', level: 0, hujan_mm: 5, rules_version: rulesVersion }]);
+    });
+
+    test('banjir tidak meminjam arsip longsor; wilayah tanpa sel berkelas tidak disebut aman', async () => {
+      const banjir = await getJson('/analisis-wilayah/96.01?bahaya=banjir');
+      assert.deepEqual([banjir.body.riwayat.status, banjir.body.riwayat.jumlah], ['tanpa_inventaris', null]);
+      dekat(banjir.body.bahaya.kelas.find((k) => k.id === 'tinggi').persen_wilayah, 35, 0.05, 'banjir tinggi');
+      assert.equal(banjir.body.bahaya.ringkasan_tersimpan, null);
+
+      const kosong = await getJson('/analisis-wilayah/96.02?bahaya=longsor');
+      assert.equal(kosong.status, 200);
+      assert.deepEqual([kosong.body.bahaya.status, kosong.body.bahaya.berkelas_km2, kosong.body.bahaya.tanpa_kelas_persen], ['tanpa_kelas', 0, 100]);
+      assert.deepEqual([kosong.body.riwayat.status, kosong.body.riwayat.jumlah, kosong.body.fasilitas.status], ['kosong', 0, 'kosong']);
+      // Tidak ada di run terakhir: bukan Normal, dan statistik wilayahnya tetap dikirim.
+      assert.equal(kosong.body.indikasi.status, 'tidak_tercakup');
+      assert.ok(kosong.body.kualitas.some((k) => k.jenis === 'tanpa_kelas' && /tidak berarti aman/.test(k.pesan)));
+    });
+
+    test('kode salah bentuk 400, kab/kota tak dikenal 404, bahaya tak dikenal 400, tanpa bocoran galat', async () => {
+      for (const path of ['/analisis-wilayah/9601', '/analisis-wilayah/96', "/analisis-wilayah/96.01'--", '/analisis-wilayah/96.01?bahaya=gempa', '/analisis-wilayah/96.01/peta?bahaya=x', '/analisis-wilayah/96.0a/tumpang-tindih']) {
+        const { status, body } = await getJson(path);
+        assert.equal(status, 400, path);
+        assert.doesNotMatch(JSON.stringify(body), /SELECT|syntax|stack|at \w+/i, path);
+      }
+      for (const path of ['/analisis-wilayah/96.99', '/analisis-wilayah/96.99/peta', '/analisis-wilayah/96.99/tumpang-tindih']) {
+        const { status, body } = await getJson(path);
+        assert.equal(status, 404, path);
+        assert.match(body.error, /tidak ditemukan/);
+      }
+    });
+
+    test('daftar wilayah untuk pemilih hanya memuat kab/kota beserta provinsinya', async () => {
+      const { status, body } = await getJson('/analisis-wilayah');
+      assert.equal(status, 200);
+      assert.ok(body.wilayah.every((w) => w.tingkat !== 'provinsi'));
+      assert.deepEqual(body.wilayah.find((w) => w.kode === '96.01'), { kode: '96.01', nama: 'Kabupaten Potong', tingkat: 'kabupaten', provinsi: 'Provinsi Tiga' });
+    });
+
+    test('hasil pencarian kab/kota membawa kode wilayah untuk membuka analisisnya', async () => {
+      const { body } = await getJson('/geocode?q=kabupaten potong');
+      assert.deepEqual(body.results.filter((r) => r.source === 'wilayah').map((r) => [r.kode, r.name]), [['96.01', 'Kabupaten Potong']]);
     });
   });
 });
