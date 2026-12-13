@@ -11,7 +11,9 @@ import { SOURCE_LABELS, triangle, TriangleMarker } from './landslide.js';
 // titik pantau. Semuanya L.Path, jadi ikut tampil di medan 3D (map3d/mirror.js).
 
 // Di atas batas kab/kota (350) dan lapisan tematik lain, di bawah label peta dasar
-// (420). Isi kelas berada di atas 400 supaya di medan 3D tidak ikut memudar.
+// (420). Di medan 3D isi kelas ditandai shaded3d: dicat di permukaan medan, di bawah
+// bayangan relief, supaya bentuk medan terbaca di dalam warnanya, dan tidak memudar
+// saat didekati (map3d/scene.js).
 const PANES = { 'analysis-mask': 395, 'analysis-fill': 410, 'analysis-line': 412 };
 // Peredup menutup seluruh kawasan yang bisa digeser di peta, dilubangi wilayahnya.
 const OUTER_RING = [[-35, 60], [-35, 175], [30, 175], [30, 60]];
@@ -134,7 +136,7 @@ export function createRegionAnalysisLayer({ map, onClassClick }) {
 
       for (const feature of data.kelas.features) {
         const id = feature.properties.kelas;
-        const layer = L.GeoJSON.geometryToLayer(feature, { renderer: fillRenderer, pane: 'analysis-fill', ...classStyle(id), bubblingMouseEvents: false });
+        const layer = L.GeoJSON.geometryToLayer(feature, { renderer: fillRenderer, pane: 'analysis-fill', shaded3d: true, ...classStyle(id), bubblingMouseEvents: false });
         if (!layer) continue;
         layer.on('add', () => applyPattern(layer, id));
         layer.bindTooltip(
