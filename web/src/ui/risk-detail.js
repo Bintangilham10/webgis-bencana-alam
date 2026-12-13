@@ -1,6 +1,7 @@
 import { zonePill } from '../features/evacuation.js';
 import { capClock, capZone } from '../layers/cap.js';
 import { faultDisplayName } from '../layers/reference.js';
+import { CEWS_REFUSED, isCewsRefused } from '../lib/cews.js';
 import {
   capitalize,
   escapeHtml,
@@ -373,7 +374,10 @@ function officialProducts({ potential: p, rain_warning: w }, place) {
   if (!p.error) month += ` · ${formatMonth(p.month)}${p.current ? '' : ' (bulan ini belum terbit)'}`;
   let warning = muted('Gagal dimuat');
   let warningMeta = 'BMKG (CEWS)';
-  if (!w.error) {
+  if (isCewsRefused(w)) {
+    warning = muted(CEWS_REFUSED.value);
+    warningMeta = `CEWS · ${CEWS_REFUSED.why}`;
+  } else if (!w.error) {
     warningMeta = `${place ? escapeHtml(place.nama) : 'Kab/kota ini'} · ${formatDasarian(w.dasarian)}`;
     if (!w.published) warning = muted('Belum terbit');
     else if (w.level == null) warning = muted('Di luar kab/kota');
