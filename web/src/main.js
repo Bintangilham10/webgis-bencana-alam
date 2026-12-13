@@ -101,6 +101,7 @@ import { cloudSwatchStyle } from "./lib/clouds.js";
 import { cssVar, currentTheme, onThemeChange, setTheme } from "./lib/theme.js";
 import { createMap, INDONESIA_BOUNDS } from "./map/create-map.js";
 import { LegendControl } from "./map/legend-control.js";
+import { reliefLegend, setReliefFactor } from "./map3d/relief-colors.js";
 import { ReadoutControl } from "./map/readouts.js";
 import { MapToolbar } from "./map/toolbar.js";
 import { createFreshness } from "./ui/freshness.js";
@@ -263,12 +264,30 @@ const toolbar = new MapToolbar({
 // ---------- Tampilan medan 3D ----------
 // Mode kedua peta (MapLibre): isi peta 2D digambar ulang di atas relief. Lapisan,
 // popup, dan cek risiko tetap diatur peta Leaflet; lihat features/terrain.js.
+// Keterangan warna elevasi masuk ke legenda selama 3D terbuka di peta dasar kanvas.
+// Keadaan 3D berubah tiap kali pembesaran relief berganti: angkanya diperbarui di
+// tempat, dan legenda hanya disusun ulang bila keterangannya memang berubah.
+let reliefLegendKey = "";
 const terrain = createTerrain({
   map,
   viewPadding,
   onChange(state) {
     toolbar.setTerrain(state);
     layerPanel.setTerrainMode(state.open);
+    setReliefFactor(state.relief);
+    const key = state.tint ? state.tone : "";
+    if (key === reliefLegendKey) return;
+    reliefLegendKey = key;
+    legend.setExtraBlocks(
+      state.tint
+        ? [
+            {
+              title: "Warna elevasi (medan 3D)",
+              html: () => reliefLegend(state.tone),
+            },
+          ]
+        : [],
+    );
   },
 });
 const ctaPick = $('[data-action="pick"]');
