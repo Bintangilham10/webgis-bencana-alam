@@ -170,6 +170,91 @@ describe('BMKG CEWS', () => {
     assert.equal(http.calls.length, 8);
   });
 
+  test('run yang belum waktunya memeriksa tidak menghubungi BMKG dan ditandai dilewati', async () => {
+    await recordBmkgCews({ archive, http: fakeHttp({ post: cewsPost }), now: '2026-09-25T18:05:00.000Z', data: DATA, pause: noPause });
+    const soon = fakeHttp({ post: cewsPost });
+    const result = await recordBmkgCews({ archive, http: soon, now: '2026-09-25T18:50:00.000Z', data: DATA, pause: noPause });
+    assert.equal(soon.calls.length, 0);
+    assert.deepEqual(result, { items: 0, new: 0, errors: [], skipped: 'belum 1 jam' });
+  });
+
+  // Sejak 7 Des 2026 situs CEWS menjawab perekam dengan HTTP 403 (halaman pemeriksaan anti-bot).
+  const refusedPost = (url) => {
+    throw new HttpError(url, 403);
+  };
+
+  test('pembacaan yang berhasil mencatat last_ok_at', async () => {
+    await recordBmkgCews({ archive, http: fakeHttp({ post: cewsPost }), now: '2026-09-25T18:05:00.000Z', data: DATA, pause: noPause });
+    const status = await archive.readJson('bmkg-cews/status.json');
+    assert.equal(status.checked_at, '2026-09-25T18:05:00.000Z');
+    assert.equal(status.last_ok_at, '2026-09-25T18:05:00.000Z');
+    assert.equal('refused_at' in status, false);
+  });
+
+  test('penolakan BMKG tidak memajukan last_ok_at dan hanya memakai satu permintaan', async () => {
+    await recordBmkgCews({ archive, http: fakeHttp({ post: cewsPost }), now: '2026-09-25T18:05:00.000Z', data: DATA, pause: noPause });
+    const http = fakeHttp({ post: refusedPost });
+    await assert.rejects(
+      recordBmkgCews({ archive, http, now: '2026-09-25T19:10:00.000Z', data: DATA, pause: noPause }),
+      /^Error: 2026-09 dasarian 3: HTTP 403 dari /,
+    );
+    assert.equal(http.calls.length, 1, 'dasarian berikutnya tidak ditanyakan setelah ditolak');
+    const status = await archive.readJson('bmkg-cews/status.json');
+    assert.equal(status.checked_at, '2026-09-25T19:10:00.000Z');
+    assert.equal(status.refused_at, '2026-09-25T19:10:00.000Z');
+    assert.equal(status.last_ok_at, '2026-09-25T18:05:00.000Z');
+  });
+
+  test('selama ditolak, BMKG baru dicoba lagi setelah 6 jam; run di antaranya ditandai dilewati', async () => {
+    await assert.rejects(
+      recordBmkgCews({ archive, http: fakeHttp({ post: refusedPost }), now: '2026-09-25T19:10:00.000Z', data: DATA, pause: noPause }),
+      /HTTP 403/,
+    );
+    const soon = fakeHttp({ post: refusedPost });
+    const waiting = await recordBmkgCews({ archive, http: soon, now: '2026-09-25T22:10:00.000Z', data: DATA, pause: noPause });
+    assert.equal(soon.calls.length, 0);
+    assert.deepEqual(waiting, {
+      items: 0,
+      new: 0,
+      errors: [],
+      skipped: 'BMKG menolak (HTTP 403) pada 2026-09-25T19:10:00.000Z; dicoba lagi tiap 6 jam',
+    });
+
+    // Enam jam kemudian BMKG melayani lagi: tanda penolakan hilang dan jadwal kembali biasa.
+    const later = fakeHttp({ post: cewsPost });
+    const back = await recordBmkgCews({ archive, http: later, now: '2026-09-26T01:10:00.000Z', data: DATA, pause: noPause });
+    assert.equal(later.calls.length, 8);
+    assert.deepEqual(back, { items: 1, new: 1, errors: [] });
+    const status = await archive.readJson('bmkg-cews/status.json');
+    assert.equal('refused_at' in status, false);
+    assert.equal(status.last_ok_at, '2026-09-26T01:10:00.000Z');
+  });
+
+  test('galat selain penolakan tetap dicoba lagi sejam kemudian', async () => {
+    const down = (url) => {
+      throw new Error(`Gagal mengambil ${url}: timeout`);
+    };
+    const http = fakeHttp({ post: down });
+    await assert.rejects(recordBmkgCews({ archive, http, now: '2026-09-25T18:05:00.000Z', data: DATA, pause: noPause }), /timeout/);
+    assert.equal(http.calls.length, 2, 'kedua dasarian dicoba');
+    const status = await archive.readJson('bmkg-cews/status.json');
+    assert.equal('refused_at' in status, false);
+    assert.equal('last_ok_at' in status, false);
+
+    const again = fakeHttp({ post: cewsPost });
+    await recordBmkgCews({ archive, http: again, now: '2026-09-25T19:10:00.000Z', data: DATA, pause: noPause });
+    assert.equal(again.calls.length, 8);
+  });
+
+  test('backfill ditunda selama BMKG menolak', async () => {
+    const data = { ...DATA, cewsBackfillFrom: { year: 2026, month: 9, num: 1 } };
+    const http = fakeHttp({ post: refusedPost });
+    await assert.rejects(recordBmkgCews({ archive, http, now: '2026-09-25T18:05:00.000Z', data, pause: noPause }), /HTTP 403/);
+    assert.equal(http.calls.length, 1);
+    const status = await archive.readJson('bmkg-cews/status.json');
+    assert.deepEqual(status.backfill_next, { year: 2026, month: 9, num: 1 });
+  });
+
   test('backfill berjalan bertahap sampai dasarian berjalan lalu berhenti', async () => {
     const data = { ...DATA, cewsBackfillFrom: { year: 2026, month: 9, num: 1 } };
     const post = (url, fields) => JSON.stringify(CEWS[fields.legendindex]);
