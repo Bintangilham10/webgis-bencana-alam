@@ -1,5 +1,6 @@
 import L from 'leaflet';
 import { getJson } from '../lib/api.js';
+import { CEWS_PAGE, CEWS_REFUSED, isCewsRefused } from '../lib/cews.js';
 import { cloudsOnly, cloudSwatchStyle } from '../lib/clouds.js';
 import { escapeHtml, formatDasarian, formatNumber } from '../lib/format.js';
 import { icons } from '../lib/icons.js';
@@ -11,7 +12,6 @@ import { cssVar } from '../lib/theme.js';
 // (CEWS), hujan satelit NASA IMERG, citra awan Himawari-9 (JMA), dan riwayat
 // kejadian gerakan tanah PVMBG.
 
-const CEWS_PAGE = 'https://cews.bmkg.go.id/';
 const RELOAD_AFTER_MS = 30 * 60_000;
 
 const longDate = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
@@ -74,6 +74,13 @@ export function createRainWarningLayer({ onLoad, onError } = {}) {
       onLoad?.(data);
     } catch (err) {
       loadedAt = 0;
+      // BMKG menolak akses otomatis: legenda menyebutnya, dan peringatan dasarian lama
+      // yang mungkin masih tergambar dihapus.
+      if (isCewsRefused(err)) {
+        legendText.cews = `${CEWS_REFUSED.value}: ${CEWS_REFUSED.why}`;
+        fillLegend('cews', legendText.cews);
+        layer.clearLayers();
+      }
       onError?.(err);
     }
   });
