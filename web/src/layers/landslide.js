@@ -448,13 +448,14 @@ L.Canvas.include({
   },
 });
 
-const TriangleMarker = L.CircleMarker.extend({
+// Diekspor: lapisan analisis wilayah menggambar catatan longsor dengan simbol yang sama.
+export const TriangleMarker = L.CircleMarker.extend({
   _updatePath() {
     this._renderer._updateTriangle(this);
   },
 });
 
-const SOURCE_LABELS = {
+export const SOURCE_LABELS = {
   'pvmbg-lapangan': 'Laporan pemeriksaan lapangan PVMBG',
   'magma-tanggapan': 'Tanggapan gerakan tanah MAGMA',
   'magma-tanggapan+pvmbg-lapangan': 'Tanggapan MAGMA dan laporan lapangan PVMBG',
@@ -529,7 +530,7 @@ export function createLandslideHistoryLayer({ onLoad, onError } = {}) {
   return layer;
 }
 
-const triangle = (color) =>
+export const triangle = (color) =>
   `<svg class="swatch-triangle" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14 13H2Z" fill="${color}" stroke="var(--point-outline)" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
 
 export const landslideSymbol = () => triangle(LANDSLIDE_AGES[1].color);
