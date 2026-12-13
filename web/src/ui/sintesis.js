@@ -238,12 +238,14 @@ Gabungan = max(Status, Indikasi) = ${r.gabungan ?? '–'}</pre>
       ${
         r.kerentanan
           ? `<div class="sx-card"><span class="sx-card__title">Kerentanan dasar (konteks, tidak mengubah status)</span>
-              <p class="sx-card__text">Zona bahaya tinggi InaRISK: banjir ${formatDecimal(r.kerentanan.banjir_tinggi_pct ?? 0)}% dan tanah longsor ${formatDecimal(r.kerentanan.longsor_tinggi_pct ?? 0)}% dari luas wilayah (raster ±550 m).</p></div>`
+              <p class="sx-card__text">Zona bahaya tinggi InaRISK: banjir ${formatDecimal(r.kerentanan.banjir_tinggi_pct ?? 0)}% dan tanah longsor ${formatDecimal(r.kerentanan.longsor_tinggi_pct ?? 0)}% dari luas wilayah (raster ±550 m, hitung sel utuh).</p>
+              <p class="sx-card__meta">Dua angka ini tidak boleh dijumlahkan: sebagian sel berkelas tinggi di kedua peta. Luas gabungan yang unik dan luas yang dipotong tepat di batas wilayah ada di Analisis wilayah.</p></div>`
           : ''
       }
       <div class="sx-detail__buttons">
         <button type="button" class="btn btn-secondary" data-action="sx-fly" data-region="${escapeHtml(r.kode)}">${icons.extent}Lihat di peta</button>
         <button type="button" class="btn btn-secondary" data-action="sx-copy" data-region="${escapeHtml(r.kode)}">${icons.list}Salin ringkasan</button>
+        <button type="button" class="btn btn-secondary" data-action="sx-analyze" data-region="${escapeHtml(r.kode)}">${icons.region}Analisis wilayah</button>
       </div>
     </div>`;
 }
@@ -457,15 +459,26 @@ function analysisHtml(data, regions) {
     <p class="sx-note">Satu kab/kota bisa ditentukan dua sumber sekaligus bila levelnya sama, jadi jumlahnya bisa lebih dari ${attention}.</p>`;
 
   // Kerentanan dasar: seberapa luas wilayah yang berada di zona bahaya tinggi InaRISK.
-  const exposed = regions
-    .filter((r) => r.kerentanan)
-    .map((r) => ({ r, pct: (r.kerentanan.banjir_tinggi_pct ?? 0) + (r.kerentanan.longsor_tinggi_pct ?? 0) }))
-    .sort((x, y) => y.pct - x.pct)
-    .slice(0, 5);
-  const exposureCard = exposed.length
-    ? `<p class="sx-card__text">Kab/kota dengan bagian wilayah terluas di zona bahaya <strong>tinggi</strong> InaRISK BNPB (banjir + tanah longsor):</p>
-       ${exposed.map(({ r, pct }) => `<div class="sx-kv"><button type="button" class="sx-link" data-region="${escapeHtml(r.kode)}">${escapeHtml(shortName(r.nama))}</button><strong>${formatDecimal(pct)}% luas</strong></div>`).join('')}
-       <p class="sx-note">Ini paparan jangka panjang (peta rawan), bukan kejadian sekarang, jadi tidak mengubah status.</p>`
+  // Tiap bahaya diperingkat sendiri. Persen banjir dan persen longsor tidak dijumlahkan:
+  // sel yang berkelas tinggi di kedua peta akan terhitung dua kali, dan jumlahnya bukan
+  // bagian luas yang unik (luas gabungan dihitung di Analisis wilayah).
+  const topExposed = (key) =>
+    regions
+      .filter((r) => r.kerentanan?.[key] > 0)
+      .sort((x, y) => y.kerentanan[key] - x.kerentanan[key])
+      .slice(0, 5);
+  const exposureList = (label, key) => {
+    const top = topExposed(key);
+    if (!top.length) return '';
+    return `<span class="sx-label">${label}</span>
+       ${top.map((r) => `<div class="sx-kv"><button type="button" class="sx-link" data-region="${escapeHtml(r.kode)}">${escapeHtml(shortName(r.nama))}</button><strong>${formatDecimal(Math.min(100, r.kerentanan[key]))}% luas</strong></div>`).join('')}`;
+  };
+  const hasExposure = regions.some((r) => r.kerentanan);
+  const exposureCard = hasExposure
+    ? `<p class="sx-card__text">Kab/kota dengan bagian wilayah terluas di zona bahaya <strong>tinggi</strong> InaRISK BNPB, tiap bahaya diperingkat sendiri:</p>
+       ${exposureList('Banjir', 'banjir_tinggi_pct')}
+       ${exposureList('Tanah longsor', 'longsor_tinggi_pct')}
+       <p class="sx-note">Paparan jangka panjang (peta rawan), bukan kejadian sekarang, jadi tidak mengubah status. Dua persentase ini tidak dijumlahkan karena zonanya bisa bertumpang tindih. Angkanya dari hitung sel utuh raster ±550 m, yang di tepi wilayah bisa sedikit berlebih; luas yang dipotong di batas dan luas gabungan unik ada di Analisis wilayah tiap kab/kota.</p>`
     : `<p class="sx-card__text">Seberapa luas tiap kab/kota berada di zona bahaya tinggi banjir dan tanah longsor (peta rawan InaRISK BNPB). Paparan jangka panjang, tidak mengubah status.</p>
        <p class="sx-note">Belum tersedia: data zona bahaya InaRISK belum dimuat ke database ini (perintah server: npm run seed -- bahaya).</p>`;
 
@@ -502,7 +515,8 @@ function methodHtml(data) {
 
 // flyTo(bounds) menerbangkan peta ke [[s, w], [n, e]]; hideWhileShown = lapisan
 // kab/kota lain yang disembunyikan selama tab ini terbuka (dikembalikan sesudahnya).
-export function createSintesis({ container, map, flyTo, hideWhileShown = [], onError }) {
+// onAnalyze({ kode, nama, provinsi }) membuka Analisis wilayah kab/kota yang dipilih.
+export function createSintesis({ container, map, flyTo, hideWhileShown = [], onError, onAnalyze }) {
   let data = null;
   let byKode = new Map();
   let view = 'resmi';
@@ -724,6 +738,9 @@ export function createSintesis({ container, map, flyTo, hideWhileShown = [], onE
         () => (label.textContent = 'Tersalin'),
         () => (label.textContent = 'Gagal menyalin'),
       );
+    } else if (action === 'sx-analyze') {
+      const r = byKode.get(kode);
+      onAnalyze?.({ kode, nama: r.nama, provinsi: r.provinsi });
     } else if (action === 'sx-clear-province') {
       province = null;
       renderResults();
