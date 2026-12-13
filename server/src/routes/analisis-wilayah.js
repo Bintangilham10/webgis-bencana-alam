@@ -12,13 +12,54 @@ import {
   susunPeta,
   susunRingkasan,
   tumpangTindih,
+  ukuranGeometri,
 } from '../risk/analisis-wilayah.js';
 import { createOutlookLoader } from './outlook.js';
 
 const SATU_JAM_MS = 60 * 60 * 1000;
-// Geometri kelas untuk kabupaten terbesar bisa beberapa megabita, jadi jumlah hasil
-// yang disimpan dibatasi; yang tertua dibuang lebih dulu.
+const SATU_HARI_MS = 24 * SATU_JAM_MS;
+// Geometri kelas untuk kabupaten terbesar beberapa megabita (Merauke 3,5 MB), dan
+// server produksi hanya punya RAM 1 GB. Hasil yang disimpan dibatasi jumlahnya dan
+// total teks geometrinya; yang tertua dibuang lebih dulu.
 const MAKS_WILAYAH_TERSIMPAN = 48;
+const MAKS_GEOMETRI_TERSIMPAN = 32 * 1024 * 1024;
+
+// Seperti memoize (lib/cache.js), tetapi dengan batas total ukuran: hasil yang baru
+// dihitung selalu disimpan, lalu yang tertua dibuang sampai totalnya muat.
+export function simpanTerbatas(muat, { ttlMs, maksEntri, maksUkuran, ukuran }) {
+  const entri = new Map();
+  let total = 0;
+  const buang = (kunci) => {
+    const lama = entri.get(kunci);
+    if (!lama) return;
+    total -= lama.ukuran;
+    entri.delete(kunci);
+  };
+  const ambil = (kunci) => {
+    const ada = entri.get(kunci);
+    if (ada && ada.kedaluwarsa > Date.now()) return ada.nilai;
+    buang(kunci);
+    const baru = { nilai: Promise.resolve().then(() => muat(kunci)), kedaluwarsa: Date.now() + ttlMs, ukuran: 0 };
+    entri.set(kunci, baru);
+    baru.nilai.then(
+      (hasil) => {
+        if (entri.get(kunci) !== baru) return;
+        baru.ukuran = ukuran(hasil);
+        total += baru.ukuran;
+        for (const [lain, isi] of entri) {
+          if (entri.size <= maksEntri && total <= maksUkuran) break;
+          if (isi !== baru) buang(lain);
+        }
+      },
+      // Hasil yang gagal tidak disimpan, supaya permintaan berikutnya mencoba lagi.
+      () => entri.get(kunci) === baru && buang(kunci),
+    );
+    return baru.nilai;
+  };
+  ambil.ukuranTotal = () => total;
+  ambil.jumlah = () => entri.size;
+  return ambil;
+}
 
 // Kode salah bentuk dan jenis bahaya yang tidak dikenal adalah kesalahan pengirim (400);
 // kode yang sah tetapi bukan kab/kota yang ada dijawab 404.
@@ -45,13 +86,26 @@ export function createAnalisisWilayahRouter({ loadOutlook = createOutlookLoader(
 
   // Bagian yang hanya berubah saat seed ulang disimpan terpisah dari indikasi, yang
   // mengikuti run dan hari WIB lewat pemuat indikasi.
-  const dasar = memoize((key) => {
-    const [kode, bahaya] = key.split('|');
-    return muatDasar(kode, bahaya);
-  }, SATU_JAM_MS, { maxEntries: MAKS_WILAYAH_TERSIMPAN });
+  const dasar = simpanTerbatas(
+    (key) => {
+      const [kode, bahaya] = key.split('|');
+      return muatDasar(kode, bahaya);
+    },
+    { ttlMs: SATU_JAM_MS, maksEntri: MAKS_WILAYAH_TERSIMPAN, maksUkuran: MAKS_GEOMETRI_TERSIMPAN, ukuran: ukuranGeometri },
+  );
   const tumpang = memoize((kode) => tumpangTindih(kode), SATU_JAM_MS, { maxEntries: MAKS_WILAYAH_TERSIMPAN });
   const daftar = memoize(() => daftarWilayah(), SATU_JAM_MS);
-  const nasional = memoize(() => muatRujukanNasional(), SATU_JAM_MS);
+  // Hanya berubah saat seed ulang, dan menghitungnya butuh beberapa detik di server kecil.
+  const nasional = memoize(() => muatRujukanNasional(), SATU_HARI_MS);
+
+  // Hitungan yang melewati batas waktu dijawab 503 dengan pesan yang bisa ditampilkan;
+  // galat lain diteruskan ke penangan galat aplikasi (500 tanpa rincian).
+  const atau503 = (res, janji) =>
+    janji.catch((err) => {
+      if (err.status !== 503) throw err;
+      res.status(503).set('Retry-After', '60').json({ error: err.message, reason: err.reason });
+      return undefined;
+    });
 
   // Bagian tambahan boleh gagal sendiri: statistik wilayah tetap dikirim tanpa bagian itu.
   const atauNull = (janji, nama) =>
@@ -70,7 +124,8 @@ export function createAnalisisWilayahRouter({ loadOutlook = createOutlookLoader(
   router.get('/analisis-wilayah/:kode', async (req, res) => {
     const minta = bacaPermintaan(req, res);
     if (!minta) return;
-    const hasil = await dasar(`${minta.kode}|${minta.bahaya}`);
+    const hasil = await atau503(res, dasar(`${minta.kode}|${minta.bahaya}`));
+    if (hasil === undefined) return;
     if (!hasil) return res.status(404).json(TIDAK_ADA);
     const sekarang = now();
     const [indikasi, rujukan, jejak] = await Promise.all([
@@ -90,16 +145,19 @@ export function createAnalisisWilayahRouter({ loadOutlook = createOutlookLoader(
   router.get('/analisis-wilayah/:kode/peta', async (req, res) => {
     const minta = bacaPermintaan(req, res);
     if (!minta) return;
-    const hasil = await dasar(`${minta.kode}|${minta.bahaya}`);
+    const hasil = await atau503(res, dasar(`${minta.kode}|${minta.bahaya}`));
+    if (hasil === undefined) return;
     if (!hasil) return res.status(404).json(TIDAK_ADA);
-    res.set('Cache-Control', 'public, max-age=3600').json(susunPeta(hasil));
+    // susunPeta mengembalikan teks JSON jadi (geometri tidak diurai di server).
+    res.set('Cache-Control', 'public, max-age=3600').type('application/json').send(susunPeta(hasil));
   });
 
   // Luas kelas tinggi banjir dan longsor beserta gabungannya yang unik.
   router.get('/analisis-wilayah/:kode/tumpang-tindih', async (req, res) => {
     const minta = bacaPermintaan(req, res, { butuhBahaya: false });
     if (!minta) return;
-    const hasil = await tumpang(minta.kode);
+    const hasil = await atau503(res, tumpang(minta.kode));
+    if (hasil === undefined) return;
     if (!hasil) return res.status(404).json(TIDAK_ADA);
     res.set('Cache-Control', 'public, max-age=3600').json(hasil);
   });

@@ -10,7 +10,7 @@
 // cepat untuk 514 kab/kota, tetapi di tepi wilayah ia bisa melebihi luas wilayahnya
 // sendiri. Keduanya disajikan berdampingan supaya selisihnya terlihat; tabel
 // wilayah_bahaya tidak diubah dari sini.
-import { query } from '../db.js';
+import { query, withTransaction } from '../db.js';
 import { hazardClassByValue, landslideTrigger, RULES_VERSION } from '../lib/warning-rules.js';
 import rules from '../../../recorder/src/lib/rules.json' with { type: 'json' };
 
@@ -24,9 +24,14 @@ export const POLA_KODE = /^\d{2}\.\d{2}$/;
 // Ukuran sel raster kelas (scripts/seed-bahaya.js), ±550 m di khatulistiwa.
 export const SEL_DERAJAT = 0.005;
 const SEL_METER = 550;
-// Penyangga sedikit lebih lebar dari satu sel: semua sel yang menyentuh wilayah ikut
-// terambil sebelum dipotong tepat di batasnya.
-const PENYANGGA_DERAJAT = SEL_DERAJAT * 1.02;
+// Server produksi kecil (RAM 1 GB). Hitungan geometri besar dijalankan satu per satu
+// di satu koneksi basis data dan dibatasi waktunya, supaya dua wilayah besar yang
+// diminta bersamaan tidak menghabiskan memori basis data.
+const BATAS_WAKTU_KUERI = '40s';
+// Kode PostgreSQL untuk kueri yang dibatalkan karena melewati batas waktu.
+const KUERI_DIBATALKAN = '57014';
+// Di bawah luas ini (km²) sisa wilayah dianggap nol: hanya selisih pembulatan.
+const SISA_BERARTI_KM2 = 0.005;
 const NILAI_KELAS = [1, 2, 3];
 // Urutan baris saat catatan longsor dibandingkan dengan luas kelas.
 const KELAS_BANDING = ['rendah', 'sedang', 'tinggi', 'tanpa_kelas'];
@@ -57,21 +62,25 @@ const PROFIL = `
          ST_XMin(w.geom) AS barat, ST_YMin(w.geom) AS selatan, ST_XMax(w.geom) AS timur, ST_YMax(w.geom) AS utara,
          ST_X(w.titik) AS lon, ST_Y(w.titik) AS lat,
          ST_NumGeometries(w.geom) AS bagian,
-         ST_AsGeoJSON(w.geom, 5)::json AS geometry
+         ST_AsGeoJSON(w.geom, 5) AS geometry
   FROM wilayah w LEFT JOIN wilayah p ON p.kode = w.induk_kode
   WHERE w.kode = $1 AND w.tingkat <> 'provinsi'`;
 
-// Sel raster di sekitar wilayah dijadikan poligon per kelas, lalu dipotong tepat di
-// batas wilayah. Baris kelas 0 = bagian wilayah yang tidak tertutup kelas mana pun
-// (indeks nol atau tanpa nilai di raster; keduanya tidak bisa dibedakan di data ini).
+// Sel raster yang tersentuh wilayah dijadikan poligon per kelas, lalu dipotong tepat
+// di batas wilayah. ST_Clip dengan touched = true mengambil setiap sel yang disentuh
+// wilayah, termasuk sel yang hanya terpotong tepinya dan pulau yang lebih kecil dari
+// satu sel. (Versi pertama memakai ST_Buffer seluruh wilayah untuk tujuan yang sama;
+// untuk wilayah berpulau ribuan, penyangga itu saja memakan ±170 MB.) Baris kelas 0 =
+// bagian wilayah yang tidak tertutup kelas mana pun, hanya untuk digambar di peta.
+// Geometri dikembalikan sebagai teks GeoJSON supaya server tidak mengurainya.
 const ZONA = `
-  WITH w AS (SELECT geom, ST_Buffer(geom, $3) AS lebar FROM wilayah WHERE kode = $1),
+  WITH w AS MATERIALIZED (SELECT geom FROM wilayah WHERE kode = $1),
   sel AS (
     SELECT d.val, d.geom
     FROM bahaya_raster r
     CROSS JOIN w
-    CROSS JOIN LATERAL ST_DumpAsPolygons(ST_Clip(r.rast, w.lebar, true)) AS d
-    WHERE r.hazard = $2 AND ST_Intersects(ST_ConvexHull(r.rast), w.lebar)
+    CROSS JOIN LATERAL ST_DumpAsPolygons(ST_Clip(r.rast, 1, w.geom, 0, true, true)) AS d
+    WHERE r.hazard = $2 AND ST_Intersects(ST_ConvexHull(r.rast), w.geom)
   ),
   per AS (SELECT val::int AS kelas, ST_Union(geom) AS g FROM sel WHERE val BETWEEN 1 AND 3 GROUP BY 1),
   potong AS MATERIALIZED (
@@ -84,14 +93,14 @@ const ZONA = `
       ST_Difference(w.geom, COALESCE((SELECT ST_Union(g) FROM potong), ST_SetSRID('GEOMETRYCOLLECTION EMPTY'::geometry, 4326))), 3)
     FROM w
   )
-  SELECT kelas, ST_Area(g::geography) / 1e6 AS luas_km2, ST_AsGeoJSON(g, 5)::json AS geometry
+  SELECT kelas, ST_Area(g::geography) / 1e6 AS luas_km2, ST_AsGeoJSON(g, 5) AS geometry
   FROM semua WHERE NOT ST_IsEmpty(g) ORDER BY kelas`;
 
 // Garis besar provinsi induk untuk inset letak wilayah: disederhanakan ±2 km, hanya
 // untuk digambar kecil. Pengukuran tetap memakai geometri penuh.
 const INDUK = `
   SELECT p.kode, p.nama,
-         ST_AsGeoJSON(ST_SimplifyPreserveTopology(p.geom, 0.02), 3)::json AS geometry,
+         ST_AsGeoJSON(ST_SimplifyPreserveTopology(p.geom, 0.02), 3) AS geometry,
          ST_XMin(p.geom) AS barat, ST_YMin(p.geom) AS selatan, ST_XMax(p.geom) AS timur, ST_YMax(p.geom) AS utara
   FROM wilayah w JOIN wilayah p ON p.kode = w.induk_kode
   WHERE w.kode = $1`;
@@ -160,13 +169,13 @@ const HARI = `
 // Luas kelas tinggi banjir, kelas tinggi longsor, dan irisannya. Gridnya sama, jadi
 // irisan dua poligon kelas adalah sel yang berkelas tinggi di kedua peta.
 const TUMPANG_TINDIH = `
-  WITH w AS (SELECT geom, ST_Buffer(geom, $2) AS lebar FROM wilayah WHERE kode = $1),
+  WITH w AS MATERIALIZED (SELECT geom FROM wilayah WHERE kode = $1),
   tinggi AS (
     SELECT r.hazard, ST_Union(d.geom) AS g
     FROM bahaya_raster r
     CROSS JOIN w
-    CROSS JOIN LATERAL ST_DumpAsPolygons(ST_Clip(r.rast, w.lebar, true)) AS d
-    WHERE r.hazard IN ('banjir', 'longsor') AND ST_Intersects(ST_ConvexHull(r.rast), w.lebar) AND d.val = 3
+    CROSS JOIN LATERAL ST_DumpAsPolygons(ST_Clip(r.rast, 1, w.geom, 0, true, true)) AS d
+    WHERE r.hazard IN ('banjir', 'longsor') AND ST_Intersects(ST_ConvexHull(r.rast), w.geom) AND d.val = 3
     GROUP BY r.hazard
   ),
   potong AS MATERIALIZED (
@@ -177,6 +186,40 @@ const TUMPANG_TINDIH = `
     COALESCE((SELECT ST_Area(g::geography) FROM potong WHERE hazard = 'longsor'), 0) / 1e6 AS longsor_km2,
     COALESCE((SELECT ST_Area(ST_Intersection(b.g, l.g)::geography) FROM potong b, potong l
               WHERE b.hazard = 'banjir' AND l.hazard = 'longsor'), 0) / 1e6 AS irisan_km2`;
+
+// ---------- satu hitungan berat pada satu waktu ----------
+
+let antrean = Promise.resolve();
+// kerja() baru dimulai setelah hitungan berat sebelumnya selesai (berhasil atau gagal).
+function bergiliran(kerja) {
+  const hasil = antrean.then(kerja, kerja);
+  antrean = hasil.catch(() => {});
+  return hasil;
+}
+
+// Galat yang dikirim ke pengguna bila hitungan melewati batas waktu (HTTP 503).
+export function galatTerlaluBerat() {
+  return Object.assign(new Error('Wilayah ini terlalu berat dihitung server saat ini. Coba lagi beberapa saat lagi.'), { status: 503, reason: 'terlalu_berat' });
+}
+
+// Menjalankan kerja(tanya) di satu koneksi, bergiliran dengan hitungan berat lain dan
+// dengan batas waktu per kueri. tanya(sql, nilai) = kueri di koneksi itu. Diekspor
+// supaya batas waktunya bisa diuji dengan kueri yang sengaja lambat.
+export async function denganKoneksi(kerja, batasWaktu = BATAS_WAKTU_KUERI) {
+  // Hanya angka dan satuan: nilainya disisipkan ke perintah SET, yang tidak menerima parameter.
+  if (!/^\d+(ms|s)$/.test(batasWaktu)) throw new Error('batas waktu tidak sah');
+  try {
+    return await bergiliran(() =>
+      withTransaction(async (klien) => {
+        await klien.query(`SET LOCAL statement_timeout = '${batasWaktu}'`);
+        return kerja((sql, nilai) => klien.query(sql, nilai));
+      }),
+    );
+  } catch (err) {
+    if (err.code === KUERI_DIBATALKAN) throw galatTerlaluBerat();
+    throw err;
+  }
+}
 
 // ---------- bagian yang tidak bergantung waktu (di-cache per kode dan bahaya) ----------
 
@@ -206,9 +249,13 @@ function susunBahaya(bahaya, luasWilayah, adaRaster, zona, tersimpan) {
     return { nilai, id: idKelas(nilai), label: hazardClassByValue(nilai).label, luas_km2: bulat(km2), persen_wilayah: persen(km2, luasWilayah) };
   });
   const berkelas = NILAI_KELAS.reduce((jumlah, nilai) => jumlah + (luas.get(nilai) ?? 0), 0);
-  // Selisih terhadap luas wilayah diambil dari poligon sisa, bukan dari pengurangan,
-  // supaya galat pembulatan geodesik tidak menghasilkan angka negatif kecil.
-  const tanpaKelas = luas.get(0) ?? 0;
+  // Tanpa kelas = sisa wilayah: luas wilayah dikurangi ketiga kelas, jadi keempat bagian
+  // selalu berjumlah seluas wilayah. Luas poligon sisanya sendiri tidak dipakai, karena
+  // batas yang terpotong di tepi sel mendapat titik sudut baru dan luas geodesiknya
+  // bergeser sedikit dari luas wilayah utuh (Merauke, yang garis batas lurusnya
+  // panjang: +1,5 km² dari 44.995 km²). Sisa yang lebih kecil dari pembulatan dianggap nol.
+  const sisa = luasWilayah - berkelas;
+  const tanpaKelas = sisa > SISA_BERARTI_KM2 ? sisa : 0;
   let ringkasan = null;
   if (tersimpan) {
     const jumlah = tersimpan.rendah_km2 + tersimpan.sedang_km2 + tersimpan.tinggi_km2;
@@ -338,25 +385,34 @@ function susunFasilitas(baris) {
 
 // Semua yang hanya berubah saat seed ulang: profil, sebaran kelas beserta geometrinya,
 // catatan longsor, fasilitas, dan titik pantau. null bila kodenya bukan kab/kota yang ada.
-export async function muatDasar(kode, idBahaya) {
+export async function muatDasar(kode, idBahaya, { batasWaktu } = {}) {
   const bahaya = BAHAYA[idBahaya];
   const { rows: profil } = await query(PROFIL, [kode]);
   if (!profil.length) return null;
   const p = profil[0];
 
-  const [{ rows: ada }, { rows: zona }, { rows: tersimpan }, { rows: catatan }, { rows: inventaris }, { rows: titik }, { rows: fasilitas }, { rows: induk }] =
-    await Promise.all([
-      query(ADA_RASTER, [idBahaya]),
-      query(ZONA, [kode, idBahaya, PENYANGGA_DERAJAT]),
-      query(TERSIMPAN, [kode, idBahaya]),
-      bahaya.inventaris ? query(RIWAYAT, [kode]) : { rows: [] },
-      bahaya.inventaris ? query(INVENTARIS) : { rows: [] },
-      query(TITIK_PANTAU, [kode, [idBahaya, 'acuan']]),
-      query(FASILITAS, [kode, idBahaya]),
-      query(INDUK, [kode]),
-    ]);
+  // Berurutan di satu koneksi: memori basis data yang terpakai paling banyak sebesar
+  // satu kueri, bukan delapan kueri sekaligus.
+  const [ada, zona, tersimpan, catatan, inventaris, titik, fasilitas, induk] = await denganKoneksi(async (tanya) => {
+    const hasil = [];
+    for (const [sql, nilai] of [
+      [ADA_RASTER, [idBahaya]],
+      [ZONA, [kode, idBahaya]],
+      [TERSIMPAN, [kode, idBahaya]],
+      bahaya.inventaris ? [RIWAYAT, [kode]] : [null, []],
+      bahaya.inventaris ? [INVENTARIS, []] : [null, []],
+      [TITIK_PANTAU, [kode, [idBahaya, 'acuan']]],
+      [FASILITAS, [kode, idBahaya]],
+      [INDUK, [kode]],
+    ]) {
+      hasil.push(sql ? (await tanya(sql, nilai)).rows : []);
+    }
+    return hasil;
+  }, batasWaktu);
 
   const hasilBahaya = susunBahaya(bahaya, p.luas_km2, ada[0].ada, zona, tersimpan[0] ?? null);
+  // Angka luas bagian tanpa kelas di data peta sama dengan yang di ringkasan (sisa wilayah).
+  const luasZona = (z) => (z.kelas === 0 ? hasilBahaya.tanpa_kelas_km2 : bulat(z.luas_km2));
   return {
     kode,
     idBahaya,
@@ -381,7 +437,8 @@ export async function muatDasar(kode, idBahaya) {
         }
       : null,
     bahaya: hasilBahaya,
-    zona: zona.map((z) => ({ kelas: z.kelas, luas_km2: bulat(z.luas_km2), geometry: z.geometry })),
+    // geometry = teks GeoJSON; disisipkan apa adanya ke jawaban peta (susunPeta).
+    zona: zona.map((z) => ({ kelas: z.kelas, luas_km2: luasZona(z), geometry: z.geometry })),
     riwayat: susunRiwayat(bahaya, catatan.map((c) => ({ ...c, presisi: c.presisi ?? 'hari' })), inventaris[0] ?? null, hasilBahaya),
     catatan: catatan.map((c) => ({
       id: c.id,
@@ -403,7 +460,7 @@ export async function muatDasar(kode, idBahaya) {
 // Pembanding se-Indonesia untuk bagian riwayat: sebaran seluruh catatan longsor menurut
 // kelas, terhadap luas kelas nasional. Hanya berubah saat seed ulang.
 export async function muatRujukanNasional() {
-  const [{ rows: catatan }, { rows: luas }] = await Promise.all([query(NASIONAL_CATATAN), query(NASIONAL_LUAS)]);
+  const [catatan, luas] = await denganKoneksi(async (tanya) => [(await tanya(NASIONAL_CATATAN)).rows, (await tanya(NASIONAL_LUAS)).rows]);
   const { luas_km2: seluruh, rendah, sedang, tinggi } = luas[0] ?? {};
   if (!seluruh || rendah == null) return null;
   const perKelas = { rendah: 0, sedang: 0, tinggi: 0, tanpa_nilai: 0 };
@@ -543,7 +600,7 @@ function catatanKualitas(dasar, indikasi) {
   const { bahaya, riwayat, wilayah } = dasar;
   const catatan = [];
   if (bahaya.status === 'belum_dimuat') catatan.push({ bagian: 'bahaya', jenis: 'tidak_tersedia', pesan: bahaya.alasan });
-  if (bahaya.tanpa_kelas_km2 > 0) {
+  if (bahaya.tanpa_kelas_km2 > SISA_BERARTI_KM2) {
     catatan.push({
       bagian: 'bahaya',
       jenis: 'tanpa_kelas',
@@ -599,37 +656,39 @@ export function susunRingkasan(dasar, indikasi, sekarang = new Date(), { nasiona
   };
 }
 
-const fitur = (geometry, properties) => ({ type: 'Feature', geometry, properties });
-const titikFitur = ({ lat, lon, ...properties }) => fitur({ type: 'Point', coordinates: [lon, lat] }, properties);
+const titikFitur = ({ lat, lon, ...properties }) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] }, properties });
+// Fitur GeoJSON sebagai teks: geometrinya sudah berupa teks dari PostGIS.
+const fiturTeks = (geometryTeks, properties) => `{"type":"Feature","geometry":${geometryTeks ?? 'null'},"properties":${JSON.stringify(properties)}}`;
 
-// Geometri untuk peta: batas, poligon tiap kelas (sudah terpotong di batas), bagian
-// tanpa kelas, catatan longsor, dan titik pantau. Sumber dan resolusinya sama dengan
-// angka di ringkasan, karena keduanya berasal dari satu hitungan.
+// Geometri untuk peta sebagai teks JSON: batas, poligon tiap kelas (sudah terpotong di
+// batas), bagian tanpa kelas, catatan longsor, dan titik pantau. Sumber dan resolusinya
+// sama dengan angka di ringkasan, karena keduanya berasal dari satu hitungan. Disusun
+// dengan menyambung teks: geometri wilayah terbesar beberapa megabita, dan mengurainya
+// menjadi objek lalu menuliskannya lagi memboroskan memori server.
 export function susunPeta(dasar) {
-  return {
-    kode: dasar.kode,
-    bahaya: dasar.idBahaya,
-    resolusi_derajat: SEL_DERAJAT,
-    batas: fitur(dasar.batas, { kode: dasar.wilayah.kode, nama: dasar.wilayah.nama }),
+  const kelas = dasar.zona
+    .map((z) => fiturTeks(z.geometry, z.kelas === 0 ? { kelas: 'tanpa_kelas', nilai: 0, luas_km2: z.luas_km2 } : { kelas: idKelas(z.kelas), nilai: z.kelas, luas_km2: z.luas_km2 }))
+    .join(',');
+  const titik = (daftar) => JSON.stringify({ type: 'FeatureCollection', features: daftar.map(titikFitur) });
+  return (
+    `{"kode":${JSON.stringify(dasar.kode)},"bahaya":${JSON.stringify(dasar.idBahaya)},"resolusi_derajat":${SEL_DERAJAT},` +
+    `"batas":${fiturTeks(dasar.batas, { kode: dasar.wilayah.kode, nama: dasar.wilayah.nama })},` +
     // Garis besar provinsi (disederhanakan) untuk inset letak; null bila tanpa induk.
-    provinsi: dasar.induk ? fitur(dasar.induk.geometry, { kode: dasar.induk.kode, nama: dasar.induk.nama, bbox: dasar.induk.bbox }) : null,
-    kelas: {
-      type: 'FeatureCollection',
-      features: dasar.zona.map((z) =>
-        fitur(z.geometry, z.kelas === 0 ? { kelas: 'tanpa_kelas', nilai: 0, luas_km2: z.luas_km2 } : { kelas: idKelas(z.kelas), nilai: z.kelas, luas_km2: z.luas_km2 }),
-      ),
-    },
-    catatan: { type: 'FeatureCollection', features: dasar.catatan.map(titikFitur) },
-    titik_pantau: { type: 'FeatureCollection', features: dasar.titik_pantau.map(titikFitur) },
-  };
+    `"provinsi":${dasar.induk ? fiturTeks(dasar.induk.geometry, { kode: dasar.induk.kode, nama: dasar.induk.nama, bbox: dasar.induk.bbox }) : 'null'},` +
+    `"kelas":{"type":"FeatureCollection","features":[${kelas}]},` +
+    `"catatan":${titik(dasar.catatan)},"titik_pantau":${titik(dasar.titik_pantau)}}`
+  );
 }
+
+// Banyaknya teks geometri yang disimpan untuk satu wilayah (byte), untuk membatasi cache.
+export const ukuranGeometri = (dasar) => (dasar ? dasar.batas.length + (dasar.induk?.geometry.length ?? 0) + dasar.zona.reduce((jumlah, z) => jumlah + z.geometry.length, 0) : 0);
 
 // Luas kelas tinggi dua bahaya dan gabungannya yang unik (bukan jumlah dua persentase).
 export async function tumpangTindih(kode) {
   const { rows: profil } = await query('SELECT ST_Area(geom::geography) / 1e6 AS luas_km2 FROM wilayah WHERE kode = $1 AND tingkat <> $2', [kode, 'provinsi']);
   if (!profil.length) return null;
   const luas = profil[0].luas_km2;
-  const { rows } = await query(TUMPANG_TINDIH, [kode, PENYANGGA_DERAJAT]);
+  const rows = await denganKoneksi(async (tanya) => (await tanya(TUMPANG_TINDIH, [kode])).rows);
   const { banjir_km2: banjir, longsor_km2: longsor, irisan_km2: irisan } = rows[0];
   const gabungan = banjir + longsor - irisan;
   const bagian = (km2) => ({ luas_km2: bulat(km2), persen_wilayah: persen(km2, luas) });
