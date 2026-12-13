@@ -8,17 +8,25 @@ const EXAMPLES = ['Kota Bandung', 'Sleman', 'Kota Palu', 'Pantai Parangtritis'];
 function resultHtml(result, index) {
   const isRegion = result.source === 'wilayah';
   const detail = isRegion ? TYPE_LABELS[result.type] ?? result.type : result.label.split(', ').slice(1, 4).join(', ');
-  return `
+  const main = `
     <button type="button" class="search-result" data-index="${index}">
       <span class="search-result__icon">${isRegion ? icons.building : icons.pin}</span>
       <span class="search-result__text"><strong>${escapeHtml(result.name)}</strong><small>${escapeHtml(detail)}</small></span>
     </button>`;
+  // Kab/kota bisa langsung dibuka analisis wilayahnya, juga saat prakiraan kosong.
+  if (!isRegion || result.type === 'provinsi' || !result.kode) return main;
+  return `
+    <div class="search-row">
+      ${main}
+      <button type="button" class="search-analyze" data-analyze="${index}" aria-label="Analisis wilayah ${escapeHtml(result.name)}" title="Analisis wilayah ${escapeHtml(result.name)}">${icons.region}<span>Analisis</span></button>
+    </div>`;
 }
 
 // Kotak pencarian di bilah atas. Pencarian dijalankan saat Enter/tombol Cari
 // ditekan, bukan per ketikan: kebijakan Nominatim melarang autocomplete.
 // Saat kosong, kotak menawarkan contoh pencarian.
-export function createSearch(container, { onSelect }) {
+// onAnalyze(result) dipanggil dari tombol "Analisis" pada hasil kab/kota.
+export function createSearch(container, { onSelect, onAnalyze }) {
   container.innerHTML = `
     <form class="search-form glass" role="search">
       ${icons.search}
@@ -97,6 +105,15 @@ export function createSearch(container, { onSelect }) {
     if (example) {
       input.value = example.dataset.example;
       search(input.value);
+      return;
+    }
+    const analyze = event.target.closest('[data-analyze]');
+    if (analyze) {
+      const result = results[Number(analyze.dataset.analyze)];
+      hide();
+      input.value = result.name;
+      input.blur();
+      onAnalyze?.(result);
       return;
     }
     const button = event.target.closest('[data-index]');
