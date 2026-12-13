@@ -184,6 +184,22 @@ L.Popup.mergeOptions(
 // ---------- Peta dan kontrolnya ----------
 const { map, basemaps } = createMap($("#map"), { theme: currentTheme() });
 
+// Selama analisis wilayah terbuka, legenda peta ikut terbuka di kiri bawah (kunci
+// warna kelas ada di sana) dan wilayah dibidik di sebelah kanannya, supaya tidak ada
+// bagian wilayah yang tertutup. Di jendela yang terlalu sempit untuk keduanya,
+// legenda tetap terlipat. Benderanya diatur bagian Analisis wilayah di bawah.
+const TOOLBAR_PAD_PX = 84;
+const LEGEND_GAP_PX = 24;
+const MIN_MAP_BESIDE_LEGEND_PX = 440;
+let legendBesideRegion = false;
+// Tepi kiri area peta di sebelah kanan legenda (px dari tepi peta), atau null bila
+// sisa lebarnya tidak cukup untuk membidik sebuah wilayah.
+function leftBesideLegend() {
+  const mapBox = map.getContainer().getBoundingClientRect();
+  const left = legend.getContainer().getBoundingClientRect().right - mapBox.left + LEGEND_GAP_PX;
+  return mapBox.width - TOOLBAR_PAD_PX - left >= MIN_MAP_BESIDE_LEGEND_PX ? left : null;
+}
+
 // Peta memenuhi layar dan sebagian tertutup panel melayang. viewPadding()
 // menghitung ruang itu supaya hasil yang dibidik tidak tersembunyi. `detail` =
 // hasil akan dibuka di panel detail (lembar bawah diperluas di HP).
@@ -200,9 +216,12 @@ function viewPadding({ detail = false } = {}) {
       paddingBottomRight: [forResult ? 68 : 8, covered + 8],
     };
   }
+  const left = px("--gap") + px("--sidebar-w") + 32;
+  // Legenda yang dibuka analisis wilayah ikut dihitung sebagai ruang tertutup.
+  const besideLegend = legendBesideRegion && legend.getContainer().classList.contains("is-open") ? leftBesideLegend() : null;
   return {
-    paddingTopLeft: [px("--gap") + px("--sidebar-w") + 32, top + 8],
-    paddingBottomRight: [84, 40],
+    paddingTopLeft: [Math.max(left, besideLegend ?? 0), top + 8],
+    paddingBottomRight: [TOOLBAR_PAD_PX, 40],
   };
 }
 
@@ -1016,16 +1035,23 @@ const analysis = createRegionAnalysis({
   viewPadding,
   terrain,
   layersToHide: () => [...Object.values(outlook.views), rainWarnings, cap.layer, landslideHistory, ...rawanLayers],
-  // Legenda dibuka selama analisis (kuncinya ada di sana) dan dikembalikan ke
-  // keadaan semula saat analisis ditutup.
+  // Legenda dibuka selama analisis (kuncinya ada di sana) bila peta cukup lebar
+  // untuk menampilkan wilayah di sebelahnya (lihat leftBesideLegend), dan
+  // dikembalikan ke keadaan semula saat analisis ditutup.
   setLegend(block) {
     const wasShown = extraLegend.analysis.length > 0;
     if (block && !wasShown) {
       legendOpenBefore = legend.getContainer().classList.contains("is-open");
-      legend.setExpanded(!sidebar.isMobile());
+      legendBesideRegion = !sidebar.isMobile() && leftBesideLegend() !== null;
+      legend.setExpanded(legendBesideRegion);
     }
     setExtraLegend("analysis", block ? [block] : []);
-    if (!block && wasShown) legend.setExpanded(legendOpenBefore);
+    if (!block && wasShown) {
+      legendBesideRegion = false;
+      legend.setExpanded(legendOpenBefore);
+    }
+    // Ruang peta berubah bersama legenda; medan 3D yang sedang terbuka mengikutinya.
+    terrain.refit();
   },
   onCheckPoint({ lat, lon, label }) {
     const target = L.latLng(lat, lon);
