@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiswFBVV95cUxQWHRYb2xPQTN3QW1MQzJPamNIdDlwaDU5VUxTYU12aE1YbG91a3VlLXUwVDBhZkZ0N3hET2pfMVR3SHBTQ1M4VUZiUlBuX1lOdk5BMFRqTXhENGJuS1RWc1pKVzhCdnhNVkZSZGJNMDVYdU5ZaF9jS1JfWU1SQUxTclZjcVpiLVFUOU1qZndpeUI2Y3UzQVhRV0U4WTNoZWxfU1hPVzJXV0VNNEtIdTN2MjlPQQ",
+  "title": "BWS Sulawesi III Palu Perkuat Pengendalian Banjir di Sigi dan Donggala - Tribunpalu.com",
+  "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQWHRYb2xPQTN3QW1MQzJPamNIdDlwaDU5VUxTYU12aE1YbG91a3VlLXUwVDBhZkZ0N3hET2pfMVR3SHBTQ1M4VUZiUlBuX1lOdk5BMFRqTXhENGJuS1RWc1pKVzhCdnhNVkZSZGJNMDVYdU5ZaF9jS1JfWU1SQUxTclZjcVpiLVFUOU1qZndpeUI2Y3UzQVhRV0U4WTNoZWxfU1hPVzJXV0VNNEtIdTN2MjlPQQ?oc=5",
+  "source": "Tribunpalu.com",
+  "source_url": "https://palu.tribunnews.com",
+  "published_at": "2026-12-13T09:51:08.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-13T15:00:47.049Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "72.03",
+      "nama": "Kabupaten Donggala",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "72.10",
+      "nama": "Kabupaten Sigi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "72.71",
+      "nama": "Kota Palu",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

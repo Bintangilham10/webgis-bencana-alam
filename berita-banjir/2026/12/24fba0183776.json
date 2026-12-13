@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiU0FVX3lxTE1NMVRiendFN09JVzJCUEN4QjZLdFI2SVZSY1gtZm5jbDNHWVJYOFVaOFlKcFI2cXloZngwbU4yeWZkbzBPa0VHem5IS2VXdi1XWl9r",
+  "title": "BPBD Catat 28 RT Terendam Banjir di Jakarta Selatan - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1NMVRiendFN09JVzJCUEN4QjZLdFI2SVZSY1gtZm5jbDNHWVJYOFVaOFlKcFI2cXloZngwbU4yeWZkbzBPa0VHem5IS2VXdi1XWl9r?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-13T14:26:47.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-13T15:00:47.049Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "31.74",
+      "nama": "Kota Administrasi Jakarta Selatan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

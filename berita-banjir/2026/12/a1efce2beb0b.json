@@ -1,0 +1,23 @@
+{
+  "guid": "CBMi0wFBVV95cUxNZXRvaFdZREFESUhSdU5scUFGbERnUEstd0tfRUh3N2h6ZlZENENKSEFfS212Zi1wQ0J2QlZNaTBuVFp1YXk5ZEp0clF5RFZyT0U2YTEtTHh5eTU5WHdTTDdybHNQR0JNT2ZMd3FMZm5aajU3cHdxV3hSc2kwR3psalg3b2ZLU25ldVBrR1k2VnBfSlRURF9aOTMzbVNtR29iMnBBRFVicTdlNU1kWWhIOEdPQUhTSHRPWUNxN0xSSGllOGNQcWRMT21lV0drbUV6ZDdr",
+  "title": "Pusdalops BPBD Sulbar Update Laporan Penanganan dan Bantuan kepada Warga Terdampak Banjir Bandang di Mamasa - sulbarprov.go.id",
+  "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNZXRvaFdZREFESUhSdU5scUFGbERnUEstd0tfRUh3N2h6ZlZENENKSEFfS212Zi1wQ0J2QlZNaTBuVFp1YXk5ZEp0clF5RFZyT0U2YTEtTHh5eTU5WHdTTDdybHNQR0JNT2ZMd3FMZm5aajU3cHdxV3hSc2kwR3psalg3b2ZLU25ldVBrR1k2VnBfSlRURF9aOTMzbVNtR29iMnBBRFVicTdlNU1kWWhIOEdPQUhTSHRPWUNxN0xSSGllOGNQcWRMT21lV0drbUV6ZDdr?oc=5",
+  "source": "sulbarprov.go.id",
+  "source_url": "https://sulbarprov.go.id",
+  "published_at": "2026-12-13T12:15:55.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-13T15:00:47.049Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "76.03",
+      "nama": "Kabupaten Mamasa",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Sulawesi Barat"
+  ]
+}

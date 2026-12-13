@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiYEFVX3lxTE85OWJaaF9HYUM3Z3JoaGhpYk10b19kNWktUVFXREtWV0pzLWg4S0hkWXhlbWZBM240cFVIRHRwT3JoNWVhb1l6Z0E4WVdCMllmcWVMV0ctNHV3SER6X2YwUw",
+  "title": "Banjir 90 Cm Rendam Pondok Karya dan Bekasi Siaga Bencana - bsinews.id",
+  "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE85OWJaaF9HYUM3Z3JoaGhpYk10b19kNWktUVFXREtWV0pzLWg4S0hkWXhlbWZBM240cFVIRHRwT3JoNWVhb1l6Z0E4WVdCMllmcWVMV0ctNHV3SER6X2YwUw?oc=5",
+  "source": "bsinews.id",
+  "source_url": "https://bsinews.id",
+  "published_at": "2026-12-13T12:04:03.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-13T15:00:47.049Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

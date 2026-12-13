@@ -1,0 +1,26 @@
+{
+  "guid": "CBMisgFBVV95cUxPcDRYaERYSlo2ZGp2WUFGM2xjWV9KOW85TktsWm5HdlhBTkhvQWNsdmE4aGZMOWE3ZHlTanhVU09iWUItMXM2R08tT3ZZMlJISFZ6NmhXRDZpV1lVZzlzdFRVTlpucl9oZEJKZ2FRNmdkdExtODR6N3pFMVhsLTJwUXdLN2MteW9yWWVRTGp1dlNfdUdwX0hTalUtOVc5ZDh6Mkx3Qmx0N1NrQzlpa0ZuTHlR",
+  "title": "Video Banjir 1,2 Meter Rendam Perumahan Grand Daru Tangerang - 20detik",
+  "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPcDRYaERYSlo2ZGp2WUFGM2xjWV9KOW85TktsWm5HdlhBTkhvQWNsdmE4aGZMOWE3ZHlTanhVU09iWUItMXM2R08tT3ZZMlJISFZ6NmhXRDZpV1lVZzlzdFRVTlpucl9oZEJKZ2FRNmdkdExtODR6N3pFMVhsLTJwUXdLN2MteW9yWWVRTGp1dlNfdUdwX0hTalUtOVc5ZDh6Mkx3Qmx0N1NrQzlpa0ZuTHlR?oc=5",
+  "source": "20detik",
+  "source_url": "https://20.detik.com",
+  "published_at": "2026-12-13T13:02:32.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-13T15:00:47.049Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

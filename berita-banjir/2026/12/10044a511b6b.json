@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiSkFVX3lxTFBUeC1pUjFjNm12REdOWUE2WmFDV1hzcDJFa1p6NV9pdUJJVkU4cVhyQ1QxcE52WDVPYU92YVNsM01uYl85OG80OEt3",
+  "title": "Banjir Luapan Sungai Cipayaeun Rendam Grand Daru, BPBD Tangerang Evakuasi Warga dan Salurkan Logistik - Indopolitika.com",
+  "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFBUeC1pUjFjNm12REdOWUE2WmFDV1hzcDJFa1p6NV9pdUJJVkU4cVhyQ1QxcE52WDVPYU92YVNsM01uYl85OG80OEt3?oc=5",
+  "source": "Indopolitika.com",
+  "source_url": "https://indopolitika.com",
+  "published_at": "2026-12-13T13:00:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-13T15:00:47.049Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

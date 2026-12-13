@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiU0FVX3lxTFByc05OSEhrRktPeHBkWkU3NEpiUXJ2NzJPUDQxT1JzRFBqaEdqckhHQ0U1SjRHOF83QU92aEh0YVBROXVSbGh6NEFGb3FVejlHbFRV",
+  "title": "Padang Pariaman Siaga Darurat Banjir dan Longsor - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFByc05OSEhrRktPeHBkWkU3NEpiUXJ2NzJPUDQxT1JzRFBqaEdqckhHQ0U1SjRHOF83QU92aEh0YVBROXVSbGh6NEFGb3FVejlHbFRV?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-13T12:58:45.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-13T15:00:47.049Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "13.05",
+      "nama": "Kabupaten Padang Pariaman",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

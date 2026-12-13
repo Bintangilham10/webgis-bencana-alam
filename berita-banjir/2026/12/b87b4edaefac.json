@@ -1,0 +1,41 @@
+{
+  "guid": "CBMiU0FVX3lxTE03VjJXV1hLVzhkYThrZzJSVVd2UUpUcC13cTlrOVE3b3BuR1BGaXg1LTAzMFVUeEtoQ0NLYTEybkdubDRiRUQ1U052aFJiREJEZ2tZ",
+  "title": "Banjir Rendam Jakarta Selatan dan Bogor, Bekasi Tetapkan Siaga - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE03VjJXV1hLVzhkYThrZzJSVVd2UUpUcC13cTlrOVE3b3BuR1BGaXg1LTAzMFVUeEtoQ0NLYTEybkdubDRiRUQ1U052aFJiREJEZ2tZ?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-13T12:54:48.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-13T15:00:47.049Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "31.74",
+      "nama": "Kota Administrasi Jakarta Selatan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
