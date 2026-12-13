@@ -2455,6 +2455,15 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
         }),
       ]);
       assert.deepEqual(urutan, ['a-mulai', 'a-selesai', 'b-mulai']);
+      // Koneksi hitungan berat ditutup sesudahnya, jadi proses basis datanya tidak
+      // tinggal menahan memori: pid-nya hilang dari pg_stat_activity.
+      const pid = await denganKoneksi(async (tanya) => (await tanya('SELECT pg_backend_pid() AS pid')).rows[0].pid);
+      let hidup = 1;
+      for (let i = 0; i < 40 && hidup; i++) {
+        ({ hidup } = (await pool.query('SELECT count(*)::int AS hidup FROM pg_stat_activity WHERE pid = $1', [pid])).rows[0]);
+        if (hidup) await new Promise((selesai) => setTimeout(selesai, 25));
+      }
+      assert.equal(hidup, 0, 'koneksi hitungan berat sudah ditutup');
       // Sesudah kegagalan, antrean tetap jalan; beberapa hitungan sekaligus semuanya selesai.
       const [a, b, c] = await Promise.all([muatDasar('96.01', 'longsor'), muatDasar('96.01', 'banjir'), tumpangTindih('96.01')]);
       dekat(a.bahaya.kelas.find((k) => k.id === 'tinggi').persen_wilayah, 47.5, 0.05, 'longsor tinggi sesudah antrean');

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { landslideTrigger, RULES_VERSION } from '../src/lib/warning-rules.js';
 import { BAHAYA, galatTerlaluBerat, POLA_KODE, selangWilson, susunPeta, susunRingkasan, ukuranGeometri, uraiAlasan } from '../src/risk/analisis-wilayah.js';
+import { pool } from '../src/db.js';
 import { simpanTerbatas } from '../src/routes/analisis-wilayah.js';
 
 // Bagian analisis wilayah yang tidak membutuhkan basis data. Hitungan luas kelas dan
@@ -129,6 +130,12 @@ describe('analisis wilayah: fungsi murni', () => {
     assert.deepEqual([err.status, err.reason], [503, 'terlalu_berat']);
     assert.match(err.message, /terlalu berat/);
     assert.doesNotMatch(err.message, /statement|timeout|SQL/i);
+  });
+
+  test('koneksi menganggur yang terputus tidak menghentikan proses API', () => {
+    // Tanpa pendengar, kejadian 'error' pada pool dilempar sebagai galat tak tertangani.
+    assert.ok(pool.listenerCount('error') >= 1);
+    assert.doesNotThrow(() => pool.emit('error', new Error('uji: koneksi terputus')));
   });
 
   test('cache berbatas ukuran: yang tertua dibuang, yang baru dihitung tetap disimpan, yang gagal tidak disimpan', async () => {

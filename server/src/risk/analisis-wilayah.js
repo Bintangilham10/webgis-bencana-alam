@@ -10,7 +10,7 @@
 // cepat untuk 514 kab/kota, tetapi di tepi wilayah ia bisa melebihi luas wilayahnya
 // sendiri. Keduanya disajikan berdampingan supaya selisihnya terlihat; tabel
 // wilayah_bahaya tidak diubah dari sini.
-import { query, withTransaction } from '../db.js';
+import { query, withDedicatedConnection } from '../db.js';
 import { hazardClassByValue, landslideTrigger, RULES_VERSION } from '../lib/warning-rules.js';
 import rules from '../../../recorder/src/lib/rules.json' with { type: 'json' };
 
@@ -25,8 +25,9 @@ export const POLA_KODE = /^\d{2}\.\d{2}$/;
 export const SEL_DERAJAT = 0.005;
 const SEL_METER = 550;
 // Server produksi kecil (RAM 1 GB). Hitungan geometri besar dijalankan satu per satu
-// di satu koneksi basis data dan dibatasi waktunya, supaya dua wilayah besar yang
-// diminta bersamaan tidak menghabiskan memori basis data.
+// di satu koneksi basis data tersendiri yang ditutup sesudahnya, dan dibatasi waktunya,
+// supaya dua wilayah besar yang diminta bersamaan tidak menghabiskan memori basis data
+// dan memori yang terpakai segera kembali ke sistem.
 const BATAS_WAKTU_KUERI = '40s';
 // Kode PostgreSQL untuk kueri yang dibatalkan karena melewati batas waktu.
 const KUERI_DIBATALKAN = '57014';
@@ -202,16 +203,16 @@ export function galatTerlaluBerat() {
   return Object.assign(new Error('Wilayah ini terlalu berat dihitung server saat ini. Coba lagi beberapa saat lagi.'), { status: 503, reason: 'terlalu_berat' });
 }
 
-// Menjalankan kerja(tanya) di satu koneksi, bergiliran dengan hitungan berat lain dan
-// dengan batas waktu per kueri. tanya(sql, nilai) = kueri di koneksi itu. Diekspor
-// supaya batas waktunya bisa diuji dengan kueri yang sengaja lambat.
+// Menjalankan kerja(tanya) di satu koneksi tersendiri, bergiliran dengan hitungan berat
+// lain dan dengan batas waktu per kueri. tanya(sql, nilai) = kueri di koneksi itu.
+// Diekspor supaya batas waktunya bisa diuji dengan kueri yang sengaja lambat.
 export async function denganKoneksi(kerja, batasWaktu = BATAS_WAKTU_KUERI) {
   // Hanya angka dan satuan: nilainya disisipkan ke perintah SET, yang tidak menerima parameter.
   if (!/^\d+(ms|s)$/.test(batasWaktu)) throw new Error('batas waktu tidak sah');
   try {
     return await bergiliran(() =>
-      withTransaction(async (klien) => {
-        await klien.query(`SET LOCAL statement_timeout = '${batasWaktu}'`);
+      withDedicatedConnection(async (klien) => {
+        await klien.query(`SET statement_timeout = '${batasWaktu}'`);
         return kerja((sql, nilai) => klien.query(sql, nilai));
       }),
     );
