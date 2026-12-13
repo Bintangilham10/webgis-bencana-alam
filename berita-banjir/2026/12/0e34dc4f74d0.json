@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiU0FVX3lxTE9YMUtPbnBZWUQxb2xlU1U4RjloQ0M4NWUzUWpvUl9LeG5RaTlBU0lOeld4Q1hRelJOZ09kd1ZRQm9LUnRKdnFpSlVOMV94OWJXRUdJ",
+  "title": "Banjir Rendam 2 Perumahan di Tangerang, 190 KK Terdampak - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9YMUtPbnBZWUQxb2xlU1U4RjloQ0M4NWUzUWpvUl9LeG5RaTlBU0lOeld4Q1hRelJOZ09kd1ZRQm9LUnRKdnFpSlVOMV94OWJXRUdJ?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-13T15:39:33.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-13T21:15:42.868Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

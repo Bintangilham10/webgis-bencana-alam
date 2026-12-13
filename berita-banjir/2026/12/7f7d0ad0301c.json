@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiaEFVX3lxTE9ldV9kdkJuamdualoteXBoVFVnWHQ2UXYyX2drb003c3RVUzJWbkxnNUFtblhMQVByVENSbDJuV1hYNzJGaHRLSFNtSFBHckRIWTByRGxyTmZVMEI1UWpqZzV0aGRMN1Bm",
+  "title": "Banjir 1,5 Meter Rendam Parung Panjang Bogor, Warga Dievakuasi - www.suaralandak.co.id",
+  "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9ldV9kdkJuamdualoteXBoVFVnWHQ2UXYyX2drb003c3RVUzJWbkxnNUFtblhMQVByVENSbDJuV1hYNzJGaHRLSFNtSFBHckRIWTByRGxyTmZVMEI1UWpqZzV0aGRMN1Bm?oc=5",
+  "source": "www.suaralandak.co.id",
+  "source_url": "https://www.suaralandak.co.id",
+  "published_at": "2026-12-13T20:11:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-13T21:15:42.868Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
