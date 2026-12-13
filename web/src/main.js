@@ -8,6 +8,7 @@ import "./styles/layout.css";
 import "./styles/components.css";
 import "./styles/sintesis.css";
 import "./styles/map.css";
+import "./styles/terrain.css";
 import "./styles/detail.css";
 import "./styles/assistant.css";
 import "./styles/landing.css";
@@ -23,6 +24,7 @@ import { createAssistant } from "./features/assistant.js";
 import { createNotifications } from "./features/notifications.js";
 import { createRiskCheck } from "./features/risk-check.js";
 import { createSafeRoute } from "./features/safe-route.js";
+import { createTerrain } from "./features/terrain.js";
 import { createTracking } from "./features/tracking.js";
 import { capLegend, createCapLayer } from "./layers/cap.js";
 import {
@@ -148,6 +150,8 @@ createTabs($(".tabs"), {
     document.documentElement.classList.toggle("panel-wide", wide);
     if (wide) sintesis.show();
     else sintesis.hide();
+    // Lebar panel berubah: pusat pandang medan 3D ikut bergeser.
+    terrain.refit();
   },
 });
 
@@ -221,6 +225,11 @@ const riskDetail = createRiskDetail($("#detail-view"), {
   sidebar,
   onClose: () => risk.clear(),
   onFit: () => risk.fitToResult(),
+  // Medan 3D di sekitar titik yang dicek; di HP lembar bawah dikecilkan dulu.
+  onTerrain() {
+    sidebar.collapse();
+    terrain.open({ focus: risk.point });
+  },
   onRetry: () => risk.retry(),
   // Rute aman ke titik evakuasi/fasilitas di daftar kartu cek risiko.
   onRoute: (id) => {
@@ -238,7 +247,29 @@ const toolbar = new MapToolbar({
   onPick: togglePicking,
   onTrack: toggleTracking,
   onAsk: () => assistant.toggle(),
+  // Selama medan 3D terbuka tombol zoom menggerakkan adegan 3D, bukan peta 2D
+  // yang sedang tersembunyi.
+  onZoom(delta) {
+    if (terrain.isOpen) terrain.zoomBy(delta);
+    else if (delta > 0) map.zoomIn();
+    else map.zoomOut();
+  },
+  onTerrain: () => terrain.toggle(),
+  onRelief: () => terrain.cycleRelief(),
+  onOrbit: () => terrain.toggleOrbit(),
 }).addTo(map);
+
+// ---------- Tampilan medan 3D ----------
+// Mode kedua peta (MapLibre): isi peta 2D digambar ulang di atas relief. Lapisan,
+// popup, dan cek risiko tetap diatur peta Leaflet; lihat features/terrain.js.
+const terrain = createTerrain({
+  map,
+  viewPadding,
+  onChange(state) {
+    toolbar.setTerrain(state);
+    layerPanel.setTerrainMode(state.open);
+  },
+});
 const ctaPick = $('[data-action="pick"]');
 const risk = createRiskCheck({
   map,
@@ -601,11 +632,12 @@ const sintesis = createSintesis({
   onError: reportLoadError("Status wilayah"),
 });
 
-createLayerPanel({
+const layerPanel = createLayerPanel({
   map,
   container: $("#layer-controls"),
   legend,
   rawanOpacity: HAZARD_OPACITY,
+  supports3d: terrain.supports,
   // Dikelompokkan per fitur SIGAP. "Utama" = lembaga Indonesia,
   // "Pembanding" = data luar negeri.
   features: [

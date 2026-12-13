@@ -501,7 +501,8 @@ function nearby({ nearest_fault: fault, nearest_volcanoes: volcanoes, recent_qua
     <div class="nearby-group"><h3>Sesar aktif terdekat</h3><ul class="nearby-list">${faultRows}</ul></div>
     <div class="nearby-group"><h3>Gunung api terdekat</h3><ul class="nearby-list">${volcanoRows}</ul></div>
     <div class="nearby-group"><h3>Gempa ${quakes.days} hari terakhir, radius ${quakes.radius_km} km</h3><ul class="nearby-list">${quakeRow}</ul></div>
-    <button type="button" class="btn btn-secondary btn-block" data-action="fit">${icons.map}Tampilkan jarak di peta</button>`;
+    <button type="button" class="btn btn-secondary btn-block" data-action="fit">${icons.map}Tampilkan jarak di peta</button>
+    <button type="button" class="btn btn-secondary btn-block" data-action="terrain">${icons.mountain}Lihat medan 3D di sekitar titik ini</button>`;
 }
 
 function section(title, meta, body) {
@@ -573,12 +574,13 @@ function stateCard(message, { retry = false } = {}) {
 
 // Detail cek risiko menggantikan isi panel samping (seperti detail tempat di
 // Google Maps), jadi peta di kanan tidak tertutup.
-export function createRiskDetail(element, { sidebar, onClose, onFit, onRetry, onRoute, onRouteMode, onClearRoute, onTrack }) {
+export function createRiskDetail(element, { sidebar, onClose, onFit, onTerrain, onRetry, onRoute, onRouteMode, onClearRoute, onTrack }) {
   element.addEventListener('click', (event) => {
     const button = event.target.closest('[data-action]');
     const action = button?.dataset.action;
     if (action === 'close') onClose();
     else if (action === 'fit') onFit();
+    else if (action === 'terrain') onTerrain?.();
     else if (action === 'retry') onRetry();
     else if (action === 'route') onRoute(button.dataset.facility);
     else if (action === 'clear-route') onClearRoute();

@@ -61,9 +61,24 @@ function retryThumbnail(img) {
 
 // Bilah alat di kanan peta dengan tombol seragam: zoom, seluruh Indonesia,
 // cek risiko (lokasi saya / pilih titik), pantau posisi, filter penanda, peta
-// dasar, dan Tanya SIGAP (tersembunyi sampai asisten dinyatakan aktif).
+// dasar, tampilan medan 3D, dan Tanya SIGAP (tersembunyi sampai asisten
+// dinyatakan aktif). Dua tombol tambahan (pembesaran relief, putar keliling)
+// hanya tampil selama medan 3D terbuka.
 export const MapToolbar = L.Control.extend({
-  options: { position: 'topright', basemaps: [], onHome() {}, onLocate() {}, onPick() {}, onTrack() {}, onAsk() {} },
+  options: {
+    position: 'topright',
+    basemaps: [],
+    onHome() {},
+    onLocate() {},
+    onPick() {},
+    onTrack() {},
+    onAsk() {},
+    onTerrain() {},
+    onRelief() {},
+    onOrbit() {},
+    // Bawaan: zoom peta 2D. main.js mengalihkannya ke adegan 3D bila sedang terbuka.
+    onZoom: null,
+  },
 
   onAdd(map) {
     const el = L.DomUtil.create('div', 'map-toolbar');
@@ -91,6 +106,13 @@ export const MapToolbar = L.Control.extend({
           <p class="map-menu__title">Peta dasar</p>
           ${this.options.basemaps.map(basemapOption).join('')}
         </div>
+      </div>
+      <div class="tool-group glass">
+        ${toolButton('terrain', 'Tampilan medan 3D', '<span class="tool-text">3D</span>', 'aria-pressed="false"')}
+      </div>
+      <div class="tool-group glass" data-group="terrain-tools" hidden>
+        ${toolButton('relief', 'Pembesaran relief', '<span class="tool-text tool-text--sm"></span>')}
+        ${toolButton('orbit', 'Putar keliling titik tengah', icons.refresh, 'aria-pressed="false"')}
       </div>`;
     L.DomEvent.disableClickPropagation(el);
     L.DomEvent.disableScrollPropagation(el);
@@ -99,6 +121,9 @@ export const MapToolbar = L.Control.extend({
     this._pick = el.querySelector('[data-tool="pick"]');
     this._track = el.querySelector('[data-tool="track"]');
     this._ask = el.querySelector('[data-tool="ask"]');
+    this._terrain = el.querySelector('[data-tool="terrain"]');
+    this._relief = el.querySelector('[data-tool="relief"]');
+    this._orbit = el.querySelector('[data-tool="orbit"]');
     this._menus = MENUS.map((name) => ({
       name,
       button: el.querySelector(`[data-tool="${name}"]`),
@@ -111,15 +136,19 @@ export const MapToolbar = L.Control.extend({
     const zoomIn = el.querySelector('[data-tool="zoom-in"]');
     const zoomOut = el.querySelector('[data-tool="zoom-out"]');
 
+    const zoomBy = this.options.onZoom ?? ((delta) => (delta > 0 ? map.zoomIn() : map.zoomOut()));
     el.addEventListener('click', (event) => {
       const tool = event.target.closest('[data-tool]')?.dataset.tool;
-      if (tool === 'zoom-in') map.zoomIn();
-      else if (tool === 'zoom-out') map.zoomOut();
+      if (tool === 'zoom-in') zoomBy(1);
+      else if (tool === 'zoom-out') zoomBy(-1);
       else if (tool === 'home') this.options.onHome();
       else if (tool === 'locate') this.options.onLocate();
       else if (tool === 'pick') this.options.onPick();
       else if (tool === 'track') this.options.onTrack();
       else if (tool === 'ask') this.options.onAsk();
+      else if (tool === 'terrain') this.options.onTerrain();
+      else if (tool === 'relief') this.options.onRelief();
+      else if (tool === 'orbit') this.options.onOrbit();
       else if (MENUS.includes(tool)) this._toggleMenu(tool);
     });
     this._basemapMenu.addEventListener('change', (event) => this._setBasemap(event.target.value));
@@ -137,9 +166,11 @@ export const MapToolbar = L.Control.extend({
     document.addEventListener('pointerdown', this._onDocumentPointer);
     document.addEventListener('keydown', this._onKeydown);
 
+    // Di medan 3D batas zoom diatur adegannya sendiri; tombol tidak dimatikan.
     this._updateZoom = () => {
-      zoomIn.disabled = map.getZoom() >= map.getMaxZoom();
-      zoomOut.disabled = map.getZoom() <= map.getMinZoom();
+      const terrain = this._terrain.getAttribute('aria-pressed') === 'true';
+      zoomIn.disabled = !terrain && map.getZoom() >= map.getMaxZoom();
+      zoomOut.disabled = !terrain && map.getZoom() <= map.getMinZoom();
     };
     map.on('zoomend', this._updateZoom);
     this._updateZoom();
@@ -170,6 +201,25 @@ export const MapToolbar = L.Control.extend({
   setAsking(active) {
     this._ask?.setAttribute('aria-pressed', String(active));
     this._ask?.setAttribute('title', active ? 'Tutup Tanya SIGAP' : 'Tanya SIGAP (asisten AI)');
+  },
+
+  // Keadaan tampilan medan 3D: terbuka, sedang disiapkan, pembesaran relief
+  // (mis. "1,5×"), dan apakah sedang berputar keliling.
+  setTerrain({ open, busy, relief, orbit }) {
+    if (!this._terrain) return;
+    this._terrain.setAttribute('aria-pressed', String(open));
+    this._terrain.setAttribute('aria-busy', String(busy));
+    const label = open ? 'Kembali ke peta 2D' : 'Tampilan medan 3D';
+    this._terrain.setAttribute('aria-label', label);
+    this._terrain.title = label;
+    this._relief.parentElement.hidden = !open;
+    this._relief.firstElementChild.textContent = relief;
+    const reliefLabel = `Pembesaran relief ${relief} · klik untuk mengganti`;
+    this._relief.setAttribute('aria-label', reliefLabel);
+    this._relief.title = reliefLabel;
+    this._orbit.setAttribute('aria-pressed', String(orbit));
+    this._orbit.title = orbit ? 'Hentikan putaran' : 'Putar keliling titik tengah';
+    this._updateZoom();
   },
 
   // Titik penanda di tombol filter selama ada penanda yang disembunyikan.
