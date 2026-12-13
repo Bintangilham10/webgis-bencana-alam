@@ -3,6 +3,7 @@ import { Map as GlMap, Marker, Popup, setWorkerUrl } from 'maplibre-gl';
 // MapLibre 6 mencari berkas worker lewat import.meta.url, yang tidak cocok dengan
 // hasil bundel Vite; alamatnya diberikan langsung.
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+import { reliefColorExpression } from './relief-colors.js';
 
 setWorkerUrl(workerUrl);
 
@@ -58,16 +59,9 @@ const hillshadeOf = (tone) => ({
   'hillshade-illumination-anchor': 'map',
 });
 
-// Warna elevasi untuk peta dasar kanvas (lihat tint di map3d/mirror.js): laut makin
-// gelap atau makin biru menurut kedalaman, darat makin terang atau makin gelap menurut
-// ketinggian. Satu rona netral, supaya tidak tertukar dengan warna kelas bahaya
-// (hijau, kuning, merah) yang digambar di atasnya.
-const RELIEF_RAMP = {
-  dark: [-9000, '#03060a', -6000, '#060b13', -4000, '#0a1220', -2000, '#0e1a2c', -200, '#132337', -5, '#182b41', 5, '#23272d', 100, '#2b3037', 500, '#3a4048', 1200, '#525861', 2200, '#70767f', 3300, '#959aa2', 4800, '#c9ccd1'],
-  light: [-9000, '#5f7f9f', -6000, '#7592b0', -4000, '#8ba6c0', -2000, '#a3bbd0', -200, '#bccfde', -5, '#cbdae6', 5, '#f3f2ee', 100, '#ecebe5', 500, '#dfddd4', 1200, '#cdc9bd', 2200, '#b5b0a2', 3300, '#9a9485', 4800, '#7c766a'],
-};
-const reliefColorOf = (name) => ['interpolate', ['linear'], ['elevation'], ...(RELIEF_RAMP[name] ?? RELIEF_RAMP.dark)];
-// Dari dekat warna elevasi menipis supaya jalan dan permukiman di peta dasar terbaca.
+// Warna elevasi untuk peta dasar kanvas (lihat tint di map3d/mirror.js); warnanya
+// ada di map3d/relief-colors.js, bersama legendanya. Dari dekat warna elevasi
+// menipis supaya jalan dan permukiman di peta dasar terbaca.
 const RELIEF_OPACITY = ['interpolate', ['linear'], ['zoom'], 7, 0.9, 11, 0.6, 13, 0.4];
 
 // Isian bidang tematik (indikasi per kab/kota, peringatan, batas) menutupi relief
@@ -220,7 +214,7 @@ export function createScene({ container, view, tone: toneName, exaggeration, eve
           type: 'color-relief',
           source: 'dem-bayangan',
           layout: { visibility: 'none' },
-          paint: { 'color-relief-color': reliefColorOf(toneKey), 'color-relief-opacity': RELIEF_OPACITY },
+          paint: { 'color-relief-color': reliefColorExpression(toneKey), 'color-relief-opacity': RELIEF_OPACITY },
         },
         THEMATIC_FILL,
         { id: 'bayangan', type: 'hillshade', source: 'dem-bayangan', paint: hillshadeOf(tone) },
@@ -520,7 +514,7 @@ export function createScene({ container, view, tone: toneName, exaggeration, eve
       tone = TONES[name] ?? TONES.dark;
       toneKey = name in TONES ? name : 'dark';
       map.setPaintProperty('latar', 'background-color', tone.background);
-      map.setPaintProperty('warna-elevasi', 'color-relief-color', reliefColorOf(toneKey));
+      map.setPaintProperty('warna-elevasi', 'color-relief-color', reliefColorExpression(toneKey));
       for (const [key, value] of Object.entries(hillshadeOf(tone))) map.setPaintProperty('bayangan', key, value);
       map.setSky(skyOf(tone));
     },
