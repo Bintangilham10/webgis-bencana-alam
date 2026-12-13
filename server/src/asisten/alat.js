@@ -80,6 +80,44 @@ export function ago(value, now) {
 const shortRegion = (text) => capitalize(String(text ?? '').replace(/^pusat gempa berada di\s+/i, '').trim()) || 'lokasi tidak disebut';
 const distanceText = (meters) => (meters < 1000 ? `${Math.round(meters / 10) * 10} m` : `${comma(meters / 1000)} km`);
 
+// Nama tanpa spasi dan tanda baca, huruf besar: "Sumbawa Barat" → "SUMBAWABARAT".
+const squeeze = (text) => String(text).toUpperCase().replace(/[^A-Z]/g, '');
+// Nama dan singkatan provinsi yang ditulis BMKG di akhir lokasi gempa.
+const PROVINCE_TOKENS = new Set([
+  'ACEH', 'SUMUT', 'SUMBAR', 'RIAU', 'KEPRI', 'JAMBI', 'SUMSEL', 'BABEL', 'BENGKULU', 'LAMPUNG', 'BANTEN', 'DKI', 'JABAR', 'JATENG',
+  'DIY', 'JATIM', 'BALI', 'NTB', 'NTT', 'KALBAR', 'KALTENG', 'KALSEL', 'KALTIM', 'KALTARA', 'SULUT', 'GORONTALO', 'SULTENG', 'SULBAR',
+  'SULSEL', 'SULTRA', 'MALUKU', 'MALUT', 'PAPUA', 'PAPUABRT', 'PAPUABARAT', 'PAPUABRTDY', 'PAPUABARATDAYA', 'PAPUATENGAH', 'PAPUAPGNGN',
+  'PAPUAPEGUNUNGAN', 'PAPUASELATAN',
+]);
+
+// BMKG menulis lokasi gempa M 5 ke atas tanpa spasi dan dengan singkatan provinsi
+// ("230 km Tenggara SUMBAWABARAT-NTB"), dan model bisa salah memenggalnya ("Sumba
+// Barat"). Bila tepat satu bagiannya persis sama dengan nama satu kab/kota, baris
+// kab/kota itu dikembalikan. Nama kota kecil, pulau, dan singkatan yang tidak
+// dikenal dibiarkan: menebaknya lebih berbahaya daripada tulisan aslinya.
+// names: Map nama tanpa spasi → [{ nama, tingkat, provinsi }].
+export function regionInQuakeText(wilayah, names) {
+  const glued = /^\d+(?:[.,]\d+)?\s*km\s+[A-Za-z]+\s+([A-Z0-9.]+(?:-[A-Z0-9.]+)*)$/.exec(String(wilayah ?? '').trim())?.[1];
+  if (!glued) return null;
+  const tokens = glued.split('-');
+  if (tokens.length > 1 && PROVINCE_TOKENS.has(squeeze(tokens.at(-1)))) tokens.pop();
+  const found = [];
+  for (const [i, token] of tokens.entries()) {
+    // "KAB-MALANG" dan "KOTA-MALANG": kata pertama hanya membedakan keduanya.
+    if (token === 'KAB' || token === 'KOTA') continue;
+    const kind = { KAB: 'kabupaten', KOTA: 'kota' }[tokens[i - 1]] ?? null;
+    const keys = new Set([squeeze(token), squeeze(token.replace(/^KEP\.?/, 'KEPULAUAN')), `KEPULAUAN${squeeze(token)}`]);
+    for (const key of keys) {
+      const matches = (names.get(key) ?? []).filter((row) => !kind || row.tingkat === kind);
+      if (matches.length === 1) {
+        found.push(matches[0]);
+        break;
+      }
+    }
+  }
+  return found.length === 1 ? found[0] : null;
+}
+
 function distanceKm(a, b) {
   const rad = (deg) => (deg * Math.PI) / 180;
   const h = Math.sin(rad(b.lat - a.lat) / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lon - a.lon) / 2) ** 2;
@@ -153,7 +191,7 @@ export const DECLARATIONS = [
   {
     name: 'gempa_terbaru',
     description:
-      'Gempa bumi terbaru menurut BMKG, urut dari yang paling baru. Datanya hanya gempa yang dirasakan dan gempa M 5 ke atas; gempa kecil yang tidak dirasakan tidak tercatat di sini. Bisa dibatasi ke sekitar satu titik.',
+      'Gempa bumi terbaru menurut BMKG, urut dari yang paling baru. Datanya hanya gempa yang dirasakan dan gempa M 5 ke atas; gempa kecil yang tidak dirasakan tidak tercatat di sini. Bisa dibatasi ke sekitar satu titik. Hasilnya juga memuat jumlah gempa dalam rentang itu dan gempa terkuatnya (terkuat_dalam_rentang), termasuk bila gempa itu tidak ada di antara yang ditampilkan. Bila BMKG menulis lokasinya tanpa spasi (mis. "SUMBAWABARAT-NTB"), wilayah_acuan memuat nama kabupaten/kota itu dengan ejaan resminya.',
     parameters: {
       type: 'object',
       properties: {
@@ -274,19 +312,38 @@ const STATUS = {
 // ---------- Kueri ----------
 const POINT = (lat, lon) => `ST_SetSRID(ST_MakePoint(${lon}::float8, ${lat}::float8), 4326)`;
 
-const QUAKES = `
-  SELECT e.id, e.magnitude, e.depth_km, e.occurred_at, e.props->>'wilayah' AS wilayah,
+// $1 waktu sekarang, $2 rentang hari, $3 magnitudo minimum, $4 dan $5 titik (lat, lon), $6 radius (m).
+const QUAKE_COLUMNS = `
+         e.id, e.magnitude, e.depth_km, e.occurred_at, e.props->>'wilayah' AS wilayah,
          e.props->>'dirasakan' AS dirasakan, e.props->>'potensi' AS potensi,
          ST_Y(e.geom) AS lat, ST_X(e.geom) AS lon,
-         CASE WHEN $5::float8 IS NULL THEN NULL ELSE ST_Distance(e.geom::geography, ${POINT('$5', '$6')}::geography) END AS distance_m,
-         (count(*) OVER ())::int AS total
+         CASE WHEN $4::float8 IS NULL THEN NULL ELSE ST_Distance(e.geom::geography, ${POINT('$4', '$5')}::geography) END AS distance_m`;
+const QUAKE_FILTER = `
   FROM events e
   WHERE e.hazard = 'gempa' AND e.source = 'bmkg'
     AND e.occurred_at > $1::timestamptz - make_interval(days => $2::int) AND e.occurred_at <= $1::timestamptz
     AND ($3::float8 IS NULL OR e.magnitude >= $3::float8)
-    AND ($5::float8 IS NULL OR ST_DWithin(e.geom::geography, ${POINT('$5', '$6')}::geography, $7::float8))
+    AND ($4::float8 IS NULL OR ST_DWithin(e.geom::geography, ${POINT('$4', '$5')}::geography, $6::float8))`;
+const QUAKES = `
+  SELECT ${QUAKE_COLUMNS},
+         (count(*) OVER ())::int AS total
+  ${QUAKE_FILTER}
   ORDER BY e.occurred_at DESC
-  LIMIT $4::int`;
+  LIMIT $7::int`;
+// Gempa terkuat dalam rentang dan saringan yang sama. Daftar di atas dibatasi 10
+// gempa terbaru, jadi tanpa ini "gempa terkuat bulan ini" tidak bisa dijawab bila
+// gempanya lebih banyak dari itu. Bila ada yang sama kuat, yang terbaru.
+const STRONGEST_QUAKE = `
+  SELECT ${QUAKE_COLUMNS},
+         (count(*) OVER (PARTITION BY e.magnitude))::int AS sama_kuat
+  ${QUAKE_FILTER}
+  ORDER BY e.magnitude DESC, e.occurred_at DESC
+  LIMIT 1`;
+
+const REGION_NAMES = `
+  SELECT k.nama, k.tingkat, p.nama AS provinsi
+  FROM wilayah k JOIN wilayah p ON p.kode = k.induk_kode
+  WHERE k.tingkat <> 'provinsi'`;
 
 const VOLCANO_COLUMNS = 'kode, nama, kabupaten, provinsi, level, erupsi, checked_at, level_changed_at, ST_Y(geom) AS lat, ST_X(geom) AS lon';
 
@@ -333,6 +390,17 @@ export function createTools({ loadRisk, searchPlaces = searchNominatim } = {}) {
     const [runId, day] = key.split('|');
     return buildOutlook(Number(runId), day);
   }, ONE_DAY_MS, { maxEntries: 4 });
+
+  // Nama kab/kota tanpa spasi, untuk lokasi gempa yang ditulis BMKG tanpa spasi.
+  const loadRegionNames = memoize(async () => {
+    const { rows } = await query(REGION_NAMES);
+    const names = new Map();
+    for (const row of rows) {
+      const key = squeeze(row.nama.replace(/^(?:kabupaten|kota)\s+(?:administrasi\s+)?/i, ''));
+      names.set(key, [...(names.get(key) ?? []), row]);
+    }
+    return names;
+  }, ONE_DAY_MS);
 
   const handlers = {
     async cari_lokasi(args) {
@@ -391,36 +459,55 @@ export function createTools({ loadRisk, searchPlaces = searchNominatim } = {}) {
       const minMagnitude = number(args.magnitudo_min);
       const near = point(args);
       const radiusKm = bounded(args.radius_km, { min: 10, max: 1000, fallback: 300 });
-      const { rows } = await query(QUAKES, [now, days, minMagnitude, limit, near?.lat ?? null, near?.lon ?? null, radiusKm * 1000]);
-      const gempa = rows.map((r) => ({
+      const filter = [now, days, minMagnitude, near?.lat ?? null, near?.lon ?? null, radiusKm * 1000];
+      const [{ rows }, { rows: strongest }, names] = await Promise.all([query(QUAKES, [...filter, limit]), query(STRONGEST_QUAKE, filter), loadRegionNames()]);
+      const describe = (r) => {
+        const region = regionInQuakeText(r.wilayah, names);
+        return {
+          id: r.id,
+          magnitudo: round(r.magnitude, 1),
+          kedalaman_km: round(r.depth_km, 0),
+          waktu: localStamp(r.occurred_at),
+          berapa_lama: ago(r.occurred_at, now),
+          lokasi: shortRegion(r.wilayah),
+          ...(region && { wilayah_acuan: `${region.nama}, ${region.provinsi}` }),
+          dirasakan: clip(r.dirasakan, 220),
+          keterangan_bmkg: clip(r.potensi, 160),
+          lat: round(r.lat, 3),
+          lon: round(r.lon, 3),
+          ...(r.distance_m != null && { jarak_km: round(r.distance_m / 1000, 0) }),
+        };
+      };
+      const toRef = (r) => ({
+        jenis: 'gempa',
         id: r.id,
-        magnitudo: round(r.magnitude, 1),
-        kedalaman_km: round(r.depth_km, 0),
-        waktu: localStamp(r.occurred_at),
-        berapa_lama: ago(r.occurred_at, now),
-        lokasi: shortRegion(r.wilayah),
-        dirasakan: clip(r.dirasakan, 220),
-        keterangan_bmkg: clip(r.potensi, 160),
-        lat: round(r.lat, 3),
-        lon: round(r.lon, 3),
-        ...(r.distance_m != null && { jarak_km: round(r.distance_m / 1000, 0) }),
-      }));
+        judul: `M ${comma(r.magnitude)} · ${shortRegion(r.wilayah)}`,
+        rincian: `${localStamp(r.occurred_at)} · kedalaman ${Math.round(r.depth_km)} km`,
+        lat: round(r.lat, 4),
+        lon: round(r.lon, 4),
+      });
+      const gempa = rows.map(describe);
+      const total = rows[0]?.total ?? 0;
+      // Tidak diulang bila hanya ada satu gempa: gempa itu sendiri yang terkuat.
+      const top = total > 1 ? strongest[0] : null;
+      const shown = rows.slice(0, 4);
       return {
         data: {
           rentang_hari: days,
           ...(near && { radius_km: radiusKm }),
-          jumlah_dalam_rentang: rows[0]?.total ?? 0,
+          jumlah_dalam_rentang: total,
           gempa,
+          ...(total > gempa.length && { terpotong: `Hanya ${gempa.length} gempa terbaru dari ${total} gempa dalam rentang ini yang ditampilkan.` }),
+          ...(top && {
+            terkuat_dalam_rentang: {
+              ...describe(top),
+              ...(top.sama_kuat > 1 && { catatan: `Ada ${top.sama_kuat} gempa dengan magnitudo ini dalam rentang ini; ini yang terbaru.` }),
+            },
+          }),
           catatan: 'Hanya gempa yang dirasakan dan gempa M 5 ke atas (feed publik BMKG). Tidak adanya gempa di daftar ini tidak berarti tidak ada gempa kecil.',
         },
-        refs: rows.slice(0, 4).map((r) => ({
-          jenis: 'gempa',
-          id: r.id,
-          judul: `M ${comma(r.magnitude)} · ${shortRegion(r.wilayah)}`,
-          rincian: `${localStamp(r.occurred_at)} · kedalaman ${Math.round(r.depth_km)} km`,
-          lat: round(r.lat, 4),
-          lon: round(r.lon, 4),
-        })),
+        // Gempa terkuat ikut menjadi baris rujukan bila tidak termasuk yang terbaru.
+        refs: [...shown, ...(top && !shown.some((r) => r.id === top.id) ? [top] : [])].map(toRef),
         // Disinkronkan tiap menit.
         source: { name: 'BMKG', at: await lastSuccessfulSync('bmkg-gempa'), staleAfterMs: 15 * 60_000 },
       };
