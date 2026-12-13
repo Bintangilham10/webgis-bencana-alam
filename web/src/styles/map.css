@@ -1265,6 +1265,11 @@
   flex: 1;
 }
 
+/* Skala yang ujungnya nyaris sewarna dengan latar legenda diberi garis tepi. */
+.legend-ramp--framed {
+  border: 1px solid var(--line-strong);
+}
+
 .legend-dim {
   margin-left: 4px;
   color: var(--ink-3);

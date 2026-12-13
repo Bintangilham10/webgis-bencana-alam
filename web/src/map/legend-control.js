@@ -48,12 +48,21 @@ export const LegendControl = L.Control.extend({
     this._render();
   },
 
+  // Keterangan yang bukan lapisan (mis. warna elevasi tampilan medan 3D): tampil
+  // di bawah blok lapisan dan tidak ikut dihitung di tombol legenda. `html` boleh
+  // berupa fungsi, supaya isinya dibuat ulang tiap kali legenda disusun.
+  setExtraBlocks(blocks) {
+    this._extra = blocks;
+    this._render();
+  },
+
   _render() {
     if (!this._content) return;
     const blocks = this._blocks ?? [];
+    const shown = [...blocks, ...(this._extra ?? [])];
     this._count.textContent = blocks.length ? `${blocks.length} lapisan` : '';
-    this._content.innerHTML = blocks.length
-      ? blocks.map((b) => `<div class="legend-block"><h3>${escapeHtml(b.title)}</h3>${b.html}</div>`).join('')
+    this._content.innerHTML = shown.length
+      ? shown.map((b) => `<div class="legend-block"><h3>${escapeHtml(b.title)}</h3>${typeof b.html === 'function' ? b.html() : b.html}</div>`).join('')
       : '<p class="legend-empty">Tidak ada lapisan aktif.</p>';
   },
 });
