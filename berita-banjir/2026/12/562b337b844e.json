@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiyAFBVV95cUxOZ3pjYkZZRS1aMEJQOWNudHJMaHVPcC0wUzRVNnl3QVFSeFRWRW9PRlBNOTBvOTQwNTRaREJNM3FrN2IwS3o3VGlxNUl4RmJFcldjQzMwNVl4dnp0NXpRZWhlbnVFQm5VaXZ1X1hPamRJNmZJYU15RTZqNkVfQ1hNdGRpbUEwT2RWWXh2enEyaXhzTkFvMU53WGljZ1JtVTZ0V3VsT1JXSjFyRklsVDRWUEsyVGFkR2ZLTW1mS2JvYkUwVkhfc3pWeg",
+  "title": "Sungai Cisadane Meluap, Ratusan Keluarga di Tangerang Terendam Banjir - Harian Bogor Raya",
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZ3pjYkZZRS1aMEJQOWNudHJMaHVPcC0wUzRVNnl3QVFSeFRWRW9PRlBNOTBvOTQwNTRaREJNM3FrN2IwS3o3VGlxNUl4RmJFcldjQzMwNVl4dnp0NXpRZWhlbnVFQm5VaXZ1X1hPamRJNmZJYU15RTZqNkVfQ1hNdGRpbUEwT2RWWXh2enEyaXhzTkFvMU53WGljZ1JtVTZ0V3VsT1JXSjFyRklsVDRWUEsyVGFkR2ZLTW1mS2JvYkUwVkhfc3pWeg?oc=5",
+  "source": "Harian Bogor Raya",
+  "source_url": "https://bogorraya.pikiran-rakyat.com",
+  "published_at": "2026-12-13T04:25:54.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-13T05:45:32.825Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

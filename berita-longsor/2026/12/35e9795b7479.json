@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiqAFBVV95cUxQMnk2QklyQ0lNU2VKNUpTVlFMSi1nYkRueks1QWNfdUptMFVZZFAyZlJjbXMwWnpvcF9LRDgzRTE4bTMwc3V6Rk5kbXN0VTA0LUEzLTVEZ3JrUzFsRzFjNmhKWFNkbGFHc1ZsOUlMWV81SFpuRS1JYUFsSnJscE42ZU1aX01rWFZlUXFXWGZGZU1JNEdrTjVFdk1nZnpWd1RCS0ItTlNfbGg",
+  "title": "Jalan Bireuen-Bener Meriah Kembali Dibuka, Ancaman Longsor Susulan Masih Mengintai - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQMnk2QklyQ0lNU2VKNUpTVlFMSi1nYkRueks1QWNfdUptMFVZZFAyZlJjbXMwWnpvcF9LRDgzRTE4bTMwc3V6Rk5kbXN0VTA0LUEzLTVEZ3JrUzFsRzFjNmhKWFNkbGFHc1ZsOUlMWV81SFpuRS1JYUFsSnJscE42ZU1aX01rWFZlUXFXWGZGZU1JNEdrTjVFdk1nZnpWd1RCS0ItTlNfbGg?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-13T02:19:54.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-13T05:45:32.825Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.11",
+      "nama": "Kabupaten Bireuen",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
