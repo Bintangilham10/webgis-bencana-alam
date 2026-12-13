@@ -1,0 +1,770 @@
+// Panel Analisis Wilayah: satu kab/kota, satu jenis bahaya. Urutannya mengikuti
+// pertanyaan pembaca: berapa luas kelas tinggi, bagaimana sebaran kelasnya, apa yang
+// diindikasikan tiga hari ini dan mengapa, apa yang pernah tercatat, lalu metode,
+// sumber, dan batas tafsirnya. Semua angka berasal dari /api/analisis-wilayah; modul
+// ini hanya menyusun tampilannya dan meneruskan tindakan pengguna ke pengendali
+// (features/analisis-wilayah.js).
+import {
+  classCsv,
+  classMeta,
+  classRows,
+  classSwatch,
+  count,
+  HAZARD_OPTIONS,
+  hazardNoun,
+  headline,
+  highClass,
+  indicationPeriod,
+  km2,
+  levelStyle,
+  pct,
+  shortDate,
+} from '../lib/analisis-wilayah.js';
+import { escapeHtml, formatDay, formatDayClock, formatDecimal, formatEventDate } from '../lib/format.js';
+import { icons } from '../lib/icons.js';
+import { FACILITY_KINDS, pillStyle, WARNING_LEVEL_STYLES } from '../lib/symbology.js';
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+// Di bawah jumlah ini perbandingan catatan dengan luas kelas tidak ditafsirkan.
+const MIN_RECORDS_FOR_READING = 10;
+// Tinggi kolom tertinggi di grafik kolom kecil (px); sisanya berskala terhadapnya.
+const COLUMN_MAX_PX = 56;
+const CLASS_NAMES = { rendah: 'Rendah', sedang: 'Sedang', tinggi: 'Tinggi', tanpa_kelas: 'Tanpa kelas' };
+
+// Hasil uji pemicu hujan yang sudah terbit di repositori (research/results, 7 Des 2026).
+// Angkanya disalin dari berkas ringkasan itu; bila uji diulang, perbarui di sini.
+const VALIDATION = {
+  longsor: [
+    'Pemicu hujan ini dibekukan dari longsor 2017–2021, lalu diuji pada 294 longsor 2022–2025 (185 klaster): AUC 0,716, selang 95% 0,660–0,763 (research/results/rq_l23_ringkasan.md).',
+    'Pada 101 longsor Oktober–November 2026 dengan prakiraan yang terekam sebelum kejadian (45 klaster): AUC 0,721, selang 95% 0,620–0,802 (rq_l4_ringkasan.md).',
+  ],
+  banjir: [
+    'Pemicu ini dibekukan dari kejadian longsor dan tidak dikalibrasi untuk banjir. Pada 111 banjir Oktober–November 2026 (44 klaster): AUC 0,674, selang 95% 0,565–0,765 (research/results/rq_f_ringkasan.md).',
+  ],
+  note: 'AUC mengukur seberapa baik skor membedakan hari kejadian dari hari lain di lokasi yang sama (0,5 = menebak). Itu bukan peluang kejadian dan bukan ukuran ketepatan peta kelas bahaya.',
+};
+
+const num = (value, digits = 3) => formatDecimal(value, digits);
+const section = (title, meta, body, { id = '' } = {}) => `
+  <section class="detail-section"${id ? ` data-section="${id}"` : ''}>
+    <h2>${escapeHtml(title)}${meta ? ` <small>${escapeHtml(meta)}</small>` : ''}</h2>
+    ${body}
+  </section>`;
+const pill = (level) => {
+  const style = levelStyle(level);
+  return `<span class="level-pill" style="${pillStyle(style)}">${escapeHtml(style.label)}</span>`;
+};
+const yearOf = (iso) => iso?.slice(0, 4);
+
+// ---------- Temuan utama ----------
+function findingHtml(summary) {
+  const h = headline(summary);
+  return `
+    <section class="aw-finding" aria-label="Temuan utama">
+      ${h.value ? `<p class="aw-finding__value">${escapeHtml(h.value)}</p>` : ''}
+      <p class="aw-finding__text">${escapeHtml(h.text)}</p>
+      ${h.detail ? `<p class="aw-finding__detail">${h.value ? classSwatch('tinggi', 14) : ''}<span>${escapeHtml(h.detail)}</span></p>` : ''}
+    </section>`;
+}
+
+// ---------- Sebaran kelas ----------
+function classesHtml(summary, { highlighted, patterns }) {
+  const { bahaya, wilayah } = summary;
+  const rows = classRows(bahaya);
+  if (!rows) {
+    return section('Sebaran kelas bahaya', '', `<p class="aw-empty">${escapeHtml(bahaya.alasan ?? 'Kelas bahaya belum tersedia.')}</p>`, { id: 'kelas' });
+  }
+  const label = rows.map((row) => `${row.label} ${pct(row.pct)}%`).join(', ');
+  const bar = rows
+    .filter((row) => row.pct > 0)
+    .map((row) => `<span class="aw-split__seg aw-split__seg--${row.id}" style="flex-grow:${row.pct};--c:${row.color}" data-tip="${escapeHtml(`${row.label}: ${km2(row.km2)} km² (${pct(row.pct)}%)`)}"></span>`)
+    .join('');
+  const list = rows
+    .map(
+      (row) => `
+      <li>
+        <button type="button" class="aw-class${highlighted === row.id ? ' is-on' : ''}" data-class="${row.id}" aria-pressed="${highlighted === row.id}">
+          ${classSwatch(row.id)}
+          <span class="aw-class__label">${escapeHtml(row.label)}</span>
+          <span class="aw-class__km">${km2(row.km2)}<small> km²</small></span>
+          <span class="aw-class__pct">${pct(row.pct)}%</span>
+        </button>
+      </li>`,
+    )
+    .join('');
+  return section(
+    'Sebaran kelas bahaya',
+    `${hazardNoun(bahaya.id)} · InaRISK BNPB`,
+    `<div class="aw-split" role="img" aria-label="Bagian luas wilayah per kelas: ${escapeHtml(label)}">${bar}</div>
+     <ul class="aw-classes">${list}</ul>
+     <p class="aw-total"><span>Luas wilayah</span><span>${km2(wilayah.luas_km2)}<small> km²</small></span><span>100%</span></p>
+     <label class="aw-check"><input type="checkbox" data-action="aw-patterns"${patterns ? ' checked' : ''} /><span>Tampilkan pola pada kelas di peta</span></label>
+     <p class="section-note">Ketuk satu kelas untuk menyorotnya di peta. Keempat baris berjumlah tepat seluas wilayah, karena sel raster dipotong di garis batas. Tanpa kelas berarti indeks nol atau tanpa nilai di raster; itu tidak berarti aman.</p>`,
+    { id: 'kelas' },
+  );
+}
+
+// ---------- Indikasi tiga hari ----------
+function explainHtml(indikasi, hazardId) {
+  const { aturan, hari = [] } = indikasi;
+  const validation = `
+    <div class="aw-proof">
+      <p class="aw-proof__title">Seberapa teruji aturan ini?</p>
+      ${VALIDATION[hazardId].map((line) => `<p>${escapeHtml(line)}</p>`).join('')}
+      <p>${escapeHtml(VALIDATION.note)}</p>
+    </div>`;
+  if (!aturan) {
+    return `
+      <details class="aw-explain">
+        <summary>Cara level ini dihitung</summary>
+        <p>Run ini dihitung dengan aturan ${escapeHtml(indikasi.run.rules_version)}, yang bukan versi yang sedang berlaku. Rumus versi lama tidak ditampilkan di sini; alasan yang tersimpan saat itu ada di atas.</p>
+      </details>`;
+  }
+  const peak = hari.find((d) => d.tanggal === indikasi.puncak) ?? hari.reduce((best, d) => ((d.level ?? -1) > (best?.level ?? -1) ? d : best), null);
+  const u = peak?.uraian;
+  const [a1, a2, a3] = aturan.ambang;
+  const formula = `skor = ${num(aturan.koefisien.hari_itu, 6)} × ln(1 + R0) + ${num(aturan.koefisien.dua_hari_sebelumnya, 6)} × ln(1 + R2)`;
+  const matrix = `
+    <table class="aw-matrix">
+      <caption>Level indikasi = tingkat pemicu × kelas zona di titik pantau</caption>
+      <thead><tr><th scope="col">Pemicu</th><th scope="col">Rendah</th><th scope="col">Sedang</th><th scope="col">Tinggi</th></tr></thead>
+      <tbody>
+        ${aturan.level
+          .map(
+            (row, i) => `<tr><th scope="row">Tingkat ${i + 1}<small> skor ≥ ${num(aturan.ambang[i])}</small></th>${row
+              .map((level, j) => {
+                const on = u?.cocok && u.tingkat_pemicu === i + 1 && u.kelas_zona === ['rendah', 'sedang', 'tinggi'][j];
+                return `<td${on ? ' class="is-on"' : ''}>${escapeHtml(WARNING_LEVEL_STYLES[level].label)}</td>`;
+              })
+              .join('')}</tr>`,
+          )
+          .join('')}
+      </tbody>
+    </table>`;
+  let steps;
+  if (u?.cocok) {
+    const below = u.tingkat_pemicu === 0;
+    steps = `
+      <ol class="aw-steps">
+        <li>Hari puncak ${escapeHtml(formatDay(peak.tanggal))} di titik penentu: hujan hari itu R0 = <strong>${num(u.hujan_hari_mm, 1)} mm</strong>, dua hari sebelumnya R2 = <strong>${num(u.hujan_dua_hari_mm, 1)} mm</strong> (prakiraan ECMWF).</li>
+        <li><code>${escapeHtml(formula)}</code><br />= ${num(aturan.koefisien.hari_itu, 6)} × ln(${num(1 + u.hujan_hari_mm, 1)}) + ${num(aturan.koefisien.dua_hari_sebelumnya, 6)} × ln(${num(1 + u.hujan_dua_hari_mm, 1)}) = <strong>${num(u.skor)}</strong></li>
+        <li>Ambang pemicu ${num(a1)} / ${num(a2)} / ${num(a3)}: skor ${below ? 'di bawah ambang pertama' : `mencapai ${u.tingkat_pemicu} ambang`}, jadi <strong>${below ? 'tidak ada pemicu' : `pemicu tingkat ${u.tingkat_pemicu}`}</strong>.</li>
+        <li>${u.kelas_zona ? `Titik penentu berada di kelas <strong>${escapeHtml(u.kelas_zona)}</strong>. ${below ? 'Tanpa pemicu, levelnya Normal di kelas mana pun.' : `Tingkat ${u.tingkat_pemicu} × kelas ${escapeHtml(u.kelas_zona)} = <strong>${escapeHtml(peak.label)}</strong>.`}` : 'Titik penentu berada di luar zona bahaya, jadi levelnya Normal.'}</li>
+      </ol>
+      <p class="aw-fine">Skor dihitung ulang dari angka hujan yang tersimpan (dibulatkan 0,1 mm). Tingkat pemicu dan kelas zona dibaca dari alasan yang tersimpan di run ${indikasi.run.id}.</p>`;
+  } else {
+    steps = `
+      <p><code>${escapeHtml(formula)}</code></p>
+      <p>R0 = hujan hari itu, R2 = jumlah hujan dua hari sebelumnya di titik yang sama (mm). Ambang pemicu ${num(a1)} / ${num(a2)} / ${num(a3)}.</p>
+      <p class="aw-fine">Angka rinci hari puncak tidak bisa diuraikan dari alasan yang tersimpan, jadi skornya tidak dihitung ulang di sini.</p>`;
+  }
+  return `
+    <details class="aw-explain">
+      <summary>Cara level ini dihitung</summary>
+      ${steps}
+      ${matrix}
+      ${validation}
+    </details>`;
+}
+
+function trailHtml(trail) {
+  if (!trail?.hari) return '';
+  const byDate = new Map(trail.hari.map((d) => [d.tanggal, d]));
+  const end = Date.parse(`${trail.sampai}T00:00:00Z`);
+  const cells = [];
+  for (let i = trail.jumlah_hari - 1; i >= 0; i--) {
+    const date = new Date(end - i * 86_400_000).toISOString().slice(0, 10);
+    const d = byDate.get(date);
+    if (!d) {
+      cells.push(`<span class="aw-trail__cell is-empty" data-tip="${escapeHtml(`${shortDate(date)}: tidak ada run tersimpan`)}"></span>`);
+    } else {
+      const style = levelStyle(d.level);
+      const rain = d.hujan_mm == null ? '' : `, hujan ${num(d.hujan_mm, 1)} mm di titik penentu`;
+      cells.push(`<span class="aw-trail__cell" style="--c:${style.color}" data-tip="${escapeHtml(`${shortDate(date)}: ${style.label}${rain} (aturan ${d.rules_version})`)}"></span>`);
+    }
+  }
+  const stored = trail.hari.length;
+  const raised = trail.hari.filter((d) => d.level > 0).length;
+  const versions = [...new Set(trail.hari.map((d) => d.rules_version))];
+  const versionNote =
+    versions.length > 1
+      ? ` Level dihitung dengan aturan yang berlaku saat itu (${versions.map(escapeHtml).join(', ')}), jadi lintas versi tidak sebanding langsung.`
+      : '';
+  const start = new Date(end - (trail.jumlah_hari - 1) * 86_400_000).toISOString().slice(0, 10);
+  const table = stored
+    ? `<details class="aw-tableview"><summary>Lihat sebagai tabel</summary>
+         <table class="aw-table"><thead><tr><th scope="col">Tanggal</th><th scope="col">Level</th><th scope="col" class="is-num">Hujan (mm)</th><th scope="col">Aturan</th></tr></thead>
+         <tbody>${trail.hari.map((d) => `<tr><th scope="row">${escapeHtml(shortDate(d.tanggal))}</th><td>${escapeHtml(levelStyle(d.level).label)}</td><td class="is-num">${d.hujan_mm == null ? '–' : num(d.hujan_mm, 1)}</td><td>${escapeHtml(d.rules_version)}</td></tr>`).join('')}</tbody></table>
+       </details>`
+    : '';
+  return `
+    <h3 class="detail-subhead">Jejak indikasi ${trail.jumlah_hari} hari</h3>
+    <div class="aw-trail" role="img" aria-label="Level harian tersimpan ${escapeHtml(shortDate(start))} sampai ${escapeHtml(shortDate(trail.sampai))}: ${stored} hari tersimpan, ${raised} hari Waspada ke atas">${cells.join('')}</div>
+    <p class="aw-trail__axis"><span>${escapeHtml(shortDate(start))}</span><span>${escapeHtml(shortDate(trail.sampai))}</span></p>
+    <p class="section-note">${stored ? `${stored} dari ${trail.jumlah_hari} hari punya level tersimpan; ${raised} di antaranya Waspada ke atas.` : 'Belum ada level tersimpan dalam rentang ini.'} Kotak bergaris = tidak ada run tersimpan untuk hari itu, bukan Normal.${versionNote}</p>
+    ${table}`;
+}
+
+function indicationHtml(summary) {
+  const { indikasi, bahaya, jejak_indikasi: trail } = summary;
+  const noun = hazardNoun(bahaya.id);
+  if (indikasi.status !== 'ada') {
+    const title = { kedaluwarsa: 'Indikasi terakhir sudah lewat', belum_ada: 'Indikasi belum tersedia', tanpa_data: 'Tanpa data prakiraan', tidak_tercakup: 'Wilayah belum tercakup', gagal: 'Indikasi gagal dimuat' }[indikasi.status] ?? 'Indikasi belum tersedia';
+    const run = indikasi.run ? ` Run terakhir: ${escapeHtml(formatDayClock(indikasi.run.finished_at))}, aturan ${escapeHtml(indikasi.run.rules_version)}.` : '';
+    return section(
+      'Indikasi SIGAP 3 hari',
+      noun,
+      `<div class="aw-state"><p class="aw-state__title">${escapeHtml(title)}</p><p>${escapeHtml(indikasi.alasan ?? '')}${run} Sebaran kelas di atas tidak bergantung pada bagian ini.</p></div>
+       ${trailHtml(trail)}`,
+      { id: 'indikasi' },
+    );
+  }
+  const days = indikasi.hari
+    .map((d) => {
+      const peak = d.tanggal === indikasi.puncak && indikasi.level > 0;
+      return `
+        <div class="rain-day aw-day${peak ? ' is-peak' : ''}">
+          <span class="rain-date">${escapeHtml(formatDay(d.tanggal))}${peak ? ' · puncak' : ''}</span>
+          <span class="rain-mm">${d.hujan_mm == null ? '–' : num(d.hujan_mm, 1)}<small> mm</small></span>
+          ${pill(d.level)}
+        </div>`;
+    })
+    .join('');
+  return section(
+    'Indikasi SIGAP 3 hari',
+    `${noun} · ${indicationPeriod(indikasi)}`,
+    `<div class="aw-ind">
+       ${pill(indikasi.level)}
+       <p class="aw-ind__reason">${escapeHtml(indikasi.alasan.charAt(0).toUpperCase() + indikasi.alasan.slice(1))}.</p>
+     </div>
+     <div class="rain-days aw-days">${days}</div>
+     <p class="section-note">Angka hujan adalah prakiraan di titik penentu tiap hari, bukan rerata wilayah dan bukan pengukuran. Dihitung ${escapeHtml(formatDayClock(indikasi.run.finished_at))} dengan aturan ${escapeHtml(indikasi.run.rules_version)}. Indikasi sistem, bukan peringatan resmi.</p>
+     ${explainHtml(indikasi, bahaya.id)}
+     ${indikasi.titik ? `<button type="button" class="btn btn-secondary btn-block" data-action="aw-check-point">${icons.pin}Cek risiko di titik penentu</button>` : ''}
+     ${trailHtml(trail)}`,
+    { id: 'indikasi' },
+  );
+}
+
+// ---------- Riwayat ----------
+// Grafik kolom kecil: satu deret, satu warna. Nilai tertinggi diberi label; sisanya
+// terbaca lewat tooltip dan tabel di bawahnya.
+export function columnsHtml(values, { labels, tips, ariaLabel, every = 1 }) {
+  const max = Math.max(1, ...values);
+  const peak = values.indexOf(Math.max(...values));
+  const cols = values
+    .map(
+      (value, i) => `
+      <span class="aw-cols__col" data-tip="${escapeHtml(tips[i])}">
+        <span class="aw-cols__plot">
+          <span class="aw-cols__value">${i === peak && value > 0 ? count(value) : ''}</span>
+          <span class="aw-cols__bar" style="height:${value ? Math.max(3, Math.round((value / max) * COLUMN_MAX_PX)) : 0}px"></span>
+        </span>
+        <span class="aw-cols__label">${i % every === 0 ? escapeHtml(labels[i]) : ''}</span>
+      </span>`,
+    )
+    .join('');
+  return `<div class="aw-cols" role="img" aria-label="${escapeHtml(ariaLabel)}" style="--n:${values.length}">${cols}</div>`;
+}
+
+function readingHtml(rows, total) {
+  if (!rows) return '';
+  const high = rows.find((row) => row.kelas === 'tinggi');
+  if (total < MIN_RECORDS_FOR_READING) {
+    return `<p class="aw-reading">Dengan ${count(total)} catatan, sebarannya terlalu sedikit untuk dibandingkan dengan luas kelas. Angka di tabel hanya menggambarkan catatan yang ada.</p>`;
+  }
+  const [lo, hi] = high.selang95_persen;
+  const share = `${pct(high.persen_catatan)}% catatan (selang 95% ${pct(lo)}–${pct(hi)}%) jatuh di kelas tinggi, yang luasnya ${pct(high.persen_luas)}% wilayah`;
+  let verdict;
+  if (lo > high.persen_luas) verdict = 'Catatan lebih rapat di kelas tinggi daripada bila tersebar merata menurut luas.';
+  else if (hi < high.persen_luas) verdict = 'Catatan lebih jarang di kelas tinggi daripada bila tersebar merata menurut luas.';
+  else verdict = 'Selang itu memuat bagian luasnya, jadi data ini belum menunjukkan catatan lebih rapat di kelas tinggi.';
+  return `<p class="aw-reading">${escapeHtml(`${share}. ${verdict}`)} Ini deskripsi spasial dari catatan yang dilaporkan, bukan ukuran ketepatan peta bahaya.</p>`;
+}
+
+// Di bawah batas jumlah catatan, hanya hitungannya yang ditampilkan: persen dan rasio
+// dari segelintir catatan mudah terbaca sebagai ukuran ketepatan, padahal bukan.
+function countTable(rows, caption) {
+  return `
+    <table class="aw-table">
+      <caption>${escapeHtml(caption)}</caption>
+      <thead><tr><th scope="col">Kelas di titik catatan</th><th scope="col" class="is-num">Catatan</th><th scope="col" class="is-num">% luas kelas</th></tr></thead>
+      <tbody>
+        ${rows.map((row) => `<tr><th scope="row">${classSwatch(row.kelas, 12)}${CLASS_NAMES[row.kelas]}</th><td class="is-num">${count(row.catatan)}</td><td class="is-num">${pct(row.persen_luas)}</td></tr>`).join('')}
+      </tbody>
+    </table>`;
+}
+
+function compareTable(rows, caption) {
+  return `
+    <table class="aw-table">
+      <caption>${escapeHtml(caption)}</caption>
+      <thead><tr><th scope="col">Kelas</th><th scope="col" class="is-num">Catatan</th><th scope="col" class="is-num">% catatan</th><th scope="col" class="is-num">% luas</th><th scope="col" class="is-num">Rasio</th></tr></thead>
+      <tbody>
+        ${rows
+          .map(
+            (row) => `<tr>
+              <th scope="row">${classSwatch(row.kelas, 12)}${CLASS_NAMES[row.kelas]}</th>
+              <td class="is-num">${count(row.catatan)}</td>
+              <td class="is-num">${pct(row.persen_catatan)}<small> (${row.selang95_persen ? `${pct(row.selang95_persen[0])}–${pct(row.selang95_persen[1])}` : '–'})</small></td>
+              <td class="is-num">${pct(row.persen_luas)}</td>
+              <td class="is-num">${row.rasio == null ? '–' : num(row.rasio, 2)}</td>
+            </tr>`,
+          )
+          .join('')}
+      </tbody>
+    </table>`;
+}
+
+function historyHtml(summary) {
+  const { riwayat, wilayah } = summary;
+  if (riwayat.status === 'tanpa_inventaris') {
+    return section(
+      'Riwayat kejadian',
+      'banjir',
+      `<div class="aw-state"><p class="aw-state__title">Belum ada inventaris banjir bertitik</p><p>${escapeHtml(riwayat.alasan)} Karena itu sebaran kelas banjir di wilayah ini belum bisa dibandingkan dengan kejadian yang tercatat.</p></div>`,
+      { id: 'riwayat' },
+    );
+  }
+  const inv = riwayat.inventaris;
+  const coverage = inv ? `Seluruh inventaris SIGAP memuat ${count(inv.jumlah)} catatan PVMBG, ${yearOf(inv.awal)}–${yearOf(inv.akhir)}.` : '';
+  if (riwayat.status === 'kosong') {
+    return section(
+      'Catatan longsor di wilayah ini',
+      'PVMBG',
+      `<div class="aw-state"><p class="aw-state__title">Tidak ada catatan di dalam batas wilayah</p>
+         <p>${escapeHtml(coverage)} Tidak adanya catatan tidak berarti tidak pernah terjadi longsor: inventaris hanya memuat kejadian yang dilaporkan dan diperiksa PVMBG.</p></div>`,
+      { id: 'riwayat' },
+    );
+  }
+  const first = Number(yearOf(riwayat.rentang.awal));
+  const last = Number(yearOf(riwayat.rentang.akhir));
+  const perYear = new Map(riwayat.per_tahun.map((y) => [y.tahun, y.jumlah]));
+  const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+  const yearValues = years.map((y) => perYear.get(y) ?? 0);
+  const yearChart =
+    years.length > 1
+      ? `<h3 class="detail-subhead">Catatan per tahun</h3>
+         ${columnsHtml(yearValues, {
+           labels: years.map((y) => `'${String(y).slice(2)}`),
+           tips: years.map((y, i) => `${y}: ${count(yearValues[i])} catatan`),
+           ariaLabel: `Catatan longsor per tahun, ${first} sampai ${last}`,
+           every: years.length > 9 ? 3 : 1,
+         })}`
+      : '';
+  const withMonth = riwayat.jumlah - riwayat.tanpa_bulan;
+  const monthChart =
+    withMonth >= MIN_RECORDS_FOR_READING
+      ? `<h3 class="detail-subhead">Catatan per bulan <small>${count(withMonth)} catatan berbulan</small></h3>
+         ${columnsHtml(riwayat.per_bulan, {
+           labels: MONTHS.map((m) => m[0]),
+           tips: MONTHS.map((m, i) => `${m}: ${count(riwayat.per_bulan[i])} catatan`),
+           ariaLabel: 'Catatan longsor per bulan dalam setahun',
+         })}
+         <p class="section-note">Semua tahun digabung per bulan kalender. ${riwayat.tanpa_bulan ? `${count(riwayat.tanpa_bulan)} catatan hanya mencatat tahun dan tidak ikut dihitung. ` : ''}Pola ini mengikuti kapan kejadian dilaporkan, jadi baca sebagai gambaran, bukan frekuensi longsor sebenarnya.</p>`
+      : '';
+  const places = riwayat.per_kecamatan?.length
+    ? `<h3 class="detail-subhead">Kecamatan dengan catatan terbanyak</h3>
+       <ul class="aw-ranks">${riwayat.per_kecamatan.map((k) => `<li><span>${escapeHtml(k.nama)}</span><strong>${count(k.jumlah)}</strong></li>`).join('')}</ul>
+       <p class="section-note">Nama kecamatan seperti tertulis di laporan PVMBG. Catatan tanpa nama kecamatan tidak ikut.</p>`
+    : '';
+  const tableView = `
+    <details class="aw-tableview"><summary>Lihat angka per tahun dan per bulan</summary>
+      <table class="aw-table"><thead><tr><th scope="col">Tahun</th><th scope="col" class="is-num">Catatan</th></tr></thead>
+        <tbody>${riwayat.per_tahun.map((y) => `<tr><th scope="row">${y.tahun}</th><td class="is-num">${count(y.jumlah)}</td></tr>`).join('')}</tbody></table>
+      <table class="aw-table"><thead><tr><th scope="col">Bulan</th><th scope="col" class="is-num">Catatan</th></tr></thead>
+        <tbody>${MONTHS.map((m, i) => `<tr><th scope="row">${m}</th><td class="is-num">${count(riwayat.per_bulan[i])}</td></tr>`).join('')}</tbody></table>
+    </details>`;
+  const national = riwayat.nasional
+    ? `<details class="aw-tableview"><summary>Pembanding: seluruh Indonesia</summary>
+         ${compareTable(riwayat.nasional.banding_luas, `${count(riwayat.nasional.jumlah)} catatan se-Indonesia terhadap luas kelas nasional`)}
+         <p class="section-note">Luas kelas nasional dari ringkasan tersimpan (hitung sel utuh). Rasio di atas 1 = catatan lebih rapat daripada sebaran merata menurut luas.</p>
+       </details>`
+    : '';
+  return section(
+    'Catatan longsor di wilayah ini',
+    `PVMBG · ${first === last ? first : `${first}–${last}`}`,
+    `<p class="aw-lead"><strong>${count(riwayat.jumlah)} catatan</strong> gerakan tanah berada di dalam batas ${escapeHtml(wilayah.nama)}, ${escapeHtml(formatEventDate(riwayat.rentang.awal))} sampai ${escapeHtml(formatEventDate(riwayat.rentang.akhir))}.</p>
+     ${
+       riwayat.banding_luas
+         ? riwayat.jumlah < MIN_RECORDS_FOR_READING
+           ? countTable(riwayat.banding_luas, 'Catatan menurut kelas di titiknya')
+           : compareTable(riwayat.banding_luas, 'Catatan menurut kelas di titiknya, terhadap luas kelas')
+         : ''
+     }
+     ${readingHtml(riwayat.banding_luas, riwayat.jumlah)}
+     ${yearChart}${monthChart}${places}${tableView}${national}
+     <p class="section-note">${escapeHtml(coverage)} Inventaris hanya memuat kejadian yang dilaporkan dan diperiksa PVMBG; lokasi sebagian catatan hanya setepat desa.</p>`,
+    { id: 'riwayat' },
+  );
+}
+
+// ---------- Banjir × longsor ----------
+function overlapHtml(overlap, state) {
+  if (state === 'gagal') return section('Kelas tinggi banjir dan longsor', '', '<p class="aw-empty">Luas gabungan gagal dimuat. Bagian lain tetap berlaku.</p>', { id: 'gabungan' });
+  if (!overlap) return section('Kelas tinggi banjir dan longsor', '', '<p class="aw-empty">Menghitung luas gabungan…</p>', { id: 'gabungan' });
+  const floodOnly = Math.max(0, overlap.banjir_tinggi.luas_km2 - overlap.irisan.luas_km2);
+  const slideOnly = Math.max(0, overlap.longsor_tinggi.luas_km2 - overlap.irisan.luas_km2);
+  const rest = Math.max(0, overlap.luas_wilayah_km2 - overlap.gabungan.luas_km2);
+  const parts = [
+    { key: 'banjir', label: 'Banjir tinggi saja', value: floodOnly },
+    { key: 'irisan', label: 'Tinggi di keduanya', value: overlap.irisan.luas_km2 },
+    { key: 'longsor', label: 'Longsor tinggi saja', value: slideOnly },
+    { key: 'sisa', label: 'Di luar kelas tinggi keduanya', value: rest },
+  ];
+  const share = (value) => (overlap.luas_wilayah_km2 ? (100 * value) / overlap.luas_wilayah_km2 : 0);
+  const bar = parts
+    .filter((p) => p.value > 0)
+    .map((p) => `<span class="aw-split__seg aw-set--${p.key}" style="flex-grow:${p.value}" data-tip="${escapeHtml(`${p.label}: ${km2(p.value)} km² (${pct(share(p.value))}%)`)}"></span>`)
+    .join('');
+  return section(
+    'Kelas tinggi banjir dan longsor',
+    'luas gabungan',
+    `<p class="aw-lead"><strong>${pct(overlap.gabungan.persen_wilayah)}%</strong> wilayah (${km2(overlap.gabungan.luas_km2)} km²) berada di kelas tinggi banjir, longsor, atau keduanya.</p>
+     <div class="aw-split" role="img" aria-label="Pembagian wilayah menurut kelas tinggi banjir dan longsor">${bar}</div>
+     <ul class="aw-sets">
+       ${parts.map((p) => `<li><span class="aw-key aw-set--${p.key}"></span><span>${escapeHtml(p.label)}</span><span class="aw-sets__km">${km2(p.value)}<small> km²</small></span><span class="aw-sets__pct">${pct(share(p.value))}%</span></li>`).join('')}
+     </ul>
+     <p class="section-note">Gabungan = banjir tinggi ${km2(overlap.banjir_tinggi.luas_km2)} + longsor tinggi ${km2(overlap.longsor_tinggi.luas_km2)} − irisan ${km2(overlap.irisan.luas_km2)} km². Kedua raster memakai grid yang sama, jadi irisannya dihitung langsung. Menjumlahkan dua persentase saja akan menghitung irisan dua kali.</p>`,
+    { id: 'gabungan' },
+  );
+}
+
+// ---------- Fasilitas ----------
+function facilitiesHtml(summary) {
+  const { fasilitas, bahaya } = summary;
+  const noun = hazardNoun(bahaya.id);
+  if (fasilitas.status !== 'ada') {
+    return section('Fasilitas di dalam wilayah', 'OpenStreetMap', '<p class="aw-empty">Tidak ada tempat evakuasi atau fasilitas penting yang terpetakan di OpenStreetMap untuk wilayah ini. Itu keterbatasan peta, bukan bukti fasilitasnya tidak ada.</p>', { id: 'fasilitas' });
+  }
+  const rows = fasilitas.per_kategori
+    .map(
+      (k) => `<tr><th scope="row">${escapeHtml(FACILITY_KINDS[k.kategori]?.label ?? k.kategori)}</th><td class="is-num">${count(k.jumlah)}</td><td class="is-num">${count(k.tinggi)}</td><td class="is-num">${count(k.tanpa_kelas)}</td></tr>`,
+    )
+    .join('');
+  return section(
+    'Fasilitas di dalam wilayah',
+    'OpenStreetMap',
+    `<p class="aw-lead"><strong>${count(fasilitas.di_kelas_tinggi)} dari ${count(fasilitas.jumlah)}</strong> fasilitas yang terpetakan berada di sel kelas ${escapeHtml(noun)} tinggi.</p>
+     <table class="aw-table">
+       <thead><tr><th scope="col">Jenis</th><th scope="col" class="is-num">Jumlah</th><th scope="col" class="is-num">Kelas tinggi</th><th scope="col" class="is-num">Tanpa kelas</th></tr></thead>
+       <tbody>${rows}</tbody>
+     </table>
+     <p class="section-note">Kelas dibaca dari raster ±${bahaya.resolusi_m} m di titik fasilitas. OpenStreetMap tidak lengkap di semua daerah, dan angka ini bukan jumlah penduduk terpapar. Tidak ada lokasi yang dijamin bebas bahaya.</p>`,
+    { id: 'fasilitas' },
+  );
+}
+
+// ---------- Bandingkan ----------
+function meter(value, max, cls = '') {
+  const width = max > 0 ? Math.max(0, Math.min(100, (100 * value) / max)) : 0;
+  return `<span class="aw-meter ${cls}"><i style="width:${width}%"></i></span>`;
+}
+
+function compareHtml(summary, compare, regions) {
+  const options = (regions ?? [])
+    .filter((r) => r.kode !== summary.wilayah.kode)
+    .map((r) => `<option value="${escapeHtml(r.kode)}"${compare?.kode === r.kode ? ' selected' : ''}>${escapeHtml(r.nama)} · ${escapeHtml(r.provinsi ?? '')}</option>`)
+    .join('');
+  const picker = `
+    <label class="aw-field">
+      <span>Wilayah pembanding</span>
+      <select data-action="aw-compare"${regions ? '' : ' disabled'}>
+        <option value="">${regions ? 'Pilih kab/kota…' : 'Memuat daftar wilayah…'}</option>
+        ${options}
+      </select>
+    </label>`;
+  let body = '<p class="section-note">Pilih kab/kota lain untuk membandingkan luas dan bagian kelas tinggi. Keduanya perlu dilihat: wilayah yang lebih besar bisa punya kelas tinggi lebih luas tetapi bagiannya lebih kecil.</p>';
+  if (compare?.error) body = `<p class="aw-empty">Wilayah pembanding gagal dimuat: ${escapeHtml(compare.error)}</p>`;
+  else if (compare?.loading) body = '<p class="aw-empty">Menghitung sebaran kelas wilayah pembanding…</p>';
+  else if (compare?.summary) {
+    const a = summary;
+    const b = compare.summary;
+    const ha = highClass(a.bahaya);
+    const hb = highClass(b.bahaya);
+    if (!ha || !hb) body = '<p class="aw-empty">Kelas bahaya salah satu wilayah belum tersedia, jadi tidak bisa dibandingkan.</p>';
+    else {
+      const maxKm = Math.max(ha.luas_km2, hb.luas_km2);
+      const maxPct = Math.max(ha.persen_wilayah, hb.persen_wilayah);
+      const row = (s, h) => `
+        <div class="aw-cmp__row">
+          <p class="aw-cmp__name">${escapeHtml(s.wilayah.nama)}<small>${escapeHtml(s.wilayah.provinsi?.nama ?? '')} · ${km2(s.wilayah.luas_km2)} km²</small></p>
+          <div class="aw-cmp__measure"><span>Luas</span>${meter(h.luas_km2, maxKm)}<strong>${km2(h.luas_km2)}<small> km²</small></strong></div>
+          <div class="aw-cmp__measure"><span>Bagian</span>${meter(h.persen_wilayah, maxPct)}<strong>${pct(h.persen_wilayah)}%</strong></div>
+        </div>`;
+      const wider = ha.luas_km2 === hb.luas_km2 ? null : ha.luas_km2 > hb.luas_km2 ? a : b;
+      const larger = ha.persen_wilayah === hb.persen_wilayah ? null : ha.persen_wilayah > hb.persen_wilayah ? a : b;
+      let reading;
+      if (wider && larger && wider !== larger) {
+        reading = `${wider.wilayah.nama} punya kelas tinggi lebih luas, tetapi bagiannya terhadap seluruh wilayah lebih besar di ${larger.wilayah.nama}. Ukuran wilayah ikut menentukan urutannya.`;
+      } else if (wider && larger) {
+        reading = `${wider.wilayah.nama} lebih besar di kedua ukuran: luas kelas tinggi dan bagiannya terhadap wilayah.`;
+      } else reading = 'Kedua wilayah sama pada salah satu ukuran.';
+      body = `
+        <div class="aw-cmp" aria-label="Kelas ${escapeHtml(hazardNoun(a.bahaya.id))} tinggi di dua wilayah">${row(a, ha)}${row(b, hb)}</div>
+        <p class="aw-reading">${escapeHtml(reading)}</p>
+        <p class="section-note">Kelas ${escapeHtml(hazardNoun(a.bahaya.id))} tinggi, cara hitung yang sama untuk kedua wilayah. Batang tiap ukuran berskala ke nilai yang lebih besar.</p>`;
+    }
+  }
+  return section('Bandingkan dengan wilayah lain', '', `${picker}${body}`, { id: 'banding' });
+}
+
+// ---------- Metode, sumber, catatan ----------
+function methodHtml(summary) {
+  const { bahaya, wilayah } = summary;
+  const high = highClass(bahaya);
+  const stored = bahaya.ringkasan_tersimpan;
+  const calc = high
+    ? `<p class="aw-calc"><span>Satu hitungan untuk diperiksa</span>
+         <code>${km2(high.luas_km2)} km² ÷ ${km2(wilayah.luas_km2)} km² × 100 = ${pct(high.persen_wilayah)}%</code>
+         <small>kelas tinggi ÷ luas wilayah. Dengan empat desimal: ${num(high.luas_km2, 4)} ÷ ${num(wilayah.luas_km2, 4)}.</small></p>`
+    : '';
+  const storedHtml = stored && bahaya.kelas
+    ? `<table class="aw-table">
+         <caption>Dua cara hitung luas kelas (km²): panel ini memotong sel di batas; ringkasan nasional menghitung sel utuh</caption>
+         <thead><tr><th scope="col">Kelas</th><th scope="col" class="is-num">Potong di batas</th><th scope="col" class="is-num">Sel utuh</th></tr></thead>
+         <tbody>
+           ${['tinggi', 'sedang', 'rendah'].map((id) => `<tr><th scope="row">${classMeta(id).label}</th><td class="is-num">${km2(bahaya.kelas.find((k) => k.id === id).luas_km2)}</td><td class="is-num">${km2(stored[`${id}_km2`])}</td></tr>`).join('')}
+           <tr><th scope="row">Jumlah berkelas</th><td class="is-num">${km2(bahaya.berkelas_km2)}</td><td class="is-num">${km2(stored.berkelas_km2)}</td></tr>
+           <tr><th scope="row">Luas wilayah</th><td class="is-num" colspan="2">${km2(wilayah.luas_km2)}</td></tr>
+         </tbody>
+       </table>
+       <p class="section-note">${
+         stored.melebihi_wilayah
+           ? `Di wilayah ini hitungan sel utuh (${km2(stored.berkelas_km2)} km²) melebihi luas geometrinya (${km2(wilayah.luas_km2)} km²): sel di tepi dihitung penuh walau sebagian di luar batas, dan luas sel memakai satu lintang. Angka di panel ini memakai potongan di batas, jadi tidak bisa melebihi luas wilayah.`
+           : 'Hitungan sel utuh menghitung setiap sel yang pusatnya di dalam wilayah sebagai sel penuh. Cara itu cepat untuk 514 kab/kota, tetapi di tepi wilayah bisa lebih atau kurang. Ringkasan nasional itu tetap dipakai tab Sintesis dan tidak diubah.'
+       }</p>`
+    : '';
+  return section(
+    'Metode',
+    '',
+    `<ol class="aw-method">
+       <li><strong>Sumber.</strong> Indeks bahaya ${escapeHtml(hazardNoun(bahaya.id))} InaRISK BNPB, disimpan sebagai raster kelas ±${bahaya.resolusi_m} m (${num(bahaya.resolusi_derajat, 3)}°).</li>
+       <li><strong>Batas kajian.</strong> ${escapeHtml(wilayah.nama)} menurut batas Kepmendagri 2025; luasnya dihitung geodesik dari geometri itu.</li>
+       <li><strong>Pemotongan.</strong> Sel yang menyentuh wilayah dijadikan poligon per kelas, lalu dipotong tepat di garis batas.</li>
+       <li><strong>Luas.</strong> Luas geodesik tiap poligon kelas; sisanya menjadi tanpa kelas. Persen selalu terhadap luas seluruh wilayah.</li>
+       <li><strong>Peta.</strong> Poligon yang sama digambar di peta, jadi peta dan angka tidak bisa berbeda.</li>
+     </ol>
+     ${calc}${storedHtml}`,
+    { id: 'metode' },
+  );
+}
+
+function sourcesHtml(summary) {
+  const notes = summary.kualitas.map((k) => `<li>${escapeHtml(k.pesan)}</li>`).join('');
+  const sources = summary.sumber
+    .map((s) => `<li><a href="${escapeHtml(s.tautan)}" target="_blank" rel="noopener">${escapeHtml(s.lembaga)}${icons.external}</a><span>${escapeHtml(s.produk)}</span></li>`)
+    .join('');
+  return `
+    ${section('Batas tafsir', '', `<ul class="aw-notes">${notes}</ul>`, { id: 'kualitas' })}
+    ${section('Sumber data', '', `<ul class="source-list aw-sources">${sources}</ul>
+      <p class="section-note">Halaman ini disusun ${escapeHtml(formatDayClock(summary.dibuat_pada))}. Kelas bahaya dan batas wilayah berubah hanya saat data dasar dimuat ulang; indikasi mengikuti run terakhir.</p>`, { id: 'sumber' })}`;
+}
+
+function actionsHtml(summary) {
+  const api = `/api/analisis-wilayah/${encodeURIComponent(summary.wilayah.kode)}?bahaya=${encodeURIComponent(summary.bahaya.id)}`;
+  return `
+    <div class="aw-actions">
+      <button type="button" class="btn btn-secondary" data-action="aw-copy">${icons.copy}<span>Salin ringkasan</span></button>
+      <button type="button" class="btn btn-secondary" data-action="aw-csv">${icons.download}<span>Unduh tabel CSV</span></button>
+      <a class="btn btn-secondary" href="${api}" target="_blank" rel="noopener">${icons.external}<span>Buka data JSON</span></a>
+    </div>`;
+}
+
+// ---------- Kerangka ----------
+function headerHtml({ title, place, status = '' }) {
+  return `
+    <header class="detail-header">
+      <button type="button" class="icon-btn" data-action="aw-close" aria-label="Tutup analisis wilayah" title="Kembali">${icons.arrowLeft}</button>
+      <div class="detail-heading">
+        <p class="detail-eyebrow">Analisis wilayah</p>
+        <h1 class="detail-title" tabindex="-1">${escapeHtml(title)}</h1>
+        ${place ? `<p class="detail-place">${escapeHtml(place)}</p>` : ''}
+        <p class="detail-status" role="status">${escapeHtml(status)}</p>
+      </div>
+    </header>`;
+}
+
+function barHtml(hazardId, { ready }) {
+  return `
+    <div class="aw-bar">
+      <div class="sx-seg" role="group" aria-label="Jenis bahaya">
+        ${HAZARD_OPTIONS.map((h) => `<button type="button" data-hazard="${h.id}" aria-pressed="${h.id === hazardId}">${escapeHtml(h.label)}</button>`).join('')}
+      </div>
+      <div class="aw-bar__actions">
+        <button type="button" class="btn btn-primary" data-action="aw-story"${ready ? '' : ' disabled'}>${icons.play}<span>Putar cerita</span></button>
+        <button type="button" class="btn btn-secondary" data-action="aw-print"${ready ? '' : ' disabled'}>${icons.printer}<span>Infografis</span></button>
+      </div>
+    </div>`;
+}
+
+const placeLine = (wilayah) =>
+  [wilayah.provinsi?.nama, `${km2(wilayah.luas_km2)} km²`, wilayah.bagian > 1 ? `${count(wilayah.bagian)} bagian` : null, `kode ${wilayah.kode}`].filter(Boolean).join(' · ');
+
+// handlers: onClose, onHazard(id), onHighlight(classId|null), onPatterns(bool),
+// onStory, onPrint, onCheckPoint, onCompare(kode|null), onRetry.
+export function createRegionPanel(view, handlers) {
+  let current = null;
+  const tip = document.createElement('div');
+  tip.className = 'aw-tip';
+  tip.hidden = true;
+
+  const body = () => view.querySelector('.aw-body');
+  const focusTitle = () => view.querySelector('.detail-title')?.focus({ preventScroll: true });
+
+  function mount(html) {
+    view.innerHTML = html;
+    view.append(tip);
+    tip.hidden = true;
+  }
+
+  function sectionsHtml(state) {
+    const { summary } = state;
+    const parts = [
+      findingHtml(summary),
+      classesHtml(summary, state),
+      indicationHtml(summary),
+      historyHtml(summary),
+      overlapHtml(state.overlap, state.overlapState),
+      facilitiesHtml(summary),
+      compareHtml(summary, state.compare, state.regions),
+      methodHtml(summary),
+      sourcesHtml(summary),
+      actionsHtml(summary),
+    ];
+    return parts.join('');
+  }
+
+  view.addEventListener('click', (event) => {
+    const hazard = event.target.closest('[data-hazard]');
+    if (hazard) {
+      if (hazard.getAttribute('aria-pressed') !== 'true') handlers.onHazard(hazard.dataset.hazard);
+      return;
+    }
+    const cls = event.target.closest('[data-class]');
+    if (cls) {
+      handlers.onHighlight(cls.getAttribute('aria-pressed') === 'true' ? null : cls.dataset.class);
+      return;
+    }
+    const button = event.target.closest('[data-action]');
+    const action = button?.dataset.action;
+    if (action === 'aw-close') handlers.onClose();
+    else if (action === 'aw-story') handlers.onStory();
+    else if (action === 'aw-print') handlers.onPrint();
+    else if (action === 'aw-check-point') handlers.onCheckPoint();
+    else if (action === 'aw-retry') handlers.onRetry();
+    else if (action === 'aw-refresh') handlers.onRefresh();
+    else if (action === 'aw-copy' && current?.summary) {
+      const label = button.querySelector('span');
+      handlers.onCopy().then(
+        () => (label.textContent = 'Tersalin'),
+        () => (label.textContent = 'Gagal menyalin'),
+      );
+    } else if (action === 'aw-csv' && current?.summary) {
+      const url = URL.createObjectURL(new Blob([`﻿${classCsv(current.summary)}`], { type: 'text/csv;charset=utf-8' }));
+      const link = Object.assign(document.createElement('a'), { href: url, download: `sigap-kelas-${current.summary.bahaya.id}-${current.summary.wilayah.kode}.csv` });
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1_000);
+    }
+  });
+  view.addEventListener('change', (event) => {
+    const action = event.target.dataset.action;
+    if (action === 'aw-compare') handlers.onCompare(event.target.value || null);
+    else if (action === 'aw-patterns') handlers.onPatterns(event.target.checked);
+  });
+
+  // Tooltip grafik: satu elemen untuk semua tanda ber-data-tip di panel.
+  view.addEventListener('pointermove', (event) => {
+    const mark = event.target.closest?.('[data-tip]');
+    if (!mark) {
+      tip.hidden = true;
+      return;
+    }
+    tip.textContent = mark.dataset.tip;
+    tip.hidden = false;
+    const box = view.getBoundingClientRect();
+    const width = tip.offsetWidth;
+    const x = Math.min(Math.max(8, event.clientX - box.left - width / 2), box.width - width - 8);
+    tip.style.transform = `translate(${Math.round(x)}px, ${Math.round(event.clientY - box.top - tip.offsetHeight - 12)}px)`;
+  });
+  view.addEventListener('pointerleave', () => (tip.hidden = true));
+
+  return {
+    // Wilayah baru sedang dimuat: nama (bila sudah diketahui) langsung tampil.
+    showLoading({ nama = 'Memuat wilayah…', provinsi = '', hazardId }) {
+      current = null;
+      mount(`
+        ${headerHtml({ title: nama, place: provinsi, status: `Menghitung sebaran kelas ${hazardNoun(hazardId)}…` })}
+        ${barHtml(hazardId, { ready: false })}
+        <div class="detail-body view-scroll aw-body" aria-busy="true">
+          <div class="skeleton skeleton--banner"></div>
+          <div class="skeleton skeleton--title"></div>
+          <div class="skeleton skeleton--meter"></div><div class="skeleton skeleton--meter"></div><div class="skeleton skeleton--meter"></div>
+        </div>`);
+      focusTitle();
+    },
+
+    showError({ nama = 'Analisis wilayah', hazardId, message }) {
+      current = null;
+      mount(`
+        ${headerHtml({ title: nama })}
+        ${barHtml(hazardId, { ready: false })}
+        <div class="detail-body view-scroll aw-body">
+          <div class="state-card">
+            <p><strong>Analisis wilayah gagal dimuat.</strong> ${escapeHtml(message)}</p>
+            <button type="button" class="btn btn-primary" data-action="aw-retry">${icons.refresh}Coba lagi</button>
+          </div>
+        </div>`);
+      focusTitle();
+    },
+
+    // state: { summary, overlap, overlapState, compare, regions, highlighted, patterns, mapState }
+    render(state, { keepScroll = false } = {}) {
+      const scroll = keepScroll ? (body()?.scrollTop ?? 0) : 0;
+      // Saat panel disusun ulang di tempat (data tambahan tiba), rincian yang sedang
+      // dibuka dan kendali yang sedang difokus tidak boleh hilang.
+      const openDetails = keepScroll ? [...view.querySelectorAll('details')].map((d) => d.open) : [];
+      const focused = keepScroll && view.contains(document.activeElement) ? document.activeElement : null;
+      const focusKey = focused?.dataset.action ? `[data-action="${focused.dataset.action}"]` : focused?.dataset.class ? `[data-class="${focused.dataset.class}"]` : null;
+      current = state;
+      const status = state.mapState === 'memuat' ? 'Memuat poligon kelas untuk peta…' : '';
+      mount(`
+        ${headerHtml({ title: state.summary.wilayah.nama, place: placeLine(state.summary.wilayah), status })}
+        ${barHtml(state.summary.bahaya.id, { ready: true })}
+        <div class="detail-body view-scroll aw-body">
+          ${state.newRun ? `<div class="notice">${icons.info}<span>Indikasi baru sudah dihitung (run ${Number(state.newRun)}). Angka di bawah masih dari run ${Number(state.summary.indikasi.run?.id)}. <button type="button" class="aw-linkbtn" data-action="aw-refresh">Perbarui</button></span></div>` : ''}
+          ${state.mapState === 'gagal' ? `<div class="notice">${icons.alert}<span>Poligon kelas untuk peta gagal dimuat. Angka di panel ini tetap berlaku. <button type="button" class="aw-linkbtn" data-action="aw-retry">Muat ulang</button></span></div>` : ''}
+          ${sectionsHtml(state)}
+        </div>`);
+      if (keepScroll) {
+        // Tanpa animasi masuk: isi yang sama hanya diperbarui.
+        body().classList.add('is-static');
+        view.querySelectorAll('details').forEach((d, i) => (d.open = openDetails[i] ?? false));
+        body().scrollTop = scroll;
+        if (focusKey) view.querySelector(focusKey)?.focus({ preventScroll: true });
+      } else {
+        [...body().children].forEach((child, index) => child.style.setProperty('--i', String(Math.min(index, 6))));
+        focusTitle();
+      }
+    },
+
+    // Sorotan kelas berubah: cukup tanda di baris kelas, tanpa menyusun ulang panel.
+    setHighlight(id) {
+      if (current) current.highlighted = id;
+      for (const button of view.querySelectorAll('[data-class]')) {
+        const on = button.dataset.class === id;
+        button.classList.toggle('is-on', on);
+        button.setAttribute('aria-pressed', String(on));
+      }
+    },
+
+    setStatus(text) {
+      const status = view.querySelector('.detail-status');
+      if (status) status.textContent = text;
+    },
+
+    scrollTo(sectionId) {
+      view.querySelector(`[data-section="${sectionId}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    },
+  };
+}
