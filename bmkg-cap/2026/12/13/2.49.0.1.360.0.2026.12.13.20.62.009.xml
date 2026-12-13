@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.13.20.62.009</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-14T03:28:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-14T03:38:00+07:00</effective>
+    <expires>2026-12-14T06:20:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Tengah</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 14 December 2026, 03:38 WIB di sebagian wilayah Kalimantan Tengah, khususnya di KAHAYAN TENGAH, MENTAYA HILIR UTARA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 14 December 2026, 06:20 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKG/2026/12/14/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Tengah</areaDesc>
+      <polygon>-2.568,112.649 -2.613,112.802 -2.631,112.845 -2.642,112.864 -2.659,112.875 -2.676,112.879 -2.683,112.873 -2.691,112.876 -2.696,112.892 -2.704,112.898 -2.716,112.920 -2.713,112.927 -2.715,112.938 -2.715,112.937 -2.742,112.916 -2.757,112.914 -2.798,112.948 -2.809,112.923 -2.800,112.868 -2.801,112.846 -2.807,112.829 -2.805,112.826 -2.784,112.788 -2.722,112.688 -2.683,112.607 -2.658,112.578 -2.636,112.543 -2.631,112.535 -2.628,112.530 -2.617,112.513 -2.584,112.483 -2.582,112.481 -2.581,112.481 -2.550,112.474 -2.545,112.474 -2.553,112.565 -2.563,112.608 -2.568,112.649</polygon>
+      <polygon>-2.218,114.134 -2.212,114.101 -2.198,114.107 -2.174,114.035 -2.169,113.994 -2.164,113.943 -2.140,113.925 -2.081,113.883 -2.016,113.838 -1.979,113.819 -1.955,113.815 -1.869,113.824 -1.842,113.895 -1.801,113.990 -1.833,113.999 -1.869,114.016 -1.903,114.021 -1.924,114.033 -1.966,114.073 -1.979,114.099 -2.000,114.117 -2.040,114.133 -2.065,114.137 -2.101,114.130 -2.157,114.126 -2.218,114.134</polygon>
+    </area>
+  </info>
+</alert>
