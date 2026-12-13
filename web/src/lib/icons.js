@@ -56,4 +56,16 @@ export const icons = {
   // Papan duga di atas permukaan air (alat pasang surut).
   tide: icon('<path d="M12 3v11.5"/><path d="M12 5.5h3.5M12 8.5h2.5M12 11.5h3.5"/><path d="M3 18.5c1.5 0 1.5-1.2 3-1.2s1.5 1.2 3 1.2 1.5-1.2 3-1.2 1.5 1.2 3 1.2 1.5-1.2 3-1.2 1.5 1.2 3 1.2"/>'),
   sun: icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+  // ---------- Analisis wilayah dan cerita peta ----------
+  // Bidang wilayah dengan satu titik di dalamnya.
+  region: icon('<path d="M5 6.5 13 4l6 4.5-2 9.5-9 2-4-6z"/><path d="M11.5 12h.01"/>'),
+  play: icon('<path d="M7.5 4.5v15l12-7.5z"/>'),
+  pause: icon('<path d="M8 5v14M16 5v14"/>'),
+  chevronLeft: icon('<path d="m15 6-6 6 6 6"/>'),
+  chevronRight: icon('<path d="m9 6 6 6-6 6"/>'),
+  volume: icon('<path d="M4 9.5v5h3.5l5 4v-13l-5 4z"/><path d="M16 9a4.5 4.5 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/>'),
+  volumeOff: icon('<path d="M4 9.5v5h3.5l5 4v-13l-5 4z"/><path d="m16.5 9.5 5 5M21.5 9.5l-5 5"/>'),
+  printer: icon('<path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="2"/><path d="M7 13.5h10v7H7z"/>'),
+  download: icon('<path d="M12 3.5v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/>'),
+  copy: icon('<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>'),
 };
