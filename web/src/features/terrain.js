@@ -208,6 +208,8 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
   function followLeaflet() {
     if (!scene) return;
     const target = sceneView();
+    // Ruang peta bisa berubah di antara dua perpindahan (legenda dibuka atau dilipat).
+    scene.setPadding(target.padding);
     const current = scene.view().pitch;
     const userSet = autoPitch === null || Math.abs(current - autoPitch) > 1;
     if (!userSet) autoPitch = openPitch(target.zoom);
