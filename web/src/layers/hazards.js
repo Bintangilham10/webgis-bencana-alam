@@ -67,15 +67,27 @@ const RENDERING_RULE = {
   },
 };
 
+// Tampilan medan 3D (map3d/mirror.js) memuat raster ini sebagai ubin 512 px lewat
+// permintaan gambar yang sama. Rasternya beresolusi 100 m, jadi ubin di atas
+// zoom 10 (±76 m per piksel) tidak menambah rincian dan hanya membebani server BNPB.
+const TERRAIN_TILE = 'bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=png32&f=image';
+
 export function createHazardLayer(hazard, opacity) {
+  const url = `${INARISK_URL}${hazard.service}/ImageServer`;
   return releasePendingImages(
     imageMapLayer({
-      url: `${INARISK_URL}${hazard.service}/ImageServer`,
+      url,
       renderingRule: RENDERING_RULE,
       format: 'png32',
       f: 'image',
       pane: 'hazard',
       opacity,
+      terrain3d: {
+        tiles: [`${url}/exportImage?${TERRAIN_TILE}&renderingRule=${encodeURIComponent(JSON.stringify(RENDERING_RULE))}`],
+        tileSize: 512,
+        maxzoom: 10,
+        resampling: 'nearest',
+      },
       attribution: 'Indeks bahaya &copy; <a href="https://inarisk.bnpb.go.id/">InaRISK BNPB</a>',
     }),
   );
@@ -134,6 +146,12 @@ export function createZkgtLayer(opacity) {
       transparent: true,
       pane: 'hazard',
       opacity,
+      // Poligon digambar server, jadi tetap tajam sampai zoom 12.
+      terrain3d: {
+        tiles: [`${ZKGT_URL}/export?${TERRAIN_TILE}&transparent=true&dynamicLayers=${encodeURIComponent(ZKGT_RENDERER)}`],
+        tileSize: 512,
+        maxzoom: 12,
+      },
       attribution: 'Zona kerentanan gerakan tanah &copy; PVMBG, via <a href="https://gis.bnpb.go.id/">BNPB</a>',
     }),
   );

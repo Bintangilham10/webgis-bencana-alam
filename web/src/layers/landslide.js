@@ -250,7 +250,9 @@ const RainTiles = SnappedGridLayer.extend({
 });
 
 export function createImergLayer({ onError, smooth = true } = {}) {
-  const group = L.layerGroup();
+  // only2d: ubinnya digambar sendiri di kanvas, jadi tidak ikut ke tampilan medan
+  // 3D (map3d/mirror.js); panel Lapisan meredupkan barisnya selama 3D terbuka.
+  const group = L.layerGroup([], { only2d: true });
   // Batas atas detail yang digambar sendiri; lebih dekat dari ini diperbesar Leaflet.
   const options = { pane: 'warnings', maxNativeZoom: 12, maxZoom: 19, smooth, attribution: 'Hujan satelit: NASA GPM IMERG via GIBS' };
   let tiles = null;
@@ -356,7 +358,9 @@ const CloudTiles = SnappedGridLayer.extend({
 });
 
 export function createCloudLayer({ onError } = {}) {
-  const group = L.layerGroup();
+  // only2d: ubinnya digambar sendiri di kanvas, jadi tidak ikut ke tampilan medan
+  // 3D (map3d/mirror.js); panel Lapisan meredupkan barisnya selama 3D terbuka.
+  const group = L.layerGroup([], { only2d: true });
   const options = {
     pane: 'warnings',
     maxNativeZoom: 6,
@@ -492,6 +496,8 @@ export function createLandslideHistoryLayer({ onLoad, onError } = {}) {
           const [lon, lat] = geometry.coordinates;
           new TriangleMarker([lat, lon], {
             renderer,
+            // Dibaca tampilan medan 3D, yang menggambar ulang titik ini (map3d/mirror.js).
+            shape: 'triangle',
             radius: 6,
             weight: 1,
             color: outline(),
