@@ -15,18 +15,33 @@ export const PAGE_URL = 'https://cews.bmkg.go.id/';
 // lagi tiap 30 menit supaya peringatan yang baru terbit tidak tertahan cache.
 const CACHE_TTL_MS = 3 * 60 * 60 * 1000;
 const UNPUBLISHED_TTL_MS = 30 * 60 * 1000;
-// Data dari arsip perekam (lihat fetchArchivedLevels) disimpan 1 jam, lalu BMKG dicoba lagi.
+// Data dari arsip perekam (lihat fetchArchivedLevels) disimpan 1 jam, lalu dibaca ulang.
 const ARCHIVE_TTL_MS = 60 * 60 * 1000;
 // Sesudah gagal (BMKG dan arsip), sumber baru dihubungi lagi setelah jeda ini.
 // Tanpa jeda, tiap cek risiko dan tiap pemuatan peta mengirim permintaan baru ke BMKG.
 export const RETRY_AFTER_FAILURE_MS = 10 * 60 * 1000;
+// BMKG yang menolak (HTTP 403) tidak ditanya lagi selama ini; arsip tetap dibaca tiap
+// jeda di atas. Sejak 7 Des 2026 cews.bmkg.go.id menolak server ini, dan pada 13 Des
+// 2026 jawabannya kepada program apa pun berupa halaman pemeriksaan anti-bot ("Just a
+// moment..."), jadi bertanya tiap 10 menit hanya menambah permintaan yang pasti gagal.
+// Sama dengan jeda perekam (CHECK_REFUSED_HOURS); pemeriksaan itu tidak diakali.
+export const REFUSAL_PAUSE_MS = 6 * 60 * 60 * 1000;
+// Tanda di jawaban API bila CEWS tidak tersedia karena BMKG menolak dan arsip perekam
+// tidak punya dasarian itu. Klien menampilkannya sebagai "tidak tersedia", bukan galat.
+export const REASON_REFUSED = 'sumber_menolak';
+const REFUSED_MESSAGE = 'BMKG menolak akses otomatis (HTTP 403) dan arsip perekam belum memuat dasarian ini';
+export const isRefusal = (err) => err?.status === 403;
+
+// Kegagalan CEWS dalam bentuk yang dipakai jawaban API: { error } atau { error, reason }.
+export const failureOf = (err) => (isRefusal(err) ? { error: REFUSED_MESSAGE, reason: REASON_REFUSED } : { error: err.message });
 const PAUSE_MS = 300;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // Arsip perekam SIGAP (cabang arsip-data di repo ini) menyimpan produk CEWS yang sama,
 // direkam dari GitHub Actions tiap beberapa jam. Dipakai sebagai cadangan bila BMKG
-// menolak server ini: pada 7 Des 2026 cews.bmkg.go.id menjawab 403 untuk server
-// produksi, sementara perekam dan komputer lain tetap dilayani.
+// menolak server ini: pada 7 Des 2026 cews.bmkg.go.id mulai menjawab 403 untuk server
+// produksi, dan beberapa jam kemudian juga untuk perekam. Arsip karena itu hanya
+// memuat dasarian yang terekam sebelum penolakan (atau yang dimasukkan manual).
 export const ARCHIVE_REPO = process.env.SIGAP_ARCHIVE_REPO ?? 'Bintangilham10/webgis-bencana-alam';
 const ARCHIVE_BRANCH = 'arsip-data';
 export const archiveListUrl = ({ year, month }) =>
@@ -36,7 +51,11 @@ export const ARCHIVE_STATUS_URL = `https://raw.githubusercontent.com/${ARCHIVE_R
 // Level satu dasarian dari arsip perekam: { levels, recorded_at, checked_at }, atau
 // null bila arsip belum punya dasarian itu. Tiap revisi produk disimpan sebagai berkas
 // `dasarian-{num}__{hash}.json`; yang dipakai revisi yang terakhir terlihat.
-// `checked_at` = kapan perekam terakhir memeriksa BMKG, jadi umur data tetap jujur.
+// `checked_at` = kapan level ini terakhir dicocokkan dengan BMKG: pembacaan terakhir
+// perekam yang BERHASIL (`last_ok_at` di status.json), atau saat revisi ini pertama
+// terekam bila itu lebih baru atau `last_ok_at` belum ada. `checked_at` di status.json
+// tidak dipakai: waktu itu ikut maju saat BMKG menolak perekam, sehingga pada 8-10 Des
+// 2026 level yang terakhir dicocokkan 7 Des tampil seolah baru diperiksa.
 export async function fetchArchivedLevels(dasarian, fetch = fetchJson) {
   const options = { timeoutMs: 15_000, retries: 0 };
   let files;
@@ -52,7 +71,10 @@ export async function fetchArchivedLevels(dasarian, fetch = fetchJson) {
   const latest = records.filter((record) => record?.levels).sort((a, b) => String(a.first_seen_at).localeCompare(String(b.first_seen_at))).at(-1);
   if (!latest) return null;
   const status = await fetch(ARCHIVE_STATUS_URL, options).catch(() => null);
-  return { levels: latest.levels, recorded_at: latest.first_seen_at ?? null, checked_at: status?.checked_at ?? null };
+  const recordedAt = latest.first_seen_at ?? null;
+  // Keduanya ISO 8601 UTC, jadi urutan teksnya sama dengan urutan waktunya.
+  const checkedAt = [recordedAt, status?.last_ok_at].filter(Boolean).sort().at(-1) ?? null;
+  return { levels: latest.levels, recorded_at: recordedAt, checked_at: checkedAt };
 }
 
 export function dasarianRange({ year, month, num }) {
@@ -104,15 +126,29 @@ const ttlOf = (warnings) => {
 // ditandai `source: 'arsip'` dengan `recorded_at`. Bila arsip juga tidak punya
 // dasarian itu, galat BMKG yang dilaporkan, dan selama RETRY_AFTER_FAILURE_MS
 // berikutnya galat yang sama dikembalikan tanpa menghubungi sumber lagi.
+// Setelah BMKG menolak (HTTP 403), BMKG tidak ditanya selama REFUSAL_PAUSE_MS:
+// arsip langsung dibaca, dan galat penolakan itu yang dilaporkan bila arsip kosong.
 export function createRainWarnings({ fetch = fetchLevels, gazetteer = loadGazetteer, archive = fetchArchivedLevels, clock = Date.now } = {}) {
   const getGazetteer = memoize(gazetteer, 24 * 60 * 60 * 1000);
+  let refusal = null;
+  const fetchUnlessRefused = async (dasarian) => {
+    if (refusal && refusal.until > clock()) throw refusal.error;
+    try {
+      const levels = await fetch(dasarian);
+      refusal = null;
+      return levels;
+    } catch (err) {
+      if (isRefusal(err)) refusal = { error: err, until: clock() + REFUSAL_PAUSE_MS };
+      throw err;
+    }
+  };
   const load = memoize(async (key) => {
     const [year, month, num] = key.split('-').map(Number);
     const dasarian = { year, month, num };
     let levels;
     let archived = null;
     try {
-      levels = await fetch(dasarian);
+      levels = await fetchUnlessRefused(dasarian);
     } catch (err) {
       archived = await archive(dasarian).catch(() => null);
       if (!archived) throw err;
@@ -127,8 +163,9 @@ export function createRainWarnings({ fetch = fetchLevels, gazetteer = loadGazett
       counts,
       by_code: byCode,
       unmatched,
-      // Dari arsip: saat perekam terakhir memeriksa BMKG, bukan saat server membaca arsip.
-      fetched_at: archived?.checked_at ?? new Date().toISOString(),
+      // Dari arsip: saat level ini terakhir dicocokkan dengan BMKG (lihat fetchArchivedLevels),
+      // bukan saat server membaca arsip.
+      fetched_at: archived ? archived.checked_at : new Date().toISOString(),
       ...(archived ? { source: 'arsip', recorded_at: archived.recorded_at } : {}),
     };
   }, CACHE_TTL_MS, { ttlFor: ttlOf });

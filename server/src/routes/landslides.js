@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { query } from '../db.js';
 import { memoize } from '../lib/cache.js';
 import { featureCollection } from '../lib/geojson.js';
-import { ATTRIBUTION as CEWS_ATTRIBUTION, LEVEL_LABELS } from '../sources/bmkg-cews.js';
+import { ATTRIBUTION as CEWS_ATTRIBUTION, failureOf as cewsFailure, LEVEL_LABELS } from '../sources/bmkg-cews.js';
 import { fetchLatestHimawari, fetchLatestImerg } from '../sources/gibs.js';
 
 const ONE_HOUR_MS = 60 * 60 * 1000;
@@ -96,11 +96,16 @@ export function createLandslideRouter({ rainWarnings, rainNow = fetchLatestImerg
   // Citra awan Himawari-9 terbit tiap 10 menit dengan jeda ±30–75 menit.
   const loadCloudsNow = memoize(() => cloudsNow(), 5 * 60 * 1000);
 
-  const sendOr502 = (load, source) => async (req, res) => {
+  // describe(err) → { error, reason } untuk kegagalan yang sudah dikenal (mis. BMKG
+  // menolak akses otomatis ke CEWS): `reason` membuat klien menampilkannya sebagai
+  // "tidak tersedia", bukan sebagai galat pemuatan. Kode HTTP-nya tetap 502.
+  const sendOr502 = (load, source, describe) => async (req, res) => {
     let body;
     try {
       body = await load();
     } catch (err) {
+      const known = describe?.(err);
+      if (known?.reason) return res.status(502).json({ error: `${source} tidak tersedia: ${known.error}`, reason: known.reason });
       return res.status(502).json({ error: `${source} tidak dapat dihubungi: ${err.message}` });
     }
     res.set('Cache-Control', 'public, max-age=600').json(body);
@@ -109,8 +114,8 @@ export function createLandslideRouter({ rainWarnings, rainNow = fetchLatestImerg
   router.get('/landslides', async (req, res) => {
     res.set('Cache-Control', 'public, max-age=3600').json(await loadHistory());
   });
-  router.get('/rain-warnings', sendOr502(loadWarningLayer, 'CEWS BMKG'));
-  router.get('/rain-warnings/summary', sendOr502(loadWarningSummary, 'CEWS BMKG'));
+  router.get('/rain-warnings', sendOr502(loadWarningLayer, 'CEWS BMKG', cewsFailure));
+  router.get('/rain-warnings/summary', sendOr502(loadWarningSummary, 'CEWS BMKG', cewsFailure));
   router.get('/rain-now', sendOr502(loadRainNow, 'NASA GIBS'));
   router.get('/clouds-now', sendOr502(loadCloudsNow, 'NASA GIBS'));
 

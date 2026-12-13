@@ -1,18 +1,24 @@
 import assert from 'node:assert/strict';
+import { once } from 'node:events';
 import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
+import express from 'express';
 import { occurredAt } from '../scripts/seed-landslides.js';
 import { memoize } from '../src/lib/cache.js';
 import { createGazetteer, fetchDasarian } from '../src/lib/recorder.js';
 import { slopeClass } from '../src/lib/warning-rules.js';
 import { buildRiskProfile } from '../src/risk/profile.js';
+import { createLandslideRouter } from '../src/routes/landslides.js';
 import {
   ARCHIVE_STATUS_URL,
+  REASON_REFUSED,
+  REFUSAL_PAUSE_MS,
   RETRY_AFTER_FAILURE_MS,
   archiveListUrl,
   codeLevels,
   createRainWarnings,
   dasarianRange,
+  failureOf,
   fetchArchivedLevels,
   levelFor,
 } from '../src/sources/bmkg-cews.js';
@@ -140,15 +146,16 @@ describe('BMKG CEWS', () => {
     const warnings = await rainWarnings(at);
     assert.equal(warnings.published, true);
     assert.equal(warnings.by_code['13.06'], 1);
-    // fetched_at = saat perekam terakhir memeriksa BMKG, bukan saat server membaca arsip.
+    // fetched_at = saat level itu terakhir dicocokkan dengan BMKG, bukan saat server membaca arsip.
     assert.deepEqual([warnings.source, warnings.recorded_at, warnings.fetched_at], ['arsip', '2026-12-04T06:45:43.747Z', '2026-12-07T09:00:00.000Z']);
     // Hasil dari arsip di-cache, jadi permintaan berikutnya tidak bertanya ke BMKG lagi.
     await rainWarnings(at);
     assert.equal(asked, 1);
   });
 
-  test('BMKG dan arsip sama-sama gagal: galat BMKG dilaporkan, lalu sumber diistirahatkan', async () => {
+  test('BMKG menolak dan arsip kosong: arsip dicoba lagi tiap 10 menit, BMKG baru setelah 6 jam', async () => {
     let asked = 0;
+    let archived = 0;
     let now = 1_000_000;
     const rainWarnings = createRainWarnings({
       fetch: async () => {
@@ -156,15 +163,69 @@ describe('BMKG CEWS', () => {
         throw rejected;
       },
       gazetteer,
-      archive: async () => null,
+      archive: async () => {
+        archived++;
+        return null;
+      },
       clock: () => now,
     });
     await assert.rejects(rainWarnings(at), /HTTP 403/);
     await assert.rejects(rainWarnings(at), /HTTP 403/);
-    assert.equal(asked, 1);
+    assert.deepEqual([asked, archived], [1, 1]);
     now += RETRY_AFTER_FAILURE_MS + 1;
     await assert.rejects(rainWarnings(at), /HTTP 403/);
+    assert.deepEqual([asked, archived], [1, 2], 'arsip dibaca lagi, BMKG belum ditanya');
+    now += REFUSAL_PAUSE_MS;
+    await assert.rejects(rainWarnings(at), /HTTP 403/);
+    assert.deepEqual([asked, archived], [2, 3]);
+  });
+
+  test('galat BMKG selain penolakan: BMKG ditanya lagi setelah 10 menit', async () => {
+    let asked = 0;
+    let now = 1_000_000;
+    const rainWarnings = createRainWarnings({
+      fetch: async () => {
+        asked++;
+        throw new Error('Gagal mengambil https://cews.bmkg.go.id/areacoverage.php: timeout');
+      },
+      gazetteer,
+      archive: async () => null,
+      clock: () => now,
+    });
+    await assert.rejects(rainWarnings(at), /timeout/);
+    now += RETRY_AFTER_FAILURE_MS + 1;
+    await assert.rejects(rainWarnings(at), /timeout/);
     assert.equal(asked, 2);
+  });
+
+  test('setelah jeda penolakan lewat, BMKG yang sudah melayani lagi langsung dipakai', async () => {
+    let asked = 0;
+    let now = 1_000_000;
+    const rainWarnings = createRainWarnings({
+      fetch: async () => {
+        asked++;
+        if (asked === 1) throw rejected;
+        return AGAM;
+      },
+      gazetteer,
+      archive: async () => null,
+      clock: () => now,
+    });
+    await assert.rejects(rainWarnings(at), /HTTP 403/);
+    now += REFUSAL_PAUSE_MS + 1;
+    const warnings = await rainWarnings(at);
+    assert.equal(warnings.by_code['13.06'], 1);
+    assert.equal(warnings.source, undefined);
+    assert.equal(asked, 2);
+  });
+
+  test('kegagalan untuk jawaban API: penolakan BMKG diberi reason, galat lain tidak', () => {
+    assert.deepEqual(failureOf(rejected), {
+      error: 'BMKG menolak akses otomatis (HTTP 403) dan arsip perekam belum memuat dasarian ini',
+      reason: REASON_REFUSED,
+    });
+    assert.equal(REASON_REFUSED, 'sumber_menolak');
+    assert.deepEqual(failureOf(new Error('CEWS BMKG belum termuat')), { error: 'CEWS BMKG belum termuat' });
   });
 
   test('arsip perekam: revisi terakhir dasarian itu yang dipakai', async () => {
@@ -178,7 +239,9 @@ describe('BMKG CEWS', () => {
       ],
       [raw('dasarian-1__aaa.json')]: { first_seen_at: '2026-12-04T06:45:43.747Z', levels: { ...AGAM, siaga: [{ provinsi: 'ACEH', kab_kota: 'ACEH BARAT' }] } },
       [raw('dasarian-1__bbb.json')]: { first_seen_at: '2026-12-02T03:00:00.000Z', levels: AGAM },
-      [ARCHIVE_STATUS_URL]: { checked_at: '2026-12-07T16:00:49.752Z' },
+      // Keadaan nyata 7 Des 2026: pembacaan terakhir yang berhasil 14.45 UTC, lalu
+      // percobaan 16.00 UTC ditolak BMKG tetapi tetap tercatat sebagai checked_at.
+      [ARCHIVE_STATUS_URL]: { checked_at: '2026-12-07T16:00:49.752Z', last_ok_at: '2026-12-07T14:45:48.395Z' },
     };
     const calls = [];
     const fetch = async (url) => {
@@ -188,12 +251,64 @@ describe('BMKG CEWS', () => {
     };
     const archived = await fetchArchivedLevels(dasarian, fetch);
     assert.equal(archived.recorded_at, '2026-12-04T06:45:43.747Z');
-    assert.equal(archived.checked_at, '2026-12-07T16:00:49.752Z');
+    assert.equal(archived.checked_at, '2026-12-07T14:45:48.395Z', 'pembacaan terakhir yang berhasil, bukan percobaan yang ditolak');
     assert.equal(archived.levels.siaga.length, 1);
     assert.ok(!calls.includes(raw('dasarian-2__ccc.json')), 'dasarian lain tidak diunduh');
+    // Arsip lama tanpa last_ok_at, atau last_ok_at yang lebih tua dari revisinya:
+    // yang pasti hanyalah saat revisi itu pertama terekam.
+    files[ARCHIVE_STATUS_URL] = { checked_at: '2026-12-13T04:15:32.818Z' };
+    assert.equal((await fetchArchivedLevels(dasarian, fetch)).checked_at, '2026-12-04T06:45:43.747Z');
+    files[ARCHIVE_STATUS_URL] = { checked_at: '2026-12-13T04:15:32.818Z', last_ok_at: '2026-12-01T00:00:00.000Z' };
+    assert.equal((await fetchArchivedLevels(dasarian, fetch)).checked_at, '2026-12-04T06:45:43.747Z');
     // Dasarian yang belum ada di arsip, dan bulan yang foldernya belum ada (404).
     assert.equal(await fetchArchivedLevels({ year: 2026, month: 12, num: 3 }, fetch), null);
     assert.equal(await fetchArchivedLevels({ year: 2027, month: 1, num: 1 }, fetch), null);
+  });
+});
+
+describe('rute peringatan hujan saat CEWS gagal', () => {
+  // Rute dipasang di aplikasi Express kecil; jalur gagal tidak menyentuh database.
+  async function withRoutes(rainWarnings, work) {
+    const app = express();
+    app.use('/api', createLandslideRouter({ rainWarnings, rainNow: async () => ({}), cloudsNow: async () => ({}) }));
+    const server = app.listen(0);
+    await once(server, 'listening');
+    const get = async (path) => {
+      const res = await fetch(`http://127.0.0.1:${server.address().port}/api${path}`);
+      return { status: res.status, body: await res.json() };
+    };
+    try {
+      await work(get);
+    } finally {
+      await new Promise((resolve) => server.close(resolve));
+    }
+  }
+
+  test('BMKG menolak dan arsip kosong: 502 dengan reason, supaya klien menampilkan "tidak tersedia"', async () => {
+    const refused = async () => {
+      throw new HttpError('https://cews.bmkg.go.id/areacoverage.php?req=getareacoverage', 403);
+    };
+    await withRoutes(refused, async (get) => {
+      for (const path of ['/rain-warnings', '/rain-warnings/summary']) {
+        const { status, body } = await get(path);
+        assert.equal(status, 502);
+        assert.deepEqual(body, {
+          error: 'CEWS BMKG tidak tersedia: BMKG menolak akses otomatis (HTTP 403) dan arsip perekam belum memuat dasarian ini',
+          reason: 'sumber_menolak',
+        });
+      }
+    });
+  });
+
+  test('galat lain tetap 502 tanpa reason', async () => {
+    const down = async () => {
+      throw new Error('timeout');
+    };
+    await withRoutes(down, async (get) => {
+      const { status, body } = await get('/rain-warnings/summary');
+      assert.equal(status, 502);
+      assert.deepEqual(body, { error: 'CEWS BMKG tidak dapat dihubungi: timeout' });
+    });
   });
 });
 
@@ -289,6 +404,22 @@ describe('profil risiko: bagian tanah longsor', () => {
     assert.deepEqual(profile.landslide.rain_warning, { error: 'HTTP 503' });
     assert.equal(profile.landslide.antecedent_rain.total_mm, 52.5);
     assert.ok(!profile.recommendations.some((t) => t.startsWith('Prakiraan PVMBG') || t.startsWith('BMKG:')));
+  });
+
+  test('CEWS yang ditolak BMKG membawa reason ke profil', () => {
+    const refused = { error: 'BMKG menolak akses otomatis (HTTP 403) dan arsip perekam belum memuat dasarian ini', reason: 'sumber_menolak' };
+    const profile = buildRiskProfile({
+      ...base,
+      landslide: {
+        potential: { month: '2026-09', current: true, potensi: 'Tinggi', zkgt: 'Tinggi' },
+        rainWarning: refused,
+        ensemble: { error: 'timeout' },
+        slope: { error: 'timeout' },
+        history,
+      },
+    });
+    assert.deepEqual(profile.landslide.rain_warning, refused);
+    assert.ok(!profile.recommendations.some((t) => t.startsWith('BMKG:')));
   });
 });
 
