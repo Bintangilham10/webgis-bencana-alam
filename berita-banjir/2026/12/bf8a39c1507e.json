@@ -1,0 +1,23 @@
+{
+  "guid": "CBMimwFBVV95cUxQNEloUi1GSXJiZWVIc2FfNEhSQXRCOHoxbzdhUHl3WlRyWnJnQ2gyZFc2NkJOYnVPUnJLWEowWXNvbURfRmk0R2RNQXZpdVd5UGZ5LVRIVHZhTFB2d0lPOW0yU0duSzR4a3RreE02dHJiWm5rTmRiLTJBcGR0TElZS0xaTTlxQ3B6c0VVb29GeFVqWjNrZThodWlIOA",
+  "title": "BPBD Aceh Besar Susun Dokumen Rencana Kontigensi Bencana Banjir - Atjeh Watch",
+  "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQNEloUi1GSXJiZWVIc2FfNEhSQXRCOHoxbzdhUHl3WlRyWnJnQ2gyZFc2NkJOYnVPUnJLWEowWXNvbURfRmk0R2RNQXZpdVd5UGZ5LVRIVHZhTFB2d0lPOW0yU0duSzR4a3RreE02dHJiWm5rTmRiLTJBcGR0TElZS0xaTTlxQ3B6c0VVb29GeFVqWjNrZThodWlIOA?oc=5",
+  "source": "Atjeh Watch",
+  "source_url": "https://atjehwatch.com",
+  "published_at": "2026-12-13T07:23:15.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-13T09:00:43.921Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "11.06",
+      "nama": "Kabupaten Aceh Besar",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
