@@ -604,6 +604,24 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
       assert.ok(body.recommendations.some((t) => t.includes('level siaga untuk Kabupaten Uji')));
     });
 
+    test('CEWS yang ditolak BMKG masuk profil sebagai tidak tersedia; bagian lain tetap terisi', async () => {
+      const { createRiskLoader } = await import('../src/routes/risk.js');
+      const { HttpError } = await import('../src/lib/http.js');
+      const load = createRiskLoader({
+        ...services.risk,
+        rainWarnings: async () => {
+          throw new HttpError('https://cews.bmkg.go.id/areacoverage.php?req=getareacoverage', 403);
+        },
+      });
+      const { landslide } = await load(-7, 107);
+      assert.deepEqual(landslide.rain_warning, {
+        error: 'BMKG menolak akses otomatis (HTTP 403) dan arsip perekam belum memuat dasarian ini',
+        reason: 'sumber_menolak',
+      });
+      assert.equal(landslide.potential.potensi, 'Tinggi');
+      assert.equal(landslide.history.count, 1);
+    });
+
     test('layer peringatan hujan hanya berisi kab/kota Waspada ke atas', async () => {
       const { status, body } = await getJson('/rain-warnings');
       assert.equal(status, 200);
