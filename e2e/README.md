@@ -75,7 +75,7 @@ Supaya angkanya bisa dipertanggungjawabkan:
 | `tests/fitur-baru.spec.js` | Peringatan CAP BMKG, notifikasi SSE, evakuasi, rute aman, pantau posisi |
 | `tests/asisten.spec.js` | Tanya SIGAP: tombol di bilah alat dan kolom tanya, jawaban dengan baris rujukan dan sumbernya, peta menuju objek yang ditunjuk, galat dan pembatalan, tata letak di HP. Jawaban server ditiru di browser, jadi model AI tidak dipanggil dan kuotanya tidak terpakai |
 | `tests/cews-tidak-tersedia.spec.js` | Peringatan hujan BMKG (CEWS) yang ditolak sumbernya: keterangan "tidak tersedia" di Ikhtisar, rincian kesegaran data, dan legenda, tanpa status galat dan tanpa galat konsol; galat lain pada rute yang sama tetap tampil sebagai gagal dimuat. Kedua rute dijawab di browser, jadi BMKG tidak dihubungi |
-| `tests/medan-3d.spec.js` | Tampilan medan 3D: buka dan tutup dengan penanda yang sama (juga di Edge dan layar HP), bentuk permintaan ubin peta rawan (dijawab gambar buatan, tanpa menghubungi server BNPB), baris lapisan yang hanya 2D, popup di atas medan, pilih titik cek risiko |
+| `tests/medan-3d.spec.js` | Tampilan medan 3D: buka dan tutup dengan penanda yang sama (juga di Edge dan layar HP), pembesaran relief otomatis dan nilai tetapnya, bentuk permintaan ubin peta rawan (dijawab gambar buatan, tanpa menghubungi server BNPB), baris lapisan yang hanya 2D, popup di atas medan, pilih titik cek risiko |
 | `scripts/akurasi.mjs` | P3 akurasi data |
 | `scripts/kinerja.mjs` | P6 kinerja |
 | `scripts/galat-gps.mjs` | L1 galat posisi per titik dan per perangkat, dari pengukuran di lapangan |

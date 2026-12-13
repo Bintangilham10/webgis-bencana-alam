@@ -43,8 +43,12 @@ test.describe('tampilan medan 3D', () => {
     // Setiap penanda gunung api di peta 2D punya salinannya di medan.
     await expect(page.locator('.map3d-marker .volcano-icon')).toHaveCount(volcanoes);
     // Elevasi terbaca dari model medan; skala batang peta 2D tidak berlaku di sini.
-    await expect(page.locator('.map3d-readout')).toContainText('m dpl', SLOW);
+    const readout = page.locator('.map3d-readout');
+    await expect(readout).toContainText('m dpl', SLOW);
     await expect(page.locator('.leaflet-control-scale')).toBeHidden();
+    // Dari jauh (seluruh Indonesia) relief diperbesar otomatis jauh di atas 1,5×,
+    // dan angkanya selalu tertulis.
+    await expect(readout).toContainText(/relief (diperbesar )?(10|15|20)×/i);
 
     await page.locator('[data-tool="terrain"]').click();
     await expect(page.locator('#map')).not.toHaveClass(/is-3d/);
@@ -85,6 +89,33 @@ test.describe('tampilan medan 3D', () => {
     await page.locator('[data-tool="terrain"]').click();
     await expect(page.locator('.switch-list li.is-2d-only')).toHaveCount(0);
     await expect(page.locator('.panel-note--3d')).toBeHidden();
+    expect(crashes).toEqual([]);
+  });
+
+  test('pembesaran relief: otomatis menurut jarak pandang, atau nilai tetap dari tombolnya', async ({ page }) => {
+    const crashes = watchCrashes(page);
+    await openMap(page);
+    await open3d(page);
+    const readout = page.locator('.map3d-readout');
+    const button = page.locator('[data-tool="relief"]');
+    await expect(readout).toContainText('(otomatis)');
+    await expect(button).toHaveAttribute('title', /otomatis menurut jarak pandang/);
+
+    // Tombolnya bergantian: otomatis, 1×, 1,5×, 2×, lalu kembali otomatis.
+    for (const fixed of ['1×', '1,5×', '2×']) {
+      await button.click();
+      await expect(button).toHaveText(fixed);
+      await expect(readout).toContainText(`Relief diperbesar ${fixed} ·`);
+      await expect(readout).not.toContainText('(otomatis)');
+    }
+    await button.click();
+    await expect(readout).toContainText('(otomatis)');
+
+    // Mendekat ke satu tempat: pembesaran otomatis turun ke 1,5×.
+    await page.locator('#search input').fill('Kaliurang Sleman');
+    await page.locator('#search input').press('Enter');
+    await page.locator('.search-result').first().click();
+    await expect(readout).toContainText('Relief diperbesar 1,5× (otomatis)', SLOW);
     expect(crashes).toEqual([]);
   });
 
