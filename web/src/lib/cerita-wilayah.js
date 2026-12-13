@@ -22,6 +22,22 @@ const MIN_SCENE_MS = 7_000;
 const MAX_SCENE_MS = 24_000;
 export const sceneDuration = (text) => Math.min(MAX_SCENE_MS, Math.max(MIN_SCENE_MS, text.length * 62));
 
+// Narasi dipecah per kalimat untuk dibacakan: satu ucapan panjang (di atas ±15
+// detik) bisa terpotong pada suara daring bawaan browser. Kalimat berakhir pada
+// titik, tanda seru, atau tanda tanya yang diikuti spasi dan huruf besar atau angka;
+// titik ribuan ("1.286,1") tidak diikuti spasi, jadi angkanya tetap utuh.
+export function sentences(text) {
+  const parts = [];
+  const boundary = /[.!?]\s+(?=[A-Z0-9"“(])/g;
+  let start = 0;
+  for (let match = boundary.exec(text); match; match = boundary.exec(text)) {
+    parts.push(text.slice(start, match.index + 1).trim());
+    start = match.index + match[0].length;
+  }
+  parts.push(text.slice(start).trim());
+  return parts.filter(Boolean);
+}
+
 // "2 di kelas tinggi, 1 di kelas sedang, dan 1 tanpa nilai raster" (hanya yang ada).
 function recordSplit(perKelas) {
   const parts = [
