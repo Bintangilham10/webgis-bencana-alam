@@ -412,6 +412,160 @@ test.describe('analisis wilayah dengan gerakan biasa', () => {
   });
 });
 
+// Chrome tanpa kepala tidak punya suara bahasa Indonesia, dan bunyi tidak bisa didengar
+// test. Mesin suara browser diganti tiruan yang mencatat panggilannya, jadi yang diuji
+// adalah apa yang diminta aplikasi kepada mesin suara dan kapan; bunyi yang sungguh
+// keluar tetap harus didengar sendiri di perangkat.
+function installFakeSpeech({ voices, mute = false, utteranceMs = 150 }) {
+  const calls = [];
+  let queue = [];
+  let current = null;
+  let timer = 0;
+  const next = () => {
+    if (current || !queue.length) return;
+    current = queue.shift();
+    const mine = current;
+    timer = setTimeout(() => {
+      mine.onstart?.({});
+      timer = setTimeout(() => {
+        current = null;
+        mine.onend?.({});
+        next();
+      }, utteranceMs);
+    }, 20);
+  };
+  const engine = {
+    paused: false,
+    get speaking() {
+      return current !== null;
+    },
+    get pending() {
+      return queue.length > 0;
+    },
+    getVoices: () => voices,
+    speak(utterance) {
+      calls.push({ type: 'speak', text: utterance.text, voice: utterance.voice?.name ?? null, lang: utterance.lang });
+      if (mute) return;
+      queue.push(utterance);
+      next();
+    },
+    cancel() {
+      calls.push({ type: 'cancel' });
+      clearTimeout(timer);
+      queue = [];
+      current = null;
+    },
+    resume() {},
+    pause() {},
+    addEventListener() {},
+    removeEventListener() {},
+  };
+  Object.defineProperty(window, 'speechSynthesis', { configurable: true, get: () => engine });
+  window.SpeechSynthesisUtterance = class {
+    constructor(text) {
+      this.text = text;
+      this.voice = null;
+      this.lang = '';
+      this.rate = 1;
+    }
+  };
+  window.__speechCalls = calls;
+}
+const LOCAL_VOICE = { name: 'Uji Lokal', lang: 'id-ID', localService: true };
+const ONLINE_VOICE = { name: 'Uji Daring', lang: 'id-ID', localService: false };
+const speechCalls = (page) => page.evaluate(() => window.__speechCalls);
+const spokenTexts = async (page) => (await speechCalls(page)).filter((call) => call.type === 'speak').map((call) => call.text);
+
+test.describe('suara narasi cerita (mesin suara tiruan)', () => {
+  const startStory = async (page) => {
+    await openLinked(page, PADANG);
+    await page.locator('[data-action="aw-story"]').click();
+    await expect(page.locator('.aw-story__title')).toHaveText('Temuan utama');
+  };
+  const toggle = (page) => page.locator('[data-story="toggle"]');
+  const voice = (page) => page.locator('[data-story="voice"]');
+  const note = (page) => page.locator('.aw-story__note');
+
+  test('menyalakan suara saat cerita dijeda langsung membacakan adegan itu, kalimat demi kalimat', async ({ page }) => {
+    const errors = watchErrors(page);
+    // Suara daring ada lebih dulu di daftar; yang terpasang di perangkat tetap dipilih.
+    await page.addInitScript(installFakeSpeech, { voices: [ONLINE_VOICE, LOCAL_VOICE] });
+    await startStory(page);
+    // Suara mati bawaan: belum ada yang diminta dari mesin suara.
+    await expect(voice(page)).toHaveAttribute('aria-pressed', 'false');
+    expect(await spokenTexts(page)).toEqual([]);
+    await expect(note(page)).toContainText('terpasang di perangkat ini');
+
+    await toggle(page).click();
+    await expect(toggle(page)).toContainText('Lanjut');
+    await voice(page).click();
+    // Cerita berjalan lagi dan adegan yang tampil dibacakan dari awal.
+    await expect(voice(page)).toHaveAttribute('aria-pressed', 'true');
+    await expect(toggle(page)).toContainText('Jeda');
+    const text = await page.locator('.aw-story__text').innerText();
+    await expect.poll(async () => (await spokenTexts(page)).join(' ')).toBe(text);
+    await toggle(page).click();
+    await expect(toggle(page)).toContainText('Lanjut');
+
+    const spoken = (await speechCalls(page)).filter((call) => call.type === 'speak');
+    for (const call of spoken) {
+      expect(call.text).toMatch(/[.!?]$/);
+      expect(call.voice).toBe(LOCAL_VOICE.name);
+      expect(call.lang).toBe('id-ID');
+    }
+    // Jeda menghentikan suara dan tidak ada yang dibacakan sesudahnya.
+    const afterPause = await speechCalls(page);
+    expect(afterPause.at(-1).type).toBe('cancel');
+    await page.waitForTimeout(1_200);
+    expect(await speechCalls(page)).toHaveLength(afterPause.length);
+    expect(errors).toEqual([]);
+  });
+
+  test('pindah adegan menghentikan ucapan lama sebelum membacakan adegan baru', async ({ page }) => {
+    const errors = watchErrors(page);
+    // Pilihan suara tersimpan dari kunjungan sebelumnya; ucapan dibuat lama supaya
+    // perpindahan terjadi saat adegan pertama masih dibacakan.
+    await page.addInitScript(() => localStorage.setItem('sigap-cerita-suara', 'on'));
+    await page.addInitScript(installFakeSpeech, { voices: [LOCAL_VOICE], utteranceMs: 30_000 });
+    await startStory(page);
+    await expect(voice(page)).toHaveAttribute('aria-pressed', 'true');
+    const first = await page.locator('.aw-story__text').innerText();
+    await expect.poll(async () => (await spokenTexts(page)).join(' ')).toBe(first);
+
+    await page.locator('[data-story="next"]').click();
+    await expect(page.locator('.aw-story__count')).toContainText('Adegan 2');
+    const second = await page.locator('.aw-story__text').innerText();
+    await expect.poll(async () => (await spokenTexts(page)).join(' ')).toBe(`${first} ${second}`);
+    const calls = await speechCalls(page);
+    const firstOfSecond = calls.findIndex((call) => call.type === 'speak' && second.startsWith(call.text));
+    const lastOfFirst = calls.findLastIndex((call, i) => i < firstOfSecond && call.type === 'speak');
+    // Di antara ucapan terakhir adegan pertama dan ucapan pertama adegan kedua ada penghentian.
+    expect(calls.slice(lastOfFirst + 1, firstOfSecond).some((call) => call.type === 'cancel')).toBe(true);
+    await page.locator('[data-story="exit"]').click();
+    expect((await speechCalls(page)).at(-1).type).toBe('cancel');
+    expect(errors).toEqual([]);
+  });
+
+  test('suara daring ditulis terus terang, dan suara yang tidak pernah mulai tidak dibiarkan menyala', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.addInitScript(installFakeSpeech, { voices: [ONLINE_VOICE], mute: true });
+    await startStory(page);
+    // Hanya ada suara daring: catatannya mengatakan teks narasi dikirim ke layanan suara browser.
+    await expect(note(page)).toContainText('layanan suara daring browser ini');
+    await expect(note(page)).toContainText('teks narasi dikirim ke layanan itu');
+    await voice(page).click();
+    await expect(voice(page)).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(async () => (await spokenTexts(page)).length).toBeGreaterThan(0);
+    expect((await speechCalls(page)).find((call) => call.type === 'speak').voice).toBe(ONLINE_VOICE.name);
+    // Mesin suara tiruan ini tidak pernah mulai berbunyi: tombol suara mati sendiri,
+    // alasannya ditulis, dan cerita tetap berjalan sebagai teks.
+    await expect(voice(page)).toHaveAttribute('aria-pressed', 'false', { timeout: 15_000 });
+    await expect(note(page)).toContainText('Suara tidak keluar di browser ini');
+    await expect(toggle(page)).toContainText('Jeda');
+    expect(errors).toEqual([]);
+  });
+});
+
 test.describe('analisis wilayah di layar HP', () => {
   test('lembar bawah, tanpa gulir mendatar, dan cerita yang kendalinya tetap terlihat @hp', async ({ page }) => {
     const errors = watchErrors(page);
