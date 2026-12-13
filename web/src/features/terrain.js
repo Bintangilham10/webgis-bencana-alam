@@ -19,13 +19,27 @@ import { createMirror, supports } from '../map3d/mirror.js';
 // Jadi fitur yang sudah ada berlaku di 3D tanpa ditulis ulang. Kode MapLibre
 // (±290 kB terkompresi) baru diunduh saat mode ini pertama dibuka.
 
-// Pembesaran relief: 1,5× membuat lereng terbaca di layar tanpa terlalu
-// menyimpang; nilainya selalu ditampilkan supaya tidak dikira kemiringan asli.
-const RELIEF_STEPS = [1, 1.5, 2];
+// Pembesaran relief. Dari dekat 1,5× membuat lereng terbaca di layar tanpa terlalu
+// menyimpang. Dari jauh pembesaran sekecil itu tidak terlihat (gunung 3 km di peta
+// selebar 5.000 km), jadi pada mode otomatis (bawaan) nilainya membesar menurut
+// jarak pandang, seperti pada peta timbul skala kecil. Nilai yang dipakai selalu
+// ditampilkan supaya tidak dikira kemiringan asli. Pilihan tetap: 1×, 1,5×, 2×.
+const RELIEF_MODES = ['auto', 1, 1.5, 2];
 const DEFAULT_RELIEF = 1.5;
-// Kemiringan saat dibuka: makin dekat makin miring. Dari jauh (seluruh
-// Indonesia) kemiringan besar hanya mengecilkan peta tanpa memperlihatkan relief.
-const openPitch = (zoom) => (zoom < 6 ? 30 : zoom < 8.5 ? 45 : 60);
+const AUTO_RELIEF_STEPS = [1.5, 2, 3, 4, 6, 8, 10, 15, 20];
+// zoom = zoom MapLibre. 1,5× mulai zoom 11,5; tiap dua tingkat zoom menjauh, dua kali
+// lipat, sampai 20× untuk seluruh Indonesia. Nilainya bertingkat supaya mudah dibaca.
+// `current` = nilai yang sedang dipakai: baru diganti bila tingkat lain jelas lebih
+// dekat, supaya zoom yang bergetar di batas dua tingkat tidak bolak-balik.
+function autoRelief(zoom, current = null) {
+  const raw = DEFAULT_RELIEF * 2 ** (Math.max(0, 11.5 - zoom) * 0.5);
+  const distance = (step) => Math.abs(Math.log(step / raw));
+  const nearest = AUTO_RELIEF_STEPS.reduce((best, step) => (distance(step) < distance(best) ? step : best));
+  return current !== null && distance(nearest) + 0.06 >= distance(current) ? current : nearest;
+}
+// Kemiringan saat dibuka: makin dekat makin miring. Dari jauh kemiringannya lebih
+// kecil supaya seluruh Indonesia tetap muat di layar.
+const openPitch = (zoom) => (zoom < 6 ? 40 : zoom < 8.5 ? 50 : 60);
 // Dibuka dari hasil cek risiko: lereng di sekitar titik terlihat (zoom Leaflet).
 const FOCUS_ZOOM = 13.5;
 // Pemeriksaan berkala menangkap perubahan yang tidak memicu kejadian peta
@@ -44,6 +58,7 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
   const mirror = createMirror(map);
   let scene = null;
   let opening = null;
+  let reliefMode = 'auto';
   let relief = DEFAULT_RELIEF;
   let host = null;
   let readout = null;
@@ -60,7 +75,13 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
   // Kemiringan yang terakhir dipasang otomatis (lihat followLeaflet).
   let autoPitch = null;
 
-  const state = () => ({ open: scene !== null, busy: opening !== null && scene === null, relief: formatRelief(relief), orbit: scene?.orbiting ?? false });
+  const state = () => ({
+    open: scene !== null,
+    busy: opening !== null && scene === null,
+    relief: formatRelief(relief),
+    reliefAuto: reliefMode === 'auto',
+    orbit: scene?.orbiting ?? false,
+  });
   const notify = () => onChange(state());
 
   // ---------- Padanan tampilan 2D dan 3D ----------
@@ -111,10 +132,12 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
   function renderReadout() {
     const elevation = pointerElevation ?? camera.centerElevation;
     const height = elevation == null ? 'memuat…' : `${formatNumber(Math.round(elevation))} m dpl`;
-    // Baris kedua disembunyikan di layar sempit (styles/terrain.css).
+    // Di layar sempit baris kedua disembunyikan dan pembesaran relief disebut
+    // singkat di baris pertama (styles/terrain.css): nilainya harus selalu terlihat.
     readout.innerHTML =
-      `<span><span class="map3d-readout__long">Elevasi ${pointerElevation == null ? 'tengah' : 'kursor'} </span><b>${height}</b></span>` +
-      `<span class="map3d-readout__long">Relief diperbesar ${formatRelief(relief)} · miring ${Math.round(camera.pitch)}°</span>`;
+      `<span><span class="map3d-readout__long">Elevasi ${pointerElevation == null ? 'tengah' : 'kursor'} </span><b>${height}</b>` +
+      `<span class="map3d-readout__short"> · relief ${formatRelief(relief)}</span></span>` +
+      `<span class="map3d-readout__long">Relief diperbesar ${formatRelief(relief)}${reliefMode === 'auto' ? ' (otomatis)' : ''} · miring ${Math.round(camera.pitch)}°</span>`;
   }
 
   // Panah utara ikut berputar; di 3D menjadi tombol untuk meluruskan arah.
@@ -216,6 +239,13 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
     if (shownPopup?.popup === popup) releasePopup();
   };
 
+  function applyRelief(value) {
+    if (value === relief) return;
+    relief = value;
+    scene?.setRelief(value);
+    notify();
+  }
+
   // ---------- Buka dan tutup ----------
   const sceneEvents = {
     isPicking: () => container.classList.contains('is-picking'),
@@ -236,6 +266,9 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
     onCamera(next) {
       camera = next;
       northArrow()?.style.setProperty('--bearing', String(next.bearing));
+      // Relief otomatis mengikuti zoom setingkat demi setingkat, juga selama kamera
+      // bergerak: mengganti pembesaran hanya menggambar ulang ubin yang tampil.
+      if (reliefMode === 'auto') applyRelief(autoRelief(next.zoom, relief));
       renderReadout();
     },
     onOrbit: notify,
@@ -260,6 +293,7 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
         view.center = [focus.lng, focus.lat];
         view.zoom = Math.max(view.zoom, FOCUS_ZOOM - 1);
       }
+      if (reliefMode === 'auto') relief = autoRelief(view.zoom);
       host.hidden = false;
       const created = createScene({ container: host, view, tone: container.dataset.tone, exaggeration: relief, events: sceneEvents });
       try {
@@ -351,12 +385,13 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
     close,
     toggle: () => (scene ? close() : open()),
     zoomBy: (delta) => scene?.zoomBy(delta),
-    // Bergantian 1× -> 1,5× -> 2×.
+    // Bergantian otomatis -> 1× -> 1,5× -> 2× -> otomatis.
     cycleRelief() {
-      relief = RELIEF_STEPS[(RELIEF_STEPS.indexOf(relief) + 1) % RELIEF_STEPS.length];
-      scene?.setRelief(relief);
+      reliefMode = RELIEF_MODES[(RELIEF_MODES.indexOf(reliefMode) + 1) % RELIEF_MODES.length];
+      const next = reliefMode === 'auto' ? autoRelief(scene?.view().zoom ?? 11.5) : reliefMode;
+      if (next === relief) notify();
+      else applyRelief(next);
       renderReadout();
-      notify();
     },
     toggleOrbit: () => scene?.setOrbit(!scene.orbiting),
     // Panel berubah lebar (tab Sintesis) atau lembar bawah bergeser.

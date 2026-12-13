@@ -93,6 +93,11 @@
   color: var(--ink);
 }
 
+/* Pembesaran relief versi singkat, hanya di layar sempit. */
+.map3d-readout__short {
+  display: none;
+}
+
 #map.is-3d .map3d-readout {
   display: flex;
 }
@@ -201,14 +206,21 @@
     display: none;
   }
 
-  /* Di atas lembar bawah yang terlipat, di tempat skala batang peta 2D. Cukup
-     angka elevasinya, supaya tidak menimpa legenda di sebelah kirinya. */
+  /* Di atas tombol legenda, rata kiri: elevasi dan pembesaran relief dalam satu
+     baris pendek. Di sebelah kanan legenda tempatnya tidak cukup. */
   .map3d-readout {
-    bottom: calc(var(--sheet-peek) + 44px);
+    right: auto;
+    left: var(--gap);
+    bottom: calc(var(--sheet-peek) + 92px);
+    align-items: flex-start;
   }
 
   .map3d-readout__long {
     display: none;
+  }
+
+  .map3d-readout__short {
+    display: inline;
   }
 
   /* Atribusi bertambah satu baris (sumber elevasi); legenda dinaikkan supaya
