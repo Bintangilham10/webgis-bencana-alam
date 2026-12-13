@@ -60,6 +60,7 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
   let opening = null;
   let reliefMode = 'auto';
   let relief = DEFAULT_RELIEF;
+  let tinted = false;
   let host = null;
   let readout = null;
   let hint = null;
@@ -81,6 +82,10 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
     relief: formatRelief(relief),
     reliefAuto: reliefMode === 'auto',
     orbit: scene?.orbiting ?? false,
+    // Warna elevasi sedang tampil (peta dasar kanvas), dan nada peta dasarnya:
+    // dipakai legenda peta untuk menampilkan keterangan warnanya.
+    tint: scene !== null && tinted,
+    tone: container.dataset.tone,
   });
   const notify = () => onChange(state());
 
@@ -177,6 +182,11 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
     const snapshot = mirror.snapshot();
     byId = snapshot.byId;
     scene.sync(snapshot);
+    const nextTinted = snapshot.rasters.some((record) => record.tint);
+    if (nextTinted !== tinted) {
+      tinted = nextTinted;
+      notify();
+    }
   }
   // Satu lapisan kab/kota memicu ratusan kejadian; cukup dicerminkan sekali per bingkai.
   const scheduleSync = () => {
@@ -187,6 +197,7 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
     mirror.resetColors();
     scene?.setTone(container.dataset.tone);
     scheduleSync();
+    notify();
   }
 
   // Aplikasi memindahkan peta 2D (cari lokasi, pilih gempa dari daftar, seluruh
@@ -369,6 +380,7 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
     restoreLeafletView();
     scene.destroy();
     scene = null;
+    tinted = false;
     host.hidden = true;
     container.classList.remove('is-3d');
     document.documentElement.classList.remove('is-3d');
