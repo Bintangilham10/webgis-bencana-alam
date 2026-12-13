@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiuwFBVV95cUxPUktOWGlHT1RSYUJIUV9NS3RhaWd0NjZaeHViX3NhOWtBazh2RHVHVkZvM01EUkZjYWswNUxZTFpMOV9iU0kyQTdZZEd3Y05EVTgzZTUzX01QNFFFOHVOQy1BVjhWc0lWdmRLS2RRUkREZ0xwNGpMSTlsNWV3QVdqakdraS11OFBmNWNfc09hUmk3OEpveXVBam9UbWdDWmtzY0NlUnRWb3owQWpMN1lTYmlQNk5CMzVMUmVF0gHAAUFVX3lxTFBKSDFTalpUTlZOTUt3TnE0RzJHVXVrUEs0Rko5VS0tUHFxUkJXRlltWjN5MmpIbXBrSy1xZVNWZFlIaW5KVEpFRnRFVGNHRzdXSWRzUDVrV0JwR2NZLU9VQXNBWEJFNEJpYS02cW1LbEFIUzNtYTRSMVVuVGJwMWI5LVc4VTRaZVM0ZExqTlJVR3BvNE9DWkh6RlRNUWxJVTVzdHJpOU9xS3dDSVlxUkM0NmE3NndSQ18wWmZuVlA4Vg",
+  "title": "Bocah 12 Tahun Meninggal Terseret Arus Banjir di Pingku Bogor - Radar Bogor",
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPUktOWGlHT1RSYUJIUV9NS3RhaWd0NjZaeHViX3NhOWtBazh2RHVHVkZvM01EUkZjYWswNUxZTFpMOV9iU0kyQTdZZEd3Y05EVTgzZTUzX01QNFFFOHVOQy1BVjhWc0lWdmRLS2RRUkREZ0xwNGpMSTlsNWV3QVdqakdraS11OFBmNWNfc09hUmk3OEpveXVBam9UbWdDWmtzY0NlUnRWb3owQWpMN1lTYmlQNk5CMzVMUmVF0gHAAUFVX3lxTFBKSDFTalpUTlZOTUt3TnE0RzJHVXVrUEs0Rko5VS0tUHFxUkJXRlltWjN5MmpIbXBrSy1xZVNWZFlIaW5KVEpFRnRFVGNHRzdXSWRzUDVrV0JwR2NZLU9VQXNBWEJFNEJpYS02cW1LbEFIUzNtYTRSMVVuVGJwMWI5LVc4VTRaZVM0ZExqTlJVR3BvNE9DWkh6RlRNUWxJVTVzdHJpOU9xS3dDSVlxUkM0NmE3NndSQ18wWmZuVlA4Vg?oc=5",
+  "source": "Radar Bogor",
+  "source_url": "https://radarbogor.jawapos.com",
+  "published_at": "2026-12-13T11:44:10.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-13T12:00:46.662Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

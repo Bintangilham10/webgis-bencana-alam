@@ -1,0 +1,38 @@
+{
+  "guid": "CBMi9gFBVV95cUxOQURaeHVqS3ZRNXFxdER4aWVCQmpsU2F0ekYtRFNJX3NhcENMLVZvOXB2c2kxTG54SFhJQ1JsRGZ2bmxadFRwX2U2NEhyNllfLXFfZDgzVUhDS2pReTFfR2lPMjMwbk1EN092bTg3bjItZnZEc1lDdjNhMC14dEJvYUtRNHhyTnZUM0pxSUhURUwtS1Z3UHg4MHM5LUliS2JGU3g0LXNkZFlZRXhXMzV2YVJoaFBKX2ZMZ2ptVFkza1lzSEhzY21xS0pfYkR1QngxZ1NQQVVoSjZoWnV4UWs5WW5GVHU1cTJaUmwyTFpOQU1ZMm1GTmfSAfsBQVVfeXFMT0hLRmxfV1FmYmZKOGxac2dld0l1eXV5dTRIUGhjaVRnNXVfNmFmcEo1b2o0dzJYUDhMVThVcFJXVllfTG9jMV9uWmlZREFXWElmcGI2dUs1c1VpNmo3bWx2UGlRQVZ6TjZyV3JJSEp6a0NkR3ZmWVZVdGtVYzdwZk11LUFOQ3JFWXNLVzMzdlVYZE5JY2hWSlo4Zm9jX3lTb2NfNnhmbU90UXRodFlqTF9XRnV5SkI1MTBtZnhWWTRWdllVWUdjcEgtY25zLW9pNW1FQUdWQWRseWx2eC1lNGFYb2JhX3pvY05ZVERjaVdfOEVwVDdRZG14NEE",
+  "title": "Jawa Barat Catat 1.293 Tanah Longsor dalam Lima Tahun, Bogor Tertinggi dengan 355 Kejadian dan 183 Orang Meninggal - Ayo Bandung - Ayo Bandung",
+  "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOQURaeHVqS3ZRNXFxdER4aWVCQmpsU2F0ekYtRFNJX3NhcENMLVZvOXB2c2kxTG54SFhJQ1JsRGZ2bmxadFRwX2U2NEhyNllfLXFfZDgzVUhDS2pReTFfR2lPMjMwbk1EN092bTg3bjItZnZEc1lDdjNhMC14dEJvYUtRNHhyTnZUM0pxSUhURUwtS1Z3UHg4MHM5LUliS2JGU3g0LXNkZFlZRXhXMzV2YVJoaFBKX2ZMZ2ptVFkza1lzSEhzY21xS0pfYkR1QngxZ1NQQVVoSjZoWnV4UWs5WW5GVHU1cTJaUmwyTFpOQU1ZMm1GTmfSAfsBQVVfeXFMT0hLRmxfV1FmYmZKOGxac2dld0l1eXV5dTRIUGhjaVRnNXVfNmFmcEo1b2o0dzJYUDhMVThVcFJXVllfTG9jMV9uWmlZREFXWElmcGI2dUs1c1VpNmo3bWx2UGlRQVZ6TjZyV3JJSEp6a0NkR3ZmWVZVdGtVYzdwZk11LUFOQ3JFWXNLVzMzdlVYZE5JY2hWSlo4Zm9jX3lTb2NfNnhmbU90UXRodFlqTF9XRnV5SkI1MTBtZnhWWTRWdllVWUdjcEgtY25zLW9pNW1FQUdWQWRseWx2eC1lNGFYb2JhX3pvY05ZVERjaVdfOEVwVDdRZG14NEE?oc=5",
+  "source": "Ayo Bandung",
+  "source_url": "https://www.ayobandung.com",
+  "published_at": "2026-12-13T09:39:15.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-13T12:00:46.662Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Barat"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiuAFBVV95cUxNZ0I2QmljRVk1emgxc2dGS1d5UmZPNUhkZWVYNUl4ZHNqNzdSRnBkZzBneHJQVTRGeDJqUFpoUzZKcllDMGctMlJ4T1IwQlk3bnI3OFZtRzZrUHMtOVU2OHh1LWU1OUszcVpFWkluWU5sdXVqRFBqVXRNQl9wWDR6LXdfWC1YRk5lTzBaa01QcDdDV3lRaXVQQ21STVJyV1laa2RtaXkyX2Rxa1NfR3N0Zzg1eFc5eVhC",
+  "title": "Kajian Hidrologis Ungkap Alih Fungsi Lahan, Diduga Jadi Pemicu Banjir Berulang di Pasteur Bandung - ElJabar.com",
+  "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZ0I2QmljRVk1emgxc2dGS1d5UmZPNUhkZWVYNUl4ZHNqNzdSRnBkZzBneHJQVTRGeDJqUFpoUzZKcllDMGctMlJ4T1IwQlk3bnI3OFZtRzZrUHMtOVU2OHh1LWU1OUszcVpFWkluWU5sdXVqRFBqVXRNQl9wWDR6LXdfWC1YRk5lTzBaa01QcDdDV3lRaXVQQ21STVJyV1laa2RtaXkyX2Rxa1NfR3N0Zzg1eFc5eVhC?oc=5",
+  "source": "ElJabar.com",
+  "source_url": "https://eljabar.com",
+  "published_at": "2026-12-13T11:10:48.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-13T12:00:46.662Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

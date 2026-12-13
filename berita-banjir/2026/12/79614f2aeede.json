@@ -1,0 +1,26 @@
+{
+  "guid": "CBMickFVX3lxTE1lQTltQlBhVEJiOG1rS1lHUmExRkJtZjVwZjgyRks0SGNzMHdoTXFIWUIzRHNRbmtYczM1VDV2V2JrN1hPTUE2UXRUdFBlRWs1cUN6cUhSSnhBTFo2ZnZXWWdJcGk2Q1UzcnpnSXdoSTl1dw",
+  "title": "Banjir Rendam Bogor dan Jakarta, BPBD Siagakan Evakuasi - BeritaJejaring.co.id",
+  "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1lQTltQlBhVEJiOG1rS1lHUmExRkJtZjVwZjgyRks0SGNzMHdoTXFIWUIzRHNRbmtYczM1VDV2V2JrN1hPTUE2UXRUdFBlRWs1cUN6cUhSSnhBTFo2ZnZXWWdJcGk2Q1UzcnpnSXdoSTl1dw?oc=5",
+  "source": "BeritaJejaring.co.id",
+  "source_url": "https://beritajejaring.co.id",
+  "published_at": "2026-12-13T11:55:16.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-13T12:00:46.662Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

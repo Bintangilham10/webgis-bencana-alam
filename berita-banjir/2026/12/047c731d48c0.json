@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiU0FVX3lxTE1GNERRUmxmbHB0dEUwVnhqNWZyODl6R0p4czdmbEd2eTh1a1J6RDhNRDhoSHlkMzQxR1FTeFVKWnczWHpXTXktUGZYS1hkTW1WSldn",
+  "title": "Banjir Luapan Sungai Cibunar Rendam Empat Desa di Bogor - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1GNERRUmxmbHB0dEUwVnhqNWZyODl6R0p4czdmbEd2eTh1a1J6RDhNRDhoSHlkMzQxR1FTeFVKWnczWHpXTXktUGZYS1hkTW1WSldn?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-13T10:02:36.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-13T12:00:46.662Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMirwFBVV95cUxNQ2NxT0U4dmdqX2JiMGxRZk1vLVNUY0QzQW9tMVhNTG53emNhdTVWT21fektfX082Z3JOSURucFpXVzd1UFh6OF9pYnhNRlBRSnYtLU5rY0QyZlZxX2VCRFNJVWJNalNQQmtaOGdfRmFKSVpia1lqVTRBUkVzV3M4R0hNNXZjOVgtMVNzWHZsa2hDM2dnbGVtYkU4TTJOTDlQeTlyVDI1LUU1SzF3MlZZ",
+  "title": "Kementerian PU Perkuat Antisipasi Banjir, BBWS Bersihkan Eceng Gondok di Semarang - rmol jateng",
+  "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNQ2NxT0U4dmdqX2JiMGxRZk1vLVNUY0QzQW9tMVhNTG53emNhdTVWT21fektfX082Z3JOSURucFpXVzd1UFh6OF9pYnhNRlBRSnYtLU5rY0QyZlZxX2VCRFNJVWJNalNQQmtaOGdfRmFKSVpia1lqVTRBUkVzV3M4R0hNNXZjOVgtMVNzWHZsa2hDM2dnbGVtYkU4TTJOTDlQeTlyVDI1LUU1SzF3MlZZ?oc=5",
+  "source": "rmol jateng",
+  "source_url": "https://www.rmoljawatengah.id",
+  "published_at": "2026-12-13T10:24:17.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-13T12:00:46.662Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivAFBVV95cUxOUmIzaWZtZ2RRbzRjbFVqYzJjenFwbUI1RDFvUnZGZ0p0c2tveXJiSG1BLW05UjdDaTJ3UlRvTDM0YXRCSGRUY2NzbUx1YjUzR3ZCN2Q2aWxKRVBhZHZzMW9fYk1faXgweWZzMy1XeVNNYW56eDdYdDl4VThlY3hzbzV2cS1KNEZfdGpiRHdLWWtuY0tSQnBCRFJIM2pYVm51ME0xNDR0UDhMX3RJLVpPZVpSVm9ZUjU1bFdaZ9IBwgFBVV95cUxQMVd1dUZUUXVBM0tOUllXal9lTzY3bGYzeXlrSi0tcXFzWGNneGNWNTI0dGR2QW1FTUd3RVZKN0h5a1Q4YVkyZktZSWhYU3hEc2NLYy1IT0NkR0JoVGFXNU5vR05XaWMyaURSdzZVWEpiOUh3TEx4UkpXREt4d2taTXM1NFRKNm14c1ZwbE4wOEEycjFkUG5xazFyb1hxUEs2UEt5djdod0ZMYXdhc3huS0c1MFhnM2gwV3JsOWxNdVpNUQ",
+  "title": "Hujan Deras, Perumahan Sentraland Parung Panjang Bogor Terendam - Radar Bogor",
+  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOUmIzaWZtZ2RRbzRjbFVqYzJjenFwbUI1RDFvUnZGZ0p0c2tveXJiSG1BLW05UjdDaTJ3UlRvTDM0YXRCSGRUY2NzbUx1YjUzR3ZCN2Q2aWxKRVBhZHZzMW9fYk1faXgweWZzMy1XeVNNYW56eDdYdDl4VThlY3hzbzV2cS1KNEZfdGpiRHdLWWtuY0tSQnBCRFJIM2pYVm51ME0xNDR0UDhMX3RJLVpPZVpSVm9ZUjU1bFdaZ9IBwgFBVV95cUxQMVd1dUZUUXVBM0tOUllXal9lTzY3bGYzeXlrSi0tcXFzWGNneGNWNTI0dGR2QW1FTUd3RVZKN0h5a1Q4YVkyZktZSWhYU3hEc2NLYy1IT0NkR0JoVGFXNU5vR05XaWMyaURSdzZVWEpiOUh3TEx4UkpXREt4d2taTXM1NFRKNm14c1ZwbE4wOEEycjFkUG5xazFyb1hxUEs2UEt5djdod0ZMYXdhc3huS0c1MFhnM2gwV3JsOWxNdVpNUQ?oc=5",
+  "source": "Radar Bogor",
+  "source_url": "https://radarbogor.jawapos.com",
+  "published_at": "2026-12-13T09:16:43.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-13T12:00:46.662Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

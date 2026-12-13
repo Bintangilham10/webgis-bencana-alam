@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiyAFBVV95cUxQVWVDZlljdVFBV0NXSDdveUhjZFdNVGFIblVVM0NpU2dQZVRMRm1ROUVkaGtNWUhwZ2hYTWtmZjFiQkhHdEV0WXFTWHlOcDl4MEJCRXVxYWgtU2J1cDJ4czBmM0ZvRmhLZEJTSXVvTWIzS0xTeUp0Vnp2bnVHOTVubXJiVmtMUVAzamg4bnFtN0xIUkVic3ZDN1dDalhGaV9ZUEkxMjN5MnpqRXN1SnFBVGd0WGFTWGIzLWRwUnV5VU5XVjNlaFN4Ug",
+  "title": "Kali Cibunar Meluap, Permukiman Warga di Parung Panjang Bogor Terendam Banjir - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQVWVDZlljdVFBV0NXSDdveUhjZFdNVGFIblVVM0NpU2dQZVRMRm1ROUVkaGtNWUhwZ2hYTWtmZjFiQkhHdEV0WXFTWHlOcDl4MEJCRXVxYWgtU2J1cDJ4czBmM0ZvRmhLZEJTSXVvTWIzS0xTeUp0Vnp2bnVHOTVubXJiVmtMUVAzamg4bnFtN0xIUkVic3ZDN1dDalhGaV9ZUEkxMjN5MnpqRXN1SnFBVGd0WGFTWGIzLWRwUnV5VU5XVjNlaFN4Ug?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://bandung.kompas.com",
+  "published_at": "2026-12-13T10:51:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-13T12:00:46.662Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

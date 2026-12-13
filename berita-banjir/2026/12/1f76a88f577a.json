@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiU0FVX3lxTE02anhLRGpxTkhqZFR1ekI3TUROVmZoTG12QnZUYnRoaXdXZGdCLTNLc3J1MWpUS1g5S1dYSVN5RnVtMzJBUEFqSVFSaXNzaXB1RHNV",
+  "title": "Banjir Rendam Sejumlah Wilayah Jakarta Selatan hingga 80 Cm - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE02anhLRGpxTkhqZFR1ekI3TUROVmZoTG12QnZUYnRoaXdXZGdCLTNLc3J1MWpUS1g5S1dYSVN5RnVtMzJBUEFqSVFSaXNzaXB1RHNV?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-13T09:47:59.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-13T12:00:46.662Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "31.74",
+      "nama": "Kota Administrasi Jakarta Selatan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

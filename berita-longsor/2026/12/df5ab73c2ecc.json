@@ -1,0 +1,21 @@
+{
+  "guid": "CBMidkFVX3lxTFBFY1Jod1NUeHRDdUdFQzFZaDZJalFtSjZ0cE1zVDlaZFZPdkNFdWtNOTk2SWZkdXg1YUE0dDNtTndGdjVFQ2p5MUNIdlRMVVVmeThSRmRfQjgtWkloM29GNzRtczNPZHc0WEdEenMxLTZPNGlDUlE",
+  "title": "472 Warga Terdampak Banjir Longsor Pariaman - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBFY1Jod1NUeHRDdUdFQzFZaDZJalFtSjZ0cE1zVDlaZFZPdkNFdWtNOTk2SWZkdXg1YUE0dDNtTndGdjVFQ2p5MUNIdlRMVVVmeThSRmRfQjgtWkloM29GNzRtczNPZHc0WEdEenMxLTZPNGlDUlE?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-13T09:07:35.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-13T12:00:46.662Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.77",
+      "nama": "Kota Pariaman",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
