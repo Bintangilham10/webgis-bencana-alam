@@ -42,6 +42,8 @@ async function searchWilayah(q) {
   );
   return rows.map((r) => ({
     source: 'wilayah',
+    // Kode wilayah dipakai web untuk membuka Analisis Wilayah kab/kota itu.
+    kode: r.kode,
     name: r.nama,
     label: `${r.nama} (${r.tingkat === 'provinsi' ? 'provinsi' : `kode ${r.kode}`})`,
     type: r.tingkat,
