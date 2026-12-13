@@ -128,8 +128,8 @@ Fitur Analisis Wilayah dan Cerita Peta diuji terpisah dari laporan di atas. Meto
 
 | Lapis | Isi | Hasil | Bukti |
 |---|---|---|---|
-| Unit | Selang Wilson, uraian alasan pemicu, bentuk ringkasan dan data peta | 8 dari 8 lulus | `server/test/analisis-wilayah.test.js` |
-| Integrasi | Kelas dipotong di batas pada wilayah dan raster buatan yang jawabannya diketahui (47,5% / 20% / 32,5%), catatan di garis batas, gabungan unik, indikasi dan jejaknya, kode salah 400 dan tak dikenal 404 | 10 dari 10 lulus; seluruh test server 309 dari 309 | blok `analisis wilayah` di `server/test/api.test.js`, basis data `sigap_test` |
+| Unit | Selang Wilson, uraian alasan pemicu, bentuk ringkasan dan data peta, cache berbatas ukuran | 11 dari 11 lulus | `server/test/analisis-wilayah.test.js` |
+| Integrasi | Kelas dipotong di batas pada wilayah dan raster buatan yang jawabannya diketahui (47,5% / 20% / 32,5%), catatan di garis batas, gabungan unik, indikasi dan jejaknya, kode salah 400 dan tak dikenal 404, batas waktu kueri dan urutan antrean | 11 dari 11 lulus; seluruh test server 313 dari 313 | blok `analisis wilayah` di `server/test/api.test.js`, basis data `sigap_test` |
 | Browser, Chrome desktop | Alur inti, pintu masuk, cerita, infografis (PDF satu halaman A4), keadaan gagal | 11 dari 11 lulus | `e2e/tests/analisis-wilayah.spec.js` |
 | Browser, layar HP 390 × 844 | Lembar bawah, tanpa gulir mendatar, kendali cerita tetap terlihat | 1 dari 1 lulus dengan Chrome sistem yang meniru HP | test bertanda `@hp` |
 

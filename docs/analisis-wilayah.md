@@ -50,12 +50,17 @@ Perubahan lain:
 ## Metode hitung
 
 ```text
-1. Sel raster kelas (0,005°, ±550 m) yang menyentuh wilayah diambil dengan indeks spasial.
+1. Sel raster kelas (0,005°, ±550 m) yang disentuh wilayah diambil dengan indeks
+   spasial dan ST_Clip (touched = true), termasuk sel yang hanya terpotong tepinya.
 2. Sel dijadikan poligon per kelas (ST_DumpAsPolygons, ST_Union).
 3. Tiap poligon kelas dipotong di batas wilayah (ST_Intersection).
-4. Luas = ST_Area(poligon::geography). Sisanya (ST_Difference) = tanpa kelas.
-5. Persen = luas kelas ÷ luas seluruh wilayah × 100.
+4. Luas kelas = ST_Area(poligon::geography).
+5. Tanpa kelas = luas wilayah − jumlah tiga kelas. Poligon sisanya (ST_Difference)
+   hanya dipakai untuk menggambar arsiran di peta.
+6. Persen = luas ÷ luas seluruh wilayah × 100.
 ```
+
+Tanpa kelas dihitung sebagai sisa, bukan dari luas poligon sisanya, karena dua alasan. Pertama, itu memang artinya: bagian wilayah yang tidak masuk kelas mana pun. Kedua, batas yang terpotong di tepi sel mendapat titik sudut baru, dan PostGIS menghitung sisi di antara dua titik sebagai busur geodesik, jadi jumlah luas potongan bisa bergeser sedikit dari luas wilayah utuh. Di Merauke, yang garis batas lurusnya panjang, geserannya 1,5 km² dari 44.995 km² (0,003%); di wilayah lain di bawah 0,001 km².
 
 Kode: `server/src/risk/analisis-wilayah.js`. Rute: `server/src/routes/analisis-wilayah.js`.
 
@@ -181,14 +186,36 @@ Contoh potongan jawaban ringkasan (`/api/analisis-wilayah/13.71?bahaya=longsor`,
 
 ## Kinerja terukur
 
-Laptop pengembangan, basis data lokal, 13 Desember 2026, diukur dengan `curl` setelah server dinyalakan ulang. "Pertama" = belum ada di cache server; sesudah itu hasilnya disimpan satu jam (paling banyak 48 wilayah per jenis bahaya), dan data peta memakai hitungan yang sama dengan ringkasan.
+Laptop pengembangan, basis data lokal, 13 Desember 2026, sesudah perbaikan memori di bawah. "Pertama" = belum ada di cache server; sesudah itu hasilnya disimpan satu jam (paling banyak 48 wilayah dan 32 MB teks geometri), dan data peta memakai hitungan yang sama dengan ringkasan.
 
-| Wilayah | Ringkasan, pertama | Ringkasan, berikutnya | Gabungan dua bahaya, pertama | Data peta mentah | Data peta gzip |
+| Wilayah | Ringkasan, pertama | Ringkasan, berikutnya | Data peta mentah | Data peta gzip | Puncak memori satu koneksi basis data |
 |---|---:|---:|---:|---:|---:|
-| Kota Padang, longsor (21 bagian) | 0,19 s | 3 ms | 0,05 s | 75 KB | 14 KB |
-| Kab. Bandung Barat, longsor | 0,08 s | 3 ms | 0,02 s | 126 KB | 19 KB |
-| Kab. Raja Ampat, longsor (2.843 bagian) | 0,96 s | 3 ms | 0,60 s | 1,35 MB | 277 KB |
-| Kab. Merauke, banjir (terluas) | 3,83 s | 3 ms | 0,98 s | 3,57 MB | 457 KB |
+| Kota Padang, longsor (21 bagian) | 0,34 s | 3 ms | 73 KB | 14 KB | 77 MB |
+| Kab. Bandung Barat, longsor | 0,09 s | 3 ms | 123 KB | 19 KB | 78 MB |
+| Kab. Raja Ampat, longsor (2.843 bagian) | 0,55 s | 3 ms | 1,32 MB | 277 KB | 102 MB |
+| Kab. Merauke, banjir (terluas) | 3,76 s | 3 ms | 3,48 MB | 457 KB | 143 MB |
+
+Angka Padang memuat rujukan nasional yang dihitung sekali sehari. Puncak memori diukur dari `VmHWM` proses basis data yang menjalankan semua langkah berurutan; ±77 MB di antaranya adalah dasar proses itu sendiri.
+
+### Kejadian di produksi dan perbaikannya (13 Desember 2026)
+
+Build pertama fitur ini hidup di produksi pukul 21.33 WIB. Pemeriksaan sesudahnya lewat HTTPS:
+
+| Wilayah | Ringkasan, permintaan pertama di produksi |
+|---|---|
+| Kota Padang, longsor | 3,5 s (termasuk rujukan nasional) |
+| Kab. Bandung Barat, longsor | 0,55 s |
+| Kab. Merauke, banjir | 13,3 s |
+| Kab. Raja Ampat, longsor | **gagal: HTTP 500 setelah 32,8 s**; dua permintaan sesudahnya juga gagal cepat, lalu layanan pulih sendiri |
+
+VM produksi hanya punya RAM 1 GB. Penyebab yang paling mungkin adalah memori, dan itu belum dipastikan dari log server: versi pertama memakai `ST_Buffer` atas seluruh wilayah (untuk Raja Ampat, 2.843 pulau, langkah itu saja memuncak di 168 MB dan seluruh kuerinya 216 MB di laptop) dan menjalankan delapan kueri sekaligus di delapan koneksi. Perbaikannya:
+
+- penyangga dibuang; `ST_Clip` dengan `touched = true` mengambil sel yang sama, dengan luas yang identik sampai empat desimal dan puncak memori Raja Ampat 102 MB;
+- semua kueri satu wilayah berjalan berurutan di satu koneksi, dan hanya satu hitungan berat yang berjalan pada satu waktu di seluruh server;
+- tiap kueri dibatasi 40 detik; bila terlewati, jawabannya HTTP 503 dengan pesan untuk pengguna dan hasilnya tidak disimpan;
+- geometri disimpan dan dikirim sebagai teks GeoJSON dari PostGIS tanpa diurai di server, dan cache dibatasi total 32 MB.
+
+Angka produksi sesudah perbaikan belum diukur saat bagian ini ditulis.
 
 Di browser (Chrome, build produksi) Merauke tampil lengkap tanpa galat; dari membuka tautan langsung sampai poligon tergambar ±5,6 detik, termasuk memuat aplikasinya. Lapisan analisis terdiri dari tujuh bentuk vektor (peredup, empat kelas, dua garis batas) ditambah titik catatan dan titik pantau.
 
@@ -196,7 +223,7 @@ Di browser (Chrome, build produksi) Merauke tampil lengkap tanpa galat; dari mem
 
 | Jenis | Hasil | Catatan |
 |---|---|---|
-| Server (`node --test`), basis data uji `sigap_test` | 309 dari 309 lulus | 18 baru: 8 fungsi murni, 10 integrasi |
+| Server (`node --test`), basis data uji `sigap_test` | 313 dari 313 lulus | 22 baru: 11 fungsi murni, 11 integrasi (termasuk batas waktu dengan kueri yang sengaja lambat dan urutan antrean) |
 | Browser, Chrome desktop (`tests/analisis-wilayah.spec.js`) | 11 dari 11 lulus | termasuk PDF satu halaman A4 dan satu test dengan gerakan biasa |
 | Browser, layar HP 390 × 844 | 1 dari 1 lulus | Chrome sistem meniru HP; profil HP bawaan Playwright butuh Chromium yang belum terpasang |
 | Seluruh test browser di Chrome (44 test) | 41 lulus, 3 gagal | ketiganya batas waktu sumber luar, bukan logika: GDACS tidak terhubung dan ZKGT lambat (P1 lapisan), OpenTopoMap 5,3 s (P1 peta dasar), profil Makassar 5,007 s dari batas 5 s (L4) |
