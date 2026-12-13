@@ -74,8 +74,11 @@ const labelOpacity = (opacity) => ['interpolate', ['linear'], ['zoom'], 6.4, 0, 
 
 // Semua garis, bidang, dan titik dari peta Leaflet ada di satu sumber GeoJSON;
 // gayanya dibawa tiap fitur (c/o/w = warna, opasitas, tebal garis; fc/fo = isi;
-// d = jenis garis; g = jenis geometri; z = urutan pane Leaflet).
+// d = jenis garis; g = jenis geometri; z = urutan pane Leaflet; s = 1 untuk bidang
+// yang dicat di permukaan medan).
 const kind = (g) => ['==', ['get', 'g'], g];
+const onSurface = ['==', ['get', 's'], 1];
+const fillFilter = (...when) => ['all', kind('a'), ['>', ['get', 'fo'], 0], ...when];
 const linePaint = { 'line-color': ['get', 'c'], 'line-opacity': ['get', 'o'], 'line-width': ['get', 'w'] };
 const lineLayer = (id, dash, extra = {}) => ({
   id,
@@ -92,9 +95,22 @@ const THEMATIC_FILL = {
   id: 'cermin-bidang-dasar',
   type: 'fill',
   source: 'cermin',
-  filter: ['all', kind('a'), ['>', ['get', 'fo'], 0], ['<=', ['get', 'z'], SHADED_MAX_Z]],
+  filter: fillFilter(['<=', ['get', 'z'], SHADED_MAX_Z], ['!', onSurface]),
   layout: { 'fill-sort-key': ['get', 'z'] },
   paint: { 'fill-color': ['get', 'fc'], 'fill-opacity': THEMATIC_FILL_OPACITY, 'fill-antialias': false },
+};
+
+// Bidang yang menjadi pokok tampilan (kelas bahaya analisis wilayah, ditandai
+// options.shaded3d pada lapisan Leaflet-nya) juga di bawah bayangan relief, supaya
+// bentuk medan terbaca di dalam warnanya. Bedanya dengan isian tematik: tidak
+// dipudarkan menurut zoom, karena warnanya yang sedang dibaca.
+const SURFACE_FILL = {
+  id: 'cermin-bidang-permukaan',
+  type: 'fill',
+  source: 'cermin',
+  filter: fillFilter(onSurface),
+  layout: { 'fill-sort-key': ['get', 'z'] },
+  paint: { 'fill-color': ['get', 'fc'], 'fill-opacity': ['get', 'fo'], 'fill-antialias': false },
 };
 
 const MIRROR_LAYERS = [
@@ -102,7 +118,7 @@ const MIRROR_LAYERS = [
     id: 'cermin-bidang',
     type: 'fill',
     source: 'cermin',
-    filter: ['all', kind('a'), ['>', ['get', 'fo'], 0], ['>', ['get', 'z'], SHADED_MAX_Z]],
+    filter: fillFilter(['>', ['get', 'z'], SHADED_MAX_Z], ['!', onSurface]),
     layout: { 'fill-sort-key': ['get', 'z'] },
     paint: { 'fill-color': ['get', 'fc'], 'fill-opacity': ['get', 'fo'], 'fill-antialias': false },
   },
@@ -138,7 +154,7 @@ const MIRROR_LAYERS = [
     },
   },
 ];
-const HIT_LAYERS = [THEMATIC_FILL, ...MIRROR_LAYERS].map((layer) => layer.id);
+const HIT_LAYERS = [THEMATIC_FILL, SURFACE_FILL, ...MIRROR_LAYERS].map((layer) => layer.id);
 
 function triangleImage(fill, stroke) {
   const ratio = 2;
@@ -217,6 +233,7 @@ export function createScene({ container, view, tone: toneName, exaggeration, eve
           paint: { 'color-relief-color': reliefColorExpression(toneKey), 'color-relief-opacity': RELIEF_OPACITY },
         },
         THEMATIC_FILL,
+        SURFACE_FILL,
         { id: 'bayangan', type: 'hillshade', source: 'dem-bayangan', paint: hillshadeOf(tone) },
         ...MIRROR_LAYERS,
       ],
@@ -505,7 +522,11 @@ export function createScene({ container, view, tone: toneName, exaggeration, eve
     tilt: (pitch, duration = 1100) => map.easeTo({ pitch, duration, essential: false }),
     zoomBy: (delta) => map.easeTo({ zoom: map.getZoom() + delta, duration: 250 }),
     faceNorth: () => map.easeTo({ bearing: 0, duration: 500 }),
-    setPadding: (padding) => map.setPadding(padding),
+    // Tanpa perubahan tidak ada yang dilakukan, jadi aman dipanggil tiap perpindahan.
+    setPadding(padding) {
+      const current = map.getPadding();
+      if (['left', 'top', 'right', 'bottom'].some((side) => current[side] !== padding[side])) map.setPadding(padding);
+    },
     setRelief(value) {
       relief = value;
       map.setTerrain({ source: 'dem', exaggeration: value });
