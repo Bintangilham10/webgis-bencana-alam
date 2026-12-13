@@ -20,9 +20,12 @@ const DEM_SOURCE = {
   maxzoom: 13,
 };
 
-// Raster di pane sampai overlayPane (peta dasar, peta rawan, hujan) digambar di
-// bawah bayangan relief supaya ikut berbayang; label peta dasar di atasnya.
+// Urutan raster mengikuti pane Leaflet, dalam tiga kelompok: peta dasar (tilePane),
+// lalu warna elevasi, lalu raster tematik (peta rawan, hujan) yang ikut berbayang,
+// lalu bayangan relief, dan label peta dasar di atasnya.
+const BASE_MAX_Z = 200;
 const SHADED_MAX_Z = 400;
+const groupOf = (z) => (z <= BASE_MAX_Z ? 0 : z <= SHADED_MAX_Z ? 1 : 2);
 const MAX_PITCH = 75;
 const ORBIT_DEG_PER_MS = 0.006;
 const HIT_TOLERANCE_PX = 4;
@@ -31,8 +34,8 @@ const TRIANGLE_PREFIX = 'segitiga|';
 // Langit dan kabut jarak mengikuti nada peta dasar; warnanya polos dan dekat
 // dengan latar peta 2D supaya tepi jauh medan menyatu dengan latar.
 const TONES = {
-  dark: { background: '#141518', sky: '#101114', horizon: '#1d2025', fog: '#17191d', shadow: '#000000', highlight: '#e8ecf2' },
-  light: { background: '#e4e6e9', sky: '#d3dae3', horizon: '#eceef1', fog: '#e4e6e9', shadow: '#2b3440', highlight: '#ffffff' },
+  dark: { background: '#141518', sky: '#101114', horizon: '#1d2025', fog: '#17191d', shadow: '#000000', highlight: 'rgba(214, 224, 238, 0.6)' },
+  light: { background: '#e4e6e9', sky: '#d3dae3', horizon: '#eceef1', fog: '#e4e6e9', shadow: 'rgba(43, 52, 64, 0.85)', highlight: '#ffffff' },
 };
 
 const skyOf = (tone) => ({
@@ -45,14 +48,35 @@ const skyOf = (tone) => ({
   'atmosphere-blend': 0,
 });
 
+// Bayangan relief lebih kuat dari jauh (bentuk pulau dan palung), lebih halus dari dekat.
 const hillshadeOf = (tone) => ({
-  'hillshade-exaggeration': 0.42,
+  'hillshade-exaggeration': ['interpolate', ['linear'], ['zoom'], 4, 0.6, 8, 0.55, 12, 0.45],
   'hillshade-shadow-color': tone.shadow,
   'hillshade-highlight-color': tone.highlight,
   'hillshade-accent-color': tone.shadow,
   'hillshade-illumination-direction': 315,
   'hillshade-illumination-anchor': 'map',
 });
+
+// Warna elevasi untuk peta dasar kanvas (lihat tint di map3d/mirror.js): laut makin
+// gelap atau makin biru menurut kedalaman, darat makin terang atau makin gelap menurut
+// ketinggian. Satu rona netral, supaya tidak tertukar dengan warna kelas bahaya
+// (hijau, kuning, merah) yang digambar di atasnya.
+const RELIEF_RAMP = {
+  dark: [-9000, '#03060a', -6000, '#060b13', -4000, '#0a1220', -2000, '#0e1a2c', -200, '#132337', -5, '#182b41', 5, '#23272d', 100, '#2b3037', 500, '#3a4048', 1200, '#525861', 2200, '#70767f', 3300, '#959aa2', 4800, '#c9ccd1'],
+  light: [-9000, '#5f7f9f', -6000, '#7592b0', -4000, '#8ba6c0', -2000, '#a3bbd0', -200, '#bccfde', -5, '#cbdae6', 5, '#f3f2ee', 100, '#ecebe5', 500, '#dfddd4', 1200, '#cdc9bd', 2200, '#b5b0a2', 3300, '#9a9485', 4800, '#7c766a'],
+};
+const reliefColorOf = (name) => ['interpolate', ['linear'], ['elevation'], ...(RELIEF_RAMP[name] ?? RELIEF_RAMP.dark)];
+// Dari dekat warna elevasi menipis supaya jalan dan permukiman di peta dasar terbaca.
+const RELIEF_OPACITY = ['interpolate', ['linear'], ['zoom'], 7, 0.9, 11, 0.6, 13, 0.4];
+
+// Isian bidang tematik (indikasi per kab/kota, peringatan, batas) menutupi relief
+// saat didekati, jadi dipudarkan menurut zoom; garis tepinya tetap. Bidang hasil
+// analisis (pane di atas 400, mis. radius cek risiko) tidak dipudarkan.
+const THEMATIC_FILL_OPACITY = ['interpolate', ['linear'], ['zoom'], 5, ['get', 'fo'], 8, ['*', ['get', 'fo'], 0.7], 10, ['*', ['get', 'fo'], 0.45], 12, ['*', ['get', 'fo'], 0.22]];
+// Label peta dasar ikut tertarik mengikuti lereng. Dari jauh, saat relief diperbesar
+// banyak, tulisannya tidak terbaca lagi, jadi disembunyikan sampai zoom wilayah.
+const labelOpacity = (opacity) => ['interpolate', ['linear'], ['zoom'], 6.4, 0, 7.4, opacity];
 
 // Semua garis, bidang, dan titik dari peta Leaflet ada di satu sumber GeoJSON;
 // gayanya dibawa tiap fitur (c/o/w = warna, opasitas, tebal garis; fc/fo = isi;
@@ -68,12 +92,23 @@ const lineLayer = (id, dash, extra = {}) => ({
   paint: { ...linePaint, ...(extra.dasharray ? { 'line-dasharray': extra.dasharray } : {}) },
 });
 
+// Isian tematik digambar di bawah bayangan relief, jadi warnanya ikut berbayang
+// seperti dicat di permukaan medan.
+const THEMATIC_FILL = {
+  id: 'cermin-bidang-dasar',
+  type: 'fill',
+  source: 'cermin',
+  filter: ['all', kind('a'), ['>', ['get', 'fo'], 0], ['<=', ['get', 'z'], SHADED_MAX_Z]],
+  layout: { 'fill-sort-key': ['get', 'z'] },
+  paint: { 'fill-color': ['get', 'fc'], 'fill-opacity': THEMATIC_FILL_OPACITY, 'fill-antialias': false },
+};
+
 const MIRROR_LAYERS = [
   {
     id: 'cermin-bidang',
     type: 'fill',
     source: 'cermin',
-    filter: ['all', kind('a'), ['>', ['get', 'fo'], 0]],
+    filter: ['all', kind('a'), ['>', ['get', 'fo'], 0], ['>', ['get', 'z'], SHADED_MAX_Z]],
     layout: { 'fill-sort-key': ['get', 'z'] },
     paint: { 'fill-color': ['get', 'fc'], 'fill-opacity': ['get', 'fo'], 'fill-antialias': false },
   },
@@ -109,7 +144,7 @@ const MIRROR_LAYERS = [
     },
   },
 ];
-const HIT_LAYERS = MIRROR_LAYERS.map((layer) => layer.id);
+const HIT_LAYERS = [THEMATIC_FILL, ...MIRROR_LAYERS].map((layer) => layer.id);
 
 function triangleImage(fill, stroke) {
   const ratio = 2;
@@ -164,6 +199,7 @@ const LABEL_SHIFT = {
 
 export function createScene({ container, view, tone: toneName, exaggeration, events = {} }) {
   let tone = TONES[toneName] ?? TONES.dark;
+  let toneKey = toneName in TONES ? toneName : 'dark';
   let relief = exaggeration;
 
   const map = new GlMap({
@@ -179,6 +215,14 @@ export function createScene({ container, view, tone: toneName, exaggeration, eve
       },
       layers: [
         { id: 'latar', type: 'background', paint: { 'background-color': tone.background } },
+        {
+          id: 'warna-elevasi',
+          type: 'color-relief',
+          source: 'dem-bayangan',
+          layout: { visibility: 'none' },
+          paint: { 'color-relief-color': reliefColorOf(toneKey), 'color-relief-opacity': RELIEF_OPACITY },
+        },
+        THEMATIC_FILL,
         { id: 'bayangan', type: 'hillshade', source: 'dem-bayangan', paint: hillshadeOf(tone) },
         ...MIRROR_LAYERS,
       ],
@@ -231,6 +275,10 @@ export function createScene({ container, view, tone: toneName, exaggeration, eve
 
   // ---------- Raster ----------
   const rasters = new Map();
+  // Jangkar tiap kelompok raster: lapisan yang tepat di atas kelompok itu.
+  const RASTER_ANCHORS = ['warna-elevasi', THEMATIC_FILL.id, MIRROR_LAYERS[0].id];
+  const rasterOpacity = (record) => (groupOf(record.z) === 2 ? labelOpacity(record.opacity) : record.opacity);
+  let tintShown = false;
   const rasterKey = (r) => `${r.tiles.join(' ')}|${r.tileSize}|${r.minzoom}|${r.maxzoom}|${r.resampling}|${r.z}`;
   const dropRaster = (id) => {
     if (map.getLayer(id)) map.removeLayer(id);
@@ -247,15 +295,15 @@ export function createScene({ container, view, tone: toneName, exaggeration, eve
       const old = rasters.get(record.id);
       if (old) {
         if (old.opacity !== record.opacity) {
-          map.setPaintProperty(record.id, 'raster-opacity', record.opacity);
+          map.setPaintProperty(record.id, 'raster-opacity', rasterOpacity(record));
           old.opacity = record.opacity;
         }
         return;
       }
-      const shaded = record.z <= SHADED_MAX_Z;
+      const group = groupOf(record.z);
       // Disisipkan di bawah raster berikutnya (urutan pane) yang sudah terpasang
       // dalam kelompok yang sama; kalau tidak ada, di bawah jangkar kelompoknya.
-      const above = records.slice(index + 1).find((next) => rasters.has(next.id) && next.z <= SHADED_MAX_Z === shaded);
+      const above = records.slice(index + 1).find((next) => rasters.has(next.id) && groupOf(next.z) === group);
       map.addSource(record.id, {
         type: 'raster',
         tiles: record.tiles,
@@ -268,12 +316,18 @@ export function createScene({ container, view, tone: toneName, exaggeration, eve
           id: record.id,
           type: 'raster',
           source: record.id,
-          paint: { 'raster-opacity': record.opacity, 'raster-resampling': record.resampling, 'raster-fade-duration': 200 },
+          paint: { 'raster-opacity': rasterOpacity(record), 'raster-resampling': record.resampling, 'raster-fade-duration': 200 },
         },
-        above?.id ?? (shaded ? 'bayangan' : MIRROR_LAYERS[0].id),
+        above?.id ?? RASTER_ANCHORS[group],
       );
       rasters.set(record.id, { key: rasterKey(record), opacity: record.opacity });
     });
+    // Warna elevasi hanya untuk peta dasar polos yang mengizinkannya.
+    const tinted = records.some((record) => record.tint);
+    if (tinted !== tintShown) {
+      tintShown = tinted;
+      map.setLayoutProperty('warna-elevasi', 'visibility', tinted ? 'visible' : 'none');
+    }
   }
 
   // ---------- Garis, bidang, titik ----------
@@ -464,7 +518,9 @@ export function createScene({ container, view, tone: toneName, exaggeration, eve
     },
     setTone(name) {
       tone = TONES[name] ?? TONES.dark;
+      toneKey = name in TONES ? name : 'dark';
       map.setPaintProperty('latar', 'background-color', tone.background);
+      map.setPaintProperty('warna-elevasi', 'color-relief-color', reliefColorOf(toneKey));
       for (const [key, value] of Object.entries(hillshadeOf(tone))) map.setPaintProperty('bayangan', key, value);
       map.setSky(skyOf(tone));
     },
