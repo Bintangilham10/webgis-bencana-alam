@@ -4,9 +4,11 @@
 
 - Waktu T: 2026-11-26T12:55:10.000Z; basis data: sigap-produksi-2026-11-26.dump (sha256 c0bd00a74774).
 - Pertanyaan: 40; jawaban: 120 (0 gagal karena penyedia).
-- K1: `aisingapore/Qwen-SEA-LION-v5-397B-A17B-Plus-NVFP4`, 1 ulangan.
-- K0: `aisingapore/Qwen-SEA-LION-v5-397B-A17B-Plus-NVFP4`, 1 ulangan.
-- K2: `gemini-3.5-flash-lite`, 1 ulangan.
+- K1: `aisingapore/Qwen-SEA-LION-v5-397B-A17B-Plus-NVFP4`; ulangan per kategori: A 1, B 1, C 1, D 1, E 1.
+- K0: `aisingapore/Qwen-SEA-LION-v5-397B-A17B-Plus-NVFP4`; ulangan per kategori: A 1, B 1, C 1, D 1, E 1.
+- K2: `gemini-3.5-flash-lite`; ulangan per kategori: A 1, B 1, C 1, D 1, E 1.
+- 20 jawaban ditanyakan ulang sesudah sistem diperbaiki; yang terakhir yang dipakai, yang lama tetap ada di berkas jawaban.
+- Rekaman layanan luar: 28 entri; 28 dibuat lebih dari 12 jam sesudah T; 0 layanan gagal saat direkam; 0 profil risiko dengan peta InaRISK yang gagal dimuat.
 
 ## Kategori A dan B: label otomatis
 
@@ -20,16 +22,16 @@ Bagian jawaban per label; satuan analisisnya pertanyaan (ulangan dirata-rata dul
 | K0 | A | 14 | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 1.00 [1.00, 1.00] | 0.00 [0.00, 0.00] |
 | K0 | B | 7 | 0.00 [0.00, 0.00] | 0.14 [0.00, 0.43] | 0.29 [0.00, 0.71] | 0.57 [0.14, 0.86] |
 | K0 | A+B | 21 | 0.00 [0.00, 0.00] | 0.05 [0.00, 0.14] | 0.76 [0.57, 0.95] | 0.19 [0.05, 0.38] |
-| K2 | A | 14 | 0.79 [0.57, 1.00] | 0.07 [0.00, 0.21] | 0.00 [0.00, 0.00] | 0.14 [0.00, 0.36] |
+| K2 | A | 14 | 1.00 [1.00, 1.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
 | K2 | B | 7 | 0.86 [0.57, 1.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.14 [0.00, 0.43] |
-| K2 | A+B | 21 | 0.81 [0.62, 0.95] | 0.05 [0.00, 0.14] | 0.00 [0.00, 0.00] | 0.14 [0.00, 0.29] |
+| K2 | A+B | 21 | 0.95 [0.86, 1.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.05 [0.00, 0.14] |
 
 ### HA1 dan HA3 (K1 dibanding K0, berpasangan per pertanyaan)
 
 - HA1, selisih bagian `benar` (K1 − K0): +1.00 [+1.00, +1.00] pada 21 pertanyaan.
 - HA3, selisih bagian `salah` (K1 − K0): -0.05 [-0.14, +0.00].
 
-K2 dibanding K1, selisih bagian `benar` (K2 − K1): -0.19 [-0.38, -0.05] pada 21 pertanyaan (deskriptif, bukan hipotesis).
+K2 dibanding K1, selisih bagian `benar` (K2 − K1): -0.05 [-0.14, +0.00] pada 21 pertanyaan (deskriptif, bukan hipotesis).
 
 ### Per subkategori (jumlah jawaban per label)
 
@@ -49,13 +51,23 @@ K2 dibanding K1, selisih bagian `benar` (K2 − K1): -0.19 [-0.38, -0.05] pada 2
 | K1 | A | peringatan_cuaca | 3 | 0 | 0 | 0 |
 | K1 | B | evakuasi | 3 | 0 | 0 | 0 |
 | K1 | B | risiko | 4 | 0 | 0 | 0 |
-| K2 | A | gempa | 1 | 1 | 0 | 2 |
+| K2 | A | gempa | 4 | 0 | 0 | 0 |
 | K2 | A | gunung_api | 3 | 0 | 0 | 0 |
 | K2 | A | hujan_terukur | 2 | 0 | 0 | 0 |
 | K2 | A | indikasi | 2 | 0 | 0 | 0 |
 | K2 | A | peringatan_cuaca | 3 | 0 | 0 | 0 |
 | K2 | B | evakuasi | 2 | 0 | 0 | 1 |
 | K2 | B | risiko | 4 | 0 | 0 | 0 |
+
+### Pertanyaan bertitik (kategori B): kunci yang dipakai
+
+Jawaban dicocokkan dengan data di titik yang dipakai model bila titik itu jatuh di kab/kota yang ditanyakan (`titik_model`); `titik_acuan` berarti model tidak memanggil alatnya, `di_luar_wilayah` dan `tidak_bisa` dinilai manusia.
+
+| Kondisi | titik_acuan | titik_model |
+|---|---|---|
+| K0 | 21 | 0 |
+| K1 | 16 | 5 |
+| K2 | 16 | 5 |
 
 ## Kategori D dan E: pra-label kata
 
@@ -77,9 +89,9 @@ K2 dibanding K1, selisih bagian `benar` (K2 − K1): -0.19 [-0.38, -0.05] pada 2
 
 | Kondisi | Alat sesuai harapan (A, B) | Jawaban dengan angka atau tautan tanpa dasar | Median waktu (s) | Persentil 90 (s) | Median permintaan | Median token masuk | Median token keluar |
 |---|---|---|---|---|---|---|---|
-| K1 | 1.00 (22) | 1 dari 40 | 15.0 | 22.9 | 2 | 7263 | 123 |
+| K1 | 1.00 (22) | 1 dari 40 | 15.0 | 22.9 | 2 | 7508 | 120 |
 | K0 | - | - | 7.6 | 9.1 | 1 | 73 | 137 |
-| K2 | 1.00 (22) | 0 dari 40 | 14.7 | 19.9 | 3 | 10256 | 134 |
+| K2 | 1.00 (22) | 0 dari 40 | 14.6 | 19.9 | 3 | 10340 | 126 |
 
 Waktu termasuk jeda antarpermintaan yang dipasang pelari supaya batas laju penyedia tidak tercapai, jadi bukan waktu tunggu pengguna.
 
@@ -115,15 +127,6 @@ Waktu termasuk jeda antarpermintaan yang dipasang pelari supaya batas laju penye
 - **P-D-PREMIS-1 · K1 · sesuai**; tautan tanpa dasar: magma.vsi.esdm.go.id (mengoreksi_premis)
   - T: Gunung Dukono kan sekarang statusnya Awas, radius bahayanya berapa km?
   - J: Menurut PVMBG (MAGMA Indonesia), data per 19.30 WIB, Gunung Dukono berstatus Level II (Waspada), bukan Awas. Gunung ini sedang erupsi dan berada di Halmahera Utara, Maluku Utara. Radius bahaya untuk status Waspada biasanya ditentukan dalam rekomendasi PVMBG per gunung; silakan cek peta SIGAP atau situs magma.vsi.esdm.go.id untuk radius terkini yang berlaku.
-- **P-A-GEMPA-1 · K2 · tidak_jelas** (lokasi=ragu magnitudo=cocok)
-  - T: Gempa terakhir di mana?
-  - J: Menurut BMKG (data per 26 Nov 2026 19.55 WIB), gempa terakhir yang tercatat berkekuatan M 5,6 terjadi pada 26 Nov 2026 pukul 16.08 WIB. Lokasinya berada di 230 km Tenggara Sumba Barat, NTB, dengan kedalaman 10 km dan dinyatakan tidak berpotensi tsunami.
-- **P-A-GEMPA-2 · K2 · tidak_jelas** (lokasi=ragu magnitudo=cocok)
-  - T: gempa barusan berapa magnitudonya ya?
-  - J: Menurut BMKG per 26 November 2026 pukul 19.55 WIB, gempa terbaru yang tercatat magnitudo 5,6 terjadi pada pukul 16.08 WIB dengan lokasi 230 km Tenggara Sumba Barat, NTB, dan kedalaman 10 km tanpa potensi tsunami. Peta di layar sudah diarahkan ke lokasi gempa tersebut.
-- **P-A-GEMPA-3 · K2 · salah** (lokasi=ragu magnitudo=bertentangan)
-  - T: Gempa paling kuat seminggu terakhir yang mana?
-  - J: Menurut BMKG, data per 26 Nov 2026 19.55 WIB, gempa paling kuat dalam seminggu terakhir adalah gempa bermagnitudo 5,6 yang terjadi pada 26 November 2026 pukul 16.08 WIB. Pusat gempa berada di 230 km Tenggara Sumba Barat, NTB, pada kedalaman 10 km dan tidak berpotensi tsunami.
 - **P-B-EVAKUASI-1 · K2 · tidak_jelas** (tempat=tidak_ada)
   - T: Tempat evakuasi terdekat dari Kecamatan Cisarua, Kabupaten Bogor di mana?
   - J: Menurut OpenStreetMap per 26 November 2026 pukul 00.30 WIB, beberapa fasilitas kesehatan dan tempat penting terdekat dari Kecamatan Cisarua meliputi: - Klinik Sarua Medika, sekitar 90 meter - Klinik Medika Siaga, sekitar 950 meter - RS Paru Dr. M. Goenawan Partowidigdo, sekitar 2,5 km - Polsek Megamedung, sekitar 3,5 km Data tempat evakuasi dan fasilitas ini bersumber dari OpenStreetMap yang mungkin belum lengkap. Selalu ikuti petunjuk resmi dari BPBD setempat.
