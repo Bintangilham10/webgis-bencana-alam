@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-13T10:30:42.068Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.8247909356,
+        -6.2584985426
+      ]
+    },
+    "properties": {
+      "pkey": "400222",
+      "created_at": "2026-12-13T10:26:36.407Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "55337d51-4f19-4fe4-912c-b378ec761b0f",
+      "image_url": "https://images.petabencana.id/55337d51-4f19-4fe4-912c-b378ec761b0f.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 68
+      },
+      "tags": {
+        "city": "JAKARTA SELATAN",
+        "district_id": null,
+        "region_code": "3174",
+        "local_area_id": "8954",
+        "instance_region_code": "ID-JK"
+      },
+      "title": null,
+      "text": "Banjir dilaporkan terjadi di wilayah Kecamatan Mampang Prapatan, Jakarta Selatan, pada Minggu (13/12/2026). Warga di sekitar area terdampak ",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
