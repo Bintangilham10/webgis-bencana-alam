@@ -204,8 +204,9 @@ export const MapToolbar = L.Control.extend({
   },
 
   // Keadaan tampilan medan 3D: terbuka, sedang disiapkan, pembesaran relief
-  // (mis. "1,5×"), dan apakah sedang berputar keliling.
-  setTerrain({ open, busy, relief, orbit }) {
+  // (mis. "1,5×") dan apakah nilainya otomatis menurut jarak pandang, dan apakah
+  // sedang berputar keliling.
+  setTerrain({ open, busy, relief, reliefAuto, orbit }) {
     if (!this._terrain) return;
     this._terrain.setAttribute('aria-pressed', String(open));
     this._terrain.setAttribute('aria-busy', String(busy));
@@ -214,7 +215,9 @@ export const MapToolbar = L.Control.extend({
     this._terrain.title = label;
     this._relief.parentElement.hidden = !open;
     this._relief.firstElementChild.textContent = relief;
-    const reliefLabel = `Pembesaran relief ${relief} · klik untuk mengganti`;
+    const reliefLabel = reliefAuto
+      ? `Pembesaran relief otomatis menurut jarak pandang, sekarang ${relief} · klik untuk memilih nilai tetap`
+      : `Pembesaran relief tetap ${relief} · klik untuk mengganti`;
     this._relief.setAttribute('aria-label', reliefLabel);
     this._relief.title = reliefLabel;
     this._orbit.setAttribute('aria-pressed', String(orbit));
