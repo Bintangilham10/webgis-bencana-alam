@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import express from 'express';
-import { ago, DECLARATIONS, localStamp, ToolInputError } from '../src/asisten/alat.js';
+import { ago, DECLARATIONS, localStamp, regionInQuakeText, ToolInputError } from '../src/asisten/alat.js';
 import { buildRequest, createGeminiModel, readResponse, toContents } from '../src/asisten/gemini.js';
 import { answer, FALLBACK } from '../src/asisten/jawab.js';
 import { buildChatRequest, createOpenAiCompatibleModel, readChatResponse, toMessages } from '../src/asisten/kompatibel-openai.js';
@@ -795,5 +795,51 @@ describe('asisten: endpoint /api/asisten', () => {
       assert.deepEqual(events, [['galat', { pesan: 'Terjadi kesalahan saat menyusun jawaban. Coba lagi.' }]]);
       assert.equal(rows[0].status, 'galat');
     });
+  });
+});
+
+describe('asisten: nama kab/kota pada lokasi gempa yang ditulis BMKG tanpa spasi', () => {
+  const row = (nama, provinsi) => ({ nama, tingkat: nama.startsWith('Kota') ? 'kota' : 'kabupaten', provinsi });
+  // Kunci = nama tanpa "Kabupaten"/"Kota", tanpa spasi, huruf besar (seperti yang dibuat createTools).
+  const names = new Map([
+    ['SUMBAWABARAT', [row('Kabupaten Sumbawa Barat', 'Nusa Tenggara Barat')]],
+    ['SUMBABARAT', [row('Kabupaten Sumba Barat', 'Nusa Tenggara Timur')]],
+    ['MALANG', [row('Kabupaten Malang', 'Jawa Timur'), row('Kota Malang', 'Jawa Timur')]],
+    ['KEPULAUANSANGIHE', [row('Kabupaten Kepulauan Sangihe', 'Sulawesi Utara')]],
+    ['KEPULAUANTANIMBAR', [row('Kabupaten Kepulauan Tanimbar', 'Maluku')]],
+    ['KEPAHIANG', [row('Kabupaten Kepahiang', 'Bengkulu')]],
+    ['BENGKULU', [row('Kota Bengkulu', 'Bengkulu')]],
+    ['LEBONG', [row('Kabupaten Lebong', 'Bengkulu')]],
+    ['ACEHJAYA', [row('Kabupaten Aceh Jaya', 'Aceh')]],
+  ]);
+  const name = (wilayah) => regionInQuakeText(wilayah, names)?.nama ?? null;
+
+  test('nama yang persis sama dengan satu kab/kota dikembalikan dengan ejaan resminya', () => {
+    assert.deepEqual(regionInQuakeText('230 km Tenggara SUMBAWABARAT-NTB', names), row('Kabupaten Sumbawa Barat', 'Nusa Tenggara Barat'));
+    // Kota kecil di depan dan singkatan provinsi di belakang dilewati.
+    assert.equal(name('127 km BaratLaut TAHUNA-KEP.SANGIHE-SULUT'), 'Kabupaten Kepulauan Sangihe');
+    assert.equal(name('68 km BaratDaya CALANG-ACEHJAYA'), 'Kabupaten Aceh Jaya');
+    assert.equal(name('169 km BaratLaut TANIMBAR'), 'Kabupaten Kepulauan Tanimbar');
+    // "KEP" hanya dibaca "Kepulauan" bila namanya tidak cocok apa adanya.
+    assert.equal(name('10 km Utara KEPAHIANG-BENGKULU'), 'Kabupaten Kepahiang');
+    // Nama provinsi di akhir bukan nama kotanya.
+    assert.equal(name('6 km BaratLaut LEBONG-BENGKULU'), 'Kabupaten Lebong');
+    assert.equal(name('12 km Selatan BENGKULU'), 'Kota Bengkulu');
+  });
+
+  test('"KAB-" dan "KOTA-" membedakan kabupaten dan kota yang bernama sama', () => {
+    assert.equal(name('156 km Tenggara KAB-MALANG-JATIM'), 'Kabupaten Malang');
+    assert.equal(name('20 km Selatan KOTA-MALANG-JATIM'), 'Kota Malang');
+    assert.equal(name('20 km Selatan MALANG-JATIM'), null);
+  });
+
+  test('nama yang tidak dikenal, tidak tunggal, atau berupa kalimat dibiarkan', () => {
+    assert.equal(name('166 km TimurLaut MALUKUBRTDAYA'), null);
+    assert.equal(name('118 km BaratLaut JAILOLO-MALUT'), null);
+    // Dua kab/kota dalam satu lokasi: tidak diputuskan.
+    assert.equal(name('5 km Utara LEBONG-KEPAHIANG'), null);
+    assert.equal(name('Pusat gempa berada di darat 29 km Utara Lebong, Bengkulu'), null);
+    assert.equal(name('230 km tenggara Sumbawa Barat'), null);
+    assert.equal(name(null), null);
   });
 });

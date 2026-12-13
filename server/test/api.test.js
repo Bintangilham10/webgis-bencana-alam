@@ -1915,6 +1915,8 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
         lokasi: 'Darat 20 km selatan Kabupaten Uji', dirasakan: 'III Kabupaten Uji', keterangan_bmkg: 'Tidak berpotensi tsunami', lat: -7.2, lon: 107.1,
       });
       assert.match(data.catatan, /Hanya gempa yang dirasakan dan gempa M 5 ke atas/);
+      // Kedua gempa ditampilkan, dan yang terbaru juga yang terkuat.
+      assert.deepEqual([data.terpotong, data.terkuat_dalam_rentang.id, refs.map((r) => r.id)], [undefined, 'bmkg:asisten-1', ['bmkg:asisten-1', 'bmkg:asisten-2']]);
       assert.deepEqual(refs[0], {
         jenis: 'gempa', id: 'bmkg:asisten-1', judul: 'M 5,4 · Darat 20 km selatan Kabupaten Uji', rincian: '10 Mar 2020 10.30 WIB · kedalaman 12 km', lat: -7.2, lon: 107.1,
       });
@@ -1927,9 +1929,42 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
       const strong = await tools.run('gempa_terbaru', { hari: 90, magnitudo_min: 5 }, ctx);
       assert.deepEqual([strong.data.rentang_hari, strong.data.gempa.map((g) => g.id)], [30, ['bmkg:asisten-1']]);
       const none = await tools.run('gempa_terbaru', { hari: 1, magnitudo_min: 7 }, ctx);
-      assert.deepEqual([none.data.jumlah_dalam_rentang, none.data.gempa, none.refs], [0, [], []]);
+      assert.deepEqual([none.data.jumlah_dalam_rentang, none.data.gempa, none.refs, none.data.terkuat_dalam_rentang], [0, [], [], undefined]);
+      // Satu gempa saja: gempa itu sendiri yang terkuat, jadi tidak diulang.
+      assert.equal(strong.data.terkuat_dalam_rentang, undefined);
       await assert.rejects(tools.run('gempa_terbaru', { lat: 48.8, lon: 2.3 }, ctx), ToolInputError);
       await assert.rejects(tools.run('gempa_terbaru', { lat: -7 }, ctx), /berpasangan/);
+    });
+
+    test('gempa terbaru: gempa terkuat dalam rentang ikut dikembalikan walau tidak ditampilkan', async () => {
+      // Dua gempa M 6,1 yang lebih lama daripada dua gempa terbaru, di dalam rentang 30 hari.
+      await pool.query(`
+        INSERT INTO events (id, source, hazard, magnitude, depth_km, occurred_at, props, geom) VALUES
+          ('bmkg:asisten-kuat', 'bmkg', 'gempa', 6.1, 20, '2020-02-25T00:00:00Z', '{"wilayah": "150 km BaratDaya KAB-UJI-JABAR"}', ST_SetSRID(ST_MakePoint(99, 2), 4326)),
+          ('bmkg:asisten-kuat-lama', 'bmkg', 'gempa', 6.1, 35, '2020-02-20T00:00:00Z', '{"wilayah": "90 km Utara PULAUJAUH-MALUT"}', ST_SetSRID(ST_MakePoint(99, 3), 4326))`);
+      try {
+        const { data, refs } = await tools.run('gempa_terbaru', { hari: 30, jumlah: 1 }, ctx);
+        assert.equal(data.jumlah_dalam_rentang, 4);
+        assert.deepEqual(data.gempa.map((g) => g.id), ['bmkg:asisten-1']);
+        assert.equal(data.terpotong, 'Hanya 1 gempa terbaru dari 4 gempa dalam rentang ini yang ditampilkan.');
+        const top = data.terkuat_dalam_rentang;
+        assert.deepEqual([top.id, top.magnitudo, top.kedalaman_km, top.lokasi, top.berapa_lama], ['bmkg:asisten-kuat', 6.1, 20, '150 km BaratDaya KAB-UJI-JABAR', '14 hari lalu']);
+        // Lokasi BMKG tanpa spasi dilengkapi nama kab/kotanya; lokasi berupa kalimat tidak.
+        assert.equal(top.wilayah_acuan, 'Kabupaten Uji, Provinsi Uji');
+        assert.equal(data.gempa[0].wilayah_acuan, undefined);
+        // Sama kuat: yang terbaru yang dikembalikan, dan model diberi tahu.
+        assert.equal(top.catatan, 'Ada 2 gempa dengan magnitudo ini dalam rentang ini; ini yang terbaru.');
+        assert.deepEqual(refs.map((r) => r.id), ['bmkg:asisten-1', 'bmkg:asisten-kuat']);
+
+        // Saringan yang sama berlaku untuk gempa terkuat: di sekitar titik, hanya gempa di sana.
+        const near = await tools.run('gempa_terbaru', { hari: 30, lat: -7, lon: 107, radius_km: 100 }, ctx);
+        assert.deepEqual([near.data.jumlah_dalam_rentang, near.data.terkuat_dalam_rentang], [1, undefined]);
+        // Tujuh hari terakhir tidak memuat gempa M 6,1 itu.
+        const week = await tools.run('gempa_terbaru', { jumlah: 1 }, ctx);
+        assert.deepEqual([week.data.jumlah_dalam_rentang, week.data.terkuat_dalam_rentang.id, week.data.terkuat_dalam_rentang.catatan], [2, 'bmkg:asisten-1', undefined]);
+      } finally {
+        await pool.query("DELETE FROM events WHERE id LIKE 'bmkg:asisten-kuat%'");
+      }
     });
 
     test('status gunung api: menurut nama atau yang terdekat dari satu titik', async () => {
