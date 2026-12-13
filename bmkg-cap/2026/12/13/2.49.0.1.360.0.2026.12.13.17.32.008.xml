@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.13.17.32.008</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-13T23:49:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-13T23:59:00+07:00</effective>
+    <expires>2026-12-14T02:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 13 December 2026, 23:59 WIB di sebagian wilayah Jawa Barat, khususnya di CIKALONG.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 14 December 2026, 02:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJB/2026/12/13/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Barat</areaDesc>
+      <polygon>-7.710,108.255 -7.708,108.257 -7.733,108.260 -7.758,108.248 -7.767,108.237 -7.772,108.242 -7.768,108.255 -7.779,108.260 -7.774,108.262 -7.771,108.276 -7.781,108.278 -7.777,108.290 -7.790,108.322 -7.817,108.340 -7.785,108.141 -7.780,108.149 -7.769,108.156 -7.774,108.161 -7.772,108.165 -7.748,108.153 -7.746,108.143 -7.724,108.143 -7.713,108.153 -7.688,108.151 -7.675,108.160 -7.673,108.166 -7.688,108.214 -7.717,108.232 -7.717,108.242 -7.710,108.255</polygon>
+    </area>
+  </info>
+</alert>

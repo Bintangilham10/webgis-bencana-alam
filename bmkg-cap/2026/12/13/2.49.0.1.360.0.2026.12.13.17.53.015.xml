@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.13.17.53.015</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-14T00:00:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-14T00:30:00+08:00</effective>
+    <expires>2026-12-14T03:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Nusa Tenggara Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 14 December 2026, 00:30 WITA di sebagian wilayah Nusa Tenggara Timur, khususnya di TALIBURA, WAIBLAMA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 14 December 2026, 03:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CNT/2026/12/14/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Nusa Tenggara Timur</areaDesc>
+      <polygon>-8.383,122.682 -8.406,122.683 -8.413,122.677 -8.422,122.684 -8.441,122.684 -8.461,122.675 -8.485,122.687 -8.520,122.665 -8.541,122.664 -8.571,122.655 -8.560,122.634 -8.536,122.610 -8.520,122.601 -8.515,122.593 -8.542,122.587 -8.551,122.534 -8.575,122.522 -8.562,122.504 -8.549,122.516 -8.537,122.514 -8.530,122.517 -8.515,122.494 -8.495,122.479 -8.477,122.489 -8.470,122.504 -8.464,122.548 -8.431,122.570 -8.428,122.586 -8.423,122.592 -8.411,122.590 -8.393,122.597 -8.392,122.604 -8.398,122.608 -8.396,122.615 -8.384,122.621 -8.382,122.631 -8.390,122.656 -8.383,122.682</polygon>
+      <polygon>-8.571,122.655 -8.628,122.648 -8.637,122.654 -8.640,122.630 -8.654,122.620 -8.649,122.605 -8.657,122.593 -8.625,122.568 -8.603,122.544 -8.575,122.522 -8.551,122.534 -8.542,122.587 -8.515,122.593 -8.520,122.601 -8.536,122.610 -8.560,122.634 -8.571,122.655</polygon>
+    </area>
+  </info>
+</alert>
