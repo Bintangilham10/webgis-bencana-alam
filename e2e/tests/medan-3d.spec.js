@@ -34,6 +34,9 @@ test.describe('tampilan medan 3D', () => {
     await openMap(page);
     const volcanoes = await page.locator('.leaflet-marker-pane .volcano-icon').count();
     expect(volcanoes).toBeGreaterThan(0);
+    const legendCount = await page.locator('.map-legend__count').textContent();
+    const reliefLegend = page.locator('.map-legend .legend-block', { hasText: 'Warna elevasi (medan 3D)' });
+    await expect(reliefLegend).toHaveCount(0);
 
     const started = Date.now();
     await open3d(page);
@@ -49,11 +52,19 @@ test.describe('tampilan medan 3D', () => {
     // Dari jauh (seluruh Indonesia) relief diperbesar otomatis jauh di atas 1,5×,
     // dan angkanya selalu tertulis.
     await expect(readout).toContainText(/relief (diperbesar )?(10|15|20)×/i);
+    // Peta dasar kanvas diwarnai menurut elevasi; legenda menerangkannya dengan dua
+    // skala (darat dan laut) tanpa menambah hitungan lapisan.
+    await expect(reliefLegend).toHaveCount(1);
+    await expect(reliefLegend.locator('.legend-ramp')).toHaveCount(2);
+    await expect(reliefLegend).toContainText('bukan tingkat bahaya');
+    await expect(reliefLegend.locator('[data-legend-live="relief"]')).toHaveText(/^(10|15|20)×$/);
+    await expect(page.locator('.map-legend__count')).toHaveText(legendCount);
 
     await page.locator('[data-tool="terrain"]').click();
     await expect(page.locator('#map')).not.toHaveClass(/is-3d/);
     await expect(page.locator('.map3d canvas')).toHaveCount(0);
     await expect(page.locator('.leaflet-control-scale')).toBeVisible();
+    await expect(reliefLegend).toHaveCount(0);
     await expect(page.locator('.leaflet-marker-pane .volcano-icon')).toHaveCount(volcanoes);
 
     saveResult(`medan-3d-${test.info().project.name}`, { gunung_api: volcanoes, buka_ms: openMs, galat: crashes });
@@ -111,11 +122,12 @@ test.describe('tampilan medan 3D', () => {
     await button.click();
     await expect(readout).toContainText('(otomatis)');
 
-    // Mendekat ke satu tempat: pembesaran otomatis turun ke 1,5×.
+    // Mendekat ke satu tempat: pembesaran otomatis turun ke 1,5×, juga di legenda.
     await page.locator('#search input').fill('Kaliurang Sleman');
     await page.locator('#search input').press('Enter');
     await page.locator('.search-result').first().click();
     await expect(readout).toContainText('Relief diperbesar 1,5× (otomatis)', SLOW);
+    await expect(page.locator('.map-legend [data-legend-live="relief"]')).toHaveText('1,5×');
     expect(crashes).toEqual([]);
   });
 
