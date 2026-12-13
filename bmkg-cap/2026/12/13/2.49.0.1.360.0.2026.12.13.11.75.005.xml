@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.13.11.75.005</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-13T17:27:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-13T17:39:00+08:00</effective>
+    <expires>2026-12-13T19:39:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Gorontalo</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 13 December 2026, 17:39 WITA di sebagian wilayah Gorontalo, khususnya di PAGUAT.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 13 December 2026, 19:39 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CGT/2026/12/13/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Gorontalo</areaDesc>
+      <polygon>0.523,122.121 0.496,122.119 0.496,122.113 0.489,122.117 0.486,122.110 0.484,122.091 0.478,122.082 0.477,122.047 0.462,122.001 0.461,121.988 0.455,121.984 0.465,121.982 0.475,121.995 0.487,121.998 0.492,122.003 0.491,122.009 0.498,122.014 0.519,122.016 0.524,122.023 0.536,122.023 0.541,122.031 0.521,122.035 0.523,122.121</polygon>
+      <polygon>0.488,122.122 0.486,122.116 0.490,122.119 0.488,122.122</polygon>
+      <polygon>0.477,122.105 0.473,122.113 0.475,122.102 0.477,122.105</polygon>
+    </area>
+  </info>
+</alert>
