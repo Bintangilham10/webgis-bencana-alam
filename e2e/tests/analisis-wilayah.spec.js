@@ -147,6 +147,81 @@ test.describe('analisis wilayah', () => {
     await expect(page.locator('.map-legend')).not.toContainText('Analisis wilayah');
   });
 
+  test('legenda terbuka di samping wilayah, tidak di atasnya; di jendela sempit tetap terlipat', async ({ page }) => {
+    const errors = watchErrors(page);
+    // Jarak mendatar dari tepi kanan legenda ke tepi kiri garis batas wilayah.
+    // Negatif = sebagian wilayah berada di bawah legenda.
+    const gap = () =>
+      page.evaluate(() => {
+        const outline = [...document.querySelectorAll('.leaflet-analysis-line-pane path')].map((path) => path.getBoundingClientRect());
+        if (!outline.length) return Number.NEGATIVE_INFINITY;
+        return Math.min(...outline.map((box) => box.left)) - document.querySelector('.map-legend').getBoundingClientRect().right;
+      });
+    const legend = page.locator('.map-legend');
+
+    // Wilayah yang lebar (Bandung Barat) dan yang tinggi (Padang), di layar lebar.
+    for (const kode of [BANDUNG_BARAT, PADANG]) {
+      await openLinked(page, kode);
+      await expect(legend).toHaveClass(/is-open/);
+      await expect.poll(gap, { message: `wilayah ${kode} di kanan legenda` }).toBeGreaterThanOrEqual(0);
+    }
+
+    // Jendela yang terlalu sempit untuk legenda dan wilayah berdampingan: legenda
+    // tidak dibuka, dan kembali seperti semula saat analisis ditutup.
+    await page.setViewportSize({ width: 1100, height: 720 });
+    await openLinked(page, BANDUNG_BARAT);
+    await expect(page.locator('.leaflet-analysis-line-pane path').first()).toBeAttached();
+    await expect(legend).not.toHaveClass(/is-open/);
+    await expect(legend).toContainText('Analisis wilayah');
+    await page.locator('[data-action="aw-close"]').click();
+    await expect(legend).not.toHaveClass(/is-open/);
+    expect(errors).toEqual([]);
+  });
+
+  test('di medan 3D kelas bahaya tetap bisa diklik untuk disorot', async ({ page }) => {
+    const errors = watchErrors(page);
+    // Banjir: tanpa segitiga catatan longsor, yang di medan 3D ikut menangkap klik.
+    await openLinked(page, BANDUNG_BARAT, 'banjir');
+    await page.locator('[data-tool="terrain"]').click();
+    await expect(page.locator('#map')).toHaveClass(/is-3d/, { timeout: 60_000 });
+    await expect(page.locator('.map3d[data-state="siap"]')).toBeVisible({ timeout: 60_000 });
+
+    // Tujuh titik sebaris di bagian utara wilayah, di area peta yang bebas (kanan
+    // legenda, kiri bilah alat). Di sana bidang "tanpa kelas" luas, jadi sebagian besar
+    // titik jauh dari garis tepi kelas mana pun: yang menangkap kliknya adalah bidangnya
+    // sendiri, bukan garis tepinya (garis ikut diuji-kena dalam jarak 4 px).
+    const legend = await page.locator('.map-legend').boundingBox();
+    const view = page.viewportSize();
+    const centerX = (legend.x + legend.width + view.width - 84) / 2;
+    const rowY = view.height / 2 - 40;
+    const pressed = page.locator('.aw-class[aria-pressed="true"]');
+    await expect(pressed).toHaveCount(0);
+    const selected = [];
+    for (const dx of [-100, -60, -20, 20, 60, 100, 140]) {
+      await page.mouse.click(centerX + dx, rowY);
+      await page.waitForTimeout(150);
+      const id = (await pressed.count()) ? await pressed.getAttribute('data-class') : null;
+      selected.push(id);
+      if (!id) continue;
+      // Sorotan dimatikan lewat panel; klik kedua pada kelas yang sama juga mematikannya.
+      await pressed.click();
+      await expect(pressed).toHaveCount(0);
+      await page.waitForTimeout(250);
+      await expect(page.locator('.map3d[data-state="siap"]')).toBeVisible({ timeout: 30_000 });
+    }
+    expect(selected.filter(Boolean).length, `kelas tersorot per klik: ${selected.map((id) => id ?? '-').join(', ')}`).toBeGreaterThanOrEqual(5);
+
+    // Baris yang tersorot di panel adalah kelas yang diklik di medan; menutup 3D
+    // tidak mengubahnya.
+    const index = selected.findIndex(Boolean);
+    await page.mouse.click(centerX + [-100, -60, -20, 20, 60, 100, 140][index], rowY);
+    await expect(pressed).toHaveAttribute('data-class', selected[index]);
+    await page.locator('[data-tool="terrain"]').click();
+    await expect(page.locator('#map')).not.toHaveClass(/is-3d/);
+    await expect(pressed).toHaveAttribute('data-class', selected[index]);
+    expect(errors).toEqual([]);
+  });
+
   test('bandingkan dua wilayah: luas dan bagian ditampilkan bersama', async ({ page }) => {
     await openLinked(page, PADANG);
     const [a, b] = await Promise.all([api(page, `${PADANG}?bahaya=longsor`), api(page, `${BANDUNG_BARAT}?bahaya=longsor`)]);
