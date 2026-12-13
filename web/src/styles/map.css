@@ -918,7 +918,9 @@
   color: var(--ink);
   background: var(--glass-strong);
   box-shadow: var(--shadow-2);
-  transform: translateX(-50%);
+  /* translate, bukan transform: animasi drop-in berakhir dengan transform: none
+     dan akan menghapus penengahan ini. */
+  translate: -50% 0;
   pointer-events: none;
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
@@ -1231,6 +1233,15 @@
   .map-readout .readout-geo,
   .map-readout .readout-proj {
     display: none;
+  }
+
+  /* Bilah alat di HP biasanya dua kolom (lihat .map-toolbar): petunjuk digeser ke
+     kiri dan boleh dua baris supaya tidak tertutup kolom kedua. */
+  .map-hint {
+    left: calc(50% - 52px);
+    max-width: calc(100% - 136px);
+    border-radius: var(--radius);
+    text-align: center;
   }
 
   /* Sebaris dengan skala batang di kanan bawah (lebar maks. 100 px + jarak tepi). */
