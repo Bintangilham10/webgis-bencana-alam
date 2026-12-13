@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { memoize } from '../lib/cache.js';
 import { buildRiskProfile, COAST_TOLERANCE_KM } from '../risk/profile.js';
 import { activeCapAlerts, nearbyLandslides, nearestFault, nearestVolcanoes, placeAt, recentQuakes } from '../risk/nearby.js';
-import { levelFor } from '../sources/bmkg-cews.js';
+import { failureOf as cewsFailure, levelFor } from '../sources/bmkg-cews.js';
 import { identifyHazards } from '../sources/inarisk.js';
 import { fetchEnsemble, fetchForecast, fetchSlope } from '../sources/open-meteo.js';
 import { fetchLandslidePotential } from '../sources/pvmbg.js';
@@ -46,7 +46,8 @@ export function createRiskLoader({
         nearestVolcanoes(lat, lon),
         recentQuakes(lat, lon),
         potential(lat, lon).catch(failed),
-        rainWarnings().catch(failed),
+        // Penolakan BMKG diberi `reason` supaya tampil sebagai "tidak tersedia".
+        rainWarnings().catch(cewsFailure),
         ensemble(lat, lon).catch(failed),
         slope(lat, lon).catch(failed),
         nearbyLandslides(lat, lon),
