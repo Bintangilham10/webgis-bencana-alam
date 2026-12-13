@@ -215,7 +215,20 @@ VM produksi hanya punya RAM 1 GB. Penyebab yang paling mungkin adalah memori, da
 - tiap kueri dibatasi 40 detik; bila terlewati, jawabannya HTTP 503 dengan pesan untuk pengguna dan hasilnya tidak disimpan;
 - geometri disimpan dan dikirim sebagai teks GeoJSON dari PostGIS tanpa diurai di server, dan cache dibatasi total 32 MB.
 
-Angka produksi sesudah perbaikan belum diukur saat bagian ini ditulis.
+Perbaikan itu hidup di produksi pukul 22.00 WIB. Permintaan pertama sesudahnya, satu per satu:
+
+| Wilayah | Sebelum perbaikan | Sesudah perbaikan |
+|---|---|---|
+| Kota Padang, longsor | 3,5 s | 1,1 s |
+| Kab. Kepulauan Aru, longsor (1.109 bagian) | tidak diminta | 0,35 s |
+| Kab. Raja Ampat, longsor | HTTP 500 setelah 32,8 s | **200 dalam 3,5 s** |
+| Kab. Merauke, banjir | 13,3 s | 6,6 s |
+
+Data peta Raja Ampat (277 KB terkompresi) dan Merauke (457 KB) terkirim utuh, dan `/api/health` tetap normal sesudahnya.
+
+Test browser fitur ini terhadap produksi: putaran pertama 10 dari 11. Satu test gagal karena enam rute API biasa (`/api/cap`, `/api/earthquakes`, dan lainnya) dijawab HTTP 502 selama beberapa detik, kira-kira 30 detik setelah hitungan Merauke. Proses API tidak mati: jawaban yang tersimpan sebelum jeda itu masih dijawab dari simpanan sesudahnya. Putaran kedua, tanpa hitungan berat sebelumnya, 11 dari 11, dan tiruan layar HP 1 dari 1.
+
+Penyebab jeda itu belum terbukti. Satu hal yang terukur di lokal dan diperbaiki sesudahnya: proses basis data di balik sebuah koneksi tetap menahan memori yang pernah dipakainya selama koneksinya terbuka (34 MB sesudah Raja Ampat, 77 MB sesudah Merauke, di luar pustaka yang dipetakan). Hitungan berat sekarang memakai koneksi tersendiri yang ditutup begitu selesai, jadi memori itu langsung kembali ke sistem. Pool koneksi juga diberi pendengar galat, supaya koneksi menganggur yang terputus tidak menghentikan proses API.
 
 Di browser (Chrome, build produksi) Merauke tampil lengkap tanpa galat; dari membuka tautan langsung sampai poligon tergambar ±5,6 detik, termasuk memuat aplikasinya. Lapisan analisis terdiri dari tujuh bentuk vektor (peredup, empat kelas, dua garis batas) ditambah titik catatan dan titik pantau.
 
@@ -223,7 +236,8 @@ Di browser (Chrome, build produksi) Merauke tampil lengkap tanpa galat; dari mem
 
 | Jenis | Hasil | Catatan |
 |---|---|---|
-| Server (`node --test`), basis data uji `sigap_test` | 313 dari 313 lulus | 22 baru: 11 fungsi murni, 11 integrasi (termasuk batas waktu dengan kueri yang sengaja lambat dan urutan antrean) |
+| Server (`node --test`), basis data uji `sigap_test` | 314 dari 314 lulus | 23 baru: 12 fungsi murni, 11 integrasi (termasuk batas waktu dengan kueri yang sengaja lambat, urutan antrean, dan koneksi yang ditutup sesudah hitungan berat) |
+| Browser, Chrome, terhadap produksi | 11 dari 11 pada putaran kedua | putaran pertama 10 dari 11, lihat "Kejadian di produksi" |
 | Browser, Chrome desktop (`tests/analisis-wilayah.spec.js`) | 11 dari 11 lulus | termasuk PDF satu halaman A4 dan satu test dengan gerakan biasa |
 | Browser, layar HP 390 × 844 | 1 dari 1 lulus | Chrome sistem meniru HP; profil HP bawaan Playwright butuh Chromium yang belum terpasang |
 | Seluruh test browser di Chrome (44 test) | 41 lulus, 3 gagal | ketiganya batas waktu sumber luar, bukan logika: GDACS tidak terhubung dan ZKGT lambat (P1 lapisan), OpenTopoMap 5,3 s (P1 peta dasar), profil Makassar 5,007 s dari batas 5 s (L4) |
