@@ -29,7 +29,7 @@ function landslideSection({ potential, rainWarning, pastDays, ensemble, slope, h
   return {
     potential: potential.error ? { error: potential.error } : potential,
     rain_warning: rainWarning.error
-      ? { error: rainWarning.error }
+      ? { error: rainWarning.error, ...(rainWarning.reason ? { reason: rainWarning.reason } : {}) }
       : {
           dasarian: rainWarning.dasarian,
           published: rainWarning.published,
