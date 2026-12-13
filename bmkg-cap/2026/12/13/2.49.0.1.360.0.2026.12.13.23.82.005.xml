@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.13.23.82.005</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-14T06:10:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-14T06:30:00+09:00</effective>
+    <expires>2026-12-14T08:30:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Maluku Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 14 December 2026, 06:30 WIT di sebagian wilayah Maluku Utara, khususnya di KAO TELUK, MABA TENGAH, TOBELO BARAT.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 14 December 2026, 08:30 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CMU/2026/12/14/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Maluku Utara</areaDesc>
+      <polygon>1.617,127.852 1.613,127.855 1.589,127.848 1.579,127.916 1.570,127.927 1.557,127.955 1.555,127.968 1.559,127.984 1.557,127.999 1.486,127.993 1.484,127.956 1.445,127.954 1.478,127.792 1.472,127.785 1.471,127.774 1.476,127.769 1.474,127.764 1.476,127.756 1.484,127.747 1.493,127.743 1.499,127.714 1.500,127.713 1.507,127.713 1.510,127.712 1.511,127.715 1.512,127.716 1.513,127.719 1.516,127.720 1.518,127.719 1.527,127.725 1.528,127.725 1.532,127.725 1.534,127.727 1.546,127.728 1.552,127.726 1.559,127.726 1.566,127.727 1.575,127.728 1.581,127.727 1.593,127.727 1.596,127.729 1.595,127.731 1.599,127.732 1.601,127.734 1.602,127.735 1.604,127.735 1.606,127.735 1.598,127.747 1.622,127.780 1.621,127.800 1.616,127.815 1.621,127.827 1.617,127.852</polygon>
+      <polygon>1.069,127.757 1.062,127.736 1.043,127.710 1.036,127.675 1.028,127.658 1.021,127.652 1.000,127.648 0.984,127.630 0.950,127.630 0.933,127.640 0.921,127.632 0.913,127.638 0.919,127.646 0.918,127.650 0.888,127.657 0.883,127.665 0.876,127.653 0.865,127.674 0.868,127.680 0.873,127.676 0.874,127.667 0.880,127.670 0.879,127.694 0.868,127.691 0.855,127.696 0.838,127.697 0.829,127.707 0.821,127.709 0.818,127.695 0.831,127.676 0.878,127.633 0.916,127.606 0.969,127.595 0.987,127.598 1.028,127.618 1.035,127.610 1.063,127.602 1.071,127.602 1.081,127.615 1.108,127.604 1.116,127.625 1.133,127.623 1.111,127.693 1.088,127.737 1.069,127.757</polygon>
+      <polygon>1.062,128.670 1.043,128.631 1.047,128.621 1.043,128.612 1.008,128.573 0.996,128.552 0.971,128.533 0.972,128.506 0.946,128.458 0.966,128.438 1.046,128.337 1.059,128.308 1.202,128.435 1.174,128.474 1.111,128.541 1.094,128.566 1.086,128.639 1.062,128.670</polygon>
+    </area>
+  </info>
+</alert>
