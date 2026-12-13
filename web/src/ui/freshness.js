@@ -28,8 +28,12 @@ export function createFreshness(element) {
     const now = Date.now();
     let state = sources.size ? 'ok' : 'loading';
     const details = [];
-    for (const [name, { syncedAt, error }] of sources) {
-      if (error) {
+    for (const [name, { syncedAt, error, unavailable }] of sources) {
+      if (unavailable) {
+        // Sumber yang menolak akses otomatis (lihat unavailable()): dicatat di rincian
+        // tanpa mengubah status bilah, karena bukan galat dan bukan data yang tertunda.
+        details.push(`${name}: tidak tersedia (${unavailable})`);
+      } else if (error) {
         state = 'error';
         details.push(`${name}: gagal dimuat`);
       } else if (!syncedAt) {
@@ -61,6 +65,12 @@ export function createFreshness(element) {
     fail(name, error) {
       console.error(error);
       sources.set(name, { error });
+      render();
+    },
+    // Keadaan yang sudah dikenal dan bisa lama (mis. BMKG menolak akses otomatis ke
+    // CEWS): tanpa galat di konsol dan tanpa status "gagal dimuat".
+    unavailable(name, note) {
+      sources.set(name, { unavailable: note });
       render();
     },
   };
