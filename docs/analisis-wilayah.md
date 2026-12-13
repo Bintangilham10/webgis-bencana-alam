@@ -148,7 +148,7 @@ Diukur di Chrome dari kotak elemen di halaman (tepi kanan legenda terhadap tepi 
 | Kab. Bandung Barat, 1.280 px | 142 px | 72 px | 580 px menjadi 410 px |
 | Kab. Bandung Barat, 1.100 px | 232 px | legenda terlipat | 580 px, tetap |
 
-Harganya terlihat di kolom terakhir: wilayah yang lebar tampil satu langkah zoom lebih kecil (peta memakai langkah zoom setengah tingkat), sebagai ganti seluruh wilayahnya terlihat.
+Harganya terlihat di kolom terakhir: wilayah yang lebar tampil satu langkah zoom lebih kecil (peta memakai langkah zoom setengah tingkat), sebagai ganti seluruh wilayahnya terlihat. Di produksi ukurannya sama untuk Bandung Barat: jarak 67 px pada 1.440 px, 72 px pada 1.280 px, dan legenda terlipat pada 1.100 px.
 
 **Kelas bahaya di medan 3D.** Build pertama menggambar isi kelas di atas bayangan relief dengan kepekatan 80%, jadi bentuk medan di dalam wilayah tidak terbaca, padahal adegan "Bentuk medan" mengajak membandingkan keduanya. Sekarang isi kelas dicat di permukaan medan, di bawah bayangan relief, seperti peta rawan InaRISK, dan tidak ikut dipudarkan saat didekati seperti isian tematik lain.
 
@@ -268,7 +268,7 @@ Di browser (Chrome, build produksi) Merauke tampil lengkap tanpa galat; dari mem
 | Jenis | Hasil | Catatan |
 |---|---|---|
 | Server (`node --test`), basis data uji `sigap_test` | 314 dari 314 lulus | 23 baru: 12 fungsi murni, 11 integrasi (termasuk batas waktu dengan kueri yang sengaja lambat, urutan antrean, dan koneksi yang ditutup sesudah hitungan berat) |
-| Browser, Chrome, terhadap produksi | 11 dari 11 pada putaran kedua, dan 11 dari 11 sesudah penguatan kedua | putaran pertama 10 dari 11, lihat "Kejadian di produksi"; dua test tata letak peta ditambahkan sesudahnya dan belum dijalankan terhadap produksi |
+| Browser, Chrome, terhadap produksi | 13 dari 13 sesudah perbaikan legenda dan medan 3D hidup di sana (terlihat pukul 23.43 WIB); sebelumnya 11 dari 11 pada putaran kedua dan sesudah penguatan kedua | putaran pertama 10 dari 11, lihat "Kejadian di produksi". Pada putaran terakhir test medan 3D umum (`tests/medan-3d.spec.js`) 5 dari 5 dan tiruan layar HP 1 dari 1 juga dijalankan terhadap produksi, dan empat bundle yang disajikan produksi sama byte demi byte dengan build yang diuji di laptop |
 | Browser, Chrome desktop (`tests/analisis-wilayah.spec.js`) | 13 dari 13 lulus; diulang dua kali, 26 dari 26 | termasuk PDF satu halaman A4, satu test dengan gerakan biasa, dan dua test tata letak peta: legenda di samping wilayah, dan klik bidang kelas di medan 3D |
 | Browser, Edge desktop | 13 dari 13 lulus | Edge terpasang (`channel: msedge`), build produksi lokal |
 | Browser, layar HP 390 × 844 | 1 dari 1 lulus | Chrome sistem meniru HP; profil HP bawaan Playwright butuh Chromium yang belum terpasang |
