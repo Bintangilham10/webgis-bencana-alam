@@ -47,9 +47,19 @@ export function animateNumber(element, to, { duration = 900 } = {}) {
   );
 }
 
+// Selama tampilan medan 3D terbuka (features/terrain.js) peta Leaflet tersembunyi
+// dan adegan 3D yang terbang ke tujuan. Peta Leaflet lalu langsung pindah, supaya
+// kejadian moveend-nya (yang ditunggu popup dan diikuti adegan 3D) segera terpicu,
+// juga bila tujuannya sama dengan posisinya sekarang.
+let instantMoves = false;
+export function setInstantMoves(value) {
+  instantMoves = value;
+}
+
 // Peta "terbang" halus ke tujuan; langsung pindah bila gerakan dikurangi.
 export function flyToBounds(map, bounds, options = {}) {
-  if (prefersReducedMotion()) map.fitBounds(bounds, options);
+  if (instantMoves) map.fitBounds(bounds, { ...options, animate: false });
+  else if (prefersReducedMotion()) map.fitBounds(bounds, options);
   else map.flyToBounds(bounds, { duration: 1.1, ...options });
 }
 
@@ -62,7 +72,7 @@ export function flyToPoint(map, latlng, zoom, { paddingTopLeft = [0, 0], padding
   const bottomRight = size.subtract(paddingBottomRight);
   const anchor = L.point((topLeft.x + bottomRight.x) / 2, topLeft.y + (bottomRight.y - topLeft.y) * FOCUS_ANCHOR_Y);
   const center = map.unproject(map.project(latlng, zoom).subtract(anchor.subtract(size.divideBy(2))), zoom);
-  if (prefersReducedMotion()) {
+  if (instantMoves || prefersReducedMotion()) {
     map.setView(center, zoom, { animate: false });
     return;
   }
