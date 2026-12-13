@@ -15,7 +15,7 @@ import {
   VOLCANO_RADIUS_KM,
   volcanoLevel,
 } from '../risk/sintesis.js';
-import { levelFor } from '../sources/bmkg-cews.js';
+import { failureOf as cewsFailure, levelFor } from '../sources/bmkg-cews.js';
 import { fetchGdacsEvents } from '../sources/gdacs.js';
 import { sourceStatuses } from '../sync-logs.js';
 import { buildOutlook } from './outlook.js';
@@ -186,7 +186,8 @@ async function loadCews(rainWarnings, now) {
     // Satu tenggat untuk kedua permintaan, bukan tenggat masing-masing.
     return await withTimeout(load());
   } catch (err) {
-    return { error: err.message };
+    // { error }, ditambah `reason` bila BMKG menolak akses otomatis ke CEWS.
+    return cewsFailure(err);
   }
 }
 
@@ -442,7 +443,7 @@ export async function buildSintesis({ rainWarnings, today, now = new Date(), loa
     sources: {
       ...sources,
       cews: cews.error
-        ? { id: 'bmkg-cews', error: cews.error }
+        ? { id: 'bmkg-cews', error: cews.error, ...(cews.reason ? { reason: cews.reason } : {}) }
         : {
             id: 'bmkg-cews',
             fetched_at: cews.fetched_at,
