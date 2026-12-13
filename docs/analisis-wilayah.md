@@ -239,10 +239,11 @@ Di browser (Chrome, build produksi) Merauke tampil lengkap tanpa galat; dari mem
 | Server (`node --test`), basis data uji `sigap_test` | 314 dari 314 lulus | 23 baru: 12 fungsi murni, 11 integrasi (termasuk batas waktu dengan kueri yang sengaja lambat, urutan antrean, dan koneksi yang ditutup sesudah hitungan berat) |
 | Browser, Chrome, terhadap produksi | 11 dari 11 pada putaran kedua | putaran pertama 10 dari 11, lihat "Kejadian di produksi" |
 | Browser, Chrome desktop (`tests/analisis-wilayah.spec.js`) | 11 dari 11 lulus | termasuk PDF satu halaman A4 dan satu test dengan gerakan biasa |
+| Browser, Edge desktop | 11 dari 11 lulus | Edge terpasang (`channel: msedge`), build produksi lokal |
 | Browser, layar HP 390 × 844 | 1 dari 1 lulus | Chrome sistem meniru HP; profil HP bawaan Playwright butuh Chromium yang belum terpasang |
 | Seluruh test browser di Chrome (44 test) | 41 lulus, 3 gagal | ketiganya batas waktu sumber luar, bukan logika: GDACS tidak terhubung dan ZKGT lambat (P1 lapisan), OpenTopoMap 5,3 s (P1 peta dasar), profil Makassar 5,007 s dari batas 5 s (L4) |
 
-Yang **belum** diuji: Firefox, Safari (WebKit), dan Edge; HP sungguhan; suara narasi (Chrome tanpa kepala tidak punya suara Indonesia); pembaca layar; hasil cetak di printer fisik.
+Yang **belum** diuji: Firefox dan Safari (WebKit), karena browser Playwright-nya belum terpasang di laptop ini; HP sungguhan; suara narasi (Chrome tanpa kepala tidak punya suara Indonesia); pembaca layar; hasil cetak di printer fisik.
 
 ## Naskah demo 90 detik
 
