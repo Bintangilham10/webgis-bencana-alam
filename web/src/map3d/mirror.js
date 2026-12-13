@@ -12,6 +12,8 @@ import L from 'leaflet';
 //   - penanda (L.Marker) dan label tetap (tooltip permanen) -> elemen HTML.
 // Lapisan baru yang didaftarkan di main.js dengan jenis di atas ikut tampil di 3D
 // tanpa kode tambahan. Yang tidak bisa dicerminkan dilewati (lihat supports()).
+// Bidang dengan options.shaded3d (kelas bahaya analisis wilayah) digambar di
+// permukaan medan, di bawah bayangan relief, tanpa dipudarkan (lihat scene.js).
 
 const DEFAULT_PANE_Z = 400;
 const CIRCLE_STEPS = 48;
@@ -198,6 +200,8 @@ function pathFeature(layer, colors) {
     // Jenis geometri: p = titik, a = bidang, l = garis.
     g: point ? 'p' : geometry.type.endsWith('Polygon') ? 'a' : 'l',
     z: paneZ(layer),
+    // 1 = bidang yang dicat di permukaan medan (options.shaded3d).
+    s: layer.options.shaded3d === true ? 1 : 0,
     ...style,
     // Warna kosong tidak boleh sampai ke MapLibre sebagai null.
     c: style.c ?? 'rgba(0,0,0,0)',
