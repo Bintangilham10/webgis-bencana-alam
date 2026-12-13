@@ -1,20 +1,37 @@
-// Panel samping berisi tampilan utama (tab), detail cek risiko, atau percakapan
-// dengan asisten (Tanya SIGAP). Detail bisa terbuka di atas percakapan; saat
-// ditutup, percakapannya tampil lagi. Di layar
+// Panel samping berisi tampilan utama (tab), detail cek risiko, percakapan dengan
+// asisten (Tanya SIGAP), atau analisis wilayah. Detail bisa terbuka di atas
+// percakapan dan di atas analisis wilayah; saat ditutup, tampilan di bawahnya
+// tampil lagi. Di layar
 // sempit panel menjadi lembar bawah (bottom sheet): ketuk atau geser pegangannya
 // untuk memperluas/mengecilkan. Gerakannya diatur CSS (transform + pegas).
 const MOBILE_QUERY = '(max-width: 767.98px)';
 const EXPANDED_RATIO = 0.62;
 const SWIPE_THRESHOLD_PX = 24;
 
-export function createSidebar({ element, handle, mainView, detailView, chatView }) {
+export function createSidebar({ element, handle, mainView, detailView, chatView, analysisView }) {
   const mobile = window.matchMedia(MOBILE_QUERY);
   const handleLabel = handle.querySelector('.visually-hidden');
   // Satu sumber untuk tinggi lembar yang diperluas: dipakai CSS dan viewPadding.
   element.style.setProperty('--sheet-ratio', String(EXPANDED_RATIO));
   let expanded = false;
-  // Percakapan sedang dibuka (walau mungkin tertutup detail cek risiko).
-  let chatOpen = false;
+  // Detail cek risiko selalu di atas. Di bawahnya, percakapan dan analisis wilayah
+  // ditumpuk menurut urutan dibuka: yang terakhir dibuka yang tampil.
+  let detailOpen = false;
+  let under = [];
+  const views = { main: mainView, detail: detailView, chat: chatView, analysis: analysisView };
+
+  function sync() {
+    const top = detailOpen ? 'detail' : (under.at(-1) ?? 'main');
+    for (const [name, view] of Object.entries(views)) if (view) view.hidden = name !== top;
+    element.classList.toggle('is-chat', top === 'chat');
+    element.classList.toggle('is-analysis', top === 'analysis');
+  }
+  const push = (name) => {
+    under = [...under.filter((other) => other !== name), name];
+  };
+  const drop = (name) => {
+    under = under.filter((other) => other !== name);
+  };
 
   function setExpanded(value) {
     expanded = value;
@@ -45,8 +62,11 @@ export function createSidebar({ element, handle, mainView, detailView, chatView 
   });
 
   // Isi yang terlipat berada di bawah layar; perluas saat fokus keyboard masuk.
+  // Pengecualian: tampilan yang kendalinya memang muat di bagian yang terlihat
+  // (cerita peta) meminta lembar tetap kecil lewat setPeekInteractive.
+  let peekInteractive = false;
   element.addEventListener('focusin', (event) => {
-    if (mobile.matches && !expanded && event.target !== handle) setExpanded(true);
+    if (mobile.matches && !expanded && !peekInteractive && event.target !== handle) setExpanded(true);
   });
 
   const peekHeight = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sheet-peek')) || 0;
@@ -54,36 +74,44 @@ export function createSidebar({ element, handle, mainView, detailView, chatView 
   return {
     element,
     isMobile: () => mobile.matches,
-    isDetailOpen: () => !detailView.hidden,
+    // true = fokus di dalam lembar yang sedang kecil tidak memperluasnya.
+    setPeekInteractive(value) {
+      peekInteractive = value;
+    },
+    isDetailOpen: () => detailOpen,
+    isAnalysisOpen: () => under.includes('analysis'),
     expand: () => mobile.matches && setExpanded(true),
     collapse: () => mobile.matches && setExpanded(false),
     showDetail() {
-      mainView.hidden = true;
-      chatView.hidden = true;
-      element.classList.remove('is-chat');
-      detailView.hidden = false;
+      detailOpen = true;
+      sync();
       if (mobile.matches) setExpanded(true);
     },
-    // Menutup detail: kembali ke percakapan bila itu yang terbuka sebelumnya.
+    // Menutup detail: kembali ke percakapan atau analisis wilayah bila itu yang
+    // terbuka sebelumnya.
     showMain() {
-      detailView.hidden = true;
-      chatView.hidden = !chatOpen;
-      mainView.hidden = chatOpen;
-      element.classList.toggle('is-chat', chatOpen);
+      detailOpen = false;
+      sync();
     },
     showChat() {
-      chatOpen = true;
-      mainView.hidden = true;
-      detailView.hidden = true;
-      chatView.hidden = false;
-      element.classList.add('is-chat');
+      detailOpen = false;
+      push('chat');
+      sync();
       if (mobile.matches) setExpanded(true);
     },
     hideChat() {
-      chatOpen = false;
-      chatView.hidden = true;
-      element.classList.remove('is-chat');
-      if (detailView.hidden) mainView.hidden = false;
+      drop('chat');
+      sync();
+    },
+    showAnalysis() {
+      detailOpen = false;
+      push('analysis');
+      sync();
+      if (mobile.matches) setExpanded(true);
+    },
+    hideAnalysis() {
+      drop('analysis');
+      sync();
     },
     // Tinggi bagian bawah peta yang tertutup lembar (0 di desktop: panel di samping).
     coveredHeight({ expanded: asExpanded = expanded } = {}) {
