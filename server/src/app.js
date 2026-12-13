@@ -1,6 +1,7 @@
 import compression from 'compression';
 import express from 'express';
 import { rateLimit } from './lib/rate-limit.js';
+import { createAnalisisWilayahRouter } from './routes/analisis-wilayah.js';
 import { createAsistenRouter } from './routes/asisten.js';
 import { capRouter } from './routes/cap.js';
 import { earthquakesRouter } from './routes/earthquakes.js';
@@ -10,7 +11,7 @@ import { createGeocodeRouter } from './routes/geocode.js';
 import { healthRouter } from './routes/health.js';
 import { createLandslideRouter } from './routes/landslides.js';
 import { createNotificationsRouter } from './routes/notifications.js';
-import { createOutlookRouter } from './routes/outlook.js';
+import { createOutlookLoader, createOutlookRouter } from './routes/outlook.js';
 import { createPushRouter } from './routes/push.js';
 import { referenceRouter } from './routes/reference.js';
 import { createRiskLoader, createRiskRouter } from './routes/risk.js';
@@ -105,7 +106,9 @@ export function createApp({ services = {} } = {}) {
   );
 
   const landslideRouter = createLandslideRouter({ rainWarnings, rainNow: services.rainNow, cloudsNow: services.cloudsNow });
-  const outlookRouter = createOutlookRouter(services.outlook);
+  // Satu pemuat indikasi (dan satu cache) untuk /outlook dan analisis wilayah.
+  const loadOutlook = createOutlookLoader(services.outlook);
+  const outlookRouter = createOutlookRouter({ load: loadOutlook });
   const weatherRouter = createWeatherRouter(services.weather);
   const notificationsRouter = createNotificationsRouter(services.notifications);
   // Satu pemuat profil risiko (dan satu cache) untuk rute /risk dan asisten.
@@ -131,6 +134,7 @@ export function createApp({ services = {} } = {}) {
     landslideRouter,
     outlookRouter,
     createSintesisRouter({ rainWarnings, ...services.sintesis }),
+    createAnalisisWilayahRouter({ loadOutlook, ...services.analisisWilayah }),
     createStatistikRouter(),
     createGeocodeRouter(services.geocode),
     createGdacsRouter(services.gdacs),
