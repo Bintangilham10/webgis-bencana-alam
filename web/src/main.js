@@ -11,6 +11,7 @@ import "./styles/map.css";
 import "./styles/terrain.css";
 import "./styles/detail.css";
 import "./styles/assistant.css";
+import "./styles/analisis-wilayah.css";
 import "./styles/landing.css";
 
 import L from "leaflet";
@@ -20,6 +21,7 @@ import {
   evacuationSitesLegend,
   facilityName,
 } from "./features/evacuation.js";
+import { createRegionAnalysis } from "./features/analisis-wilayah.js";
 import { createAssistant } from "./features/assistant.js";
 import { createNotifications } from "./features/notifications.js";
 import { createRiskCheck } from "./features/risk-check.js";
@@ -142,9 +144,14 @@ const sidebar = createSidebar({
   mainView: $("#main-view"),
   detailView: $("#detail-view"),
   chatView: $("#chat-view"),
+  analysisView: $("#analysis-view"),
 });
+// Tab yang sedang terbuka: analisis wilayah menyembunyikan peta status Sintesis
+// selama terbuka dan memulihkannya bila tab itu masih yang aktif.
+let activeTab = "tab-ikhtisar";
 createTabs($(".tabs"), {
   onChange(id) {
+    activeTab = id;
     $("#main-scroll").scrollTop = 0;
     sidebar.expand();
     // Tab Sintesis memakai panel lebar (di desktop) dan peta status kab/kota.
@@ -241,6 +248,12 @@ const riskDetail = createRiskDetail($("#detail-view"), {
   onRouteMode: (mode) => route && requestRoute(route.facility, mode),
   onClearRoute: clearRoute,
   onTrack: toggleTracking,
+  // Dari satu titik ke kab/kotanya: kartu cek risiko ditutup dulu supaya penanda
+  // dan cincin jaraknya tidak tertinggal di peta analisis.
+  onAnalyze(region) {
+    risk.clear();
+    openAnalysis(region.kode, region);
+  },
 });
 const toolbar = new MapToolbar({
   basemaps,
@@ -268,6 +281,13 @@ const toolbar = new MapToolbar({
 // Keadaan 3D berubah tiap kali pembesaran relief berganti: angkanya diperbarui di
 // tempat, dan legenda hanya disusun ulang bila keterangannya memang berubah.
 let reliefLegendKey = "";
+// Keterangan yang bukan lapisan (warna elevasi medan 3D, analisis wilayah) berbagi
+// satu daftar di legenda; tiap pemilik hanya mengganti bagiannya sendiri.
+const extraLegend = { analysis: [], relief: [] };
+function setExtraLegend(owner, blocks) {
+  extraLegend[owner] = blocks;
+  legend.setExtraBlocks([...extraLegend.analysis, ...extraLegend.relief]);
+}
 const terrain = createTerrain({
   map,
   viewPadding,
@@ -278,7 +298,8 @@ const terrain = createTerrain({
     const key = state.tint ? state.tone : "";
     if (key === reliefLegendKey) return;
     reliefLegendKey = key;
-    legend.setExtraBlocks(
+    setExtraLegend(
+      "relief",
       state.tint
         ? [
             {
@@ -402,6 +423,11 @@ createSearch($("#search"), {
       ...viewPadding({ detail: true }),
     });
     risk.check(target, { label: place.name });
+  },
+  // Tombol "Analisis" pada hasil kab/kota: langsung ke analisis wilayahnya.
+  onAnalyze(place) {
+    risk.clear();
+    openAnalysis(place.kode, { nama: place.name });
   },
 });
 
@@ -580,6 +606,7 @@ const outlook = createOutlookLayer({
       label: `Titik pantau ${HAZARD_NAMES[hazard].toLowerCase()}`,
     });
   },
+  onAnalyze: ({ kode, nama, provinsi, hazard }) => openAnalysis(kode, { nama, provinsi, hazard }),
 });
 
 const symbol = {
@@ -609,18 +636,24 @@ const symbol = {
 
 // Peta rawan InaRISK dibagikan ke fitur masing-masing, tetapi tetap hanya satu
 // yang tampil sekaligus (`rawan: true`) supaya warnanya tidak saling menutupi.
+// Semua raster rawan dicatat: analisis wilayah menyembunyikannya selama terbuka.
+const rawanLayers = [];
 const rawan = (id, name) => {
   const hazard = HAZARDS.find((h) => h.id === id);
+  const layer = createHazardLayer(hazard, HAZARD_OPACITY);
+  rawanLayers.push(layer);
   return {
     label: `Zona rawan ${name}`,
     description: "InaRISK BNPB · satu peta rawan tampil sekaligus",
     legendTitle: `Indeks bahaya ${hazard.label.toLowerCase()}`,
     symbol: symbol.rawan,
-    layer: createHazardLayer(hazard, HAZARD_OPACITY),
+    layer,
     legend: hazardLegend,
     rawan: true,
   };
 };
+const zkgtLayer = createZkgtLayer(HAZARD_OPACITY);
+rawanLayers.push(zkgtLayer);
 
 // Muka laut berguna untuk tsunami (fitur gempa) dan rob (fitur banjir), jadi
 // muncul di keduanya.
@@ -656,6 +689,7 @@ const sintesis = createSintesis({
   },
   hideWhileShown: [...Object.values(outlook.views), rainWarnings, cap.layer],
   onError: reportLoadError("Status wilayah"),
+  onAnalyze: (region) => openAnalysis(region.kode, region),
 });
 
 const layerPanel = createLayerPanel({
@@ -894,7 +928,7 @@ const layerPanel = createLayerPanel({
               description: "PVMBG (ZKGT) · satu peta rawan tampil sekaligus",
               legendTitle: "Zona kerentanan gerakan tanah (PVMBG)",
               symbol: symbol.rawan,
-              layer: createZkgtLayer(HAZARD_OPACITY),
+              layer: zkgtLayer,
               legend: zkgtLegend,
               rawan: true,
             },
@@ -968,6 +1002,56 @@ const layerPanel = createLayerPanel({
     },
   ],
 });
+
+// ---------- Analisis wilayah ----------
+// Satu kab/kota: sebaran kelas bahaya yang dipotong di batas wilayah, riwayat,
+// indikasi 3 hari, cerita peta, dan infografis (features/analisis-wilayah.js).
+// Lapisan berwarna lain disembunyikan selama analisis terbuka supaya warna kelas
+// tidak bercampur dengan indikasi, status Sintesis, atau peta rawan.
+let legendOpenBefore = false;
+const analysis = createRegionAnalysis({
+  map,
+  view: $("#analysis-view"),
+  sidebar,
+  viewPadding,
+  terrain,
+  layersToHide: () => [...Object.values(outlook.views), rainWarnings, cap.layer, landslideHistory, ...rawanLayers],
+  // Legenda dibuka selama analisis (kuncinya ada di sana) dan dikembalikan ke
+  // keadaan semula saat analisis ditutup.
+  setLegend(block) {
+    const wasShown = extraLegend.analysis.length > 0;
+    if (block && !wasShown) {
+      legendOpenBefore = legend.getContainer().classList.contains("is-open");
+      legend.setExpanded(!sidebar.isMobile());
+    }
+    setExtraLegend("analysis", block ? [block] : []);
+    if (!block && wasShown) legend.setExpanded(legendOpenBefore);
+  },
+  onCheckPoint({ lat, lon, label }) {
+    const target = L.latLng(lat, lon);
+    flyToBounds(map, target.toBounds(3_000), { maxZoom: PLACE_ZOOM, ...viewPadding({ detail: true }) });
+    risk.check(target, { label });
+  },
+  onOpenChange(open) {
+    // Peta status Sintesis dan panel lebarnya hanya berlaku di tab Sintesis.
+    const onSintesis = activeTab === "tab-sintesis";
+    document.documentElement.classList.toggle("panel-wide", !open && onSintesis);
+    if (onSintesis) {
+      if (open) sintesis.hide();
+      else sintesis.show();
+    }
+    terrain.refit();
+  },
+  onError: (err) => console.warn("Analisis wilayah gagal dimuat", err),
+  // Lembar infografis baru dimuat saat diminta.
+  openInfographic: (state) => import("./ui/infografis-wilayah.js").then((module) => module.openInfographic(state)),
+});
+
+function openAnalysis(kode, { nama, provinsi, hazard } = {}) {
+  if (!kode) return;
+  map.closePopup();
+  analysis.open(kode, { nama, provinsi, ...(hazard ? { hazard } : {}) });
+}
 
 // ---------- Filter penanda (menu di bilah alat) ----------
 createMarkerFilter({
@@ -1079,6 +1163,7 @@ let outlookData = null;
 async function refreshOutlook() {
   try {
     outlookData = await outlook.refresh();
+    analysis.notifyRun(outlookData.run.id);
     overview.renderOutlook(outlookData);
     landing.renderOutlook(outlookData);
     freshness.ok("Indikasi SIGAP", outlookData.run.finished_at);
@@ -1236,11 +1321,17 @@ const assistant = createAssistant({
 // halaman depan memulai intronya saat layar pembuka memudar.
 // Aplikasi yang dibuka dari klik notifikasi push (public/sw.js) melewati halaman
 // depan dan langsung membuka kejadiannya.
-const fromNotification = new URLSearchParams(location.search).get("notifikasi");
+const startParams = new URLSearchParams(location.search);
+const fromNotification = startParams.get("notifikasi");
+// Tautan langsung ke analisis satu kab/kota: ?analisis=13.71 (opsional &bahaya=banjir).
+// Kode yang salah bentuk diabaikan; kode yang tidak dikenal dijawab panelnya sendiri.
+const linkedRegion = /^\d{2}\.\d{2}$/.test(startParams.get("analisis") ?? "") ? startParams.get("analisis") : null;
+const linkedHazard = ["longsor", "banjir"].includes(startParams.get("bahaya")) ? startParams.get("bahaya") : undefined;
 hideSplashWhen(
   $("#splash"),
   Promise.allSettled([refreshEarthquakes(), refreshVolcanoes()]),
 ).then(() => {
+  if (linkedRegion) return landing.enter(() => openAnalysis(linkedRegion, { hazard: linkedHazard }));
   if (!fromNotification) return landing.play();
   history.replaceState(null, "", location.pathname);
   landing.enter(() => notifications.show(fromNotification));
