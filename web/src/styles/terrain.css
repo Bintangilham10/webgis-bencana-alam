@@ -223,6 +223,12 @@
     display: inline;
   }
 
+  /* Legenda yang dibuka memakai tempat keterangan elevasi. Selama itu keterangannya
+     disembunyikan; pembesaran relief tetap tertulis di legenda. */
+  #map.is-3d:has(.map-legend.is-open) .map3d-readout {
+    display: none;
+  }
+
   /* Atribusi bertambah satu baris (sumber elevasi); legenda dinaikkan supaya
      tidak tertutup. */
   #map.is-3d .leaflet-bottom.leaflet-left .leaflet-control {
