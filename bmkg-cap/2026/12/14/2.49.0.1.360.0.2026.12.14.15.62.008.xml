@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.14.15.62.008</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-14T20:05:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-14T20:15:00+07:00</effective>
+    <expires>2026-12-14T22:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Tengah</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 14 December 2026, 20:15 WIB di sebagian wilayah Kalimantan Tengah, khususnya di BANUA LIMA, JENAMAS.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 14 December 2026, 22:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKG/2026/12/14/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Tengah</areaDesc>
+      <polygon>-2.400,115.003 -2.420,114.979 -2.460,114.913 -2.473,114.901 -2.504,114.886 -2.522,114.860 -2.530,114.852 -2.560,114.836 -2.583,114.802 -2.598,114.795 -2.624,114.792 -2.599,114.759 -2.584,114.734 -2.572,114.714 -2.493,114.769 -2.377,114.839 -2.349,114.847 -2.320,114.848 -2.299,114.856 -2.294,114.866 -2.294,114.910 -2.283,114.949 -2.400,115.003</polygon>
+      <polygon>-2.116,115.318 -2.124,115.318 -2.144,115.297 -2.159,115.303 -2.178,115.295 -2.224,115.291 -2.222,115.264 -2.205,115.252 -2.196,115.241 -2.200,115.239 -2.209,115.249 -2.215,115.243 -2.292,115.132 -2.338,115.063 -2.359,115.033 -2.400,115.003 -2.283,114.949 -2.273,114.944 -2.254,115.010 -2.221,115.040 -2.220,115.072 -2.202,115.121 -2.202,115.170 -2.198,115.191 -2.182,115.208 -2.177,115.229 -2.143,115.243 -2.112,115.275 -2.109,115.278 -2.109,115.305 -2.116,115.318</polygon>
+    </area>
+  </info>
+</alert>
