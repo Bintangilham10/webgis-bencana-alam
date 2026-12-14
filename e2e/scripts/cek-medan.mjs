@@ -1,0 +1,200 @@
+// Verifikasi bagian "Kelas terhadap medan" pada server yang sedang berjalan, lokal
+// atau produksi: apakah server bisa mengambil data elevasi, berapa lama hitungan
+// pertama dan permintaan berikutnya, apakah hasilnya tersimpan, apa yang dijawab untuk
+// wilayah kecil, besar, kepulauan, dan yang selnya terlalu sedikit, dan apakah rute lain
+// tetap terlayani selama server menghitung.
+//
+// Hanya membaca (GET); tidak ada yang ditulis ke server. Wilayah yang diminta di sini
+// ikut tersimpan di cache server selama 24 jam, sama seperti permintaan pengguna, jadi
+// angka "pertama" hanya berarti pada putaran pertama sesudah server dinyalakan ulang.
+// Memori dan CPU server tidak bisa dibaca dari sini: lihat docs/analisis-wilayah-tahap-2.md.
+//
+// Pemakaian (di e2e/):
+//   npm run medan                                              API lokal (http://localhost:3000)
+//   npm run medan -- --api https://alamat-server               server lain
+//   npm run medan -- --serentak 18.71,33.74,51.71,73.71        wilayah untuk uji serentak
+import { mkdir, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const args = process.argv.slice(2);
+const option = (name, fallback) => {
+  const at = args.indexOf(`--${name}`);
+  return at >= 0 && args[at + 1] ? args[at + 1] : fallback;
+};
+const API = option('api', process.env.SIGAP_API ?? 'http://localhost:3000').replace(/\/$/, '');
+const RESULTS = join(dirname(fileURLToPath(import.meta.url)), '..', 'hasil');
+// Di bawah batas ini sebuah jawaban dianggap berasal dari hasil tersimpan di server,
+// bukan hitungan baru (yang selalu mengambil ubin elevasi dari luar). Batasnya empat
+// kali waktu satu permintaan ringan ke server itu, paling sedikit 150 ms; dihitung
+// sesudah server diukur (lihat bawah).
+let cachedBelow = 150;
+// Di atas ini hitungan pertama dicatat lambat (pengguna melihat "Menghitung…" selama itu).
+const SLOW_MS = 20_000;
+
+// Wilayah contoh menurut sifatnya. Kodenya kode Kemendagri kab/kota.
+const REGIONS = [
+  { kode: '12.73', sifat: 'kota kecil' },
+  { kode: '13.71', sifat: 'kota sedang di pesisir' },
+  { kode: '32.17', sifat: 'kabupaten sedang berbukit' },
+  { kode: '81.01', sifat: 'kabupaten kepulauan' },
+  { kode: '93.01', sifat: 'kabupaten terluas (sel diambil contoh)' },
+  { kode: '31.01', sifat: 'pulau-pulau kecil (sel bisa terlalu sedikit)' },
+];
+const CONCURRENT = option('serentak', '18.71,33.74,51.71,73.71').split(',').map((kode) => kode.trim()).filter(Boolean);
+
+async function timed(path) {
+  const start = performance.now();
+  try {
+    const res = await fetch(`${API}${path}`, { headers: { 'Accept-Encoding': 'gzip' }, signal: AbortSignal.timeout(120_000) });
+    const text = await res.text();
+    let body = null;
+    try {
+      body = JSON.parse(text);
+    } catch {
+      // Bukan JSON (mis. halaman galat proksi): dicatat sebagai teks pendek.
+    }
+    return { ms: Math.round(performance.now() - start), status: res.status, body, text: body ? null : text.slice(0, 120), retryAfter: res.headers.get('retry-after') };
+  } catch (err) {
+    return { ms: Math.round(performance.now() - start), status: 0, body: null, text: err.name === 'TimeoutError' ? 'tidak dijawab dalam 120 detik' : err.message };
+  }
+}
+
+const problems = [];
+const check = (ok, message) => {
+  if (!ok) problems.push(message);
+  return ok;
+};
+
+// Isi satu jawaban /medan: milik wilayah dan bahaya yang diminta, dan hitungannya utuh.
+function inspect(kode, bahaya, { status, body }) {
+  if (status !== 200 || !body) return null;
+  check(body.kode === kode && body.bahaya === bahaya, `${kode} ${bahaya}: jawaban berlabel ${body.kode} ${body.bahaya}`);
+  check(body.sumber?.id === 'terrain-tiles', `${kode}: jawaban tanpa keterangan sumber elevasi`);
+  if (body.status !== 'ada') return { status: body.status };
+  const cells = body.kelas.reduce((sum, k) => sum + k.sel, 0);
+  check(cells === body.seluruh.sel, `${kode} ${bahaya}: jumlah sel per kelas ${cells} ≠ seluruh ${body.seluruh.sel}`);
+  const measured = body.kelas.filter((k) => k.lereng_derajat);
+  for (const k of measured) check(k.lereng_derajat.q1 <= k.lereng_derajat.median && k.lereng_derajat.median <= k.lereng_derajat.q3 && k.elevasi_m.q1 <= k.elevasi_m.median && k.elevasi_m.median <= k.elevasi_m.q3, `${kode} ${bahaya} kelas ${k.id}: kuartil tidak berurutan`);
+  return { status: 'ada', sel: body.seluruh.sel, ubin: body.ubin, langkah_contoh: body.langkah_contoh, piksel_m: body.piksel_m, kelas_terukur: measured.map((k) => k.id), kelas_terlalu_sedikit: body.kelas.filter((k) => !k.lereng_derajat).map((k) => `${k.id} (${k.sel} sel)`) };
+}
+
+async function region({ kode, sifat }) {
+  const path = (bahaya) => `/api/analisis-wilayah/${kode}/medan?bahaya=${bahaya}`;
+  const first = await timed(path('longsor'));
+  const row = { kode, sifat, pertama_ms: first.ms, http: first.status };
+  if (first.status === 503) {
+    row.alasan = first.body?.reason ?? null;
+    row.coba_lagi_detik = first.retryAfter;
+    check(false, `${kode}: 503 ${row.alasan ?? ''} (server tidak berhasil mengambil elevasi atau wilayahnya terlalu berat)`);
+    return row;
+  }
+  if (!check(first.status === 200, `${kode}: HTTP ${first.status} ${first.text ?? first.body?.error ?? ''}`)) return row;
+  Object.assign(row, inspect(kode, 'longsor', first));
+  row.dari_cache = first.ms < cachedBelow && row.status === 'ada';
+  if (first.ms > SLOW_MS) row.catatan = `hitungan pertama lebih dari ${SLOW_MS / 1000} detik`;
+  // Permintaan yang sama lagi, lalu bahaya kedua: keduanya harus dijawab dari hasil tersimpan.
+  const again = await timed(path('longsor'));
+  const second = await timed(path('banjir'));
+  row.kedua_ms = again.ms;
+  row.bahaya_kedua_ms = second.ms;
+  check(again.status === 200 && JSON.stringify(again.body) === JSON.stringify(first.body), `${kode}: permintaan kedua tidak sama dengan yang pertama`);
+  check(again.ms < cachedBelow, `${kode}: permintaan kedua ${again.ms} ms (hasil tidak tersimpan?)`);
+  check(second.status === 200 && second.ms < cachedBelow, `${kode}: bahaya kedua ${second.ms} ms, HTTP ${second.status} (elevasi diambil ulang?)`);
+  const flood = inspect(kode, 'banjir', second);
+  if (row.status === 'ada' && flood?.status === 'ada') check(flood.sel === row.sel, `${kode}: jumlah sel banjir ${flood.sel} ≠ longsor ${row.sel}`);
+  return row;
+}
+
+// Rute lain yang dipakai pengguna, diukur sebelum dan selama server menghitung medan.
+const OTHER = ['/api/health', '/api/outlook', '/api/earthquakes?days=7', '/api/analisis-wilayah/13.71?bahaya=longsor'];
+async function others() {
+  const out = {};
+  for (const path of OTHER) {
+    const r = await timed(path);
+    out[path] = { ms: r.ms, http: r.status };
+  }
+  return out;
+}
+
+// Beberapa wilayah yang belum tersimpan diminta sekaligus. Server menghitungnya satu
+// per satu (antrean), jadi yang diamati: semuanya selesai, dan rute ringan tetap dijawab
+// selama itu.
+async function concurrent() {
+  const pings = [];
+  let running = true;
+  const pinger = (async () => {
+    while (running) {
+      const r = await timed('/api/health');
+      pings.push(r);
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    }
+  })();
+  const start = performance.now();
+  const results = await Promise.all(CONCURRENT.map((kode) => timed(`/api/analisis-wilayah/${kode}/medan?bahaya=longsor`).then((r) => ({ kode, ms: r.ms, http: r.status, status: r.body?.status ?? null, alasan: r.body?.reason ?? null, ubin: r.body?.ubin ?? null }))));
+  const during = await others();
+  running = false;
+  await pinger;
+  const times = pings.map((p) => p.ms).sort((a, b) => a - b);
+  const failed = pings.filter((p) => p.status !== 200).length;
+  for (const r of results) check(r.http === 200, `serentak ${r.kode}: HTTP ${r.http} ${r.alasan ?? ''}`);
+  check(failed === 0, `selama hitungan serentak, ${failed} dari ${pings.length} permintaan /api/health tidak dijawab 200`);
+  return {
+    wilayah: results,
+    seluruhnya_ms: Math.round(performance.now() - start),
+    sudah_tersimpan: results.filter((r) => r.ms < cachedBelow).map((r) => r.kode),
+    health_selama_hitungan: { n: pings.length, gagal: failed, median_ms: times[Math.floor(times.length / 2)] ?? null, maks_ms: times.at(-1) ?? null },
+    rute_lain_sesudahnya: during,
+  };
+}
+
+const started = new Date();
+console.log(`Memeriksa /medan di ${API}`);
+const before = await others();
+check(before['/api/health'].http === 200, `server tidak sehat: /api/health HTTP ${before['/api/health'].http}`);
+// Waktu satu permintaan ringan (nilai tengah dari lima), sebagai ukuran jarak ke server.
+const pings = [];
+for (let i = 0; i < 5; i++) pings.push((await timed('/api/health')).ms);
+const roundTrip = pings.sort((a, b) => a - b)[2];
+cachedBelow = Math.max(150, roundTrip * 4);
+console.log(`  satu permintaan ringan ${roundTrip} ms; jawaban di bawah ${cachedBelow} ms dianggap dari hasil tersimpan`);
+const rows = [];
+for (const item of REGIONS) {
+  const row = await region(item);
+  rows.push(row);
+  const detail = row.status === 'ada' ? `${row.sel} sel, ${row.ubin} ubin, langkah ${row.langkah_contoh}` : (row.status ?? row.alasan ?? '');
+  console.log(`  ${row.kode}  ${String(row.pertama_ms).padStart(6)} ms${row.dari_cache ? ' (tersimpan)' : ''}  lalu ${row.kedua_ms ?? '-'} ms, bahaya kedua ${row.bahaya_kedua_ms ?? '-'} ms  ${detail}  [${row.sifat}]`);
+  // Sumber elevasi gagal: server menahan permintaan berikutnya selama 30 detik, jadi
+  // wilayah lain akan ikut dijawab 503 tanpa dicoba. Berhenti di sini.
+  if (row.http === 503 && row.alasan === 'elevasi_tidak_tersedia') break;
+}
+const elevationDown = rows.some((row) => row.alasan === 'elevasi_tidak_tersedia');
+const together = elevationDown ? null : await concurrent();
+if (together) {
+  console.log(`  serentak ${CONCURRENT.join(', ')}: ${together.seluruhnya_ms} ms; /api/health selama itu median ${together.health_selama_hitungan.median_ms} ms, terlama ${together.health_selama_hitungan.maks_ms} ms (${together.health_selama_hitungan.n} permintaan, ${together.health_selama_hitungan.gagal} gagal)`);
+  if (together.sudah_tersimpan.length) console.log(`  catatan: ${together.sudah_tersimpan.join(', ')} sudah tersimpan di server, jadi tidak menguji hitungan serentak; pakai --serentak dengan kode lain.`);
+}
+const after = await others();
+
+const cold = rows.filter((row) => row.status === 'ada' && !row.dari_cache);
+const report = {
+  diukur: started.toISOString(),
+  server: API,
+  permintaan_ringan_ms: roundTrip,
+  batas_tersimpan_ms: cachedBelow,
+  elevasi_terjangkau: !elevationDown && rows.some((row) => row.status === 'ada'),
+  wilayah: rows,
+  hitungan_pertama_ms: cold.length ? { n: cold.length, tercepat: Math.min(...cold.map((r) => r.pertama_ms)), terlama: Math.max(...cold.map((r) => r.pertama_ms)) } : null,
+  serentak: together,
+  rute_lain: { sebelum: before, sesudah: after },
+  masalah: problems,
+};
+await mkdir(RESULTS, { recursive: true });
+const file = join(RESULTS, `cek-medan-${new URL(API).hostname.replace(/[^a-z0-9.-]/gi, '_')}.json`);
+await writeFile(file, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Hasil lengkap: ${file}`);
+if (problems.length) {
+  console.log(`\n${problems.length} masalah:`);
+  for (const message of problems) console.log(`  - ${message}`);
+  process.exitCode = 1;
+} else console.log('\nTidak ada masalah yang terdeteksi dari sisi HTTP. Memori dan CPU server diperiksa terpisah.');
