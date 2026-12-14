@@ -30,6 +30,7 @@ import { DISPLAY_DIGITS, elevationText, rangeRelation, slopeText, terrainReading
 import { buildFindings, MIN_RECORDS_FOR_READING, normalKind } from '../../web/src/lib/temuan-wilayah.js';
 import { readingHtml } from '../../web/src/ui/analisis-wilayah.js';
 import { patchHeadline } from '../../web/src/ui/infografis-wilayah.js';
+import { describeLiveBuild } from './build-tayang.mjs';
 
 const args = process.argv.slice(2);
 const option = (name, fallback = null) => {
@@ -308,6 +309,8 @@ function checkRegion(summary, overlap, terrain) {
 
 // ---------- jalankan ----------
 console.log(`Narasi analisis wilayah diperiksa terhadap ${API}${WITH_TERRAIN ? ' (dengan medan)' : ''}`);
+const liveBuild = await describeLiveBuild(API);
+if (liveBuild) console.log(liveBuild);
 let regions = (await get('/api/analisis-wilayah')).wilayah.map((region) => region.kode);
 if (option('kode')) regions = option('kode').split(',').map((kode) => kode.trim()).filter(Boolean);
 if (option('batas')) regions = regions.slice(0, Number(option('batas')));
@@ -335,7 +338,16 @@ const byRule = new Map();
 for (const violation of violations) byRule.set(violation.aturan, [...(byRule.get(violation.aturan) ?? []), violation]);
 console.log(`\n${analyses} analisis (${regions.length} wilayah × ${HAZARDS.length} bahaya), ${sentences} kalimat, ${Math.round((Date.now() - started) / 1000)} detik`);
 if (failed.length) console.log(`  ${failed.length} wilayah gagal dimuat: ${failed.slice(0, 5).map((f) => `${f.kode} (${f.galat})`).join('; ')}`);
-console.log(violations.length ? `\nPELANGGARAN: ${violations.length} pada ${byRule.size} aturan` : '\nTidak ada kalimat yang berlawanan dengan angkanya.');
+// Rute medan dijawab 404 untuk semua wilayah: rutenya belum ada di server itu.
+const noTerrainRoute = WITH_TERRAIN && failed.length > 0 && failed.every((f) => /\/medan\?.*HTTP 404/.test(f.galat));
+if (noTerrainRoute) console.log('  Server ini belum punya rute /api/analisis-wilayah/:kode/medan (deploy yang membawa bagian medan belum sampai). Jalankan `npm run rilis` untuk memastikannya.');
+// "Tidak ada yang berlawanan" hanya ditulis untuk yang memang diperiksa: bila tidak ada
+// analisis yang termuat, atau sebagian wilayah gagal dimuat, itu yang dikatakan.
+let verdict = '\nTidak ada kalimat yang berlawanan dengan angkanya.';
+if (violations.length) verdict = `\nPELANGGARAN: ${violations.length} pada ${byRule.size} aturan`;
+else if (analyses === 0) verdict = '\nTIDAK ADA YANG DIPERIKSA: tidak satu pun analisis berhasil dimuat, jadi hasil ini bukan tanda lulus.';
+else if (failed.length) verdict = `\nTidak ada yang berlawanan pada ${analyses} analisis yang termuat, tetapi ${failed.length} wilayah gagal dimuat: hasilnya belum lengkap.`;
+console.log(verdict);
 for (const [rule, list] of byRule) {
   console.log(`  ✗ ${rule}: ${list.length}`);
   for (const item of list.slice(0, 3)) console.log(`      ${item.kode} ${item.bahaya} ${item.nama}: ${item.text ?? JSON.stringify(item)}`);
@@ -350,6 +362,8 @@ const report = {
   wilayah: regions.length,
   analisis: analyses,
   kalimat: sentences,
+  // false bila ada wilayah yang gagal dimuat atau tidak ada yang diperiksa sama sekali.
+  lengkap: analyses > 0 && failed.length === 0,
   gagal_dimuat: failed,
   pelanggaran: violations,
   catatan: Object.fromEntries([...notes].sort().map(([name, list]) => [name, { jumlah: list.length, contoh: list.slice(0, 20) }])),
