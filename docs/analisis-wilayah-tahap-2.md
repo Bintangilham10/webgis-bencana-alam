@@ -283,19 +283,19 @@ Sekarang ada satu modul, `web/src/lib/temuan-wilayah.js`, yang menyusun kalimat 
 
 | Temuan | Dibuat bila | Kata-katanya mengikuti |
 |---|---|---|
-| Luas kelas tinggi | selalu (di panel sudah menjadi angka besar, jadi tidak diulang) | ada atau tidaknya kelas tinggi; raster tanpa sel berkelas; raster belum dimuat |
-| Bagian tanpa kelas | lebih dari 50% wilayah | "lebih dari separuh" atau, dari 95%, "hampir seluruh"; selalu "bukan aman" |
-| Bidang terluas | ada kelas tinggi | satu bidang (≥ 99,5%), "lebih dari separuh" (> 50%), "tidak terkumpul di satu tempat" (< 25%), atau netral |
-| Luas gabungan dua bahaya | luas gabungan sudah terhitung | bertumpang; "hampir tidak bertumpang" bila irisan di bawah 1% dari kelas tinggi yang lebih sempit; hanya satu bahaya yang punya kelas tinggi |
+| Luas kelas tinggi | selalu (di panel sudah menjadi angka besar, jadi tidak diulang) | ada atau tidaknya kelas tinggi; raster tanpa sel berkelas; raster belum dimuat. Bagian yang ada tidak ditulis 0% ("kurang dari 0,1%") |
+| Bagian tanpa kelas | lebih dari 50% wilayah | "lebih dari separuh" atau, dari 95%, "hampir seluruh"; selalu "bukan aman". Selagi masih ada sel berkelas, persennya tidak ditulis 100% ("lebih dari 99,9%") |
+| Bidang terluas | ada kelas tinggi | "satu bidang" hanya bila `jumlah_bagian` = 1 (dibaca dari geometri, bukan dari persennya); beberapa bidang dengan yang terluas ≥ 99,5%: jumlah bidang, luas yang terluas, dan bagiannya ("lebih dari 99,9%" bila membulat ke 100%); selebihnya "lebih dari separuh" (> 50%), "tidak terkumpul di satu tempat" (< 25%), atau netral |
+| Luas gabungan dua bahaya | luas gabungan sudah terhitung | bertumpang; "hampir tidak bertumpang" bila irisan di atas nol tetapi di bawah 1% dari kelas tinggi yang lebih sempit; "tidak bertumpang" bila irisannya persis nol; hanya satu bahaya yang punya kelas tinggi |
 | Medan: kelas tertinggi terhadap seluruh wilayah | medan terhitung dan ada kelas yang selnya cukup | lereng untuk longsor, ketinggian untuk banjir |
 | Medan: urutan kelas | ada pasangan yang berlawanan, atau urutannya searah ketat | "lebih curam daripada" dengan kedua angkanya, atau "naik bersama kelasnya" dengan semua angkanya. Nilai tengah yang sama tidak menghasilkan kalimat |
-| Medan: rentang tengah | ada kelas lain yang terukur | rentang kuartil kelas tertinggi bertumpang dengan kelas terdekat ("ukuran itu saja tidak membedakan kedua kelas") atau terpisah dari semuanya |
-| Catatan longsor | ada inventaris | di bawah 10 catatan tidak ditafsirkan; selebihnya selang 95% dibandingkan dengan bagian luasnya: lebih rapat, lebih jarang, atau "belum menunjukkan" |
-| Fasilitas | selalu | hitungan, atau "keterbatasan peta" bila tidak ada yang terpetakan |
-| Indikasi tiga hari | selalu | level dan hujan hari puncak; Normal; atau alasan tidak tersedia |
-| Jejak harian | paling sedikit 7 hari tersimpan | jumlah hari berlevel Waspada ke atas |
+| Medan: rentang tengah | ada kelas lain yang terukur | rentang kuartil kelas tertinggi bertumpang dengan kelas terdekat ("ukuran itu saja tidak membedakan kedua kelas"), terpisah dari semuanya, atau "bertemu tepat di" ujungnya bila ujung kedua rentang sama pada angka yang tampil |
+| Catatan longsor | ada inventaris | di bawah 10 catatan tidak ditafsirkan; bila wilayahnya tidak punya kelas tinggi, tidak dibandingkan ("kelas itu tidak ada di wilayah ini"); selebihnya selang 95% dibandingkan dengan bagian luasnya: lebih rapat, lebih jarang, atau "belum menunjukkan" |
+| Fasilitas | selalu | hitungan di sel kelas tinggi; jumlahnya saja bila wilayahnya tidak punya kelas tinggi; "keterbatasan peta" bila tidak ada yang terpetakan |
+| Indikasi tiga hari | selalu | level dan hujan hari puncak; Normal dengan alasannya sejauh tersimpan di run (skor di titik penentu di bawah ambang pertama, pemicu tercapai di titik berkelas rendah, atau tanpa titik pantau); atau alasan tidak tersedia |
+| Jejak harian | paling sedikit 7 hari berlevel tersimpan | jumlah hari berlevel Waspada ke atas; hari yang tersimpan tanpa level tidak dihitung |
 
-Ambang di kolom ketiga hanya memilih kata. Tidak ada bobot, ambang ilmiah, kelas, atau metode yang diubah atau ditambahkan.
+Ambang di kolom ketiga hanya memilih kata. Tidak ada bobot, ambang ilmiah, kelas, atau metode yang diubah atau ditambahkan. Baris tabel ini diperbarui pada putaran 2.13: hitungan dibaca dari hitungannya sendiri, bukan dari persentase yang sudah dibulatkan.
 
 Dari basis data lokal, 14 Desember 2026:
 
@@ -384,6 +384,56 @@ Bagian medan adalah satu-satunya bagian analisis wilayah yang bergantung pada su
 7. **Fitur lain.** Muat peta utama, cek risiko satu titik, dan Tanya SIGAP sekali masing-masing sesudah langkah 2, untuk memastikan tidak ada yang terganggu.
 
 Yang tidak bisa diuji di produksi: kegagalan sumber elevasi (tidak bisa dipicu dari luar; jalurnya diuji otomatis di server dan di browser dengan jawaban tiruan) dan batas waktu ubin (8 detik per percobaan, empat percobaan).
+
+### 2.13 Narasi diperiksa terhadap data semua kab/kota (14 Desember sore)
+
+Tinjauan independen berikutnya menemukan satu kalimat yang salah: Kabupaten Aceh Barat Daya (longsor) ditulis "Kelas tinggi berupa satu bidang yang bersambung" di panel, cerita, dan halaman 2 infografis, sementara tabel di halaman yang sama mencatat sembilan bidang. Sebabnya satu baris yang ditulis tiga kali: jumlah bidang disimpulkan dari persentase (`persen_kelas ≥ 99,5`), padahal jumlahnya sendiri ada di jawaban API (`jumlah_bagian`). Bidang terluas di sana mencakup 99,622% kelas tinggi; delapan bidang lainnya 4,6 km². Uji unitnya lulus karena angkanya buatan: ia menegaskan "100% dengan sembilan bidang = satu bidang".
+
+Usul perbaikannya (`jumlah_bagian = 1` untuk "satu bidang"; jumlah bidang disebut bila yang terluas mendominasi; "lebih dari 99,9%" bila persennya membulat ke 100% selagi bidangnya masih beberapa) diperiksa dan dipakai. Lalu pertanyaannya diperluas: di mana lagi kalimat mengatakan lebih daripada angkanya? Untuk menjawabnya semua penyusun narasi dijalankan atas jawaban API **514 kab/kota × 2 bahaya** (1.028 analisis, ±33.000 kalimat) dari salinan basis data produksi 13 Desember, dan tiap klaim dicocokkan dengan angka yang mendasarinya. Bagian medan dihitung untuk semua wilayah juga.
+
+| Yang ditemukan pada kode sebelum putaran ini | Analisis yang terkena | Sekarang |
+|---|---|---|
+| "Kelas tinggi berupa satu bidang" padahal bidangnya 2 sampai 14 | 4 dari 12 yang ditulis demikian (Aceh Barat Daya 9 bidang, Asmat 2, Puncak Jaya 14, Tapin 2) | "Kelas tinggi terdiri dari 9 bidang. Bidang terluas mencakup 1.213,7 km² atau 99,6% dari total luas kelas tinggi." Tapin: "lebih dari 99,9%" |
+| Level Normal dijelaskan "prakiraan hujan di titik pantau tidak mencapai ambang pemicu" | 66 dari 571 analisis berlevel Normal: 58 tidak punya titik pantau untuk bahaya itu, dan di 8 pemicu tingkat 1 tercapai di titik berkelas rendah (pada matriks level, pasangan itu Normal) | alasan dibaca dari yang tersimpan di run: tanpa titik pantau; pemicu tercapai di titik berkelas rendah, dengan tanggalnya; atau skor di titik penentu tiap hari di bawah ambang pertama. Bila tidak terurai, hanya "Normal" |
+| "Hampir tidak bertumpang tindih (0,0 km²)" untuk irisan yang persis nol | 123 dari 411 wilayah yang punya kelas tinggi banjir dan longsor (Kota Padang termasuk) | "tidak bertumpang tindih pada data ini" |
+| Bagian yang belum seluruhnya ditulis 100%: "Hampir seluruh wilayah (100,0%) tidak berkelas", "100 persen wilayah tidak berkelas", baris tabel "100,0%" | 10 analisis (mis. Merauke longsor: tanpa kelas 99,986%, kelas rendah 6,1 km²) | "lebih dari 99,9%" di kalimat, "> 99,9%" di tabel dan legenda |
+| Luas atau bagian yang ada ditulis nol: "0,00 km²", "0,0%" | 3 (irisan 0,0026 km² di Majalengka; kelas rendah 0,0016 km² di Banjarbaru dan 0,0002 km² di Kota Sukabumi) | "kurang dari 0,01 km²" di kalimat, "< 0,01" dan "< 0,1%" di tabel |
+| Kalimat diawali huruf kecil ("kurang dari 0,1% luas …") | 5 | huruf besar |
+| Catatan longsor dibandingkan dengan kelas tinggi yang tidak ada: "0,0% catatan … jatuh di kelas tinggi, yang luasnya 0,0% wilayah … belum menunjukkan catatan lebih rapat" | 2 dari 44 wilayah yang catatannya cukup (Kota Bogor, Kota Samarinda) | "tidak ada catatan yang jatuh di kelas tinggi; kelas itu tidak ada di wilayah ini pada data ini. Perbandingan dengan luas kelas tinggi tidak dibuat." |
+| Rentang catatan ditulis setepat hari ("1 Jan 2019 sampai …") padahal catatan di ujungnya hanya setepat tahun atau bulan | 13 dari 284 wilayah yang punya catatan (162 dari 1.884 catatan di inventaris memakai tanggal pengganti) | rentang setepat tahun di panel dan lembar ("2019 sampai 2024", "pada 2021"), seperti di cerita |
+| "0 dari N fasilitas berada di sel kelas tinggi" di wilayah yang tidak punya kelas tinggi | 100 dari 958 | "N fasilitas … berada di dalam wilayah; wilayah ini tidak punya sel kelas … tinggi pada data ini, jadi tidak ada yang dihitung di kelas itu." Bagian Fasilitas di panel dan kotak fasilitas di lembar satu halaman mengikuti keputusan yang sama (satu fungsi, `facilityReading`) |
+| Cerita membacakan kelas yang tidak ada sebagai "0 kilometer persegi atau 0 persen" | 53 | "Kelas sedang tidak ada di wilayah ini pada data ini." |
+| Cerita bertanya "Di bagian mana kelas tinggi paling banyak terlihat?" di wilayah tanpa kelas tinggi | 53 | pertanyaan itu hanya diajukan bila adegan jawabannya ada |
+| Rentang tengah medan ditulis "tidak bertumpang" padahal ujungnya sama pada angka yang tampil ("5–6 m" dan "6–8 m") | 7 | "kedua rentang itu bertemu tepat di 6 m" |
+| Catatan di bawah tabel kelas: "keempat baris berjumlah tepat seluas wilayah" | pada angka yang tampil, 399 dari 1.028 berselisih 0,05 sampai 0,2 km² (Kota Padang: 698,1 terhadap 698,2) | "berjumlah seluas wilayah …; pada angka yang sudah dibulatkan jumlahnya bisa berselisih 0,1 sampai 0,2 km²". Pada empat desimal jumlahnya tetap sama persis di semua wilayah |
+
+Empat hal dari pembacaan kode, tanpa kasus di data hari ini, ikut dibetulkan: judul adegan perbandingan "Dua ukuran, dua urutan" kini hanya dipakai bila kedua urutannya memang berlawanan; "sama pada salah satu ukuran" dibedakan dari "sama pada kedua ukuran", dan perbandingannya memakai angka yang tampil; catatan yang cukup tetapi tanpa raster kelas tidak lagi disebut "terlalu sedikit"; hari yang tersimpan tanpa level tidak dihitung sebagai hari yang levelnya tersimpan.
+
+Aturannya, yang sekarang tertulis di kepala `web/src/lib/temuan-wilayah.js`: **hitungan dibaca dari hitungannya sendiri** (jumlah bidang, irisan nol, ada atau tidaknya kelas), bukan dari persentase yang sudah dibulatkan; **bagian yang ada tidak ditulis nol, dan bagian yang belum seluruhnya tidak ditulis 100%**; **alasan sebuah level hanya ditulis bila tersimpan di run-nya**. Penjaga pembulatannya satu untuk tabel, kalimat, dan narasi (`shareKind` dan `areaKind` di `web/src/lib/analisis-wilayah.js`). Server membulatkan persen ke tiga desimal, jadi pemanggil yang tahu keadaannya dari angka lain (luas, jumlah bidang) menyebutkannya.
+
+**Yang tidak diubah, karena itu keputusan metode dan perlu dibahas dulu:**
+
+- **Urutan nilai tengah medan dengan selisih sangat kecil.** Dari 328 kalimat "kelas X lebih curam (atau terletak lebih rendah) daripada kelas Y … urutan kelas tidak searah", 82 bertumpu pada selisih nilai tengah paling banyak 0,2° atau 2 m (mis. "19 m, dibanding 20 m"). Dari 479 kalimat "naik (atau turun) bersama kelasnya", 96 memuat langkah sekecil itu. Pada elevasi berpiksel ±153 m selisih seperti itu belum tentu berarti. Kalimatnya menyebut kedua angkanya dan tidak salah secara harfiah, tetapi menentukan selisih terkecil yang layak disebut berarti menambah sebuah ambang. Hal yang sama berlaku untuk 24 kalimat "rentang itu bertumpang tindih, jadi … tidak membedakan kedua kelas" yang tumpangnya hanya 0,1 sampai 0,2° atau 1 sampai 2 m.
+- **Kelas yang dibaca di bagian medan.** Di 62 analisis kelas tinggi ada (menurut luas) tetapi sel contohnya kurang dari 30, jadi kalimat medan membaca kelas di bawahnya. Kelasnya disebut dengan namanya, jadi tidak ada klaim yang salah; ambang 30 sel tidak disentuh.
+- **Jumlah bidang memuat potongan kecil di garis batas.** Di Asmat dan Tapin bidang keduanya di bawah 0,01 km². Hitungannya tetap dari geometri yang dipotong di batas, dan halaman bidang terluas menuliskannya di "Cara membaca".
+- **Teks alasan dari aturan indikasi** ("tidak ada zona bahaya … seluas ≥ 1 km² di kab/kota ini") berasal dari perekam dan tidak diubah. Ia sejalan dengan data: tidak ada wilayah tanpa titik pantau yang luas berkelasnya 1 km² atau lebih.
+- **Tab Sintesis (fitur lain).** Kartu "Kerentanan dasar" menulis "tanah longsor 0%" untuk 4 kabupaten yang kelas tingginya ada tetapi di bawah 0,05% wilayah (hitung sel utuh; persennya dibulatkan server ke satu desimal, jadi browser tidak bisa membedakannya dari nol). Memperbaikinya berarti mengubah jawaban API tab itu dan ujinya, jadi tidak ikut putaran ini.
+
+**Supaya tidak terulang.** Uji unit dengan angka buatan hanya menguji keadaan yang terpikir oleh penulisnya, dan keadaan Aceh Barat Daya tidak terpikir. Pemeriksaan atas data sungguhan itu sekarang menjadi skrip tetap, `e2e/scripts/cek-narasi.mjs` (`npm run narasi` di `e2e/`): ia mengambil ringkasan, luas gabungan, dan (dengan `--medan`) bagian medan tiap kab/kota dari server yang berjalan, menyusun kalimatnya dengan modul yang sama dengan aplikasi, lalu memeriksa tiap klaim terhadap angkanya: "satu bidang" terhadap jumlah poligon, jumlah bidang yang disebut, 0% dan 100% terhadap luas yang sebenarnya, kalimat luas gabungan terhadap irisannya, kesimpulan catatan terhadap selangnya, alasan Normal terhadap teks alasan yang tersimpan per hari, hujan hari puncak, hitungan fasilitas dan jejak, dan kalimat rentang medan terhadap kuartilnya. Hanya membaca; untuk server kecil pakai `--batas` atau `--kode`.
+
+Hasil sesudah perbaikan, 14 Desember 2026:
+
+| Pemeriksaan | Hasil |
+|---|---|
+| `npm run narasi -- --medan` pada salinan basis data produksi 13 Desember (run indikasi 78), 514 kab/kota × 2 bahaya, dengan bagian medan | 1.028 analisis, 42.870 kalimat, tidak ada yang berlawanan dengan angkanya |
+| `npm run narasi` pada basis data lokal (run 15), 514 kab/kota × 2 bahaya | 1.028 analisis, 31.174 kalimat, tidak ada yang berlawanan dengan angkanya |
+| Uji unit (`npm run test:skrip`) | 67 dari 67; bagian analisis wilayah 43 (sebelumnya 29, tiga di antaranya mengunci perilaku lama) |
+| Uji browser analisis wilayah dan medan 3D, Chrome | 41 dari 41 (36 dan 5) |
+| Uji browser analisis wilayah, Edge desktop dan emulasi HP (konfigurasi sementara) | 36 dari 36 dan 7 dari 7 |
+| Uji mutasi: tiap perbaikan dibatalkan satu per satu | 35 dari 35 tertangkap (uji unit dan pemeriksa data untuk modul kalimat, uji browser untuk tempat pemanggilannya di panel, legenda, dan lembar) |
+| Uji lapisan P1 (di luar perubahan ini) | 4 lulus, 1 gagal seperti sebelumnya: "setiap lapisan tampil ≤ 3 detik" gagal pada lima lapisan dari sumber luar (ikon GDACS ditolak browser; dua layanan gambar BNPB tidak selesai dalam 30 detik; hujan terukur 9,8 detik; hujan satelit 3,07 detik). Tiga yang pertama adalah penolakan atau diamnya sumber. Dua angka waktu terakhir diukur selagi sapuan data lain berjalan di laptop yang sama dan server uji dijalankan tanpa penjadwal sinkronisasi, jadi tidak sebanding dengan putaran sebelumnya |
+
+Dua uji browser baru memakai data aktual: Aceh Barat Daya (kalimat panel, adegan "Bagian terluas", halaman 2 seri, salinan cetak, dan jumlah poligon kelas tinggi di data peta = `jumlah_bagian`) dan Kota Banjarbaru (baris kelas "< 0,01 km²", "< 0,1%", "> 99,9%"; fasilitas tanpa kelas tinggi; Normal tanpa titik pantau; cerita tanpa pertanyaan tentang kelas tinggi). Keduanya melewatkan diri dengan keterangan bila data dasarnya berubah. Tangkapan layar dan PDF seri Aceh Barat Daya sesudah perbaikan ada di `e2e/hasil/perbaikan-narasi-20261214/` (tidak ikut repositori).
 
 ## 3. Evaluasi suara narasi
 
