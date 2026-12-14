@@ -1,0 +1,26 @@
+{
+  "guid": "CBMitwFBVV95cUxPTDk3S3paeXB3UmNlOWk3eDFMQ2ZJd3FDUGt2YXkxbU9pam1iY0wwYXBRS0prQzVkeUdWWWRpXzNFeElrQmhoaDhscE9QWThIeVFOZzBrbVV0SFVXWGMyOEpRWThEeUoxWUIwVDVnN0F6Wm1HcDMydWdDOUJCazRjcFZ2WUR6R3NnbnI0ZVVDRE5DUk5RNnFOcm10Vl81VXFGSU9mc1I5YmxKMmZkc2ZuVWtjTEJkTk0",
+  "title": "Banjir 1,5 Meter Rendam Parung Panjang Bogor, Warga Dievakuasi - RCTI+",
+  "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPTDk3S3paeXB3UmNlOWk3eDFMQ2ZJd3FDUGt2YXkxbU9pam1iY0wwYXBRS0prQzVkeUdWWWRpXzNFeElrQmhoaDhscE9QWThIeVFOZzBrbVV0SFVXWGMyOEpRWThEeUoxWUIwVDVnN0F6Wm1HcDMydWdDOUJCazRjcFZ2WUR6R3NnbnI0ZVVDRE5DUk5RNnFOcm10Vl81VXFGSU9mc1I5YmxKMmZkc2ZuVWtjTEJkTk0?oc=5",
+  "source": "RCTI+",
+  "source_url": "https://www.rctiplus.com",
+  "published_at": "2026-12-14T01:15:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-14T22:30:47.143Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
