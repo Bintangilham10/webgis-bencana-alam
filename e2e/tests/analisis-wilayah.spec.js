@@ -23,6 +23,82 @@ const openLinked = async (page, kode, hazard = 'longsor') => {
 };
 const title = (page) => page.locator('#analysis-view .detail-title');
 const classPaths = (page) => page.locator('.leaflet-analysis-fill-pane path');
+// Bagian "Kelas terhadap medan". Elevasinya diambil server dari luar saat pertama
+// diminta untuk satu wilayah, jadi diberi waktu lebih lama daripada bagian lain.
+const terrain = (page) => page.locator('[data-section="medan"]');
+const terrainReady = (page) => expect(terrain(page).locator('.aw-range')).toHaveCount(2, { timeout: 120_000 });
+const whole = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
+const CLASS_LABELS = { tinggi: 'Tinggi', sedang: 'Sedang', rendah: 'Rendah', tanpa_kelas: 'Tanpa kelas' };
+// Jawaban /medan buatan (bukan angka sungguhan), hanya untuk menguji keadaan tampilan
+// yang tidak bisa dipicu dari data: sumber gagal, data yang tiba terlambat, dan kelas
+// yang selnya terlalu sedikit.
+const TERRAIN_SAMPLE = {
+  kode: PADANG,
+  bahaya: 'longsor',
+  sumber_kelas: 'InaRISK BNPB',
+  sumber_elevasi: 'Terrain Tiles (Mapzen/AWS); di Indonesia dari SRTM (NASA, USGS)',
+  zoom: 10,
+  min_sel_kelas: 30,
+  sumber: { id: 'terrain-tiles', lembaga: 'Terrain Tiles (Mapzen, AWS Open Data)', produk: 'Elevasi untuk bagian Kelas terhadap medan; di Indonesia dari SRTM (NASA, USGS)', tautan: 'https://registry.opendata.aws/terrain-tiles/', atribusi: 'Cantumkan Terrain Tiles (Mapzen/AWS) dan SRTM (NASA, USGS)' },
+  status: 'ada',
+  langkah_contoh: 1,
+  piksel_m: 153,
+  ubin: 4,
+  kelas: [
+    { id: 'tinggi', sel: 880, elevasi_m: { q1: 280, median: 560, q3: 930 }, lereng_derajat: { q1: 14, median: 17.5, q3: 21.5 } },
+    { id: 'sedang', sel: 270, elevasi_m: { q1: 160, median: 310, q3: 720 }, lereng_derajat: { q1: 10, median: 13, q3: 16 } },
+    { id: 'rendah', sel: 20, elevasi_m: null, lereng_derajat: null },
+    { id: 'tanpa_kelas', sel: 660, elevasi_m: { q1: 6, median: 12, q3: 45 }, lereng_derajat: { q1: 0.5, median: 0.9, q3: 1.5 } },
+  ],
+  seluruh: { sel: 1830, elevasi_m: { q1: 50, median: 330, q3: 830 }, lereng_derajat: { q1: 2.5, median: 13.2, q3: 18 } },
+};
+const fulfillJson = (route, body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
+// Pratinjau infografis yang sedang terbuka: halaman seri yang tampil, sumber di halaman
+// penutupnya, dan jumlah halaman PDF yang akan tercetak.
+const sheetDialog = (page) => page.locator('dialog.aw-dialog[open]');
+const seriesKeys = (page) => sheetDialog(page).locator('.aw-dialog__scaler .aw-sheet').evaluateAll((all) => all.map((sheet) => sheet.dataset.page));
+const printedKeys = (page) => page.locator('#aw-print .aw-sheet').evaluateAll((all) => all.map((sheet) => sheet.dataset.page));
+const listedSources = (page) => sheetDialog(page).locator('.aw-dialog__scaler .aw-page__sources li').evaluateAll((all) => all.map((li) => li.dataset.source));
+const pdfPages = async (page) => ((await page.pdf({ preferCSSPageSize: true, printBackground: true })).toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+// Halaman seri yang diharapkan dari jawaban API; medan = halaman medan ikut atau tidak.
+const expectedSeries = (summary, { medan }) => ['temuan', ...(summary.bahaya.petak_tinggi ? ['petak'] : []), ...(medan ? ['medan'] : []), ...(summary.riwayat.status === 'ada' ? ['catatan'] : []), 'indikasi', 'metode'];
+// Jawaban /medan yang ditahan sampai dilepas, atau gagal dulu (mode = 'gagal').
+async function holdTerrain(page, kode, answer = TERRAIN_SAMPLE) {
+  const hold = { mode: 'tahan', release: null, answer };
+  await page.route(`**/api/analisis-wilayah/${kode}/medan**`, async (route) => {
+    if (hold.mode === 'gagal') return fulfillJson(route, { error: 'Data elevasi sedang tidak bisa diambil. Coba lagi beberapa saat lagi.', reason: 'elevasi_tidak_tersedia' }, 503);
+    await new Promise((resolve) => (hold.release = resolve));
+    return fulfillJson(route, hold.answer);
+  });
+  hold.arrive = async () => {
+    await expect.poll(() => typeof hold.release).toBe('function');
+    const arrived = page.waitForResponse((response) => response.url().includes(`/api/analisis-wilayah/${kode}/medan`) && response.status() === 200);
+    hold.release();
+    hold.release = null;
+    await arrived;
+  };
+  return hold;
+}
+// Bagian garis batas wilayah yang benar-benar terlihat (0 sampai 1): 240 titik contoh
+// di sepanjang garis; sebuah titik terlihat bila berada di layar dan elemen teratas di
+// sana adalah peta, bukan kontrol peta, panel, atau bilah atas.
+const outlineVisibleShare = (page) =>
+  page.evaluate(() => {
+    const path = [...document.querySelectorAll('.leaflet-analysis-line-pane path')].at(-1);
+    if (!path) return 0;
+    const total = path.getTotalLength();
+    const matrix = path.getScreenCTM();
+    const samples = 240;
+    let visible = 0;
+    for (let i = 0; i < samples; i++) {
+      const p = path.getPointAtLength((total * i) / samples).matrixTransform(matrix);
+      if (p.x < 0 || p.y < 0 || p.x > window.innerWidth || p.y > window.innerHeight) continue;
+      if (!document.elementFromPoint(p.x, p.y)?.closest('.leaflet-control, .sidebar, .topbar, .map-hint')) visible += 1;
+    }
+    return visible / samples;
+  });
+const visibleToolGroups = (page) =>
+  page.locator('.map-toolbar .tool-group').evaluateAll((groups) => groups.filter((group) => group.offsetParent).map((group) => group.dataset.group ?? group.querySelector('[data-tool]')?.dataset.tool));
 
 test.describe('analisis wilayah', () => {
   test('panel, peta, dan API menampilkan angka yang sama; jumlah kelas = luas wilayah', async ({ page }) => {
@@ -252,6 +328,207 @@ test.describe('analisis wilayah', () => {
     await expect(section).toContainText('Menjumlahkan dua persentase saja akan menghitung irisan dua kali');
   });
 
+  test('kelas terhadap medan: kalimat, grafik rentang, dan tabel memakai angka API; bahaya kedua tanpa menghitung ulang', async ({ page }) => {
+    const errors = watchErrors(page);
+    await openLinked(page, PADANG);
+    await terrainReady(page);
+    const medan = await api(page, `${PADANG}/medan?bahaya=longsor`);
+    expect(medan.status).toBe('ada');
+    // Tiap sel masuk tepat satu kelas.
+    expect(medan.kelas.reduce((sum, k) => sum + k.sel, 0)).toBe(medan.seluruh.sel);
+    const section = terrain(page);
+    // Letaknya sesudah catatan kejadian, sebelum luas gabungan.
+    const order = await page.locator('.aw-body [data-section]').evaluateAll((els) => els.map((el) => el.dataset.section));
+    expect(order.indexOf('medan')).toBe(order.indexOf('riwayat') + 1);
+    expect(order.indexOf('gabungan')).toBe(order.indexOf('medan') + 1);
+
+    // Longsor: lereng disebut dan digambar lebih dulu. Angka di kanan tiap baris = nilai tengah dari API.
+    const charts = section.locator('.aw-range');
+    await expect(section.locator('.detail-subhead').first()).toContainText('Lereng');
+    const measured = medan.kelas.filter((k) => k.lereng_derajat);
+    expect(measured.length).toBeGreaterThan(0);
+    for (const k of measured) {
+      await expect(charts.nth(0).locator('.aw-range__row', { hasText: CLASS_LABELS[k.id] }).locator('.aw-range__value')).toHaveText(`${id.format(k.lereng_derajat.median)}°`);
+      await expect(charts.nth(1).locator('.aw-range__row', { hasText: CLASS_LABELS[k.id] }).locator('.aw-range__value')).toHaveText(`${whole.format(k.elevasi_m.median)} m`);
+    }
+    await expect(charts.nth(0).locator('.aw-range__row.is-whole .aw-range__value')).toHaveText(`${id.format(medan.seluruh.lereng_derajat.median)}°`);
+    await expect(charts.nth(0).locator('.aw-range__row')).toHaveCount(medan.kelas.length + 1);
+    // Kalimat pembuka menyebut kelas tertinggi yang terukur (API mengurutkan dari kelas tinggi).
+    const top = measured.find((k) => k.id !== 'tanpa_kelas') ?? measured[0];
+    await expect(section.locator('.aw-lead')).toContainText(`${id.format(top.lereng_derajat.median)}° dan ${whole.format(top.elevasi_m.median)} m`);
+
+    // Batang digambar pada sumbu yang tertulis: ujung kiri, ujung kanan, dan garis nilai
+    // tengah baris itu jatuh di kuartil pertama, kuartil ketiga, dan nilai tengahnya.
+    const drawn = await charts.nth(0).locator('.aw-range__row', { hasText: CLASS_LABELS[top.id] }).evaluate((row) => {
+      const box = (selector) => row.querySelector(selector).getBoundingClientRect();
+      const [track, bar, mid] = [box('.aw-range__track'), box('.aw-range__bar'), box('.aw-range__mid')];
+      const max = Number(row.closest('.aw-range').querySelector('.aw-range__ticks span:last-child').textContent.replace('.', '').replace(',', '.'));
+      const at = (x) => ((x - track.left) / track.width) * max;
+      return { q1: at(bar.left), q3: at(bar.right), median: at(mid.left + mid.width / 2), max };
+    });
+    const q = top.lereng_derajat;
+    expect(drawn.max).toBeGreaterThanOrEqual(q.q3);
+    for (const key of ['q1', 'median', 'q3']) expect(Math.abs(drawn[key] - q[key]), `${key} pada sumbu 0–${drawn.max}`).toBeLessThan(drawn.max * 0.02);
+
+    // Urutan yang berlawanan dengan urutan kelas ditulis bila ada di data, dan hanya bila ada.
+    const ranked = ['rendah', 'sedang', 'tinggi'].map((kelas) => measured.find((k) => k.id === kelas)).filter(Boolean);
+    const reversed = ranked.findIndex((k, i) => i + 1 < ranked.length && k.lereng_derajat.median > ranked[i + 1].lereng_derajat.median);
+    if (reversed >= 0) {
+      await expect(section.locator('.aw-reading')).toContainText(`${id.format(ranked[reversed].lereng_derajat.median)}°`);
+      await expect(section.locator('.aw-reading')).toContainText(`${id.format(ranked[reversed + 1].lereng_derajat.median)}°`);
+    } else await expect(section.locator('.aw-reading')).toHaveCount(0);
+    await expect(section).toContainText('bukan penjelasan sebab dan bukan model kerawanan');
+    await expect(section).toContainText('lebih landai daripada di lapangan');
+
+    // Tabel memuat angka yang sama, dan tetap terbuka saat panel disusun ulang (di sini
+    // karena wilayah pembanding dipilih); rincian lain tidak ikut terbuka.
+    const details = section.locator('details.aw-tableview');
+    await details.locator('summary').click();
+    const row = details.locator('tbody tr', { hasText: CLASS_LABELS[top.id] });
+    await expect(row).toContainText(new Intl.NumberFormat('id-ID').format(top.sel));
+    await expect(row).toContainText(`${whole.format(top.elevasi_m.median)} (${whole.format(top.elevasi_m.q1)}–${whole.format(top.elevasi_m.q3)})`);
+    await expect(row).toContainText(`${id.format(q.median)} (${id.format(q.q1)}–${id.format(q.q3)})`);
+    await page.locator('[data-action="aw-compare"]').selectOption(BANDUNG_BARAT);
+    await expect(page.locator('.aw-cmp__row')).toHaveCount(2);
+    expect(await terrain(page).locator('details.aw-tableview').evaluate((d) => d.open)).toBe(true);
+    expect(await page.locator('.aw-body details').evaluateAll((all) => all.filter((d) => d.open).length)).toBe(1);
+
+    // Bahaya kedua memakai sel dan elevasi yang sama; ketinggian disebut lebih dulu.
+    await page.locator('#analysis-view [data-hazard="banjir"]').click();
+    await ready(page);
+    await terrainReady(page);
+    const banjir = await api(page, `${PADANG}/medan?bahaya=banjir`);
+    expect(banjir.seluruh).toEqual(medan.seluruh);
+    await expect(terrain(page).locator('.detail-subhead').first()).toContainText('Ketinggian');
+    const wet = banjir.kelas.find((k) => k.elevasi_m && k.id !== 'tanpa_kelas') ?? banjir.kelas.find((k) => k.elevasi_m);
+    await expect(terrain(page).locator('.aw-lead')).toContainText(`${whole.format(wet.elevasi_m.median)} m dan ${id.format(wet.lereng_derajat.median)}°`);
+    saveResult('analisis-wilayah-medan', { wilayah: PADANG, piksel_m: medan.piksel_m, sel: medan.seluruh.sel, longsor: medan.kelas, banjir: banjir.kelas });
+    expect(errors).toEqual([]);
+  });
+
+  test('kelas terhadap medan: sumber elevasi gagal, coba lagi, data yang tiba saat cerita diputar, dan adegan ceritanya', async ({ page }) => {
+    const errors = watchErrors(page);
+    let mode = 'gagal';
+    let release = null;
+    await page.route(`**/api/analisis-wilayah/${PADANG}/medan**`, async (route) => {
+      if (mode === 'gagal') return fulfillJson(route, { error: 'Data elevasi sedang tidak bisa diambil. Coba lagi beberapa saat lagi.', reason: 'elevasi_tidak_tersedia' }, 503);
+      await new Promise((resolve) => (release = resolve));
+      return fulfillJson(route, TERRAIN_SAMPLE);
+    });
+    await openLinked(page, PADANG);
+    const section = terrain(page);
+    await expect(section.locator('.aw-state')).toContainText('Bagian ini belum tersedia');
+    await expect(section.locator('.aw-state')).toContainText('Server belum berhasil mengambil data elevasi');
+    await expect(section.locator('.aw-state')).toContainText('Bagian lain di panel ini tetap berlaku');
+    // Bagian lain memang tetap ada.
+    await expect(page.locator('.aw-finding__value')).toBeVisible();
+    await expect(page.locator('[data-section="gabungan"] .aw-sets')).toBeVisible({ timeout: 30_000 });
+
+    // Coba lagi (dari papan ketik) memuat bagian ini saja; panel lain tidak dimuat ulang.
+    // Tombolnya hilang saat bagian dimuat, jadi fokus pindah ke judul bagian itu.
+    mode = 'tahan';
+    await section.locator('[data-action="aw-terrain-retry"]').focus();
+    await page.keyboard.press('Enter');
+    await expect(section).toContainText('Menghitung ketinggian dan lereng tiap kelas');
+    await expect(section.locator('h2')).toBeFocused();
+    await expect(page.locator('.aw-finding__value')).toBeVisible();
+    await expect.poll(() => typeof release).toBe('function');
+
+    // Cerita dimulai selagi medan masih dihitung: tanpa angkanya dan tanpa medan 3D
+    // (gerakan dikurangi), adegan medan tidak ada.
+    const chapterTitles = () => page.locator('.aw-story__steps button').evaluateAll((buttons) => buttons.map((button) => button.title));
+    await page.locator('[data-action="aw-story"]').click();
+    await expect(page.locator('.aw-story__title')).toHaveText('Temuan utama');
+    expect(await chapterTitles()).not.toContain('Bentuk medan');
+    // Datanya tiba saat cerita diputar. Panelnya tersembunyi, jadi baru disusun ulang
+    // begitu cerita selesai.
+    const arrived = page.waitForResponse((response) => response.url().includes(`/api/analisis-wilayah/${PADANG}/medan`) && response.status() === 200);
+    release();
+    await arrived;
+    await page.locator('[data-story="exit"]').click();
+    await expect(section.locator('.aw-range')).toHaveCount(2);
+    await expect(section.locator('.aw-lead')).toContainText('17,5° dan 560 m');
+    await expect(section.locator('.aw-lead')).toContainText('sel tanpa kelas: 0,9° dan 12 m');
+    // Kelas dengan 20 sel: jumlahnya ditulis, ringkasannya tidak.
+    await expect(section.locator('.aw-range').first().locator('.aw-range__row.is-short')).toContainText('20 sel, terlalu sedikit untuk diringkas');
+    await expect(section.locator('.aw-reading')).toHaveCount(0);
+
+    // Cerita berikutnya memuat adegan medan di peta 2D, dengan angka yang sama.
+    await page.locator('[data-action="aw-story"]').click();
+    const titles = await chapterTitles();
+    expect(titles).toContain('Bentuk medan');
+    await page.locator('.aw-story__steps button').nth(titles.indexOf('Bentuk medan')).click();
+    await expect(page.locator('.aw-story__title')).toHaveText('Bentuk medan');
+    await expect(page.locator('html')).not.toHaveClass(/is-3d/);
+    await expect(page.locator('.aw-story__figure strong')).toHaveText('17,5°');
+    const beats = page.locator('.aw-story__text [data-beat]');
+    await expect(beats).toHaveCount(5);
+    await expect(beats.nth(0)).toHaveText('Nilai tengah lereng dan ketinggian sel kelas tinggi adalah 17,5 derajat dan 560 meter.');
+    await expect(beats.nth(1)).toHaveText('Untuk sel tanpa kelas, 0,9 derajat dan 12 meter.');
+    // Yang terbaca dari angkanya, dengan kalimat yang sama dengan panel (bentuk dibacakan).
+    await expect(beats.nth(2)).toHaveText('Nilai tengah lereng naik bersama kelasnya: sedang 13 derajat dan tinggi 17,5 derajat.');
+    await expect(beats.nth(3)).toHaveText(
+      'Separuh sel kelas tinggi berlereng 14 sampai 21,5 derajat, dan separuh sel kelas sedang 10 sampai 16 derajat: kedua rentang itu bertumpang tindih, jadi pada data ini lereng saja tidak membedakan kedua kelas.',
+    );
+    await expect(beats.nth(4)).toContainText('berpiksel sekitar 153 meter');
+    // Tiap ketukan menyorot kelas yang sedang disebut: kelas tinggi, lalu bagian tanpa kelas.
+    const opacities = () => classPaths(page).evaluateAll((paths) => paths.map((p) => Number(p.getAttribute('fill-opacity'))).sort());
+    await expect(beats.nth(0)).toHaveClass(/is-now/);
+    await expect.poll(opacities).toEqual([0.1, 0.1, 0.1, 0.8]);
+    await expect(beats.nth(1)).toHaveClass(/is-now/, { timeout: 20_000 });
+    await expect.poll(opacities).toEqual([0.1, 0.1, 0.1, 0.9]);
+    await page.locator('[data-story="exit"]').click();
+    await expect(page.locator('.aw-finding')).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test('bagian yang tiba belakangan tidak menggeser bagian yang sedang dibaca', async ({ page }) => {
+    let release = null;
+    await page.route(`**/api/analisis-wilayah/${PADANG}/medan**`, async (route) => {
+      await new Promise((resolve) => (release = resolve));
+      return fulfillJson(route, TERRAIN_SAMPLE);
+    });
+    await openLinked(page, PADANG);
+    await expect(terrain(page)).toContainText('Menghitung ketinggian dan lereng tiap kelas');
+    await expect(page.locator('[data-section="gabungan"] .aw-sets')).toBeVisible({ timeout: 30_000 });
+    // Selama medan dihitung: temuannya ditulis "menyusul", dan sumber elevasi belum dicantumkan.
+    const findings = page.locator('[data-section="temuan"]');
+    await expect(findings).toContainText('Temuan dari medan menyusul begitu hitungannya selesai');
+    await expect(findings.locator('[data-evidence="medan"]')).toHaveCount(0);
+    await expect(page.locator('[data-section="sumber"]')).not.toContainText('Terrain Tiles');
+    // Pengguna sedang membaca bagian fasilitas, di bawah bagian medan yang masih dihitung.
+    const facilities = page.locator('[data-section="fasilitas"]');
+    await facilities.evaluate((el) => el.scrollIntoView({ block: 'start' }));
+    const top = () => facilities.evaluate((el) => el.getBoundingClientRect().top);
+    const height = () => terrain(page).evaluate((el) => el.getBoundingClientRect().height);
+    const [before, loadingHeight] = [await top(), await height()];
+    await expect.poll(() => typeof release).toBe('function');
+    release();
+    await terrainReady(page);
+    // Bagian medan menjadi jauh lebih tinggi, tetapi bagian yang sedang dibaca tetap di tempatnya.
+    expect((await height()) - loadingHeight).toBeGreaterThan(150);
+    expect(Math.abs((await top()) - before)).toBeLessThanOrEqual(2);
+    // Temuan medan dan sumber elevasinya kini ada (bagian di atas yang sedang dibaca).
+    await expect(findings.locator('[data-evidence="medan"] li')).toHaveCount(3);
+    await expect(findings).not.toContainText('menyusul');
+    await expect(page.locator('[data-section="sumber"]')).toContainText('Terrain Tiles');
+  });
+
+  test('kelas terhadap medan: wilayah tanpa sel dan sel yang terlalu sedikit ditulis apa adanya', async ({ page }) => {
+    let answer = { ...TERRAIN_SAMPLE, status: 'tanpa_sel', kelas: [], seluruh: null };
+    await page.route(`**/api/analisis-wilayah/${PADANG}/medan**`, (route) => fulfillJson(route, answer));
+    await openLinked(page, PADANG);
+    await expect(terrain(page)).toContainText('lebih kecil dari satu sel raster kelas');
+    await expect(terrain(page).locator('.aw-range')).toHaveCount(0);
+
+    const few = { sel: 29, elevasi_m: null, lereng_derajat: null };
+    answer = { ...TERRAIN_SAMPLE, kelas: [{ id: 'tanpa_kelas', ...few }], seluruh: few };
+    await page.goto(`/?analisis=${PADANG}`);
+    await ready(page);
+    await expect(terrain(page)).toContainText('hanya punya 29 sel raster kelas, terlalu sedikit untuk diringkas (paling sedikit 30 sel)');
+    await expect(terrain(page).locator('.aw-range')).toHaveCount(0);
+  });
+
   test('cerita peta: mulai dari tombol, jeda, lanjut, langkah, dan keluar', async ({ page }) => {
     const errors = watchErrors(page);
     await openLinked(page, PADANG);
@@ -300,6 +577,108 @@ test.describe('analisis wilayah', () => {
     expect(errors).toEqual([]);
   });
 
+  test('cerita sebagai panggung: pembuka dari provinsi, kalimat ditandai, bab, papan ketik, jeda saat peta digeser', async ({ page }) => {
+    const errors = watchErrors(page);
+    await openLinked(page, PADANG);
+    const legend = page.locator('.map-legend');
+    await expect(legend).toHaveClass(/is-open/);
+    await page.locator('[data-action="aw-story"]').click();
+    const toggle = page.locator('[data-story="toggle"]');
+    const count = page.locator('.aw-story__count');
+    const beats = page.locator('.aw-story__text [data-beat]');
+    await expect(toggle).toContainText('Jeda');
+
+    // Petanya menjadi panggung: legenda dan alat peta dilipat, kolom cari disembunyikan,
+    // dan kunci warna kelas pindah ke kartu cerita.
+    await expect(legend).not.toHaveClass(/is-open/);
+    expect(await visibleToolGroups(page)).toEqual(['fold']);
+    await expect(page.locator('#search')).toBeHidden();
+    await expect(page.locator('.aw-story__key li')).toHaveCount((await api(page, `${PADANG}?bahaya=longsor`)).bahaya.kelas.filter((k) => k.luas_km2 > 0).length + 1);
+
+    // Ketukan pertama: pandangan provinsi. Garis besar provinsinya tampil, kelas belum,
+    // dan kalimat pertama yang ditandai.
+    await expect(beats.nth(0)).toHaveClass(/is-now/);
+    await expect(beats.nth(0)).toContainText('berada di Sumatera Barat');
+    await expect(page.locator('.leaflet-analysis-line-pane path')).toHaveCount(3);
+    expect(await classPaths(page).evaluateAll((paths) => paths.every((path) => path.getAttribute('fill-opacity') === '0'))).toBe(true);
+    // Ketukan kedua: kamera ke wilayahnya, kelas tinggi muncul, garis provinsi hilang.
+    await expect(beats.nth(1)).toHaveClass(/is-now/, { timeout: 15_000 });
+    await expect(beats.nth(0)).not.toHaveClass(/is-now/);
+    await expect(page.locator('.leaflet-analysis-line-pane path')).toHaveCount(2);
+    expect(await classPaths(page).evaluateAll((paths) => paths.filter((path) => Number(path.getAttribute('fill-opacity')) > 0).length)).toBe(1);
+    await expect.poll(() => outlineVisibleShare(page)).toBeGreaterThan(0.98);
+
+    // Papan ketik: K menjeda (adegan tampil utuh, tanpa kalimat yang ditandai), panah
+    // berpindah adegan, Home kembali ke awal.
+    await page.keyboard.press('k');
+    await expect(toggle).toContainText('Lanjut');
+    await expect(page.locator('.aw-story__text .is-now')).toHaveCount(0);
+    await page.keyboard.press('ArrowRight');
+    await expect(count).toContainText('Adegan 2 dari');
+    await page.keyboard.press('ArrowLeft');
+    await expect(count).toContainText('Adegan 1 dari');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Home');
+    await expect(count).toContainText('Adegan 1 dari');
+
+    // Bab: tiap adegan bisa dituju langsung, dan namanya terbaca pembaca layar.
+    const chapters = page.locator('.aw-story__steps button');
+    await expect(chapters.nth(1)).toHaveAttribute('aria-label', 'Adegan 2: Sebaran kelas');
+    await chapters.nth(1).click();
+    await expect(count).toContainText('Adegan 2 dari');
+    await expect(chapters.nth(1)).toHaveAttribute('aria-current', 'step');
+    // Saat dijeda peta bebas dijelajahi: kelas bisa disorot dengan klik.
+    await expect.poll(() => outlineVisibleShare(page)).toBeGreaterThan(0.98);
+
+    // Adegan "Bagian terluas" menjawab pertanyaan adegan sebelumnya dengan angka dari
+    // API: bidang kelas tinggi terluas yang bersambung, dan kamera mendekat ke sana.
+    const patch = (await api(page, `${PADANG}?bahaya=longsor`)).bahaya.petak_tinggi;
+    expect(patch.terluas_km2).toBeGreaterThan(0);
+    await expect(chapters.nth(2)).toHaveAttribute('aria-label', 'Adegan 3: Bagian terluas');
+    await chapters.nth(2).click();
+    await expect(page.locator('.aw-story__figure strong')).toHaveText(`${id.format(patch.terluas_km2)} km²`);
+    await expect(page.locator('.aw-story__text')).toContainText(`${id.format(patch.persen_kelas)} persen dari seluruh kelas tinggi`);
+    expect(await classPaths(page).evaluateAll((paths) => paths.filter((path) => Number(path.getAttribute('fill-opacity')) > 0).length)).toBe(1);
+
+    // Berpindah adegan secepat mungkin (provinsi, wilayah, bagian wilayah) tidak boleh
+    // meninggalkan lapisan peta pada zoom yang lama: tidak ada ubin lama yang tersisa
+    // dalam keadaan diperbesar.
+    for (const i of [0, 2, 1, 0, 1]) await chapters.nth(i).click();
+    await expect(count).toContainText('Adegan 2 dari');
+    await expect
+      .poll(() => page.locator('.leaflet-tile-container').evaluateAll((levels) => Math.max(...levels.map((level) => Number(level.style.transform.match(/scale\(([^)]+)\)/)?.[1] ?? 1)))))
+      .toBeLessThan(2);
+    await expect.poll(() => outlineVisibleShare(page)).toBeGreaterThan(0.98);
+
+    // Menggeser peta saat cerita diputar menjedanya, dengan keterangan.
+    await toggle.click();
+    await expect(toggle).toContainText('Jeda');
+    const map = await page.locator('#map').boundingBox();
+    const from = { x: map.x + map.width * 0.75, y: map.y + map.height * 0.3 };
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(from.x - 90, from.y + 40, { steps: 6 });
+    await page.mouse.up();
+    await expect(toggle).toContainText('Lanjut');
+    await expect(page.locator('.aw-story__note')).toContainText('Cerita dijeda karena peta digerakkan');
+    // Lanjut mengembalikan pandangan adegan itu.
+    await toggle.click();
+    await expect(toggle).toContainText('Jeda');
+    await expect.poll(() => outlineVisibleShare(page)).toBeGreaterThan(0.98);
+
+    // Adegan penutup menawarkan infografis; cerita ditutup dan legenda kembali terbuka.
+    await page.keyboard.press('k');
+    await chapters.last().click();
+    await page.locator('[data-story="print"]').click();
+    await expect(page.locator('dialog.aw-dialog[open] .aw-sheet h1')).toHaveText('Kota Padang');
+    await expect(page.locator('.aw-story')).toBeHidden();
+    await expect(page.locator('html')).not.toHaveClass(/is-story/);
+    await page.keyboard.press('Escape');
+    await expect(legend).toHaveClass(/is-open/);
+    await expect(page.locator('#search')).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
   test('infografis: pratinjau, lembar siap cetak, dan PDF satu halaman A4', async ({ page, browserName }) => {
     const errors = watchErrors(page);
     await openLinked(page, BANDUNG_BARAT);
@@ -334,6 +713,633 @@ test.describe('analisis wilayah', () => {
     await expect(page.locator('#aw-print')).toHaveCount(0);
     await expect(page.locator('html')).not.toHaveClass(/has-sheet/);
     expect(errors).toEqual([]);
+  });
+
+  test('infografis berseri: satu pokok per halaman dengan angka API, PDF sebanyak halamannya, lalu kembali ke satu halaman', async ({ page, browserName }) => {
+    const errors = watchErrors(page);
+    await openLinked(page, PADANG);
+    await terrainReady(page);
+    await expect(page.locator('[data-section="gabungan"] .aw-sets')).toBeVisible({ timeout: 30_000 });
+    const [summary, medan] = await Promise.all([api(page, `${PADANG}?bahaya=longsor`), api(page, `${PADANG}/medan?bahaya=longsor`)]);
+    await page.locator('[data-action="aw-print"]').click();
+    const dialog = page.locator('dialog.aw-dialog[open]');
+    const sheets = dialog.locator('.aw-dialog__scaler .aw-sheet');
+    // Bawaan tetap satu halaman ringkas.
+    await expect(sheets).toHaveCount(1);
+    await expect(dialog.locator('[data-mode="ringkas"]')).toHaveAttribute('aria-pressed', 'true');
+
+    // Halaman seri mengikuti data: pokok yang datanya tidak ada tidak dibuatkan halaman.
+    const expected = ['temuan'];
+    if (summary.bahaya.petak_tinggi) expected.push('petak');
+    if (medan.status === 'ada') expected.push('medan');
+    if (summary.riwayat.status === 'ada') expected.push('catatan');
+    expected.push('indikasi', 'metode');
+    const series = dialog.locator('[data-mode="seri"]');
+    await expect(series).toHaveText(`Seri ${expected.length} halaman`);
+    await series.click();
+    await expect(series).toHaveAttribute('aria-pressed', 'true');
+    await expect(sheets).toHaveCount(expected.length);
+    expect(await sheets.evaluateAll((all) => all.map((sheet) => sheet.dataset.page))).toEqual(expected);
+    // Salinan yang dicetak memuat halaman yang sama dengan pratinjau.
+    expect(await page.locator('#aw-print .aw-sheet').evaluateAll((all) => all.map((sheet) => sheet.dataset.page))).toEqual(expected);
+
+    // Tiap halaman bernomor, dan isinya berakhir di atas kaki halaman.
+    const pages = await sheets.evaluateAll((all) =>
+      all.map((sheet) => {
+        const body = sheet.querySelector('.aw-page__body');
+        const foot = sheet.querySelector('.aw-sheet__foot').getBoundingClientRect();
+        const end = Math.max(...[...body.children].map((el) => el.getBoundingClientRect().bottom));
+        return {
+          no: sheet.querySelector('.aw-page__no').textContent,
+          folio: sheet.querySelector('.aw-page__folio span:last-child').textContent,
+          fits: end <= foot.top + 0.5 && body.scrollHeight <= body.clientHeight + 1,
+          footInside: foot.bottom <= sheet.getBoundingClientRect().bottom + 0.5,
+        };
+      }),
+    );
+    pages.forEach((p, i) => {
+      expect(p.no).toBe(String(i + 1));
+      expect(p.folio).toBe(`Halaman ${i + 1} dari ${expected.length}`);
+      expect(p.fits, `isi halaman ${i + 1} muat`).toBe(true);
+      expect(p.footInside, `kaki halaman ${i + 1} di dalam lembar`).toBe(true);
+    });
+
+    // Angka tiap halaman berasal dari jawaban API yang sama dengan panel.
+    const sheet = (key) => dialog.locator(`.aw-dialog__scaler .aw-sheet[data-page="${key}"]`);
+    const high = summary.bahaya.kelas.find((k) => k.id === 'tinggi');
+    await expect(sheet('temuan').locator('.aw-page__title h1')).toHaveText(summary.wilayah.nama);
+    await expect(sheet('temuan').locator('.aw-sheet__value')).toHaveText(`${id.format(high.persen_wilayah)}%`);
+    expect(await sheet('temuan').locator('.aw-sheet__map path').count()).toBeGreaterThan(4);
+    if (summary.bahaya.petak_tinggi) {
+      const patch = summary.bahaya.petak_tinggi;
+      await expect(sheet('petak').locator('.aw-sheet__value')).toHaveText(`${id.format(patch.terluas_km2)} km²`);
+      await expect(sheet('petak')).toContainText(`${id.format(patch.persen_kelas)}%`);
+      // Peta halaman ini dimuat ke kotak bidang terluas dari API. Poligon yang ditegaskan
+      // (dipilih di browser dari geometri kelas tinggi) harus bidang yang sama: ia
+      // berada di tengah gambar dan memenuhi kotak itu pada sisi yang membatasi.
+      const emphasis = await sheet('petak')
+        .locator('.aw-page__map > svg path[stroke-width="2.2"]')
+        .evaluate((path) => {
+          const box = path.getBBox();
+          const view = path.ownerSVGElement.viewBox.baseVal;
+          return { dx: box.x + box.width / 2 - view.width / 2, dy: box.y + box.height / 2 - view.height / 2, fillX: box.width / ((view.width - 36) / 1.36), fillY: box.height / ((view.height - 36) / 1.36) };
+        });
+      expect(Math.abs(emphasis.dx)).toBeLessThan(2);
+      expect(Math.abs(emphasis.dy)).toBeLessThan(2);
+      expect(Math.max(emphasis.fillX, emphasis.fillY)).toBeGreaterThan(0.98);
+      expect(Math.max(emphasis.fillX, emphasis.fillY)).toBeLessThan(1.02);
+      await expect(sheet('petak').locator('.aw-page__locator rect[stroke-dasharray]')).toHaveCount(1);
+    }
+    if (medan.status === 'ada') {
+      const top = medan.kelas.find((k) => k.lereng_derajat && k.id !== 'tanpa_kelas') ?? medan.kelas.find((k) => k.lereng_derajat);
+      // Angka besar halaman = nilai tengah lereng kelas tertinggi yang terukur; ketinggiannya di kalimat di bawahnya.
+      await expect(sheet('medan').locator('.aw-sheet__value')).toHaveText(`${id.format(top.lereng_derajat.median)}°`);
+      await expect(sheet('medan').locator('.aw-sheet__hero')).toContainText(`${whole.format(top.elevasi_m.median)} m`);
+      await expect(sheet('medan').locator('.aw-sheet__hero')).toContainText(`${id.format(medan.seluruh.lereng_derajat.median)}° untuk seluruh sel wilayah`);
+      await expect(sheet('medan').locator('.aw-range')).toHaveCount(2);
+      // Peta letak kelas ada di halaman itu, dengan skala batangnya.
+      expect(await sheet('medan').locator('.aw-page__fig .aw-sheet__map path').count()).toBeGreaterThan(4);
+      await expect(sheet('medan').locator('.aw-page__fig .aw-sheet__map')).toContainText('km');
+      await expect(sheet('medan')).toContainText('bukan penjelasan sebab dan bukan model kerawanan');
+      // Temuan medan selain angka besarnya: kalimat yang sama dengan panel.
+      const inPanel = await page.locator('[data-section="temuan"] [data-evidence="medan"] li:not([data-finding="medan-fokus"])').allInnerTexts();
+      expect(inPanel.length).toBeGreaterThan(0);
+      expect(await sheet('medan').locator('.aw-page__read li').allInnerTexts()).toEqual(inPanel);
+    }
+    if (summary.riwayat.status === 'ada') {
+      await expect(sheet('catatan').locator('.aw-sheet__value')).toHaveText(new Intl.NumberFormat('id-ID').format(summary.riwayat.jumlah));
+      await expect(sheet('catatan')).toContainText('bukan frekuensi longsor sebenarnya');
+    }
+    if (summary.indikasi.status === 'ada') {
+      await expect(sheet('indikasi').locator('.aw-page__level .level-pill')).toHaveText(summary.indikasi.label);
+      if (summary.indikasi.aturan) {
+        // Tiga hari dalam satu bagan: hujan, skor terhadap ambang, dan level tiap hari.
+        const rows = sheet('indikasi').locator('.aw-score--full .aw-score__row:not(.aw-score__head):not(.aw-score__axis)');
+        await expect(rows).toHaveCount(summary.indikasi.hari.length);
+        for (const [i, day] of summary.indikasi.hari.entries()) {
+          await expect(rows.nth(i).locator('.aw-score__num')).toHaveText(new Intl.NumberFormat('id-ID', { maximumFractionDigits: 1 }).format(day.hujan_mm));
+          await expect(rows.nth(i).locator('.level-pill')).toHaveText(day.label);
+          if (day.uraian?.cocok) await expect(rows.nth(i).locator('.aw-score__value')).toHaveText(new Intl.NumberFormat('id-ID', { maximumFractionDigits: 3 }).format(day.uraian.skor));
+        }
+        // Titik penentu digambar di peta kecil halaman itu.
+        if (summary.indikasi.titik) await expect(sheet('indikasi').locator('.aw-page__fig .aw-sheet__map circle')).toHaveCount(1);
+      }
+    }
+    await expect(sheet('indikasi')).toContainText('bukan peringatan resmi');
+    await expect(sheet('metode').locator('ol.aw-method > li')).toHaveCount(5);
+    // Daftar sumber = sumber yang dipakai seri ini: yang di ringkasan, dan sumber elevasi
+    // karena halaman medan ada. Tidak ada yang "tidak dimuat" pada seri lengkap ini.
+    expect(await listedSources(page)).toEqual([...summary.sumber.map((s) => s.id), ...(medan.status === 'ada' ? ['terrain-tiles'] : [])]);
+    if (expected.length === 6) await expect(sheet('metode').locator('[data-part="tidak-dimuat"]')).toHaveCount(0);
+
+    // Halaman pertama: yang terbaca dari data, dengan nomor halaman rinciannya.
+    const read = sheet('temuan').locator('.aw-page__read');
+    if (summary.bahaya.petak_tinggi) {
+      await expect(read.locator('[data-finding="petak"]')).toContainText(`${id.format(summary.bahaya.petak_tinggi.terluas_km2)} km²`);
+      await expect(read.locator('[data-finding="petak"] .aw-page__ref')).toHaveText(`hal. ${expected.indexOf('petak') + 1}`);
+    }
+    if (medan.status === 'ada') await expect(read.locator('[data-finding^="medan"] .aw-page__ref')).toHaveText(`hal. ${expected.indexOf('medan') + 1}`);
+    await expect(read.locator('[data-finding="indikasi"] .aw-page__ref')).toHaveText(`hal. ${expected.indexOf('indikasi') + 1}`);
+    await expect(read.locator('[data-finding="kelas"]')).toHaveCount(0);
+    // Tidak ada halaman yang perlu dirapatkan pada wilayah ini.
+    expect(await sheets.evaluateAll((all) => all.filter((s) => s.classList.contains('aw-sheet--compact')).length)).toBe(0);
+
+    if (browserName === 'chromium') {
+      const pdf = (await page.pdf({ preferCSSPageSize: true, printBackground: true })).toString('latin1');
+      expect((pdf.match(/\/Type\s*\/Page[^s]/g) ?? []).length).toBe(expected.length);
+      const [, , width, height] = /\/MediaBox\s*\[([^\]]+)\]/.exec(pdf)[1].trim().split(/\s+/).map(Number);
+      expect([Math.round(width), Math.round(height)]).toEqual([595, 842]);
+    }
+
+    // Kembali ke satu halaman: pratinjau dan salinan cetak ikut berganti.
+    await dialog.locator('[data-mode="ringkas"]').click();
+    await expect(sheets).toHaveCount(1);
+    await expect(page.locator('#aw-print .aw-sheet')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog.aw-dialog')).toHaveCount(0);
+    saveResult('analisis-wilayah-infografis-seri', { wilayah: summary.wilayah.nama, halaman: expected });
+    expect(errors).toEqual([]);
+  });
+
+  test('infografis saat medan masih dihitung: seri diberi keterangan, tetap bisa dicetak, dan "Perbarui seri" menambahkan halaman medan tanpa menutup dialog', async ({ page, browserName }) => {
+    const errors = watchErrors(page);
+    const hold = await holdTerrain(page, PADANG);
+    await openLinked(page, PADANG);
+    await expect(page.locator('[data-section="gabungan"] .aw-sets')).toBeVisible({ timeout: 30_000 });
+    await expect(terrain(page)).toContainText('Menghitung ketinggian dan lereng tiap kelas');
+    const summary = await api(page, `${PADANG}?bahaya=longsor`);
+    const without = expectedSeries(summary, { medan: false });
+    const withTerrain = expectedSeries(summary, { medan: true });
+
+    await page.locator('[data-action="aw-print"]').click();
+    const dialog = sheetDialog(page);
+    const note = dialog.locator('.aw-dialog__notes');
+    const series = dialog.locator('[data-mode="seri"]');
+    // Keterangan: seri belum memuat halaman medan. Belum ada yang bisa diperbarui.
+    await expect(note.locator('[data-note="medan"]')).toHaveAttribute('data-kind', 'memuat');
+    await expect(note).toContainText('masih dihitung, jadi seri ini belum memuat halaman medan');
+    await expect(dialog.locator('[data-action="refresh"]')).toHaveCount(0);
+    await expect(series).toHaveText(`Seri ${without.length} halaman`);
+    await series.click();
+    expect(await seriesKeys(page)).toEqual(without);
+    // Halaman penutup menuliskan apa yang tidak dimuat dan mengapa; sumber elevasi tidak
+    // dicantumkan karena tidak ada datanya di seri ini.
+    const absent = dialog.locator('.aw-dialog__scaler [data-absent="medan"]');
+    await expect(absent).toHaveAttribute('data-state', 'memuat');
+    await expect(absent).toContainText('belum selesai dihitung saat seri ini dibuat');
+    expect(await listedSources(page)).toEqual(summary.sumber.map((s) => s.id));
+    await expect(dialog.locator('.aw-dialog__stage')).not.toContainText('Terrain Tiles');
+    // Versi yang tersedia tetap bisa dicetak.
+    await expect(dialog.locator('[data-action="print"]')).toBeEnabled();
+    if (browserName === 'chromium') expect(await pdfPages(page)).toBe(without.length);
+
+    // Hitungannya selesai selagi pratinjau terbuka: lembar tidak berubah sendiri; yang
+    // berubah keterangannya, dengan tawaran "Perbarui seri".
+    await hold.arrive();
+    await expect(note.locator('[data-note="medan"]')).toHaveAttribute('data-kind', 'tiba');
+    await expect(note).toContainText('Halaman medan bisa ditambahkan ke seri');
+    expect(await seriesKeys(page)).toEqual(without);
+    await expect(series).toHaveText(`Seri ${without.length} halaman`);
+    await expect(absent).toHaveCount(1);
+    const stamp = () => dialog.locator('.aw-dialog__scaler .aw-page__folio span:first-child').first().innerText();
+    const madeAt = await stamp();
+
+    // "Perbarui seri" dari papan ketik: halaman medan masuk di tempatnya, bentuk tetap
+    // seri, salinan cetak ikut, dan dialog tidak ditutup.
+    const refresh = dialog.locator('[data-action="refresh"]');
+    await expect(refresh).toHaveText('Perbarui seri');
+    await refresh.focus();
+    await page.keyboard.press('Enter');
+    expect(await seriesKeys(page)).toEqual(withTerrain);
+    expect(await printedKeys(page)).toEqual(withTerrain);
+    await expect(series).toHaveText(`Seri ${withTerrain.length} halaman`);
+    await expect(series).toHaveAttribute('aria-pressed', 'true');
+    await expect(note).toContainText(`Diperbarui: seri kini ${withTerrain.length} halaman, memuat halaman medan.`);
+    await expect(refresh).toHaveCount(0);
+    await expect(note.locator('[data-note="medan"]')).toHaveCount(0);
+    await expect(dialog.locator('.aw-dialog__stage')).toBeFocused();
+    // Halaman medan memuat angka jawaban itu; halaman penutup dan nomor halaman ikut benar.
+    const terrainPage = dialog.locator('.aw-dialog__scaler .aw-sheet[data-page="medan"]');
+    await expect(terrainPage.locator('.aw-sheet__value')).toHaveText('17,5°');
+    await expect(terrainPage.locator('.aw-page__folio span:last-child')).toHaveText(`Halaman ${withTerrain.indexOf('medan') + 1} dari ${withTerrain.length}`);
+    await expect(absent).toHaveCount(0);
+    expect(await listedSources(page)).toEqual([...summary.sumber.map((s) => s.id), 'terrain-tiles']);
+    await expect(dialog.locator('.aw-dialog__scaler .aw-sheet[data-page="temuan"] [data-finding^="medan"] .aw-page__ref')).toHaveText(`hal. ${withTerrain.indexOf('medan') + 1}`);
+    // Ringkasannya tetap potret semula: waktu pembuatan lembar tidak berubah.
+    expect(await stamp()).toBe(madeAt);
+    if (browserName === 'chromium') expect(await pdfPages(page)).toBe(withTerrain.length);
+    // Bentuk satu halaman tidak memuat bagian medan, jadi tetap tanpa sumber elevasi.
+    await dialog.locator('[data-mode="ringkas"]').click();
+    await expect(dialog.locator('.aw-sheet__credits')).not.toContainText('Terrain Tiles');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog.aw-dialog')).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
+  test('infografis saat sumber elevasi gagal: versi yang tersedia tetap tercetak, "Coba lagi" dari dialog, lalu "Perbarui seri"', async ({ page, browserName }) => {
+    const errors = watchErrors(page);
+    const hold = await holdTerrain(page, PADANG);
+    hold.mode = 'gagal';
+    await openLinked(page, PADANG);
+    await expect(terrain(page).locator('.aw-state')).toContainText('Bagian ini belum tersedia');
+    const summary = await api(page, `${PADANG}?bahaya=longsor`);
+    const without = expectedSeries(summary, { medan: false });
+
+    await page.locator('[data-action="aw-print"]').click();
+    const dialog = sheetDialog(page);
+    const note = dialog.locator('.aw-dialog__notes');
+    await expect(note.locator('[data-note="medan"]')).toHaveAttribute('data-kind', 'gagal');
+    await expect(note).toContainText('Server belum berhasil mengambil data elevasi');
+    await expect(note).toContainText('Seri ini tanpa halaman medan; halaman lain tetap berlaku dan bisa dicetak');
+    await expect(dialog.locator('[data-action="refresh"]')).toHaveCount(0);
+    await dialog.locator('[data-mode="seri"]').click();
+    expect(await seriesKeys(page)).toEqual(without);
+    const absent = dialog.locator('.aw-dialog__scaler [data-absent="medan"]');
+    await expect(absent).toHaveAttribute('data-state', 'gagal');
+    await expect(absent).toContainText('data elevasi tidak berhasil diambil saat seri ini dibuat');
+    expect(await listedSources(page)).toEqual(summary.sumber.map((s) => s.id));
+    // Tidak ada rincian teknis kegagalan di lembar atau di keterangannya.
+    await expect(dialog).not.toContainText(/503|stack|amazonaws/i);
+    await expect(dialog.locator('[data-action="print"]')).toBeEnabled();
+    if (browserName === 'chromium') expect(await pdfPages(page)).toBe(without.length);
+
+    // "Coba lagi" dari dialog (papan ketik): bagian medan dimuat ulang, panel di
+    // belakangnya ikut, dan fokus pindah ke pratinjau karena tombolnya hilang.
+    hold.mode = 'tahan';
+    const retry = dialog.locator('[data-action="retry-terrain"]');
+    await retry.focus();
+    await page.keyboard.press('Enter');
+    await expect(note.locator('[data-note="medan"]')).toHaveAttribute('data-kind', 'memuat');
+    await expect(retry).toHaveCount(0);
+    await expect(dialog.locator('.aw-dialog__stage')).toBeFocused();
+    await expect(terrain(page)).toContainText('Menghitung ketinggian dan lereng tiap kelas');
+    expect(await seriesKeys(page)).toEqual(without);
+
+    await hold.arrive();
+    await expect(note.locator('[data-note="medan"]')).toHaveAttribute('data-kind', 'tiba');
+    await dialog.locator('[data-action="refresh"]').click();
+    expect(await seriesKeys(page)).toEqual(expectedSeries(summary, { medan: true }));
+    await expect(absent).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    // Panel di belakangnya juga sudah memuat bagian medan.
+    await expect(terrain(page).locator('.aw-range')).toHaveCount(2);
+    expect(errors).toEqual([]);
+  });
+
+  test('infografis: medan yang memang tidak ada ditulis sebabnya; jawaban untuk bahaya atau wilayah lain tidak pernah dipakai', async ({ page }) => {
+    let answer = { ...TERRAIN_SAMPLE, status: 'tanpa_sel', kelas: [], seluruh: null };
+    await page.route(`**/api/analisis-wilayah/${PADANG}/medan**`, (route) => fulfillJson(route, answer));
+    await openLinked(page, PADANG);
+    await expect(terrain(page)).toContainText('lebih kecil dari satu sel raster kelas');
+    const summary = await api(page, `${PADANG}?bahaya=longsor`);
+    const without = expectedSeries(summary, { medan: false });
+    await page.locator('[data-action="aw-print"]').click();
+    const dialog = sheetDialog(page);
+    const note = dialog.locator('.aw-dialog__notes');
+    // Bukan "masih dimuat" dan bukan "gagal": tidak ada tombol untuk hal yang memang tidak ada.
+    await expect(note.locator('[data-note="medan"]')).toHaveAttribute('data-kind', 'tidak-ada');
+    await expect(note).toContainText('Seri ini tanpa halaman medan. Wilayah ini lebih kecil dari satu sel raster kelas');
+    await expect(dialog.locator('[data-action="refresh"], [data-action="retry-terrain"]')).toHaveCount(0);
+    await dialog.locator('[data-mode="seri"]').click();
+    expect(await seriesKeys(page)).toEqual(without);
+    const absent = dialog.locator('.aw-dialog__scaler [data-absent="medan"]');
+    await expect(absent).toHaveAttribute('data-state', 'tidak_ada');
+    await expect(absent).toContainText('wilayah ini lebih kecil dari satu sel raster kelas');
+    expect(await listedSources(page)).toEqual(summary.sumber.map((s) => s.id));
+    await page.keyboard.press('Escape');
+
+    // Jawaban yang isinya untuk bahaya lain, lalu untuk wilayah lain: angkanya tidak
+    // tampil di panel, di temuan, maupun di lembar.
+    for (const wrong of [{ ...TERRAIN_SAMPLE, bahaya: 'banjir' }, { ...TERRAIN_SAMPLE, kode: BANDUNG_BARAT }]) {
+      answer = wrong;
+      await page.goto(`/?analisis=${PADANG}`);
+      await ready(page);
+      await expect(terrain(page).locator('.aw-state')).toContainText('bukan untuk wilayah dan bahaya yang sedang dibuka');
+      await expect(terrain(page).locator('.aw-range')).toHaveCount(0);
+      await expect(page.locator('[data-section="temuan"] [data-evidence="medan"]')).toHaveCount(0);
+      await expect(page.locator('[data-section="sumber"]')).not.toContainText('Terrain Tiles');
+      await page.locator('[data-action="aw-print"]').click();
+      await expect(note.locator('[data-note="medan"]')).toHaveAttribute('data-kind', 'gagal');
+      await dialog.locator('[data-mode="seri"]').click();
+      expect(await seriesKeys(page)).toEqual(without);
+      await expect(dialog).not.toContainText('17,5°');
+      await expect(dialog.locator('.aw-dialog__stage')).not.toContainText('Terrain Tiles');
+      await page.keyboard.press('Escape');
+    }
+  });
+
+  test('infografis: poligon peta ditunggu, luas gabungan yang terlambat ditawarkan lewat "Perbarui lembar", dan sumber banjir tanpa arsip longsor', async ({ page }) => {
+    const errors = watchErrors(page);
+    const held = { peta: null, gabungan: null };
+    await page.route(`**/api/analisis-wilayah/${PADANG}/peta**`, async (route) => {
+      await new Promise((resolve) => (held.peta = resolve));
+      return route.continue();
+    });
+    await page.route(`**/api/analisis-wilayah/${PADANG}/tumpang-tindih**`, async (route) => {
+      await new Promise((resolve) => (held.gabungan = resolve));
+      return route.continue();
+    });
+    // Medan dijawab langsung, supaya yang terlambat di sini hanya peta dan luas gabungan.
+    await page.route(`**/api/analisis-wilayah/${PADANG}/medan**`, (route) => fulfillJson(route, { ...TERRAIN_SAMPLE, bahaya: 'banjir' }));
+    await page.goto(`/?analisis=${PADANG}&bahaya=banjir`);
+    await expect(page.locator('.aw-finding')).toBeVisible({ timeout: 60_000 });
+    await expect(terrain(page).locator('.aw-range')).toHaveCount(2);
+
+    // Poligon kelas belum tiba: pratinjau belum dibuka, dan statusnya menjelaskan.
+    await page.locator('[data-action="aw-print"]').click();
+    await expect(page.locator('#analysis-view .detail-status')).toHaveText('Poligon kelas masih dimuat. Coba lagi sebentar.');
+    await expect(page.locator('dialog.aw-dialog')).toHaveCount(0);
+    await expect.poll(() => typeof held.peta).toBe('function');
+    held.peta();
+    await ready(page);
+
+    const [summary, overlap] = await Promise.all([api(page, `${PADANG}?bahaya=banjir`), api(page, `${PADANG}/tumpang-tindih`)]);
+    await page.locator('[data-action="aw-print"]').click();
+    const dialog = sheetDialog(page);
+    const note = dialog.locator('.aw-dialog__notes');
+    // Lembar ringkas menuliskan bahwa luas gabungan belum selesai, bukan "tidak tersedia".
+    const part = dialog.locator('.aw-dialog__scaler [data-part="gabungan"]');
+    await expect(part).toHaveAttribute('data-state', 'memuat');
+    await expect(part).toHaveText('Luas gabungan belum selesai dihitung saat lembar ini dibuat.');
+    await expect(note.locator('[data-note="gabungan"]')).toHaveAttribute('data-kind', 'memuat');
+    expect(await dialog.locator('.aw-sheet__map path').count()).toBeGreaterThan(4);
+    // Analisis banjir tidak memakai arsip PVMBG: tidak ada di ringkasan, kaki lembar, maupun daftar sumber seri.
+    expect(summary.sumber.map((s) => s.id)).not.toContain('pvmbg');
+    await expect(dialog.locator('.aw-sheet__credits')).not.toContainText('PVMBG');
+    await expect(dialog.locator('.aw-sheet__credits')).toContainText('InaRISK BNPB');
+
+    await expect.poll(() => typeof held.gabungan).toBe('function');
+    held.gabungan();
+    await expect(note.locator('[data-note="gabungan"]')).toHaveAttribute('data-kind', 'tiba');
+    await expect(part).toHaveCount(1);
+    const refresh = dialog.locator('[data-action="refresh"]');
+    await expect(refresh).toHaveText('Perbarui lembar');
+    await refresh.click();
+    await expect(part).toHaveCount(0);
+    await expect(dialog.locator('.aw-dialog__scaler .aw-sheet')).toContainText(`${id.format(overlap.gabungan.persen_wilayah)}% wilayah di kelas tinggi banjir, longsor, atau keduanya`);
+    await expect(note).toContainText('memuat luas gabungan banjir dan longsor');
+    await expect(note.locator('[data-note="gabungan"]')).toHaveCount(0);
+
+    await dialog.locator('[data-mode="seri"]').click();
+    expect(await listedSources(page)).toEqual([...summary.sumber.map((s) => s.id), 'terrain-tiles']);
+    for (const credit of await dialog.locator('.aw-dialog__scaler .aw-sheet__credits').allInnerTexts()) expect(credit).not.toContain('PVMBG');
+    // Halaman catatan tidak ada, dan sebabnya tertulis.
+    await expect(dialog.locator('.aw-dialog__scaler [data-absent="catatan"]')).toContainText('belum punya inventaris kejadian banjir bertitik');
+    await page.keyboard.press('Escape');
+    // Panel: daftar sumbernya juga tanpa PVMBG.
+    await expect(page.locator('[data-section="sumber"]')).not.toContainText('PVMBG');
+    expect(errors).toEqual([]);
+  });
+
+  test('run indikasi baru saat pratinjau terbuka hanya dicatat; lembar tetap memakai run potretnya', async ({ page }) => {
+    // Jam halaman dikendalikan, supaya penyegaran indikasi sepuluh menitan bisa dipicu;
+    // jawaban /api/outlook yang berikutnya diberi nomor run lebih tinggi satu.
+    await page.clock.install();
+    let bump = 0;
+    await page.route('**/api/outlook', async (route) => {
+      const response = await route.fetch();
+      const body = await response.json();
+      if (bump && body.run) body.run = { ...body.run, id: body.run.id + bump };
+      return route.fulfill({ response, json: body });
+    });
+    await openLinked(page, PADANG);
+    await terrainReady(page);
+    await expect(page.locator('[data-section="gabungan"] .aw-sets')).toBeVisible({ timeout: 30_000 });
+    const summary = await api(page, `${PADANG}?bahaya=longsor`);
+    test.skip(!summary.indikasi.run, 'belum ada run indikasi di basis data ini');
+    const shown = summary.indikasi.run.id;
+    await page.locator('[data-action="aw-print"]').click();
+    const dialog = sheetDialog(page);
+    const note = dialog.locator('.aw-dialog__notes');
+    await expect(dialog.locator('.aw-dialog__note')).toBeHidden();
+    await expect(dialog.locator('.aw-sheet__foot')).toContainText(`Indikasi dari run ${shown},`);
+
+    bump = 1;
+    await page.clock.fastForward('10:30');
+    // Dialog mencatat run baru itu, tanpa tombol: run baru berarti ringkasan baru, dan
+    // itu tidak pernah digabungkan ke lembar yang sedang terbuka.
+    await expect(note.locator('[data-note="run"]')).toHaveText(`Indikasi baru sudah dihitung (run ${shown + 1}). Lembar ini tetap memakai run ${shown}; untuk memakai run baru, tutup pratinjau ini lalu tekan Perbarui di panel.`);
+    await expect(dialog.locator('[data-action="refresh"], [data-action="retry-terrain"]')).toHaveCount(0);
+    await expect(dialog.locator('.aw-sheet__foot')).toContainText(`Indikasi dari run ${shown},`);
+    await dialog.locator('[data-mode="seri"]').click();
+    for (const text of await dialog.locator('.aw-dialog__scaler .aw-sheet').allInnerTexts()) expect(text).not.toContain(`run ${shown + 1}`);
+    await page.keyboard.press('Escape');
+    // Panel di belakangnya menawarkan pembaruan, seperti sebelum ada pratinjau.
+    await expect(page.locator('#analysis-view .notice')).toContainText(`Indikasi baru sudah dihitung (run ${shown + 1})`);
+  });
+
+  test('yang terbaca dari data: kalimat dari angka API, dikelompokkan menurut jenis bukti, dengan tautan ke rinciannya', async ({ page }) => {
+    const errors = watchErrors(page);
+    await openLinked(page, PADANG);
+    await terrainReady(page);
+    await expect(page.locator('[data-section="gabungan"] .aw-sets')).toBeVisible({ timeout: 30_000 });
+    const [summary, medan, overlap] = await Promise.all([api(page, `${PADANG}?bahaya=longsor`), api(page, `${PADANG}/medan?bahaya=longsor`), api(page, `${PADANG}/tumpang-tindih`)]);
+    const section = page.locator('[data-section="temuan"]');
+    // Letaknya langsung di bawah temuan utama, sebelum sebaran kelas.
+    expect((await page.locator('.aw-body [data-section]').evaluateAll((els) => els.map((el) => el.dataset.section))).slice(0, 2)).toEqual(['temuan', 'kelas']);
+    expect(await section.locator('.aw-read__group').evaluateAll((all) => all.map((group) => group.dataset.evidence))).toEqual(['bahaya', 'medan', 'kejadian', 'fasilitas', 'indikasi']);
+    // Luas kelas tinggi sudah menjadi angka besar di atasnya, jadi tidak diulang.
+    await expect(section.locator('[data-finding="kelas"]')).toHaveCount(0);
+
+    // Bidang terluas: angkanya dari API, kata-katanya mengikuti bagiannya.
+    const patch = summary.bahaya.petak_tinggi;
+    const patchText = section.locator('[data-finding="petak"]');
+    await expect(patchText).toContainText(`${id.format(patch.terluas_km2)} km²`);
+    if (patch.persen_kelas > 50 && patch.persen_kelas < 99.5) await expect(patchText).toHaveText(`Lebih dari separuh kelas tinggi (${id.format(patch.persen_kelas)}%) berada di satu bidang yang bersambung seluas ${id.format(patch.terluas_km2)} km².`);
+    // Luas gabungan: keempat angkanya ada di kalimatnya.
+    const union = section.locator('[data-finding="gabungan"]');
+    for (const value of [overlap.banjir_tinggi.luas_km2, overlap.longsor_tinggi.luas_km2]) await expect(union).toContainText(`${id.format(value)} km²`);
+    await expect(union).toContainText(`${id.format(overlap.gabungan.persen_wilayah)}% wilayah`);
+
+    // Medan: urutan yang berlawanan dengan urutan kelas disebut bila ada di data, dan hanya bila ada.
+    const measured = medan.kelas.filter((k) => k.lereng_derajat);
+    const ranked = ['rendah', 'sedang', 'tinggi'].map((kelas) => measured.find((k) => k.id === kelas)).filter(Boolean);
+    const reversed = ranked.findIndex((k, i) => i + 1 < ranked.length && k.lereng_derajat.median > ranked[i + 1].lereng_derajat.median);
+    const order = section.locator('[data-finding="medan-urutan"]');
+    if (reversed >= 0) {
+      await expect(order).toHaveText(
+        `Kelas ${ranked[reversed].id} lebih curam daripada kelas ${ranked[reversed + 1].id}: nilai tengah lerengnya ${id.format(ranked[reversed].lereng_derajat.median)}°, dibanding ${id.format(ranked[reversed + 1].lereng_derajat.median)}°. Urutan kelas tidak searah dengan lereng pada data ini.`,
+      );
+    } else if (ranked.every((k, i) => i === 0 || k.lereng_derajat.median > ranked[i - 1].lereng_derajat.median)) await expect(order).toContainText('naik bersama kelasnya');
+    const top = ranked.at(-1);
+    await expect(section.locator('[data-finding="medan-fokus"]')).toHaveText(`Nilai tengah lereng sel kelas ${top.id} ${id.format(top.lereng_derajat.median)}°, dibanding ${id.format(medan.seluruh.lereng_derajat.median)}° untuk seluruh sel wilayah.`);
+    await expect(section.locator('[data-finding="medan-tumpang"]')).toContainText(`${id.format(top.lereng_derajat.q1)}–${id.format(top.lereng_derajat.q3)}°`);
+
+    await expect(section.locator('[data-finding="catatan"]')).toContainText(`${summary.riwayat.jumlah} catatan gerakan tanah PVMBG`);
+    await expect(section.locator('[data-finding="fasilitas"]')).toHaveText(`${summary.fasilitas.di_kelas_tinggi} dari ${summary.fasilitas.jumlah} fasilitas yang terpetakan di OpenStreetMap berada di sel kelas tanah longsor tinggi.`);
+    if (summary.indikasi.status === 'ada') await expect(section.locator('[data-finding="indikasi"]')).toContainText(`: ${summary.indikasi.label}`);
+
+    // Tiap jenis bukti membawa batas tafsirnya sendiri: kelima hal itu tidak disamakan.
+    await expect(section.locator('[data-evidence="bahaya"] .aw-read__limit')).toContainText('bukan catatan kejadian dan bukan prakiraan');
+    await expect(section.locator('[data-evidence="medan"] .aw-read__limit')).toContainText('bukan penjelasan sebab dan bukan model kerawanan');
+    await expect(section.locator('[data-evidence="kejadian"] .aw-read__limit')).toContainText('Hanya kejadian yang dilaporkan dan diperiksa PVMBG');
+    await expect(section.locator('[data-evidence="indikasi"] .aw-read__limit')).toContainText('bukan peringatan resmi');
+    // Tidak ada kalimat sebab-akibat.
+    expect((await section.locator('.aw-read__list').allInnerTexts()).join(' ')).not.toMatch(/\b(karena|menyebabkan|penyebab|akibat|mengakibatkan|sehingga|dipicu)\b/i);
+    await expect(section).toContainText('disusun otomatis dari angka wilayah ini');
+
+    // "Lihat rinciannya" (papan ketik) membawa fokus ke judul bagiannya, yang lalu terlihat.
+    await section.locator('[data-evidence="medan"] [data-jump]').focus();
+    await page.keyboard.press('Enter');
+    await expect(terrain(page).locator('h2')).toBeFocused();
+    await expect(terrain(page).locator('h2')).toBeInViewport();
+    await expect(page.locator('[data-section="sumber"]')).toContainText('Terrain Tiles');
+
+    // Banjir: jenis buktinya tetap terpisah, dan kejadiannya ditulis tidak punya inventaris.
+    await page.locator('#analysis-view [data-hazard="banjir"]').click();
+    await ready(page);
+    await expect(page.locator('[data-section="temuan"] [data-finding="catatan"]')).toContainText('belum punya inventaris kejadian banjir bertitik');
+    await expect(page.locator('[data-section="temuan"] [data-finding="fasilitas"]')).toContainText('sel kelas banjir tinggi');
+    expect(errors).toEqual([]);
+  });
+
+  test('skor pemicu tiap hari digambar pada satu sumbu dengan tiga ambangnya', async ({ page }) => {
+    await openLinked(page, PADANG);
+    const summary = await api(page, `${PADANG}?bahaya=longsor`);
+    test.skip(summary.indikasi.status !== 'ada' || !summary.indikasi.aturan, 'indikasi tidak tersedia atau run beraturan lama: skala skor tidak digambar');
+    const section = page.locator('[data-section="indikasi"]');
+    await section.locator('details.aw-explain summary').click();
+    const chart = section.locator('.aw-score');
+    await expect(chart).toHaveCount(1);
+    const drawn = await chart.evaluate((el) => {
+      const number = (text) => Number(text.replace(/\./g, '').replace(',', '.'));
+      const max = number(el.querySelector('.aw-score__axis .aw-range__ticks span:last-child').textContent);
+      const rows = [...el.querySelectorAll('.aw-score__row:not(.aw-score__head):not(.aw-score__axis)')];
+      return {
+        max,
+        rows: rows.map((row) => {
+          const track = row.querySelector('.aw-score__track').getBoundingClientRect();
+          const at = (x) => ((x - track.left) / track.width) * max;
+          const dot = row.querySelector('.aw-score__dot')?.getBoundingClientRect();
+          return { value: row.querySelector('.aw-score__value').textContent, peak: row.classList.contains('is-peak'), dot: dot ? at(dot.left + dot.width / 2) : null, ticks: [...row.querySelectorAll('.aw-score__tick')].map((tick) => at(tick.getBoundingClientRect().left)) };
+        }),
+        labels: [...el.querySelectorAll('.aw-score__head .aw-score__tick b')].map((b) => b.textContent),
+      };
+    });
+    const { hari, aturan, puncak, level } = summary.indikasi;
+    expect(drawn.labels).toEqual(['1', '2', '3']);
+    expect(drawn.max).toBeGreaterThanOrEqual(aturan.ambang[2]);
+    expect(drawn.rows).toHaveLength(hari.length);
+    const near = (a, b) => Math.abs(a - b) < drawn.max * 0.02;
+    hari.forEach((day, i) => {
+      const row = drawn.rows[i];
+      // Garis ambang jatuh di nilai ambangnya, pada tiap baris.
+      row.ticks.forEach((tick, j) => expect(near(tick, aturan.ambang[j]), `ambang ${j + 1} hari ${day.tanggal}`).toBe(true));
+      if (day.uraian?.cocok) {
+        expect(near(row.dot, day.uraian.skor), `titik skor hari ${day.tanggal}`).toBe(true);
+        expect(row.value).toBe(new Intl.NumberFormat('id-ID', { maximumFractionDigits: 3 }).format(day.uraian.skor));
+        // Letak titik terhadap ambang sama dengan tingkat pemicu yang tersimpan.
+        expect(aturan.ambang.filter((threshold) => day.uraian.skor >= threshold).length).toBe(day.uraian.tingkat_pemicu);
+      } else expect(row.dot).toBeNull();
+      expect(row.peak).toBe(day.tanggal === puncak && level > 0);
+    });
+    await expect(section).toContainText('Skor adalah ukuran pemicu hujan, bukan peluang kejadian');
+  });
+
+  test('halaman penutup seri yang kepanjangan dirapatkan, dan bila tetap tidak muat dipecah menjadi dua halaman', async ({ page }) => {
+    // Catatan batas tafsir buatan ditambahkan ke ringkasan asli: tiga yang panjang, lalu
+    // empat belas (server paling banyak mengirim dua lebih banyak daripada untuk Kota Padang).
+    const longNotes = (n) => Array.from({ length: n }, (_, i) => ({ bagian: 'uji', jenis: `uji_${i}`, pesan: `Catatan uji ke-${i + 1}: ${'kalimat tambahan supaya halaman penutup melewati tinggi lembar. '.repeat(3)}`.trim() }));
+    const real = await api(page, `${PADANG}?bahaya=longsor`);
+    let extraNotes = [];
+    await page.route(`**/api/analisis-wilayah/${PADANG}?**`, (route) => fulfillJson(route, { ...real, kualitas: [...real.kualitas, ...extraNotes] }));
+    const openSeries = async () => {
+      await page.goto(`/?analisis=${PADANG}`);
+      await ready(page);
+      await page.locator('[data-action="aw-print"]').click();
+      const dialog = page.locator('dialog.aw-dialog[open]');
+      const label = await dialog.locator('[data-mode="seri"]').innerText();
+      await dialog.locator('[data-mode="seri"]').click();
+      const pages = await dialog.locator('.aw-dialog__scaler .aw-sheet').evaluateAll((all) =>
+        all.map((sheet) => {
+          const body = sheet.querySelector('.aw-page__body');
+          const foot = sheet.querySelector('.aw-sheet__foot').getBoundingClientRect();
+          const end = Math.max(...[...body.children].map((child) => child.getBoundingClientRect().bottom));
+          return { key: sheet.dataset.page, compact: sheet.classList.contains('aw-sheet--compact'), fits: end <= foot.top + 0.5 && foot.bottom <= sheet.getBoundingClientRect().bottom + 0.5 };
+        }),
+      );
+      const printed = await page.locator('#aw-print .aw-sheet').evaluateAll((all) => all.map((sheet) => ({ key: sheet.dataset.page, compact: sheet.classList.contains('aw-sheet--compact') })));
+      return { label, pages, printed };
+    };
+    const samePrint = ({ pages, printed }) => expect(printed).toEqual(pages.map(({ key, compact }) => ({ key, compact })));
+
+    // Tanpa tambahan: satu halaman penutup, tidak dirapatkan.
+    const plain = await openSeries();
+    expect(plain.pages.at(-1)).toEqual({ key: 'metode', compact: false, fits: true });
+
+    // Tiga catatan panjang: halaman penutup dirapatkan dan tetap satu halaman.
+    extraNotes = longNotes(3);
+    const tight = await openSeries();
+    expect(tight.pages.map((p) => p.key).at(-1)).toBe('metode');
+    expect(tight.pages.length).toBe(plain.pages.length);
+    expect(tight.pages.at(-1)).toEqual({ key: 'metode', compact: true, fits: true });
+    // Halaman lain yang isinya muat tidak ikut dirapatkan.
+    expect(tight.pages.slice(0, -1).some((p) => p.compact)).toBe(false);
+    samePrint(tight);
+
+    // Empat belas catatan panjang: tidak muat walau dirapatkan, jadi dipecah menjadi dua
+    // halaman, dan jumlah halaman pada tombolnya ikut bertambah.
+    extraNotes = longNotes(14);
+    const split = await openSeries();
+    expect(split.pages.map((p) => p.key).slice(-2)).toEqual(['metode', 'sumber']);
+    expect(split.pages.length).toBe(plain.pages.length + 1);
+    expect(split.label).toBe(`Seri ${plain.pages.length + 1} halaman`);
+    for (const p of split.pages) expect(p.fits, `halaman ${p.key} muat`).toBe(true);
+    samePrint(split);
+    await expect(page.locator('dialog.aw-dialog[open] .aw-sheet[data-page="sumber"] ul.aw-notes').first().locator('li')).toHaveCount(real.kualitas.length + 14);
+  });
+
+  test('halaman seri yang isinya kepanjangan memendekkan petanya lebih dulu; tidak ada isi yang terpotong', async ({ page }) => {
+    // Nama wilayah buatan yang sangat panjang (ringkasan lainnya asli) membuat kalimat
+    // temuan dan judul halaman pertama melipat ke lebih banyak baris.
+    const real = await api(page, `${PADANG}?bahaya=longsor`);
+    const longName = 'Kabupaten Uji Dengan Nama Yang Sengaja Dibuat Sangat Panjang Supaya Kalimat Temuannya Melipat';
+    await page.route(`**/api/analisis-wilayah/${PADANG}?**`, (route) => fulfillJson(route, { ...real, wilayah: { ...real.wilayah, nama: longName } }));
+    await openLinked(page, PADANG);
+    await terrainReady(page);
+    await expect(page.locator('[data-section="gabungan"] .aw-sets')).toBeVisible({ timeout: 30_000 });
+    await page.locator('[data-action="aw-print"]').click();
+    const dialog = sheetDialog(page);
+    await dialog.locator('[data-mode="seri"]').click();
+    const first = dialog.locator('.aw-dialog__scaler .aw-sheet[data-page="temuan"]');
+    await expect(first.locator('.aw-page__title h1')).toHaveText(longName);
+    const measured = await first.evaluate((sheet) => {
+      const body = sheet.querySelector('.aw-page__body');
+      const foot = sheet.querySelector('.aw-sheet__foot').getBoundingClientRect();
+      const scale = sheet.getBoundingClientRect().height / sheet.offsetHeight;
+      const map = sheet.querySelector('.aw-page__map > .aw-sheet__map');
+      const box = sheet.querySelector('.aw-page__map').getBoundingClientRect();
+      return {
+        mapHeight: Number.parseFloat(sheet.style.getPropertyValue('--map-h')),
+        drawnHeight: map.getBoundingClientRect().height / scale,
+        boxHeight: box.height / scale,
+        compact: sheet.classList.contains('aw-sheet--compact'),
+        fits: body.scrollHeight <= body.clientHeight + 1 && Math.max(...[...body.children].map((el) => el.getBoundingClientRect().bottom)) <= foot.top + 0.5,
+        findings: sheet.querySelectorAll('.aw-page__read li').length,
+      };
+    });
+    // Petanya lebih pendek daripada tinggi bawaannya (430 px), tetapi tidak di bawah batas
+    // terpendeknya (300 px), dan gambarnya memang setinggi itu di dalam kotaknya.
+    expect(measured.mapHeight).toBeLessThan(430);
+    expect(measured.mapHeight).toBeGreaterThanOrEqual(300);
+    expect(Math.abs(measured.drawnHeight - measured.mapHeight)).toBeLessThan(1.5);
+    expect(measured.boxHeight).toBeLessThan(measured.mapHeight + 4);
+    expect(measured.fits, 'isi halaman pertama muat di atas kakinya').toBe(true);
+    expect(measured.findings).toBeGreaterThanOrEqual(5);
+    // Halaman lain tidak ikut berubah bentuk.
+    expect(await dialog.locator('.aw-dialog__scaler .aw-sheet[data-page="indikasi"]').evaluate((sheet) => sheet.style.getPropertyValue('--map-h'))).toBe('');
+    // Salinan cetak membawa tinggi peta yang sama.
+    expect(Number.parseFloat(await page.locator('#aw-print .aw-sheet[data-page="temuan"]').evaluate((sheet) => sheet.style.getPropertyValue('--map-h')))).toBe(measured.mapHeight);
+  });
+
+  test('daftar metode dan langkah hitung di panel bernomor; batas tafsir berbutir', async ({ page }) => {
+    await openLinked(page, PADANG);
+    // Reset dasar situs (ul[class], ol[class]) dulu menghapus nomor dan indentasinya.
+    const style = (selector) => page.locator(selector).first().evaluate((el) => [getComputedStyle(el).listStyleType, getComputedStyle(el).paddingLeft]);
+    expect(await style('.aw-body ol.aw-method')).toEqual(['decimal', '18px']);
+    expect(await style('.aw-body ul.aw-notes')).toEqual(['disc', '18px']);
+    const summary = await api(page, `${PADANG}?bahaya=longsor`);
+    if (summary.indikasi.status === 'ada' && summary.indikasi.aturan) expect(await style('.aw-body ol.aw-steps')).toEqual(['decimal', '18px']);
   });
 
   test('keadaan gagal dibedakan: kode tak dikenal, API gagal, peta gagal, indikasi kedaluwarsa', async ({ page }) => {
@@ -566,7 +1572,243 @@ test.describe('suara narasi cerita (mesin suara tiruan)', () => {
   });
 });
 
+// Di HP peta analisis hanya setinggi beberapa ratus piksel. Yang diperiksa bukan hanya
+// letak tombol, tetapi berapa bagian wilayah yang benar-benar terlihat.
+async function checkPhoneLayout(page) {
+  const errors = watchErrors(page);
+  await openLinked(page, PADANG);
+  const view = page.viewportSize();
+  const noHorizontalScroll = async () => {
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(view.width);
+    expect(await page.locator('.aw-body').evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  };
+
+  // Analisis: alat peta terlipat di balik satu tombol, wilayah terlihat utuh.
+  expect(await visibleToolGroups(page)).toEqual(['fold']);
+  await expect.poll(() => outlineVisibleShare(page)).toBeGreaterThan(0.98);
+  await noHorizontalScroll();
+  // Tabel pembanding nasional (yang dulu melebarkan panel di 320 px) dibuka.
+  const national = page.locator('.aw-tableview summary', { hasText: 'Pembanding: seluruh Indonesia' });
+  if (await national.count()) {
+    await national.first().evaluate((el) => el.click());
+    await noHorizontalScroll();
+  }
+  // Alat tidak hilang, hanya terlipat: tombolnya membuka dan melipatnya lagi.
+  const fold = page.locator('[data-tool="fold"]');
+  await fold.click();
+  await expect(fold).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('[data-tool="terrain"]')).toBeVisible();
+  await fold.click();
+  expect(await visibleToolGroups(page)).toEqual(['fold']);
+
+  // Cerita: bilah atas dan legenda tersembunyi, alat tetap terlipat, kendali sebaris di
+  // dasar kartu, narasi terlihat di atasnya, dan wilayah tetap terlihat utuh.
+  await page.locator('[data-action="aw-story"]').evaluate((el) => el.click());
+  await expect(page.locator('.aw-story__title')).toBeVisible();
+  await page.locator('[data-story="toggle"]').click();
+  await page.locator('.aw-story__steps button').nth(1).click();
+  await expect(page.locator('.aw-story__count')).toContainText('Adegan 2 dari');
+  await expect(page.locator('.topbar')).toBeHidden();
+  await expect(page.locator('.map-legend')).toBeHidden();
+  expect(await visibleToolGroups(page)).toEqual(['fold']);
+  await expect.poll(() => outlineVisibleShare(page)).toBeGreaterThan(0.98);
+  const controls = await page.locator('.aw-story__controls [data-story]').evaluateAll((els) => els.filter((el) => el.offsetParent).map((el) => el.getBoundingClientRect().toJSON()));
+  expect(controls.length).toBeGreaterThanOrEqual(4);
+  for (const box of controls) {
+    expect(box.top).toBeCloseTo(controls[0].top, 0);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.bottom).toBeLessThanOrEqual(view.height);
+    expect(box.right).toBeLessThanOrEqual(view.width);
+  }
+  const text = await page.locator('.aw-story__text').boundingBox();
+  expect(text.y).toBeGreaterThan(view.height * 0.5);
+  expect(text.y + 40).toBeLessThan(controls[0].top);
+  await page.locator('[data-story="exit"]').click();
+  await expect(page.locator('.topbar')).toBeVisible();
+  await expect(page.locator('.aw-finding')).toBeVisible();
+  expect(errors).toEqual([]);
+}
+
+test.describe('cerita dengan gerakan biasa: medan 3D yang belum selesai dibuka', () => {
+  test.use({ reducedMotion: 'no-preference' });
+
+  test('meninggalkan adegan medan sebelum medannya siap menutup medan itu; kembali membukanya lagi', async ({ page }) => {
+    const errors = watchErrors(page);
+    await openLinked(page, PADANG);
+    await page.locator('[data-action="aw-story"]').click();
+    await page.locator('[data-story="toggle"]').click();
+    const chapters = page.locator('.aw-story__steps button');
+    const titles = await chapters.evaluateAll((buttons) => buttons.map((button) => button.title));
+    const terrain = titles.indexOf('Bentuk medan');
+    expect(terrain).toBeGreaterThan(0);
+    // Masuk adegan medan lalu langsung pergi: kode medan 3D baru diunduh saat itu,
+    // jadi medannya selesai dibuka setelah adegannya sudah berganti.
+    await chapters.nth(terrain).click();
+    await chapters.nth(terrain - 1).click();
+    await expect(page.locator('.aw-story__count')).toContainText(`Adegan ${terrain} dari`);
+    await page.waitForTimeout(6_000);
+    await expect(page.locator('html')).not.toHaveClass(/is-3d/);
+    // Kembali ke adegan medan: terbuka; keluar dari cerita: tertutup lagi.
+    await chapters.nth(terrain).click();
+    await expect(page.locator('html')).toHaveClass(/is-3d/, { timeout: 60_000 });
+    await page.locator('[data-story="exit"]').click();
+    await expect(page.locator('html')).not.toHaveClass(/is-3d/, { timeout: 30_000 });
+    expect(errors).toEqual([]);
+  });
+
+  test('melompat ke adegan medan saat peta masih di pandangan provinsi: kamera 3D tetap membingkai wilayahnya', async ({ page }) => {
+    const errors = watchErrors(page);
+    await openLinked(page, PADANG);
+    await page.locator('[data-action="aw-story"]').click();
+    // Cerita sedang diputar; ketukan pertamanya menampilkan seluruh provinsi.
+    await expect(page.locator('.aw-story__text [data-beat]').first()).toHaveClass(/is-now/);
+    const chapters = page.locator('.aw-story__steps button');
+    const titles = await chapters.evaluateAll((buttons) => buttons.map((button) => button.title));
+    await chapters.nth(titles.indexOf('Bentuk medan')).click();
+    // Dijeda supaya adegannya tidak berganti selagi medan disiapkan.
+    await page.keyboard.press('k');
+    await expect(page.locator('html')).toHaveClass(/is-3d/, { timeout: 60_000 });
+    // Pembesaran relief otomatis mengikuti jarak pandang: 1,5× sampai 4× untuk satu kota,
+    // 8× ke atas untuk satu provinsi. Kemiringannya pun sampai ke nilai untuk jarak itu.
+    const readout = page.locator('.map3d-readout');
+    await expect(readout).toContainText(/Relief diperbesar (1,5|2|3|4)× \(otomatis\) · miring 60°/, { timeout: 30_000 });
+    await page.waitForTimeout(3_000);
+    await expect(readout).toContainText(/Relief diperbesar (1,5|2|3|4)× \(otomatis\) · miring 60°/);
+    await page.locator('[data-story="exit"]').click();
+    await expect(page.locator('html')).not.toHaveClass(/is-3d/, { timeout: 30_000 });
+    expect(errors).toEqual([]);
+  });
+});
+
+// Bagian medan di HP: grafik dan tabelnya muat di lembar, dan ceritanya memuat adegan
+// medan di peta 2D (medan 3D tidak dipakai di HP).
+async function checkPhoneTerrain(page) {
+  const errors = watchErrors(page);
+  await openLinked(page, PADANG);
+  await terrainReady(page);
+  const view = page.viewportSize();
+  const section = terrain(page);
+  await section.locator('details.aw-tableview summary').evaluate((el) => el.click());
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(view.width);
+  expect(await page.locator('.aw-body').evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  // Nama baris tidak terpotong, dan tiap baris punya lintasan yang cukup lebar untuk dibaca.
+  const rows = await section.locator('.aw-range__row').evaluateAll((all) =>
+    all.map((row) => {
+      const label = row.querySelector('.aw-range__label');
+      const box = row.getBoundingClientRect();
+      return { clipped: label.scrollWidth > label.clientWidth + 1, left: box.left, right: box.right, track: row.querySelector('.aw-range__track')?.getBoundingClientRect().width ?? null };
+    }),
+  );
+  expect(rows.length).toBeGreaterThan(3);
+  for (const row of rows) {
+    expect(row.clipped).toBe(false);
+    expect(row.left).toBeGreaterThanOrEqual(0);
+    expect(row.right).toBeLessThanOrEqual(view.width);
+    if (row.track !== null) expect(row.track).toBeGreaterThanOrEqual(100);
+  }
+
+  await page.locator('[data-action="aw-story"]').evaluate((el) => el.click());
+  await expect(page.locator('.aw-story__title')).toBeVisible();
+  await page.locator('[data-story="toggle"]').click();
+  const chapters = page.locator('.aw-story__steps button');
+  const titles = await chapters.evaluateAll((buttons) => buttons.map((button) => button.title));
+  expect(titles).toContain('Bentuk medan');
+  await chapters.nth(titles.indexOf('Bentuk medan')).click();
+  await expect(page.locator('.aw-story__title')).toHaveText('Bentuk medan');
+  await expect(page.locator('html')).not.toHaveClass(/is-3d/);
+  await expect(page.locator('.aw-story__text')).toContainText('derajat');
+  await expect.poll(() => outlineVisibleShare(page)).toBeGreaterThan(0.98);
+  for (const selector of ['[data-story="toggle"]', '[data-story="next"]', '[data-story="exit"]']) {
+    const box = await page.locator(selector).boundingBox();
+    expect(box.y + box.height, selector).toBeLessThanOrEqual(view.height);
+  }
+  await page.locator('[data-story="exit"]').click();
+  await expect(page.locator('.aw-finding')).toBeVisible();
+  expect(errors).toEqual([]);
+}
+
+// Dialog infografis di HP: bilahnya dua baris, tidak ada yang terpotong, dan pilihan
+// bentuk setinggi jari; lembar seri diperkecil selebar layar.
+async function checkPhoneInfographic(page) {
+  const errors = watchErrors(page);
+  // Medan ditahan dulu, supaya keterangan dan tombol "Perbarui seri" ikut diperiksa.
+  const hold = await holdTerrain(page, PADANG);
+  await openLinked(page, PADANG);
+  const view = page.viewportSize();
+  await page.locator('[data-action="aw-print"]').evaluate((el) => el.click());
+  const dialog = page.locator('dialog.aw-dialog[open]');
+  await expect(dialog.locator('.aw-dialog__scaler .aw-sheet')).toHaveCount(1);
+  // Keterangan muat selebar layar dan tidak terpotong.
+  const note = dialog.locator('.aw-dialog__note');
+  await expect(note).toContainText('belum memuat halaman medan');
+  const noteBox = await note.boundingBox();
+  expect(noteBox.x).toBeGreaterThanOrEqual(0);
+  expect(noteBox.x + noteBox.width).toBeLessThanOrEqual(view.width);
+  expect(await note.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  await dialog.locator('[data-mode="seri"]').click();
+  const before = await dialog.locator('.aw-dialog__scaler .aw-sheet').count();
+  expect(before).toBeGreaterThanOrEqual(3);
+  // Tombol "Perbarui seri" setinggi jari dan di dalam layar; menekannya menambah halaman medan.
+  await hold.arrive();
+  const refresh = dialog.locator('[data-action="refresh"]');
+  await expect(refresh).toHaveText('Perbarui seri');
+  const refreshBox = await refresh.boundingBox();
+  expect(refreshBox.height).toBeGreaterThanOrEqual(44);
+  expect(refreshBox.x).toBeGreaterThanOrEqual(0);
+  expect(refreshBox.x + refreshBox.width).toBeLessThanOrEqual(view.width);
+  await refresh.click();
+  await expect(dialog.locator('.aw-dialog__scaler .aw-sheet')).toHaveCount(before + 1);
+  // Lembar tetap terlihat di bawah keterangan (paling sedikit sepertiga tinggi layar).
+  expect((await dialog.locator('.aw-dialog__stage').boundingBox()).height).toBeGreaterThan(view.height / 3);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(view.width);
+  expect(await dialog.locator('.aw-dialog__bar').evaluate((bar) => bar.scrollWidth - bar.clientWidth)).toBeLessThanOrEqual(1);
+  for (const selector of ['[data-mode="ringkas"]', '[data-mode="seri"]', '[data-action="print"]', '[data-action="close"]']) {
+    const box = await dialog.locator(selector).boundingBox();
+    expect(box.x, selector).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width, selector).toBeLessThanOrEqual(view.width);
+    expect(Math.min(box.width, box.height), selector).toBeGreaterThanOrEqual(42);
+  }
+  // Judul tetap terbaca (tidak terjepit sampai habis oleh tombol di sampingnya).
+  expect((await dialog.locator('.aw-dialog__bar h2').boundingBox()).width).toBeGreaterThan(120);
+  // Lembar diperkecil sampai muat selebar layar.
+  const sheet = await dialog.locator('.aw-dialog__scaler').first().boundingBox();
+  expect(sheet.x).toBeGreaterThanOrEqual(0);
+  expect(sheet.x + sheet.width).toBeLessThanOrEqual(view.width);
+  await dialog.locator('[data-action="close"]').click();
+  await expect(page.locator('dialog.aw-dialog')).toHaveCount(0);
+  expect(errors).toEqual([]);
+}
+
 test.describe('analisis wilayah di layar HP', () => {
+  test('wilayah terlihat utuh saat analisis dan saat cerita; alat peta terlipat @hp', async ({ page }) => {
+    await checkPhoneLayout(page);
+  });
+
+  test('dialog infografis dan pilihan bentuknya muat di layar HP @hp', async ({ page }) => {
+    await checkPhoneInfographic(page);
+  });
+
+  test('kelas terhadap medan muat di lembar, dan cerita memuat adegan medan tanpa 3D @hp', async ({ page }) => {
+    await checkPhoneTerrain(page);
+  });
+
+  test.describe('layar 320 × 640', () => {
+    test.use({ viewport: { width: 320, height: 640 } });
+
+    test('wilayah terlihat utuh dan tidak ada gulir mendatar di layar tersempit @hp', async ({ page }) => {
+      expect(page.viewportSize().width).toBe(320);
+      await checkPhoneLayout(page);
+    });
+
+    test('kelas terhadap medan muat di layar tersempit @hp', async ({ page }) => {
+      await checkPhoneTerrain(page);
+    });
+
+    test('dialog infografis dan pilihan bentuknya muat di layar tersempit @hp', async ({ page }) => {
+      await checkPhoneInfographic(page);
+    });
+  });
+
   test('lembar bawah, tanpa gulir mendatar, dan cerita yang kendalinya tetap terlihat @hp', async ({ page }) => {
     const errors = watchErrors(page);
     await openLinked(page, PADANG);
