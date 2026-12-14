@@ -18,6 +18,8 @@ const REGION_MAX_ZOOM = 13;
 // Adegan pembuka mulai dari pandangan yang lebih luas daripada wilayahnya.
 const WIDE_PAD = 1.6;
 const MOVE_SETTLE_MS = 2_500;
+// Ruang di sekeliling bagian wilayah yang disorot sebuah adegan (bagian dari ukurannya).
+const FOCUS_PAD = 0.3;
 // Medan 3D dimiringkan dulu saat dibuka; putaran pelan baru dimulai sesudahnya,
 // supaya tidak memotong gerakan miring itu.
 const ORBIT_AFTER_TILT_MS = 2_000;
@@ -45,8 +47,10 @@ function storedPatterns() {
 // view = elemen #analysis-view. layersToHide() = lapisan tematik lain yang tidak boleh
 // bercampur dengan warna kelas. setLegend(blok | null) memasang keterangan di legenda
 // peta. onCheckPoint({ lat, lon, label }) membuka cek risiko. onOpenChange(terbuka)
-// memberi tahu main.js. openInfographic(state) membuka pratinjau infografis.
-export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain, layersToHide, setLegend, onCheckPoint, onOpenChange, onError, openInfographic }) {
+// memberi tahu main.js; onStoryChange(berjalan) dipanggil saat cerita dimulai dan
+// selesai. openInfographic(state, { onRetryTerrain }) membuka pratinjau infografis dan
+// menjanjikan pegangannya ({ update(state), close() }).
+export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain, layersToHide, setLegend, onCheckPoint, onOpenChange, onStoryChange, onError, openInfographic }) {
   view.innerHTML = '<div class="aw-panel"></div><div class="aw-story" hidden></div>';
   const panelEl = view.querySelector('.aw-panel');
   const storyEl = view.querySelector('.aw-story');
@@ -65,12 +69,20 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
   let regionsPromise = null;
   let lastHazard = 'longsor';
   let patterns = storedPatterns();
+  // true selama adegan medan 3D sedang tampil dan medannya dibuka oleh cerita (bukan
+  // oleh pengguna sebelum cerita dimulai).
   let terrainByStory = false;
   let orbitTimer = 0;
+  // Pegangan pratinjau infografis yang sedang terbuka (atau null). Lembarnya dibuat dari
+  // satu potret; pengendali hanya memberi tahu bila bagian yang dihitung terpisah
+  // berubah keadaan, supaya dialognya bisa menawarkan "Perbarui".
+  let sheet = null;
+  let sheetSeq = 0;
 
   const layer = createRegionAnalysisLayer({
     map,
-    onClassClick: (id) => !story.isOpen && setHighlight(layer.highlighted === id ? null : id),
+    // Selama cerita diputar, kelas mengikuti narasinya; saat dijeda bisa disorot sendiri.
+    onClassClick: (id) => (!story.isOpen || !story.playing) && setHighlight(layer.highlighted === id ? null : id),
   });
 
   const panel = createRegionPanel(panelEl, {
@@ -88,7 +100,7 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
       }
     },
     onStory: () => startStory(),
-    onPrint: () => state?.summary && openInfographic?.({ ...state }),
+    onPrint: () => openSheet(),
     onCheckPoint() {
       const point = state?.summary?.indikasi?.titik;
       if (point) onCheckPoint?.({ ...point, label: `Titik penentu indikasi ${state.summary.wilayah.nama}` });
@@ -96,11 +108,14 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
     onCompare: (kode) => loadCompare(kode),
     onRetry: () => state && open(state.kode, { hazard: state.hazardId, keepCompare: true }),
     onRefresh: () => state && open(state.kode, { hazard: state.hazardId, keepCompare: true }),
+    onTerrainRetry: () => retryTerrain(),
     onCopy: () =>
-      navigator.clipboard && state?.summary ? navigator.clipboard.writeText(summaryText(state.summary, state.overlap)) : Promise.reject(new Error('clipboard')),
+      navigator.clipboard && state?.summary
+        ? navigator.clipboard.writeText(summaryText(state.summary, state.overlap, state.terrainState === 'siap' ? state.terrain : null))
+        : Promise.reject(new Error('clipboard')),
   });
 
-  const story = createStoryPlayer({ container: storyEl, onScene: applyScene, onExit: endStory });
+  const story = createStoryPlayer({ container: storyEl, onScene: applyScene, onBeat: applyBeat, onAction: storyAction, onExit: endStory });
 
   // ---------- Peta ----------
   const regionBounds = () => {
@@ -130,9 +145,15 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
     const padding = story.isOpen ? viewPadding() : viewPadding({ detail: true });
     moveByApp(() => flyToBounds(map, wide ? bounds.pad(WIDE_PAD) : bounds, { maxZoom: REGION_MAX_ZOOM, ...padding }));
   };
-  const onDrag = () => (userMoved = true);
+  // Pengguna menggerakkan peta: pandangan awal tidak dipulihkan saat ditutup, dan
+  // cerita yang sedang diputar dijeda supaya kamera tidak berebut dengan pengguna.
+  const onUserMove = () => {
+    userMoved = true;
+    if (story.isOpen && story.playing) story.pauseToExplore();
+  };
+  const onDrag = () => onUserMove();
   const onZoom = () => {
-    if (!appMoving) userMoved = true;
+    if (!appMoving) onUserMove();
   };
 
   function renderLegend() {
@@ -175,7 +196,46 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
     panel.setHighlight(id);
   }
 
+  // ---------- Infografis ----------
+  function closeSheet() {
+    sheetSeq++;
+    sheet?.close();
+    sheet = null;
+  }
+  const notifySheet = () => sheet?.update(state);
+
+  // Peta adalah isi utama lembar, jadi lembar baru dibuka setelah poligonnya tiba (atau
+  // jelas gagal); medan dan luas gabungan boleh menyusul dan ditawarkan di dialognya.
+  function openSheet() {
+    if (!state?.summary || !openInfographic) return;
+    if (state.mapState === 'memuat') {
+      panel.setStatus('Poligon kelas masih dimuat. Coba lagi sebentar.');
+      return;
+    }
+    closeSheet();
+    const mine = sheetSeq;
+    Promise.resolve(openInfographic(state, { onRetryTerrain: () => retryTerrain() })).then((handle) => {
+      // Selama modulnya diunduh, analisisnya bisa sudah berganti atau ditutup.
+      if (mine !== sheetSeq) {
+        handle?.close();
+        return;
+      }
+      sheet = handle ?? null;
+    });
+  }
+
   // ---------- Muat ----------
+  // Data tambahan tiba: panel disusun ulang di tempat. Selama cerita diputar panelnya
+  // tersembunyi, jadi penyusunan ulang ditunda sampai cerita selesai (lihat endStory).
+  function refreshPanel() {
+    if (!state?.summary) return;
+    if (story.isOpen) {
+      state.stale = true;
+      return;
+    }
+    panel.render(state, { keepScroll: true });
+  }
+
   function loadRegions() {
     regionsPromise ??= getJson('/api/analisis-wilayah')
       .then((data) => {
@@ -183,7 +243,7 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
         // Daftar bisa tiba sebelum atau sesudah ringkasan. Bila sebelum, ringkasan
         // yang datang kemudian memakainya (lihat open); bila sesudah, panel disusun ulang.
         if (state) state.regions = regions;
-        if (state?.summary && !story.isOpen) panel.render(state, { keepScroll: true });
+        refreshPanel();
       })
       .catch(() => {
         regionsPromise = null;
@@ -215,6 +275,45 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
       });
   }
 
+  // Ketinggian dan lereng tiap kelas. Server mengambil elevasinya dari luar, jadi
+  // bagian ini bisa lebih lambat daripada yang lain atau tidak tersedia; ia dimuat
+  // sendiri dan bisa dicoba lagi tanpa memuat ulang seluruh panel.
+  function loadTerrain() {
+    const mine = seq;
+    const current = () => mine === seq;
+    state.terrain = null;
+    state.terrainState = 'memuat';
+    state.terrainReason = null;
+    getJson(`/api/analisis-wilayah/${encodeURIComponent(state.kode)}/medan?bahaya=${state.hazardId}`, { signal: controller.signal })
+      .then((terrain) => {
+        if (!current()) return;
+        // Jawaban untuk wilayah atau bahaya lain tidak pernah ditampilkan di sini.
+        if (terrain.kode !== state.kode || terrain.bahaya !== state.hazardId) {
+          state.terrainState = 'gagal';
+          state.terrainReason = 'tidak_cocok';
+        } else {
+          state.terrain = terrain;
+          state.terrainState = 'siap';
+        }
+        refreshPanel();
+        notifySheet();
+      })
+      .catch((err) => {
+        if (err.name === 'AbortError' || !current()) return;
+        state.terrainState = 'gagal';
+        state.terrainReason = err.reason ?? null;
+        refreshPanel();
+        notifySheet();
+      });
+  }
+
+  function retryTerrain() {
+    if (!state?.summary) return;
+    loadTerrain();
+    refreshPanel();
+    notifySheet();
+  }
+
   function attach() {
     if (attached) return;
     attached = true;
@@ -234,6 +333,8 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
   // nama dan provinsi (bila pemanggil sudah tahu) langsung tampil sebagai judul.
   function open(kode, { hazard = state?.hazardId ?? lastHazard, nama, provinsi, keepCompare = false } = {}) {
     if (story.isOpen) story.exit();
+    // Pratinjau infografis milik analisis sebelumnya tidak boleh tertinggal terbuka.
+    closeSheet();
     const mine = ++seq;
     controller?.abort();
     controller = new AbortController();
@@ -241,7 +342,24 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
     const compareKode = keepCompare && state?.kode === kode ? (state.compare?.kode ?? null) : null;
     const known = regions?.find((r) => r.kode === kode) ?? (state?.kode === kode ? { nama: state.summary?.wilayah.nama, provinsi: state.summary?.wilayah.provinsi?.nama } : null);
     attach();
-    state = { kode, hazardId: hazard, summary: null, overlap: null, overlapState: 'memuat', mapData: null, mapState: 'memuat', compare: null, regions, highlighted: null, patterns, newRun: null };
+    state = {
+      kode,
+      hazardId: hazard,
+      summary: null,
+      overlap: null,
+      overlapState: 'memuat',
+      terrain: null,
+      terrainState: 'memuat',
+      terrainReason: null,
+      mapData: null,
+      mapState: 'memuat',
+      compare: null,
+      regions,
+      highlighted: null,
+      patterns,
+      newRun: null,
+      stale: false,
+    };
     lastHazard = hazard;
     layer.clear();
     renderLegend();
@@ -254,6 +372,9 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
     getJson(`${base}?bahaya=${hazard}`, { signal })
       .then((summary) => {
         if (!current()) return;
+        // Ringkasan menentukan identitas seluruh analisis; yang bukan untuk permintaan
+        // ini ditolak, bukan ditampilkan di bawah judul wilayah lain.
+        if (summary.wilayah?.kode !== kode || summary.bahaya?.id !== hazard) throw new Error('Jawaban server bukan untuk wilayah dan bahaya yang diminta.');
         state.summary = summary;
         state.regions = regions;
         panel.render(state);
@@ -271,6 +392,7 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
     getJson(`${base}/peta?bahaya=${hazard}`, { signal })
       .then((data) => {
         if (!current()) return;
+        if (data.kode !== kode || data.bahaya !== hazard) throw new Error('Data peta bukan untuk wilayah dan bahaya yang diminta.');
         state.mapData = data;
         state.mapState = 'siap';
         draw();
@@ -285,16 +407,20 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
     getJson(`${base}/tumpang-tindih`, { signal })
       .then((overlap) => {
         if (!current()) return;
+        if (overlap.kode !== kode) throw new Error('Luas gabungan bukan untuk wilayah yang diminta.');
         state.overlap = overlap;
         state.overlapState = 'siap';
-        if (state.summary && !story.isOpen) panel.render(state, { keepScroll: true });
+        refreshPanel();
+        notifySheet();
       })
       .catch((err) => {
         if (aborted(err)) return;
         state.overlapState = 'gagal';
-        if (state.summary && !story.isOpen) panel.render(state, { keepScroll: true });
+        refreshPanel();
+        notifySheet();
       });
 
+    loadTerrain();
     loadRegions();
   }
 
@@ -303,6 +429,7 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
     seq++;
     controller?.abort();
     if (story.isOpen) story.exit();
+    closeSheet();
     attached = false;
     layer.detach();
     setLegend(null);
@@ -337,10 +464,12 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
       compare: state.compare?.summary ?? null,
       records: state.mapData.catatan.features.map((f) => f.properties),
       terrain: storyTerrain(),
+      medan: state.terrainState === 'siap' ? state.terrain : null,
     });
     setHighlight(null);
     panelEl.hidden = true;
     root.classList.add('is-story');
+    onStoryChange?.(true);
     // Di HP lembar bawah dikecilkan dan tetap kecil walau kendali cerita difokus:
     // kendalinya muat di bagian yang terlihat, dan petanya yang perlu ruang.
     sidebar.setPeekInteractive(true);
@@ -355,28 +484,55 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
     terrain.close();
   }
 
-  function applyScene(scene, _index, { first }) {
+  // Pandangan seluruh provinsi untuk ketukan pembuka: garis besar provinsinya tampil
+  // dan wilayahnya terlihat sebagai bagian yang tidak diredupkan.
+  function flyToProvince() {
+    const box = state?.mapData?.provinsi?.properties?.bbox;
+    if (!box) {
+      flyToRegion({ wide: true });
+      return;
+    }
+    layer.setContext(true);
+    moveByApp(() => flyToBounds(map, L.latLngBounds([box[1], box[0]], [box[3], box[2]]), { ...viewPadding() }));
+  }
+
+  // Keadaan utuh sebuah adegan: yang tampil saat adegan dibuka, dilangkahi, atau dijeda.
+  function applyScene(scene, _index, { paused = false } = {}) {
     map.closePopup();
     layer.setStage(scene.stage);
+    layer.highlight(null);
+    // Dijeda: peta dibiarkan di tempat pengguna meninggalkannya.
+    if (paused) return;
+    layer.setContext(false);
     if (scene.camera === 'medan') {
       flyToRegion();
       if (!terrain.isOpen) {
         terrainByStory = true;
         terrain.open().then(() => {
-          // Sudah pindah adegan sebelum medan siap: tutup lagi.
-          if (!terrainByStory) return;
-          if (!story.isOpen) closeStoryTerrain();
-          else orbitTimer = setTimeout(() => terrainByStory && story.isOpen && terrain.isOpen && terrain.toggleOrbit(), ORBIT_AFTER_TILT_MS);
+          // Membuka medan butuh waktu (kodenya diunduh dulu). Bila adegannya sudah
+          // berganti atau cerita sudah ditutup, saat itu medan belum terbuka sehingga
+          // belum bisa ditutup: ditutup sekarang.
+          if (!terrainByStory || !story.isOpen) {
+            terrainByStory = false;
+            terrain.close();
+            return;
+          }
+          clearTimeout(orbitTimer);
+          orbitTimer = setTimeout(() => terrainByStory && story.isOpen && terrain.isOpen && terrain.toggleOrbit(), ORBIT_AFTER_TILT_MS);
         });
       }
       return;
     }
     closeStoryTerrain();
-    if (scene.camera === 'masuk' && first && !prefersReducedMotion()) {
-      // Mulai dari pandangan yang lebih luas, lalu mendekat ke batas wilayah.
-      const bounds = regionBounds();
-      if (bounds) moveByApp(() => map.fitBounds(bounds.pad(WIDE_PAD), { animate: false, ...viewPadding() }));
-      setTimeout(() => story.isOpen && flyToRegion(), 60);
+    // Adegan pembuka yang sedang diputar memulai kameranya dari ketukan pertama
+    // (pandangan provinsi, lihat applyBeat); selain itu langsung ke wilayahnya.
+    if (scene.camera === 'masuk' && story.playing && scene.beats[0]?.view === 'provinsi') return;
+    // Adegan yang menyorot satu bagian wilayah (bidang kelas tinggi terluas) mendekat
+    // ke kotak batas bagian itu, dengan sedikit ruang di sekelilingnya.
+    if (scene.focus) {
+      const [west, south, east, north] = scene.focus;
+      const padding = viewPadding();
+      moveByApp(() => flyToBounds(map, L.latLngBounds([south, west], [north, east]).pad(FOCUS_PAD), { maxZoom: REGION_MAX_ZOOM, ...padding }));
       return;
     }
     flyToRegion();
@@ -390,18 +546,43 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
     }
   }
 
+  // Satu ketukan narasi selama cerita diputar: peta mengikuti kalimatnya.
+  function applyBeat(scene, i) {
+    const beat = scene.beats[i];
+    if (beat.stage) layer.setStage(beat.stage);
+    layer.highlight(beat.highlight ?? null);
+    if (beat.view === 'provinsi') flyToProvince();
+    else if (beat.view === 'wilayah') {
+      layer.setContext(false);
+      flyToRegion();
+    }
+  }
+
+  function storyAction(name) {
+    if (name !== 'print' || !state?.summary) return;
+    story.exit();
+    openSheet();
+  }
+
   function endStory() {
     closeStoryTerrain();
     map.closePopup();
     layer.setStage({});
+    layer.highlight(null);
+    layer.setContext(false);
     root.classList.remove('is-story');
+    onStoryChange?.(false);
     sidebar.setPeekInteractive(false);
     panelEl.hidden = false;
     if (!attached) return;
     sidebar.expand();
     flyToRegion();
+    // Data yang tiba selama cerita (medan, luas gabungan, run baru) ditampilkan sekarang.
+    if (state?.summary && (state.newRun || state.stale)) {
+      state.stale = false;
+      panel.render(state, { keepScroll: true });
+    }
     panelEl.querySelector('[data-action="aw-story"]')?.focus({ preventScroll: true });
-    if (state?.newRun && state.summary) panel.render(state, { keepScroll: true });
   }
 
   view.addEventListener('keydown', (event) => {
@@ -425,7 +606,8 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
       const shown = state?.summary?.indikasi?.run?.id;
       if (!attached || shown == null || runId == null || runId <= shown || state.newRun === runId) return;
       state.newRun = runId;
-      if (!story.isOpen) panel.render(state, { keepScroll: true });
+      refreshPanel();
+      notifySheet();
     },
   };
 }
