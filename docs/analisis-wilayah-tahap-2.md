@@ -568,6 +568,24 @@ Berurutan, semuanya hanya membaca. Tidak ada sapuan nasional di server produksi 
 
 Catatan 14 Desember, 18.50 WIB. Langkah 2 sampai 6 sempat dijalankan sesudah push tetapi sebelum deploy. Semuanya gagal, dan sebabnya satu: server masih menjalankan build 14 Desember 00.15 WIB (`main-o7LRBkdG.js`, rute medan 404, `/api/sintesis` tanpa luas). Dua skrip waktu itu menulis hal yang menyesatkan: `npm run narasi` menutup dengan "tidak ada kalimat yang berlawanan dengan angkanya" padahal tidak satu pun analisis termuat, dan `npm run medan` menyebut wilayah yang dijawab 404 "sudah tersimpan di server". Keduanya dibetulkan: hasil tanpa analisis ditulis "tidak ada yang diperiksa" (dan laporan JSON-nya membawa `lengkap: false`), hanya jawaban 200 yang dihitung sebagai hasil tersimpan, pemeriksaan medan berhenti di 404 pertama, dan ketiga skrip pemeriksa menulis di baris kedua build mana yang tayang dan apakah sama dengan `web/dist` lokal. Langkah 1 di atas dijadikan perintah tersendiri (`npm run rilis`) supaya keadaan "belum di-deploy" terbaca dari satu perintah.
 
+#### 2.14.6 Hasil verifikasi di produksi (14 Desember, 19.35 sampai 20.00 WIB)
+
+Deploy mendarat pukul 19.35 WIB (halaman bertanggal 19.34 WIB), membawa 53 commit sekaligus (dari `7bfef8a92` ke `86e76aba9`: tahap 2, bagian medan, infografis berseri, putaran tinjauan, dan dua putaran narasi). Semua pemeriksaan di bawah hanya membaca.
+
+| Langkah | Hasil |
+|---|---|
+| `npm run rilis` | sepuluh berkas di halaman depan bernama sama dengan `web/dist` yang diuji (`main-CjEJKPxt.js`); rute medan, luas kelas tinggi di `/api/sintesis`, dan `/api/health` ada |
+| `npm run medan` | hitungan pertama: Kota Sibolga 5,0 detik, Kabupaten Bandung Barat 6,8 detik, Maluku Tengah 5,1 detik (27 ubin), Merauke 5,2 detik (52 ubin), Kepulauan Seribu 1,6 detik; permintaan kedua dan bahaya kedua 26 sampai 127 ms dari hasil tersimpan; empat wilayah sekaligus selesai dalam 7,5 detik, dan `/api/health` selama itu dijawab 11 dari 11 kali (nilai tengah 0,2 detik, terlama 1,9 detik). Di laptop angka pertamanya 0,6 sampai 5,2 detik |
+| `npm run sintesis` | 514 kab/kota membawa luas kelas tinggi; Batanghari, Indramayu, Demak, dan Asmat terbaca "< 0,1%" dengan luas yang sama dengan ringkasan hitung sel utuhnya; tidak ada pelanggaran |
+| `npm run narasi -- --kode 11.12,13.71,63.72,15.04,11.05 --medan` | 10 analisis, 418 kalimat, tidak ada yang berlawanan dengan angkanya |
+| Uji browser Chrome terhadap produksi (Sintesis, medan 3D, analisis wilayah) | 46 dari 47 pada putaran pertama; satu uji suara gagal di pemeriksaan "tanpa galat konsol" (lihat bawah) dan lulus saat diulang (3 dari 3) |
+| Emulasi HP 390 × 844 dan 320 × 640 terhadap produksi | 9 dari 9 |
+| Dilihat di halaman produksi | kartu Kerentanan dasar keempat kabupaten menulis "tanah longsor < 0,1%", Kota Banda Aceh "tanah longsor 0%"; temuan medan Kota Padang, Aceh Barat (banjir), dan Puncak Jaya memakai kalimat nilai tengah tiap kelas |
+
+**Satu kejadian yang belum terjelaskan.** Pukul 19.41.30 WIB, pada satu muatan halaman di tengah putaran uji browser, lima permintaan (`/api/asisten`, `/api/earthquakes`, `/api/volcanoes`, `/api/cap`, `/api/rain-warnings/summary`) dijawab HTTP 502 oleh Caddy dalam ±80 ms. Lima permintaan lain yang dikirim pada 10 ms yang sama dijawab 200, dan permintaan 0,2 detik sesudahnya juga. Proses API tidak dinyalakan ulang: hasil medan yang dihitung pukul 19.36 masih dijawab dari memori pukul 19.44. Jadi ini bukan server mati dan bukan isi jawaban yang salah, melainkan Caddy yang sesaat gagal meneruskan sebagian permintaan ke API. Berkas `deploy/` dan cara API mendengarkan tidak berubah pada putaran-putaran ini, tetapi sebabnya belum diketahui dan tidak disimpulkan di sini: perlu baris galat di log kontainer `web` pada jam itu. Bagi pengguna, kejadian seperti ini tampak sebagai daftar gempa atau gunung api yang "gagal dimuat" sampai halaman dimuat ulang.
+
+Yang tidak terlihat dari luar: memori dan CPU server selama hitungan medan (langkah 7 di 2.14.5). Hal lain yang teramati: permintaan `/api/sintesis` pertama sesudah deploy memakan 12,1 detik. Itu hampir sama dengan batas tunggu CEWS di server (12 detik), dan BMKG memang sedang menolak akses otomatis, jadi kemungkinan itulah sebabnya; tidak diperiksa lebih jauh. Permintaan berikutnya dijawab dari simpanan dalam hitungan milidetik.
+
 ## 3. Evaluasi suara narasi
 
 Keadaan sekarang: sintesis suara browser. Suara bahasa Indonesia yang terpasang di perangkat didahulukan; bila tidak ada, browser menawarkan suara daringnya dan teks narasi dikirim ke layanan suara pembuat browser. Hasilnya berbeda di tiap perangkat, dan di laptop pengembangan (Windows tanpa paket suara Indonesia) hanya suara daring yang ada.
