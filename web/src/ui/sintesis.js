@@ -1,8 +1,9 @@
 import L from 'leaflet';
 import { getJson } from '../lib/api.js';
 import { CEWS_REFUSED, isCewsRefused } from '../lib/cews.js';
-import { escapeHtml, formatClock, formatDasarian, formatDecimal, formatDay, timeAgo } from '../lib/format.js';
+import { countPercent, escapeHtml, formatClock, formatDasarian, formatDecimal, formatDay, timeAgo } from '../lib/format.js';
 import { icons } from '../lib/icons.js';
+import { EXPOSURE_HAZARDS, exposureSentence, topExposed } from '../lib/kerentanan.js';
 import { NO_DATA_STYLE, pillStyle, WARNING_LEVEL_STYLES } from '../lib/symbology.js';
 
 // Tab Sintesis: status tiap kab/kota dari data resmi (server: routes/sintesis.js),
@@ -179,6 +180,16 @@ const PROVENANCE = {
   gempa: 'Data resmi BMKG + aturan jarak SIGAP · 24 jam terakhir',
 };
 
+// Kartu kerentanan dasar satu kab/kota. Kalimatnya dari lib/kerentanan.js: kelas tinggi
+// yang ada tetapi sangat sempit ditulis "< 0,1%", nol terukur "0%", dan bahaya yang
+// datanya tidak ada "belum tersedia" (tidak pernah 0%).
+function exposureCardHtml(r) {
+  const { text, note } = exposureSentence(r.kerentanan);
+  return `<div class="sx-card" data-card="kerentanan"><span class="sx-card__title">Kerentanan dasar (konteks, tidak mengubah status)</span>
+              <p class="sx-card__text">${escapeHtml(text)}</p>
+              ${note ? `<p class="sx-card__meta">${escapeHtml(note)}</p>` : ''}</div>`;
+}
+
 function detailHtml(r, data) {
   const n = (v) => (v === null ? 'ND' : v);
   const why =
@@ -235,13 +246,7 @@ Gabungan = max(Status, Indikasi) = ${r.gabungan ?? '–'}</pre>
         }
         <p class="sx-card__meta">Indikasi sistem (hujan ECMWF × zona bahaya InaRISK). Aturan longsor sudah diuji, aturan banjir baru diperiksa pada banjir Okt–Nov 2026; tidak ikut status resmi.</p>
       </div>
-      ${
-        r.kerentanan
-          ? `<div class="sx-card"><span class="sx-card__title">Kerentanan dasar (konteks, tidak mengubah status)</span>
-              <p class="sx-card__text">Zona bahaya tinggi InaRISK: banjir ${formatDecimal(r.kerentanan.banjir_tinggi_pct ?? 0)}% dan tanah longsor ${formatDecimal(r.kerentanan.longsor_tinggi_pct ?? 0)}% dari luas wilayah (raster ±550 m, hitung sel utuh).</p>
-              <p class="sx-card__meta">Dua angka ini tidak boleh dijumlahkan: sebagian sel berkelas tinggi di kedua peta. Luas gabungan yang unik dan luas yang dipotong tepat di batas wilayah ada di Analisis wilayah.</p></div>`
-          : ''
-      }
+      ${exposureCardHtml(r)}
       <div class="sx-detail__buttons">
         <button type="button" class="btn btn-secondary" data-action="sx-fly" data-region="${escapeHtml(r.kode)}">${icons.extent}Lihat di peta</button>
         <button type="button" class="btn btn-secondary" data-action="sx-copy" data-region="${escapeHtml(r.kode)}">${icons.list}Salin ringkasan</button>
@@ -436,9 +441,8 @@ function analysisHtml(data, regions) {
   // Gempa BMKG yang juga tercatat (terverifikasi) di katalog luar negeri.
   const g = a.gempa;
   const CATALOG_NAMES = { usgs: 'USGS (Amerika)', emsc: 'EMSC (Eropa)', gfz: 'GFZ (Jerman)' };
-  const pct = (n) => Math.round((100 * n) / Math.max(1, g.n));
   const quakeCard = g.n
-    ? `<p class="sx-card__text">Dari <strong>${g.n} gempa BMKG</strong> M ≥ 5 (2–9 hari lalu), <strong>${g.terverifikasi}</strong> (${pct(g.terverifikasi)}%) juga tercatat di paling sedikit satu katalog luar negeri.</p>
+    ? `<p class="sx-card__text">Dari <strong>${g.n} gempa BMKG</strong> M ≥ 5 (2–9 hari lalu), <strong>${g.terverifikasi}</strong> (${escapeHtml(countPercent(g.terverifikasi, g.n))}%) juga tercatat di paling sedikit satu katalog luar negeri.</p>
        ${g.catalogs
          .map(
            (c) => `<div class="sx-stat"><div class="sx-stat__row"><span>${CATALOG_NAMES[c.source]}</span><strong>${c.n ? `${c.matched} dari ${c.n}` : 'belum ada data'}</strong></div><span class="sx-bar__track"><i style="width:${c.n ? (100 * c.matched) / c.n : 0}%"></i></span></div>`,
@@ -461,23 +465,22 @@ function analysisHtml(data, regions) {
   // Kerentanan dasar: seberapa luas wilayah yang berada di zona bahaya tinggi InaRISK.
   // Tiap bahaya diperingkat sendiri. Persen banjir dan persen longsor tidak dijumlahkan:
   // sel yang berkelas tinggi di kedua peta akan terhitung dua kali, dan jumlahnya bukan
-  // bagian luas yang unik (luas gabungan dihitung di Analisis wilayah).
-  const topExposed = (key) =>
-    regions
-      .filter((r) => r.kerentanan?.[key] > 0)
-      .sort((x, y) => y.kerentanan[key] - x.kerentanan[key])
-      .slice(0, 5);
-  const exposureList = (label, key) => {
-    const top = topExposed(key);
+  // bagian luas yang unik (luas gabungan dihitung di Analisis wilayah). Urutan dan
+  // tulisan angkanya dari lib/kerentanan.js, sama dengan kartu tiap kab/kota.
+  const exposureList = (hazard) => {
+    const top = topExposed(regions, hazard.id);
     if (!top.length) return '';
-    return `<span class="sx-label">${label}</span>
-       ${top.map((r) => `<div class="sx-kv"><button type="button" class="sx-link" data-region="${escapeHtml(r.kode)}">${escapeHtml(shortName(r.nama))}</button><strong>${formatDecimal(Math.min(100, r.kerentanan[key]))}% luas</strong></div>`).join('')}`;
+    const rows = top.map(
+      ({ region, reading }) =>
+        `<div class="sx-kv"><button type="button" class="sx-link" data-region="${escapeHtml(region.kode)}">${escapeHtml(shortName(region.nama))}</button><strong>${escapeHtml(reading.text)} luas</strong></div>`,
+    );
+    return `<span class="sx-label">${hazard.title}</span>
+       ${rows.join('')}`;
   };
   const hasExposure = regions.some((r) => r.kerentanan);
   const exposureCard = hasExposure
     ? `<p class="sx-card__text">Kab/kota dengan bagian wilayah terluas di zona bahaya <strong>tinggi</strong> InaRISK BNPB, tiap bahaya diperingkat sendiri:</p>
-       ${exposureList('Banjir', 'banjir_tinggi_pct')}
-       ${exposureList('Tanah longsor', 'longsor_tinggi_pct')}
+       ${EXPOSURE_HAZARDS.map(exposureList).join('\n       ')}
        <p class="sx-note">Paparan jangka panjang (peta rawan), bukan kejadian sekarang, jadi tidak mengubah status. Dua persentase ini tidak dijumlahkan karena zonanya bisa bertumpang tindih. Angkanya dari hitung sel utuh raster ±550 m, yang di tepi wilayah bisa sedikit berlebih; luas yang dipotong di batas dan luas gabungan unik ada di Analisis wilayah tiap kab/kota.</p>`
     : `<p class="sx-card__text">Seberapa luas tiap kab/kota berada di zona bahaya tinggi banjir dan tanah longsor (peta rawan InaRISK BNPB). Paparan jangka panjang, tidak mengubah status.</p>
        <p class="sx-note">Belum tersedia: data zona bahaya InaRISK belum dimuat ke database ini (perintah server: npm run seed -- bahaya).</p>`;
