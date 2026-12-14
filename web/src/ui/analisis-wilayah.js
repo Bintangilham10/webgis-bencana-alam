@@ -573,7 +573,6 @@ function terrainHtml(state) {
     `<p class="aw-lead">${parts.lead}</p>
      ${parts.charts}
      <p class="section-note">${TERRAIN_KEY}</p>
-     ${parts.reversal}
      <p class="section-note">${parts.note}</p>
      <details class="aw-tableview"><summary>Lihat sebagai tabel</summary>
        ${parts.table}
@@ -582,15 +581,16 @@ function terrainHtml(state) {
   );
 }
 
-// Isi bagian medan dalam potongan (kalimat pembuka, dua grafik rentang, catatan urutan
-// yang berlawanan, tabel, catatan cara hitung), dipakai panel dan infografis berseri
-// supaya angka dan kalimatnya sama. null bila medan belum terhitung atau tidak ada
+// Isi bagian medan dalam potongan (kalimat pembuka, dua grafik rentang, tabel, catatan
+// cara hitung), dipakai panel dan infografis berseri supaya angka dan kalimatnya sama.
+// Bagian ini menyebut nilainya saja; kelas mana yang nilainya lebih besar tidak ditulis
+// sebagai kalimat (lib/medan-kelas.js). null bila medan belum terhitung atau tidak ada
 // baris yang selnya cukup untuk diringkas.
 export function terrainParts(summary, terrain) {
   if (terrain?.status !== 'ada') return null;
   const hazardId = summary.bahaya.id;
   const reading = terrainReading(terrain, hazardId);
-  const { rows, focus, contrast, reversal, lead, subject } = reading;
+  const { rows, focus, contrast, lead, subject } = reading;
   if (!subject) return null;
   const noun = hazardNoun(hazardId);
   const name = (row) => (row.id === WHOLE_REGION ? 'seluruh sel wilayah' : row.id === 'tanpa_kelas' ? 'sel tanpa kelas' : `sel kelas ${row.label.toLowerCase()}`);
@@ -605,15 +605,6 @@ export function terrainParts(summary, terrain) {
     leadHtml = `Tidak ada kelas ${escapeHtml(noun)} yang selnya cukup untuk diringkas. Nilai tengah ${measures} ${name(subject)}: ${pair(subject, true)}.`;
   } else {
     leadHtml = `Nilai tengah ${measures} ${name(focus)}: ${pair(focus, true)}. Untuk ${name(contrast)}: ${pair(contrast, false)}.`;
-  }
-  let reversalHtml = '';
-  if (reversal) {
-    const { lower, higher } = reversal;
-    const text =
-      lead === 'elev'
-        ? `Di wilayah ini nilai tengah ketinggian ${name(lower)} (${elevationText(lower.elev.median)}) lebih kecil daripada ${name(higher)} (${elevationText(higher.elev.median)}).`
-        : `Di wilayah ini nilai tengah lereng ${name(lower)} (${slopeText(lower.slope.median)}) lebih besar daripada ${name(higher)} (${slopeText(higher.slope.median)}).`;
-    reversalHtml = `<p class="aw-reading">${escapeHtml(text)} Urutan kelas tidak selalu searah dengan ${lead === 'elev' ? 'ketinggian' : 'lereng'} pada data ini.</p>`;
   }
   const slope = rangeHtml(rows, 'slope', { text: slopeText, number: slopeNumber, floor: 5, ariaLabel: 'Lereng sel tiap kelas dalam derajat' });
   const elev = rangeHtml(rows, 'elev', { text: elevationText, number: elevationNumber, floor: 10, ariaLabel: 'Ketinggian sel tiap kelas dalam meter' });
@@ -638,7 +629,7 @@ export function terrainParts(summary, terrain) {
       ? `Wilayah ini diambil contoh tiap sel ke-${count(terrain.langkah_contoh)} ke timur dan ke utara: ${count(terrain.seluruh.sel)} sel.`
       : `${count(terrain.seluruh.sel)} sel dihitung.`;
   const note = `Tiap sel raster kelas (±${summary.bahaya.resolusi_m} m) mendapat rata-rata ketinggian dan lereng dari piksel elevasi ±${count(terrain.piksel_m)} m di dalamnya (Terrain Tiles; di Indonesia dari SRTM). Pada piksel sebesar itu lereng terhitung lebih landai daripada di lapangan, jadi angkanya untuk membandingkan kelas, bukan lereng setempat. ${sample} Ini gambaran letak kelas, bukan penjelasan sebab dan bukan model kerawanan.`;
-  return { lead: leadHtml, charts, chartList, reversal: reversalHtml, table, note, reading };
+  return { lead: leadHtml, charts, chartList, table, note, reading };
 }
 
 // ---------- Banjir × longsor ----------

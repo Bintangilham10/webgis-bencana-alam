@@ -78,12 +78,11 @@ function recordSplit(perKelas) {
 }
 
 // Ketukan adegan medan dari angka ketinggian dan lereng tiap kelas: kelas tertinggi
-// yang terukur, pembandingnya, lalu yang terbaca dari angkanya (urutan kelas terhadap
-// ukuran itu, dan rentang tengah yang bertumpang): kalimat yang sama dengan panel dan
-// infografis (lib/temuan-wilayah.js), dalam bentuk yang dibacakan. Tiap ketukan
-// menyorot kelas yang sedang disebut. Kosong bila medan belum terhitung atau tidak ada
-// kelas yang selnya cukup.
-const SPOKEN_TERRAIN_FINDINGS = new Set(['medan-urutan', 'medan-tumpang']);
+// yang terukur, pembandingnya, lalu nilai tengah tiap kelas dan letak rentang tengahnya
+// (kalimat yang sama dengan panel dan infografis, lib/temuan-wilayah.js, dalam bentuk
+// yang dibacakan). Tiap ketukan menyorot kelas yang sedang disebut. Kosong bila medan
+// belum terhitung atau tidak ada kelas yang selnya cukup.
+const SPOKEN_TERRAIN_FINDINGS = new Set(['medan-kelas', 'medan-rentang']);
 function terrainBeats(medan, summary) {
   const reading = terrainReading(medan, summary.bahaya.id);
   if (!reading?.focus) return { beats: [], figure: null };

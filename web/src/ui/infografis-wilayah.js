@@ -528,11 +528,12 @@ const figureHtml = (svg, caption) => `
 // Temuan di halaman pertama: satu atau dua kalimat per jenis bukti, dengan nomor
 // halaman rinciannya. Temuan luas kelas tinggi sudah menjadi angka besar halaman itu;
 // rentang kuartil medan dan jejak harian ada di halaman masing-masing.
-const FIRST_PAGE_SKIP = new Set(['kelas', 'medan-tumpang', 'jejak']);
-const DETAIL_PAGE = { petak: 'petak', 'medan-fokus': 'medan', 'medan-urutan': 'medan', catatan: 'catatan', indikasi: 'indikasi' };
+const FIRST_PAGE_SKIP = new Set(['kelas', 'medan-rentang', 'jejak']);
+const DETAIL_PAGE = { petak: 'petak', 'medan-fokus': 'medan', 'medan-kelas': 'medan', catatan: 'catatan', indikasi: 'indikasi' };
 function firstPageFindings(findings) {
-  const hasOrder = findings.some((finding) => finding.id === 'medan-urutan');
-  return findings.filter((finding) => !FIRST_PAGE_SKIP.has(finding.id) && !(finding.id === 'medan-fokus' && hasOrder));
+  // Nilai tengah tiap kelas sudah memuat nilai kelas tertinggi, jadi cukup satu kalimat medan.
+  const perClass = findings.some((finding) => finding.id === 'medan-kelas');
+  return findings.filter((finding) => !FIRST_PAGE_SKIP.has(finding.id) && !(finding.id === 'medan-fokus' && perClass));
 }
 
 // Halaman 1: temuan utama, peta kelas, sebaran kelas, dan apa yang terbaca dari data.

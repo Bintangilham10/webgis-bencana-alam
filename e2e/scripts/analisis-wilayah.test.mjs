@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { classRows, compareHigh, facilityReading, headline, km2, pct, recordYears, rowPct, shareKind, summaryText } from '../../web/src/lib/analisis-wilayah.js';
 import { buildScenes, naturalShare } from '../../web/src/lib/cerita-wilayah.js';
-import { usedSources } from '../../web/src/lib/medan-kelas.js';
+import { rangeRelation, terrainReading, usedSources } from '../../web/src/lib/medan-kelas.js';
 import { buildFindings, EVIDENCE, groupFindings, normalKind, patchReading, recordsReading } from '../../web/src/lib/temuan-wilayah.js';
 import { readingHtml } from '../../web/src/ui/analisis-wilayah.js';
 import { patchHeadline, snapshotOf, terrainPart } from '../../web/src/ui/infografis-wilayah.js';
@@ -223,53 +223,89 @@ describe('temuan wilayah: peta bahaya', () => {
 });
 
 describe('temuan wilayah: medan', () => {
-  test('longsor: urutan lereng yang berlawanan dengan urutan kelas disebut beserta kedua angkanya', () => {
-    const daftar = temuan({ summary: ringkasan(), terrain: medan(MEDAN_BERLAWANAN) });
-    assert.equal(teks(daftar, 'medan-fokus'), 'Nilai tengah lereng sel kelas tinggi 18,0°, dibanding 9,0° untuk seluruh sel wilayah.');
-    assert.equal(teks(daftar, 'medan-urutan'), 'Kelas rendah lebih curam daripada kelas sedang: nilai tengah lerengnya 15,0°, dibanding 12,0°. Urutan kelas tidak searah dengan lereng pada data ini.');
-    assert.equal(satu(daftar, 'medan-urutan').about, 'rendah');
-  });
+  const banjir = () => ringkasan({ bahaya: { id: 'banjir' }, riwayat: { status: 'tanpa_inventaris', alasan: 'uji', jumlah: null } });
 
-  test('longsor: lereng yang naik bersama kelasnya ditulis sebagai urutan, dengan tiga angkanya', () => {
-    const daftar = temuan({ summary: ringkasan(), terrain: medan(MEDAN_SEARAH) });
-    assert.equal(teks(daftar, 'medan-urutan'), 'Nilai tengah lereng naik bersama kelasnya: rendah 5,0°, sedang 12,0°, dan tinggi 18,0°.');
-    // Nilai tengah yang sama bukan "naik" dan bukan "berlawanan": tidak ada kalimat urutan.
+  test('longsor: nilai tengah lereng tiap kelas disebut berdampingan, dari kelas terendah, tanpa menyebut urutannya', () => {
+    const berlawanan = temuan({ summary: ringkasan(), terrain: medan(MEDAN_BERLAWANAN) });
+    assert.equal(teks(berlawanan, 'medan-fokus'), 'Nilai tengah lereng sel kelas tinggi 18,0°, dibanding 9,0° untuk seluruh sel wilayah.');
+    // Rendah 15,0° di atas sedang 12,0°: angkanya ditulis, kesimpulannya tidak.
+    assert.equal(teks(berlawanan, 'medan-kelas'), 'Nilai tengah lereng sel kelas rendah 15,0°, kelas sedang 12,0°, dan kelas tinggi 18,0°.');
+    assert.equal(satu(berlawanan, 'medan-kelas').about, null);
+    const searah = temuan({ summary: ringkasan(), terrain: medan(MEDAN_SEARAH) });
+    assert.equal(teks(searah, 'medan-kelas'), 'Nilai tengah lereng sel kelas rendah 5,0°, kelas sedang 12,0°, dan kelas tinggi 18,0°.');
+    // Nilai tengah yang sama pun disebut apa adanya (dulu kalimatnya hilang).
     const sama = medan({ ...MEDAN_SEARAH, sedang: [500, q(14, 18, 22), q(150, 320, 500)] });
-    assert.equal(satu(temuan({ summary: ringkasan(), terrain: sama }), 'medan-urutan'), null);
+    assert.equal(teks(temuan({ summary: ringkasan(), terrain: sama }), 'medan-kelas'), 'Nilai tengah lereng sel kelas rendah 5,0°, kelas sedang 18,0°, dan kelas tinggi 18,0°.');
   });
 
-  test('rentang tengah kelas tertinggi: bertumpang dengan kelas terdekat, atau terpisah dari semuanya', () => {
-    // Tinggi 14–22° dan sedang 9–13°: tidak bertumpang; rendah 2–8° juga tidak.
-    assert.equal(
-      teks(temuan({ summary: ringkasan(), terrain: medan(MEDAN_SEARAH) }), 'medan-tumpang'),
-      'Separuh sel kelas tinggi berlereng 14,0–22,0°; rentang itu tidak bertumpang dengan rentang tengah kelas rendah (2,0–8,0°) dan sedang (9,0–13,0°).',
-    );
-    // Rendah 11–19° bertumpang paling lebar dengan tinggi 14–22°.
-    assert.equal(
-      teks(temuan({ summary: ringkasan(), terrain: medan(MEDAN_BERLAWANAN) }), 'medan-tumpang'),
-      'Separuh sel kelas tinggi berlereng 14,0–22,0°, dan separuh sel kelas rendah 11,0–19,0°: kedua rentang itu bertumpang tindih, jadi pada data ini lereng saja tidak membedakan kedua kelas.',
-    );
+  test('banjir dibaca dari ketinggian, dan selisih satu meter tidak menjadi kalimat urutan', () => {
+    const lembah = medan({ tinggi: [900, q(0.2, 0.6, 1.1), q(3, 8, 20)], sedang: [400, q(1, 2, 4), q(15, 40, 80)], rendah: [300, q(3, 6, 9), q(60, 150, 300)] }, { bahaya: 'banjir' });
+    const daftar = temuan({ summary: banjir(), terrain: lembah });
+    assert.equal(teks(daftar, 'medan-fokus'), 'Nilai tengah ketinggian sel kelas tinggi 8 m, dibanding 300 m untuk seluruh sel wilayah.');
+    assert.equal(teks(daftar, 'medan-kelas'), 'Nilai tengah ketinggian sel kelas rendah 150 m, kelas sedang 40 m, dan kelas tinggi 8 m.');
+    // Keadaan dari data sungguhan (14 Des 2026): sedang 19 m dan tinggi 20 m pernah
+    // ditulis "kelas sedang terletak lebih rendah ... urutan kelas tidak searah".
+    const tipis = medan({ tinggi: [900, q(0.2, 0.6, 1.1), q(12, 20, 31)], sedang: [400, q(1, 2, 4), q(11, 19, 30)] }, { bahaya: 'banjir' });
+    assert.equal(teks(temuan({ summary: banjir(), terrain: tipis }), 'medan-kelas'), 'Nilai tengah ketinggian sel kelas sedang 19 m dan kelas tinggi 20 m.');
+    assert.equal(teks(temuan({ summary: banjir(), terrain: tipis }, { spoken: true }), 'medan-kelas'), 'Nilai tengah ketinggian sel kelas sedang 19 meter dan kelas tinggi 20 meter.');
   });
 
-  test('rentang tengah yang ujungnya sama pada angka yang tampil ditulis bertemu di ujung itu, bukan "tidak bertumpang"', () => {
+  test('kalimat medan tidak menyimpulkan: tanpa "lebih", "naik", "searah", atau "membedakan", berapa pun selisihnya', () => {
+    const jauh = medan({ tinggi: [800, q(30, 40, 50), q(900, 1500, 2100)], rendah: [400, q(1, 2, 3), q(5, 10, 20)] });
+    const dekat = medan({ tinggi: [800, q(14, 18.1, 22), q(300, 600, 900)], sedang: [500, q(13.9, 18, 22.1), q(299, 601, 900)] });
+    for (const terrain of [medan(MEDAN_SEARAH), medan(MEDAN_BERLAWANAN), jauh, dekat]) {
+      for (const summary of [ringkasan(), banjir()]) {
+        for (const pilihan of [{}, { spoken: true }]) {
+          const kalimat = temuan({ summary, terrain: { ...terrain, bahaya: summary.bahaya.id } }, pilihan).filter((t) => t.evidence === 'medan');
+          assert.ok(kalimat.length >= 2, 'ada temuan medan');
+          for (const t of kalimat) assert.doesNotMatch(t.text, /\b(lebih|kurang|naik|turun|searah|urutan|membedakan|berbeda|curam|landai|jadi|maka|berarti)\b/i, t.text);
+        }
+      }
+    }
+  });
+
+  test('rentang tengah kelas tertinggi: beririsan dengan kelas terdekat, atau terpisah dari semuanya', () => {
+    // Tinggi 14–22° dan sedang 9–13°: terpisah; rendah 2–8° juga.
+    assert.equal(
+      teks(temuan({ summary: ringkasan(), terrain: medan(MEDAN_SEARAH) }), 'medan-rentang'),
+      'Separuh sel kelas tinggi berlereng 14,0–22,0°; pada ketelitian angka ini rentang itu terpisah dari rentang tengah kelas rendah (2,0–8,0°) dan sedang (9,0–13,0°).',
+    );
+    // Rendah 11–19° beririsan paling panjang dengan tinggi 14–22°.
+    assert.equal(
+      teks(temuan({ summary: ringkasan(), terrain: medan(MEDAN_BERLAWANAN) }), 'medan-rentang'),
+      'Separuh sel kelas tinggi berlereng 14,0–22,0°, dan separuh sel kelas rendah 11,0–19,0°: pada ketelitian angka ini kedua rentang itu beririsan.',
+    );
+    assert.equal(satu(temuan({ summary: ringkasan(), terrain: medan(MEDAN_BERLAWANAN) }), 'medan-rentang').about, 'tinggi');
+    // Irisan setipis satu satuan tampilan tetap hanya "beririsan": tidak ada kesimpulan darinya.
+    const tipis = medan({ tinggi: [900, q(0.1, 0.2, 0.4), q(5, 6, 7)], rendah: [300, q(0.2, 0.3, 0.5), q(6, 7, 8)] }, { bahaya: 'banjir' });
+    assert.equal(teks(temuan({ summary: banjir(), terrain: tipis }), 'medan-rentang'), 'Separuh sel kelas tinggi berada di ketinggian 5–7 m, dan separuh sel kelas rendah 6–8 m: pada ketelitian angka ini kedua rentang itu beririsan.');
+  });
+
+  test('rentang tengah yang ujungnya sama pada angka yang tampil ditulis bertemu di ujung itu', () => {
     // Tinggi 14,0–22,0° dan sedang 9,0–14,0°: keduanya memuat 14,0°.
     const sentuh = medan({ ...MEDAN_SEARAH, sedang: [500, q(9, 12, 14), q(150, 320, 500)] });
-    assert.equal(teks(temuan({ summary: ringkasan(), terrain: sentuh }), 'medan-tumpang'), 'Separuh sel kelas tinggi berlereng 14,0–22,0°, dan separuh sel kelas sedang 9,0–14,0°: kedua rentang itu bertemu tepat di 14,0°.');
-    assert.equal(teks(temuan({ summary: ringkasan(), terrain: sentuh }, { spoken: true }), 'medan-tumpang'), 'Separuh sel kelas tinggi berlereng 14 sampai 22 derajat, dan separuh sel kelas sedang 9 sampai 14 derajat: kedua rentang itu bertemu tepat di 14 derajat.');
+    assert.equal(teks(temuan({ summary: ringkasan(), terrain: sentuh }), 'medan-rentang'), 'Separuh sel kelas tinggi berlereng 14,0–22,0°, dan separuh sel kelas sedang 9,0–14,0°: pada ketelitian angka ini kedua rentang itu bertemu di 14,0°.');
+    assert.equal(
+      teks(temuan({ summary: ringkasan(), terrain: sentuh }, { spoken: true }), 'medan-rentang'),
+      'Separuh sel kelas tinggi berlereng 14 sampai 22 derajat, dan separuh sel kelas sedang 9 sampai 14 derajat: pada ketelitian angka ini kedua rentang itu bertemu di 14 derajat.',
+    );
     // Banjir, ketinggian dalam meter bulat: 5–6 m dan 6–8 m.
-    const banjir = ringkasan({ bahaya: { id: 'banjir' }, riwayat: { status: 'tanpa_inventaris', alasan: 'uji', jumlah: null } });
     const dataran = medan({ tinggi: [900, q(0.1, 0.2, 0.4), q(5, 6, 6)], rendah: [300, q(0.2, 0.3, 0.5), q(6, 7, 8)] }, { bahaya: 'banjir' });
-    assert.equal(teks(temuan({ summary: banjir, terrain: dataran }), 'medan-tumpang'), 'Separuh sel kelas tinggi berada di ketinggian 5–6 m, dan separuh sel kelas rendah 6–8 m: kedua rentang itu bertemu tepat di 6 m.');
+    assert.equal(teks(temuan({ summary: banjir(), terrain: dataran }), 'medan-rentang'), 'Separuh sel kelas tinggi berada di ketinggian 5–6 m, dan separuh sel kelas rendah 6–8 m: pada ketelitian angka ini kedua rentang itu bertemu di 6 m.');
   });
 
-  test('banjir dibaca dari ketinggian: kelas lebih rendah yang letaknya lebih rendah adalah urutan yang berlawanan', () => {
-    const banjir = ringkasan({ bahaya: { id: 'banjir' }, riwayat: { status: 'tanpa_inventaris', alasan: 'uji', jumlah: null } });
-    const lembah = medan({ tinggi: [900, q(0.2, 0.6, 1.1), q(3, 8, 20)], sedang: [400, q(1, 2, 4), q(15, 40, 80)], rendah: [300, q(3, 6, 9), q(60, 150, 300)] }, { bahaya: 'banjir' });
-    const daftar = temuan({ summary: banjir, terrain: lembah });
-    assert.equal(teks(daftar, 'medan-fokus'), 'Nilai tengah ketinggian sel kelas tinggi 8 m, dibanding 300 m untuk seluruh sel wilayah.');
-    assert.equal(teks(daftar, 'medan-urutan'), 'Nilai tengah ketinggian turun bersama kelasnya: rendah 150 m, sedang 40 m, dan tinggi 8 m.');
-    const terbalik = medan({ tinggi: [900, q(0.2, 0.6, 1.1), q(30, 90, 200)], sedang: [400, q(1, 2, 4), q(15, 40, 80)] }, { bahaya: 'banjir' });
-    assert.match(teks(temuan({ summary: banjir, terrain: terbalik }), 'medan-urutan'), /^Kelas sedang terletak lebih rendah daripada kelas tinggi: nilai tengah ketinggiannya 40 m, dibanding 90 m\./);
+  test('letak dua rentang dibaca pada angka yang tampil, bukan pada desimal di belakangnya', () => {
+    // 13,96 dan 14,04 sama-sama tampil 14,0°: bertemu, bukan terpisah 0,08°.
+    assert.deepEqual(rangeRelation(q(14.04, 18, 22), q(9, 12, 13.96), 1), { overlap: 0, relation: 'bertemu', meet: 14 });
+    assert.deepEqual(rangeRelation(q(5.4, 6, 6.4), q(6.4, 7, 8), 0), { overlap: 0, relation: 'bertemu', meet: 6 });
+    assert.equal(rangeRelation(q(14, 18, 22), q(9, 12, 13.9), 1).relation, 'terpisah');
+    assert.equal(rangeRelation(q(14, 18, 22), q(9, 12, 14.1), 1).relation, 'beririsan');
+    assert.equal(rangeRelation(q(14, 18, 22), q(9, 12, 14.1), 1).overlap, 0.1);
+    // Urutan argumennya tidak mengubah hasil.
+    assert.deepEqual(rangeRelation(q(6, 7, 8), q(5, 6, 6), 0), rangeRelation(q(5, 6, 6), q(6, 7, 8), 0));
+    // Kelas yang semua selnya di ketinggian yang sama: rentangnya satu titik.
+    assert.deepEqual(rangeRelation(q(0, 0, 0), q(0, 2, 5), 0), { overlap: 0, relation: 'bertemu', meet: 0 });
+    assert.equal(rangeRelation(q(0, 0, 0), q(1, 2, 5), 0).relation, 'terpisah');
   });
 
   test('tanpa angka medan tidak ada temuan medan: belum dihitung, wilayah terlalu kecil, atau sel tiap kelas terlalu sedikit', () => {
@@ -277,8 +313,9 @@ describe('temuan wilayah: medan', () => {
     assert.deepEqual(idMedan(null), []);
     assert.deepEqual(idMedan({ ...medan(MEDAN_SEARAH), status: 'tanpa_sel', kelas: [], seluruh: null }), []);
     assert.deepEqual(idMedan(medan({ tinggi: [12, null, null], tanpa_kelas: [400, q(0, 1, 2), q(1, 5, 9)] })), []);
-    // Satu kelas yang terukur: angkanya ada, tetapi tidak ada urutan atau rentang untuk dibandingkan.
+    // Satu kelas yang terukur: angkanya ada, tetapi tidak ada kelas lain untuk disebut di sampingnya.
     assert.deepEqual(idMedan(medan({ tinggi: [800, q(14, 18, 22), q(300, 600, 900)], rendah: [10, null, null] })), ['medan-fokus']);
+    assert.deepEqual(idMedan(medan(MEDAN_SEARAH)), ['medan-fokus', 'medan-kelas', 'medan-rentang']);
   });
 });
 
@@ -440,8 +477,8 @@ describe('temuan wilayah: batas bahasa', () => {
     const lisan = temuan(masukan[1], { spoken: true });
     for (const t of lisan) assert.doesNotMatch(t.text, /%|°|km²| mm\b|\d m\b/, t.text);
     assert.equal(teks(lisan, 'kelas'), '40 persen luas Kabupaten Uji Satu (400 kilometer persegi) berada di kelas bahaya tanah longsor tinggi.');
-    assert.equal(teks(lisan, 'medan-urutan'), 'Kelas rendah lebih curam daripada kelas sedang: nilai tengah lerengnya 15 derajat, dibanding 12 derajat. Urutan kelas tidak searah dengan lereng pada data ini.');
-    assert.match(teks(lisan, 'medan-tumpang'), /berlereng 14 sampai 22 derajat, dan separuh sel kelas rendah 11 sampai 19 derajat/);
+    assert.equal(teks(lisan, 'medan-kelas'), 'Nilai tengah lereng sel kelas rendah 15 derajat, kelas sedang 12 derajat, dan kelas tinggi 18 derajat.');
+    assert.equal(teks(lisan, 'medan-rentang'), 'Separuh sel kelas tinggi berlereng 14 sampai 22 derajat, dan separuh sel kelas rendah 11 sampai 19 derajat: pada ketelitian angka ini kedua rentang itu beririsan.');
   });
 });
 
@@ -665,17 +702,20 @@ describe('potret infografis: wilayah, bahaya, dan run tidak pernah tercampur', (
 describe('cerita peta memakai kalimat temuan yang sama', () => {
   const adegan = (masukan, id) => buildScenes({ records: [], ...masukan }).find((scene) => scene.id === id);
 
-  test('adegan medan membacakan urutan kelas dan rentang yang bertumpang, sambil menyorot kelasnya', () => {
+  test('adegan medan membacakan nilai tengah tiap kelas dan letak rentang tengahnya, sambil menyorot kelasnya', () => {
     const summary = ringkasan();
     const terrain = medan(MEDAN_BERLAWANAN);
     const lisan = buildFindings({ summary, terrain }, { spoken: true });
     const medanAdegan = adegan({ summary, medan: terrain }, 'medan');
     const ketukan = medanAdegan.beats.map((beat) => beat.text);
     assert.equal(ketukan[0], 'Nilai tengah lereng dan ketinggian sel kelas tinggi adalah 18 derajat dan 600 meter.');
-    assert.equal(ketukan[2], lisan.find((t) => t.id === 'medan-urutan').text);
-    assert.equal(ketukan[3], lisan.find((t) => t.id === 'medan-tumpang').text);
+    assert.equal(ketukan[2], lisan.find((t) => t.id === 'medan-kelas').text);
+    assert.equal(ketukan[3], lisan.find((t) => t.id === 'medan-rentang').text);
     assert.match(ketukan.at(-1), /berpiksel sekitar 153 meter/);
-    assert.deepEqual(medanAdegan.beats.map((beat) => beat.highlight ?? null), ['tinggi', 'tanpa_kelas', 'rendah', 'tinggi', null]);
+    // Kalimat yang menyebut semua kelas tidak menyorot satu kelas pun.
+    assert.deepEqual(medanAdegan.beats.map((beat) => beat.highlight ?? null), ['tinggi', 'tanpa_kelas', null, 'tinggi', null]);
+    // Seluruh adegan: tidak ada kalimat yang menyimpulkan dari selisih angkanya.
+    assert.doesNotMatch(medanAdegan.text, /lebih curam|terletak lebih|bersama kelasnya|tidak searah|tidak membedakan/);
     // Tanpa angka medan dan tanpa medan 3D, adegannya tidak ada.
     assert.equal(adegan({ summary, medan: null }, 'medan'), undefined);
   });

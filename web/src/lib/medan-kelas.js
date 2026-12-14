@@ -1,15 +1,23 @@
 // "Kelas terhadap medan": ketinggian dan lereng sel tiap kelas bahaya, dari
 // /api/analisis-wilayah/:kode/medan. Modul ini memilih apa yang dibaca dari angkanya
-// (kelas mana yang disorot, apa pembandingnya, dan urutan yang berlawanan dengan
-// urutan kelas); kalimatnya disusun panel dan cerita masing-masing. Semuanya
-// deskripsi letak kelas, bukan penjelasan sebab.
+// (kelas mana yang disorot, apa pembandingnya, kelas mana yang nilainya disebut
+// berdampingan, dan letak dua rentang tengah satu terhadap yang lain); kalimatnya
+// disusun panel dan cerita masing-masing. Semuanya deskripsi letak kelas, bukan
+// penjelasan sebab.
+//
+// Yang sengaja tidak dibaca di sini: kelas mana yang "lebih curam" atau "lebih rendah",
+// dan apakah nilai tengah "naik bersama kelasnya". Kalimat seperti itu menyimpulkan
+// sesuatu dari selisih yang bisa sekecil 0,1° atau 1 m, dan menentukan selisih yang
+// berarti butuh ambang yang belum ada dasarnya. Angkanya disebut apa adanya.
 import { classMeta, CLASS_ORDER } from './analisis-wilayah.js';
 
-// Dari kelas terendah, untuk membaca apakah nilai tengah naik bersama kelasnya.
+// Dari kelas terendah: urutan penyebutan nilai tengah tiap kelas.
 const RANKED = ['rendah', 'sedang', 'tinggi'];
 export const WHOLE_REGION = 'seluruh';
 
-// Satuan tampilan: lereng satu desimal tetap, ketinggian meter bulat.
+// Satuan tampilan: lereng satu desimal tetap, ketinggian meter bulat. DISPLAY_DIGITS =
+// jumlah desimalnya, untuk membandingkan angka pada ketelitian yang tampil.
+export const DISPLAY_DIGITS = { slope: 1, elev: 0 };
 const oneDecimal = new Intl.NumberFormat('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const whole = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
 export const slopeText = (value) => `${oneDecimal.format(value)}°`;
@@ -33,13 +41,11 @@ export function terrainRows(medan) {
 }
 
 // Yang dibaca dari baris itu:
-//   focus    kelas tertinggi yang selnya cukup untuk diringkas (atau null);
+//   ranked   kelas rendah, sedang, tinggi yang selnya cukup untuk diringkas, dari yang
+//            terendah: nilai tengahnya disebut berdampingan, tanpa menyebut urutannya;
+//   focus    kelas tertinggi di antaranya (atau null);
 //   contrast pembandingnya: bagian tanpa kelas, kalau tidak ada kelas terendah yang
 //            lain, kalau tidak ada seluruh wilayah;
-//   reversal pasangan kelas bersebelahan yang nilai tengahnya berlawanan dengan
-//            urutan kelas (longsor: kelas lebih rendah tetapi lerengnya lebih besar;
-//            banjir: kelas lebih rendah tetapi letaknya lebih rendah). Disebut karena
-//            pembaca mudah mengira urutannya selalu searah; yang ditulis hanya angkanya.
 //   lead     ukuran yang disebut lebih dulu: lereng untuk longsor, ketinggian untuk banjir.
 export function terrainReading(medan, hazardId) {
   const rows = terrainRows(medan);
@@ -51,13 +57,27 @@ export function terrainReading(medan, hazardId) {
   const focus = ranked.at(-1) ?? null;
   const contrast = focus ? (none ?? (ranked.length > 1 ? ranked[0] : null) ?? all) : null;
   const lead = hazardId === 'banjir' ? 'elev' : 'slope';
-  let reversal = null;
-  for (let i = 0; i + 1 < ranked.length && !reversal; i++) {
-    const [lower, higher] = [ranked[i], ranked[i + 1]];
-    const against = lead === 'elev' ? lower.elev.median < higher.elev.median : lower.slope.median > higher.slope.median;
-    if (against) reversal = { lower, higher };
-  }
-  return { rows, focus, contrast, reversal, lead, subject: focus ?? none ?? all };
+  return { rows, ranked, focus, contrast, lead, subject: focus ?? none ?? all };
+}
+
+// Letak dua rentang tengah (kuartil pertama sampai ketiga) satu terhadap yang lain, pada
+// angka yang tampil (digits = jumlah desimal tampilan):
+//   overlap   panjang irisannya dalam satuan itu; negatif = jarak di antara keduanya;
+//   relation  'beririsan', 'bertemu' (ujungnya sama), atau 'terpisah';
+//   meet      ujung bersama bila bertemu.
+// Hanya letak yang dibaca. Dua rentang yang beririsan tidak ditulis "tidak membedakan
+// kedua kelas", dan yang terpisah tidak ditulis "berbeda": keduanya kesimpulan, dan
+// irisan atau jaraknya bisa setipis satu satuan tampilan.
+export function rangeRelation(a, b, digits) {
+  const scale = 10 ** digits;
+  const shown = (value) => Math.round(value * scale);
+  const from = Math.max(shown(a.q1), shown(b.q1));
+  const to = Math.min(shown(a.q3), shown(b.q3));
+  const overlap = (to - from) / scale;
+  let relation = 'terpisah';
+  if (overlap > 0) relation = 'beririsan';
+  else if (overlap === 0) relation = 'bertemu';
+  return { overlap, relation, meet: relation === 'bertemu' ? from / scale : null };
 }
 
 // Sumber yang datanya dipakai satu potret analisis: daftar di ringkasan (server hanya

@@ -8,6 +8,9 @@
 //   - Kalimatnya deskriptif: apa yang terukur dan seberapa besar. Tidak ada kalimat
 //     sebab-akibat, dan tidak ada bobot, ambang ilmiah, atau kelas baru. Ambang yang
 //     dipakai hanya untuk memilih kata ("lebih dari separuh" bila di atas 50%).
+//   - Dua angka yang berdekatan tidak ditafsirkan. Nilai tengah medan tiap kelas disebut
+//     berdampingan tanpa kata "lebih" atau "naik", dan rentang tengahnya hanya disebut
+//     beririsan, bertemu, atau terpisah pada ketelitian angka yang tampil.
 //   - Tiap temuan membawa jenis buktinya (peta bahaya, medan, kejadian tercatat,
 //     fasilitas, indikasi), karena kelimanya berbeda sifat dan tidak boleh dibaca
 //     sebagai satu hal: peta kelas bukan catatan kejadian, dan indikasi tiga hari
@@ -35,7 +38,7 @@ import {
   spokenName,
 } from './analisis-wilayah.js';
 import { capitalize, formatDecimal, formatNumber } from './format.js';
-import { elevationNumber, slopeNumber, terrainReading, WHOLE_REGION } from './medan-kelas.js';
+import { DISPLAY_DIGITS, elevationNumber, rangeRelation, slopeNumber, terrainReading, WHOLE_REGION } from './medan-kelas.js';
 
 // Jenis bukti, dalam urutan tampil, dengan batas tafsir masing-masing.
 export const EVIDENCE = [
@@ -178,10 +181,15 @@ function hazardFindings(summary, overlap, u) {
 }
 
 // ---------- Medan ----------
+// Kalimat medan menyebut nilainya saja: nilai tengah tiap kelas berdampingan, dan letak
+// rentang tengah satu terhadap yang lain pada ketelitian angka yang tampil. Tidak ada
+// kalimat "lebih curam", "naik bersama kelasnya", atau "tidak membedakan kedua kelas":
+// itu kesimpulan dari selisih yang bisa sekecil satu satuan tampilan, dan menentukan
+// selisih yang berarti butuh ambang yang belum ada dasarnya.
 function terrainFindings(summary, terrain, u) {
   const reading = terrainReading(terrain, summary.bahaya.id);
   if (!reading?.focus) return [];
-  const { rows, focus, reversal, lead } = reading;
+  const { rows, ranked, focus, lead } = reading;
   // about = kelas yang sedang dibicarakan kalimat itu (untuk disorot di peta cerita).
   const make = (id, text, about = null) => ({ id, evidence: 'medan', text, section: 'medan', about });
   const slope = lead === 'slope';
@@ -194,58 +202,33 @@ function terrainFindings(summary, terrain, u) {
   const all = rows.find((row) => row.id === WHOLE_REGION && row.slope && row.elev);
   if (all) out.push(make('medan-fokus', `Nilai tengah ${measure} sel kelas ${className(focus.id)} ${value(focus)}, dibanding ${value(all)} untuk seluruh sel wilayah.`, focus.id));
 
-  // Urutan nilai tengah terhadap urutan kelas (hanya kelas yang selnya cukup).
-  const ranked = ['rendah', 'sedang', 'tinggi'].map((id) => rows.find((row) => row.id === id && row.slope && row.elev)).filter(Boolean);
-  if (reversal) {
-    const { lower, higher } = reversal;
-    out.push(
-      make(
-        'medan-urutan',
-        slope
-          ? `Kelas ${className(lower.id)} lebih curam daripada kelas ${className(higher.id)}: nilai tengah lerengnya ${value(lower)}, dibanding ${value(higher)}. Urutan kelas tidak searah dengan lereng pada data ini.`
-          : `Kelas ${className(lower.id)} terletak lebih rendah daripada kelas ${className(higher.id)}: nilai tengah ketinggiannya ${value(lower)}, dibanding ${value(higher)}. Urutan kelas tidak searah dengan ketinggian pada data ini.`,
-        lower.id,
-      ),
-    );
-  } else if (ranked.length >= 2) {
-    const strict = ranked.every((row, i) => i === 0 || (slope ? row.slope.median > ranked[i - 1].slope.median : row.elev.median < ranked[i - 1].elev.median));
-    if (strict) {
-      const parts = listing(ranked.map((row) => `${className(row.id)} ${value(row)}`));
-      out.push(make('medan-urutan', slope ? `Nilai tengah lereng naik bersama kelasnya: ${parts}.` : `Nilai tengah ketinggian turun bersama kelasnya: ${parts}.`));
-    }
+  // Nilai tengah kelas-kelas yang selnya cukup, dari kelas terendah. Urutannya tidak
+  // ditafsirkan: nilai yang sama pun disebut apa adanya.
+  if (ranked.length >= 2) {
+    const perClass = listing(ranked.map((row) => `kelas ${className(row.id)} ${value(row)}`));
+    out.push(make('medan-kelas', `Nilai tengah ${measure} sel ${perClass}.`));
   }
 
   // Rentang tengah (kuartil pertama sampai ketiga) kelas tertinggi terhadap kelas lain:
-  // bila bertumpang, ukuran itu saja tidak membedakan kedua kelas pada data ini. Dua
-  // rentang yang ujungnya sama pada angka yang tampil ("5–6 m" dan "6–8 m") ditulis
-  // bertemu di ujung itu: menyebutnya "tidak bertumpang" berlawanan dengan angkanya.
+  // beririsan, bertemu di satu ujung, atau terpisah, pada angka yang tampil. Pembandingnya
+  // kelas yang irisannya paling panjang; bila terpisah dari semuanya, semuanya disebut.
   const others = ranked.filter((row) => row !== focus);
   if (others.length) {
-    const overlapOf = (row) => Math.min(span(focus).q3, span(row).q3) - Math.max(span(focus).q1, span(row).q1);
-    const closest = others.reduce((best, row) => (overlapOf(row) > overlapOf(best) ? row : best));
+    const digits = DISPLAY_DIGITS[lead];
+    const against = (row) => rangeRelation(span(focus), span(row), digits);
+    const closest = others.reduce((best, row) => (against(row).overlap > against(best).overlap ? row : best));
+    const { relation, meet } = against(closest);
     const where = slope ? 'berlereng' : 'berada di ketinggian';
-    if (overlapOf(closest) === 0) {
-      const meet = Math.max(span(focus).q1, span(closest).q1);
-      out.push(
-        make(
-          'medan-tumpang',
-          `Separuh sel kelas ${className(focus.id)} ${where} ${range(focus)}, dan separuh sel kelas ${className(closest.id)} ${range(closest)}: kedua rentang itu bertemu tepat di ${slope ? u.deg(meet) : u.m(meet)}.`,
-          focus.id,
-        ),
-      );
-    } else if (overlapOf(closest) > 0) {
-      out.push(
-        make(
-          'medan-tumpang',
-          `Separuh sel kelas ${className(focus.id)} ${where} ${range(focus)}, dan separuh sel kelas ${className(closest.id)} ${range(closest)}: kedua rentang itu bertumpang tindih, jadi pada data ini ${measure} saja tidak membedakan kedua kelas.`,
-          focus.id,
-        ),
-      );
-    } else {
-      out.push(
-        make('medan-tumpang', `Separuh sel kelas ${className(focus.id)} ${where} ${range(focus)}; rentang itu tidak bertumpang dengan rentang tengah kelas ${listing(others.map((row) => `${className(row.id)} (${range(row)})`))}.`, focus.id),
-      );
+    const half = `Separuh sel kelas ${className(focus.id)} ${where} ${range(focus)}`;
+    const pair = `${half}, dan separuh sel kelas ${className(closest.id)} ${range(closest)}`;
+    let text;
+    if (relation === 'beririsan') text = `${pair}: pada ketelitian angka ini kedua rentang itu beririsan.`;
+    else if (relation === 'bertemu') text = `${pair}: pada ketelitian angka ini kedua rentang itu bertemu di ${slope ? u.deg(meet) : u.m(meet)}.`;
+    else {
+      const rest = listing(others.map((row) => `${className(row.id)} (${range(row)})`));
+      text = `${half}; pada ketelitian angka ini rentang itu terpisah dari rentang tengah kelas ${rest}.`;
     }
+    out.push(make('medan-rentang', text, focus.id));
   }
   return out;
 }
