@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiuAFBVV95cUxObU8xbU1pVVRQdy1pQVNzWkZ4SlY3VVQwdTZGclBUeUtvM2FKWmRrQWR4WVdNVS1yZHZscHdoUWZfMmp1cnNvTS11Q3BBNEg2ckphQVVOa3pRQ211RnViNnNZUE9IUDB4T2l6NmtBRzlKOG5ZXzVMVjdORXJHdVBjNy1mbHQtUVFZWFNpWFp5Y2k1WFdxVlUyN0xydkFxeDFmd0dXYXNPMGZtMVpkaVJWY1BocnFMX2wx",
+  "title": "Ancaman Banjir di Taman Sidoarjo, Ekskavator Amfibi Mulai Normalisasi Sungai Afvoer Buntung - Radar Bangsa",
+  "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxObU8xbU1pVVRQdy1pQVNzWkZ4SlY3VVQwdTZGclBUeUtvM2FKWmRrQWR4WVdNVS1yZHZscHdoUWZfMmp1cnNvTS11Q3BBNEg2ckphQVVOa3pRQ211RnViNnNZUE9IUDB4T2l6NmtBRzlKOG5ZXzVMVjdORXJHdVBjNy1mbHQtUVFZWFNpWFp5Y2k1WFdxVlUyN0xydkFxeDFmd0dXYXNPMGZtMVpkaVJWY1BocnFMX2wx?oc=5",
+  "source": "Radar Bangsa",
+  "source_url": "https://radarbangsa.co.id",
+  "published_at": "2026-12-14T13:35:09.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-14T19:30:42.419Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "35.15",
+      "nama": "Kabupaten Sidoarjo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

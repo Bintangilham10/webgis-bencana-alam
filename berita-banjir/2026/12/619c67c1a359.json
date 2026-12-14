@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi2gFBVV95cUxOOGNPdXdrLUlabGk2LUFSSmV0VHhqVkdFd0gyVlViSzc0eE92T1ZiWkV0Zm1LUlVydXZwWHBCVVZLLXR4emJETklTQjlndV9wbXh0cmJZOHFpcHFSdjV0ZDh1LTYwNkJvS2RMeVplOVd6Qm1WR3lWQXdxUHhNTVJkbDg3Zk9pTDFxVk13V0ZIeVNPejFqSTJ1Vm1WUkdicEFyZ1dwd3dLMzdreERFZEtpUzRLVHppWE5VamNNQU9IdzMyOVl3aC1OazJnUlRRaVRYT0dYSDhSU0dIUQ",
+  "title": "Polresta Tangerang, BPBD, PMI, dan Relawan Sinergi Evakuasi Warga Terjebak Banjir di Daru Metropolis Jambe - Detik Perkara",
+  "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOOGNPdXdrLUlabGk2LUFSSmV0VHhqVkdFd0gyVlViSzc0eE92T1ZiWkV0Zm1LUlVydXZwWHBCVVZLLXR4emJETklTQjlndV9wbXh0cmJZOHFpcHFSdjV0ZDh1LTYwNkJvS2RMeVplOVd6Qm1WR3lWQXdxUHhNTVJkbDg3Zk9pTDFxVk13V0ZIeVNPejFqSTJ1Vm1WUkdicEFyZ1dwd3dLMzdreERFZEtpUzRLVHppWE5VamNNQU9IdzMyOVl3aC1OazJnUlRRaVRYT0dYSDhSU0dIUQ?oc=5",
+  "source": "Detik Perkara",
+  "source_url": "https://detikperkara.com",
+  "published_at": "2026-12-14T14:30:44.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-14T19:30:42.419Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
