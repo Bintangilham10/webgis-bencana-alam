@@ -119,6 +119,43 @@
   flex: none;
 }
 
+/* ---------- Yang terbaca dari data ----------
+   Temuan yang disusun otomatis, dikelompokkan menurut jenis buktinya. Kalimat utuh
+   tanpa butir; batas tafsir tiap kelompok ditulis kecil di bawahnya. */
+.aw-read__group + .aw-read__group {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.aw-read__kind {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 750;
+  color: var(--ink-2);
+}
+
+ul.aw-read__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  list-style: none;
+}
+
+.aw-read__limit {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.aw-read__limit .aw-linkbtn {
+  font-weight: 650;
+}
+
 /* ---------- Batang pembagian tipis (kelas, gabungan dua bahaya) ---------- */
 .aw-split {
   display: flex;
@@ -342,7 +379,9 @@
   color: var(--ink);
 }
 
-.aw-steps {
+/* Pemilih daftar memakai nama elemennya: reset dasar (ul[class], ol[class]) lebih
+   spesifik daripada satu kelas, dan tanpa itu nomor serta indentasinya hilang. */
+ol.aw-steps {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -372,6 +411,133 @@
 .aw-proof__title {
   font-weight: 750;
   color: var(--ink);
+}
+
+/* Skor pemicu tiap hari terhadap ambangnya: satu baris per hari pada sumbu yang sama,
+   garis putus tegak = tiga ambang pemicu, titik = skor hari itu. Netral (tanpa warna
+   level): level tiap hari sudah tertulis di daftar hari di atasnya. */
+.aw-score {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+.aw-score__row {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) 46px;
+  align-items: center;
+  gap: 10px;
+  min-height: 26px;
+}
+
+.aw-score__label {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.aw-score__row.is-peak .aw-score__label {
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.aw-score__track {
+  position: relative;
+  height: 20px;
+}
+
+.aw-score__track::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.aw-score__tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1.5px dashed var(--ink-3);
+}
+
+.aw-score__head {
+  min-height: 16px;
+}
+
+.aw-score__head .aw-score__track {
+  height: 15px;
+}
+
+.aw-score__head .aw-score__track::before,
+.aw-score__axis .aw-score__track::before {
+  display: none;
+}
+
+.aw-score__head .aw-score__tick {
+  border-left: 0;
+}
+
+.aw-score__tick b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 750;
+  line-height: 15px;
+  color: var(--ink-2);
+  transform: translateX(-50%);
+}
+
+.aw-score__dot {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.aw-score__value {
+  font-size: 12.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.aw-score__axis {
+  min-height: 0;
+}
+
+/* Bentuk lengkap (halaman infografis): hujan sebelum lintasan, level sesudah skor. */
+.aw-score--full .aw-score__row {
+  grid-template-columns: 124px 70px minmax(0, 1fr) 50px 84px;
+}
+
+.aw-score__num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.aw-score--full .aw-score__head {
+  font-size: 10px;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.aw-score__level .level-pill {
+  vertical-align: middle;
+}
+
+.aw-score + .aw-fine {
+  margin-top: 6px;
 }
 
 /* Jejak level harian: satu kotak per hari. */
@@ -695,9 +861,130 @@
   background: var(--aw-tinggi);
 }
 
+/* ---------- Grafik rentang (kelas terhadap medan) ----------
+   Satu baris per kelas pada sumbu yang sama: batang = kuartil pertama sampai ketiga,
+   garis tegak = nilai tengah. Warna batang = warna kelas di peta, dengan garis tepi
+   yang sama dengan contoh warnanya supaya kuning tetap terlihat di tema terang. Baris
+   "Seluruh wilayah" hanya bergaris tepi: acuan, bukan kelas. */
+.aw-range {
+  display: flex;
+  flex-direction: column;
+}
+
+.aw-range__row,
+.aw-range__axis {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 58px;
+  align-items: center;
+  gap: 10px;
+}
+
+.aw-range__row {
+  min-height: 28px;
+}
+
+.aw-range__row.is-whole {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.aw-range__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.aw-range__row.is-whole .aw-range__label {
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.aw-range__track {
+  position: relative;
+  height: 16px;
+}
+
+/* Garis dasar tipis sepanjang sumbu. */
+.aw-range__track::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--line);
+}
+
+.aw-range__bar {
+  position: absolute;
+  top: 4px;
+  height: 8px;
+  min-width: 2px;
+  border-radius: 4px;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgb(17 28 42 / 0.35);
+}
+
+.aw-range__row.is-whole .aw-range__bar {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--ink-3);
+}
+
+.aw-range__mid {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 16px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.aw-range__value {
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.aw-range__none {
+  grid-column: 2 / 4;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.aw-range__ticks {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+.aw-range__ticks span:last-child {
+  text-align: right;
+}
+
+.aw-range + .section-note {
+  margin-top: 8px;
+}
+
+.aw-state .btn {
+  margin-top: 10px;
+}
+
 /* ---------- Metode, catatan, sumber, tindakan ---------- */
-.aw-method,
-.aw-notes {
+ol.aw-method,
+ul.aw-method,
+ul.aw-notes {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -711,7 +998,8 @@
   color: var(--ink);
 }
 
-.aw-notes {
+ul.aw-notes,
+ul.aw-method {
   list-style: disc;
 }
 
@@ -812,13 +1100,15 @@
   background: var(--primary-fill);
 }
 
-/* ---------- Cerita peta ---------- */
+/* ---------- Cerita peta ----------
+   Selama cerita, petanya yang menjadi panggung. Panel samping mengecil menjadi kartu
+   cerita di kiri bawah (di HP: lembar bawah setinggi isinya), legenda dan alat peta
+   dilipat (styles/map.css), dan kolom cari serta tombol bilah atas disembunyikan.
+   Kartu memuat bab, judul, satu angka, narasi per kalimat, kunci warna kelas, dan
+   kendali putar. Semua warnanya token SIGAP; yang mencolok hanya warna data. */
 .aw-story {
   gap: 10px;
-  padding: 14px 16px 16px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
+  padding: 14px 16px;
 }
 
 .aw-story__head {
@@ -841,30 +1131,72 @@
   white-space: nowrap;
 }
 
+/* Bab: tiap adegan satu tombol setinggi 24 px dengan garis 4 px di tengahnya. */
 .aw-story__steps {
   display: flex;
   flex: none;
   gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.aw-story__steps span {
+.aw-story__steps li {
   flex: 1;
+}
+
+.aw-story__steps button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.aw-story__steps button::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 0;
+  left: 0;
   height: 4px;
   border-radius: 2px;
   background: var(--surface-3);
 }
 
-.aw-story__steps .is-done {
+.aw-story__steps button:hover::before,
+.aw-story__steps .is-done::before {
   background: var(--ink-3);
 }
 
-.aw-story__steps .is-current {
+.aw-story__steps .is-current::before {
   background: var(--primary);
 }
 
+.aw-story__steps button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+/* Isi adegan: bila lebih tinggi dari kartunya, bagian inilah yang digulir. */
+.aw-story__body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
 .aw-story__title {
-  margin-top: 6px;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.015em;
@@ -879,32 +1211,63 @@
 }
 
 .aw-story__figure strong {
-  font-size: 36px;
+  font-size: 44px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
 }
 
 .aw-story__figure small {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--ink-2);
 }
 
 .aw-story__text {
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.55;
+}
+
+/* Selama diputar, kalimat yang sedang dibaca ditonjolkan; yang lain tetap terbaca. */
+.aw-story__text.is-playing [data-beat] {
+  color: var(--ink-2);
+  transition: color 0.3s var(--ease-out);
+}
+
+.aw-story__text.is-playing .is-now {
+  color: var(--ink);
+}
+
+.aw-story__key {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 2px 0 0;
+  padding: 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  list-style: none;
+}
+
+.aw-story__key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aw-story__end .btn {
+  min-height: 44px;
 }
 
 .aw-story__controls {
   display: flex;
   flex: none;
-  flex-wrap: wrap;
   align-items: center;
   gap: 4px;
-  margin-top: 6px;
 }
 
 .aw-story__controls .icon-btn {
+  flex: none;
   width: 44px;
   height: 44px;
 }
@@ -927,7 +1290,8 @@
   min-height: 44px;
 }
 
-.aw-story__voice[aria-pressed='true'] {
+.aw-story__voice[aria-pressed='true'],
+.aw-story__full[aria-pressed='true'] {
   color: var(--primary);
   background: var(--primary-soft);
 }
@@ -942,33 +1306,63 @@
   color: var(--ink-3);
 }
 
+/* Layar lebar: kartu cerita menempel di kiri bawah setinggi isinya; di atasnya peta. */
+@media (min-width: 768px) {
+  :root.is-story .sidebar {
+    top: auto;
+    max-height: calc(100dvh - var(--gap) * 2 - var(--topbar-h) - 12px);
+  }
+
+  :root.is-story #analysis-view,
+  :root.is-story .aw-story,
+  :root.is-story .aw-story__body {
+    flex: 0 1 auto;
+  }
+
+  :root.is-story .search,
+  :root.is-story .topbar-actions {
+    visibility: hidden;
+  }
+}
+
+@media (min-width: 1100px) {
+  :root.is-story {
+    --sidebar-w: 440px;
+  }
+}
+
+/* Tabel tidak pernah melebarkan panel: bila tetap tidak muat, gulirnya di tabel sendiri. */
+.aw-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
 /* ---------- Layar sempit ---------- */
 @media (max-width: 767.98px) {
-  /* Selama cerita, lembar bawah dikecilkan tetapi cukup tinggi untuk kendali dan
-     beberapa baris narasi; peta mendapat sisa layarnya. */
+  /* Selama cerita, lembar bawah setinggi kartu ceritanya dan tidak bisa ditarik; bilah
+     atas disembunyikan, jadi peta mendapat seluruh sisa layar. Kendali putar ada di
+     dasar kartu, dalam jangkauan ibu jari; isi adegan digulir di atasnya. */
   :root.is-story {
-    --sheet-peek: 268px;
+    --sheet-peek: 292px;
+    --topbar-h: 0px;
+  }
+
+  :root.is-story .topbar,
+  :root.is-story .sheet-handle,
+  :root.is-story .map-legend {
+    display: none;
   }
 
   .aw-story {
-    padding-top: 4px;
-  }
-
-  /* Kendali diletakkan tepat di bawah kepala supaya selalu terlihat walau
-     narasinya panjang; teksnya bisa digulir di bawahnya. */
-  .aw-story__controls {
-    order: 1;
-    margin-top: 0;
+    flex: none;
+    gap: 6px;
+    height: var(--sheet-peek);
+    padding: 10px 14px max(12px, env(safe-area-inset-bottom));
   }
 
   .aw-story__title {
-    order: 2;
-    margin-top: 0;
     font-size: 17px;
-  }
-
-  .aw-story__figure {
-    order: 3;
   }
 
   .aw-story__figure strong {
@@ -976,13 +1370,16 @@
   }
 
   .aw-story__text {
-    order: 4;
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 15px;
+    line-height: 1.45;
   }
 
-  .aw-story__note {
-    order: 5;
+  .aw-story__controls {
+    justify-content: space-between;
+  }
+
+  .aw-story__play {
+    min-width: 88px;
   }
 
   .aw-finding__value {
@@ -1005,8 +1402,32 @@
     grid-template-columns: minmax(0, 1fr) auto 50px;
   }
 
-  .aw-story__play {
-    min-width: 88px;
+  /* Enam kendali tidak muat sebaris: ulangi dari awal (bab pertama melakukan hal yang
+     sama) dan layar penuh disembunyikan. */
+  .aw-story__controls [data-story='replay'],
+  .aw-story__controls [data-story='fullscreen'] {
+    display: none;
+  }
+
+  /* Selang kepercayaan turun ke baris kedua di selnya, supaya tabel pembanding muat. */
+  .aw-table td small {
+    display: block;
+  }
+
+  .aw-table th,
+  .aw-table td {
+    padding-left: 6px;
+  }
+
+  /* Judul kolom angka boleh dua baris ("Kelas tinggi", "Tanpa kelas"). */
+  .aw-table thead .is-num {
+    white-space: normal;
+  }
+
+  .aw-range__row,
+  .aw-range__axis {
+    grid-template-columns: 98px minmax(0, 1fr) 50px;
+    gap: 8px;
   }
 }
 
@@ -1021,8 +1442,14 @@
   .aw-split__seg,
   .aw-trail__cell,
   .aw-cols__bar,
-  .aw-meter i {
+  .aw-meter i,
+  .aw-range__bar {
     forced-color-adjust: none;
+  }
+
+  .aw-range__mid {
+    background: CanvasText;
+    box-shadow: 0 0 0 2px Canvas;
   }
 }
 
@@ -1141,6 +1568,70 @@
   box-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
 }
 
+/* Keterangan di bawah bilah: bagian yang belum, gagal, atau tidak dimuat di lembar yang
+   sedang tampil, dengan tindakannya ("Perbarui seri", "Coba lagi"). */
+.aw-dialog__note {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px 9px 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  background: var(--surface-2);
+}
+
+.aw-dialog__note[hidden] {
+  display: none;
+}
+
+.aw-dialog__notes {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.aw-dialog__notes p {
+  margin: 0;
+}
+
+.aw-dialog__notes [data-note='diperbarui'] {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.aw-dialog__noteactions {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.aw-dialog__noteactions:empty {
+  display: none;
+}
+
+.aw-dialog__noteactions .btn {
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+.aw-dialog__noteactions .btn:active {
+  transform: translateY(1px);
+}
+
+/* Tempat mengukur tinggi isi halaman seri pada ukuran lembar sebenarnya, di luar layar. */
+.aw-dialog__probe {
+  position: absolute;
+  top: 0;
+  left: -10000px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 /* ---------- Lembar A4 ----------
    Selalu bertema terang (untuk dicetak), apa pun tema aplikasinya: token warna di
    dalam lembar ditetapkan ulang supaya tabel, pil, dan grafik ikut terang. */
@@ -1168,6 +1659,15 @@
   line-height: 1.42;
   color: var(--ink);
   background: #ffffff;
+}
+
+/* Lembar adalah dokumen statis, jadi tanpa transisi sama sekali. Aturan "kurangi
+   gerakan" (motion.css) memberi semua elemen transisi 0,01 ms; dengan itu nilai
+   terhitung tertunda satu bingkai sesudah kelas berubah, dan halaman seri yang baru
+   dirapatkan terukur seolah belum berubah. */
+.aw-sheet,
+.aw-sheet * {
+  transition: none !important;
 }
 
 .aw-sheet h1,
@@ -1449,8 +1949,8 @@
 }
 
 .aw-sheet ol.aw-sheet__list,
-.aw-method,
-.aw-steps {
+ol.aw-method,
+ol.aw-steps {
   list-style: decimal;
 }
 
@@ -1467,6 +1967,549 @@
 
 .aw-sheet__foot strong {
   color: var(--ink);
+}
+
+/* ---------- Infografis berseri: satu pokok per halaman ----------
+   Kerangka halaman (nomor, judul, isi, kaki) dan ukuran komponen panel yang dipakai
+   ulang di dalamnya. Huruf seri lebih besar daripada lembar ringkas, karena tiap
+   halaman hanya memuat satu pokok: isi 11,5 px (±8,6 pt pada A4) dan keterangan 10 px
+   (±7,5 pt). Halaman yang isinya tidak muat dirapatkan ke ukuran lembar ringkas
+   (.aw-sheet--compact, di bawah blok ini). */
+.aw-dialog__mode {
+  flex: none;
+}
+
+.aw-dialog__scaler + .aw-dialog__scaler {
+  margin-top: 12px;
+}
+
+.aw-sheet--page {
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.aw-page__title {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.aw-page__no {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  background: var(--ink);
+}
+
+.aw-page__title h1 {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.aw-page__title div p {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.aw-page__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 13px;
+  min-height: 0;
+}
+
+/* Isi halaman tidak boleh menyusut diam-diam saat kepanjangan (kotak peta akan
+   terpotong): kelebihannya harus terukur, lalu ditangani pemuat halaman
+   (ui/infografis-wilayah.js). */
+.aw-page__body > * {
+  flex: none;
+}
+
+.aw-sheet--page .aw-sheet__mapbox {
+  background: #eef0f3;
+}
+
+.aw-page__map {
+  position: relative;
+}
+
+/* Peta lebar: tingginya bisa dipendekkan lewat --map-h. Gambarnya diperkecil utuh ke
+   tengah kotak, jadi skala batangnya tetap benar. */
+.aw-page__map > .aw-sheet__map {
+  display: block;
+  width: 100%;
+  height: var(--map-h, auto);
+}
+
+/* Inset letak dan peta penunjuk menumpang di sudut kiri atas peta lebar. */
+.aw-page__map .aw-sheet__inset,
+.aw-page__locator {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.aw-page__locator {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  line-height: 1.2;
+  background: #ffffff;
+}
+
+.aw-page__locator svg {
+  display: block;
+}
+
+.aw-page__locator figcaption {
+  padding: 2px 4px 3px;
+  border-top: 1px solid var(--line);
+  font-size: 9px;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.aw-page__edge {
+  width: 14px;
+  height: 0;
+  border-top: 2.2px solid #17191d;
+}
+
+.aw-page__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.aw-page__cols--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* Peta kecil di samping teks: kolom peta selebar gambarnya (kiri atau kanan). */
+.aw-page__cols--fig {
+  grid-template-columns: 330px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.aw-page__cols--figright {
+  grid-template-columns: minmax(0, 1fr) 330px;
+  align-items: start;
+  gap: 24px;
+}
+
+.aw-page__fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.aw-page__fig figcaption {
+  margin-top: 5px;
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+/* Halaman pertama: tabel kelas dan luas gabungan di kiri, temuan di kanan. */
+.aw-page__split {
+  display: grid;
+  grid-template-columns: 262px minmax(0, 1fr);
+  gap: 28px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.aw-page__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Keterangan tabel yang sudah menjadi judul bagian: tetap ada untuk pembaca layar. */
+.aw-page__nocap caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Temuan yang disusun otomatis dari data: kalimat utuh, tanpa butir. */
+ul.aw-page__read {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: var(--ink-2);
+  list-style: none;
+}
+
+.aw-page__read strong {
+  color: var(--ink);
+}
+
+.aw-page__ref {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.aw-page__lead {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.aw-page__lead strong {
+  color: var(--ink);
+}
+
+.aw-page__text {
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+
+.aw-page__level {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.aw-page__level .level-pill {
+  flex: none;
+  font-size: 13px;
+}
+
+.aw-page__folio {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.aw-page__url {
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.aw-sheet--page h2 {
+  font-size: 12.5px;
+}
+
+.aw-sheet--page h2 small {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.aw-sheet--page .aw-sheet__finding {
+  font-size: 15.5px;
+}
+
+.aw-sheet--page .aw-sheet__detail {
+  font-size: 11.5px;
+}
+
+.aw-sheet--page .aw-sheet__stat,
+.aw-sheet--page .aw-sheet__muted,
+.aw-sheet--page .aw-table {
+  font-size: 11.5px;
+}
+
+.aw-sheet--page .aw-table th,
+.aw-sheet--page .aw-table td {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.aw-sheet--page .aw-table thead th,
+.aw-sheet--page .aw-table caption,
+.aw-sheet--page .aw-table td small,
+.aw-sheet--page .aw-sheet__legend {
+  font-size: 10px;
+}
+
+.aw-sheet--page .aw-sheet__list {
+  font-size: 11px;
+}
+
+.aw-sheet--page .aw-sheet__foot {
+  font-size: 9.5px;
+}
+
+.aw-sheet--page .detail-subhead {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.aw-sheet--page .aw-sheet__fine,
+.aw-sheet--page .section-note,
+.aw-sheet--page .aw-fine {
+  margin-top: 5px;
+  font-size: 10px;
+  color: var(--ink-2);
+}
+
+.aw-sheet--page ol.aw-method,
+.aw-sheet--page ul.aw-method,
+.aw-sheet--page ul.aw-notes,
+.aw-sheet--page ol.aw-steps {
+  gap: 4px;
+  padding-left: 16px;
+  font-size: 11.5px;
+}
+
+.aw-sheet--page .aw-page__extra {
+  margin-top: 4px;
+}
+
+.aw-sheet--page .aw-explain code,
+.aw-sheet--page .aw-calc code,
+.aw-sheet--page code {
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.aw-sheet--page .aw-calc {
+  margin: 0 0 8px;
+  padding: 7px 10px;
+}
+
+.aw-sheet--page .aw-calc span,
+.aw-sheet--page .aw-calc small {
+  font-size: 10px;
+}
+
+.aw-sheet--page .aw-matrix {
+  font-size: 11px;
+}
+
+.aw-sheet--page .aw-matrix caption,
+.aw-sheet--page .aw-matrix thead th,
+.aw-sheet--page .aw-matrix tbody th small {
+  font-size: 10px;
+}
+
+.aw-sheet--page .aw-matrix th,
+.aw-sheet--page .aw-matrix td {
+  padding: 5px 7px;
+}
+
+.aw-sheet--page .aw-matrix td.is-on {
+  background: #dbe7fb;
+}
+
+.aw-sheet--page .aw-proof {
+  gap: 4px;
+  padding: 9px 11px;
+  font-size: 11px;
+}
+
+.aw-sheet--page .aw-reading {
+  margin-top: 6px;
+  padding: 8px 11px;
+  font-size: 11.5px;
+}
+
+.aw-sheet--page .aw-state {
+  font-size: 11.5px;
+}
+
+.aw-sheet--page .aw-trail__cell {
+  height: 15px;
+}
+
+.aw-sheet--page .aw-trail__axis {
+  font-size: 10px;
+}
+
+/* Tabel rincian di balik "Lihat sebagai tabel" tidak ikut dicetak di seri. */
+.aw-sheet--page details {
+  display: none;
+}
+
+.aw-sheet--page .aw-ranks {
+  margin: 0;
+  padding: 0;
+  font-size: 11.5px;
+  list-style: none;
+}
+
+.aw-sheet--page .aw-ranks li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3.5px 0;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+}
+
+.aw-sheet--page .aw-cols__plot {
+  height: 60px;
+}
+
+.aw-sheet--page .aw-cols__bar {
+  max-height: 46px;
+}
+
+.aw-sheet--page .aw-cols__value {
+  font-size: 10px;
+}
+
+.aw-sheet--page .aw-cols__label {
+  height: 13px;
+  font-size: 9.5px;
+}
+
+/* Grafik rentang berdampingan (dua kolom): kolom nama dan angka dirapatkan supaya
+   lintasannya tetap panjang. */
+.aw-sheet--page .aw-range__row,
+.aw-sheet--page .aw-range__axis {
+  grid-template-columns: 98px minmax(0, 1fr) 54px;
+  gap: 8px;
+}
+
+.aw-sheet--page .aw-range__row {
+  min-height: 28px;
+}
+
+.aw-sheet--page .aw-range__label,
+.aw-sheet--page .aw-range__value {
+  font-size: 11.5px;
+}
+
+.aw-sheet--page .aw-range__ticks {
+  font-size: 9.5px;
+}
+
+.aw-sheet--page .aw-score {
+  margin-top: 0;
+}
+
+.aw-sheet--page .aw-score__row {
+  grid-template-columns: 98px minmax(0, 1fr) 54px;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.aw-sheet--page .aw-score__label,
+.aw-sheet--page .aw-score__value,
+.aw-sheet--page .aw-score__num {
+  font-size: 11.5px;
+}
+
+.aw-sheet--page .aw-score--full .aw-score__row {
+  grid-template-columns: 124px 70px minmax(0, 1fr) 50px 84px;
+  gap: 12px;
+  min-height: 26px;
+}
+
+.aw-sheet--page .aw-score--full .aw-score__head {
+  min-height: 18px;
+}
+
+.aw-sheet--page .aw-score--full .aw-score__head > span {
+  font-size: 10px;
+}
+
+/* Halaman yang isinya melewati tinggi lembar dirapatkan (ui/infografis-wilayah.js
+   mengukurnya sebelum ditampilkan): huruf dan jarak kembali ke ukuran lembar ringkas.
+   Pemilihnya sebentuk dengan aturan .aw-sheet--page di atas, jadi yang di sini menang
+   karena letaknya lebih akhir. */
+.aw-sheet--compact {
+  gap: 9px;
+  font-size: 10.5px;
+  line-height: 1.38;
+}
+
+.aw-sheet--compact .aw-page__body {
+  gap: 8px;
+}
+
+.aw-sheet--compact .aw-sheet__row,
+.aw-sheet--compact .aw-page__split {
+  padding-top: 8px;
+}
+
+.aw-sheet--compact h2 {
+  margin-bottom: 4px;
+  font-size: 11.5px;
+}
+
+.aw-sheet--compact .aw-sheet__stat,
+.aw-sheet--compact .aw-sheet__muted,
+.aw-sheet--compact .aw-table,
+.aw-sheet--compact .aw-page__text,
+.aw-sheet--compact .aw-reading,
+.aw-sheet--compact .aw-state,
+.aw-sheet--compact ul.aw-page__read {
+  font-size: 10.5px;
+}
+
+.aw-sheet--compact ol.aw-method,
+.aw-sheet--compact ul.aw-method,
+.aw-sheet--compact ul.aw-notes,
+.aw-sheet--compact ol.aw-steps {
+  gap: 2px;
+  font-size: 10.5px;
+}
+
+.aw-sheet--compact .aw-table th,
+.aw-sheet--compact .aw-table td {
+  padding-top: 2.5px;
+  padding-bottom: 2.5px;
+}
+
+.aw-sheet--compact .aw-table thead th,
+.aw-sheet--compact .aw-table caption,
+.aw-sheet--compact .aw-table td small,
+.aw-sheet--compact .aw-sheet__legend,
+.aw-sheet--compact .aw-page__fig figcaption {
+  font-size: 9.5px;
+}
+
+.aw-sheet--compact .aw-sheet__fine,
+.aw-sheet--compact .section-note,
+.aw-sheet--compact .aw-fine {
+  margin-top: 4px;
+  font-size: 9.5px;
+}
+
+.aw-sheet--compact .aw-proof,
+.aw-sheet--compact .aw-matrix,
+.aw-sheet--compact .aw-sheet__list {
+  font-size: 10px;
+}
+
+.aw-sheet--compact .aw-calc {
+  margin-bottom: 5px;
+  padding: 5px 9px;
+}
+
+.aw-sheet--compact .aw-range__row {
+  min-height: 24px;
 }
 
 /* ---------- Cetak ----------
@@ -1506,6 +2549,11 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+
+  /* Seri: tiap lembar di halamannya sendiri; tanpa halaman kosong sesudah yang terakhir. */
+  html.has-sheet #aw-print .aw-sheet:not(:last-child) {
+    break-after: page;
+  }
 }
 
 @media (max-width: 767.98px) {
@@ -1518,6 +2566,38 @@
 
   .aw-dialog__bar .btn span {
     display: none;
+  }
+
+  /* Bilah dua baris: judul, cetak, dan tutup di atas; pilihan bentuk selebar layar di
+     bawahnya, dengan tombol setinggi jari. */
+  .aw-dialog__bar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    padding-left: 14px;
+  }
+
+  .aw-dialog__mode {
+    flex: 1 0 100%;
+    order: 3;
+  }
+
+  .aw-dialog__mode button {
+    flex: 1;
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  /* Keterangan dan tombolnya bertumpuk; tombol selebar layar dan setinggi jari. */
+  .aw-dialog__note {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+
+  .aw-dialog__noteactions .btn {
+    flex: 1;
+    min-height: 44px;
   }
 }
 
