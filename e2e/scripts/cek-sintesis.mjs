@@ -24,6 +24,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EXPOSURE_HAZARDS, exposureReading, exposureSentence, topExposed } from '../../web/src/lib/kerentanan.js';
+import { describeLiveBuild } from './build-tayang.mjs';
 
 const args = process.argv.slice(2);
 const option = (name, fallback = null) => {
@@ -48,6 +49,8 @@ const fail = (rule, detail) => violations.push({ aturan: rule, ...detail });
 const oneDecimal = (value) => Math.round(value * 10) / 10;
 
 console.log(`Kerentanan dasar Sintesis diperiksa terhadap ${API}`);
+const liveBuild = await describeLiveBuild(API);
+if (liveBuild) console.log(liveBuild);
 const { body: data, ms } = await get('/api/sintesis');
 const regions = data.regions;
 console.log(`  /api/sintesis: ${regions.length} kab/kota, ${ms} ms, aturan ${data.rules_version}`);
