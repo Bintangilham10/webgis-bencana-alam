@@ -16,6 +16,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { describeLiveBuild } from './build-tayang.mjs';
 
 const args = process.argv.slice(2);
 const option = (name, fallback) => {
@@ -89,6 +90,9 @@ async function region({ kode, sifat }) {
     check(false, `${kode}: 503 ${row.alasan ?? ''} (server tidak berhasil mengambil elevasi atau wilayahnya terlalu berat)`);
     return row;
   }
+  // 404 dari rute ini berarti rutenya sendiri belum ada di server (kode wilayah yang
+  // tidak dikenal dijawab 404 juga, tetapi wilayah contoh di sini semuanya ada).
+  if (first.status === 404) row.rute_tidak_ada = true;
   if (!check(first.status === 200, `${kode}: HTTP ${first.status} ${first.text ?? first.body?.error ?? ''}`)) return row;
   Object.assign(row, inspect(kode, 'longsor', first));
   row.dari_cache = first.ms < cachedBelow && row.status === 'ada';
@@ -142,7 +146,8 @@ async function concurrent() {
   return {
     wilayah: results,
     seluruhnya_ms: Math.round(performance.now() - start),
-    sudah_tersimpan: results.filter((r) => r.ms < cachedBelow).map((r) => r.kode),
+    // Hanya jawaban 200 yang bisa berasal dari hasil tersimpan; galat yang cepat bukan.
+    sudah_tersimpan: results.filter((r) => r.http === 200 && r.ms < cachedBelow).map((r) => r.kode),
     health_selama_hitungan: { n: pings.length, gagal: failed, median_ms: times[Math.floor(times.length / 2)] ?? null, maks_ms: times.at(-1) ?? null },
     rute_lain_sesudahnya: during,
   };
@@ -150,6 +155,8 @@ async function concurrent() {
 
 const started = new Date();
 console.log(`Memeriksa /medan di ${API}`);
+const build = await describeLiveBuild(API);
+if (build) console.log(build);
 const before = await others();
 check(before['/api/health'].http === 200, `server tidak sehat: /api/health HTTP ${before['/api/health'].http}`);
 // Waktu satu permintaan ringan (nilai tengah dari lima), sebagai ukuran jarak ke server.
@@ -167,9 +174,16 @@ for (const item of REGIONS) {
   // Sumber elevasi gagal: server menahan permintaan berikutnya selama 30 detik, jadi
   // wilayah lain akan ikut dijawab 503 tanpa dicoba. Berhenti di sini.
   if (row.http === 503 && row.alasan === 'elevasi_tidak_tersedia') break;
+  // Rutenya belum ada di server ini: wilayah lain akan dijawab sama. Berhenti di sini.
+  if (row.rute_tidak_ada) break;
 }
 const elevationDown = rows.some((row) => row.alasan === 'elevasi_tidak_tersedia');
-const together = elevationDown ? null : await concurrent();
+const routeMissing = rows.some((row) => row.rute_tidak_ada);
+if (routeMissing) {
+  console.log('\nServer ini menjawab 404 untuk /api/analisis-wilayah/:kode/medan: rute itu belum ada di kode yang tayang.');
+  console.log('Itu berarti deploy yang membawa bagian medan belum sampai ke server ini. Pemeriksaan dihentikan; jalankan `npm run rilis` untuk memastikannya.');
+}
+const together = elevationDown || routeMissing ? null : await concurrent();
 if (together) {
   console.log(`  serentak ${CONCURRENT.join(', ')}: ${together.seluruhnya_ms} ms; /api/health selama itu median ${together.health_selama_hitungan.median_ms} ms, terlama ${together.health_selama_hitungan.maks_ms} ms (${together.health_selama_hitungan.n} permintaan, ${together.health_selama_hitungan.gagal} gagal)`);
   if (together.sudah_tersimpan.length) console.log(`  catatan: ${together.sudah_tersimpan.join(', ')} sudah tersimpan di server, jadi tidak menguji hitungan serentak; pakai --serentak dengan kode lain.`);
