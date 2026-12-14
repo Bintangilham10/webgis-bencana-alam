@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.14.18.18.008</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-14T23:55:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-15T00:05:00+07:00</effective>
+    <expires>2026-12-15T03:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Lampung</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 15 December 2026, 00:05 WIB di sebagian wilayah Lampung, khususnya di AIR NANINGAN, PAGELARAN, SENDANG AGUNG, SUNGKAI BARAT, SUNGKAI TENGAH.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 15 December 2026, 03:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CLG/2026/12/14/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Lampung</areaDesc>
+      <polygon>-5.147,104.905 -5.151,104.913 -5.178,104.913 -5.181,104.941 -5.211,104.937 -5.211,104.929 -5.217,104.925 -5.262,104.913 -5.254,104.910 -5.245,104.899 -5.251,104.884 -5.233,104.869 -5.226,104.868 -5.215,104.862 -5.201,104.829 -5.183,104.811 -5.164,104.813 -5.151,104.827 -5.162,104.827 -5.172,104.836 -5.168,104.847 -5.162,104.849 -5.157,104.859 -5.146,104.895 -5.147,104.905</polygon>
+      <polygon>-4.668,104.786 -4.671,104.789 -4.708,104.773 -4.716,104.760 -4.720,104.739 -4.729,104.736 -4.736,104.710 -4.762,104.640 -4.753,104.645 -4.749,104.639 -4.732,104.629 -4.717,104.643 -4.701,104.667 -4.706,104.669 -4.700,104.677 -4.697,104.708 -4.680,104.716 -4.665,104.734 -4.680,104.747 -4.682,104.755 -4.678,104.767 -4.666,104.773 -4.668,104.786</polygon>
+      <polygon>-4.736,104.710 -4.762,104.734 -4.785,104.732 -4.792,104.732 -4.793,104.718 -4.801,104.709 -4.805,104.697 -4.816,104.681 -4.838,104.675 -4.839,104.669 -4.812,104.669 -4.812,104.661 -4.819,104.652 -4.817,104.640 -4.821,104.622 -4.805,104.625 -4.781,104.641 -4.774,104.642 -4.768,104.637 -4.762,104.640 -4.736,104.710</polygon>
+      <polygon>-5.147,104.774 -5.142,104.783 -5.156,104.782 -5.158,104.791 -5.171,104.795 -5.164,104.779 -5.185,104.762 -5.195,104.763 -5.214,104.774 -5.236,104.771 -5.251,104.762 -5.280,104.794 -5.301,104.798 -5.297,104.783 -5.298,104.767 -5.304,104.742 -5.286,104.716 -5.290,104.691 -5.267,104.664 -5.264,104.650 -5.258,104.654 -5.250,104.643 -5.226,104.625 -5.215,104.660 -5.212,104.661 -5.205,104.650 -5.184,104.646 -5.167,104.655 -5.173,104.669 -5.168,104.680 -5.167,104.699 -5.156,104.711 -5.138,104.719 -5.133,104.728 -5.132,104.751 -5.146,104.761 -5.149,104.767 -5.147,104.774</polygon>
+      <polygon>-5.171,104.795 -5.173,104.804 -5.183,104.811 -5.201,104.829 -5.215,104.862 -5.226,104.868 -5.230,104.844 -5.254,104.837 -5.261,104.844 -5.268,104.845 -5.267,104.811 -5.263,104.801 -5.285,104.811 -5.313,104.814 -5.314,104.808 -5.307,104.800 -5.301,104.798 -5.280,104.794 -5.251,104.762 -5.236,104.771 -5.214,104.774 -5.195,104.763 -5.185,104.762 -5.164,104.779 -5.171,104.795</polygon>
+      <polygon>-5.391,104.922 -5.406,104.922 -5.415,104.904 -5.381,104.873 -5.378,104.858 -5.360,104.862 -5.344,104.858 -5.349,104.874 -5.349,104.888 -5.339,104.919 -5.339,104.922 -5.356,104.924 -5.357,104.933 -5.362,104.933 -5.368,104.925 -5.375,104.921 -5.391,104.922</polygon>
+    </area>
+  </info>
+</alert>
