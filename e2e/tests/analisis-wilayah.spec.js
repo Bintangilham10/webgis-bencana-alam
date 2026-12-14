@@ -117,6 +117,13 @@ test.describe('analisis wilayah', () => {
     await expect(page.locator('.aw-class[data-class="tanpa_kelas"]')).toContainText(id.format(summary.bahaya.tanpa_kelas_km2));
     const total = summary.bahaya.kelas.reduce((sum, k) => sum + k.luas_km2, 0) + summary.bahaya.tanpa_kelas_km2;
     expect(Math.abs(total - summary.wilayah.luas_km2)).toBeLessThan(0.01);
+    // Pada angka yang tampil (sudah dibulatkan) jumlahnya bisa berselisih 0,1 sampai 0,2 km²
+    // dari luas wilayah yang tampil, dan catatan di bawah tabel mengatakannya.
+    const shown = (text) => Number(text.replace(/[^\d,]/g, '').replace(',', '.'));
+    const rows = await page.locator('.aw-class .aw-class__km').allInnerTexts();
+    const shownTotal = shown(await page.locator('.aw-total span').nth(1).innerText());
+    expect(Math.abs(rows.reduce((sum, text) => sum + shown(text), 0) - shownTotal)).toBeLessThan(0.25);
+    await expect(page.locator('[data-section="kelas"] .section-note').last()).toContainText('pada angka yang sudah dibulatkan jumlahnya bisa berselisih 0,1 sampai 0,2 km²');
     await expect(page.locator('.aw-finding__value')).toHaveText(`${id.format(summary.bahaya.kelas.find((k) => k.id === 'tinggi').persen_wilayah)}%`);
 
     // Peta digambar dari poligon yang sama: satu jalur per kelas yang ada di data peta.
@@ -127,6 +134,11 @@ test.describe('analisis wilayah', () => {
 
     // Catatan longsor dan indikasi mengikuti API yang sama.
     await expect(page.locator('[data-section="riwayat"]')).toContainText(`${summary.riwayat.jumlah} catatan`);
+    if (summary.riwayat.status === 'ada') {
+      // Rentangnya setepat tahun: sebagian laporan hanya mencatat tahun atau bulan.
+      const [first, last] = [summary.riwayat.rentang.awal.slice(0, 4), summary.riwayat.rentang.akhir.slice(0, 4)];
+      await expect(page.locator('[data-section="riwayat"] .aw-lead')).toHaveText(`${summary.riwayat.jumlah} catatan gerakan tanah berada di dalam batas ${summary.wilayah.nama}, ${first === last ? `pada ${first}` : `${first} sampai ${last}`}.`);
+    }
     if (summary.indikasi.status === 'ada') await expect(page.locator('[data-section="indikasi"] .aw-ind .level-pill')).toHaveText(summary.indikasi.label);
     await expect(page.locator('[data-section="indikasi"]')).toContainText(/bukan peringatan resmi|Sebaran kelas di atas tidak bergantung/);
     expect(errors).toEqual([]);
@@ -1150,6 +1162,12 @@ test.describe('analisis wilayah', () => {
     const union = section.locator('[data-finding="gabungan"]');
     for (const value of [overlap.banjir_tinggi.luas_km2, overlap.longsor_tinggi.luas_km2]) await expect(union).toContainText(`${id.format(value)} km²`);
     await expect(union).toContainText(`${id.format(overlap.gabungan.persen_wilayah)}% wilayah`);
+    // Irisan yang persis nol ditulis "tidak bertumpang", bukan "hampir tidak".
+    if (overlap.banjir_tinggi.luas_km2 > 0 && overlap.longsor_tinggi.luas_km2 > 0) {
+      if (overlap.irisan.luas_km2 === 0) await expect(union).toContainText('tidak bertumpang tindih pada data ini');
+      else await expect(union).not.toContainText('tidak bertumpang tindih pada data ini');
+      await expect(union).not.toContainText('(0,0 km²)');
+    }
 
     // Medan: urutan yang berlawanan dengan urutan kelas disebut bila ada di data, dan hanya bila ada.
     const measured = medan.kelas.filter((k) => k.lereng_derajat);
@@ -1167,7 +1185,10 @@ test.describe('analisis wilayah', () => {
 
     await expect(section.locator('[data-finding="catatan"]')).toContainText(`${summary.riwayat.jumlah} catatan gerakan tanah PVMBG`);
     await expect(section.locator('[data-finding="fasilitas"]')).toHaveText(`${summary.fasilitas.di_kelas_tinggi} dari ${summary.fasilitas.jumlah} fasilitas yang terpetakan di OpenStreetMap berada di sel kelas tanah longsor tinggi.`);
+    await expect(page.locator('[data-section="fasilitas"] .aw-lead')).toHaveText(`${summary.fasilitas.di_kelas_tinggi} dari ${summary.fasilitas.jumlah} fasilitas yang terpetakan berada di sel kelas tanah longsor tinggi.`);
     if (summary.indikasi.status === 'ada') await expect(section.locator('[data-finding="indikasi"]')).toContainText(`: ${summary.indikasi.label}`);
+    // Level Normal tidak dijelaskan dengan alasan yang tidak tersimpan di run-nya.
+    await expect(section.locator('[data-finding="indikasi"]')).not.toContainText('tidak mencapai ambang pemicu');
 
     // Tiap jenis bukti membawa batas tafsirnya sendiri: kelima hal itu tidak disamakan.
     await expect(section.locator('[data-evidence="bahaya"] .aw-read__limit')).toContainText('bukan catatan kejadian dan bukan prakiraan');
@@ -1190,6 +1211,152 @@ test.describe('analisis wilayah', () => {
     await ready(page);
     await expect(page.locator('[data-section="temuan"] [data-finding="catatan"]')).toContainText('belum punya inventaris kejadian banjir bertitik');
     await expect(page.locator('[data-section="temuan"] [data-finding="fasilitas"]')).toContainText('sel kelas banjir tinggi');
+    expect(errors).toEqual([]);
+  });
+
+  // Kabupaten Aceh Barat Daya (longsor): kelas tinggi terdiri dari sembilan bidang dan
+  // yang terluas mencakup 99,6%. Sampai 14 Des 2026 panel, cerita, dan lembar menulisnya
+  // "satu bidang" (ambang 99,5%), sementara tabel di lembar yang sama mencatat sembilan.
+  test('jumlah bidang kelas tinggi mengikuti geometri di panel, cerita, dan lembar (Aceh Barat Daya)', async ({ page, browserName }) => {
+    const errors = watchErrors(page);
+    const KODE = '11.12';
+    await openLinked(page, KODE);
+    const [summary, peta] = await Promise.all([api(page, `${KODE}?bahaya=longsor`), api(page, `${KODE}/peta?bahaya=longsor`)]);
+    const patch = summary.bahaya.petak_tinggi;
+    test.skip(!(patch?.jumlah_bagian > 1 && patch.persen_kelas >= 99.5), 'data dasar berubah: wilayah ini tidak lagi punya beberapa bidang dengan satu bidang ≥ 99,5%');
+    // Jumlah bidang di ringkasan = jumlah poligon kelas tinggi yang digambar di peta.
+    const geometry = peta.kelas.features.find((f) => f.properties.kelas === 'tinggi').geometry;
+    expect(geometry.type === 'Polygon' ? 1 : geometry.coordinates.length).toBe(patch.jumlah_bagian);
+    const n = patch.jumlah_bagian;
+    const name = summary.wilayah.nama;
+    const area = id.format(patch.terluas_km2);
+    const rounds = patch.persen_kelas >= 99.95;
+    const said = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 1 });
+
+    // Panel.
+    const finding = page.locator('[data-section="temuan"] [data-finding="petak"]');
+    await expect(finding).toHaveText(`Kelas tinggi terdiri dari ${n} bidang. Bidang terluas mencakup ${area} km² atau ${rounds ? 'lebih dari 99,9' : id.format(patch.persen_kelas)}% dari total luas kelas tinggi.`);
+    await expect(page.locator('[data-section="temuan"]')).not.toContainText('berupa satu bidang');
+
+    // Cerita: adegan "Bagian terluas".
+    await page.locator('[data-action="aw-story"]').click();
+    await expect(page.locator('[data-story="toggle"]')).toContainText('Jeda');
+    await page.keyboard.press('k');
+    await page.locator('.aw-story__steps button[aria-label$=": Bagian terluas"]').click();
+    const story = page.locator('.aw-story__text');
+    await expect(story).toContainText(
+      `Kelas tinggi di ${name} terdiri dari ${n} bidang. Bidang terluas mencakup ${said.format(patch.terluas_km2)} kilometer persegi atau ${rounds ? 'lebih dari 99,9' : said.format(patch.persen_kelas)} persen dari total luas kelas tinggi.`,
+    );
+    await expect(story).not.toContainText('berupa satu bidang');
+    await expect(page.locator('.aw-story__figure strong')).toHaveText(`${area} km²`);
+    await page.locator('[data-story="exit"]').click();
+    await expect(page.locator('.aw-story')).toBeHidden();
+
+    // Lembar: halaman bidang terluas, halaman pertama, dan salinan yang dicetak.
+    await page.locator('[data-action="aw-print"]').click();
+    const dialog = sheetDialog(page);
+    await dialog.locator('[data-mode="seri"]').click();
+    const sheet = (key) => dialog.locator(`.aw-dialog__scaler .aw-sheet[data-page="${key}"]`);
+    const headline = `Dari ${n} bidang kelas tinggi di ${name}, yang terluas mencakup ${rounds ? 'lebih dari 99,9' : id.format(patch.persen_kelas)}% dari total luas kelas tinggi.`;
+    await expect(sheet('petak').locator('.aw-sheet__finding')).toHaveText(headline);
+    await expect(sheet('petak').locator('.aw-sheet__value')).toHaveText(`${area} km²`);
+    const figures = sheet('petak').locator('table.aw-table tr');
+    await expect(figures.filter({ hasText: 'Jumlah bidang kelas tinggi' }).locator('td')).toHaveText(String(n));
+    await expect(figures.filter({ hasText: 'Bagian dari kelas tinggi' }).locator('td')).toHaveText(rounds ? '> 99,9%' : `${id.format(patch.persen_kelas)}%`);
+    await expect(sheet('petak')).not.toContainText('berupa satu bidang');
+    await expect(sheet('temuan').locator('[data-finding="petak"]')).toContainText(`Kelas tinggi terdiri dari ${n} bidang.`);
+    await expect(page.locator('#aw-print .aw-sheet[data-page="petak"] .aw-sheet__finding')).toHaveText(headline);
+    expect(await page.locator('#aw-print').innerText()).not.toContain('berupa satu bidang');
+    if (browserName === 'chromium') expect(await pdfPages(page)).toBe((await seriesKeys(page)).length);
+    await page.keyboard.press('Escape');
+    expect(errors).toEqual([]);
+  });
+
+  // Kota Banjarbaru (longsor): hampir seluruhnya tanpa kelas, kelas rendahnya di bawah
+  // 0,005 km², tanpa kelas tinggi, dan tanpa titik pantau longsor. Pembulatan tidak boleh
+  // menjadikannya 0 atau 100, dan kalimatnya tidak boleh menyimpulkan lebih dari datanya.
+  test('wilayah hampir tanpa kelas: angka tidak membulat ke 0 atau 100, dan kalimat mengikuti datanya (Kota Banjarbaru)', async ({ page }) => {
+    const errors = watchErrors(page);
+    const KODE = '63.72';
+    await openLinked(page, KODE);
+    const summary = await api(page, `${KODE}?bahaya=longsor`);
+    const { bahaya, fasilitas, riwayat, indikasi, wilayah } = summary;
+    const low = bahaya.kelas?.find((k) => k.id === 'rendah');
+    const high = bahaya.kelas?.find((k) => k.id === 'tinggi');
+    test.skip(!(bahaya.status === 'ada' && high.luas_km2 === 0 && low.luas_km2 > 0 && low.luas_km2 < 0.005 && bahaya.tanpa_kelas_persen >= 99.95), 'data dasar berubah: wilayah ini tidak lagi hampir tanpa kelas');
+
+    // Baris kelas dan legenda: bagian yang ada tidak tampil nol, yang belum seluruhnya tidak tampil 100.
+    await expect(page.locator('.aw-class[data-class="rendah"] .aw-class__km')).toHaveText('< 0,01 km²');
+    await expect(page.locator('.aw-class[data-class="rendah"] .aw-class__pct')).toHaveText('< 0,1%');
+    await expect(page.locator('.aw-class[data-class="tanpa_kelas"] .aw-class__pct')).toHaveText('> 99,9%');
+    await expect(page.locator('.map-legend .aw-legend-row').filter({ hasText: 'Tanpa kelas' })).toContainText('> 99,9%');
+
+    const section = page.locator('[data-section="temuan"]');
+    await expect(section.locator('[data-finding="tanpa-kelas"]')).toHaveText('Hampir seluruh wilayah (lebih dari 99,9%) tidak berkelas pada data ini; itu berarti indeks nol atau tanpa nilai, bukan aman.');
+    await expect(section).not.toContainText('100,0%');
+    // Tanpa kelas tinggi, fasilitas tidak dihitung "0 dari N di kelas tinggi": di kalimat
+    // temuan dan di bagian Fasilitas panel.
+    if (fasilitas.status === 'ada') {
+      await expect(section.locator('[data-finding="fasilitas"]')).toHaveText(
+        `${fasilitas.jumlah} fasilitas yang terpetakan di OpenStreetMap berada di dalam ${wilayah.nama}; wilayah ini tidak punya sel kelas tanah longsor tinggi pada data ini, jadi tidak ada yang dihitung di kelas itu.`,
+      );
+      await expect(page.locator('[data-section="fasilitas"] .aw-lead')).toHaveText(
+        `${fasilitas.jumlah} fasilitas terpetakan di dalam wilayah ini; wilayah ini tidak punya sel kelas tanah longsor tinggi pada data ini, jadi tidak ada yang dihitung di kelas itu.`,
+      );
+    }
+    // Normal tanpa titik pantau bukan "hujan di bawah ambang".
+    if (indikasi.status === 'ada' && indikasi.level === 0 && /tidak ada zona bahaya/.test(indikasi.alasan)) {
+      await expect(section.locator('[data-finding="indikasi"]')).toContainText('Normal. Wilayah ini tidak punya titik pantau tanah longsor pada indikasi ini, jadi level itu tidak dihitung dari prakiraan hujan.');
+    }
+    await expect(section.locator('[data-finding="indikasi"]')).not.toContainText('tidak mencapai ambang pemicu');
+    if (riwayat.status === 'ada') {
+      const [first, last] = [riwayat.rentang.awal.slice(0, 4), riwayat.rentang.akhir.slice(0, 4)];
+      await expect(page.locator('[data-section="riwayat"] .aw-lead')).toHaveText(`${riwayat.jumlah} catatan gerakan tanah berada di dalam batas ${wilayah.nama}, ${first === last ? `pada ${first}` : `${first} sampai ${last}`}.`);
+    }
+
+    // Cerita: kelas yang tidak ada tidak dibacakan "0 kilometer persegi", dan tanpa kelas
+    // tinggi tidak ada pertanyaan tentang kelas tinggi maupun adegan "Bagian terluas".
+    await page.locator('[data-action="aw-story"]').click();
+    await expect(page.locator('[data-story="toggle"]')).toContainText('Jeda');
+    await page.keyboard.press('k');
+    const chapters = page.locator('.aw-story__steps button');
+    expect((await chapters.evaluateAll((all) => all.map((button) => button.getAttribute('aria-label')))).some((label) => label.endsWith(': Bagian terluas'))).toBe(false);
+    await page.locator('.aw-story__steps button[aria-label$=": Sebaran kelas"]').click();
+    const story = page.locator('.aw-story__text');
+    await expect(story).toContainText('Kelas rendah mencakup kurang dari 0,01 kilometer persegi atau kurang dari 0,1 persen. Kelas sedang tidak ada di wilayah ini pada data ini.');
+    await expect(story).toContainText('Lebih dari 99,9 persen wilayah tidak berkelas pada data ini');
+    await expect(story).not.toContainText('Di bagian mana kelas tinggi');
+    await page.locator('[data-story="exit"]').click();
+
+    // Server membulatkan persen ke tiga desimal, jadi bagian sekecil ini bisa tiba sebagai
+    // persis 0 dan sisanya sebagai persis 100. Tampilannya tetap dibaca dari luasnya, di
+    // panel, legenda, dan tabel kelas di lembar.
+    const rounded = structuredClone(summary);
+    rounded.bahaya.kelas.find((k) => k.id === 'rendah').persen_wilayah = 0;
+    rounded.bahaya.tanpa_kelas_persen = 100;
+    await page.route(`**/api/analisis-wilayah/${KODE}?**`, (route) => fulfillJson(route, rounded));
+    await openLinked(page, KODE);
+    await expect(page.locator('.aw-class[data-class="rendah"] .aw-class__pct')).toHaveText('< 0,1%');
+    await expect(page.locator('.aw-class[data-class="tanpa_kelas"] .aw-class__pct')).toHaveText('> 99,9%');
+    await expect(page.locator('.map-legend .aw-legend-row').filter({ hasText: 'Tanpa kelas' })).toContainText('> 99,9%');
+    await expect(page.locator('.map-legend .aw-legend-row').filter({ hasText: 'Rendah' })).toContainText('< 0,01 km² · < 0,1%');
+    await page.locator('[data-action="aw-print"]').click();
+    const classTable = sheetDialog(page).locator('.aw-sheet table.aw-table').first();
+    await expect(classTable.locator('tr').filter({ hasText: 'Tanpa kelas' }).locator('td').last()).toHaveText('> 99,9');
+    await expect(classTable.locator('tr').filter({ hasText: 'Rendah' }).locator('td').last()).toHaveText('< 0,1');
+    // Kotak fasilitas di lembar satu halaman mengikuti keputusan yang sama, dan lembarnya tetap muat.
+    if (fasilitas.status === 'ada') {
+      await expect(sheetDialog(page).locator('.aw-sheet__stat').filter({ hasText: 'fasilitas' })).toHaveText(`${fasilitas.jumlah} fasilitas terpetakan; tidak ada kelas tanah longsor tinggi di wilayah ini`);
+    }
+    const overflow = await sheetDialog(page)
+      .locator('.aw-sheet')
+      .first()
+      .evaluate((sheet) => {
+        const bottom = sheet.getBoundingClientRect().bottom;
+        return [...sheet.querySelectorAll('*')].filter((el) => el.getBoundingClientRect().bottom > bottom + 0.5).length;
+      });
+    expect(overflow).toBe(0);
+    await page.keyboard.press('Escape');
     expect(errors).toEqual([]);
   });
 
