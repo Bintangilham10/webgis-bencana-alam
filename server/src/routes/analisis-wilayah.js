@@ -14,6 +14,7 @@ import {
   tumpangTindih,
   ukuranGeometri,
 } from '../risk/analisis-wilayah.js';
+import { buatPemuatMedan } from '../risk/medan-kelas.js';
 import { createOutlookLoader } from './outlook.js';
 
 const SATU_JAM_MS = 60 * 60 * 1000;
@@ -23,6 +24,7 @@ const SATU_HARI_MS = 24 * SATU_JAM_MS;
 // total teks geometrinya; yang tertua dibuang lebih dulu.
 const MAKS_WILAYAH_TERSIMPAN = 48;
 const MAKS_GEOMETRI_TERSIMPAN = 32 * 1024 * 1024;
+const MAKS_MEDAN_TERSIMPAN = 256;
 
 // Seperti memoize (lib/cache.js), tetapi dengan batas total ukuran: hasil yang baru
 // dihitung selalu disimpan, lalu yang tertua dibuang sampai totalnya muat.
@@ -81,7 +83,8 @@ const TIDAK_ADA = { error: 'Kab/kota dengan kode itu tidak ditemukan' };
 
 // loadOutlook() → indikasi run terakhir atau null; di aplikasi ini pemuat yang sama
 // dengan /api/outlook (app.js), supaya run dan jendela harinya selalu sama.
-export function createAnalisisWilayahRouter({ loadOutlook = createOutlookLoader(), now = () => new Date() } = {}) {
+// ambilUbin(z, x, y) → Buffer PNG ubin elevasi; hanya diganti untuk pengujian.
+export function createAnalisisWilayahRouter({ loadOutlook = createOutlookLoader(), now = () => new Date(), ambilUbin } = {}) {
   const router = Router();
 
   // Bagian yang hanya berubah saat seed ulang disimpan terpisah dari indikasi, yang
@@ -97,6 +100,9 @@ export function createAnalisisWilayahRouter({ loadOutlook = createOutlookLoader(
   const daftar = memoize(() => daftarWilayah(), SATU_JAM_MS);
   // Hanya berubah saat seed ulang, dan menghitungnya butuh beberapa detik di server kecil.
   const nasional = memoize(() => muatRujukanNasional(), SATU_HARI_MS);
+  // Medan tidak berubah dan kelas hanya berubah saat seed ulang; hasilnya kecil (±2 KB
+  // per wilayah, untuk kedua bahaya sekaligus).
+  const medan = memoize(buatPemuatMedan({ ambilUbin, sekarang: () => now().getTime() }), SATU_HARI_MS, { maxEntries: MAKS_MEDAN_TERSIMPAN });
 
   // Hitungan yang melewati batas waktu dijawab 503 dengan pesan yang bisa ditampilkan;
   // galat lain diteruskan ke penangan galat aplikasi (500 tanpa rincian).
@@ -160,6 +166,17 @@ export function createAnalisisWilayahRouter({ loadOutlook = createOutlookLoader(
     if (hasil === undefined) return;
     if (!hasil) return res.status(404).json(TIDAK_ADA);
     res.set('Cache-Control', 'public, max-age=3600').json(hasil);
+  });
+
+  // Ketinggian dan lereng tiap kelas (deskriptif). Elevasinya diambil dari luar, jadi
+  // bagian ini bisa "tidak tersedia" (503) sementara bagian lain tetap berjalan.
+  router.get('/analisis-wilayah/:kode/medan', async (req, res) => {
+    const minta = bacaPermintaan(req, res);
+    if (!minta) return;
+    const hasil = await atau503(res, medan(minta.kode));
+    if (hasil === undefined) return;
+    if (!hasil) return res.status(404).json(TIDAK_ADA);
+    res.set('Cache-Control', 'public, max-age=3600').json(hasil[minta.bahaya]);
   });
 
   return router;
