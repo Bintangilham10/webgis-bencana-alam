@@ -139,8 +139,12 @@ function loadImage(url) {
 // Warna NASA dibaca balik menjadi mm/jam (lib/rain.js) lalu digambar ulang
 // dengan skala BMKG. Sampai zoom 4 satu sel data ±1 piksel, jadi petak GIBS
 // di zoom itu langsung dipakai. Mulai zoom 5 nilai tiap sel diambil dari petak
-// zoom 6 dan, bila `smooth`, diinterpolasi bilinear antar-titik tengah sel
-// supaya tidak tampak kotak-kotak 11 km.
+// sumber dan, bila `smooth`, diinterpolasi bilinear antar-titik tengah sel
+// supaya tidak tampak kotak-kotak 11 km. Petak sumbernya di zoom tampilan bila
+// itu zoom 5 (satu sel ±2,3 piksel, jadi titik tengah tiap sel jatuh di piksel
+// sel itu sendiri), dan di zoom 6 untuk yang lebih dekat. Dulu selalu zoom 6:
+// tampilan nasional (zoom 5) lalu meminta ±230 petak sumber, empat kali lebih
+// banyak daripada yang diperlukan.
 const RainTiles = SnappedGridLayer.extend({
   options: { smooth: true },
 
@@ -176,16 +180,16 @@ const RainTiles = SnappedGridLayer.extend({
     return loadImage(L.Util.template(this.options.url, coords)).then(readRain);
   },
 
-  // Petak sumber zoom 6 sebagai mm/jam per piksel, disimpan supaya petak
-  // tetangga dan zoom berikutnya tidak memuat ulang.
-  _source(x, y) {
-    const n = 2 ** SOURCE_Z;
+  // Petak sumber sebagai mm/jam per piksel, disimpan supaya petak tetangga tidak
+  // memuat ulang.
+  _source(x, y, z) {
+    const n = 2 ** z;
     if (y < 0 || y >= n) return Promise.resolve(null);
     const wrapped = ((x % n) + n) % n;
-    const key = `${wrapped}/${y}`;
+    const key = `${z}/${wrapped}/${y}`;
     let source = this._sources.get(key);
     if (!source) {
-      source = loadImage(L.Util.template(this.options.url, { x: wrapped, y, z: SOURCE_Z }))
+      source = loadImage(L.Util.template(this.options.url, { x: wrapped, y, z }))
         .then(readRain)
         .catch(() => null);
       this._sources.set(key, source);
@@ -196,7 +200,8 @@ const RainTiles = SnappedGridLayer.extend({
 
   async _resample({ x, y, z }) {
     const worldZ = TILE * 2 ** z;
-    const world6 = TILE * 2 ** SOURCE_Z;
+    const sourceZ = Math.min(SOURCE_Z, z);
+    const worldSource = TILE * 2 ** sourceZ;
     const lonOf = (px) => ((x * TILE + px + 0.5) / worldZ) * 360 - 180;
     const latOf = (py) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * (y * TILE + py + 0.5)) / worldZ))) * 180) / Math.PI;
     // Indeks sel: kolom dari 180° B, baris dari 90° U; titik tengah sel di +0,5.
@@ -209,17 +214,17 @@ const RainTiles = SnappedGridLayer.extend({
     const width = i1 - i0 + 1;
     const height = j1 - j0 + 1;
 
-    // Posisi titik tengah tiap sel di petak zoom 6.
-    const gx = Array.from({ length: width }, (_, k) => ((CELL_DEG * (i0 + k + 0.5)) / 360) * world6);
+    // Posisi titik tengah tiap sel di petak sumber.
+    const gx = Array.from({ length: width }, (_, k) => ((CELL_DEG * (i0 + k + 0.5)) / 360) * worldSource);
     const gy = Array.from({ length: height }, (_, k) => {
       const sin = Math.sin(((90 - CELL_DEG * (j0 + k + 0.5)) * Math.PI) / 180);
-      return (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * world6;
+      return (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * worldSource;
     });
     const tileX = [...new Set(gx.map((v) => Math.floor(v / TILE)))];
     const tileY = [...new Set(gy.map((v) => Math.floor(v / TILE)))];
     const sources = new Map();
     await Promise.all(
-      tileX.flatMap((tx) => tileY.map(async (ty) => sources.set(`${tx}/${ty}`, await this._source(tx, ty)))),
+      tileX.flatMap((tx) => tileY.map(async (ty) => sources.set(`${tx}/${ty}`, await this._source(tx, ty, sourceZ)))),
     );
     const cells = new Float32Array(width * height);
     for (let j = 0; j < height; j++) {
