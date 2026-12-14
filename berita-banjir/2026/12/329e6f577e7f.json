@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiwwFBVV95cUxOTWJTMXU2cno5MWJYRllFQXYxSjlTNFVzR05aUmhaNGVKaXB6TzJhSEU1LVRMYW83RmZxWjZMQV9KSHY5Y083UkF4V0lCNGlfTVladHVqcDlLUmlfTmk5TmRJcEp1czhNWmVKTzJjdzJOMXFMODZDUkE0dEFuNkZsb0hpdUNLSWllX284RHd5Y3NuU0FtMjJmV2VDcWUyQ2tOVTZ2dElKdnphOTBSWHRHanFMeDJCc3Robk1BUmtuM0s5WVk",
+  "title": "Bencana Hidrometeorologi Kepung Kabupaten Tangerang, Enam Kecamatan Dilanda Banjir - Banten Ekspres",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTWJTMXU2cno5MWJYRllFQXYxSjlTNFVzR05aUmhaNGVKaXB6TzJhSEU1LVRMYW83RmZxWjZMQV9KSHY5Y083UkF4V0lCNGlfTVladHVqcDlLUmlfTmk5TmRJcEp1czhNWmVKTzJjdzJOMXFMODZDUkE0dEFuNkZsb0hpdUNLSWllX284RHd5Y3NuU0FtMjJmV2VDcWUyQ2tOVTZ2dElKdnphOTBSWHRHanFMeDJCc3Robk1BUmtuM0s5WVk?oc=5",
+  "source": "Banten Ekspres",
+  "source_url": "https://www.bantenekspres.co.id",
+  "published_at": "2026-12-14T08:58:58.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-14T10:01:00.392Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

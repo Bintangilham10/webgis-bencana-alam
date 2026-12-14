@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiygFBVV95cUxPLU1TMDFYczFwQzd6WFZ0N2ZDaW11LVVoc1ZiOG5xbHlFWGNtd2xuRHppYXVDa3JsMTNxT0kycU1MT211bnlpU1VKamVpMlhUMEMzLTVMOVZ2cDFTUlVlV0FRMEFOek5udWR4eUtucTQ3ck1FUWZIRjFDTGZ3ZDdVUkoySVJvekViZUVraS01YVdERG85RVdxT0VndmltaWdCSk9hNDVxN2llWEF5WjFvMXpQV1A1LXRrY0VXVTlqdldpWUFTOWNMS2Vn",
+  "title": "Waspada Potensi Banjir, Warga Kota Tangerang Diminta Pantau Prakiraan Cuaca Sepekan - Pemerintah Kota Tangerang",
+  "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPLU1TMDFYczFwQzd6WFZ0N2ZDaW11LVVoc1ZiOG5xbHlFWGNtd2xuRHppYXVDa3JsMTNxT0kycU1MT211bnlpU1VKamVpMlhUMEMzLTVMOVZ2cDFTUlVlV0FRMEFOek5udWR4eUtucTQ3ck1FUWZIRjFDTGZ3ZDdVUkoySVJvekViZUVraS01YVdERG85RVdxT0VndmltaWdCSk9hNDVxN2llWEF5WjFvMXpQV1A1LXRrY0VXVTlqdldpWUFTOWNMS2Vn?oc=5",
+  "source": "Pemerintah Kota Tangerang",
+  "source_url": "https://tangerangkota.go.id",
+  "published_at": "2026-12-14T01:05:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-14T10:01:00.392Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}
