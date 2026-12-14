@@ -27,9 +27,23 @@ npm run medan                   # bagian "Kelas terhadap medan" pada API lokal: 
 npm run medan -- --api https://alamat-server   # hal yang sama pada server lain, mis. sesudah deploy (hanya membaca)
 npm run uji-dengar              # 30 kalimat narasi sungguhan + halaman untuk mendengar dan menilainya (e2e/hasil/uji-dengar/)
 npm run narasi                  # kalimat analisis wilayah untuk semua kab/kota dicocokkan dengan angka API lokal (±6 menit; --kode, --batas, --medan, --api)
+npm run sintesis                # kerentanan dasar di tab Sintesis: nol, sangat sempit, dan belum tersedia dicocokkan dengan jawaban API (ringan; --api, --kode, --batas)
 ```
 
 `SIGAP_URL` (bawaan `http://localhost:4173`) dan `SIGAP_API` (bawaan `http://localhost:3000`) bisa diarahkan ke server lain. Hasil ukur tiap skenario ditulis ke `hasil/` (tidak dikomit).
+
+**Bila port 3000 dipakai program lain** (di laptop pengembangan: proyek lain memakai `127.0.0.1:3000`), jalankan SIGAP di port lain dan sebut alamatnya dengan jelas; program di port 3000 tidak perlu dihentikan. Contoh di PowerShell, tiga terminal:
+
+```powershell
+# 1. API di port 3100 (di server/)
+$env:PORT = '3100'; npm.cmd run dev
+# 2. Web hasil build di port 4173, /api diteruskan ke port 3100 (di web/)
+$env:SIGAP_API = 'http://localhost:3100'; npm.cmd run build; npm.cmd run preview
+# 3. Uji dan skrip (di e2e/); skrip membaca SIGAP_API yang sama
+$env:SIGAP_API = 'http://localhost:3100'; npm.cmd run test:chrome -- tests/sintesis.spec.js; npm.cmd run sintesis
+```
+
+`SIGAP_API` dibaca `web/vite.config.js` (tujuan `/api` untuk `npm run dev` dan `npm run preview`), skrip di `scripts/`, dan satu uji browser: "L3 tanpa HTTPS" di `tests/l-posisi.spec.js`, yang menyajikan build sendiri dan meneruskan `/api` ke alamat itu. Uji lain hanya memakai `SIGAP_URL`. Jadi isi `SIGAP_API` juga saat menjalankan seluruh uji; tanpa itu uji L3 mengirim permintaannya ke port 3000 dan gagal.
 
 ## Latensi notifikasi
 
@@ -88,10 +102,13 @@ Supaya angkanya bisa dipertanggungjawabkan:
 | `scripts/sus.mjs` | Lapis 5 skor SUS, keberhasilan tugas, dan profil responden, dari jawaban Google Form |
 | `scripts/latensi-notifikasi.mjs` | Latensi notifikasi langsung: latensi kirim dan jeda sejak waktu sumber, dari notifikasi sungguhan |
 | `scripts/latensi-notifikasi.test.mjs` | Test hitungan perekam latensi (`npm run test:skrip`) |
-| `scripts/analisis-wilayah.test.mjs` | Test tanpa browser untuk analisis wilayah (`npm run test:skrip`): kalimat temuan otomatis (termasuk jumlah bidang dari geometri, irisan yang persis nol, catatan tanpa kelas tinggi, dan alasan level Normal), pembulatan (bagian yang ada tidak ditulis nol, yang belum seluruhnya tidak ditulis 100), potret infografis (penjaga wilayah, bahaya, dan keadaan bagian), dan ketukan cerita. Angkanya buatan; pasangannya pada data sungguhan adalah `cek-narasi.mjs` |
+| `tests/sintesis.spec.js` | Tab Sintesis, kartu "Kerentanan dasar": jawaban API membawa luas kelas tinggi di samping persen lama; empat kabupaten yang kelas tinggi longsornya sangat sempit tampil "< 0,1%" (data aktual, dibandingkan dengan ringkasan hitung sel utuh di Analisis Wilayah); nol terukur tetap "0%"; bahaya atau kab/kota tanpa data ditulis "belum tersedia"; nilai di sekitar batas pembulatan; jawaban server lama tanpa luas; peringkat lima teratas tidak berubah; dan kartu muat di 390 dan 320 px (`@hp`) |
+| `scripts/sintesis.test.mjs` | Test tanpa browser untuk kerentanan dasar Sintesis (`npm run test:skrip`): bacaan tiap keadaan (nol, sangat sempit, belum tersedia, angka biasa, di atas 100%), jawaban server lama, kalimat kartu untuk tiap gabungan keadaan, peringkat, dan persen dari dua hitungan. Angkanya buatan; pasangannya pada data sungguhan adalah `cek-sintesis.mjs` |
+| `scripts/cek-sintesis.mjs` | Pemeriksaan kerentanan dasar Sintesis terhadap server yang berjalan (`npm run sintesis`): bentuk jawaban `/api/sintesis` (persen lama, luas kelas tinggi), tulisan tiap kab/kota terhadap angkanya, peringkat terhadap urutan menurut persen, dan pembanding dengan ringkasan hitung sel utuh di Analisis Wilayah untuk kab/kota yang kelas tingginya sangat sempit. Ringan dan hanya membaca (satu permintaan, ditambah satu per kab/kota pembanding), jadi boleh dijalankan ke produksi; hasil di `hasil/cek-sintesis-<server>.json` |
+| `scripts/analisis-wilayah.test.mjs` | Test tanpa browser untuk analisis wilayah (`npm run test:skrip`): kalimat temuan otomatis (termasuk jumlah bidang dari geometri, irisan yang persis nol, catatan tanpa kelas tinggi, alasan level Normal, dan kalimat medan yang hanya menyebut nilai tiap kelas dan letak rentangnya), pembulatan (bagian yang ada tidak ditulis nol, yang belum seluruhnya tidak ditulis 100), potret infografis (penjaga wilayah, bahaya, dan keadaan bagian), dan ketukan cerita. Angkanya buatan; pasangannya pada data sungguhan adalah `cek-narasi.mjs` |
 | `scripts/cek-medan.mjs` | Verifikasi bagian "Kelas terhadap medan" pada server yang berjalan (`npm run medan`): enam wilayah contoh tiga kali, empat wilayah serentak sambil memanggil `/api/health`, rute lain sebelum dan sesudahnya. Hanya membaca; hasil di `hasil/cek-medan-<server>.json` |
 | `scripts/uji-dengar.mjs` | Perangkat uji dengar narasi (`npm run uji-dengar`): kalimat dari penyusun cerita aplikasi dan jawaban API, ditulis ke `hasil/uji-dengar/` sebagai `kalimat.txt` dan halaman `uji-dengar.html` |
-| `scripts/cek-narasi.mjs` | Pemeriksaan narasi analisis wilayah terhadap data sungguhan (`npm run narasi`): untuk tiap kab/kota dan tiap bahaya, kalimat temuan, cerita, dan halaman bidang terluas disusun dari jawaban API lalu tiap klaimnya dicocokkan dengan angkanya ("satu bidang" terhadap jumlah poligon, 0% dan 100% terhadap luasnya, irisan nol, kesimpulan catatan terhadap selangnya, alasan level Normal terhadap alasan tersimpan, rentang medan terhadap kuartilnya). Hanya membaca; keluar dengan kode 1 bila ada pelanggaran; hasil di `hasil/cek-narasi-<server>.json` |
+| `scripts/cek-narasi.mjs` | Pemeriksaan narasi analisis wilayah terhadap data sungguhan (`npm run narasi`): untuk tiap kab/kota dan tiap bahaya, kalimat temuan, cerita, dan halaman bidang terluas disusun dari jawaban API lalu tiap klaimnya dicocokkan dengan angkanya ("satu bidang" terhadap jumlah poligon, 0% dan 100% terhadap luasnya, irisan nol, kesimpulan catatan terhadap selangnya, alasan level Normal terhadap alasan tersimpan; untuk medan: nilai tengah tiap kelas terhadap jawaban `/medan`, letak rentang yang ditulis terhadap angka di kalimat itu sendiri, dan tidak adanya kata yang menyimpulkan dari selisih dua angka). Hanya membaca; keluar dengan kode 1 bila ada pelanggaran; hasil di `hasil/cek-narasi-<server>.json` |
 | `scripts/csv.mjs` | Pembaca CSV untuk skrip `gps`, `sus`, dan `latensi` |
 
 P8 sisi server (sync_logs, data terakhir tetap dilayani) ada di `server/test/api.test.js`. L1, L5, dan uji pengguna (SUS) butuh perangkat dan responden nyata; langkah dan formulirnya ada di [`docs/pengujian/`](../docs/pengujian/), dan `gps` serta `sus` menghitung hasilnya.
