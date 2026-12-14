@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.14.14.35.010</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-14T21:00:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-14T21:10:00+07:00</effective>
+    <expires>2026-12-15T00:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 14 December 2026, 21:10 WIB di sebagian wilayah Jawa Timur, khususnya di BALEREJO, KWADUNGAN, PANGKUR.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 15 December 2026, 00:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/14/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-7.489,111.600 -7.510,111.625 -7.528,111.636 -7.538,111.639 -7.557,111.623 -7.556,111.611 -7.575,111.609 -7.584,111.600 -7.567,111.580 -7.564,111.570 -7.569,111.563 -7.568,111.551 -7.547,111.558 -7.545,111.556 -7.540,111.561 -7.535,111.549 -7.529,111.552 -7.527,111.560 -7.521,111.573 -7.522,111.586 -7.510,111.585 -7.504,111.590 -7.489,111.600</polygon>
+      <polygon>-7.477,111.484 -7.482,111.486 -7.482,111.502 -7.494,111.500 -7.493,111.506 -7.514,111.522 -7.518,111.531 -7.516,111.544 -7.509,111.550 -7.512,111.559 -7.527,111.560 -7.529,111.552 -7.535,111.549 -7.540,111.561 -7.545,111.556 -7.542,111.548 -7.540,111.547 -7.539,111.538 -7.546,111.534 -7.537,111.510 -7.526,111.511 -7.514,111.502 -7.516,111.479 -7.511,111.468 -7.493,111.475 -7.488,111.466 -7.476,111.471 -7.479,111.481 -7.477,111.484</polygon>
+      <polygon>-7.478,111.547 -7.485,111.545 -7.496,111.571 -7.503,111.571 -7.504,111.590 -7.510,111.585 -7.522,111.586 -7.521,111.573 -7.527,111.560 -7.512,111.559 -7.509,111.550 -7.516,111.544 -7.518,111.531 -7.514,111.522 -7.493,111.506 -7.494,111.500 -7.482,111.502 -7.461,111.509 -7.460,111.513 -7.463,111.517 -7.484,111.520 -7.486,111.524 -7.483,111.526 -7.472,111.526 -7.478,111.539 -7.478,111.547</polygon>
+    </area>
+  </info>
+</alert>
