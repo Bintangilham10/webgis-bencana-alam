@@ -1,0 +1,51 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-14T09:45:35.124Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.7849277902,
+        -6.5592984083
+      ]
+    },
+    "properties": {
+      "pkey": "400233",
+      "created_at": "2026-12-14T09:44:06.625Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "a35da191-407b-47b5-8c3b-8e942f23db71",
+      "image_url": "https://images.petabencana.id/a35da191-407b-47b5-8c3b-8e942f23db71.jpg",
+      "disaster_type": "fire",
+      "is_training": false,
+      "report_data": {
+        "report_type": "fire",
+        "fireDistance": 78.23116584636985,
+        "fireLocation": {
+          "lng": 106.78492779024975,
+          "lat": -6.559298408275126
+        },
+        "personLocation": {
+          "lng": 106.78599104325514,
+          "lat": -6.559318951844105
+        },
+        "fireRadius": {
+          "lng": 106.78421968706687,
+          "lat": -6.559287749667959
+        }
+      },
+      "tags": {
+        "city": "KOTA BOGOR",
+        "district_id": null,
+        "region_code": "3271",
+        "local_area_id": null,
+        "instance_region_code": "ID-JB"
+      },
+      "title": null,
+      "text": "Kebakaran terjadi di kawasan Jalan Sholeh Iskandar, Kecamatan Tanah Sareal, Kota Bogor, Jawa Barat, pada Senin sore (14/12/2026).",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
