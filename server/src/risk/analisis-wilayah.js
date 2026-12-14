@@ -74,6 +74,11 @@ const PROFIL = `
 // untuk wilayah berpulau ribuan, penyangga itu saja memakan ±170 MB.) Baris kelas 0 =
 // bagian wilayah yang tidak tertutup kelas mana pun, hanya untuk digambar di peta.
 // Geometri dikembalikan sebagai teks GeoJSON supaya server tidak mengurainya.
+//
+// Kolom petak_*: bidang kelas tinggi terluas yang bersambung. "Bersambung" = sel yang
+// bersisian; dua sel yang hanya bertemu di sudut menjadi dua bidang (begitulah
+// ST_Union menyatukan persegi). Dengan ini "di bagian mana kelas tinggi paling
+// banyak" bisa dijawab dengan luas terukur, bukan kesan dari peta.
 const ZONA = `
   WITH w AS MATERIALIZED (SELECT geom FROM wilayah WHERE kode = $1),
   sel AS (
@@ -93,9 +98,20 @@ const ZONA = `
     SELECT 0, ST_CollectionExtract(
       ST_Difference(w.geom, COALESCE((SELECT ST_Union(g) FROM potong), ST_SetSRID('GEOMETRYCOLLECTION EMPTY'::geometry, 4326))), 3)
     FROM w
+  ),
+  petak AS (
+    SELECT d.geom AS p, ST_Area(d.geom::geography) / 1e6 AS luas
+    FROM potong CROSS JOIN LATERAL ST_Dump(potong.g) AS d
+    WHERE potong.kelas = 3
+  ),
+  terluas AS (SELECT p, luas FROM petak ORDER BY luas DESC LIMIT 1),
+  ringkas AS (
+    SELECT (SELECT count(*)::int FROM petak) AS petak_jumlah, t.luas AS petak_km2,
+           ST_XMin(t.p) AS petak_barat, ST_YMin(t.p) AS petak_selatan, ST_XMax(t.p) AS petak_timur, ST_YMax(t.p) AS petak_utara
+    FROM (SELECT 1) AS satu LEFT JOIN terluas t ON true
   )
-  SELECT kelas, ST_Area(g::geography) / 1e6 AS luas_km2, ST_AsGeoJSON(g, 5) AS geometry
-  FROM semua WHERE NOT ST_IsEmpty(g) ORDER BY kelas`;
+  SELECT s.kelas, ST_Area(s.g::geography) / 1e6 AS luas_km2, ST_AsGeoJSON(s.g, 5) AS geometry, r.*
+  FROM semua s CROSS JOIN ringkas r WHERE NOT ST_IsEmpty(s.g) ORDER BY s.kelas`;
 
 // Garis besar provinsi induk untuk inset letak wilayah: disederhanakan ±2 km, hanya
 // untuk digambar kecil. Pengukuran tetap memakai geometri penuh.
@@ -271,11 +287,24 @@ function susunBahaya(bahaya, luasWilayah, adaRaster, zona, tersimpan) {
       melebihi_wilayah: jumlah > luasWilayah,
     };
   }
+  // Bidang kelas tinggi terluas yang bersambung (kolom petak_* sama di tiap baris zona).
+  const p = zona[0];
+  const petak =
+    p?.petak_km2 > 0
+      ? {
+          terluas_km2: bulat(p.petak_km2),
+          persen_kelas: persen(p.petak_km2, luas.get(3)),
+          jumlah_bagian: p.petak_jumlah,
+          bbox: [bulat(p.petak_barat, 4), bulat(p.petak_selatan, 4), bulat(p.petak_timur, 4), bulat(p.petak_utara, 4)],
+          sambungan: 'sel_bersisian',
+        }
+      : null;
   return {
     ...dasar,
     status: berkelas > 0 ? 'ada' : 'tanpa_kelas',
     metode: 'potong_sel_di_batas',
     kelas,
+    petak_tinggi: petak,
     berkelas_km2: bulat(berkelas),
     berkelas_persen: persen(berkelas, luasWilayah),
     tanpa_kelas_km2: bulat(tanpaKelas),
@@ -596,6 +625,22 @@ const SUMBER = [
   { id: 'osm', lembaga: 'OpenStreetMap', produk: 'Tempat evakuasi dan fasilitas penting', tautan: 'https://www.openstreetmap.org/copyright', atribusi: '© kontributor OpenStreetMap, ODbL' },
 ];
 
+// Sumber yang datanya benar-benar ikut di ringkasan ini; yang tidak dipakai tidak
+// dicantumkan. Analisis banjir tidak memakai arsip PVMBG, dan tanpa indikasi maupun
+// jejak harian tidak ada angka prakiraan hujan di dalamnya. Batas wilayah dan
+// OpenStreetMap selalu dipakai: "tidak ada fasilitas terpetakan" pun dibaca dari sana.
+// Sumber elevasi tidak di sini: ia ikut di jawaban bagian medan (risk/medan-kelas.js).
+function sumberDipakai(dasar, indikasi, jejak) {
+  const dipakai = {
+    inarisk: dasar.bahaya.status !== 'belum_dimuat',
+    batas: true,
+    pvmbg: dasar.riwayat.status === 'ada' || dasar.riwayat.status === 'kosong',
+    'open-meteo': indikasi.status === 'ada' || (jejak?.hari?.length ?? 0) > 0,
+    osm: true,
+  };
+  return SUMBER.filter((sumber) => dipakai[sumber.id]);
+}
+
 // Catatan yang harus ikut dibaca bersama angkanya. Hanya yang berlaku untuk wilayah ini.
 function catatanKualitas(dasar, indikasi) {
   const { bahaya, riwayat, wilayah } = dasar;
@@ -652,7 +697,7 @@ export function susunRingkasan(dasar, indikasi, sekarang = new Date(), { nasiona
     titik_pantau: { jumlah: dasar.titik_pantau.filter((t) => t.hazard === dasar.idBahaya).length },
     indikasi,
     jejak_indikasi: jejak,
-    sumber: SUMBER,
+    sumber: sumberDipakai(dasar, indikasi, jejak),
     kualitas: catatanKualitas(dasar, indikasi),
   };
 }
