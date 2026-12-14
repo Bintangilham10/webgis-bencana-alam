@@ -1,0 +1,51 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-14T09:15:35.199Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        107.6199995999,
+        -7.0000481909
+      ]
+    },
+    "properties": {
+      "pkey": "400230",
+      "created_at": "2026-12-14T09:11:15.850Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "77d846f7-1899-452f-8983-a09d7ec7bede",
+      "image_url": "https://images.petabencana.id/77d846f7-1899-452f-8983-a09d7ec7bede.jpg",
+      "disaster_type": "fire",
+      "is_training": false,
+      "report_data": {
+        "report_type": "fire",
+        "fireDistance": 63.39088199537672,
+        "fireLocation": {
+          "lng": 107.61999959986099,
+          "lat": -7.0000481909185766
+        },
+        "personLocation": {
+          "lat": "-6.9999630",
+          "lng": "107.6208740"
+        },
+        "fireRadius": {
+          "lng": 107.61951680223979,
+          "lat": -7.000357007866228
+        }
+      },
+      "tags": {
+        "city": "BANDUNG",
+        "district_id": null,
+        "region_code": "3204",
+        "local_area_id": null,
+        "instance_region_code": "ID-JB"
+      },
+      "title": null,
+      "text": "Kebakaran melanda kawasan pabrik PT Indonesia Snowflying Garment (eks Unilon) di Jalan Raya Banjaran Barat KM 10, Kecamatan Baleendah",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
