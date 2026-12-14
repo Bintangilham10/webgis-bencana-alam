@@ -1,8 +1,10 @@
 # Analisis Wilayah dan Cerita Peta
 
-Fitur ini menjawab satu pertanyaan untuk satu kabupaten/kota: **seberapa luas wilayah ini berada di tiap kelas bahaya, apa yang pernah tercatat di sana, dan apa yang diindikasikan tiga hari ke depan**. Hasilnya bisa dijelajahi sendiri di panel, diputar sebagai cerita peta bernarasi, atau dicetak sebagai infografis satu halaman A4.
+Fitur ini menjawab satu pertanyaan untuk satu kabupaten/kota: **seberapa luas wilayah ini berada di tiap kelas bahaya, apa yang pernah tercatat di sana, dan apa yang diindikasikan tiga hari ke depan**. Hasilnya bisa dijelajahi sendiri di panel, diputar sebagai cerita peta bernarasi, atau dicetak sebagai infografis A4: satu halaman ringkas, atau seri satu pokok per halaman.
 
 Dokumen ini mencatat apa yang dibangun pada 13 Desember 2026, cara hitungnya, bukti ujinya, dan apa yang belum ada. Semua angka di bawah diambil dari basis data lokal pada tanggal itu.
+
+Lanjutannya ada di [analisis-wilayah-tahap-2.md](analisis-wilayah-tahap-2.md) (14 Desember 2026): tata letak HP, cerita sebagai panggung, bidang kelas tinggi terluas, evaluasi suara narasi, riset batas resmi DAS Kuranji dan bobot lima parameter, serta peta jalan.
 
 ## Cara membuka
 
@@ -20,12 +22,13 @@ Dokumen ini mencatat apa yang dibangun pada 13 Desember 2026, cara hitungnya, bu
 | Analisis poligon dan wilayah | Satu kab/kota sebagai satuan kajian: batas, luas geodesik, jumlah bagian (pulau), provinsi | Tersedia untuk 514 kab/kota |
 | Tumpang susun banyak parameter | Kelas tinggi banjir × kelas tinggi longsor sebagai luas gabungan yang unik; kelas × catatan longsor; kelas × fasilitas | Tersedia. Model lima parameter belum (lihat "Yang belum ada") |
 | Analisis temporal | Catatan longsor per tahun dan per bulan kalender; indikasi harian tiga hari; jejak level harian 30 hari dari run yang tersimpan | Tersedia |
-| Penceritaan data geospasial dan peta cerita interaktif | Cerita Peta 6 sampai 7 adegan dari data wilayah itu, dengan mulai, jeda, lanjut, mundur, ulangi, selesai | Tersedia |
+| Penceritaan data geospasial dan peta cerita interaktif | Cerita Peta 4 sampai 8 adegan dari data wilayah itu (Kota Padang 7; wilayah tanpa sel berkelas 4), dengan mulai, jeda, lanjut, mundur, ulangi, selesai | Tersedia |
 | Visualisasi 3D sinematik | Adegan "Bentuk medan" membuka medan 3D yang sudah ada dan memutarnya pelan | Tersedia di desktop dengan gerakan biasa; dilewati di HP dan saat "kurangi gerakan" |
 | Narasi dari data | Kalimat narasi disusun dari angka ringkasan yang sama dengan panel; adegan tanpa data diganti kalimat jujur | Tersedia. Suara memakai suara Indonesia yang terpasang di perangkat, atau suara daring browser bila tidak ada (lihat Cerita Peta) |
-| Infografis otomatis | Lembar A4 potret dengan peta SVG mandiri, legenda berpola, skala, panah utara, inset provinsi, tabel, grafik, metode, sumber, waktu | Tersedia; hasil cetak diperiksa (PDF 1 halaman, 595 × 842 pt) |
+| Infografis otomatis | Lembar A4 potret dengan peta SVG mandiri, legenda berpola, skala, panah utara, inset provinsi, tabel, grafik, metode, sumber, waktu. Sejak butir 3b juga sebagai seri 3 sampai 6 halaman, satu pokok per halaman | Tersedia; hasil cetak diperiksa (PDF 1 halaman, 595 × 842 pt; seri Kota Padang 6 halaman) |
 | Validasi ilmiah | Catatan per kelas dibandingkan dengan luas kelas, dengan selang Wilson 95%; pembanding nasional; hasil uji pemicu hujan dikutip dengan n, periode, selang, dan berkasnya | Tersedia sebagai deskripsi, bukan klaim akurasi peta |
-| Analisis risiko yang bisa dijelaskan | Level indikasi diurai langkah demi langkah: hujan, skor, ambang, tingkat pemicu, kelas zona, tabel level | Tersedia untuk run beraturan v1.1 |
+| Analisis risiko yang bisa dijelaskan | Level indikasi diurai langkah demi langkah: hujan, skor, ambang, tingkat pemicu, kelas zona, tabel level; skor tiap hari digambar pada satu sumbu dengan ketiga ambangnya | Tersedia untuk run beraturan v1.1 |
+| Data yang berbicara | Bagian "Yang terbaca dari data": kalimat temuan yang disusun otomatis dari angka wilayah itu (bidang terluas, urutan kelas terhadap lereng atau ketinggian, rentang yang bertumpang, catatan terhadap luas kelas, dan lainnya), dikelompokkan menurut jenis bukti dengan batas tafsirnya; dipakai juga oleh cerita dan infografis | Tersedia. Deskriptif: tidak ada kalimat sebab-akibat dan tidak ada bobot atau metode yang diubah (rincian di [dokumen tahap 2](analisis-wilayah-tahap-2.md), bagian 2.11.3) |
 | Mitigasi berbasis bukti | Fasilitas (OSM) per kelas, kecamatan dengan catatan terbanyak, tautan ke cek risiko titik penentu, ajakan mengikuti peringatan resmi | Sebagian. Tidak ada rekomendasi yang tidak didukung data |
 
 ## Yang diubah dari rancangan awal, dan alasannya
@@ -156,7 +159,7 @@ Klik pada bidang kelas di medan tetap menyorot kelasnya di panel. Segitiga catat
 
 ## Cerita Peta
 
-Adegan disusun `web/src/lib/cerita-wilayah.js` dari satu potret data: temuan utama, sebaran kelas, bentuk medan (bila didukung), catatan longsor, indikasi tiga hari, perbandingan (bila pembanding dipilih), dan cara membaca hasil. Aturan narasinya:
+Adegan disusun `web/src/lib/cerita-wilayah.js` dari satu potret data: temuan utama, sebaran kelas, bagian terluas (sejak tahap 2), bentuk medan (bila ketinggian dan lereng tiap kelas sudah terhitung, atau medan 3D didukung), catatan longsor, indikasi tiga hari, perbandingan (bila pembanding dipilih), dan cara membaca hasil. Sejak tahap 2 tiap adegan berjalan kalimat demi kalimat dan petanya mengikuti, dan sejak butir 3a adegan bentuk medan menyebut nilai tengah lereng dan ketinggian tiap kelas; rinciannya di [dokumen tahap 2](analisis-wilayah-tahap-2.md). Aturan narasinya:
 
 - angka sama dengan panel, satuan ditulis lengkap supaya enak dibacakan;
 - tidak menyebut arah mata angin, nama kecamatan, penyebab, atau korban, karena tidak diukur;
@@ -177,7 +180,7 @@ Dua cacat pada versi pertama, ditemukan saat suara dicoba di browser sungguhan: 
 
 ## Infografis
 
-Tombol **Infografis** membuka pratinjau lembar A4; **Cetak atau simpan PDF** memakai dialog cetak browser. Petanya digambar sebagai SVG dari poligon kelas yang sama (proyeksi Web Mercator), jadi tidak bergantung pada ubin peta dasar pihak lain. Lembar memisahkan tiga waktu: waktu lembar dibuat, waktu indikasi dihitung dan berlaku, dan keterangan bahwa tanggal pengambilan data dasar tidak tercatat di basis data.
+Tombol **Infografis** membuka pratinjau lembar A4; **Cetak atau simpan PDF** memakai dialog cetak browser. Di bilah pratinjau ada dua bentuk: **1 halaman** (bawaan) dan **Seri N halaman**, yang memberi satu pokok per halaman (temuan, bagian terluas, kelas terhadap medan, catatan longsor, indikasi, metode dan sumber) dan hanya membuat halaman yang datanya ada; rinciannya di [dokumen tahap 2](analisis-wilayah-tahap-2.md), bagian 2.9. Lembar dibuat dari satu potret analisis dan tidak berubah sendiri: bila bagian medan atau luas gabungan masih dihitung, gagal, atau memang tidak ada, pratinjau menuliskannya, lembar yang tampil tetap bisa dicetak, dan begitu bagian itu tiba tersedia tombol **Perbarui seri** (bagian 2.11.1 dokumen yang sama). Daftar sumber di lembar hanya memuat sumber yang datanya dipakai lembar itu. Petanya digambar sebagai SVG dari poligon kelas yang sama (proyeksi Web Mercator), jadi tidak bergantung pada ubin peta dasar pihak lain. Lembar memisahkan tiga waktu: waktu lembar dibuat, waktu indikasi dihitung dan berlaku, dan keterangan bahwa tanggal pengambilan data dasar tidak tercatat di basis data.
 
 ## API
 
@@ -186,9 +189,10 @@ API aplikasi (bukan API pengembang `/api/v1`).
 | Rute | Isi |
 |---|---|
 | `GET /api/analisis-wilayah` | Daftar 514 kab/kota: kode, nama, tingkat, provinsi |
-| `GET /api/analisis-wilayah/:kode?bahaya=longsor\|banjir` | Ringkasan: wilayah, bahaya, riwayat, fasilitas, indikasi, jejak indikasi, sumber, kualitas |
+| `GET /api/analisis-wilayah/:kode?bahaya=longsor\|banjir` | Ringkasan: wilayah, bahaya (termasuk `petak_tinggi`: bidang kelas tinggi terluas yang bersambung, sejak tahap 2), riwayat, fasilitas, indikasi, jejak indikasi, sumber (hanya yang datanya ikut di ringkasan itu: analisis banjir tanpa PVMBG, dan tanpa indikasi maupun jejak harian tanpa Open-Meteo), kualitas |
 | `GET /api/analisis-wilayah/:kode/peta?bahaya=` | Batas, poligon kelas, catatan, titik pantau, garis besar provinsi |
 | `GET /api/analisis-wilayah/:kode/tumpang-tindih` | Kelas tinggi banjir, longsor, irisan, gabungan unik |
+| `GET /api/analisis-wilayah/:kode/medan?bahaya=longsor\|banjir` | Ketinggian dan lereng sel tiap kelas (sejak butir 3a): jumlah sel, nilai tengah dan kuartil elevasi (m) dan lereng (°) per kelas dan untuk seluruh wilayah, ukuran piksel elevasi, langkah contoh, dan keterangan sumber elevasinya (`sumber`). Menjawab 503 `elevasi_tidak_tersedia` bila sumber elevasinya tidak bisa dihubungi |
 
 Kode salah bentuk dan bahaya tak dikenal dijawab 400; kab/kota yang tidak ada 404. Bila indikasi gagal dimuat, statistik wilayah tetap dikirim dengan `indikasi.status = "gagal"`.
 
@@ -285,6 +289,8 @@ Di browser (Chrome, build produksi) Merauke tampil lengkap tanpa galat; dari mem
 | Seluruh test browser di Chrome, sore (44 test) | 41 lulus, 3 gagal | ketiganya batas waktu sumber luar, bukan logika: GDACS tidak terhubung dan ZKGT lambat (P1 lapisan), OpenTopoMap 5,3 s (P1 peta dasar), profil Makassar 5,007 s dari batas 5 s (L4) |
 | Seluruh test browser di Chrome, malam (46 test) | 44 lulus, 2 gagal | P1 lapisan lagi (lima lapisan sumber luar melewati batas 3 s), dan test luas gabungan: satu permintaan ke server pratinjau lokal ditolak di tingkat jaringan (`ERR_CONNECTION_REFUSED`); test itu lulus 5 dari 5 saat diulang |
 
+Tabel di atas adalah keadaan 13 Desember. Angka sesudah tahap 2, bagian medan, infografis berseri, dan putaran tinjauan 14 Desember (server 332 dari 332, uji unit tanpa browser 29 dari 29, Chrome 34 dari 34, Edge 34 dari 34, tiruan layar HP 7 dari 7) ada di [dokumen tahap 2](analisis-wilayah-tahap-2.md), bagian 2.11.5.
+
 Yang **belum** diuji: Firefox dan Safari (WebKit), karena browser Playwright-nya belum terpasang di laptop ini; HP sungguhan; bunyi suara narasi (yang diuji adalah apa yang diminta aplikasi kepada mesin suara, dengan mesin suara tiruan; browser yang dijalankan otomatis di laptop ini tidak punya suara Indonesia, jadi bunyinya belum pernah didengar dalam pengujian); pembaca layar; hasil cetak di printer fisik.
 
 ## Naskah demo 90 detik
@@ -307,7 +313,7 @@ Pertanyaan yang mungkin muncul:
 
 ## Yang belum ada
 
-- **Analisis per DAS (mis. DAS Kuranji).** Belum ada poligon DAS resmi yang terverifikasi di basis data. Pencarian pada 13 Desember 2026 tidak menemukan halaman unduh resmi untuk batas DAS nasional (SK.304/MENLHK/PDASHL/DAS.0/7/2018). Satu sumber sekunder menyebut penetapan yang lebih baru (Keputusan Menteri Kehutanan Nomor 150 Tahun 2025); statusnya belum diperiksa ke dokumen aslinya. Tempat yang perlu dicek berikutnya adalah Geoportal Kebijakan Satu Peta dan halaman data kementeriannya. Sampai batasnya ada dan sumbernya tercatat, hasil tidak boleh diberi nama "DAS Kuranji". Mesin potongnya tidak bergantung pada jenis poligon, jadi batas DAS bisa dipakai begitu tersedia.
+- **Analisis per DAS (mis. DAS Kuranji).** Belum ada poligon DAS di basis data. Batas resminya sudah ditemukan pada 14 Desember 2026 di layanan peta Kementerian Kehutanan (kode DAS 0410027, 213,3 km², Kepmenhut 150/2025), tetapi geometrinya belum diambil: jalur yang disebut aturannya untuk data format GIS adalah permohonan, dan itu keputusan pemilik proyek. Pilihan cara memperolehnya dan draf suratnya ada di [draf-permohonan-data-das-kuranji.md](draf-permohonan-data-das-kuranji.md); draf itu belum dikirim. Sampai batasnya ada dan sumbernya tercatat, hasil tidak boleh diberi nama "DAS Kuranji", dan batas Kota Padang tidak dipakai sebagai penggantinya. Mesin potongnya tidak bergantung pada jenis poligon, jadi batas DAS bisa dipakai begitu tersedia.
 - **Peta kerawanan lima parameter (hujan, batuan, tanah, lereng, penggunaan lahan).** Tidak dibangun, dan alasannya terukur: bobot yang disebut berasal dari "Puslittanak 2004" ternyata berbeda antarpublikasi. Gambar rujukan memuat hujan 20%, batuan 20%, tanah 15%, lereng 30%, lahan 15%. Satu jurnal (JGIA) memuat lereng 30%, hujan 20%, batuan 20%, penutupan lahan 20%, tanah 10%. Jurnal lain (Unpad) mengutip hujan 30%, batuan 20%, tanah 10%. Dokumen aslinya tidak ditemukan dalam pencarian ini. Selama sumber primernya belum dibaca, memilih salah satu berarti menetapkan bobot tanpa dasar. Lima data mentahnya (hujan tahunan, litologi, tanah, DEM, penggunaan lahan) juga belum ada di SIGAP. Bila nanti dibangun, hasilnya harus berlabel "kerawanan eksperimental", terpisah dari kelas bahaya InaRISK dan dari indikasi SIGAP, dan diuji terhadap inventaris yang tidak dipakai menyusunnya.
 - **Penduduk terpapar dan dampak ekonomi.** Tidak ada data penduduk bergrid di SIGAP; tidak diperkirakan dari persen luas.
 - **Inventaris banjir bertitik.**
@@ -317,7 +323,7 @@ Pertanyaan yang mungkin muncul:
 
 1. Muat batas DAS dari sumber resmi (KLHK/BPDAS) dengan catatan sumber dan tanggal, lalu buka analisis per DAS dengan mesin yang sama.
 2. Verifikasi metode dan data lima parameter; bila lolos, bangun satu area percontohan berlabel eksperimental dan uji terhadap inventaris.
-3. Uji di Firefox, WebKit, dan HP sungguhan; dengarkan suara narasi di browser sungguhan, dengan suara terpasang dan dengan suara daring.
+3. Uji di Firefox, WebKit, dan HP sungguhan; dengarkan suara narasi di browser sungguhan, dengan suara terpasang dan dengan suara daring. Perangkat uji dengarnya sudah ada (`npm run uji-dengar` di `e2e/`; dokumen tahap 2, bagian 3.1).
 4. Infografis potret 4:5 untuk media sosial dan ekspor CSV catatan.
 
 ## Rujukan yang diperiksa untuk bagian "Yang belum ada"
