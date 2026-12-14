@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiY0FVX3lxTE1OYlZPa21UZ0llRzBGbmZJcy1qN1VfcFNybVhiSFFrTDd4czBnSXlWSk1SVXlsc1drRUpBcGhQMHJmdGZNZHhMVWtBeW84LXZPbFNocDVJdmlpOTBlOU4tNUZwMA",
+  "title": "Banjir Rendam Ratusan Rumah di Grand Daru City Tangerang - Peradaban.id",
+  "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1OYlZPa21UZ0llRzBGbmZJcy1qN1VfcFNybVhiSFFrTDd4czBnSXlWSk1SVXlsc1drRUpBcGhQMHJmdGZNZHhMVWtBeW84LXZPbFNocDVJdmlpOTBlOU4tNUZwMA?oc=5",
+  "source": "Peradaban.id",
+  "source_url": "https://peradaban.id",
+  "published_at": "2026-12-14T00:24:15.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-14T03:45:36.471Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

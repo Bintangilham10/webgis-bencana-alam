@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiuAFBVV95cUxOQTJldC1reGs3dWxDXzZveWtaU3FtaUxrNGoxVFV1aWY2V1RIOXdKczg4QjV6c0JKbE4yd3FIUW9TbXJNbVd2VUhnYXg5OERWTTZoU1dmYU42N2haVXN2Z1JKTG1fdjZzUHc5dVdweHFGQzVac1BQeHp4ZkVlUWdtZXVvYVd1Y2NKZFRLakdsTEY4d3VUTy1oY0NsYXI4T1ZZNTdTek5IMnNna3VQajY4UFcyekdhcHFF",
+  "title": "Banjir Bandang Terjang Bima dan Dompu, 231 Rumah Warga Terdampak - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOQTJldC1reGs3dWxDXzZveWtaU3FtaUxrNGoxVFV1aWY2V1RIOXdKczg4QjV6c0JKbE4yd3FIUW9TbXJNbVd2VUhnYXg5OERWTTZoU1dmYU42N2haVXN2Z1JKTG1fdjZzUHc5dVdweHFGQzVac1BQeHp4ZkVlUWdtZXVvYVd1Y2NKZFRLakdsTEY4d3VUTy1oY0NsYXI4T1ZZNTdTek5IMnNna3VQajY4UFcyekdhcHFF?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://regional.kompas.com",
+  "published_at": "2026-12-14T02:39:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-14T03:45:36.471Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "52.05",
+      "nama": "Kabupaten Dompu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

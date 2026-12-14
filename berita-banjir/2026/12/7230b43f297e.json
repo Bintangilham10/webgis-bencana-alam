@@ -1,0 +1,26 @@
+{
+  "guid": "CBMieEFVX3lxTE1sdkVyNHo1M2xwWmdiMVhabk1vd21ZSDVhWHNBdXI4OGxaSWhzWVZ4d1A4bENUVGtWUjFKaHF1b2VZM29vYmVVYlAzX281d2E3cWJvREhhMkZPb1l1cEtHZjM5bnhwQ2stbmVmMkdNeGxBU0JUNFdfVQ",
+  "title": "Kota Bima dan Dompu Diterjang Banjir - SUARANTB.com",
+  "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1sdkVyNHo1M2xwWmdiMVhabk1vd21ZSDVhWHNBdXI4OGxaSWhzWVZ4d1A4bENUVGtWUjFKaHF1b2VZM29vYmVVYlAzX281d2E3cWJvREhhMkZPb1l1cEtHZjM5bnhwQ2stbmVmMkdNeGxBU0JUNFdfVQ?oc=5",
+  "source": "SUARANTB.com",
+  "source_url": "https://suarantb.com",
+  "published_at": "2026-12-14T00:52:52.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-14T03:45:36.471Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "52.05",
+      "nama": "Kabupaten Dompu",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

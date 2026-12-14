@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiswFBVV95cUxPQXVhTEt4Y2VEc1gybmFYbDRzTVNoUUl1UEE0OEY4aHZDWmRJSVlQTkF1QlExRVdKeEw4TDVQSkxOR0tHQlhzNFZWa0RXeUJtc3k2TXkzN21TUlJWT0tIN0RMUC1sd25NVVYtaG5hNG1VZFVEcG0tWlEyZGdodFpsYUt4YVVEMGRQUXZGeDgzMmd6eFFfZG5NU2lmS1ZtZXBfNzNuZ0g3Q3FUOXFMSGNVX1g3aw",
+  "title": "VIDEO: Banjir Rendam Tegal Parang, Pengendara Putar Arah - CNN Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPQXVhTEt4Y2VEc1gybmFYbDRzTVNoUUl1UEE0OEY4aHZDWmRJSVlQTkF1QlExRVdKeEw4TDVQSkxOR0tHQlhzNFZWa0RXeUJtc3k2TXkzN21TUlJWT0tIN0RMUC1sd25NVVYtaG5hNG1VZFVEcG0tWlEyZGdodFpsYUt4YVVEMGRQUXZGeDgzMmd6eFFfZG5NU2lmS1ZtZXBfNzNuZ0g3Q3FUOXFMSGNVX1g3aw?oc=5",
+  "source": "CNN Indonesia",
+  "source_url": "https://www.cnnindonesia.com",
+  "published_at": "2026-12-14T02:53:17.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-14T03:45:36.471Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.28",
+      "nama": "Kabupaten Tegal",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.76",
+      "nama": "Kota Tegal",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
