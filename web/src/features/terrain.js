@@ -46,6 +46,9 @@ const FOCUS_ZOOM = 13.5;
 // (transparansi peta rawan, garis yang sedang digambar, status penanda).
 const RESYNC_MS = 1_500;
 const HINT_MS = 7_000;
+// Lama terpanjang gerakan kamera otomatis di map3d/scene.js: terbang dan miring.
+const AUTO_FLY_MS = 2_600;
+const AUTO_TILT_MS = 1_100;
 const TILE_ERROR_LIMIT = 6;
 const HANDLERS = ['dragging', 'scrollWheelZoom', 'doubleClickZoom', 'touchZoom', 'boxZoom', 'keyboard'];
 const TERRAIN_ATTRIBUTION =
@@ -73,8 +76,12 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
   let tileErrors = new Map();
   let pointerElevation = null;
   let camera = { bearing: 0, pitch: 0, centerElevation: null };
-  // Kemiringan yang terakhir dipasang otomatis (lihat followLeaflet).
+  // Kemiringan yang terakhir dipasang otomatis (lihat followLeaflet), dan sampai kapan
+  // kamera masih bergerak menuju kemiringan itu.
   let autoPitch = null;
+  let autoPitchUntil = 0;
+  // Pandangan peta 2D saat adegan 3D mulai disiapkan (lihat open).
+  let openedFrom = null;
 
   const state = () => ({
     open: scene !== null,
@@ -211,8 +218,14 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
     // Ruang peta bisa berubah di antara dua perpindahan (legenda dibuka atau dilipat).
     scene.setPadding(target.padding);
     const current = scene.view().pitch;
-    const userSet = autoPitch === null || Math.abs(current - autoPitch) > 1;
-    if (!userSet) autoPitch = openPitch(target.zoom);
+    // Selama kamera masih bergerak ke kemiringan otomatis, kemiringan sesaatnya belum
+    // sama dengan tujuannya; itu bukan tanda pengguna mengaturnya sendiri.
+    const settling = performance.now() < autoPitchUntil;
+    const userSet = !settling && (autoPitch === null || Math.abs(current - autoPitch) > 1);
+    if (!userSet) {
+      autoPitch = openPitch(target.zoom);
+      autoPitchUntil = performance.now() + AUTO_FLY_MS;
+    }
     scene.flyTo({ ...target, pitch: userSet ? current : autoPitch });
   }
 
@@ -302,6 +315,7 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
     opening = (async () => {
       const { createScene } = await import('../map3d/scene.js');
       const view = sceneView();
+      openedFrom = { center: [...view.center], zoom: view.zoom };
       if (focus) {
         view.center = [focus.lng, focus.lat];
         view.zoom = Math.max(view.zoom, FOCUS_ZOOM - 1);
@@ -350,8 +364,22 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
 
     sync();
     if (map._popup?.isOpen()) showPopup(map._popup);
-    autoPitch = openPitch(scene.view().zoom);
-    scene.tilt(autoPitch);
+    // Peta 2D bisa berpindah selama adegan disiapkan (cerita terbang ke wilayahnya
+    // sambil membuka medan), dan perpindahan yang selesai sebelum 'moveend' didengar
+    // di atas tidak akan pernah disusul. Bila pandangannya sudah berbeda dari saat
+    // adegan dibuat, kamera 3D langsung menuju pandangan peta 2D yang sekarang.
+    const target = sceneView();
+    const moved = Math.abs(target.zoom - openedFrom.zoom) > 0.01 || Math.hypot(target.center[0] - openedFrom.center[0], target.center[1] - openedFrom.center[1]) > 1e-4;
+    if (moved) {
+      autoPitch = openPitch(target.zoom);
+      autoPitchUntil = performance.now() + AUTO_FLY_MS;
+      scene.setPadding(target.padding);
+      scene.flyTo({ ...target, pitch: autoPitch });
+    } else {
+      autoPitch = openPitch(scene.view().zoom);
+      autoPitchUntil = performance.now() + AUTO_TILT_MS;
+      scene.tilt(autoPitch);
+    }
     renderReadout();
     showHint(
       window.matchMedia('(pointer: coarse)').matches
