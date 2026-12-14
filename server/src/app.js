@@ -1,5 +1,6 @@
 import compression from 'compression';
 import express from 'express';
+import { createWebTools } from './lib/alat-asisten-web.js';
 import { rateLimit } from './lib/rate-limit.js';
 import { createAnalisisWilayahRouter } from './routes/analisis-wilayah.js';
 import { createAsistenRouter } from './routes/asisten.js';
@@ -144,7 +145,7 @@ export function createApp({ services = {} } = {}) {
     capRouter,
     notificationsRouter,
     createPushRouter(services.push),
-    createAsistenRouter({ loadRisk, ...services.asisten }),
+    createAsistenRouter({ tools: createWebTools({ loadRisk }), ...services.asisten }),
     facilitiesRouter,
     createRouteRouter(services.route),
   );

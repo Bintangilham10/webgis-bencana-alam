@@ -29,11 +29,15 @@ export const REFUSAL_PAUSE_MS = 6 * 60 * 60 * 1000;
 // Tanda di jawaban API bila CEWS tidak tersedia karena BMKG menolak dan arsip perekam
 // tidak punya dasarian itu. Klien menampilkannya sebagai "tidak tersedia", bukan galat.
 export const REASON_REFUSED = 'sumber_menolak';
-const REFUSED_MESSAGE = 'BMKG menolak akses otomatis (HTTP 403) dan arsip perekam belum memuat dasarian ini';
+const REFUSED_MESSAGE = 'BMKG menolak akses otomatis (HTTP 403)';
 export const isRefusal = (err) => err?.status === 403;
 
 // Kegagalan CEWS dalam bentuk yang dipakai jawaban API: { error } atau { error, reason }.
-export const failureOf = (err) => (isRefusal(err) ? { error: REFUSED_MESSAGE, reason: REASON_REFUSED } : { error: err.message });
+export function failureOf(err) {
+  if (!isRefusal(err)) return { error: err.message };
+  const archive = err.archiveFailed ? 'arsip perekam tidak dapat diperiksa' : 'arsip perekam belum memuat dasarian ini';
+  return { error: `${REFUSED_MESSAGE} dan ${archive}`, reason: REASON_REFUSED };
+}
 const PAUSE_MS = 300;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -47,6 +51,11 @@ const ARCHIVE_BRANCH = 'arsip-data';
 export const archiveListUrl = ({ year, month }) =>
   `https://api.github.com/repos/${ARCHIVE_REPO}/contents/bmkg-cews/${year}/${pad2(month)}?ref=${ARCHIVE_BRANCH}`;
 export const ARCHIVE_STATUS_URL = `https://raw.githubusercontent.com/${ARCHIVE_REPO}/${ARCHIVE_BRANCH}/bmkg-cews/status.json`;
+
+function validRegion(entry) {
+  return typeof entry?.provinsi === 'string' && entry.provinsi.trim() !== ''
+    && typeof entry.kab_kota === 'string' && entry.kab_kota.trim() !== '';
+}
 
 // Level satu dasarian dari arsip perekam: { levels, recorded_at, checked_at }, atau
 // null bila arsip belum punya dasarian itu. Tiap revisi produk disimpan sebagai berkas
@@ -65,15 +74,30 @@ export async function fetchArchivedLevels(dasarian, fetch = fetchJson) {
     if (err instanceof HttpError && err.status === 404) return null;
     throw err;
   }
+  if (!Array.isArray(files)) throw new Error('Daftar arsip CEWS tidak valid');
   const prefix = `dasarian-${dasarian.num}__`;
-  const matches = (Array.isArray(files) ? files : []).filter((file) => file.name?.startsWith(prefix) && file.download_url);
+  const matches = files.filter((file) => file.name?.startsWith(prefix) && file.download_url);
   const records = await Promise.all(matches.map((file) => fetch(file.download_url, options)));
-  const latest = records.filter((record) => record?.levels).sort((a, b) => String(a.first_seen_at).localeCompare(String(b.first_seen_at))).at(-1);
-  if (!latest) return null;
+  if (!records.length) return null;
+  for (const record of records) {
+    // Periksa juga isi berkas, bukan hanya nama pada daftar arsip.
+    const period = record?.dasarian;
+    if (!period || period.year !== dasarian.year || period.month !== dasarian.month || period.num !== dasarian.num) {
+      throw new Error('Periode arsip CEWS tidak sesuai');
+    }
+    const complete = CEWS_LEVELS.every((name) => {
+      const rows = record.levels?.[name];
+      return Array.isArray(rows) && rows.every(validRegion);
+    });
+    if (!complete || typeof record.first_seen_at !== 'string' || !Number.isFinite(Date.parse(record.first_seen_at))) {
+      throw new Error('Arsip CEWS tidak lengkap');
+    }
+  }
+  const latest = records.sort((a, b) => Date.parse(a.first_seen_at) - Date.parse(b.first_seen_at)).at(-1);
+  if (!CEWS_LEVELS.some((name) => latest.levels[name].length)) throw new Error('Arsip CEWS tanpa data wilayah');
   const status = await fetch(ARCHIVE_STATUS_URL, options).catch(() => null);
-  const recordedAt = latest.first_seen_at ?? null;
-  // Keduanya ISO 8601 UTC, jadi urutan teksnya sama dengan urutan waktunya.
-  const checkedAt = [recordedAt, status?.last_ok_at].filter(Boolean).sort().at(-1) ?? null;
+  const recordedAt = latest.first_seen_at;
+  const checkedAt = Date.parse(status?.last_ok_at) > Date.parse(recordedAt) ? status.last_ok_at : recordedAt;
   return { levels: latest.levels, recorded_at: recordedAt, checked_at: checkedAt };
 }
 
@@ -150,7 +174,14 @@ export function createRainWarnings({ fetch = fetchLevels, gazetteer = loadGazett
     try {
       levels = await fetchUnlessRefused(dasarian);
     } catch (err) {
-      archived = await archive(dasarian).catch(() => null);
+      try {
+        archived = await archive(dasarian);
+      } catch {
+        // Pisahkan arsip yang tidak bisa diperiksa dari arsip yang belum ada.
+        // Error penolakan disimpan untuk percobaan berikutnya, jangan diubah.
+        if (isRefusal(err)) throw Object.assign(new Error(err.message, { cause: err }), { status: 403, archiveFailed: true });
+        throw err;
+      }
       if (!archived) throw err;
       levels = archived.levels;
     }

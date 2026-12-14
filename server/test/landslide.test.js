@@ -237,8 +237,8 @@ describe('BMKG CEWS', () => {
         { name: 'dasarian-1__bbb.json', download_url: raw('dasarian-1__bbb.json') },
         { name: 'dasarian-2__ccc.json', download_url: raw('dasarian-2__ccc.json') },
       ],
-      [raw('dasarian-1__aaa.json')]: { first_seen_at: '2026-12-04T06:45:43.747Z', levels: { ...AGAM, siaga: [{ provinsi: 'ACEH', kab_kota: 'ACEH BARAT' }] } },
-      [raw('dasarian-1__bbb.json')]: { first_seen_at: '2026-12-02T03:00:00.000Z', levels: AGAM },
+      [raw('dasarian-1__aaa.json')]: { dasarian, first_seen_at: '2026-12-04T06:45:43.747Z', levels: { ...AGAM, siaga: [{ provinsi: 'ACEH', kab_kota: 'ACEH BARAT' }] } },
+      [raw('dasarian-1__bbb.json')]: { dasarian, first_seen_at: '2026-12-02T03:00:00.000Z', levels: AGAM },
       // Keadaan nyata 7 Des 2026: pembacaan terakhir yang berhasil 14.45 UTC, lalu
       // percobaan 16.00 UTC ditolak BMKG tetapi tetap tercatat sebagai checked_at.
       [ARCHIVE_STATUS_URL]: { checked_at: '2026-12-07T16:00:49.752Z', last_ok_at: '2026-12-07T14:45:48.395Z' },
@@ -264,6 +264,44 @@ describe('BMKG CEWS', () => {
     assert.equal(await fetchArchivedLevels({ year: 2026, month: 12, num: 3 }, fetch), null);
     assert.equal(await fetchArchivedLevels({ year: 2027, month: 1, num: 1 }, fetch), null);
   });
+
+  test('arsip dengan periode berbeda, daftar terpotong, atau semua level kosong tidak dijadikan peringatan', async () => {
+    const dasarian = { year: 2026, month: 12, num: 2 };
+    const record = { dasarian, first_seen_at: at.toISOString(), levels: AGAM };
+    for (const bad of [
+      { ...record, dasarian: { ...dasarian, num: 1 } },
+      { ...record, levels: { waspada: AGAM.waspada } },
+      { ...record, levels: { ...AGAM, waspada: [] } },
+      { ...record, levels: { ...AGAM, waspada: [{ provinsi: 'ACEH', kab_kota: '  ' }] } },
+      { ...record, first_seen_at: 'tidak tercatat' },
+    ]) {
+      const fetch = async (url) => url === archiveListUrl(dasarian) ? [{ name: 'dasarian-2__x.json', download_url: 'record' }] : bad;
+      await assert.rejects(fetchArchivedLevels(dasarian, fetch), /arsip CEWS|Arsip CEWS/);
+    }
+  });
+
+  test('arsip gagal diperiksa lalu pulih tanpa menghubungi BMKG lagi selama jeda', async () => {
+    let now = 0;
+    let asked = 0;
+    const rainWarnings = createRainWarnings({
+      clock: () => now,
+      gazetteer,
+      fetch: async () => { asked++; throw rejected; },
+      archive: async () => {
+        if (!now) throw new Error('timeout');
+        return { levels: AGAM, recorded_at: at.toISOString(), checked_at: at.toISOString() };
+      },
+    });
+    await assert.rejects(rainWarnings(at), (err) => {
+      assert.equal(failureOf(err).reason, REASON_REFUSED);
+      assert.match(failureOf(err).error, /tidak dapat diperiksa/);
+      assert.match(failureOf(rejected).error, /belum memuat/);
+      return true;
+    });
+    now = RETRY_AFTER_FAILURE_MS + 1;
+    assert.equal((await rainWarnings(at)).by_code['13.06'], 1);
+    assert.equal(asked, 1);
+  });
 });
 
 describe('rute peringatan hujan saat CEWS gagal', () => {
@@ -275,7 +313,7 @@ describe('rute peringatan hujan saat CEWS gagal', () => {
     await once(server, 'listening');
     const get = async (path) => {
       const res = await fetch(`http://127.0.0.1:${server.address().port}/api${path}`);
-      return { status: res.status, body: await res.json() };
+      return { status: res.status, body: await res.json(), cache: res.headers.get('cache-control') };
     };
     try {
       await work(get);
@@ -308,6 +346,34 @@ describe('rute peringatan hujan saat CEWS gagal', () => {
       const { status, body } = await get('/rain-warnings/summary');
       assert.equal(status, 502);
       assert.deepEqual(body, { error: 'CEWS BMKG tidak dapat dihubungi: timeout' });
+      assert.equal((await get('/rain-warnings/summary?status=1')).status, 502);
+    });
+  });
+
+  test('status CEWS mengikuti terbit, ditolak, belum terbit, lalu pulih tanpa menampilkan data lama', async () => {
+    let state = 'terbit';
+    const rainWarnings = async () => {
+      if (state === 'ditolak') throw new HttpError('https://cews.bmkg.go.id/', 403);
+      return { dasarian: { year: 2026, month: 12, num: 2 }, by_code: {}, published: state === 'terbit', counts: { waspada: 0 } };
+    };
+    await withRoutes(rainWarnings, async (get) => {
+      for (state of ['terbit', 'ditolak', 'belum_terbit', 'terbit']) {
+        for (const path of ['/rain-warnings', '/rain-warnings/summary']) {
+          const { status, body, cache } = await get(path + '?status=1');
+          assert.equal(status, 200);
+          if (state === 'ditolak') {
+            assert.equal(cache, 'no-store');
+            assert.equal(body.reason, REASON_REFUSED);
+            assert.equal(body.status, 'tidak_tersedia');
+            assert.ok(body.dasarian.start && body.dasarian.end);
+            for (const key of ['regions', 'features', 'published', 'counts']) assert.ok(!(key in body));
+          } else {
+            assert.equal(body.status, state);
+            assert.equal(body.published, state === 'terbit');
+            assert.deepEqual(body.regions ?? body.features, []);
+          }
+        }
+      }
     });
   });
 });

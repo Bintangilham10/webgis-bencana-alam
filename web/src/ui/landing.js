@@ -1,4 +1,5 @@
-import { formatDasarian, formatDecimal, formatNumber } from '../lib/format.js';
+import { cewsPeriod } from '../lib/cews.js';
+import { formatDecimal, formatNumber } from '../lib/format.js';
 import { prefersReducedMotion, tween } from '../lib/motion.js';
 import { WARNING_LEVEL_STYLES } from '../lib/symbology.js';
 import { createGlobeBackdrop } from './globe-backdrop.js';
@@ -282,9 +283,10 @@ export function createLanding({ element, app, focusAfter, onSearch, onLocate }) 
       setLive('overview', 'volcanoes', `${high} gunung api Siaga ke atas`);
     },
     renderRainWarnings(summary) {
-      const period = formatDasarian(summary.dasarian, { short: true });
+      const period = cewsPeriod(summary, { short: true });
       setStat('rain', summary.published ? summary.regions.length : null);
-      setSync('rain', summary.fetched_at);
+      if (summary.fetched_at) setSync('rain', summary.fetched_at);
+      else setText('rain', 'waktu pemeriksaan belum tersedia', 'sync');
       const parts = levelParts(summary.counts);
       setLive(
         'rain',
@@ -327,6 +329,7 @@ export function createLanding({ element, app, focusAfter, onSearch, onLocate }) 
       } else if (key === 'rain') {
         setStat('rain', null);
         setLive('rain', 'text', text);
+        setText('rain', 'data belum tersedia', 'sync');
       } else if (key === 'outlook') {
         setStat('outlook', null);
         setLive('outlook', 'text', text);

@@ -620,6 +620,18 @@ Yang juga terbaca dari server pada kesempatan itu (pukul 20.40 WIB, sejam sesuda
 
 **Hasilnya di produksi (deploy 14 Desember, sekitar 21.25 WIB).** Pemeriksaan dari dalam kontainer menulis "Keep-Alive: timeout=130" dan "5 dari 5 dijawab". Build web tidak berubah (`npm run rilis` tetap hijau). Uji browser diulang terhadap produksi: Chrome 47 dari 47 dan emulasi HP 9 dari 9, tanpa satu pun jawaban 502. Lalu 23 rentetan enam permintaan ringan dikirim lewat proxy dengan jarak 5,90 sampai 6,10 detik, pola yang pada kode lama memutus sambungan: 138 dari 138 dijawab 200. Rentetan itu tidak sempat dicoba pada kode lama di produksi, jadi ia hanya menunjukkan bahwa gejalanya tidak muncul; buktinya yang langsung adalah pemeriksaan dari dalam kontainer dan ukuran di laptop di atas.
 
+### 2.15 Persentase di Tanya SIGAP dan ketersediaan CEWS (14 Desember, pengujian lokal)
+
+**Tanya SIGAP.** Untuk aplikasi web, `server/src/lib/alat-asisten-web.js` menyiapkan persentase kelas tinggi dan gabungan kelas sedang dan tinggi sebagai teks. Jika persentasenya membulat ke nol tetapi luasnya positif, model menerima `< 0,1%`. Luas nol tetap ditulis `0%`. Jika data tidak ada, alat memberi keterangan bahwa luas belum tersedia. Kartu rujukan menyertakan luas dan persentase kelas tinggi.
+
+Pada data lokal, bacaan kelas tinggi cocok dengan Sintesis pada 1.028 pasangan wilayah dan bahaya (514 kabupaten/kota, masing-masing banjir dan longsor). Untuk tanah longsor, luas kelas tinggi di Batanghari (1,9 km²), Indramayu (0,6 km²), Demak (0,3 km²) dan Asmat (0,6 km²) semuanya terbaca `< 0,1%`. Di Kota Banjarbaru luasnya nol dan terbaca `0%`. Kelima kasus diperiksa juga lewat `/api/asisten` dengan model simulasi. Uji ini memeriksa data yang diterima model dan rujukan yang dikirim ke browser. Pilihan kata model sebenarnya belum diuji.
+
+Pelari evaluasi RQ-A v1.0 tetap menggunakan `createTools` di `server/src/asisten/alat.js` dengan keluaran angka semula. Deklarasi alat web berbeda sehingga `promptVersion` di log membedakan keduanya. Hasil evaluasi v1.0 hanya berlaku untuk versi yang diuji.
+
+**Peringatan hujan BMKG.** Aplikasi meminta `/api/rain-warnings/summary?status=1` dan `/api/rain-warnings?status=1`. Statusnya dapat berupa `terbit`, `belum_terbit`, atau `tidak_tersedia`. Jika BMKG menolak akses otomatis dan tidak ada arsip yang dapat dipakai untuk dasarian yang diminta, HTTP 200 membawa status `tidak_tersedia` dan alasan `sumber_menolak`, tanpa jumlah, level atau poligon. Permintaan lama tanpa `status=1` tetap menerima HTTP 502 untuk kasus ini. Jika sumber mengalami gangguan lain seperti waktu tunggu habis dan arsip tidak dapat dipakai, kedua bentuk permintaan tetap menerima HTTP 502. Masalah akses ke sumber ini terpisah dari masalah sambungan ke proksi di bagian 2.14.7.
+
+Arsip harus sesuai tahun, bulan dan nomor dasarian yang diminta. Aplikasi menandai data arsip dan memakai waktu pemeriksaan terakhir yang berhasil. Saat pembaruan ringkasan gagal, angka dan waktu di beranda, daftar pada Ikhtisar dan poligon lama di peta dihapus. Ikhtisar menyediakan tautan ke [daftar peringatan dasarian BMKG](https://www.bmkg.go.id/peringatan-dini/curah-hujan/dasarian). Saat pengujian, arsip Desember baru memuat tanggal 1–10. Uji hilangnya data dan pemulihannya di browser menggunakan simulasi.
+
 ## 3. Evaluasi suara narasi
 
 Keadaan sekarang: sintesis suara browser. Suara bahasa Indonesia yang terpasang di perangkat didahulukan; bila tidak ada, browser menawarkan suara daringnya dan teks narasi dikirim ke layanan suara pembuat browser. Hasilnya berbeda di tiap perangkat, dan di laptop pengembangan (Windows tanpa paket suara Indonesia) hanya suara daring yang ada.

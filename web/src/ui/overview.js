@@ -1,5 +1,5 @@
 import { capUntil } from '../layers/cap.js';
-import { CEWS_PAGE, CEWS_REFUSED } from '../lib/cews.js';
+import { BMKG_DASARIAN, CEWS_PAGE, CEWS_REFUSED } from '../lib/cews.js';
 import { capitalize, escapeHtml, formatDay, formatDecimal, outlookPeriod, shortQuakeRegion, timeAgo } from '../lib/format.js';
 import { icons } from '../lib/icons.js';
 import { animateNumber } from '../lib/motion.js';
@@ -236,13 +236,13 @@ export function createOverview({
       renderList(rainList, html, `${summary.dasarian.start}#${regions.map((r) => `${r.kode}:${r.level}`).join('|')}`);
     },
 
-    // CEWS tidak tersedia karena BMKG menolak akses otomatis (lib/cews.js). Bukan galat
-    // sesaat, dan daftar yang mungkin masih tampil bukan untuk dasarian ini, jadi isinya
-    // diganti keterangan dengan tautan ke peta resmi BMKG.
-    showRainUnavailable() {
+    // Ganti juga daftar yang sempat terisi bila pembaruan berikutnya gagal.
+    showRainUnavailable(refused) {
       rainMeta.textContent = 'BMKG · tidak tersedia';
       const link = `<a href="${CEWS_PAGE}" target="_blank" rel="noopener">cews.bmkg.go.id</a>`;
-      renderList(rainList, `<li class="empty-note">${escapeHtml(CEWS_REFUSED.sentence)} Peta resminya tetap bisa dibuka di ${link}.</li>`, 'cews-tidak-tersedia');
+      const table = `<a href="${BMKG_DASARIAN}" target="_blank" rel="noopener">Daftar peringatan dasarian BMKG</a>`;
+      const text = refused ? CEWS_REFUSED.sentence : 'Peringatan hujan BMKG gagal dimuat. Dicoba lagi otomatis.';
+      renderList(rainList, `<li class="empty-note">${escapeHtml(text)} ${table} · ${link}</li>`, 'cews-tidak-tersedia');
     },
 
     // Indikasi SIGAP 3 hari: jumlah kab/kota per level tertinggi, lalu kab/kota

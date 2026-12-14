@@ -87,8 +87,8 @@ import {
 } from "./layers/volcanoes.js";
 import { getJson } from "./lib/api.js";
 import { beachballUrl } from "./lib/beachball.js";
-import { CEWS_REFUSED, isCewsRefused } from "./lib/cews.js";
-import { escapeHtml, formatDasarian } from "./lib/format.js";
+import { CEWS_REFUSED, cewsPeriod, isCewsRefused, loadCews } from "./lib/cews.js";
+import { escapeHtml } from "./lib/format.js";
 import { icons } from "./lib/icons.js";
 import { flyToBounds } from "./lib/motion.js";
 import {
@@ -555,7 +555,10 @@ const reportRainWarningError = (err) =>
     ? freshness.unavailable("Peringatan hujan", CEWS_REFUSED.why)
     : freshness.fail("Peringatan hujan", err);
 const rainWarnings = createRainWarningLayer({
-  onError: reportRainWarningError,
+  onError: (err) => {
+    if (isCewsRefused(err)) showRainUnavailable(err);
+    else reportRainWarningError(err);
+  },
 });
 // Waktu IMERG yang gagal dibaca tidak fatal: petanya jatuh ke data terbaru GIBS.
 const rainNow = createImergLayer({
@@ -628,7 +631,7 @@ const outlook = createOutlookLayer({
     if (!rainSummary?.published) return null;
     return {
       level: rainSummary.regions.find((r) => r.kode === kode)?.level ?? 0,
-      period: formatDasarian(rainSummary.dasarian, { short: true }),
+      period: cewsPeriod(rainSummary, { short: true }),
     };
   },
   onCheckPoint({ lat, lon, hazard }) {
@@ -1183,32 +1186,34 @@ function showOutlookRegion(kode) {
 }
 
 let rainSummary = null;
+let rainRequest = 0;
+function showRainUnavailable(err) {
+  // Abaikan ringkasan lama bila lapisan lebih dahulu melaporkan penolakan.
+  rainRequest++;
+  rainSummary = null;
+  const refused = isCewsRefused(err);
+  overview.showRainUnavailable(refused);
+  landing.showUnavailable(
+    "rain",
+    refused ? `${CEWS_REFUSED.value.toLowerCase()}: ${CEWS_REFUSED.why}` : "gagal dimuat",
+  );
+  reportRainWarningError(err);
+}
+
 async function refreshRainWarnings() {
+  const request = ++rainRequest;
   try {
-    rainSummary = await getJson("/api/rain-warnings/summary");
-    overview.renderRainWarnings(
-      rainSummary,
-      formatDasarian(rainSummary.dasarian, { short: true }),
-    );
+    const summary = await loadCews("/api/rain-warnings/summary");
+    if (request !== rainRequest) return;
+    rainSummary = summary;
+    overview.renderRainWarnings(rainSummary, cewsPeriod(rainSummary, { short: true }));
     landing.renderRainWarnings(rainSummary);
     freshness.ok("Peringatan hujan", rainSummary.fetched_at);
+    rainWarnings.refresh();
   } catch (err) {
-    if (isCewsRefused(err)) {
-      rainSummary = null;
-      overview.showRainUnavailable();
-      landing.showUnavailable(
-        "rain",
-        `${CEWS_REFUSED.value.toLowerCase()}: ${CEWS_REFUSED.why}`,
-      );
-      reportRainWarningError(err);
-      return;
-    }
-    overview.showError(
-      $("#rain-warnings"),
-      "Peringatan hujan BMKG gagal dimuat. Dicoba lagi otomatis.",
-    );
-    landing.showUnavailable("rain");
-    freshness.fail("Peringatan hujan", err);
+    if (request !== rainRequest) return;
+    rainWarnings.unavailable(err);
+    showRainUnavailable(err);
   }
 }
 

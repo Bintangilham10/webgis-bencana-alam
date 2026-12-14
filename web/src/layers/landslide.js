@@ -1,8 +1,8 @@
 import L from 'leaflet';
 import { getJson } from '../lib/api.js';
-import { CEWS_PAGE, CEWS_REFUSED, isCewsRefused } from '../lib/cews.js';
+import { CEWS_PAGE, CEWS_REFUSED, cewsPeriod, isCewsRefused, loadCews } from '../lib/cews.js';
 import { cloudsOnly, cloudSwatchStyle } from '../lib/clouds.js';
-import { escapeHtml, formatDasarian, formatNumber } from '../lib/format.js';
+import { escapeHtml, formatNumber } from '../lib/format.js';
 import { icons } from '../lib/icons.js';
 import { decodeRain, paintRain, RAIN_CLASSES, rainCss } from '../lib/rain.js';
 import { CEWS_LEVELS, LANDSLIDE_AGES, landslideAgeColor, pillStyle } from '../lib/symbology.js';
@@ -61,28 +61,41 @@ export function createRainWarningLayer({ onLoad, onError } = {}) {
       feature.on('mouseout', () => feature.setStyle({ fillOpacity: 0.42 }));
     },
   });
-  let loadedAt = 0;
-  layer.on('add', async () => {
-    if (Date.now() - loadedAt < RELOAD_AFTER_MS) return;
-    loadedAt = Date.now();
+  let revision = 0;
+  let active = false;
+  const clear = (text) => {
+    revision++;
+    layer.clearLayers();
+    legendText.cews = text;
+    fillLegend('cews', text);
+  };
+  const refresh = async () => {
+    if (!active) return;
+    const request = ++revision;
     try {
-      const data = await getJson('/api/rain-warnings');
-      period = formatDasarian(data.dasarian);
+      const data = await loadCews('/api/rain-warnings');
+      if (request !== revision) return;
+      period = cewsPeriod(data);
       legendText.cews = data.published ? period : `${period}, belum terbit`;
       fillLegend('cews', legendText.cews);
       layer.clearLayers().addData(data);
       onLoad?.(data);
     } catch (err) {
-      loadedAt = 0;
-      // BMKG menolak akses otomatis: legenda menyebutnya, dan peringatan dasarian lama
-      // yang mungkin masih tergambar dihapus.
-      if (isCewsRefused(err)) {
-        legendText.cews = `${CEWS_REFUSED.value}: ${CEWS_REFUSED.why}`;
-        fillLegend('cews', legendText.cews);
-        layer.clearLayers();
-      }
+      if (request !== revision) return;
+      layer.unavailable(err);
       onError?.(err);
     }
+  };
+  // Buang hasil permintaan lama setelah pembaruan atau penutupan lapisan.
+  layer.unavailable = (err) => clear(isCewsRefused(err) ? `${CEWS_REFUSED.value}: ${CEWS_REFUSED.why}` : 'Peringatan hujan gagal dimuat');
+  layer.refresh = refresh;
+  layer.on('add', () => {
+    active = true;
+    refresh();
+  });
+  layer.on('remove', () => {
+    active = false;
+    clear('Dasarian berjalan');
   });
   return layer;
 }

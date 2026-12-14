@@ -2,7 +2,8 @@ import { Router } from 'express';
 import { query } from '../db.js';
 import { memoize } from '../lib/cache.js';
 import { featureCollection } from '../lib/geojson.js';
-import { ATTRIBUTION as CEWS_ATTRIBUTION, failureOf as cewsFailure, LEVEL_LABELS } from '../sources/bmkg-cews.js';
+import { dasarianOf, wibDate } from '../lib/recorder.js';
+import { ATTRIBUTION as CEWS_ATTRIBUTION, dasarianRange, failureOf as cewsFailure, LEVEL_LABELS } from '../sources/bmkg-cews.js';
 import { fetchLatestHimawari, fetchLatestImerg } from '../sources/gibs.js';
 
 const ONE_HOUR_MS = 60 * 60 * 1000;
@@ -82,30 +83,50 @@ const header = (warnings) => ({
 // rainNow dan cloudsNow dapat diganti saat test supaya tidak memanggil NASA GIBS.
 export function createLandslideRouter({ rainWarnings, rainNow = fetchLatestImerg, cloudsNow = fetchLatestHimawari }) {
   const router = Router();
-  // Data CEWS sendiri di-cache 3 jam; lapisan ini disusun ulang paling sering tiap 10 menit.
-  const loadWarningLayer = memoize(async () => {
-    const warnings = await rainWarnings();
-    return { type: 'FeatureCollection', attribution: CEWS_ATTRIBUTION, ...header(warnings), features: await warningFeatures(warnings) };
-  }, 10 * 60 * 1000);
-  const loadWarningSummary = memoize(async () => {
-    const warnings = await rainWarnings();
-    return { attribution: CEWS_ATTRIBUTION, ...header(warnings), regions: await warningRegions(warnings) };
-  }, 10 * 60 * 1000);
+  // Sumber menyimpan satu objek per hasil. Pakai objek itu sebagai kunci agar
+  // revisi dan pergantian dasarian langsung membatalkan geometri sebelumnya.
+  const features = memoize(warningFeatures, 10 * 60 * 1000, { maxEntries: 1 });
+  const regions = memoize(warningRegions, 10 * 60 * 1000, { maxEntries: 1 });
+  const sendWarnings = (layer) => async (req, res) => {
+    const now = new Date();
+    const withStatus = req.query.status === '1';
+    let warnings;
+    try {
+      warnings = await rainWarnings(now);
+    } catch (err) {
+      const { error, reason } = cewsFailure(err);
+      res.set('Cache-Control', 'no-store');
+      if (!reason) return res.status(502).json({ error: `CEWS BMKG tidak dapat dihubungi: ${error}` });
+      const failure = { error: `CEWS BMKG tidak tersedia: ${error}`, reason };
+      // Klien lama meminta data saja. Klien web juga dapat meminta status
+      // ketersediaan. Jangan isi counts, published, atau geometri saat ditolak.
+      if (!withStatus) return res.status(502).json(failure);
+      const period = dasarianOf(wibDate(now));
+      return res.json({
+        status: 'tidak_tersedia',
+        ...failure,
+        dasarian: { ...period, ...dasarianRange(period) },
+        attribution: CEWS_ATTRIBUTION,
+      });
+    }
+    const body = layer ? { type: 'FeatureCollection', features: await features(warnings) } : { regions: await regions(warnings) };
+    res.set('Cache-Control', 'no-cache').json({
+      attribution: CEWS_ATTRIBUTION,
+      ...header(warnings),
+      ...(withStatus && { status: warnings.published ? 'terbit' : 'belum_terbit' }),
+      ...body,
+    });
+  };
   // IMERG terbit tiap 30 menit dengan jeda ±5 jam.
   const loadRainNow = memoize(() => rainNow(), 15 * 60 * 1000);
   // Citra awan Himawari-9 terbit tiap 10 menit dengan jeda ±30–75 menit.
   const loadCloudsNow = memoize(() => cloudsNow(), 5 * 60 * 1000);
 
-  // describe(err) → { error, reason } untuk kegagalan yang sudah dikenal (mis. BMKG
-  // menolak akses otomatis ke CEWS): `reason` membuat klien menampilkannya sebagai
-  // "tidak tersedia", bukan sebagai galat pemuatan. Kode HTTP-nya tetap 502.
-  const sendOr502 = (load, source, describe) => async (req, res) => {
+  const sendOr502 = (load, source) => async (req, res) => {
     let body;
     try {
       body = await load();
     } catch (err) {
-      const known = describe?.(err);
-      if (known?.reason) return res.status(502).json({ error: `${source} tidak tersedia: ${known.error}`, reason: known.reason });
       return res.status(502).json({ error: `${source} tidak dapat dihubungi: ${err.message}` });
     }
     res.set('Cache-Control', 'public, max-age=600').json(body);
@@ -114,8 +135,8 @@ export function createLandslideRouter({ rainWarnings, rainNow = fetchLatestImerg
   router.get('/landslides', async (req, res) => {
     res.set('Cache-Control', 'public, max-age=3600').json(await loadHistory());
   });
-  router.get('/rain-warnings', sendOr502(loadWarningLayer, 'CEWS BMKG', cewsFailure));
-  router.get('/rain-warnings/summary', sendOr502(loadWarningSummary, 'CEWS BMKG', cewsFailure));
+  router.get('/rain-warnings', sendWarnings(true));
+  router.get('/rain-warnings/summary', sendWarnings(false));
   router.get('/rain-now', sendOr502(loadRainNow, 'NASA GIBS'));
   router.get('/clouds-now', sendOr502(loadCloudsNow, 'NASA GIBS'));
 
