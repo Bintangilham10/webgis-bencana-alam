@@ -4,7 +4,9 @@ Ditulis 14 Desember 2026. Dokumen ini melanjutkan [analisis-wilayah.md](analisis
 
 Butir peta jalan 3a (ketinggian dan lereng tiap kelas sebagai fitur) dan 3b (infografis berseri) dikerjakan langsung sesudahnya pada hari yang sama dan dicatat di bagian 2.6 sampai 2.9. Siangnya seluruh pekerjaan itu diperiksa pihak independen; perbaikan dan penyempurnaan sesudah pemeriksaan itu ada di bagian 2.11, rencana verifikasi sesudah deploy di 2.12, jalur suara narasi di 3.1, dan draf permohonan batas DAS di [dokumen tersendiri](draf-permohonan-data-das-kuranji.md).
 
-Semua perubahan kode pada tahap ini, termasuk 3a dan 3b, masih berada di folder kerja: belum di-commit, belum di-push, belum di-deploy.
+Sorenya narasi diperiksa terhadap data semua kab/kota (2.13), lalu dua keputusan tentang kalimat medan dan persen di tab Sintesis dikerjakan (2.14, dengan langkah verifikasi produksi di 2.14.5).
+
+Pekerjaan sampai bagian 2.13 sudah ada di repositori sejak 14 Desember 2026. Dokumen ini tidak mencatat apakah sebuah putaran sudah tayang di produksi; cara memeriksanya ada di 2.12 dan 2.14.5.
 
 ## 1. Audit
 
@@ -288,20 +290,20 @@ Sekarang ada satu modul, `web/src/lib/temuan-wilayah.js`, yang menyusun kalimat 
 | Bidang terluas | ada kelas tinggi | "satu bidang" hanya bila `jumlah_bagian` = 1 (dibaca dari geometri, bukan dari persennya); beberapa bidang dengan yang terluas ≥ 99,5%: jumlah bidang, luas yang terluas, dan bagiannya ("lebih dari 99,9%" bila membulat ke 100%); selebihnya "lebih dari separuh" (> 50%), "tidak terkumpul di satu tempat" (< 25%), atau netral |
 | Luas gabungan dua bahaya | luas gabungan sudah terhitung | bertumpang; "hampir tidak bertumpang" bila irisan di atas nol tetapi di bawah 1% dari kelas tinggi yang lebih sempit; "tidak bertumpang" bila irisannya persis nol; hanya satu bahaya yang punya kelas tinggi |
 | Medan: kelas tertinggi terhadap seluruh wilayah | medan terhitung dan ada kelas yang selnya cukup | lereng untuk longsor, ketinggian untuk banjir |
-| Medan: urutan kelas | ada pasangan yang berlawanan, atau urutannya searah ketat | "lebih curam daripada" dengan kedua angkanya, atau "naik bersama kelasnya" dengan semua angkanya. Nilai tengah yang sama tidak menghasilkan kalimat |
-| Medan: rentang tengah | ada kelas lain yang terukur | rentang kuartil kelas tertinggi bertumpang dengan kelas terdekat ("ukuran itu saja tidak membedakan kedua kelas"), terpisah dari semuanya, atau "bertemu tepat di" ujungnya bila ujung kedua rentang sama pada angka yang tampil |
+| Medan: nilai tengah tiap kelas | paling sedikit dua kelas yang selnya cukup | nilai tengah tiap kelas disebut berdampingan, dari kelas terendah. Urutannya tidak ditafsirkan: tidak ada "lebih curam", "naik bersama kelasnya", atau "tidak searah" (keputusan di 2.14) |
+| Medan: rentang tengah | ada kelas lain yang terukur | rentang kuartil kelas tertinggi dan kelas terdekat, lalu letaknya pada ketelitian angka yang tampil: "beririsan", "bertemu di" ujung yang sama, atau "terpisah" dari semuanya. Tidak ada kesimpulan dari letak itu (2.14) |
 | Catatan longsor | ada inventaris | di bawah 10 catatan tidak ditafsirkan; bila wilayahnya tidak punya kelas tinggi, tidak dibandingkan ("kelas itu tidak ada di wilayah ini"); selebihnya selang 95% dibandingkan dengan bagian luasnya: lebih rapat, lebih jarang, atau "belum menunjukkan" |
 | Fasilitas | selalu | hitungan di sel kelas tinggi; jumlahnya saja bila wilayahnya tidak punya kelas tinggi; "keterbatasan peta" bila tidak ada yang terpetakan |
 | Indikasi tiga hari | selalu | level dan hujan hari puncak; Normal dengan alasannya sejauh tersimpan di run (skor di titik penentu di bawah ambang pertama, pemicu tercapai di titik berkelas rendah, atau tanpa titik pantau); atau alasan tidak tersedia |
 | Jejak harian | paling sedikit 7 hari berlevel tersimpan | jumlah hari berlevel Waspada ke atas; hari yang tersimpan tanpa level tidak dihitung |
 
-Ambang di kolom ketiga hanya memilih kata. Tidak ada bobot, ambang ilmiah, kelas, atau metode yang diubah atau ditambahkan. Baris tabel ini diperbarui pada putaran 2.13: hitungan dibaca dari hitungannya sendiri, bukan dari persentase yang sudah dibulatkan.
+Ambang di kolom ketiga hanya memilih kata. Tidak ada bobot, ambang ilmiah, kelas, atau metode yang diubah atau ditambahkan. Baris tabel ini diperbarui pada putaran 2.13 (hitungan dibaca dari hitungannya sendiri, bukan dari persentase yang sudah dibulatkan) dan 2.14 (dua baris medan: angkanya saja).
 
-Dari basis data lokal, 14 Desember 2026:
+Dari basis data lokal, 14 Desember 2026 (kalimat medan dalam bentuk sesudah 2.14):
 
-- Kota Padang, longsor: "Lebih dari separuh kelas tinggi (55,8%) berada di satu bidang yang bersambung seluas 151,4 km²." "Kelas rendah lebih curam daripada kelas sedang: nilai tengah lerengnya 15,2°, dibanding 12,9°. Urutan kelas tidak searah dengan lereng pada data ini." "Separuh sel kelas tinggi berlereng 14,0–21,4°, dan separuh sel kelas rendah 11,3–18,7°: kedua rentang itu bertumpang tindih, jadi pada data ini lereng saja tidak membedakan kedua kelas." "3 catatan gerakan tanah PVMBG jatuh di dalam Kota Padang: terlalu sedikit untuk dibandingkan dengan luas kelas."
-- Kabupaten Bandung Barat, longsor: "Kelas tinggi tidak terkumpul di satu tempat: bidang terluasnya yang bersambung (44,3 km²) hanya 14,8% dari seluruh kelas tinggi." "Nilai tengah lereng naik bersama kelasnya: rendah 5,9°, sedang 7,4°, dan tinggi 11,6°." "Dari 50 catatan gerakan tanah PVMBG, 26,0% catatan (selang 95% 15,9–39,6%) jatuh di kelas tinggi, yang luasnya 23,2% wilayah. Selang itu memuat bagian luasnya, jadi data ini belum menunjukkan catatan lebih rapat di kelas tinggi."
-- Kabupaten Merauke, banjir: "Nilai tengah ketinggian turun bersama kelasnya: rendah 18 m, sedang 16 m, dan tinggi 9 m." "Dari dua bahaya yang dipetakan, hanya banjir yang punya kelas tinggi di wilayah ini (20.762,6 km²); kelas tinggi longsor tidak ada pada data ini."
+- Kota Padang, longsor: "Lebih dari separuh kelas tinggi (55,8%) berada di satu bidang yang bersambung seluas 151,4 km²." "Nilai tengah lereng sel kelas rendah 15,2°, kelas sedang 12,9°, dan kelas tinggi 17,7°." "Separuh sel kelas tinggi berlereng 14,0–21,4°, dan separuh sel kelas rendah 11,3–18,7°: pada ketelitian angka ini kedua rentang itu beririsan." "3 catatan gerakan tanah PVMBG jatuh di dalam Kota Padang: terlalu sedikit untuk dibandingkan dengan luas kelas."
+- Kabupaten Bandung Barat, longsor: "Kelas tinggi tidak terkumpul di satu tempat: bidang terluasnya yang bersambung (44,3 km²) hanya 14,8% dari seluruh kelas tinggi." "Nilai tengah lereng sel kelas rendah 5,9°, kelas sedang 7,4°, dan kelas tinggi 11,6°." "Dari 50 catatan gerakan tanah PVMBG, 26,0% catatan (selang 95% 15,9–39,6%) jatuh di kelas tinggi, yang luasnya 23,2% wilayah. Selang itu memuat bagian luasnya, jadi data ini belum menunjukkan catatan lebih rapat di kelas tinggi."
+- Kabupaten Merauke, banjir: "Nilai tengah ketinggian sel kelas rendah 18 m, kelas sedang 16 m, dan kelas tinggi 9 m." "Dari dua bahaya yang dipetakan, hanya banjir yang punya kelas tinggi di wilayah ini (20.762,6 km²); kelas tinggi longsor tidak ada pada data ini."
 
 Batas yang dijaga, dan diuji otomatis:
 
@@ -413,11 +415,11 @@ Aturannya, yang sekarang tertulis di kepala `web/src/lib/temuan-wilayah.js`: **h
 
 **Yang tidak diubah, karena itu keputusan metode dan perlu dibahas dulu:**
 
-- **Urutan nilai tengah medan dengan selisih sangat kecil.** Dari 328 kalimat "kelas X lebih curam (atau terletak lebih rendah) daripada kelas Y … urutan kelas tidak searah", 82 bertumpu pada selisih nilai tengah paling banyak 0,2° atau 2 m (mis. "19 m, dibanding 20 m"). Dari 479 kalimat "naik (atau turun) bersama kelasnya", 96 memuat langkah sekecil itu. Pada elevasi berpiksel ±153 m selisih seperti itu belum tentu berarti. Kalimatnya menyebut kedua angkanya dan tidak salah secara harfiah, tetapi menentukan selisih terkecil yang layak disebut berarti menambah sebuah ambang. Hal yang sama berlaku untuk 24 kalimat "rentang itu bertumpang tindih, jadi … tidak membedakan kedua kelas" yang tumpangnya hanya 0,1 sampai 0,2° atau 1 sampai 2 m.
+- **Urutan nilai tengah medan dengan selisih sangat kecil** (diputuskan dan dikerjakan sesudahnya, lihat 2.14). Dari 328 kalimat "kelas X lebih curam (atau terletak lebih rendah) daripada kelas Y … urutan kelas tidak searah", 82 bertumpu pada selisih nilai tengah paling banyak 0,2° atau 2 m (mis. "19 m, dibanding 20 m"). Dari 479 kalimat "naik (atau turun) bersama kelasnya", 96 memuat langkah sekecil itu. Pada elevasi berpiksel ±153 m selisih seperti itu belum tentu berarti. Kalimatnya menyebut kedua angkanya dan tidak salah secara harfiah, tetapi menentukan selisih terkecil yang layak disebut berarti menambah sebuah ambang. Hal yang sama berlaku untuk 24 kalimat "rentang itu bertumpang tindih, jadi … tidak membedakan kedua kelas" yang tumpangnya hanya 0,1 sampai 0,2° atau 1 sampai 2 m.
 - **Kelas yang dibaca di bagian medan.** Di 62 analisis kelas tinggi ada (menurut luas) tetapi sel contohnya kurang dari 30, jadi kalimat medan membaca kelas di bawahnya. Kelasnya disebut dengan namanya, jadi tidak ada klaim yang salah; ambang 30 sel tidak disentuh.
 - **Jumlah bidang memuat potongan kecil di garis batas.** Di Asmat dan Tapin bidang keduanya di bawah 0,01 km². Hitungannya tetap dari geometri yang dipotong di batas, dan halaman bidang terluas menuliskannya di "Cara membaca".
 - **Teks alasan dari aturan indikasi** ("tidak ada zona bahaya … seluas ≥ 1 km² di kab/kota ini") berasal dari perekam dan tidak diubah. Ia sejalan dengan data: tidak ada wilayah tanpa titik pantau yang luas berkelasnya 1 km² atau lebih.
-- **Tab Sintesis (fitur lain).** Kartu "Kerentanan dasar" menulis "tanah longsor 0%" untuk 4 kabupaten yang kelas tingginya ada tetapi di bawah 0,05% wilayah (hitung sel utuh; persennya dibulatkan server ke satu desimal, jadi browser tidak bisa membedakannya dari nol). Memperbaikinya berarti mengubah jawaban API tab itu dan ujinya, jadi tidak ikut putaran ini.
+- **Tab Sintesis (fitur lain)** (dikerjakan sesudahnya, lihat 2.14). Kartu "Kerentanan dasar" menulis "tanah longsor 0%" untuk 4 kabupaten yang kelas tingginya ada tetapi di bawah 0,05% wilayah (hitung sel utuh; persennya dibulatkan server ke satu desimal, jadi browser tidak bisa membedakannya dari nol). Memperbaikinya berarti mengubah jawaban API tab itu dan ujinya, jadi tidak ikut putaran ini.
 
 **Supaya tidak terulang.** Uji unit dengan angka buatan hanya menguji keadaan yang terpikir oleh penulisnya, dan keadaan Aceh Barat Daya tidak terpikir. Pemeriksaan atas data sungguhan itu sekarang menjadi skrip tetap, `e2e/scripts/cek-narasi.mjs` (`npm run narasi` di `e2e/`): ia mengambil ringkasan, luas gabungan, dan (dengan `--medan`) bagian medan tiap kab/kota dari server yang berjalan, menyusun kalimatnya dengan modul yang sama dengan aplikasi, lalu memeriksa tiap klaim terhadap angkanya: "satu bidang" terhadap jumlah poligon, jumlah bidang yang disebut, 0% dan 100% terhadap luas yang sebenarnya, kalimat luas gabungan terhadap irisannya, kesimpulan catatan terhadap selangnya, alasan Normal terhadap teks alasan yang tersimpan per hari, hujan hari puncak, hitungan fasilitas dan jejak, dan kalimat rentang medan terhadap kuartilnya. Hanya membaca; untuk server kecil pakai `--batas` atau `--kode`.
 
@@ -434,6 +436,135 @@ Hasil sesudah perbaikan, 14 Desember 2026:
 | Uji lapisan P1 (di luar perubahan ini) | 4 lulus, 1 gagal seperti sebelumnya: "setiap lapisan tampil ≤ 3 detik" gagal pada lima lapisan dari sumber luar (ikon GDACS ditolak browser; dua layanan gambar BNPB tidak selesai dalam 30 detik; hujan terukur 9,8 detik; hujan satelit 3,07 detik). Tiga yang pertama adalah penolakan atau diamnya sumber. Dua angka waktu terakhir diukur selagi sapuan data lain berjalan di laptop yang sama dan server uji dijalankan tanpa penjadwal sinkronisasi, jadi tidak sebanding dengan putaran sebelumnya |
 
 Dua uji browser baru memakai data aktual: Aceh Barat Daya (kalimat panel, adegan "Bagian terluas", halaman 2 seri, salinan cetak, dan jumlah poligon kelas tinggi di data peta = `jumlah_bagian`) dan Kota Banjarbaru (baris kelas "< 0,01 km²", "< 0,1%", "> 99,9%"; fasilitas tanpa kelas tinggi; Normal tanpa titik pantau; cerita tanpa pertanyaan tentang kelas tinggi). Keduanya melewatkan diri dengan keterangan bila data dasarnya berubah. Tangkapan layar dan PDF seri Aceh Barat Daya sesudah perbaikan ada di `e2e/hasil/perbaikan-narasi-20261214/` (tidak ikut repositori).
+
+### 2.14 Dua keputusan sesudah tinjauan ketiga: kalimat medan dan persen di Sintesis (14 Desember, sore)
+
+Tinjauan independen atas commit `1da852045` lulus (uji unit 67 dari 67, uji browser 28 dari 28, 24 analisis dengan 898 kalimat tanpa pelanggaran) dan mengangkat lagi dua hal yang di 2.13 dicatat "tidak diubah, perlu dibahas dulu". Keduanya diputuskan pemilik proyek pada hari yang sama:
+
+1. **Perbandingan medan.** Narasinya deskriptif dan menyebut nilai aktual. Tidak ada ambang ilmiah baru, dan tidak ada kesimpulan tentang berartinya selisih yang kecil.
+2. **Tab Sintesis.** Pembulatan persennya diperbaiki di API dan di tampilan, tanpa memutus pemakai API yang lama, dan tiga keadaan dibedakan secara konsisten: nol terukur, nilai positif yang sangat kecil, dan data yang tidak tersedia.
+
+Tidak ada bobot, ambang, kelas bahaya, aturan level, atau cara hitung yang berubah. Bagian riset (`research/`) tidak disentuh.
+
+#### 2.14.1 Kalimat medan: angkanya saja
+
+| Sebelum | Sesudah |
+|---|---|
+| "Kelas rendah lebih curam daripada kelas sedang: nilai tengah lerengnya 15,2°, dibanding 12,9°. Urutan kelas tidak searah dengan lereng pada data ini." (Kota Padang, longsor) | "Nilai tengah lereng sel kelas rendah 15,2°, kelas sedang 12,9°, dan kelas tinggi 17,7°." |
+| "Kelas sedang terletak lebih rendah daripada kelas tinggi: nilai tengah ketinggiannya 19 m, dibanding 20 m. Urutan kelas tidak searah dengan ketinggian pada data ini." (Kabupaten Aceh Barat, banjir) | "Nilai tengah ketinggian sel kelas rendah 20 m, kelas sedang 19 m, dan kelas tinggi 20 m." |
+| "Nilai tengah lereng naik bersama kelasnya: rendah 5,9°, sedang 7,4°, dan tinggi 11,6°." (Kabupaten Bandung Barat) | "Nilai tengah lereng sel kelas rendah 5,9°, kelas sedang 7,4°, dan kelas tinggi 11,6°." |
+| Nilai tengah yang sama: tidak ada kalimat | kalimat yang sama, dengan angka yang sama itu |
+| "…: kedua rentang itu bertumpang tindih, jadi pada data ini lereng saja tidak membedakan kedua kelas." | "…: pada ketelitian angka ini kedua rentang itu beririsan." |
+| "…: kedua rentang itu bertemu tepat di 6 m." | "…: pada ketelitian angka ini kedua rentang itu bertemu di 6 m." |
+| "…; rentang itu tidak bertumpang dengan rentang tengah kelas rendah (…) dan sedang (…)." | "…; pada ketelitian angka ini rentang itu terpisah dari rentang tengah kelas rendah (…) dan sedang (…)." |
+| Kotak di bagian "Kelas terhadap medan": "Di wilayah ini nilai tengah lereng sel kelas rendah (15,2°) lebih besar daripada sel kelas sedang (12,9°). Urutan kelas tidak selalu searah dengan lereng pada data ini." | dihapus; angkanya terbaca di grafik, di tabel, dan di "Yang terbaca dari data" |
+
+Yang tetap: kalimat kelas tertinggi di samping seluruh wilayah ("Nilai tengah lereng sel kelas tinggi 17,7°, dibanding 13,1° untuk seluruh sel wilayah."), kedua grafik rentang, tabelnya, dan catatan cara hitung. Panel, cerita (bentuk yang dibacakan), dan infografis memakai kalimat yang sama dari `web/src/lib/temuan-wilayah.js`.
+
+**Mengapa tanpa kata "lebih" sama sekali, juga untuk selisih yang besar.** Supaya "lebih curam" hanya ditulis untuk selisih yang berarti, harus ada batas selisih terkecil yang layak disebut. Batas seperti itu adalah ambang baru, dan dasarnya belum ada: elevasinya berpiksel ±153 m, dan yang dibandingkan adalah nilai tengah per kelas, bukan hasil uji. Tanpa batas itu, kalimat urutan akan tetap ditulis untuk 19 m terhadap 20 m. Jadi pilihannya dua: semua selisih disebut urutannya, atau tidak ada yang disebut. Yang dipilih yang kedua. Angkanya berdampingan, dan pembaca membandingkannya sendiri.
+
+**"Pada ketelitian angka ini".** Server membulatkan kuartil ke ketelitian tampilannya (lereng 0,1°, ketinggian 1 m). Letak dua rentang dibaca pada ketelitian itu (`rangeRelation` di `web/src/lib/medan-kelas.js`), tidak lebih halus: dua ujung yang sama-sama tampil 14,0° ditulis bertemu. Kalimatnya mengatakan itu, supaya "beririsan" setipis 1 m tidak dibaca sebagai temuan.
+
+Pada salinan basis data produksi 13 Desember (514 kab/kota × 2 bahaya, bagian medan dihitung untuk semuanya):
+
+| Hal | Jumlah analisis |
+|---|---|
+| Kalimat nilai tengah tiap kelas (paling sedikit dua kelas terukur) | 858 |
+| di antaranya dua kelas bersebelahan bernilai tengah sama pada angka yang tampil | 72 |
+| di antaranya selisih terkecil dua kelas bersebelahan paling banyak 0,2° atau 2 m | 181 |
+| Rentang tengah: beririsan | 682 (27 di antaranya irisannya paling banyak 0,2° atau 2 m) |
+| Rentang tengah: bertemu di satu ujung | 7 |
+| Rentang tengah: terpisah | 169 |
+
+Sebelum putaran ini 807 analisis mendapat kalimat urutan (328 "tidak searah", 479 "naik atau turun bersama kelasnya"), 178 di antaranya dari selisih paling banyak 0,2° atau 2 m. Sekarang tidak ada kalimat urutan, dan 51 analisis yang dulu tidak mendapat kalimat (nilai tengahnya ada yang sama) mendapat kalimat angkanya.
+
+Penjaganya: uji unit menolak kata lebih, kurang, naik, turun, searah, urutan, membedakan, berbeda, curam, landai, jadi, maka, dan berarti di semua temuan medan, untuk empat set angka medan, dua bahaya, dan dua bentuk. Pemeriksa data (`npm run narasi -- --medan`) menolak frasa kesimpulan lama di kalimat mana pun, mencocokkan nilai tengah di kalimat dengan jawaban `/medan` menurut urutan kelasnya, dan membaca ulang letak rentang dari angka yang tertulis di kalimat itu sendiri.
+
+#### 2.14.2 Sintesis: nol, sangat sempit, dan belum tersedia
+
+Kartu "Kerentanan dasar" menulis bagian luas kab/kota yang berkelas tinggi, dari tabel `wilayah_bahaya` (hitung sel utuh). Server membulatkan persennya ke satu desimal sebelum mengirim, dan tampilan mengganti nilai kosong dengan nol. Akibatnya tiga keadaan yang berbeda sama-sama tampil "0%". Pemeriksa membuktikannya di situs produksi untuk empat kabupaten:
+
+| Kode | Kabupaten | Kelas tinggi longsor (sel utuh) | Luas wilayah | Bagian | Dulu | Sekarang |
+|---|---|---:|---:|---:|---|---|
+| 15.04 | Batanghari | 1,9 km² | 5.447,5 km² | 0,0349% | 0% | < 0,1% |
+| 32.12 | Indramayu | 0,6 km² | 2.074,1 km² | 0,0289% | 0% | < 0,1% |
+| 33.21 | Demak | 0,3 km² | 981,4 km² | 0,0306% | 0% | < 0,1% |
+| 93.04 | Asmat | 0,6 km² | 24.710,9 km² | 0,0024% | 0% | < 0,1% |
+
+**Jawaban API.** `GET /api/sintesis`, `regions[].kerentanan`, mendapat dua isian baru; dua isian lama tidak berubah nama, bentuk, maupun nilainya:
+
+```json
+"kerentanan": {
+  "banjir_tinggi_pct": 24.8,
+  "longsor_tinggi_pct": 0,
+  "banjir_tinggi_km2": 1350,
+  "longsor_tinggi_km2": 1.9
+}
+```
+
+`*_tinggi_km2` adalah luas kelas tinggi yang tersimpan (hitung sel utuh), tidak dibulatkan lagi, jadi luas yang ada tidak pernah menjadi 0. Persennya dihitung dengan urutan hitung yang sama dengan sebelumnya: pada kedua basis data (lokal dan salinan produksi) 514 dari 514 kab/kota memberi persen yang sama dengan rumus lama. Pemakai API yang hanya membaca `*_pct` tidak melihat perubahan.
+
+| Keadaan | Di jawaban API | Ditulis |
+|---|---|---|
+| Data belum ada: tidak ada baris untuk bahaya itu | `pct` dan `km2` keduanya `null`; `kerentanan` `null` bila kab/kota itu tidak punya baris sama sekali | "belum tersedia" |
+| Nol terukur: barisnya ada, tidak ada sel berkelas tinggi | `pct` 0, `km2` 0 | "0%" |
+| Ada tetapi di bawah 0,05% luas wilayah | `pct` 0, `km2` di atas 0 | "< 0,1%" |
+| Selebihnya | `pct` 0,1 ke atas | angkanya, satu desimal seperti sebelumnya (paling besar 100%) |
+| Jawaban server lama (tanpa `km2`) dengan `pct` 0 | tidak terbaca nol atau sangat sempit | "< 0,1%", yang benar untuk keduanya |
+
+Pada data 13 Desember: banjir 510 kab/kota berangka dan 4 nol terukur; longsor 409 berangka, 4 sangat sempit, 101 nol terukur. Tidak ada yang tanpa data. Nilai terbesar 73,4%, jadi batas 100% tidak terpakai pada data ini.
+
+**Tampilan.** Bacaan tiap keadaan ada di satu modul, `web/src/lib/kerentanan.js`, dipakai kartu tiap kab/kota dan daftar peringkat:
+
+- Kartu: "Zona bahaya tinggi InaRISK: banjir 24,8% dan tanah longsor < 0,1% dari luas wilayah (raster ±550 m, hitung sel utuh)." Bila hanya satu bahaya yang datanya ada: "… banjir 24,8% dari luas wilayah (…). Data tanah longsor belum tersedia.", tanpa catatan "dua angka ini tidak boleh dijumlahkan". Bila tidak ada data sama sekali, kartunya tetap tampil dan mengatakannya (dulu kartunya hilang).
+- Peringkat lima teratas tiap bahaya tetap diurutkan menurut persen dari server, jadi isinya tidak berubah. Kab/kota yang kelas tingginya sangat sempit hanya bisa muncul bila yang persennya di atas nol kurang dari lima, dan ditulis "< 0,1% luas".
+- Persen gempa yang terverifikasi katalog luar dihitung dari dua hitungan; sekarang bagian yang ada tidak bisa tampil 0% dan yang belum semuanya tidak bisa tampil 100% (`countPercent` di `web/src/lib/format.js`).
+
+**Dua cara hitung tidak dicampur.** Sintesis memakai hitung sel utuh untuk 514 wilayah; Analisis Wilayah memotong sel di garis batas. Angka di kartu Sintesis dibandingkan dengan `ringkasan_tersimpan` (hitung sel utuh) di jawaban Analisis Wilayah, bukan dengan luas yang dipotong. Karena itu satu wilayah bisa tertulis berbeda di dua tempat dan keduanya benar menurut caranya: pada data ini Kabupaten Bangli (banjir) tidak punya sel utuh berkelas tinggi, jadi "0%" di Sintesis, sedangkan potongan sel di garis batasnya 0,047 km², jadi "< 0,1%" di Analisis Wilayah. Itu satu-satunya dari 1.028 analisis yang berbeda seperti itu. Kartu Sintesis menyebut caranya ("hitung sel utuh") dan menunjuk ke Analisis Wilayah untuk luas yang dipotong.
+
+**Yang serupa tetapi tidak diubah.** Alat asisten `zona_bahaya_wilayah` (`server/src/asisten/alat.js`) juga membulatkan persen kelas tinggi ke satu desimal. Di sana luasnya sudah ikut dikirim ke model ("0,6 km²" di samping "0"), tetapi model tetap bisa menjawab "0%". Alat itu bagian dari sistem yang sedang dinilai di evaluasi asisten, jadi tidak diubah di putaran ini.
+
+#### 2.14.3 Menguji selagi port 3000 dipakai program lain
+
+Di laptop pengembangan `127.0.0.1:3000` dipakai proyek lain. Server uji SIGAP dijalankan di port lain (`PORT=3100`), dan tujuan `/api` untuk `npm run dev` serta `npm run preview` di `web/` sekarang bisa diarahkan lewat `SIGAP_API` (bawaannya tetap `http://localhost:3000`). Skrip di `e2e/scripts/` sudah membaca variabel yang sama. Caranya ada di `e2e/README.md`. Tidak ada yang dijalankan atau dihentikan di port 3000 selama putaran ini.
+
+Satu hal perlu dicatat. Uji "L3 tanpa HTTPS" (`tests/l-posisi.spec.js`) menyajikan build sendiri dan meneruskan `/api` ke `SIGAP_API`, dengan bawaan port 3000. Pada putaran seluruh uji Chrome variabel itu belum diisi, jadi permintaan baca halaman itu (GET, sekali muat) sampai ke program di port 3000, dijawab 404, dan ujinya gagal. Tidak ada yang ditulis ke sana. Uji itu diulang dengan `SIGAP_API` terisi dan lulus, dan `e2e/README.md` sekarang menyebut variabel itu untuk putaran seluruh uji.
+
+#### 2.14.4 Pengujian putaran ini
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Server, basis data uji `sigap_test` (`npm test`) | 344 dari 344 (12 baru: 6 untuk hitungan kerentanan, 6 untuk jawaban `/api/sintesis` dengan baris buatan: sangat sempit, nol, satu bahaya tanpa baris, tanpa baris, sekitar batas pembulatan, dan luas yang tidak pernah menjadi nol) |
+| Uji unit tanpa browser (`npm run test:skrip`) | 88 dari 88: analisis wilayah 44, kerentanan Sintesis 20 (baru), latensi 24 |
+| `npm run narasi -- --medan` pada salinan basis data produksi 13 Desember, 514 kab/kota × 2 bahaya | 1.028 analisis, 43.023 kalimat, tidak ada yang berlawanan dengan angkanya |
+| `npm run narasi` pada basis data lokal | 1.028 analisis, 31.174 kalimat, tidak ada yang berlawanan dengan angkanya |
+| `npm run sintesis` pada salinan produksi dan pada basis data lokal | 514 kab/kota, tidak ada tulisan yang berlawanan dengan angkanya; empat kabupaten di atas terbaca sangat sempit dan luasnya sama dengan ringkasan hitung sel utuh |
+| Persen di jawaban baru terhadap rumus lama | 514 dari 514 sama, pada kedua basis data |
+| Uji browser Chrome: analisis wilayah, medan 3D, Sintesis | 47 dari 47 (36, 5, dan 6 baru) |
+| Uji browser Edge desktop, konfigurasi sementara | 47 dari 47 (analisis wilayah, medan 3D, Sintesis) |
+| Emulasi HP 390 × 844 dan 320 × 640, konfigurasi sementara | 9 dari 9 (7 analisis wilayah, 2 baru untuk kartu Sintesis) |
+| Uji mutasi: tiap perbaikan dibatalkan satu per satu | 35 dari 35 tertangkap: 28 di modul (11 kalimat medan, 6 server, 11 bacaan kerentanan) oleh uji unit, uji API, dan kedua pemeriksa data; 7 di tempat pemanggilan (kartu, peringkat, kartu tanpa data, kotak medan di panel, halaman pertama lembar seri) oleh uji browser sesudah build ulang |
+| Seluruh uji browser di Chrome (77 uji, 10,9 menit) | 74 lulus, 2 gagal, 1 dilewati. Yang gagal: uji batas waktu tiap lapisan (di luar perubahan ini, lihat bawah) dan uji "L3 tanpa HTTPS", yang pada putaran itu dijalankan tanpa `SIGAP_API` (2.14.3); diulang dengan alamat yang benar, kelima uji posisi lulus. Yang dilewati: uji peringatan CAP BMKG, yang melewati dirinya bila tidak ada peringatan yang sedang berlaku |
+| Uji lapisan P1 (di luar perubahan ini) | 4 lulus, 1 gagal seperti sebelumnya: "setiap lapisan tampil ≤ 3 detik" gagal pada empat lapisan dari sumber luar (ikon GDACS ditolak browser; dua layanan gambar BNPB, cuaca ekstrem dan ZKGT, tidak selesai dalam 30 detik; hujan satelit 4,1 detik untuk 61 permintaan ke NASA) |
+
+Build yang diuji: `main-CjEJKPxt.js`, `analisis-wilayah-CUVu6A2Y.js`, `infografis-wilayah-CCBZugxh.js`, `format-Dv3ZKsIy.js`; `main-C7SnazZT.css` dan `scene-RXkdQSS_.js`. Sesudah uji mutasi, build ulang dari sumber yang utuh memberi nama bundel yang sama.
+
+Uji browser Sintesis pada data aktual membuka keempat kabupaten di atas, satu kab/kota yang kelas tinggi longsornya nol terukur, satu yang persennya tepat 0,1%, dan mencocokkan lima teratas tiap bahaya dengan jawaban API. Keadaan yang tidak ada di data (bahaya tanpa baris, kab/kota tanpa baris, jawaban server lama, hitung sel utuh di atas 100%) diuji dengan jawaban `/api/sintesis` yang diubah di dalam uji. Tangkapan layarnya ada di `e2e/hasil/medan-sintesis-20261214/` (tidak ikut repositori).
+
+Yang tidak diuji: Firefox, WebKit, dan HP sungguhan; server produksi (lihat 2.14.5).
+
+#### 2.14.5 Verifikasi di produksi sesudah deploy
+
+Berurutan, semuanya hanya membaca. Tidak ada sapuan nasional di server produksi (RAM 1 GB).
+
+1. **Build yang benar.** Halaman produksi memuat `main-CjEJKPxt.js` dan, sesudah Analisis Wilayah dibuka, `analisis-wilayah-CUVu6A2Y.js` (nama bundel di 2.14.4). Bila namanya lain, deploy belum selesai atau build-nya bukan yang diuji.
+2. **Jawaban API Sintesis.** Di `e2e/`: `npm run sintesis -- --api https://sigap-bencana.malaysiawest.cloudapp.azure.com`. Lima permintaan (satu `/api/sintesis`, empat ringkasan pembanding). Yang diharapkan: 514 kab/kota, semuanya membawa luas kelas tinggi, empat kabupaten di 2.14.2 terbaca "< 0,1%" dengan luas yang sama dengan ringkasan hitung sel utuhnya, tidak ada pelanggaran. Bila skrip melaporkan "server belum mengirim luas kelas tinggi", API yang tayang masih yang lama.
+3. **Empat kartu Sintesis di browser.** Buka tab Sintesis, cari Batanghari, Indramayu, Demak, dan Asmat: kartu "Kerentanan dasar" menulis "tanah longsor < 0,1%". Satu kontrol: Kota Banda Aceh menulis "tanah longsor 0%". Atau jalankan ujinya terhadap produksi: `$env:SIGAP_URL` diisi alamat situs, lalu `npm run test:chrome -- tests/sintesis.spec.js` (6 uji; yang memakai jawaban yang diubah tetap berjalan di browser saja).
+4. **Bagian medan.** `npm run medan -- --api https://sigap-bencana.malaysiawest.cloudapp.azure.com` (rincian dan angka pembanding di 2.12): Kota Padang dijawab 200 untuk kedua bahaya, hitungan pertama di bawah 20 detik, permintaan kedua dari hasil tersimpan, `/api/health` tidak gagal selama hitungan serentak. Sebelum putaran-putaran ini tayang, `/api/analisis-wilayah/13.71/medan` di produksi menjawab 404.
+5. **Kalimat medan di browser.** Buka Analisis Wilayah Kota Padang (longsor): "Yang terbaca dari data" memuat "Nilai tengah lereng sel kelas rendah …, kelas sedang …, dan kelas tinggi …" dan tidak memuat "lebih curam" atau "tidak searah"; bagian "Kelas terhadap medan" tidak punya kotak kesimpulan. Ganti ke banjir dan periksa hal yang sama. Buka Infografis selagi bagian medan masih dihitung (wilayah besar, misalnya Kabupaten Merauke): keterangan "masih dihitung" tampil, lalu "Perbarui seri" menambah halaman medan.
+6. **Kalimat pada beberapa wilayah, bukan semua.** `npm run narasi -- --api https://sigap-bencana.malaysiawest.cloudapp.azure.com --kode 11.12,13.71,63.72,15.04,11.05 --medan`: lima wilayah, sepuluh analisis.
+7. **Memori dan CPU.** Seperti 2.12 langkah 5: `free -m` dan `docker stats --no-stream` di server sebelum langkah 4, selagi langkah 4 berjalan, dan sesudahnya. Perubahan putaran ini sendiri tidak menambah hitungan di server (dua angka per kab/kota di jawaban yang sudah ada).
+8. **Fitur lain.** Peta utama, cek risiko satu titik, dan Tanya SIGAP sekali masing-masing.
 
 ## 3. Evaluasi suara narasi
 
@@ -591,7 +722,7 @@ Seri sudah dibangun lebih dulu karena itulah yang paling dekat dengan contoh dar
 
 **Akademis.**
 
-- Kalimat temuan otomatis (2.11.3) adalah deskripsi berbasis aturan, bukan analisis baru: ia mengulang angka yang sudah ada dengan kata yang dipilih oleh ambang kata. Risikonya ada pada kata, bukan pada angka: "tidak membedakan kedua kelas" dibaca dari rentang kuartil yang bertumpang, bukan dari uji statistik, dan kalimatnya menulis "pada data ini". Ambang kata (50%, 25%, 1%, 7 hari, 10 catatan) adalah pilihan penyajian.
+- Kalimat temuan otomatis (2.11.3) adalah deskripsi berbasis aturan, bukan analisis baru: ia mengulang angka yang sudah ada dengan kata yang dipilih oleh ambang kata. Risikonya ada pada kata, bukan pada angka. Contohnya nyata: kalimat medan dulu menulis "tidak membedakan kedua kelas" dari rentang kuartil yang bertumpang, dan "lebih curam" dari selisih nilai tengah berapa pun, bukan dari uji statistik. Kalimat-kalimat itu dihapus di 2.14; yang tersisa menyebut angkanya saja. Ambang kata (50%, 25%, 1%, 7 hari, 10 catatan) adalah pilihan penyajian.
 - Yang kuat: luas kelas dipotong di batas dengan uji berjawaban pasti; perbandingan catatan dengan luas kelas memakai selang kepercayaan; hasil uji pemicu dikutip dengan n, periode, dan selang; bagian yang tidak ada datanya ditulis tidak ada.
 - Yang lemah: seluruh analisis kelas bersandar pada satu produk (InaRISK) yang metodenya tidak dibuka di sini, pada resolusi ±550 m. Inventaris longsor condong ke daerah berpenduduk. Kota Padang hanya punya 3 catatan.
 - Yang baru di tahap ini dan perlu dijaga: "bidang terluas" adalah sifat raster, bukan sifat lapangan; frekuensi alami adalah pembulatan.
