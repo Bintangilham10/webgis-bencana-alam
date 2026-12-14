@@ -382,13 +382,11 @@ test.describe('analisis wilayah', () => {
     expect(drawn.max).toBeGreaterThanOrEqual(q.q3);
     for (const key of ['q1', 'median', 'q3']) expect(Math.abs(drawn[key] - q[key]), `${key} pada sumbu 0–${drawn.max}`).toBeLessThan(drawn.max * 0.02);
 
-    // Urutan yang berlawanan dengan urutan kelas ditulis bila ada di data, dan hanya bila ada.
-    const ranked = ['rendah', 'sedang', 'tinggi'].map((kelas) => measured.find((k) => k.id === kelas)).filter(Boolean);
-    const reversed = ranked.findIndex((k, i) => i + 1 < ranked.length && k.lereng_derajat.median > ranked[i + 1].lereng_derajat.median);
-    if (reversed >= 0) {
-      await expect(section.locator('.aw-reading')).toContainText(`${id.format(ranked[reversed].lereng_derajat.median)}°`);
-      await expect(section.locator('.aw-reading')).toContainText(`${id.format(ranked[reversed + 1].lereng_derajat.median)}°`);
-    } else await expect(section.locator('.aw-reading')).toHaveCount(0);
+    // Bagian ini menyebut nilainya saja. Kelas yang nilai tengahnya lebih besar daripada
+    // kelas di atasnya (di data ini ada) tidak lagi diberi kotak "urutan kelas tidak
+    // selalu searah": angkanya terbaca di grafik dan tabel, kesimpulannya tidak ditulis.
+    await expect(section.locator('.aw-reading')).toHaveCount(0);
+    await expect(section).not.toContainText(/lebih (besar|kecil) daripada|searah/);
     await expect(section).toContainText('bukan penjelasan sebab dan bukan model kerawanan');
     await expect(section).toContainText('lebih landai daripada di lapangan');
 
@@ -477,10 +475,12 @@ test.describe('analisis wilayah', () => {
     await expect(beats).toHaveCount(5);
     await expect(beats.nth(0)).toHaveText('Nilai tengah lereng dan ketinggian sel kelas tinggi adalah 17,5 derajat dan 560 meter.');
     await expect(beats.nth(1)).toHaveText('Untuk sel tanpa kelas, 0,9 derajat dan 12 meter.');
-    // Yang terbaca dari angkanya, dengan kalimat yang sama dengan panel (bentuk dibacakan).
-    await expect(beats.nth(2)).toHaveText('Nilai tengah lereng naik bersama kelasnya: sedang 13 derajat dan tinggi 17,5 derajat.');
+    // Angkanya saja, dengan kalimat yang sama dengan panel (bentuk dibacakan): nilai tengah
+    // tiap kelas berdampingan, lalu letak rentang tengahnya. Tidak ada "naik bersama
+    // kelasnya" dan tidak ada "tidak membedakan kedua kelas".
+    await expect(beats.nth(2)).toHaveText('Nilai tengah lereng sel kelas sedang 13 derajat dan kelas tinggi 17,5 derajat.');
     await expect(beats.nth(3)).toHaveText(
-      'Separuh sel kelas tinggi berlereng 14 sampai 21,5 derajat, dan separuh sel kelas sedang 10 sampai 16 derajat: kedua rentang itu bertumpang tindih, jadi pada data ini lereng saja tidak membedakan kedua kelas.',
+      'Separuh sel kelas tinggi berlereng 14 sampai 21,5 derajat, dan separuh sel kelas sedang 10 sampai 16 derajat: pada ketelitian angka ini kedua rentang itu beririsan.',
     );
     await expect(beats.nth(4)).toContainText('berpiksel sekitar 153 meter');
     // Tiap ketukan menyorot kelas yang sedang disebut: kelas tinggi, lalu bagian tanpa kelas.
@@ -850,7 +850,14 @@ test.describe('analisis wilayah', () => {
       await expect(read.locator('[data-finding="petak"]')).toContainText(`${id.format(summary.bahaya.petak_tinggi.terluas_km2)} km²`);
       await expect(read.locator('[data-finding="petak"] .aw-page__ref')).toHaveText(`hal. ${expected.indexOf('petak') + 1}`);
     }
-    if (medan.status === 'ada') await expect(read.locator('[data-finding^="medan"] .aw-page__ref')).toHaveText(`hal. ${expected.indexOf('medan') + 1}`);
+    if (medan.status === 'ada') {
+      // Satu kalimat medan saja di halaman pertama: nilai tengah tiap kelas bila paling
+      // sedikit dua kelas terukur; letak rentang tengahnya ada di halaman medan.
+      const measuredClasses = medan.kelas.filter((k) => k.lereng_derajat && k.id !== 'tanpa_kelas').length;
+      await expect(read.locator('[data-finding^="medan"]')).toHaveCount(1);
+      await expect(read.locator(`[data-finding="${measuredClasses >= 2 ? 'medan-kelas' : 'medan-fokus'}"] .aw-page__ref`)).toHaveText(`hal. ${expected.indexOf('medan') + 1}`);
+      await expect(read).not.toContainText('rentang');
+    }
     await expect(read.locator('[data-finding="indikasi"] .aw-page__ref')).toHaveText(`hal. ${expected.indexOf('indikasi') + 1}`);
     await expect(read.locator('[data-finding="kelas"]')).toHaveCount(0);
     // Tidak ada halaman yang perlu dirapatkan pada wilayah ini.
@@ -1169,19 +1176,32 @@ test.describe('analisis wilayah', () => {
       await expect(union).not.toContainText('(0,0 km²)');
     }
 
-    // Medan: urutan yang berlawanan dengan urutan kelas disebut bila ada di data, dan hanya bila ada.
+    // Medan: nilai tengah tiap kelas yang terukur disebut berdampingan, dari kelas terendah,
+    // apa pun urutannya di data. Tidak ada kalimat yang menyimpulkan dari selisihnya.
     const measured = medan.kelas.filter((k) => k.lereng_derajat);
     const ranked = ['rendah', 'sedang', 'tinggi'].map((kelas) => measured.find((k) => k.id === kelas)).filter(Boolean);
-    const reversed = ranked.findIndex((k, i) => i + 1 < ranked.length && k.lereng_derajat.median > ranked[i + 1].lereng_derajat.median);
-    const order = section.locator('[data-finding="medan-urutan"]');
-    if (reversed >= 0) {
-      await expect(order).toHaveText(
-        `Kelas ${ranked[reversed].id} lebih curam daripada kelas ${ranked[reversed + 1].id}: nilai tengah lerengnya ${id.format(ranked[reversed].lereng_derajat.median)}°, dibanding ${id.format(ranked[reversed + 1].lereng_derajat.median)}°. Urutan kelas tidak searah dengan lereng pada data ini.`,
-      );
-    } else if (ranked.every((k, i) => i === 0 || k.lereng_derajat.median > ranked[i - 1].lereng_derajat.median)) await expect(order).toContainText('naik bersama kelasnya');
+    const perClass = ranked.map((k) => `kelas ${k.id} ${id.format(k.lereng_derajat.median)}°`);
+    const listed = perClass.length > 2 ? `${perClass.slice(0, -1).join(', ')}, dan ${perClass.at(-1)}` : perClass.join(' dan ');
+    if (ranked.length >= 2) await expect(section.locator('[data-finding="medan-kelas"]')).toHaveText(`Nilai tengah lereng sel ${listed}.`);
+    else await expect(section.locator('[data-finding="medan-kelas"]')).toHaveCount(0);
     const top = ranked.at(-1);
     await expect(section.locator('[data-finding="medan-fokus"]')).toHaveText(`Nilai tengah lereng sel kelas ${top.id} ${id.format(top.lereng_derajat.median)}°, dibanding ${id.format(medan.seluruh.lereng_derajat.median)}° untuk seluruh sel wilayah.`);
-    await expect(section.locator('[data-finding="medan-tumpang"]')).toContainText(`${id.format(top.lereng_derajat.q1)}–${id.format(top.lereng_derajat.q3)}°`);
+    // Letak rentang tengah: dihitung di sini dari kuartil API, pada angka yang tampil.
+    const range = section.locator('[data-finding="medan-rentang"]');
+    if (ranked.length >= 2) {
+      await expect(range).toContainText(`${id.format(top.lereng_derajat.q1)}–${id.format(top.lereng_derajat.q3)}°`);
+      const tenths = (value) => Math.round(value * 10);
+      const widest = Math.max(...ranked.slice(0, -1).map((k) => Math.min(tenths(top.lereng_derajat.q3), tenths(k.lereng_derajat.q3)) - Math.max(tenths(top.lereng_derajat.q1), tenths(k.lereng_derajat.q1))));
+      let relation = 'rentang itu terpisah dari rentang tengah kelas';
+      if (widest > 0) relation = 'kedua rentang itu beririsan.';
+      else if (widest === 0) relation = 'kedua rentang itu bertemu di';
+      await expect(range).toContainText(`pada ketelitian angka ini ${relation}`);
+    }
+    const terrainTexts = (await section.locator('[data-evidence="medan"] .aw-read__list').allInnerTexts()).join(' ');
+    expect(terrainTexts).not.toMatch(/lebih curam|terletak lebih|bersama kelasnya|searah|membedakan|\bjadi\b/);
+    // Bagian "Kelas terhadap medan" juga tidak lagi memuat kotak "urutan kelas tidak selalu searah".
+    await expect(page.locator('[data-section="medan"] .aw-reading')).toHaveCount(0);
+    await expect(page.locator('[data-section="medan"]')).not.toContainText('searah');
 
     await expect(section.locator('[data-finding="catatan"]')).toContainText(`${summary.riwayat.jumlah} catatan gerakan tanah PVMBG`);
     await expect(section.locator('[data-finding="fasilitas"]')).toHaveText(`${summary.fasilitas.di_kelas_tinggi} dari ${summary.fasilitas.jumlah} fasilitas yang terpetakan di OpenStreetMap berada di sel kelas tanah longsor tinggi.`);
@@ -1553,9 +1573,15 @@ test.describe('analisis wilayah', () => {
     await expect(card).toBeVisible({ timeout: 60_000 });
     await expect(card).toContainText('tiap bahaya diperingkat sendiri');
     await expect(card).not.toContainText('banjir + tanah longsor');
-    // Tidak ada persen di atas 100 pada peringkat.
+    // Tidak ada persen di atas 100 pada peringkat, dan tidak ada yang ditulis 0%: kelas
+    // tinggi yang sangat sempit ditulis "< 0,1%" (rinciannya di sintesis.spec.js).
     const values = await card.locator('.sx-kv strong').allInnerTexts();
-    for (const value of values) expect(Number(value.replace('% luas', '').replace(',', '.'))).toBeLessThanOrEqual(100);
+    expect(values.length).toBeGreaterThan(0);
+    for (const value of values) {
+      expect(value).toMatch(/^(< 0,1|\d{1,3}(,\d)?)% luas$/);
+      expect(value).not.toBe('0% luas');
+      expect(Number(value.replace('< ', '').replace('% luas', '').replace(',', '.'))).toBeLessThanOrEqual(100);
+    }
   });
 });
 
