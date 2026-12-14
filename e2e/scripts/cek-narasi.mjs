@@ -26,7 +26,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classRows, headline, km2, rowPct, summaryText } from '../../web/src/lib/analisis-wilayah.js';
 import { buildScenes } from '../../web/src/lib/cerita-wilayah.js';
-import { terrainReading } from '../../web/src/lib/medan-kelas.js';
+import { DISPLAY_DIGITS, elevationText, rangeRelation, slopeText, terrainReading } from '../../web/src/lib/medan-kelas.js';
 import { buildFindings, MIN_RECORDS_FOR_READING, normalKind } from '../../web/src/lib/temuan-wilayah.js';
 import { readingHtml } from '../../web/src/ui/analisis-wilayah.js';
 import { patchHeadline } from '../../web/src/ui/infografis-wilayah.js';
@@ -40,8 +40,10 @@ const API = option('api', process.env.SIGAP_API ?? 'http://localhost:3000').repl
 const WITH_TERRAIN = args.includes('--medan');
 const RESULTS = join(dirname(fileURLToPath(import.meta.url)), '..', 'hasil');
 const HAZARDS = ['longsor', 'banjir'];
-// Selisih yang dianggap sangat kecil untuk catatan (bukan pelanggaran) tentang urutan
-// nilai tengah medan: lereng 0,2° dan ketinggian 2 m.
+// Hanya untuk catatan laporan (bukan pelanggaran, dan bukan ambang di aplikasi): berapa
+// wilayah yang nilai tengah medan dua kelasnya berselisih paling banyak 0,2° atau 2 m.
+// Sebelum 14 Des 2026 selisih sekecil itu ikut menjadi kalimat "lebih curam" atau "naik
+// bersama kelasnya"; sekarang aplikasi hanya menyebut angkanya.
 const TINY = { slope: 0.2, elev: 2 };
 
 async function get(path) {
@@ -243,36 +245,63 @@ function checkRegion(summary, overlap, terrain) {
   for (const scene of scenes) if (scene.text !== scene.beats.map((beat) => beat.text).join(' ')) fail('teks adegan berbeda dari gabungan ketukannya', { adegan: scene.id });
 
   // ----- medan -----
+  // Kalimat medan hanya menyebut nilainya: tidak ada yang menyimpulkan kelas mana lebih
+  // curam, apakah nilainya naik bersama kelasnya, atau apakah dua kelas "tidak
+  // terbedakan". Yang diperiksa: tidak ada kata kesimpulan itu di kalimat mana pun,
+  // angka di kalimat sama dengan angka di jawaban /medan, dan letak rentang yang ditulis
+  // (beririsan, bertemu, terpisah) sama dengan yang terbaca dari angka di kalimat itu.
+  for (const { id, text } of all) {
+    if (/lebih curam daripada kelas|terletak lebih (rendah|tinggi) daripada|bersama kelasnya|tidak (selalu )?searah|tidak membedakan kedua kelas/.test(text)) fail('kalimat menyimpulkan dari selisih angka medan', { id, text });
+    if (/:medan-/.test(id) && /\b(lebih|kurang|naik|turun|searah|urutan|membedakan|berbeda|jadi|maka|berarti)\b/i.test(text)) fail('temuan medan memuat kata kesimpulan', { id, text });
+  }
   if (terrain?.status === 'ada') {
     const reading = terrainReading(terrain, bahaya.id);
-    const key = reading.lead === 'slope' ? 'slope' : 'elev';
+    const key = reading.lead;
+    const shown = key === 'slope' ? slopeText : elevationText;
     for (const k of [...terrain.kelas, terrain.seluruh]) {
       for (const q of [k.lereng_derajat, k.elevasi_m]) if (q && !(q.q1 <= q.median && q.median <= q.q3)) fail('kuartil medan tidak berurutan', { q });
     }
     if (reading.focus) {
-      const ranked = ['rendah', 'sedang', 'tinggi'].map((id) => reading.rows.find((row) => row.id === id && row.slope && row.elev)).filter(Boolean);
-      const others = ranked.filter((row) => row !== reading.focus);
-      const range = textOf('temuan:medan-tumpang');
-      if (others.length) {
-        const span = (row) => row[key];
-        const best = Math.max(...others.map((row) => Math.min(span(reading.focus).q3, span(row).q3) - Math.max(span(reading.focus).q1, span(row).q1)));
-        let expected = /tidak bertumpang dengan rentang tengah/;
-        if (best === 0) expected = /bertemu tepat di/;
-        else if (best > 0) expected = /bertumpang tindih, jadi/;
-        if (!expected.test(range)) fail('kalimat rentang tengah tidak sesuai angkanya', { tumpang: best, text: range });
-        if (best > 0 && best <= TINY[key]) note('medan: rentang tengah bertumpang sangat tipis', { tumpang: Math.round(best * 10) / 10 });
-      }
-      const order = textOf('temuan:medan-urutan');
-      if (reading.reversal) {
-        const gap = Math.abs(reading.reversal.lower[key].median - reading.reversal.higher[key].median);
-        if (!/tidak searah/.test(order)) fail('urutan berlawanan tidak ditulis', { text: order });
-        note('medan: urutan berlawanan disebut', {});
-        if (gap <= TINY[key]) note('medan: urutan berlawanan dengan selisih nilai tengah sangat kecil', { selisih: Math.round(gap * 10) / 10, satuan: key === 'slope' ? '°' : 'm' });
-      } else if (order) {
+      const { ranked, focus } = reading;
+      // Nilai tengah tiap kelas: semua kelas yang terukur, dari yang terendah, dengan angkanya.
+      const perClass = textOf('temuan:medan-kelas');
+      if (ranked.length >= 2) {
+        const parts = ranked.map((row) => `kelas ${row.id} ${shown(row[key].median)}`);
+        const at = parts.map((part) => perClass.indexOf(part));
+        if (at.some((index) => index < 0) || at.some((index, i) => i > 0 && index < at[i - 1])) fail('nilai tengah tiap kelas di kalimat berbeda dari data', { harapan: parts, text: perClass });
+        note('medan: nilai tengah tiap kelas disebut berdampingan', {});
         const steps = ranked.slice(1).map((row, i) => Math.abs(row[key].median - ranked[i][key].median));
-        note('medan: urutan searah disebut', {});
-        if (Math.min(...steps) <= TINY[key]) note('medan: urutan searah dengan langkah nilai tengah sangat kecil', { langkah: steps.map((step) => Math.round(step * 10) / 10) });
-      }
+        if (Math.min(...steps) === 0) note('medan: dua kelas bersebelahan bernilai tengah sama pada angka yang tampil', {});
+        else if (Math.min(...steps) <= TINY[key]) note('medan: dua kelas bersebelahan berselisih paling banyak 0,2° atau 2 m (tidak ditafsirkan)', { langkah: steps.map((step) => Math.round(step * 10) / 10) });
+      } else if (perClass) fail('nilai tengah tiap kelas ditulis padahal hanya satu kelas yang terukur', { text: perClass });
+
+      // Letak rentang tengah kelas tertinggi terhadap kelas lain.
+      const range = textOf('temuan:medan-rentang');
+      const others = ranked.filter((row) => row !== focus);
+      if (others.length) {
+        const best = others.map((row) => rangeRelation(focus[key], row[key], DISPLAY_DIGITS[key])).reduce((a, b) => (b.overlap > a.overlap ? b : a));
+        const expected = { beririsan: /kedua rentang itu beririsan\.$/, bertemu: /kedua rentang itu bertemu di /, terpisah: /rentang itu terpisah dari rentang tengah kelas / }[best.relation];
+        if (!expected.test(range)) fail('kalimat rentang tengah tidak sesuai angkanya', { letak: best.relation, text: range });
+        if (!range.includes(`${shown(focus[key].q1).replace(/ m$|°$/, '')}–`)) fail('rentang kelas tertinggi di kalimat berbeda dari data', { q: focus[key], text: range });
+        // Dibaca ulang dari angka yang tertulis di kalimat itu sendiri (bukan dari fungsi
+        // yang menyusunnya): rentang pertama milik kelas tertinggi, sisanya kelas lain.
+        const written = range
+          .split(/[\s()]+/)
+          .filter((token) => token.includes('–'))
+          .map((token) => token.split('–').map((part) => number(part.replace(/[^\d.,]/g, '').replace(/[.,]$/, ''))));
+        if (written.length < 2) fail('kalimat rentang tengah tidak memuat dua rentang', { text: range });
+        else {
+          const [own, ...rest] = written;
+          const overlaps = rest.map(([lo, hi]) => Math.round((Math.min(own[1], hi) - Math.max(own[0], lo)) * 10) / 10);
+          const widest = Math.max(...overlaps);
+          let read = 'terpisah';
+          if (widest > 0) read = 'beririsan';
+          else if (widest === 0) read = 'bertemu';
+          if (read !== best.relation) fail('letak rentang di kalimat berbeda dari angka yang tertulis di kalimat itu', { terbaca: read, ditulis: best.relation, text: range });
+        }
+        note(`medan: rentang tengah ${best.relation}`, {});
+        if (best.overlap > 0 && best.overlap <= TINY[key]) note('medan: rentang tengah beririsan paling banyak 0,2° atau 2 m (tidak ditafsirkan)', { irisan: best.overlap });
+      } else if (range) fail('kalimat rentang tengah ditulis padahal tidak ada kelas lain yang terukur', { text: range });
     }
   }
 }
