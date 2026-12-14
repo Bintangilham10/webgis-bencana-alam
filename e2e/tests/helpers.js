@@ -36,9 +36,13 @@ export async function openTab(page, name) {
 
 // Lama sebuah aksi sampai semua permintaan jaringan yang dipicunya selesai dan
 // tidak ada permintaan baru selama `quietMs`. Aliran notifikasi (SSE) diabaikan.
+// `refused` memuat permintaan yang tidak menghasilkan isi: gagal di jaringan, dijawab
+// HTTP 4xx/5xx, atau tidak selesai sampai batas waktu. Tanpa itu, sumber yang menolak
+// dengan cepat terbaca sebagai "selesai dimuat".
 export async function timeUntilLoaded(page, action, { quietMs = 600, timeoutMs = 30_000, ignore = /\/api\/stream/ } = {}) {
   const pending = new Set();
   const failed = [];
+  const refused = [];
   let requests = 0;
   let lastChange = 0;
   let firstDone = null;
@@ -58,11 +62,17 @@ export async function timeUntilLoaded(page, action, { quietMs = 600, timeoutMs =
     lastChange = performance.now();
     const reason = request.failure()?.errorText ?? '';
     // Leaflet membatalkan petak yang sudah tidak terlihat; itu bukan kegagalan.
-    if (!/ABORTED|NS_BINDING_ABORTED|cancelled/i.test(reason)) failed.push(`${reason} ${request.url()}`);
+    if (/ABORTED|NS_BINDING_ABORTED|cancelled/i.test(reason)) return;
+    failed.push(`${reason} ${request.url()}`);
+    refused.push({ url: request.url(), alasan: reason || 'gagal di jaringan' });
+  };
+  const onResponse = (response) => {
+    if (pending.has(response.request()) && response.status() >= 400) refused.push({ url: response.url(), alasan: `HTTP ${response.status()}` });
   };
   page.on('request', onRequest);
   page.on('requestfinished', onFinished);
   page.on('requestfailed', onFailed);
+  page.on('response', onResponse);
   try {
     const start = performance.now();
     lastChange = start;
@@ -74,12 +84,14 @@ export async function timeUntilLoaded(page, action, { quietMs = 600, timeoutMs =
       await page.waitForTimeout(50);
     }
     const end = pending.size ? performance.now() : lastChange;
+    for (const request of pending) refused.push({ url: request.url(), alasan: `tidak selesai dalam ${timeoutMs} ms` });
     // ms = semua permintaan selesai; first_ms = respons pertama (mis. petak pertama tampil).
-    return { ms: Math.round(end - start), first_ms: firstDone === null ? null : Math.round(firstDone - start), requests, unfinished: pending.size, failed };
+    return { ms: Math.round(end - start), first_ms: firstDone === null ? null : Math.round(firstDone - start), requests, unfinished: pending.size, failed, refused };
   } finally {
     page.off('request', onRequest);
     page.off('requestfinished', onFinished);
     page.off('requestfailed', onFailed);
+    page.off('response', onResponse);
   }
 }
 

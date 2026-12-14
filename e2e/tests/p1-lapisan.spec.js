@@ -8,6 +8,21 @@ const LIMIT_MS = 3_000;
 // textContent, karena isi legenda yang terlipat tetap diperbarui walau tidak terlihat.
 const legendTitles = (page) => page.locator('.map-legend .legend-block h3').allTextContents();
 
+// Lapisan dihitung "tampil" hanya bila sumber luarnya memang mengirim isinya. Dulu yang
+// diukur hanya "semua permintaan selesai": sumber yang menolak dengan cepat (HTTP 4xx,
+// sambungan diputus, gambar dijawab halaman HTML) tercatat tampil dalam sepersekian
+// detik, dan sumber yang menggantung tercatat 30 detik tanpa keterangan. Sekarang
+// permintaan ke luar yang tidak menghasilkan isi dicatat dan menggagalkan lapisannya,
+// dengan nama sumber dan sebabnya. Batas 3 detik tidak diubah.
+const outside = (page, timing) => timing.refused.filter((r) => new URL(r.url).origin !== new URL(page.url()).origin);
+const describeRefusal = (r) => `${new URL(r.url).host}${new URL(r.url).pathname.slice(0, 80)}: ${r.alasan}`;
+// Gambar peta rawan (InaRISK dan ZKGT) diminta browser langsung dari server peta BNPB.
+// Bila server itu tidak menjawab, lapisannya diukur sekali lagi dengan gambar yang
+// dijawab di sini: lapisan itu tetap tercatat gagal, tetapi terlihat apakah bagian yang
+// dikerjakan SIGAP (meminta gambar, memasangnya di peta, mengganti legenda) memenuhi
+// batasnya. Identitas browser uji tidak disamarkan.
+const BNPB_MAPS = /^https:\/\/gis\.bnpb\.go\.id\//;
+
 // Petak PNG 1 × 1 transparan, pengganti petak satelit NASA GIBS.
 const BLANK_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 
@@ -29,6 +44,10 @@ test.describe('P1 lapisan dan peta dasar', () => {
   });
 
   test('setiap lapisan tampil ≤ 3 detik dan legenda ikut berubah', async ({ page }) => {
+    // Anggaran waktu seluruh uji, bukan batas tiap lapisan (tetap 3 detik): sumber luar
+    // yang menggantung ditunggu sampai 30 detik per lapisan, dan uji ini harus sampai ke
+    // akhir supaya semua lapisan terukur dan hasilnya tersimpan, bukan mati di tengah.
+    test.setTimeout(360_000);
     const errors = watchErrors(page);
     await openMap(page);
     await openTab(page, 'Lapisan');
@@ -67,9 +86,31 @@ test.describe('P1 lapisan dan peta dasar', () => {
           await row.click();
           await expect.poll(() => legendTitles(page)).toEqual(before);
         }
-        results.push({ lapisan: label, bawaan: wasOn, ...timing, legenda: added });
         expect.soft(added, `legenda untuk ${label}`).toHaveLength(1);
+        const unserved = outside(page, timing);
+        const entry = { lapisan: label, bawaan: wasOn, ...timing, sumber_luar_tidak_mengirim: unserved.map(describeRefusal), legenda: added };
+        results.push(entry);
+        expect.soft(entry.sumber_luar_tidak_mengirim, `sumber luar untuk ${label} tidak mengirim isinya`).toEqual([]);
         expect.soft(timing.ms, `waktu tampil ${label}`).toBeLessThanOrEqual(LIMIT_MS);
+        if (wasOn || !unserved.some((r) => BNPB_MAPS.test(r.url))) continue;
+
+        // Server peta BNPB tidak mengirim gambarnya: lapisan ini sudah tercatat gagal di
+        // atas. Bagian SIGAP diukur dengan gambar yang dijawab di sini.
+        await page.route(BNPB_MAPS, (route) => {
+          const headers = { 'access-control-allow-origin': '*' };
+          if (/f=image/.test(route.request().url())) return route.fulfill({ status: 200, contentType: 'image/png', headers, body: BLANK_PNG });
+          return route.fulfill({ status: 200, contentType: 'application/json', headers, body: '{}' });
+        });
+        const local = await timeUntilLoaded(page, () => row.click());
+        await expect(input).toBeChecked();
+        const drawn = page.locator('.leaflet-hazard-pane img');
+        await expect(drawn, `gambar ${label} terpasang di peta`).toHaveCount(1);
+        expect(await drawn.evaluate((img) => img.complete && img.naturalWidth > 0), `gambar ${label} termuat`).toBe(true);
+        await row.click();
+        await expect.poll(() => legendTitles(page)).toEqual(before);
+        await page.unroute(BNPB_MAPS);
+        entry.ms_sumber_dijawab_lokal = local.ms;
+        expect.soft(local.ms, `waktu tampil ${label} dengan gambar dijawab lokal (bagian SIGAP)`).toBeLessThanOrEqual(LIMIT_MS);
       }
 
       // Grup pilihan tunggal (indikasi SIGAP): tiap pilihan menggantikan legenda
@@ -180,6 +221,37 @@ test.describe('P1 lapisan dan peta dasar', () => {
     saveResult('p1-satelit-zoom', { skala_wadah_petak: scales, zoom_diminta: requested, petak_baru: await redrawn.count(), galat: errors });
     expect(scales, 'petak awan digambar ulang di zoom pecahan').not.toContain('1.000');
     expect(requested.filter((zoom) => !Number.isInteger(Number(zoom)))).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+
+  // Hujan satelit digambar ulang dari petak sumber NASA. Di tampilan nasional (petak
+  // tampilan zoom 5) sumbernya dulu selalu diambil di zoom 6: ±230 permintaan, empat
+  // kali lebih banyak daripada yang diperlukan, dan lapisannya melewati batas 3 detik.
+  test('hujan satelit di tampilan nasional meminta petak sumber di zoom tampilannya', async ({ page }) => {
+    const errors = watchErrors(page);
+    const requested = [];
+    await page.route('https://gibs.earthdata.nasa.gov/**', (route) => {
+      const url = route.request().url();
+      const tile = /\/(\d+)\/(\d+)\/(\d+)\.png/.exec(url);
+      if (tile && url.includes('IMERG')) requested.push(tile.slice(1).join('/'));
+      return route.fulfill({ contentType: 'image/png', body: BLANK_PNG, headers: { 'access-control-allow-origin': '*' } });
+    });
+    await openMap(page);
+    await openTab(page, 'Lapisan');
+    await page.locator('#panel-lapisan .feature-tab', { hasText: 'Hujan' }).click();
+    const row = page.locator('#panel-lapisan .switch-row:visible', { hasText: 'Hujan terkini dari satelit' });
+    await timeUntilLoaded(page, () => row.click());
+    const tiles = page.locator('.leaflet-warnings-pane canvas.leaflet-tile.leaflet-tile-loaded');
+    await expect.poll(() => tiles.count()).toBeGreaterThan(0);
+    const drawn = await tiles.count();
+    const zooms = [...new Set(requested.map((key) => key.split('/')[0]))];
+    saveResult('p1-satelit-sumber', { petak_tampil: drawn, petak_sumber: requested.length, petak_sumber_unik: new Set(requested).size, zoom_sumber: zooms, galat: errors });
+    // Tampilan awal 1440 × 900 berada di zoom 4,5: petaknya zoom 5, dan sumbernya juga.
+    expect(zooms).toEqual(['5']);
+    // Tiap petak sumber diminta sekali, dan jumlahnya sebanding dengan petak yang tampil
+    // (petak itu sendiri ditambah tetangga di tepinya), bukan empat kalinya.
+    expect(new Set(requested).size).toBe(requested.length);
+    expect(requested.length).toBeLessThanOrEqual(drawn * 2);
     expect(errors).toEqual([]);
   });
 });
