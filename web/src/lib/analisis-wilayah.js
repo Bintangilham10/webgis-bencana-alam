@@ -10,6 +10,11 @@ export const HAZARD_OPTIONS = [
 ];
 export const hazardNoun = (id) => HAZARD_OPTIONS.find((h) => h.id === id)?.noun ?? id;
 
+// Nama wilayah seperti diucapkan: singkatan bertitik di basis data ("Kabupaten Kep. Siau
+// Tagulandang Biaro") ditulis lengkap. Tanpa ini sintesis suara membaca "Kep", dan
+// pemecah kalimat narasi menganggap titiknya akhir kalimat.
+export const spokenName = (name) => name.replace(/\bKep\.\s*/g, 'Kepulauan ');
+
 // Bagian wilayah yang tidak berkelas di raster: abu-abu berarsir, bukan warna kelas.
 export const NO_CLASS = { id: 'tanpa_kelas', label: 'Tanpa kelas', color: '#8b919b', rgb: [139, 145, 155] };
 // Urutan baca: kelas tinggi dulu, bagian tanpa kelas terakhir.
@@ -115,6 +120,25 @@ export function headline(summary) {
   };
 }
 
+// ---------- Sumber ----------
+// Sebutan tiap sumber menurut id-nya di daftar sumber (ringkasan wilayah dan jawaban
+// bagian medan): `short` untuk teks salinan, `line` untuk kaki lembar infografis.
+export const SOURCE_CREDITS = {
+  inarisk: { short: 'InaRISK BNPB', line: 'Kelas bahaya: InaRISK BNPB' },
+  batas: { short: 'batas Kepmendagri 2025', line: 'Batas: Kepmendagri No 300.2.2-2430 Tahun 2025' },
+  pvmbg: { short: 'PVMBG', line: 'Catatan longsor: PVMBG, Badan Geologi' },
+  'open-meteo': { short: 'Open-Meteo (ECMWF)', line: 'Prakiraan hujan: Open-Meteo (ECMWF IFS, CC BY 4.0)' },
+  osm: { short: 'OpenStreetMap', line: 'Fasilitas: © kontributor OpenStreetMap (ODbL)' },
+  'terrain-tiles': { short: 'Terrain Tiles (SRTM)', line: 'Elevasi: Terrain Tiles (Mapzen/AWS), di Indonesia dari SRTM (NASA, USGS)' },
+};
+// "Kelas bahaya: InaRISK BNPB. Batas: …" dari id sumber, dalam urutan yang diberikan.
+export const creditLine = (ids) =>
+  ids
+    .map((id) => SOURCE_CREDITS[id]?.line)
+    .filter(Boolean)
+    .map((line) => `${line}.`)
+    .join(' ');
+
 export const levelStyle = (level) => (level == null ? { label: 'Tanpa data', color: '#98a2b3', text: '#111c2a' } : WARNING_LEVEL_STYLES[level]);
 
 // Tanggal "2026-12-14" → "14 Des"; periode indikasi → "13–15 Des" atau satu tanggal.
@@ -140,8 +164,9 @@ export function indicationPeriodSpoken(indikasi) {
   return `${from} sampai ${dayMonthLong.format(asDate(p.sampai))}`;
 }
 
-// Ringkasan teks untuk disalin (teks biasa, tanpa markah).
-export function summaryText(summary, overlap) {
+// Ringkasan teks untuk disalin (teks biasa, tanpa markah). medan = jawaban
+// /medan (ketinggian dan lereng tiap kelas) bila sudah terhitung.
+export function summaryText(summary, overlap, medan = null) {
   const { wilayah, bahaya, riwayat, indikasi } = summary;
   const noun = hazardNoun(bahaya.id);
   const lines = [
@@ -169,7 +194,22 @@ export function summaryText(summary, overlap) {
       `Kelas tinggi banjir ${km2(overlap.banjir_tinggi.luas_km2)} km², longsor ${km2(overlap.longsor_tinggi.luas_km2)} km², beririsan ${km2(overlap.irisan.luas_km2)} km²; gabungan unik ${km2(overlap.gabungan.luas_km2)} km² (${pct(overlap.gabungan.persen_wilayah)}% wilayah)`,
     );
   }
-  lines.push('Sumber: InaRISK BNPB; batas Kepmendagri 2025; PVMBG; Open-Meteo (ECMWF); OpenStreetMap. Diolah SIGAP.');
+  let withTerrain = false;
+  if (medan?.status === 'ada') {
+    const whole = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
+    const one = new Intl.NumberFormat('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const parts = medan.kelas
+      .filter((k) => k.lereng_derajat)
+      .map((k) => `${classMeta(k.id).label.toLowerCase()} ${one.format(k.lereng_derajat.median)}° dan ${whole.format(k.elevasi_m.median)} m`);
+    if (parts.length) {
+      lines.push(`Nilai tengah lereng dan ketinggian sel tiap kelas (elevasi berpiksel ±${medan.piksel_m} m, untuk membandingkan kelas): ${parts.join('; ')}`);
+      withTerrain = true;
+    }
+  }
+  // Hanya sumber yang datanya ikut di teks ini: daftar dari ringkasan (server sudah
+  // menyaringnya), dan sumber elevasi bila baris medan di atas memang tertulis.
+  const sources = [...summary.sumber.map((s) => s.id), ...(withTerrain ? ['terrain-tiles'] : [])];
+  lines.push(`Sumber: ${sources.map((id) => SOURCE_CREDITS[id]?.short ?? id).join('; ')}. Diolah SIGAP.`);
   lines.push(`Dibuat ${new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Jakarta' }).format(new Date(summary.dibuat_pada))} WIB`);
   return lines.join('\n');
 }
