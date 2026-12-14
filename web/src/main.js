@@ -200,6 +200,18 @@ function leftBesideLegend() {
   return mapBox.width - TOOLBAR_PAD_PX - left >= MIN_MAP_BESIDE_LEGEND_PX ? left : null;
 }
 
+// Lebar kolom kontrol di kanan atas peta (panah utara, bilah alat) yang sedang tampil,
+// dihitung dari tepi kanan peta.
+function rightControlsWidth() {
+  const mapBox = map.getContainer().getBoundingClientRect();
+  let width = 0;
+  for (const control of map.getContainer().querySelectorAll(".leaflet-top.leaflet-right .leaflet-control")) {
+    const box = control.getBoundingClientRect();
+    if (box.width > 0 && box.height > 0) width = Math.max(width, mapBox.right - box.left);
+  }
+  return width;
+}
+
 // Peta memenuhi layar dan sebagian tertutup panel melayang. viewPadding()
 // menghitung ruang itu supaya hasil yang dibidik tidak tersembunyi. `detail` =
 // hasil akan dibuka di panel detail (lembar bawah diperluas di HP).
@@ -210,10 +222,14 @@ function viewPadding({ detail = false } = {}) {
   if (sidebar.isMobile()) {
     const covered = sidebar.coveredHeight(forResult ? { expanded: true } : {});
     // Saat menampilkan seluruh Indonesia, bilah alat boleh menutupi tepi peta
-    // supaya peta tidak mengecil di layar sempit.
+    // supaya peta tidak mengecil di layar sempit. Selama analisis wilayah terbuka,
+    // wilayahnya yang harus terlihat utuh: ruang di kanan diukur dari kontrol yang
+    // benar-benar tampil (panah utara dan alat yang sedang terlipat atau terbuka).
+    const analysisOpen = document.documentElement.classList.contains("is-analysis");
+    const right = analysisOpen ? rightControlsWidth() + 12 : forResult ? 68 : 8;
     return {
       paddingTopLeft: [8, top],
-      paddingBottomRight: [forResult ? 68 : 8, covered + 8],
+      paddingBottomRight: [right, covered + 8],
     };
   }
   const left = px("--gap") + px("--sidebar-w") + 32;
@@ -1028,6 +1044,7 @@ const layerPanel = createLayerPanel({
 // Lapisan berwarna lain disembunyikan selama analisis terbuka supaya warna kelas
 // tidak bercampur dengan indikasi, status Sintesis, atau peta rawan.
 let legendOpenBefore = false;
+let legendOpenInAnalysis = false;
 const analysis = createRegionAnalysis({
   map,
   view: $("#analysis-view"),
@@ -1066,11 +1083,21 @@ const analysis = createRegionAnalysis({
       if (open) sintesis.hide();
       else sintesis.show();
     }
+    // Alat peta mulai terlipat tiap kali analisis dibuka atau ditutup (lihat setFolded).
+    toolbar.setFolded(true);
+    terrain.refit();
+  },
+  // Selama cerita, kunci warna ada di kartu ceritanya sendiri: legenda dilipat supaya
+  // peta lega, alat peta dilipat, lalu keduanya dikembalikan saat cerita selesai.
+  onStoryChange(open) {
+    if (open) legendOpenInAnalysis = legend.getContainer().classList.contains("is-open");
+    legend.setExpanded(open ? false : legendOpenInAnalysis);
+    toolbar.setFolded(true);
     terrain.refit();
   },
   onError: (err) => console.warn("Analisis wilayah gagal dimuat", err),
   // Lembar infografis baru dimuat saat diminta.
-  openInfographic: (state) => import("./ui/infografis-wilayah.js").then((module) => module.openInfographic(state)),
+  openInfographic: (state, options) => import("./ui/infografis-wilayah.js").then((module) => module.openInfographic(state, options)),
 });
 
 function openAnalysis(kode, { nama, provinsi, hazard } = {}) {

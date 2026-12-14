@@ -85,6 +85,9 @@ export const MapToolbar = L.Control.extend({
     // Tanya SIGAP di paling atas: di HP bagian bawah bilah alat tertutup lembar bawah
     // yang diperluas, sedangkan bagian atasnya selalu terlihat.
     el.innerHTML = `
+      <div class="tool-group glass" data-group="fold">
+        ${toolButton('fold', 'Tampilkan alat peta', icons.tools, 'aria-expanded="false"')}
+      </div>
       <div class="tool-group glass" data-group="ask" hidden>
         ${toolButton('ask', 'Tanya SIGAP (asisten AI)', icons.chat, 'aria-pressed="false"')}
       </div>
@@ -118,6 +121,8 @@ export const MapToolbar = L.Control.extend({
     L.DomEvent.disableScrollPropagation(el);
 
     this._map = map;
+    this._el = el;
+    this._fold = el.querySelector('[data-tool="fold"]');
     this._pick = el.querySelector('[data-tool="pick"]');
     this._track = el.querySelector('[data-tool="track"]');
     this._ask = el.querySelector('[data-tool="ask"]');
@@ -149,6 +154,7 @@ export const MapToolbar = L.Control.extend({
       else if (tool === 'terrain') this.options.onTerrain();
       else if (tool === 'relief') this.options.onRelief();
       else if (tool === 'orbit') this.options.onOrbit();
+      else if (tool === 'fold') this.setFolded(el.classList.contains('is-unfolded'));
       else if (MENUS.includes(tool)) this._toggleMenu(tool);
     });
     this._basemapMenu.addEventListener('change', (event) => this._setBasemap(event.target.value));
@@ -181,6 +187,20 @@ export const MapToolbar = L.Control.extend({
     document.removeEventListener('pointerdown', this._onDocumentPointer);
     document.removeEventListener('keydown', this._onKeydown);
     map.off('zoomend', this._updateZoom);
+  },
+
+  // Lipatan alat. Di tampilan yang petanya harus lega (cerita peta di semua layar,
+  // analisis wilayah di HP; aturannya di styles/map.css) semua grup disembunyikan di
+  // balik satu tombol, dan tombol itu membukanya lagi. Di tampilan lain tombolnya
+  // tidak tampil dan keadaan ini tidak berpengaruh.
+  setFolded(folded) {
+    if (!this._el) return;
+    this._el.classList.toggle('is-unfolded', !folded);
+    this._fold.setAttribute('aria-expanded', String(!folded));
+    const label = folded ? 'Tampilkan alat peta' : 'Sembunyikan alat peta';
+    this._fold.setAttribute('aria-label', label);
+    this._fold.title = label;
+    if (folded) this._toggleMenu(null);
   },
 
   // Bisa dipanggil sebelum kontrol ditambahkan ke peta; saat itu belum ada tombol.
