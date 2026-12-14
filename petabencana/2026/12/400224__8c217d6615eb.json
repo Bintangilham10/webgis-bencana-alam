@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-14T09:00:51.504Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        121.6070421448,
+        -2.2295681389
+      ]
+    },
+    "properties": {
+      "pkey": "400224",
+      "created_at": "2026-12-14T08:49:59.602Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "d794ee6b-2c2b-4f70-ae08-81123a934891",
+      "image_url": "https://images.petabencana.id/d794ee6b-2c2b-4f70-ae08-81123a934891.jpg",
+      "disaster_type": "flood",
+      "is_training": true,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 50
+      },
+      "tags": {
+        "city": "MOROWALI",
+        "district_id": null,
+        "region_code": "7206",
+        "local_area_id": null,
+        "instance_region_code": "ID-ST"
+      },
+      "title": null,
+      "text": "terdapat 8 rumah tergenang air setinggi 50cm dusun 4 ",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}

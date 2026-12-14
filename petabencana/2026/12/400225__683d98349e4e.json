@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-14T09:00:51.504Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        121.3663501039,
+        -2.5157026161
+      ]
+    },
+    "properties": {
+      "pkey": "400225",
+      "created_at": "2026-12-14T08:51:11.224Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "24a4e780-3299-40de-bdd8-72e5c252ffdc",
+      "image_url": "https://images.petabencana.id/24a4e780-3299-40de-bdd8-72e5c252ffdc.jpg",
+      "disaster_type": "flood",
+      "is_training": true,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 49
+      },
+      "tags": {
+        "city": "LUWU TIMUR",
+        "district_id": null,
+        "region_code": "7324",
+        "local_area_id": null,
+        "instance_region_code": "ID-SN"
+      },
+      "title": null,
+      "text": "terjadinya banjir di sampentaba",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
