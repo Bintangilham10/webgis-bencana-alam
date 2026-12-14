@@ -67,6 +67,7 @@ export function createRegionAnalysisLayer({ map, onClassClick }) {
   const classLayers = new Map();
   const recordLayers = new Map();
   let mask = null;
+  let province = null;
   let shown = null;
   let highlighted = null;
   let visibleClasses = null;
@@ -107,6 +108,7 @@ export function createRegionAnalysisLayer({ map, onClassClick }) {
     classLayers.clear();
     recordLayers.clear();
     mask = null;
+    province = null;
     shown = null;
     highlighted = null;
     visibleClasses = null;
@@ -151,6 +153,12 @@ export function createRegionAnalysisLayer({ map, onClassClick }) {
         classLayers.set(id, layer);
         classes.addLayer(layer);
       }
+
+      // Garis besar provinsi induk (disederhanakan di server), hanya untuk pandangan
+      // pembuka cerita: dibuat di sini, ditampilkan lewat setContext.
+      province = data.provinsi
+        ? L.GeoJSON.geometryToLayer(data.provinsi, { renderer: lineRenderer, pane: 'analysis-line', fill: false, interactive: false, color: '#ffffff', opacity: 0.6, weight: 1.2, dashArray: '5 5' })
+        : null;
 
       // Garis batas putih berselubung gelap: terbaca di peta dasar apa pun dan di atas warna kelas.
       const outline = { renderer: lineRenderer, pane: 'analysis-line', fill: false, interactive: false, lineJoin: 'round' };
@@ -232,6 +240,13 @@ export function createRegionAnalysisLayer({ map, onClassClick }) {
     setPatterns(on) {
       patterns = on;
       classLayers.forEach(applyPattern);
+    },
+
+    // Garis besar provinsi sebagai konteks letak (pandangan pembuka cerita).
+    setContext(on) {
+      if (!province) return;
+      if (on && !base.hasLayer(province)) base.addLayer(province);
+      else if (!on && base.hasLayer(province)) base.removeLayer(province);
     },
 
     // Untuk adegan cerita: kelas mana yang tampil (null = semua) dan kelompok titik.
