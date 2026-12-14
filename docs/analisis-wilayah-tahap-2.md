@@ -618,6 +618,8 @@ Yang juga terbaca dari server pada kesempatan itu (pukul 20.40 WIB, sejam sesuda
 
 **Sesudah perbaikan ini di-deploy:** `docker compose -f deploy/compose.yaml exec -T api node scripts/cek-sambungan.js` di server harus menulis "Keep-Alive: timeout=130" dan "5 dari 5 dijawab" (pada kode lama: "timeout=5" dan "0 dari 5"). Sesudah beberapa hari, log `web` tidak lagi memuat `connection reset by peer`.
 
+**Hasilnya di produksi (deploy 14 Desember, sekitar 21.25 WIB).** Pemeriksaan dari dalam kontainer menulis "Keep-Alive: timeout=130" dan "5 dari 5 dijawab". Build web tidak berubah (`npm run rilis` tetap hijau). Uji browser diulang terhadap produksi: Chrome 47 dari 47 dan emulasi HP 9 dari 9, tanpa satu pun jawaban 502. Lalu 23 rentetan enam permintaan ringan dikirim lewat proxy dengan jarak 5,90 sampai 6,10 detik, pola yang pada kode lama memutus sambungan: 138 dari 138 dijawab 200. Rentetan itu tidak sempat dicoba pada kode lama di produksi, jadi ia hanya menunjukkan bahwa gejalanya tidak muncul; buktinya yang langsung adalah pemeriksaan dari dalam kontainer dan ukuran di laptop di atas.
+
 ## 3. Evaluasi suara narasi
 
 Keadaan sekarang: sintesis suara browser. Suara bahasa Indonesia yang terpasang di perangkat didahulukan; bila tidak ada, browser menawarkan suara daringnya dan teks narasi dikirim ke layanan suara pembuat browser. Hasilnya berbeda di tiap perangkat, dan di laptop pengembangan (Windows tanpa paket suara Indonesia) hanya suara daring yang ada.
