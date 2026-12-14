@@ -37,7 +37,7 @@ Rancangan di `docs/PROMPT-CLAUDE-ANALISIS-WILAYAH-SIGAP.md` meminta statistik da
 
 Yang dipakai fitur ini: sel yang menyentuh wilayah dijadikan poligon per kelas, dipotong di garis batas, lalu diukur sebagai luas geodesik. Sisa wilayah menjadi "tanpa kelas". Akibatnya:
 
-1. keempat baris (tinggi, sedang, rendah, tanpa kelas) selalu berjumlah tepat seluas wilayah;
+1. keempat baris (tinggi, sedang, rendah, tanpa kelas) selalu berjumlah seluas wilayah (pada empat desimal yang dikirim API; di layar tiap baris dibulatkan sendiri, jadi jumlah angka yang tampil bisa berselisih 0,1 sampai 0,2 km²);
 2. peta digambar dari poligon yang sama dengan angkanya, jadi keduanya tidak bisa berbeda;
 3. tidak ada wilayah yang kelasnya melebihi 100%.
 
@@ -296,7 +296,7 @@ Yang **belum** diuji: Firefox dan Safari (WebKit), karena browser Playwright-nya
 ## Naskah demo 90 detik
 
 1. Buka `/?analisis=13.71`. "Ini Kota Padang. 38,8% luasnya masuk kelas bahaya longsor tinggi menurut InaRISK BNPB."
-2. Ketuk baris **Tinggi**. "Kelas ini yang tersorot di peta. Empat baris ini berjumlah tepat 698,2 km², karena sel raster dipotong di garis batas."
+2. Ketuk baris **Tinggi**. "Kelas ini yang tersorot di peta. Empat baris ini berjumlah seluas wilayahnya, karena sel raster dipotong di garis batas." (Angka yang tampil berjumlah 698,1 dan luas wilayahnya 698,2 km²: selisih pembulatan tiap baris, dan catatan di bawah tabel mengatakannya.)
 3. Buka **Cara level ini dihitung**. "Level Waspada untuk 14 Desember berasal dari hujan 25,9 mm dan 29,2 mm dua hari sebelumnya, skor 2,82, melewati ambang pertama, di zona kelas tinggi."
 4. Gulir ke catatan longsor. "Tiga catatan PVMBG, terlalu sedikit untuk disimpulkan, dan kami menulisnya begitu."
 5. Pilih pembanding **Kabupaten Bandung Barat**. "Kelas tingginya lebih luas, 298,9 km², tetapi bagiannya lebih kecil, 23,2%."
