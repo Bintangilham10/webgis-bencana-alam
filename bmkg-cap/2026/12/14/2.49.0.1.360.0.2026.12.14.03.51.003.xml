@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.14.03.51.003</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-14T10:36:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-14T10:48:00+08:00</effective>
+    <expires>2026-12-14T13:00:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Bali</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 14 December 2026, 10:48 WITA di sebagian wilayah Bali, khususnya di GEROKGAK, KUBU.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 14 December 2026, 13:00 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CBL/2026/12/14/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Bali</areaDesc>
+      <polygon>-8.300,115.619 -8.307,115.608 -8.324,115.599 -8.329,115.590 -8.330,115.564 -8.346,115.539 -8.344,115.518 -8.345,115.507 -8.342,115.494 -8.332,115.480 -8.311,115.466 -8.312,115.462 -8.302,115.446 -8.289,115.440 -8.280,115.430 -8.273,115.429 -8.264,115.435 -8.252,115.453 -8.242,115.455 -8.243,115.448 -8.222,115.442 -8.214,115.441 -8.198,115.454 -8.181,115.436 -8.178,115.441 -8.166,115.457 -8.178,115.471 -8.182,115.486 -8.206,115.512 -8.230,115.556 -8.300,115.619</polygon>
+      <polygon>-8.196,114.871 -8.237,114.886 -8.260,114.870 -8.288,114.872 -8.318,114.824 -8.315,114.819 -8.297,114.819 -8.268,114.812 -8.259,114.816 -8.252,114.808 -8.255,114.789 -8.263,114.775 -8.249,114.763 -8.225,114.749 -8.217,114.729 -8.200,114.704 -8.200,114.700 -8.207,114.693 -8.232,114.684 -8.223,114.672 -8.226,114.653 -8.226,114.652 -8.226,114.652 -8.212,114.632 -8.186,114.619 -8.177,114.599 -8.176,114.589 -8.190,114.573 -8.196,114.557 -8.191,114.532 -8.205,114.519 -8.206,114.514 -8.194,114.494 -8.196,114.483 -8.194,114.459 -8.187,114.456 -8.172,114.459 -8.166,114.468 -8.157,114.445 -8.133,114.444 -8.118,114.433 -8.098,114.436 -8.093,114.445 -8.096,114.494 -8.134,114.523 -8.150,114.518 -8.155,114.523 -8.132,114.555 -8.133,114.559 -8.143,114.563 -8.141,114.569 -8.138,114.570 -8.131,114.563 -8.120,114.587 -8.123,114.595 -8.139,114.595 -8.137,114.605 -8.124,114.617 -8.128,114.628 -8.138,114.639 -8.135,114.645 -8.143,114.655 -8.148,114.673 -8.144,114.694 -8.155,114.712 -8.160,114.735 -8.170,114.751 -8.176,114.784 -8.192,114.828 -8.196,114.871</polygon>
+      <polygon>-8.093,114.517 -8.095,114.528 -8.100,114.518 -8.094,114.502 -8.093,114.517</polygon>
+    </area>
+  </info>
+</alert>
