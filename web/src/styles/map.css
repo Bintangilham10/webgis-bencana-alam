@@ -115,6 +115,28 @@
   display: none;
 }
 
+/* Lipatan alat (MapToolbar.setFolded). Tombolnya hanya tampil di tampilan yang
+   petanya harus lega: cerita peta di semua layar, dan analisis wilayah di HP
+   (aturan HP ada di bagian "Layar sempit"). Di sana grup lain tersembunyi sampai
+   tombol itu ditekan, jadi tidak ada alat yang hilang, hanya terlipat. */
+.tool-group[data-group='fold'] {
+  display: none;
+}
+
+:root.is-story .tool-group[data-group='fold'] {
+  display: flex;
+}
+
+:root.is-story .map-toolbar:not(.is-unfolded) .tool-group:not([data-group='fold']) {
+  display: none;
+}
+
+/* Selama cerita, angka koordinat dan skala disembunyikan; skala batang, panah utara,
+   dan atribusi (unsur kartografinya) tetap tampil. */
+:root.is-story .map-readout {
+  display: none;
+}
+
 .tool {
   position: relative;
   display: grid;
@@ -1230,6 +1252,16 @@
     --toolbar-bottom: calc(var(--sheet-peek) + 88px);
   }
 
+  /* Di HP peta analisis wilayah hanya setinggi beberapa ratus piksel, dan bilah alat
+     dua atau tiga kolom menutupi wilayah yang sedang dibaca: alat dilipat. */
+  :root.is-analysis .tool-group[data-group='fold'] {
+    display: flex;
+  }
+
+  :root.is-analysis .map-toolbar:not(.is-unfolded) .tool-group:not([data-group='fold']) {
+    display: none;
+  }
+
   .map-readout .readout-geo,
   .map-readout .readout-proj {
     display: none;
@@ -1249,6 +1281,21 @@
     width: auto;
     min-width: 160px;
     max-width: calc(100vw - 140px);
+  }
+
+  /* Tombol legenda satu baris; di layar tersempit jumlah lapisannya tidak ditulis. */
+  .map-legend__toggle {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .map-legend {
+    min-width: 0;
+  }
+
+  .map-legend__count {
+    display: none;
   }
 }
 
