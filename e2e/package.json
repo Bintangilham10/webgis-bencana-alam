@@ -15,6 +15,7 @@
     "latensi": "node scripts/latensi-notifikasi.mjs",
     "medan": "node scripts/cek-medan.mjs",
     "uji-dengar": "node scripts/uji-dengar.mjs",
+    "narasi": "node scripts/cek-narasi.mjs",
     "latensi:server": "node scripts/latensi-notifikasi.mjs --api https://sigap-bencana.malaysiawest.cloudapp.azure.com --csv ../research/results/latensi_notifikasi.csv",
     "test:skrip": "node --test \"scripts/*.test.mjs\"",
     "laporan": "playwright show-report"
