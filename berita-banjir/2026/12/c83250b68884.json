@@ -1,0 +1,26 @@
+{
+  "guid": "CBMimgFBVV95cUxNR1VKSDVmNjNHNmUzOVhIcFJ0cGMtcVdIa1NiMFpjcDd3c3ZDcHpmWnJnSURzeENxZnhBbVNyUE5RVlVLd2tHNUpzdDRzLWU0dVVGUUc3TmRzSzZ1Y2RTOUU2a3hvVlR2SDZ0bDhoRnMydENLLUstN1JZRGRKRU5XZkNIZG90WS1jS3BlQ2hUWGx4aUstMjhRN0hR",
+  "title": "BPBD evakuasi 190 KK terdampak banjir di Tangerang - Antara Sumbar",
+  "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNR1VKSDVmNjNHNmUzOVhIcFJ0cGMtcVdIa1NiMFpjcDd3c3ZDcHpmWnJnSURzeENxZnhBbVNyUE5RVlVLd2tHNUpzdDRzLWU0dVVGUUc3TmRzSzZ1Y2RTOUU2a3hvVlR2SDZ0bDhoRnMydENLLUstN1JZRGRKRU5XZkNIZG90WS1jS3BlQ2hUWGx4aUstMjhRN0hR?oc=5",
+  "source": "Antara Sumbar",
+  "source_url": "https://sumbar.antaranews.com",
+  "published_at": "2026-12-13T21:27:10.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-14T00:30:42.410Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

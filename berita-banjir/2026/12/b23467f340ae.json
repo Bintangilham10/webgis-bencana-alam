@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiuwFBVV95cUxQOW1pMWdTX0VjS1dzRmFmNGtBRHZYYzJpSHpFUnVOclZ3bVV3SkFxS2piZURaSUM1RDVoYXBLb081cFotYk40U2RjSzRzNkNlNVZXa3RzQXZBOGxZWUkzTlBsd1pWUDR6OEpOQlhMZkdZX3Q2MVotRG1fYjU3TGlWdWNIUzdMaWFzZ1lET2UyWGJpa0I4SGQzU2EwMEtacjRDTkdIRmpCTUhPX29qY0NhMjJMSUZFLVduWVJj",
+  "title": "Banjir Pasteur Bandung Disorot, Wisata Nataru Diminta Siaga Bencana - Pikiran Rakyat Koran",
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQOW1pMWdTX0VjS1dzRmFmNGtBRHZYYzJpSHpFUnVOclZ3bVV3SkFxS2piZURaSUM1RDVoYXBLb081cFotYk40U2RjSzRzNkNlNVZXa3RzQXZBOGxZWUkzTlBsd1pWUDR6OEpOQlhMZkdZX3Q2MVotRG1fYjU3TGlWdWNIUzdMaWFzZ1lET2UyWGJpa0I4SGQzU2EwMEtacjRDTkdIRmpCTUhPX29qY0NhMjJMSUZFLVduWVJj?oc=5",
+  "source": "Pikiran Rakyat Koran",
+  "source_url": "https://koran.pikiran-rakyat.com",
+  "published_at": "2026-12-13T22:00:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-14T00:30:42.410Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

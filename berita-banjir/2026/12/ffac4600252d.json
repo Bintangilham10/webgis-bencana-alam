@@ -1,0 +1,26 @@
+{
+  "guid": "CBMidEFVX3lxTE84elcyOU1TLXFOVWE1dXhJVWNxbXNyekEzeGRoNXM5eThNRlhCdU9HNV9TeVM4WWdGbmkxZHBWSlh4ZTN3TlBMM2VKeU1aS3IwZk44T2g1WWRxQnlJdlRuNjJXcklObjJfMlRtcEZWSEkzbm80",
+  "title": "Banjir Rendam Ratusan Rumah di Perumahan Grand Daru City Tangerang - Limapagi",
+  "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE84elcyOU1TLXFOVWE1dXhJVWNxbXNyekEzeGRoNXM5eThNRlhCdU9HNV9TeVM4WWdGbmkxZHBWSlh4ZTN3TlBMM2VKeU1aS3IwZk44T2g1WWRxQnlJdlRuNjJXcklObjJfMlRtcEZWSEkzbm80?oc=5",
+  "source": "Limapagi",
+  "source_url": "https://www.limapagi.id",
+  "published_at": "2026-12-14T00:24:30.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-14T00:30:42.410Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

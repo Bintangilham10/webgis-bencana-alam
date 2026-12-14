@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiU0FVX3lxTE1id3dOeXZ2bjM3UTYwOEcteDB2eXNIZ2RiTXRXSnJnRnhXYUNmSjl6WDczSlNNQWdsRWRscFVpYk84cUpjcTAyeE5oX0M4SkpnOTRj",
+  "title": "Banjir Rendam Perumahan GDC Tangerang, Warga Dievakuasi - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1id3dOeXZ2bjM3UTYwOEcteDB2eXNIZ2RiTXRXSnJnRnhXYUNmSjl6WDczSlNNQWdsRWRscFVpYk84cUpjcTAyeE5oX0M4SkpnOTRj?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-14T00:21:36.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-14T00:30:42.410Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
