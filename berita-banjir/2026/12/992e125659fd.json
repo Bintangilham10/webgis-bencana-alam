@@ -1,0 +1,26 @@
+{
+  "guid": "CBMikgFBVV95cUxORmtUQU1CN3k4UGFBRkd3eWwzSmgwZGRjTmk3LWNBY2FMUzFYOF9Ua2NEX1E4Y000Tk9RT085T2FQblNFZVZNWWtEOHBwSG9jd3JvQ0xyT2RzSFVqSHRJS3NTdjZBN3hSV1E5aVU4NlRCTExueWctUlVaNHByX1NfZmhzV3ZFT09FQnY0QVBtS0pmQQ",
+  "title": "Pemkab Tangerang Bantu Perbarui Surat Penting Warga Terdampak Banjir - Kabar6.com",
+  "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxORmtUQU1CN3k4UGFBRkd3eWwzSmgwZGRjTmk3LWNBY2FMUzFYOF9Ua2NEX1E4Y000Tk9RT085T2FQblNFZVZNWWtEOHBwSG9jd3JvQ0xyT2RzSFVqSHRJS3NTdjZBN3hSV1E5aVU4NlRCTExueWctUlVaNHByX1NfZmhzV3ZFT09FQnY0QVBtS0pmQQ?oc=5",
+  "source": "Kabar6.com",
+  "source_url": "https://kabar6.com",
+  "published_at": "2026-12-14T10:27:46.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-14T13:15:38.606Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

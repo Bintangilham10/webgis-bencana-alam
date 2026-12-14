@@ -1,0 +1,21 @@
+{
+  "guid": "CBMirgFBVV95cUxQVW9jVmlxREVjSFF6bnl1dVNac2pjcWk5M1NweGc3eDJ6U043aHBLTVR5dkJ5Q21vMEV2S2U5ZlR3S2doQl9pWmJpWEhUcjR5NVFZS3BhaFVfY3dGdldFMDNhaExnU0pkTmxZOUR6MkEwUUJhSnczeUptWTJmUUNZV0V2N05BRlFDRkRZdnNreTBTd0JzVjBNS1o1WTNJZ0kxSVN6OXhFQmF2NjBrZHfSAbMBQVVfeXFMT2txT1RhSUlQSW9FTkhtYnZqamQxQU50cUNfQzdySnM5ZHh5SkhBZHdLdWtmakhhQmZoODJVMnE4NlNQSUsxNUlRdFdsUG1KcjdySDA2ZGs1em1WTnV0ajZxdFJXaUwxWXZSclowbk5FY1V6Z2M0cmJKbTJ2M1IyUWhGTkdkRFVJbHJaWGM3cXFGQVJrVnFlcFV2c3Y5V1p1RTlvRno0VUFNVmpyU1kzU241ZVE",
+  "title": "BNPB: Banjir Masih Terjadi di Kabupaten Tangerang, Ketinggian Air 50 Cm - detikNews",
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQVW9jVmlxREVjSFF6bnl1dVNac2pjcWk5M1NweGc3eDJ6U043aHBLTVR5dkJ5Q21vMEV2S2U5ZlR3S2doQl9pWmJpWEhUcjR5NVFZS3BhaFVfY3dGdldFMDNhaExnU0pkTmxZOUR6MkEwUUJhSnczeUptWTJmUUNZV0V2N05BRlFDRkRZdnNreTBTd0JzVjBNS1o1WTNJZ0kxSVN6OXhFQmF2NjBrZHfSAbMBQVVfeXFMT2txT1RhSUlQSW9FTkhtYnZqamQxQU50cUNfQzdySnM5ZHh5SkhBZHdLdWtmakhhQmZoODJVMnE4NlNQSUsxNUlRdFdsUG1KcjdySDA2ZGs1em1WTnV0ajZxdFJXaUwxWXZSclowbk5FY1V6Z2M0cmJKbTJ2M1IyUWhGTkdkRFVJbHJaWGM3cXFGQVJrVnFlcFV2c3Y5V1p1RTlvRno0VUFNVmpyU1kzU241ZVE?oc=5",
+  "source": "detikNews",
+  "source_url": "https://news.detik.com",
+  "published_at": "2026-12-14T11:18:59.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-14T13:15:38.606Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

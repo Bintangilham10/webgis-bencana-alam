@@ -1,0 +1,26 @@
+{
+  "guid": "CBMixgFBVV95cUxPVXNUaC1LOUFnckplWTVSRGRFeFF3bzJRMXc2S3JfczMwNkp0WHdRRTNQRHdEczNhQmRqMEktaG1EdVBrS3hpeHRfWHlJekdXNHRETzBVMF90X0lla0JiRVozSFdvbG9YWEQzR3FuVDZoT1NwZEhBU295YzFCeERxQUtWam51a2NYRW4wbzRNUHpxUWpCbW5mTW9nYWpuYVNmTDFXZHZVd3huZFhvNG5fRUk1RlM2akRlSlZWZUJ5R0hQdENTZHfSAcsBQVVfeXFMUF9hWVYxWVBQc0FMVWIyd09qaEVBR1dRU3Ayd1pnRElzQi1wWDIxa2JaN0hCb005YlNDY3RRblVSbC13emV3ZHhfZlItLTBEZ0pQLXBwNHdBcUhKNzBxMVllNW5xVmRMVmNRZTc4c1JyVDEtY0NNWGkwXzFXNzFSOHdYb0ttMlBzQjdaZlBhekpxWG00M0JRRHZhUUlvTFRqMmEyTlFnVkFCcnhval9OcjBDSWptaHJEbHZUN3lxSkhwOUgydlZHTHo2Sms",
+  "title": "Tinjau Bencana di Parungpanjang Bogor, Jaro Ade Ungkap Penyebab Banjir - Radar Bogor",
+  "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPVXNUaC1LOUFnckplWTVSRGRFeFF3bzJRMXc2S3JfczMwNkp0WHdRRTNQRHdEczNhQmRqMEktaG1EdVBrS3hpeHRfWHlJekdXNHRETzBVMF90X0lla0JiRVozSFdvbG9YWEQzR3FuVDZoT1NwZEhBU295YzFCeERxQUtWam51a2NYRW4wbzRNUHpxUWpCbW5mTW9nYWpuYVNmTDFXZHZVd3huZFhvNG5fRUk1RlM2akRlSlZWZUJ5R0hQdENTZHfSAcsBQVVfeXFMUF9hWVYxWVBQc0FMVWIyd09qaEVBR1dRU3Ayd1pnRElzQi1wWDIxa2JaN0hCb005YlNDY3RRblVSbC13emV3ZHhfZlItLTBEZ0pQLXBwNHdBcUhKNzBxMVllNW5xVmRMVmNRZTc4c1JyVDEtY0NNWGkwXzFXNzFSOHdYb0ttMlBzQjdaZlBhekpxWG00M0JRRHZhUUlvTFRqMmEyTlFnVkFCcnhval9OcjBDSWptaHJEbHZUN3lxSkhwOUgydlZHTHo2Sms?oc=5",
+  "source": "Radar Bogor",
+  "source_url": "https://radarbogor.jawapos.com",
+  "published_at": "2026-12-14T13:02:36.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-14T13:15:38.606Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

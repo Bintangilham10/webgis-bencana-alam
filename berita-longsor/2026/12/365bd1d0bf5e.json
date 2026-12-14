@@ -1,0 +1,31 @@
+{
+  "guid": "CBMitwFBVV95cUxNUDdmanpvcjZ5VWp2WlJpVkJibndzMnhobkNTR08xTTM5MDJXYkVnVHdjSXV1eFhqMERvZWZVbVdmQkE0a0lZX2I0bjR1dGRLeGRfTGp4Q01kVmtzakFMUHkySXd3T1AxWEdtTWxKY3VLY0NVMEhJUWJGOHRCbTNNMmxZYzVwVFR0alpYV0hDdC1XNm1sN3RCSmIxTGFjTnpSQ0JENE1FZ01ISXZQWEV0RU1iY1JEQ2c",
+  "title": "Longsor Tebing! Jalur Cilawu Garut Arah Tasikmalaya Maupun Sebaliknya Terputus - Harapan Rakyat",
+  "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNUDdmanpvcjZ5VWp2WlJpVkJibndzMnhobkNTR08xTTM5MDJXYkVnVHdjSXV1eFhqMERvZWZVbVdmQkE0a0lZX2I0bjR1dGRLeGRfTGp4Q01kVmtzakFMUHkySXd3T1AxWEdtTWxKY3VLY0NVMEhJUWJGOHRCbTNNMmxZYzVwVFR0alpYV0hDdC1XNm1sN3RCSmIxTGFjTnpSQ0JENE1FZ01ISXZQWEV0RU1iY1JEQ2c?oc=5",
+  "source": "Harapan Rakyat",
+  "source_url": "https://www.harapanrakyat.com",
+  "published_at": "2026-12-14T12:37:43.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-14T13:15:38.606Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.06",
+      "nama": "Kabupaten Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.78",
+      "nama": "Kota Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.05",
+      "nama": "Kabupaten Garut",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

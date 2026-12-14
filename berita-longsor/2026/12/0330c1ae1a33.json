@@ -1,0 +1,23 @@
+{
+  "guid": "CBMiwwFBVV95cUxPa25wVEJnQjFESC01N2tKMlVobzNtcDFha0J5NF9fb1U1bG56eGwtV1JwRndPOUJTbkFBUnRZMFhGbzdwSDZtTGVldE9TckdELUROcnlWVFZHZGF1cmFpVWxCa1hvUVd0TThJX0x0Njh0T0VvcEVCNndjWEtTSF82V2RqTmtPb1Nzc1BQX2xybWEwRG9tRnY1bE9lTGt5aHROd01aTDZqd2p0U0JKc2MxZ29MV1hTQzR2YTJvdTFJT0dwdjQ",
+  "title": "Gempa Susulan Masih Terjadi, Manggarai Barat NTT Diminta Waspada Longsor - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPa25wVEJnQjFESC01N2tKMlVobzNtcDFha0J5NF9fb1U1bG56eGwtV1JwRndPOUJTbkFBUnRZMFhGbzdwSDZtTGVldE9TckdELUROcnlWVFZHZGF1cmFpVWxCa1hvUVd0TThJX0x0Njh0T0VvcEVCNndjWEtTSF82V2RqTmtPb1Nzc1BQX2xybWEwRG9tRnY1bE9lTGt5aHROd01aTDZqd2p0U0JKc2MxZ29MV1hTQzR2YTJvdTFJT0dwdjQ?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://regional.kompas.com",
+  "published_at": "2026-12-14T11:56:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-14T13:15:38.606Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "53.15",
+      "nama": "Kabupaten Manggarai Barat",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Nusa Tenggara Timur"
+  ]
+}
