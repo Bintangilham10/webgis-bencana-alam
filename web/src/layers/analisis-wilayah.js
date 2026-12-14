@@ -1,5 +1,5 @@
 import L from 'leaflet';
-import { classMeta, classSwatch, ensurePatterns, hazardNoun, km2, patternId, pct } from '../lib/analisis-wilayah.js';
+import { classMeta, classSwatch, ensurePatterns, hazardNoun, km2, patternId, rowPct } from '../lib/analisis-wilayah.js';
 import { escapeHtml, formatEventDate } from '../lib/format.js';
 import { landslideAgeColor, LANDSLIDE_AGES } from '../lib/symbology.js';
 import { cssVar } from '../lib/theme.js';
@@ -144,7 +144,7 @@ export function createRegionAnalysisLayer({ map, onClassClick }) {
         layer.bindTooltip(
           () => {
             const row = rowOf.get(id);
-            const size = row ? ` · ${km2(row.km2)} km² (${pct(row.pct)}%)` : '';
+            const size = row ? ` · ${km2(row.km2)} km² (${rowPct(row)}%)` : '';
             return `${escapeHtml(id === 'tanpa_kelas' ? 'Tanpa kelas' : `Kelas ${classMeta(id).label.toLowerCase()}`)}${size}`;
           },
           { sticky: true, className: 'boundary-tooltip' },
@@ -267,7 +267,7 @@ export function createRegionAnalysisLayer({ map, onClassClick }) {
 // simbol catatan longsor, dan titik pantau.
 export function analysisLegend({ rows, hazardId, hasRecords, hasPoints }) {
   const classRows = (rows ?? [])
-    .map((row) => `<div class="legend-row aw-legend-row">${classSwatch(row.id)}<span>${escapeHtml(row.label)}</span><span class="aw-legend-num">${km2(row.km2)} km² · ${pct(row.pct)}%</span></div>`)
+    .map((row) => `<div class="legend-row aw-legend-row">${classSwatch(row.id)}<span>${escapeHtml(row.label)}</span><span class="aw-legend-num">${km2(row.km2)} km² · ${rowPct(row)}%</span></div>`)
     .join('');
   const recordRows = hasRecords ? LANDSLIDE_AGES.map((age) => `<div class="legend-row">${triangle(age.color)}Catatan longsor ${age.label}</div>`).join('') : '';
   const pointRows = hasPoints
