@@ -8,6 +8,7 @@ import {
   capLevel,
   combine,
   countKey,
+  exposureOf,
   QUAKE_RULES,
   quakeRule,
   RULES_VERSION,
@@ -377,8 +378,6 @@ export async function buildSintesis({ rainWarnings, today, now = new Date(), loa
       longsor: ol?.hazards.longsor?.level ?? null,
     };
     const result = combine(c, ind);
-    const exposure = exposureByKode.get(r.kode);
-    const pct = (km2) => (km2 == null || !r.luas_km2 ? null : round((100 * km2) / r.luas_km2, 1));
     return {
       kode: r.kode,
       nama: r.nama,
@@ -412,7 +411,10 @@ export async function buildSintesis({ rainWarnings, today, now = new Date(), loa
           })),
         indikasi: ol ? Object.fromEntries(['hujan', 'banjir', 'longsor'].map((h) => [h, ol.hazards[h] ? { level: ol.hazards[h].level, reason: ol.hazards[h].reason, peak_date: ol.hazards[h].peak_date } : null])) : null,
       },
-      kerentanan: exposure ? { banjir_tinggi_pct: pct(exposure.banjir_km2), longsor_tinggi_pct: pct(exposure.longsor_km2) } : null,
+      // Persen (satu desimal, seperti sebelumnya) dan luas kelas tinggi tiap bahaya: luasnya
+      // membedakan nol terukur, kelas tinggi yang sangat sempit, dan data yang belum ada
+      // (exposureOf di risk/sintesis.js).
+      kerentanan: exposureOf(exposureByKode.get(r.kode), r.luas_km2),
     };
   });
 
@@ -470,11 +472,12 @@ export async function buildSintesis({ rainWarnings, today, now = new Date(), loa
   };
 }
 
-// today() dapat diganti saat test supaya jendela indikasi tidak bergantung jam.
-export function createSintesisRouter({ rainWarnings, today = () => wibDate(new Date()) }) {
+// today() dapat diganti saat test supaya jendela indikasi tidak bergantung jam, dan
+// fetchGdacs supaya test tidak menghubungi GDACS.
+export function createSintesisRouter({ rainWarnings, today = () => wibDate(new Date()), fetchGdacs = fetchGdacsEvents }) {
   const router = Router();
   // GDACS dihubungi paling sering tiap 15 menit (sama dengan /api/gdacs).
-  const loadGdacs = memoize(() => fetchGdacsEvents(), 15 * 60_000);
+  const loadGdacs = memoize(() => fetchGdacs(), 15 * 60_000);
   const load = memoize(() => buildSintesis({ rainWarnings, today: today(), loadGdacs }), 60_000);
   router.get('/sintesis', async (req, res) => {
     res.set('Cache-Control', 'public, max-age=60').json(await load());

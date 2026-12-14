@@ -91,6 +91,8 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
       },
     },
     rainNow: async () => ({ layer: 'IMERG_Precipitation_Rate_30min', time: '2026-09-27T11:30:00Z', tile_url: 'https://contoh/{z}/{y}/{x}.png' }),
+    // Dashboard Sintesis tidak menghubungi GDACS saat diuji.
+    sintesis: { fetchGdacs: async () => [] },
     gdacs: {
       fetchEvents: async () => [
         {
@@ -2237,6 +2239,86 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
       assert.match((await blocked.json()).error, /Kuota pertanyaan asisten hari ini sudah habis/);
     });
   });
+  describe('sintesis: kerentanan dasar membedakan nol terukur, kelas tinggi yang sangat sempit, dan data yang belum ada', () => {
+    // Enam kab/kota persegi 0,1° pada lintang yang sama (luasnya sama, ±123 km²), dengan
+    // ringkasan hitung sel utuh yang ditulis langsung ke wilayah_bahaya. Jawaban
+    // /api/sintesis disimpan 60 detik, jadi semua baris dipasang sebelum permintaan pertama.
+    let kerentanan;
+    let luas;
+
+    before(async () => {
+      const square = (w) => `ST_Multi(ST_MakeEnvelope(${w}, 2, ${w + 0.1}, 2.1, 4326))`;
+      const point = (w) => `ST_SetSRID(ST_MakePoint(${w + 0.05}, 2.05), 4326)`;
+      await pool.query(`
+        INSERT INTO wilayah (kode, nama, tingkat, induk_kode, titik, geom) VALUES
+          ('95', 'Provinsi Lima', 'provinsi', NULL, ${point(130.3)}, ST_Multi(ST_MakeEnvelope(130, 1.9, 130.7, 2.2, 4326))),
+          ('95.01', 'Kabupaten Sangat Sempit', 'kabupaten', '95', ${point(130)}, ${square(130)}),
+          ('95.02', 'Kabupaten Nol', 'kabupaten', '95', ${point(130.1)}, ${square(130.1)}),
+          ('95.03', 'Kabupaten Satu Bahaya', 'kabupaten', '95', ${point(130.2)}, ${square(130.2)}),
+          ('95.04', 'Kabupaten Tanpa Baris', 'kabupaten', '95', ${point(130.3)}, ${square(130.3)}),
+          ('95.05', 'Kabupaten Biasa', 'kabupaten', '95', ${point(130.4)}, ${square(130.4)}),
+          ('95.06', 'Kabupaten Batas', 'kabupaten', '95', ${point(130.5)}, ${square(130.5)})`);
+      await pool.query(`
+        INSERT INTO wilayah_bahaya (kode, hazard, rendah_km2, sedang_km2, tinggi_km2) VALUES
+          ('95.01', 'banjir', 10, 20, 30), ('95.01', 'longsor', 40, 20, 0.05),
+          ('95.02', 'banjir', 10, 20, 0), ('95.02', 'longsor', 0, 0, 0),
+          ('95.03', 'banjir', 10, 20, 30),
+          ('95.05', 'banjir', 10, 20, 30), ('95.05', 'longsor', 10, 20, 55.5),
+          ('95.06', 'banjir', 0, 0, 0.06), ('95.06', 'longsor', 0, 0, 0.07)`);
+      ({ rows: [{ km2: luas }] } = await pool.query("SELECT ST_Area(geom::geography) / 1e6 AS km2 FROM wilayah WHERE kode = '95.01'"));
+      const { status, body } = await getJson('/sintesis');
+      assert.equal(status, 200);
+      kerentanan = Object.fromEntries(body.regions.map((r) => [r.kode, r.kerentanan]));
+    });
+
+    // Wilayah uji ini tidak ikut ke blok berikutnya (baris wilayah_bahaya terhapus bersamanya).
+    after(() => pool.query("DELETE FROM wilayah WHERE kode LIKE '95%'"));
+
+    const bagian = (km2) => Math.round(((100 * km2) / luas) * 10) / 10;
+
+    test('persen lama tetap ada dengan nilai yang sama, dan luas kelas tinggi ikut dikirim', () => {
+      assert.ok(luas > 120 && luas < 126, `luas wilayah uji ${luas}`);
+      assert.deepEqual(kerentanan['95.05'], { banjir_tinggi_pct: bagian(30), longsor_tinggi_pct: bagian(55.5), banjir_tinggi_km2: 30, longsor_tinggi_km2: 55.5 });
+      assert.ok(kerentanan['95.05'].banjir_tinggi_pct > 24 && kerentanan['95.05'].banjir_tinggi_pct < 25);
+    });
+
+    test('kelas tinggi yang ada tetapi di bawah 0,05% luas wilayah: persen 0, luasnya tetap positif', () => {
+      const k = kerentanan['95.01'];
+      assert.ok((100 * 0.05) / luas < 0.05, 'bagian sebenarnya di bawah 0,05%');
+      assert.deepEqual([k.longsor_tinggi_pct, k.longsor_tinggi_km2], [0, 0.05]);
+      assert.deepEqual([k.banjir_tinggi_pct, k.banjir_tinggi_km2], [bagian(30), 30]);
+    });
+
+    test('nol terukur: barisnya ada, persen 0 dan luas 0', () => {
+      assert.deepEqual(kerentanan['95.02'], { banjir_tinggi_pct: 0, longsor_tinggi_pct: 0, banjir_tinggi_km2: 0, longsor_tinggi_km2: 0 });
+    });
+
+    test('data yang belum ada: satu bahaya tanpa baris menjadi null, kab/kota tanpa baris tidak punya kerentanan', () => {
+      assert.deepEqual(kerentanan['95.03'], { banjir_tinggi_pct: bagian(30), longsor_tinggi_pct: null, banjir_tinggi_km2: 30, longsor_tinggi_km2: null });
+      assert.equal(kerentanan['95.04'], null);
+      // Kab/kota dari blok lain yang tidak punya baris wilayah_bahaya juga null, bukan nol.
+      assert.equal(kerentanan['97.02'], null);
+    });
+
+    test('di sekitar batas pembulatan satu desimal: sedikit di bawah 0,05% menjadi 0, sedikit di atasnya 0,1', () => {
+      const k = kerentanan['95.06'];
+      const [bawah, atas] = [(100 * 0.06) / luas, (100 * 0.07) / luas];
+      assert.ok(bawah > 0.045 && bawah < 0.05 && atas > 0.05 && atas < 0.06, `bagian ${bawah} dan ${atas}`);
+      assert.deepEqual([k.banjir_tinggi_pct, k.banjir_tinggi_km2], [0, 0.06]);
+      assert.deepEqual([k.longsor_tinggi_pct, k.longsor_tinggi_km2], [0.1, 0.07]);
+    });
+
+    test('luas kelas tinggi tidak pernah nol selagi barisnya di atas nol, di semua kab/kota', async () => {
+      const { rows } = await pool.query('SELECT kode, hazard, tinggi_km2 FROM wilayah_bahaya');
+      assert.ok(rows.length >= 9);
+      for (const row of rows) {
+        const dikirim = kerentanan[row.kode]?.[`${row.hazard}_tinggi_km2`];
+        assert.equal(dikirim > 0, row.tinggi_km2 > 0, `${row.kode} ${row.hazard}: tersimpan ${row.tinggi_km2}, dikirim ${dikirim}`);
+        assert.equal(dikirim, row.tinggi_km2, `${row.kode} ${row.hazard}`);
+      }
+    });
+  });
+
   describe('analisis wilayah: kelas bahaya dipotong di batas kab/kota', () => {
     // Kabupaten Potong = persegi 0,1° × 0,1° (120,0..120,1; −3,1..−3,0). Rasternya
     // sengaja digeser setengah sel (kiri atas 119,9975; −2,9975), jadi sel di tepi
