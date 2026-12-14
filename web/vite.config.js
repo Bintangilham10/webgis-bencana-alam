@@ -1,7 +1,9 @@
 import { defineConfig } from 'vite';
 
-// Saat pengembangan, /api diteruskan ke server Express (npm run dev di server/).
-const apiProxy = { '/api': 'http://localhost:3000' };
+// Saat pengembangan, /api diteruskan ke server Express (npm run dev di server/). Bila
+// port 3000 dipakai program lain, jalankan server dengan PORT lain dan beri tahu alamatnya
+// lewat SIGAP_API, mis. SIGAP_API=http://localhost:3100.
+const apiProxy = { '/api': process.env.SIGAP_API ?? 'http://localhost:3000' };
 
 export default defineConfig({
   server: { port: 5173, proxy: apiProxy },
