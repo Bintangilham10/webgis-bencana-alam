@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.14.22.62.012</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-15T04:08:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-15T04:15:00+07:00</effective>
+    <expires>2026-12-15T06:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Tengah</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 15 December 2026, 04:15 WIB di sebagian wilayah Kalimantan Tengah, khususnya di DAMANG BATU, RUNGAN BARAT, SANAMAN MANTIKEI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 15 December 2026, 06:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKG/2026/12/15/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Tengah</areaDesc>
+      <polygon>-1.006,113.165 -1.057,113.216 -1.072,113.229 -1.087,113.233 -1.129,113.233 -1.154,113.221 -1.184,113.198 -1.214,113.187 -1.252,113.186 -1.284,113.199 -1.341,113.239 -1.373,113.201 -1.388,113.162 -1.403,113.118 -1.401,113.101 -1.396,113.088 -1.375,113.053 -1.273,112.951 -1.251,112.934 -1.245,112.918 -1.170,112.880 -1.109,113.043 -1.075,113.043 -1.040,113.060 -0.999,113.093 -0.981,113.134 -1.006,113.165</polygon>
+      <polygon>-0.308,113.452 -0.325,113.445 -0.392,113.444 -0.406,113.438 -0.417,113.440 -0.439,113.433 -0.447,113.425 -0.502,113.449 -0.535,113.452 -0.571,113.449 -0.635,113.419 -0.717,113.434 -0.818,113.458 -0.878,113.466 -0.909,113.463 -0.948,113.450 -0.981,113.417 -0.976,113.386 -0.979,113.332 -0.993,113.279 -1.006,113.245 -1.010,113.209 -1.006,113.165 -0.981,113.134 -0.935,113.092 -0.929,113.076 -0.925,113.049 -0.909,113.031 -0.885,113.020 -0.844,113.018 -0.814,113.032 -0.766,113.076 -0.692,113.131 -0.562,113.206 -0.503,113.220 -0.492,113.226 -0.474,113.229 -0.447,113.251 -0.438,113.264 -0.418,113.267 -0.382,113.307 -0.319,113.365 -0.305,113.407 -0.303,113.442 -0.308,113.452</polygon>
+      <polygon>-1.116,113.504 -1.123,113.510 -1.126,113.512 -1.126,113.512 -1.156,113.528 -1.158,113.528 -1.160,113.529 -1.163,113.531 -1.172,113.535 -1.180,113.537 -1.180,113.537 -1.185,113.539 -1.190,113.544 -1.202,113.506 -1.207,113.504 -1.225,113.515 -1.233,113.546 -1.263,113.524 -1.299,113.520 -1.315,113.535 -1.325,113.470 -1.337,113.445 -1.332,113.440 -1.330,113.438 -1.326,113.432 -1.314,113.426 -1.296,113.416 -1.285,113.411 -1.283,113.410 -1.262,113.399 -1.255,113.395 -1.249,113.392 -1.244,113.389 -1.242,113.388 -1.242,113.388 -1.230,113.385 -1.215,113.382 -1.185,113.375 -1.144,113.366 -1.130,113.364 -1.125,113.363 -1.120,113.362 -1.120,113.362 -1.112,113.361 -1.112,113.361 -1.108,113.360 -1.107,113.360 -1.099,113.359 -1.094,113.359 -1.093,113.359 -1.092,113.359 -1.045,113.357 -1.042,113.357 -1.038,113.357 -1.064,113.409 -1.048,113.458 -1.042,113.490 -1.036,113.493 -1.055,113.540 -1.066,113.526 -1.080,113.486 -1.085,113.460 -1.116,113.504</polygon>
+    </area>
+  </info>
+</alert>
