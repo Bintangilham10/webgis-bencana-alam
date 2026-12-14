@@ -15,7 +15,7 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
   let syncVolcanoes;
 
   // Layanan luar diganti versi palsu; jumlah panggilan dicatat untuk menguji cache.
-  const calls = { identify: 0, places: 0, river: 0, seaStations: 0, seaSeries: 0 };
+  const calls = { identify: 0, places: 0, river: 0, seaStations: 0, seaSeries: 0, ubin: 0 };
   // Debit historis sintetis untuk ambang GloFAS: tahun ke-i berpuncak 2i m³/s
   // (ambang 2 tahunan 21, 5 tahunan ±32, 20 tahunan ±38).
   const riverHistory = { time: [], river_discharge: [] };
@@ -32,6 +32,10 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
   let outlookToday = '2026-09-29';
   // "Sekarang" untuk analisis wilayah (waktu susun ringkasan dan ujung jejak indikasi).
   let analysisNow = new Date('2026-09-29T03:00:00Z');
+  // Ubin elevasi palsu untuk medan per kelas, diatur per test.
+  let ubinPalsu = async () => {
+    throw new Error('ubin elevasi belum diatur untuk test ini');
+  };
   // Layanan rute palsu (Valhalla, OSRM) dan paparan zona bahaya, diatur per test.
   let routeFakes = {};
   const services = {
@@ -41,7 +45,13 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
     // asisten membuat aplikasinya sendiri dengan model palsu.
     asisten: { settings: null },
     outlook: { today: () => outlookToday },
-    analisisWilayah: { now: () => analysisNow },
+    analisisWilayah: {
+      now: () => analysisNow,
+      ambilUbin: (...args) => {
+        calls.ubin++;
+        return ubinPalsu(...args);
+      },
+    },
     route: {
       valhalla: (...args) => routeFakes.valhalla(...args),
       osrm: (...args) => routeFakes.osrm(...args),
@@ -2250,11 +2260,17 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
         INSERT INTO wilayah (kode, nama, tingkat, induk_kode, titik, geom) VALUES
           ('96', 'Provinsi Tiga', 'provinsi', NULL, ${point(120.5, -3.5)}, ${square(119.5, -4, 121.5, -2.5)}),
           ('96.01', 'Kabupaten Potong', 'kabupaten', '96', ${point(120.05, -3.05)}, ${square(120, -3.1, 120.1, -3)}),
-          ('96.02', 'Kota Tanpa Kelas', 'kota', '96', ${point(121.05, -3.05)}, ${square(121, -3.1, 121.1, -3)})`);
+          ('96.02', 'Kota Tanpa Kelas', 'kota', '96', ${point(121.05, -3.05)}, ${square(121, -3.1, 121.1, -3)}),
+          ('96.03', 'Kota Tiga Bidang', 'kota', '96', ${point(120.145, -3.05)}, ${square(120.1, -3.1, 120.19, -3)})`);
       const kosong = "ST_AddBand(ST_MakeEmptyRaster(40, 40, 119.9975, -2.9975, 0.005, -0.005, 0, 0, 4326), '8BUI'::text, 0, 0)";
+      // Kota Tiga Bidang (120,10..120,19), di luar Kabupaten Potong: tiga bidang kelas
+      // tinggi. A = kolom 23–26 baris 5–10 (24 sel), B = kolom 31–32 baris 15–17 (6 sel),
+      // C = satu sel di kolom 27 baris 11, yang hanya bertemu A di sudutnya dan karena
+      // itu dihitung sebagai bidang tersendiri.
+      const tigaBidang = (rast) => `ST_SetValues(ST_SetValues(ST_SetValues(${rast}, 1, 23, 5, 4, 6, 3), 1, 31, 15, 2, 3, 3), 1, 27, 11, 1, 1, 3)`;
       await pool.query(`
         INSERT INTO bahaya_raster (hazard, rast) VALUES
-          ('longsor', ST_SetValues(ST_SetValues(${kosong}, 1, 1, 1, 10, 40, 3), 1, 11, 1, 4, 40, 2)),
+          ('longsor', ${tigaBidang(`ST_SetValues(ST_SetValues(${kosong}, 1, 1, 1, 10, 40, 3), 1, 11, 1, 4, 40, 2)`)}),
           ('banjir', ST_SetValues(${kosong}, 1, 6, 1, 7, 40, 3))`);
       // Ringkasan hitung sel utuh yang sengaja melebihi luas wilayah (±122,9 km²).
       await pool.query("INSERT INTO wilayah_bahaya (kode, hazard, rendah_km2, sedang_km2, tinggi_km2) VALUES ('96.01', 'longsor', 0, 30, 100)");
@@ -2417,13 +2433,31 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
       assert.ok(kosong.body.kualitas.some((k) => k.jenis === 'tanpa_kelas' && /tidak berarti aman/.test(k.pesan)));
     });
 
+    test('daftar sumber ringkasan hanya memuat sumber yang datanya ikut: banjir tanpa PVMBG, tanpa indikasi tanpa Open-Meteo', async () => {
+      const longsor = (await getJson('/analisis-wilayah/96.01?bahaya=longsor')).body;
+      assert.deepEqual(longsor.sumber.map((s) => s.id), ['inarisk', 'batas', 'pvmbg', 'open-meteo', 'osm']);
+      // Banjir: arsip PVMBG tidak dipakai. Run ini tidak menyimpan hari untuk banjir di
+      // wilayah itu (tanpa data) dan tidak ada jejak harian, jadi tidak ada angka
+      // prakiraan hujan di ringkasannya.
+      const banjir = (await getJson('/analisis-wilayah/96.01?bahaya=banjir')).body;
+      assert.deepEqual([banjir.riwayat.status, banjir.indikasi.status, banjir.jejak_indikasi?.hari.length ?? 0], ['tanpa_inventaris', 'tanpa_data', 0]);
+      assert.deepEqual(banjir.sumber.map((s) => s.id), ['inarisk', 'batas', 'osm']);
+      // Di luar run dan tanpa jejak harian: sama, tanpa Open-Meteo. Arsip PVMBG tetap
+      // diperiksa (hasilnya kosong), jadi tetap dicantumkan.
+      const luar = (await getJson('/analisis-wilayah/96.02?bahaya=longsor')).body;
+      assert.deepEqual([luar.indikasi.status, luar.jejak_indikasi?.hari.length ?? 0, luar.riwayat.status], ['tidak_tercakup', 0, 'kosong']);
+      assert.deepEqual(luar.sumber.map((s) => s.id), ['inarisk', 'batas', 'pvmbg', 'osm']);
+      // Tiap entri tetap membawa lembaga, produk, tautan, dan atribusinya.
+      for (const s of [...longsor.sumber, ...banjir.sumber]) assert.ok(s.lembaga && s.produk && /^https:\/\//.test(s.tautan) && s.atribusi, s.id);
+    });
+
     test('kode salah bentuk 400, kab/kota tak dikenal 404, bahaya tak dikenal 400, tanpa bocoran galat', async () => {
-      for (const path of ['/analisis-wilayah/9601', '/analisis-wilayah/96', "/analisis-wilayah/96.01'--", '/analisis-wilayah/96.01?bahaya=gempa', '/analisis-wilayah/96.01/peta?bahaya=x', '/analisis-wilayah/96.0a/tumpang-tindih']) {
+      for (const path of ['/analisis-wilayah/9601', '/analisis-wilayah/96', "/analisis-wilayah/96.01'--", '/analisis-wilayah/96.01?bahaya=gempa', '/analisis-wilayah/96.01/peta?bahaya=x', '/analisis-wilayah/96.0a/tumpang-tindih', '/analisis-wilayah/9601/medan', '/analisis-wilayah/96.01/medan?bahaya=gempa']) {
         const { status, body } = await getJson(path);
         assert.equal(status, 400, path);
         assert.doesNotMatch(JSON.stringify(body), /SELECT|syntax|stack|at \w+/i, path);
       }
-      for (const path of ['/analisis-wilayah/96.99', '/analisis-wilayah/96.99/peta', '/analisis-wilayah/96.99/tumpang-tindih']) {
+      for (const path of ['/analisis-wilayah/96.99', '/analisis-wilayah/96.99/peta', '/analisis-wilayah/96.99/tumpang-tindih', '/analisis-wilayah/96.99/medan']) {
         const { status, body } = await getJson(path);
         assert.equal(status, 404, path);
         assert.match(body.error, /tidak ditemukan/);
@@ -2475,6 +2509,31 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
       assert.equal(typeof a.zona[0].geometry, 'string');
     });
 
+    test('bidang kelas tinggi terluas yang bersambung: satu jalur utuh, dan tiga bidang yang terpisah', async () => {
+      // Kabupaten Potong: kelas tinggi satu jalur utuh, jadi bidang terluasnya seluruh kelas itu.
+      const jalur = (await getJson('/analisis-wilayah/96.01?bahaya=longsor')).body.bahaya;
+      const tinggi = jalur.kelas.find((k) => k.id === 'tinggi');
+      assert.equal(jalur.petak_tinggi.jumlah_bagian, 1);
+      dekat(jalur.petak_tinggi.terluas_km2, tinggi.luas_km2, 0.001, 'bidang terluas = seluruh kelas tinggi');
+      dekat(jalur.petak_tinggi.persen_kelas, 100, 0.01, 'bagian bidang terluas');
+      assert.deepEqual(jalur.petak_tinggi.bbox, [120, -3.1, 120.0475, -3]);
+      assert.equal(jalur.petak_tinggi.sambungan, 'sel_bersisian');
+
+      // Kota Tiga Bidang: 24 + 6 + 1 sel. Sel yang hanya bertemu di sudut tidak menyambung.
+      const { status, body } = await getJson('/analisis-wilayah/96.03?bahaya=longsor');
+      assert.equal(status, 200);
+      const petak = body.bahaya.petak_tinggi;
+      assert.equal(petak.jumlah_bagian, 3);
+      dekat(petak.persen_kelas, (100 * 24) / 31, 0.1, 'bagian bidang terluas dari kelas tinggi');
+      dekat(petak.terluas_km2, (body.bahaya.kelas.find((k) => k.id === 'tinggi').luas_km2 * 24) / 31, 0.01, 'luas bidang terluas');
+      // Bidang A: kolom 23–26 dan baris 5–10 dari raster yang kiri atasnya (119,9975; −2,9975).
+      for (const [i, harapan] of [120.1075, -3.0475, 120.1275, -3.0175].entries()) dekat(petak.bbox[i], harapan, 1e-6, `bbox[${i}]`);
+
+      // Wilayah tanpa sel berkelas dan bahaya tanpa kelas tinggi di sini: tidak ada bidangnya.
+      assert.equal((await getJson('/analisis-wilayah/96.02?bahaya=longsor')).body.bahaya.petak_tinggi, null);
+      assert.equal((await getJson('/analisis-wilayah/96.03?bahaya=banjir')).body.bahaya.petak_tinggi, null);
+    });
+
     test('daftar wilayah untuk pemilih hanya memuat kab/kota beserta provinsinya', async () => {
       const { status, body } = await getJson('/analisis-wilayah');
       assert.equal(status, 200);
@@ -2485,6 +2544,164 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
     test('hasil pencarian kab/kota membawa kode wilayah untuk membuka analisisnya', async () => {
       const { body } = await getJson('/geocode?q=kabupaten potong');
       assert.deepEqual(body.results.filter((r) => r.source === 'wilayah').map((r) => [r.kode, r.name]), [['96.01', 'Kabupaten Potong']]);
+    });
+
+    describe('ketinggian dan lereng tiap kelas (medan)', () => {
+      // Kota Lereng = persegi 0,1° (122,0..122,1; −3,1..−3,0), 20 × 20 sel. Rasternya
+      // berimpit dengan kelipatan 0,005°, seperti raster produksi. Longsor: kolom 1–10
+      // tinggi (200 sel), 11–15 rendah (100), 16 sedang (20), 17–20 tanpa kelas (80).
+      // Rasternya tidak punya petak banjir di sini, seperti wilayah yang petak rasternya
+      // dibuang saat seed karena seluruhnya tanpa kelas.
+      // Elevasi palsu: bidang yang naik ke timur dengan kemiringan 10°, jadi lereng
+      // semua sel 10° dan elevasi sel hanya bergantung pada kolomnya.
+      let xPiksel;
+      let ubinTerrarium;
+      let naik;
+      let px0;
+      const bidang = (px) => 100 + naik * (px - px0);
+      // Elevasi sel di kolom c (1–20) = rata-rata piksel di tapaknya, paling jauh
+      // setengah piksel dari nilai di pusat sel.
+      const elevasiKolom = (c) => 100 + naik * (xPiksel(122.0025 + (c - 1) * 0.005) - 0.5 - px0);
+      const waktuSemula = analysisNow;
+
+      before(async () => {
+        let meterPerPiksel;
+        ({ xPiksel, meterPerPiksel } = await import('../src/risk/medan-kelas.js'));
+        ({ ubinTerrarium } = await import('./fixtures/ubin-terrarium.js'));
+        naik = Math.tan((10 * Math.PI) / 180) * meterPerPiksel(-3.05);
+        px0 = Math.floor(xPiksel(122.0));
+        const square = (w, s, e, n) => `ST_Multi(ST_MakeEnvelope(${w}, ${s}, ${e}, ${n}, 4326))`;
+        const point = (lon, lat) => `ST_SetSRID(ST_MakePoint(${lon}, ${lat}), 4326)`;
+        // Kota Sempit lebih kecil dari satu sel dan tidak memuat pusat sel mana pun;
+        // Kabupaten Luas (0,5° × 0,5°, ±3.070 km²) melewati anggaran 6.000 sel.
+        await pool.query(`
+          INSERT INTO wilayah (kode, nama, tingkat, induk_kode, titik, geom) VALUES
+            ('96.04', 'Kota Lereng', 'kota', '96', ${point(122.05, -3.05)}, ${square(122, -3.1, 122.1, -3)}),
+            ('96.05', 'Kota Sempit', 'kota', '96', ${point(122.501, -3.001)}, ${square(122.5001, -3.0019, 122.5019, -3.0001)}),
+            ('96.06', 'Kabupaten Luas', 'kabupaten', '96', ${point(123.25, -3.25)}, ${square(123, -3.5, 123.5, -3)})`);
+        const selaras = "ST_AddBand(ST_MakeEmptyRaster(20, 20, 122.0, -3.0, 0.005, -0.005, 0, 0, 4326), '8BUI'::text, 0, 0)";
+        await pool.query(`
+          INSERT INTO bahaya_raster (hazard, rast) VALUES
+            ('longsor', ST_SetValues(ST_SetValues(ST_SetValues(${selaras}, 1, 1, 1, 10, 20, 3), 1, 11, 1, 5, 20, 1), 1, 16, 1, 1, 20, 2))`);
+      });
+
+      after(() => {
+        analysisNow = waktuSemula;
+      });
+
+      test('tiap kelas mendapat elevasi dan lereng sel-selnya; kelas dengan sel sedikit tidak diringkas', async () => {
+        ubinPalsu = async (_z, x, y) => ubinTerrarium(x, y, bidang);
+        const sebelum = calls.ubin;
+        const { status, body } = await getJson('/analisis-wilayah/96.04/medan?bahaya=longsor');
+        assert.equal(status, 200);
+        assert.deepEqual([body.kode, body.bahaya, body.status, body.zoom, body.langkah_contoh, body.min_sel_kelas], ['96.04', 'longsor', 'ada', 10, 1, 30]);
+        // Sumber elevasi ikut di jawaban ini, dan tidak di daftar sumber ringkasan wilayah
+        // (ringkasan tidak memakai elevasi).
+        assert.deepEqual([body.sumber.id, /^https:\/\/registry\.opendata\.aws\//.test(body.sumber.tautan)], ['terrain-tiles', true]);
+        const ringkasan = (await getJson('/analisis-wilayah/96.04?bahaya=longsor')).body;
+        assert.ok(!ringkasan.sumber.some((s) => s.id === 'terrain-tiles'));
+        assert.deepEqual(body.kelas.map((k) => [k.id, k.sel]), [['tinggi', 200], ['sedang', 20], ['rendah', 100], ['tanpa_kelas', 80]]);
+        assert.equal(body.seluruh.sel, 400);
+        const [tinggi, sedang, rendah, tanpa] = body.kelas;
+        for (const bagian of [tinggi, rendah, tanpa, body.seluruh]) assert.deepEqual(bagian.lereng_derajat, { q1: 10, median: 10, q3: 10 }, bagian.id ?? 'seluruh');
+        // 20 sel tidak cukup untuk kuartil: jumlahnya dilaporkan, ringkasannya tidak.
+        assert.deepEqual(sedang, { id: 'sedang', sel: 20, elevasi_m: null, lereng_derajat: null });
+        // Tiap kolom berisi 20 sel dengan elevasi yang sama, jadi kuartil jatuh di kolom yang bisa dihitung.
+        const toleransi = naik / 2 + 1;
+        dekat(tinggi.elevasi_m.q1, elevasiKolom(3), toleransi, 'tinggi q1 (kolom 3)');
+        dekat(tinggi.elevasi_m.median, (elevasiKolom(5) + elevasiKolom(6)) / 2, toleransi, 'tinggi median (kolom 5 dan 6)');
+        dekat(tinggi.elevasi_m.q3, elevasiKolom(8), toleransi, 'tinggi q3 (kolom 8)');
+        dekat(rendah.elevasi_m.median, elevasiKolom(13), toleransi, 'rendah median (kolom 13)');
+        dekat(tanpa.elevasi_m.median, (elevasiKolom(18) + elevasiKolom(19)) / 2, toleransi, 'tanpa kelas median (kolom 18 dan 19)');
+        dekat(body.seluruh.elevasi_m.median, (elevasiKolom(10) + elevasiKolom(11)) / 2, toleransi, 'seluruh median (kolom 10 dan 11)');
+        // Kelas tinggi di barat (rendah elevasinya), tanpa kelas di timur.
+        assert.ok(tinggi.elevasi_m.q3 < rendah.elevasi_m.q1 && rendah.elevasi_m.q3 < tanpa.elevasi_m.q1);
+        dekat(body.piksel_m, 153, 1, 'ukuran piksel elevasi');
+        assert.ok(body.ubin >= 1);
+        assert.equal(body.ubin, calls.ubin - sebelum, 'jumlah ubin yang dilaporkan = yang diambil');
+        // Permintaan kedua dijawab dari simpanan, tanpa mengambil ubin lagi.
+        const lagi = await getJson('/analisis-wilayah/96.04/medan?bahaya=longsor');
+        assert.deepEqual(lagi.body, body);
+        assert.equal(calls.ubin - sebelum, body.ubin);
+      });
+
+      test('sel di luar petak raster mana pun tetap terhitung, sebagai tanpa kelas; bahaya kedua tidak mengambil elevasi lagi', async () => {
+        ubinPalsu = async (_z, x, y) => ubinTerrarium(x, y, bidang);
+        const longsor = (await getJson('/analisis-wilayah/96.04/medan?bahaya=longsor')).body;
+        const sebelum = calls.ubin;
+        const { status, body } = await getJson('/analisis-wilayah/96.04/medan?bahaya=banjir');
+        assert.deepEqual([status, body.status, body.bahaya], [200, 'ada', 'banjir']);
+        assert.deepEqual(body.kelas.map((k) => [k.id, k.sel]), [['tanpa_kelas', 400]]);
+        assert.deepEqual(body.kelas[0].elevasi_m, body.seluruh.elevasi_m);
+        // Sel dan elevasinya sama untuk kedua bahaya; yang berbeda hanya kelasnya.
+        assert.deepEqual(body.seluruh, longsor.seluruh);
+        assert.equal(calls.ubin, sebelum, 'elevasi wilayah yang sama tidak diambil dua kali');
+      });
+
+      test('wilayah besar diambil contoh sistematis: tiap sel kedua ke timur dan ke utara', async () => {
+        ubinPalsu = async (_z, x, y) => ubinTerrarium(x, y, () => 250.25, { saringan: () => 1 });
+        const { status, body } = await getJson('/analisis-wilayah/96.06/medan?bahaya=longsor');
+        assert.deepEqual([status, body.status, body.langkah_contoh], [200, 'ada', 2]);
+        // 100 × 100 sel di dalam wilayah; yang diambil 50 × 50.
+        assert.deepEqual(body.kelas.map((k) => [k.id, k.sel]), [['tanpa_kelas', 2500]]);
+        assert.deepEqual([body.seluruh.elevasi_m, body.seluruh.lereng_derajat], [{ q1: 250, median: 250, q3: 250 }, { q1: 0, median: 0, q3: 0 }]);
+        assert.ok(body.ubin > 1 && body.ubin <= 12, `ubin ${body.ubin}`);
+      });
+
+      test('wilayah yang lebih kecil dari satu sel: tidak ada sel, tidak ada ubin yang diambil', async () => {
+        const sebelum = calls.ubin;
+        const { status, body } = await getJson('/analisis-wilayah/96.05/medan?bahaya=longsor');
+        assert.deepEqual([status, body.status, body.kelas, body.seluruh], [200, 'tanpa_sel', [], null]);
+        assert.equal(calls.ubin, sebelum);
+      });
+
+      test('sumber elevasi gagal: 503 yang bisa ditampilkan, jeda sebelum mencoba lagi, lalu pulih', async () => {
+        ubinPalsu = async () => {
+          throw new Error('HTTP 403 dari https://contoh.invalid/ubin.png');
+        };
+        let sebelum = calls.ubin;
+        const gagal = await getJson('/analisis-wilayah/96.01/medan?bahaya=longsor');
+        assert.equal(gagal.status, 503);
+        assert.equal(gagal.body.reason, 'elevasi_tidak_tersedia');
+        assert.match(gagal.body.error, /elevasi/i);
+        // Alamat sumber, kode HTTP-nya, dan jejak galat tidak ikut terkirim.
+        assert.doesNotMatch(JSON.stringify(gagal.body), /contoh|403|stack|\bat [\w.<>]+ \(/);
+        assert.ok(calls.ubin > sebelum, 'sumbernya sempat dicoba');
+        // Selama jeda, permintaan dijawab langsung tanpa mencoba sumbernya, untuk wilayah mana pun.
+        ubinPalsu = async (_z, x, y) => ubinTerrarium(x, y, () => 40);
+        sebelum = calls.ubin;
+        for (const path of ['/analisis-wilayah/96.01/medan?bahaya=longsor', '/analisis-wilayah/96.01/medan?bahaya=banjir']) {
+          const jeda = await getJson(path);
+          assert.deepEqual([jeda.status, jeda.body.reason], [503, 'elevasi_tidak_tersedia'], path);
+        }
+        assert.equal(calls.ubin, sebelum, 'tidak ada ubin yang diminta selama jeda');
+        // Hasil yang sudah tersimpan tetap dijawab selama jeda.
+        assert.equal((await getJson('/analisis-wilayah/96.04/medan?bahaya=longsor')).status, 200);
+        // Sesudah jeda: kegagalan tadi tidak tersimpan, jadi wilayah yang sama dihitung lagi.
+        analysisNow = new Date(analysisNow.getTime() + 31_000);
+        const pulih = await getJson('/analisis-wilayah/96.01/medan?bahaya=longsor');
+        assert.deepEqual([pulih.status, pulih.body.status, pulih.body.seluruh.sel], [200, 'ada', 400]);
+        assert.deepEqual(pulih.body.seluruh.elevasi_m, { q1: 40, median: 40, q3: 40 });
+        assert.ok(calls.ubin > sebelum);
+      });
+
+      // Test terakhir di berkas ini: raster banjir dihapus dan tidak dipasang lagi.
+      test('raster satu bahaya belum dimuat: bahaya itu dilaporkan begitu, yang lain tetap dihitung', async () => {
+        ubinPalsu = async (_z, x, y) => ubinTerrarium(x, y, () => 40);
+        await pool.query("DELETE FROM bahaya_raster WHERE hazard = 'banjir'");
+        const banjir = await getJson('/analisis-wilayah/96.03/medan?bahaya=banjir');
+        assert.deepEqual([banjir.status, banjir.body.status, banjir.body.bahaya, banjir.body.kelas, banjir.body.seluruh], [200, 'belum_dimuat', 'banjir', [], null]);
+        // Kota Tiga Bidang: 18 × 20 pusat sel di dalam wilayahnya.
+        const longsor = await getJson('/analisis-wilayah/96.03/medan?bahaya=longsor');
+        assert.deepEqual([longsor.status, longsor.body.status, longsor.body.seluruh.sel], [200, 'ada', 360]);
+        // Ringkasan bahaya yang rasternya belum dimuat tidak memuat kelas InaRISK, jadi
+        // tidak mencantumkannya sebagai sumber (wilayah yang belum pernah diminta, supaya
+        // bukan jawaban tersimpan).
+        const ringkasan = (await getJson('/analisis-wilayah/96.06?bahaya=banjir')).body;
+        assert.equal(ringkasan.bahaya.status, 'belum_dimuat');
+        assert.deepEqual(ringkasan.sumber.map((s) => s.id).includes('inarisk'), false);
+        assert.ok(ringkasan.sumber.some((s) => s.id === 'batas'));
+      });
     });
   });
 });
