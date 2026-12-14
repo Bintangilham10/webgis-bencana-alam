@@ -33,6 +33,17 @@ export const formatNumber = (value) => numberFormat.format(value);
 export const formatDecimal = (value, digits = 1) =>
   new Intl.NumberFormat('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: digits }).format(value);
 
+// Persen bulat dari dua hitungan ("3 dari 12" → "25"). Hitungannya diketahui persis,
+// jadi pembulatan tidak boleh mengubah artinya: bagian yang ada tidak ditulis 0, dan
+// bagian yang belum semuanya tidak ditulis 100. null bila jumlahnya nol.
+export function countPercent(part, total) {
+  if (!(total > 0)) return null;
+  const rounded = Math.round((100 * part) / total);
+  if (part > 0 && rounded === 0) return '< 1';
+  if (part < total && rounded === 100) return '> 99';
+  return String(rounded);
+}
+
 // Jarak pendek dalam meter (dibulatkan 10 m), mis. "670 m" atau "1,2 km".
 export const formatDistance = (meters) =>
   meters < 1000 ? `${formatNumber(Math.round(meters / 10) * 10)} m` : `${formatDecimal(meters / 1000)} km`;
