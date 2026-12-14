@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06T08:00:42.858Z",
-  "hash": "be8b7e434eae",
+  "updated_at": "2026-12-14T17:15:40.021Z",
+  "hash": "36cbf0ab4b89",
   "volcanoes": [
     {
       "name": "Awu",
@@ -70,11 +70,6 @@
     {
       "name": "Iya",
       "region": "Nusa Tenggara Timur",
-      "level": 2
-    },
-    {
-      "name": "Karangetang",
-      "region": "Sulawesi Utara",
       "level": 2
     },
     {
@@ -240,6 +235,11 @@
     {
       "name": "Kaba",
       "region": "Bengkulu",
+      "level": 1
+    },
+    {
+      "name": "Karangetang",
+      "region": "Sulawesi Utara",
       "level": 1
     },
     {
