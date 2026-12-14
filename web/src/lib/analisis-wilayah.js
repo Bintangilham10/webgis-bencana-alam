@@ -64,31 +64,105 @@ function fixed(value, digits) {
   if (!fixedFormats.has(digits)) fixedFormats.set(digits, new Intl.NumberFormat('id-ID', { minimumFractionDigits: digits, maximumFractionDigits: digits }));
   return fixedFormats.get(digits).format(value);
 }
-// Luas: satu desimal; di bawah 10 km² dua desimal supaya kelas sempit tidak tampil 0,0.
-export const km2 = (value) => (value == null ? '–' : fixed(value, value !== 0 && Math.abs(value) < 10 ? 2 : 1));
-export function pct(value) {
-  if (value == null) return '–';
-  if (value > 0 && value < 0.05) return '< 0,1';
-  return fixed(value, 1);
+// Pembulatan tidak boleh mengubah arti angkanya: bagian yang ada tidak ditulis nol, dan
+// bagian yang belum seluruhnya tidak ditulis 100. Server membulatkan persen ke tiga
+// desimal, jadi pemanggil yang tahu keadaannya dari angka lain (luas, jumlah bidang)
+// menyebutkannya:
+//   some    = bagian itu ada, walau persennya membulat ke 0;
+//   partial = masih ada sisa di luarnya, walau persennya membulat ke 100.
+// Hasil: 'kecil' (ada, di bawah 0,05%), 'hampir' (belum seluruhnya, dari 99,95%), atau
+// 'biasa'. Dipakai tabel (di sini) dan kalimat (lib/temuan-wilayah.js, lib/cerita-wilayah.js).
+export function shareKind(value, { some = value > 0, partial = value < 100 } = {}) {
+  if (some && value < 0.05) return 'kecil';
+  if (partial && value >= 99.95) return 'hampir';
+  return 'biasa';
 }
+// Luas yang ada tetapi di bawah setengah satuan terakhirnya (0,005 km²).
+export const areaKind = (value) => (value > 0 && value < 0.005 ? 'kecil' : 'biasa');
+
+// Luas: satu desimal; di bawah 10 km² dua desimal supaya kelas sempit tidak tampil 0,0.
+export function km2(value) {
+  if (value == null) return '–';
+  if (areaKind(value) === 'kecil') return '< 0,01';
+  return fixed(value, value !== 0 && Math.abs(value) < 10 ? 2 : 1);
+}
+const SHARE_SYMBOLS = { kecil: '< 0,1', hampir: '> 99,9' };
+export function pct(value, hints) {
+  if (value == null) return '–';
+  return SHARE_SYMBOLS[shareKind(value, hints)] ?? fixed(value, 1);
+}
+// Angka satu desimal apa adanya (untuk nilai yang sudah dibulatkan server, mis. batas selang).
+export const oneDecimal = (value) => fixed(value, 1);
 export const count = (value) => (value == null ? '–' : formatNumber(value));
 export const plural = (n, noun) => `${count(n)} ${noun}`;
 
 // ---------- Baris kelas ----------
 // Empat baris (tinggi, sedang, rendah, tanpa kelas) dengan luas dan bagian wilayahnya.
+// partial = ada baris lain yang luasnya bukan nol, jadi baris ini belum seluruh wilayah.
 // null bila raster kelas belum dimuat.
 export function classRows(bahaya) {
   if (!bahaya?.kelas) return null;
   const byId = new Map(bahaya.kelas.map((k) => [k.id, k]));
-  return CLASS_ORDER.map((id) => {
+  const rows = CLASS_ORDER.map((id) => {
     const meta = classMeta(id);
     if (id === 'tanpa_kelas') return { id, label: meta.label, color: meta.color, km2: bahaya.tanpa_kelas_km2 ?? 0, pct: bahaya.tanpa_kelas_persen ?? 0 };
     const k = byId.get(id);
     return { id, label: meta.label, color: meta.color, km2: k?.luas_km2 ?? 0, pct: k?.persen_wilayah ?? 0 };
   });
+  return rows.map((row) => ({ ...row, partial: rows.some((other) => other !== row && other.km2 > 0) }));
 }
+// Keadaan satu baris kelas untuk pembulatan persennya (lihat shareKind).
+export const rowHints = (row) => ({ some: row.km2 > 0, partial: row.partial });
+export const rowPct = (row) => pct(row.pct, rowHints(row));
 
 export const highClass = (bahaya) => bahaya?.kelas?.find((k) => k.id === 'tinggi') ?? null;
+// Keadaan bagian kelas tinggi terhadap seluruh wilayah, untuk pembulatan persennya.
+export function highHints(bahaya) {
+  const row = classRows(bahaya)?.find((r) => r.id === 'tinggi');
+  return row ? rowHints(row) : {};
+}
+
+// ---------- Fasilitas ----------
+// Apakah fasilitas dihitung terhadap kelas tinggi. Bila wilayahnya tidak punya kelas
+// tinggi (atau rasternya belum dimuat), "0 dari N di kelas tinggi" hanya mengulang hal
+// itu dan mudah terbaca sebagai "semuanya aman": yang ditulis jumlahnya saja, dengan
+// sebabnya (why untuk kalimat, short untuk kotak sempit). Satu keputusan untuk kalimat
+// temuan, bagian Fasilitas di panel, dan lembar infografis.
+export function facilityReading(summary) {
+  const { bahaya } = summary;
+  const noun = hazardNoun(bahaya.id);
+  if (bahaya.status === 'belum_dimuat') {
+    return { counted: false, why: `kelas di titiknya belum bisa dibaca selama raster kelas bahaya ${noun} belum dimuat`, short: `raster kelas ${noun} belum dimuat` };
+  }
+  if (!(highClass(bahaya)?.luas_km2 > 0)) {
+    return { counted: false, why: `wilayah ini tidak punya sel kelas ${noun} tinggi pada data ini, jadi tidak ada yang dihitung di kelas itu`, short: `tidak ada kelas ${noun} tinggi di wilayah ini` };
+  }
+  return { counted: true, why: null, short: null };
+}
+
+// ---------- Catatan kejadian ----------
+// Rentang catatan ditulis setepat tahun: sebagian laporan hanya mencatat tahun atau
+// bulan dan disimpan dengan tanggal pengganti (1 Januari, 31 Desember, atau tanggal 1),
+// jadi tanggal paling awal dan paling akhir tidak selalu tanggal kejadian sebenarnya.
+// "pada 2019" atau "2016 sampai 2024"; null bila tidak ada catatan bertanggal.
+export function recordYears(riwayat) {
+  const first = riwayat?.rentang?.awal?.slice(0, 4);
+  const last = riwayat?.rentang?.akhir?.slice(0, 4);
+  if (!first || !last) return null;
+  return first === last ? `pada ${first}` : `${first} sampai ${last}`;
+}
+
+// ---------- Perbandingan dua wilayah ----------
+// Wilayah mana yang kelas tingginya lebih luas dan mana yang bagiannya lebih besar,
+// dibandingkan pada angka yang tampil: dua angka yang tertulis sama tidak disebut
+// "lebih besar". a dan b = baris kelas tinggi; hasil 'a', 'b', atau null (sama).
+export function compareHigh(a, b) {
+  const order = (x, y, text) => {
+    if (text(x) === text(y)) return null;
+    return x > y ? 'a' : 'b';
+  };
+  return { wider: order(a.luas_km2, b.luas_km2, km2), larger: order(a.persen_wilayah, b.persen_wilayah, pct) };
+}
 
 // ---------- Kalimat dari data ----------
 // Temuan utama: satu angka dan satu kalimat. Tidak ada kalimat bila datanya tidak ada.
@@ -110,11 +184,11 @@ export function headline(summary) {
     return {
       value: '0%',
       text: `luas ${wilayah.nama} berada di kelas bahaya ${noun} tinggi.`,
-      detail: `${pct(bahaya.berkelas_persen)}% wilayah berkelas rendah atau sedang.`,
+      detail: `${pct(bahaya.berkelas_persen, { some: true, partial: bahaya.tanpa_kelas_km2 > 0 })}% wilayah berkelas rendah atau sedang.`,
     };
   }
   return {
-    value: `${pct(tinggi.persen_wilayah)}%`,
+    value: `${pct(tinggi.persen_wilayah, highHints(bahaya))}%`,
     text: `luas ${wilayah.nama} berada di kelas bahaya ${noun} tinggi.`,
     detail: `${km2(tinggi.luas_km2)} dari ${km2(wilayah.luas_km2)} km²`,
   };
@@ -176,7 +250,7 @@ export function summaryText(summary, overlap, medan = null) {
   const rows = classRows(bahaya);
   if (rows) {
     lines.push(`Kelas bahaya ${noun} InaRISK BNPB (raster ±${bahaya.resolusi_m} m, dipotong di batas wilayah):`);
-    for (const row of rows) lines.push(`- ${row.label}: ${km2(row.km2)} km² (${pct(row.pct)}%)`);
+    for (const row of rows) lines.push(`- ${row.label}: ${km2(row.km2)} km² (${rowPct(row)}%)`);
   } else lines.push(`Kelas bahaya ${noun}: ${bahaya.alasan ?? 'belum tersedia'}`);
   if (riwayat.status === 'ada' || riwayat.status === 'kosong') {
     const k = riwayat.per_kelas;
