@@ -582,9 +582,41 @@ Deploy mendarat pukul 19.35 WIB (halaman bertanggal 19.34 WIB), membawa 53 commi
 | Emulasi HP 390 × 844 dan 320 × 640 terhadap produksi | 9 dari 9 |
 | Dilihat di halaman produksi | kartu Kerentanan dasar keempat kabupaten menulis "tanah longsor < 0,1%", Kota Banda Aceh "tanah longsor 0%"; temuan medan Kota Padang, Aceh Barat (banjir), dan Puncak Jaya memakai kalimat nilai tengah tiap kelas |
 
-**Satu kejadian yang belum terjelaskan.** Pukul 19.41.30 WIB, pada satu muatan halaman di tengah putaran uji browser, lima permintaan (`/api/asisten`, `/api/earthquakes`, `/api/volcanoes`, `/api/cap`, `/api/rain-warnings/summary`) dijawab HTTP 502 oleh Caddy dalam ±80 ms. Lima permintaan lain yang dikirim pada 10 ms yang sama dijawab 200, dan permintaan 0,2 detik sesudahnya juga. Proses API tidak dinyalakan ulang: hasil medan yang dihitung pukul 19.36 masih dijawab dari memori pukul 19.44. Jadi ini bukan server mati dan bukan isi jawaban yang salah, melainkan Caddy yang sesaat gagal meneruskan sebagian permintaan ke API. Berkas `deploy/` dan cara API mendengarkan tidak berubah pada putaran-putaran ini, tetapi sebabnya belum diketahui dan tidak disimpulkan di sini: perlu baris galat di log kontainer `web` pada jam itu. Bagi pengguna, kejadian seperti ini tampak sebagai daftar gempa atau gunung api yang "gagal dimuat" sampai halaman dimuat ulang.
+**Satu kejadian yang saat itu belum terjelaskan.** Pukul 19.41.30 WIB, pada satu muatan halaman di tengah putaran uji browser, lima permintaan (`/api/asisten`, `/api/earthquakes`, `/api/volcanoes`, `/api/cap`, `/api/rain-warnings/summary`) dijawab HTTP 502 oleh Caddy dalam ±80 ms. Lima permintaan lain yang dikirim pada 10 ms yang sama dijawab 200, dan permintaan 0,2 detik sesudahnya juga. Proses API tidak dinyalakan ulang: hasil medan yang dihitung pukul 19.36 masih dijawab dari memori pukul 19.44. Jadi ini bukan server mati dan bukan isi jawaban yang salah, melainkan Caddy yang sesaat gagal meneruskan sebagian permintaan ke API. Berkas `deploy/` dan cara API mendengarkan tidak berubah pada putaran-putaran ini, tetapi sebabnya belum diketahui saat bagian ini ditulis; log kontainer `web` kemudian menjawabnya (2.14.7). Bagi pengguna, kejadian seperti ini tampak sebagai daftar gempa atau gunung api yang "gagal dimuat" sampai halaman dimuat ulang.
 
 Yang tidak terlihat dari luar: memori dan CPU server selama hitungan medan (langkah 7 di 2.14.5). Hal lain yang teramati: permintaan `/api/sintesis` pertama sesudah deploy memakan 12,1 detik. Itu hampir sama dengan batas tunggu CEWS di server (12 detik), dan BMKG memang sedang menolak akses otomatis, jadi kemungkinan itulah sebabnya; tidak diperiksa lebih jauh. Permintaan berikutnya dijawab dari simpanan dalam hitungan milidetik.
+
+#### 2.14.7 Sebab jawaban 502 itu, dan perbaikannya (14 Desember, malam)
+
+Log kontainer `web` menjawab yang di 2.14.6 dicatat belum terjelaskan. Lima baris pada pukul 19.41.31 WIB berbunyi sama, masing-masing untuk satu sambungan:
+
+```
+"msg":"read tcp 172.18.0.4:58670->172.18.0.3:3000: read: connection reset by peer" ... "uri":"/api/earthquakes?days=7" ... "status":502
+```
+
+Caddy (172.18.0.4) meneruskan permintaan lewat lima sambungan lama ke API (172.18.0.3:3000), dan kelimanya diputus dari sisi API pada saat yang sama. Sebabnya dua bawaan yang tidak cocok. Caddy menyimpan sambungan yang selesai dipakai dan memakainya ulang sampai 2 menit. Node menutup sambungan menganggur jauh lebih cepat: batasnya 5 detik, dan pada Node 24 sambungan itu ditutup pada detik ke-6. Permintaan yang tiba di sambungan itu tepat saat ditutup tidak sampai ke aplikasi; Caddy menjawabnya 502. Kelima permintaan tadi berasal dari satu muatan halaman, enam detik sesudah muatan halaman sebelumnya: uji browser yang mendahuluinya berlangsung 6,0 detik.
+
+Diulang di laptop dengan soket mentah (lima sambungan, satu permintaan, menganggur, lalu permintaan kedua di sambungan yang sama), pada Node 24.22.1:
+
+| Menganggur | Kode lama (bawaan Node) | Kode baru |
+|---|---|---|
+| 2 sampai 5,95 detik | 5 dari 5 dijawab | 5 dari 5 dijawab |
+| 6,00 detik | **5 dari 5 diputus (`ECONNRESET`)** | 5 dari 5 dijawab |
+| 6,05 dan 7 detik | sudah ditutup server (pada 6,0 detik) | 5 dari 5 dijawab |
+| 30, 65, 119, dan 125 detik | sudah ditutup server | 5 dari 5 dijawab |
+| 133 detik | sudah ditutup server | ditutup server pada 131,0 detik, sesudah batas Caddy (120 detik) |
+
+Jadi ini bukan kejadian langka yang kebetulan tertangkap uji, melainkan sesuatu yang bisa menimpa pengguna mana pun yang berbuat sesuatu enam detik sesudah permintaan sebelumnya, dan sudah ada sejak API ditaruh di belakang Caddy. Bukan akibat perubahan putaran-putaran ini.
+
+**Perbaikannya** satu aturan: pihak yang memakai ulang sambungan harus melepasnya lebih dulu daripada pihak yang menerimanya. API sekarang menahan sambungan menganggur 130 detik, di atas batas 2 menit milik Caddy (`server/src/lib/keep-alive.js`, dipasang di `server/src/index.js`). `deploy/Caddyfile` tidak diubah, jadi Caddy tidak perlu dinyalakan ulang. Tidak ada jawaban, data, atau rute yang berubah.
+
+Yang menjaganya: uji baru `server/test/keep-alive.test.js` (5 uji, memakai soket mentah) memeriksa bahwa batas API di atas batas yang berlaku di `Caddyfile` (berkas itu dibaca; bila suatu saat `keepalive` ditulis lebih panjang di sana, ujinya gagal), bahwa sambungan yang menganggur lebih lama dari batas server memang mati sedangkan yang di bawahnya dijawab, dan bahwa server yang benar-benar dijalankan `src/index.js` memakai batas itu. Skrip `server/scripts/cek-sambungan.js` (`npm run sambungan`) memeriksa hal yang sama pada server yang berjalan, juga dari dalam kontainer di produksi. Uji server sesudahnya 349 dari 349.
+
+Dua baris 502 lain di log yang sama (19.38.21 dan 19.42.48 WIB, `"msg":"NO_ERROR (remote)"`) adalah hal lain: browser uji membatalkan permintaannya sendiri (berpindah wilayah atau menutup halaman sebelum jawaban tiba), dan Caddy mencatatnya sebagai 502 walau tidak ada yang menerimanya.
+
+Yang juga terbaca dari server pada kesempatan itu (pukul 20.40 WIB, sejam sesudah deploy dan sesudah semua pemeriksaan di 2.14.6): kontainer `api` 71 MB, `db` 80 MB, `web` 30 MB; memori tersedia 467 MB dari 887 MB, swap terpakai 392 MB; kontainer `api` tidak pernah dinyalakan ulang sejak deploy. Puncak memori selama hitungan medan tidak terekam.
+
+**Sesudah perbaikan ini di-deploy:** `docker compose -f deploy/compose.yaml exec -T api node scripts/cek-sambungan.js` di server harus menulis "Keep-Alive: timeout=130" dan "5 dari 5 dijawab" (pada kode lama: "timeout=5" dan "0 dari 5"). Sesudah beberapa hari, log `web` tidak lagi memuat `connection reset by peer`.
 
 ## 3. Evaluasi suara narasi
 
