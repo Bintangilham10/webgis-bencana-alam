@@ -1,0 +1,36 @@
+{
+  "guid": "CBMiigFBVV95cUxOY0Z5SEkzQnJSUTdwbHl0SnpSNEJIcERUcE05dGluRldWbk1UYWs4U3B6WDV4aWV0WWlWNXRSWVJJQ1hJQVdZdGUtZTZTUy1jcC1rUjJkOHBtNEtTZ09ncXZwR2tyQWhSekJSMGtTZXp4RUY3X1pEZUVtQXRmNkFMOEVRN0tFQk9xcHc",
+  "title": "Banjir Jakarta-Bogor Surut, Genangan di Tangerang Masih 50 Cm - Tirto.id",
+  "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOY0Z5SEkzQnJSUTdwbHl0SnpSNEJIcERUcE05dGluRldWbk1UYWs4U3B6WDV4aWV0WWlWNXRSWVJJQ1hJQVdZdGUtZTZTUy1jcC1rUjJkOHBtNEtTZ09ncXZwR2tyQWhSekJSMGtTZXp4RUY3X1pEZUVtQXRmNkFMOEVRN0tFQk9xcHc?oc=5",
+  "source": "Tirto.id",
+  "source_url": "https://tirto.id",
+  "published_at": "2026-12-14T05:03:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-14T07:00:47.738Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi1AFBVV95cUxQZWE2anlpMkdSVkFaZ1NoaTdMVGZocTdQRmhtejExQ04zdXpjZm1EN3p4alNXdURTSnY3Tm5TbWxJRXNocHRBdldYVUs2QjFFdWxITEkxbmVrQnl5YzQ2Tl9fZWxKSVZNcFNqZjRjMWxzYU1sS29oM1REWUZPZ2pyMU5MeG1OdDR1UDhmZy1SUnNTSnFZUWFiS2pLQTRUOTd2N0ZHUm9iSkkyN0Z3RFM4SU1KRXRDemFnSFdkY2xVNGhRc3AtVUhMdHJKT0dsVXlJQ3dnVw",
+  "title": "Detik-detik Banjir Terjang Grand City Daru Tangerang, Air Naik 2 Meter dalam 5 Menit - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQZWE2anlpMkdSVkFaZ1NoaTdMVGZocTdQRmhtejExQ04zdXpjZm1EN3p4alNXdURTSnY3Tm5TbWxJRXNocHRBdldYVUs2QjFFdWxITEkxbmVrQnl5YzQ2Tl9fZWxKSVZNcFNqZjRjMWxzYU1sS29oM1REWUZPZ2pyMU5MeG1OdDR1UDhmZy1SUnNTSnFZUWFiS2pLQTRUOTd2N0ZHUm9iSkkyN0Z3RFM4SU1KRXRDemFnSFdkY2xVNGhRc3AtVUhMdHJKT0dsVXlJQ3dnVw?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://regional.kompas.com",
+  "published_at": "2026-12-14T03:23:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-14T07:00:47.738Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

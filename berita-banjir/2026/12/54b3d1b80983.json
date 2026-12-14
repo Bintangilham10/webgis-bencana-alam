@@ -1,0 +1,26 @@
+{
+  "guid": "CBMickFVX3lxTFBmejhmY3FpclNDckotTGRISW9kdHExRTNubExGTlByaUVPY3JIakNWZGgtZzZRWWRMWXhfRzU3MTlhaEdQaXZmUXRsV2NFMGJKTHUwQ0hqalZBbWFPeEEyWUVnc3I4Q1VhN2VGOHFOcWxVdw",
+  "title": "Banjir Rendam 10 Rumah di Westland Park Bogor - Demokratis.co.id",
+  "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBmejhmY3FpclNDckotTGRISW9kdHExRTNubExGTlByaUVPY3JIakNWZGgtZzZRWWRMWXhfRzU3MTlhaEdQaXZmUXRsV2NFMGJKTHUwQ0hqalZBbWFPeEEyWUVnc3I4Q1VhN2VGOHFOcWxVdw?oc=5",
+  "source": "Demokratis.co.id",
+  "source_url": "https://demokratis.co.id",
+  "published_at": "2026-12-14T06:13:24.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-14T07:00:47.738Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

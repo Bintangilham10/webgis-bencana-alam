@@ -1,0 +1,28 @@
+{
+  "guid": "CBMi0AFBVV95cUxQN3pJTFJmTURaalE1YXVrZ3VZak1adVhWNnNuZGpCX3JDLXBaNm5oOUNTWmh2NFFzS2paX1lzUkxpS29rbkFsa2FTQ1RfOHhheEdvbXlrTXQ3eF9fRGtVVm9QUk1TT2tMNkVFajF4c1ZfV3hkNVE0T2xTWEp2Vm9UOTNFbHlYenlkV0pYZHRWS2Jvb1pmWTI5UWhSblE3R3NJMDFldVFuVzVEU29paUNBM0hWVzc4di1UOFpMWFJfTDc1SzhJRUp3bzlqcmhvWVVG",
+  "title": "BBWS Mesuji Sekampung Bahas Tiga DED Pengendalian Banjir Kota Bandar Lampung - Ditjen SDA",
+  "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQN3pJTFJmTURaalE1YXVrZ3VZak1adVhWNnNuZGpCX3JDLXBaNm5oOUNTWmh2NFFzS2paX1lzUkxpS29rbkFsa2FTQ1RfOHhheEdvbXlrTXQ3eF9fRGtVVm9QUk1TT2tMNkVFajF4c1ZfV3hkNVE0T2xTWEp2Vm9UOTNFbHlYenlkV0pYZHRWS2Jvb1pmWTI5UWhSblE3R3NJMDFldVFuVzVEU29paUNBM0hWVzc4di1UOFpMWFJfTDc1SzhJRUp3bzlqcmhvWVVG?oc=5",
+  "source": "Ditjen SDA",
+  "source_url": "https://sda.pu.go.id",
+  "published_at": "2026-12-14T02:53:41.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-14T07:00:47.738Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "18.71",
+      "nama": "Kota Bandar Lampung",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "18.11",
+      "nama": "Kabupaten Mesuji",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Lampung"
+  ]
+}

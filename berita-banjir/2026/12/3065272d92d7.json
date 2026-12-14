@@ -1,0 +1,24 @@
+{
+  "guid": "CBMiggFBVV95cUxNdndkYlhlQ1JnZzhsQlhIdElKNlhxR1ZzVzEteVlFSWpNbWNGMUV0NDRvYXRrUUN5ZVpwcFhFancxOTRvUGhZTklOYnVkd18yVF9aVGphZ1NyelU0dGJ6VjR2R1VxRjNiWEtudDlYWlJLYXBiSzdXanA0dHluVFFCcUFn",
+  "title": "Banjir Rendam Riau dan Aceh Utara, 45.640 Jiwa Terdampak - Tirto.id",
+  "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNdndkYlhlQ1JnZzhsQlhIdElKNlhxR1ZzVzEteVlFSWpNbWNGMUV0NDRvYXRrUUN5ZVpwcFhFancxOTRvUGhZTklOYnVkd18yVF9aVGphZ1NyelU0dGJ6VjR2R1VxRjNiWEtudDlYWlJLYXBiSzdXanA0dHluVFFCcUFn?oc=5",
+  "source": "Tirto.id",
+  "source_url": "https://tirto.id",
+  "published_at": "2026-12-14T05:59:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-14T07:00:47.738Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.08",
+      "nama": "Kabupaten Aceh Utara",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh",
+    "Riau"
+  ]
+}
