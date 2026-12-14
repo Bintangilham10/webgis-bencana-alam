@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiO0FVX3lxTFB0VEdpZHVwQWV0OWczUlJMMWoyUGRvRndSTVFjTHIwcFlWSmdpVnJ2b1NvWTNfRWxsQlZB",
+  "title": "Rekam Longsor di Cianjur, Seorang Warga Tewas Tertimbun - Howl.Link",
+  "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFB0VEdpZHVwQWV0OWczUlJMMWoyUGRvRndSTVFjTHIwcFlWSmdpVnJ2b1NvWTNfRWxsQlZB?oc=5",
+  "source": "Howl.Link",
+  "source_url": "https://t.co",
+  "published_at": "2026-12-14T14:47:02.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-14T16:15:38.789Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.03",
+      "nama": "Kabupaten Cianjur",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

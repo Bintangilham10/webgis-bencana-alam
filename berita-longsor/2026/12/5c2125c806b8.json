@@ -1,0 +1,41 @@
+{
+  "guid": "CBMitgFBVV95cUxNYjFtZmNlbDNWY1Q0SFVLaGE5Nm1CQ05adWdXZGJ5d0hxd3g1T2pjRzJlMzUwbkdLZFF3WU5odG9nY1hyV3pmYnFWQ2xBSzlKa1BYazZlVVlLTWJ4ajZjSkJ5RHZ5RnBSejNuRGN6MXRwZFEySW5mWkZoY2dvR20zV3huRl9mT2I1RklleXJyc2tjSldzNDdrUHJXRjgtdlVvYWFqMjNOSFZNaVZPSEhVak1XbGlKd9IBuwFBVV95cUxPZllNbXNjUGk0alotNU1WTWMzTU1BVl9oZU9tc0djRG1OenU0U1lfOG9hYUQ3cFB5T3pTZjVpWmVyZHJDY200bEdtTGpTb0NkWlhSVS0yazVQMDNzT0RWSW1CRFdzWEtoUmg4RTctaVBVUkZNT0NPUE9MeFVvSno2Wkt3ajJXM3pnRGVPeW8yVUJLeG1xV25TQ1FtWDNLck0yN2lqUGVXeDhvamYxdW5uUTBVTnRzeG1ScG5j",
+  "title": "Longsor di Jalan Provinsi Garut-Tasikmalaya, Lalu Lintas Sempat Terganggu - Ayo Bandung - Ayo Bandung",
+  "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNYjFtZmNlbDNWY1Q0SFVLaGE5Nm1CQ05adWdXZGJ5d0hxd3g1T2pjRzJlMzUwbkdLZFF3WU5odG9nY1hyV3pmYnFWQ2xBSzlKa1BYazZlVVlLTWJ4ajZjSkJ5RHZ5RnBSejNuRGN6MXRwZFEySW5mWkZoY2dvR20zV3huRl9mT2I1RklleXJyc2tjSldzNDdrUHJXRjgtdlVvYWFqMjNOSFZNaVZPSEhVak1XbGlKd9IBuwFBVV95cUxPZllNbXNjUGk0alotNU1WTWMzTU1BVl9oZU9tc0djRG1OenU0U1lfOG9hYUQ3cFB5T3pTZjVpWmVyZHJDY200bEdtTGpTb0NkWlhSVS0yazVQMDNzT0RWSW1CRFdzWEtoUmg4RTctaVBVUkZNT0NPUE9MeFVvSno2Wkt3ajJXM3pnRGVPeW8yVUJLeG1xV25TQ1FtWDNLck0yN2lqUGVXeDhvamYxdW5uUTBVTnRzeG1ScG5j?oc=5",
+  "source": "Ayo Bandung",
+  "source_url": "https://www.ayobandung.com",
+  "published_at": "2026-12-14T12:46:04.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-14T16:15:38.789Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.06",
+      "nama": "Kabupaten Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.78",
+      "nama": "Kota Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.05",
+      "nama": "Kabupaten Garut",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
