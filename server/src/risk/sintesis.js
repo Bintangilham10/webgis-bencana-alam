@@ -101,6 +101,34 @@ export function combine(c, ind = {}) {
   };
 }
 
+// Kerentanan dasar (konteks, tidak ikut status): bagian luas kab/kota yang berkelas
+// tinggi di peta bahaya InaRISK, dari tabel wilayah_bahaya (hitung sel utuh).
+//
+// Persennya dibulatkan satu desimal, jadi kelas tinggi yang ada tetapi di bawah 0,05%
+// luas wilayah menjadi 0, sama dengan wilayah yang memang tidak punya kelas tinggi.
+// Luasnya ikut dikirim supaya pembaca jawaban bisa membedakan tiga keadaan, tanpa
+// mengubah angka persen yang sudah dipakai klien lama:
+//   luas null   tidak ada baris untuk bahaya itu: datanya belum tersedia;
+//   luas 0      barisnya ada dan tidak ada sel berkelas tinggi: nol terukur;
+//   luas > 0    ada kelas tinggi, sekecil apa pun; persennya boleh membulat ke 0.
+// Luas tidak dibulatkan lagi di sini, supaya luas yang ada tidak pernah menjadi 0.
+// areas = { banjir_km2, longsor_km2 } (null bila barisnya tidak ada), atau null bila
+// kab/kota itu tidak punya baris sama sekali. regionKm2 = luas kab/kota.
+export const EXPOSURE_HAZARDS = ['banjir', 'longsor'];
+export function exposureOf(areas, regionKm2) {
+  if (!areas) return null;
+  const read = EXPOSURE_HAZARDS.map((hazard) => {
+    const stored = areas[`${hazard}_km2`];
+    return [hazard, stored === null || stored === undefined ? null : Number(stored)];
+  });
+  // Urutan hitungnya sama dengan sebelum luas ikut dikirim, supaya tidak ada persen yang bergeser.
+  const share = (km2) => (km2 === null || !regionKm2 ? null : Math.round(((100 * km2) / regionKm2) * 10) / 10);
+  return Object.fromEntries([
+    ...read.map(([hazard, km2]) => [`${hazard}_tinggi_pct`, share(km2)]),
+    ...read.map(([hazard, km2]) => [`${hazard}_tinggi_km2`, km2]),
+  ]);
+}
+
 // Kunci hitungan nasional; tiap kab/kota masuk tepat satu kunci.
 export function countKey({ status, state }) {
   if (state === 'tanpa_data' || state === 'belum_pasti') return 'belum_pasti';

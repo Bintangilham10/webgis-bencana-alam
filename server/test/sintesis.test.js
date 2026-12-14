@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { agreement, capLevel, combine, countKey, quakeRule, volcanoLevel } from '../src/risk/sintesis.js';
+import { agreement, capLevel, combine, countKey, exposureOf, quakeRule, volcanoLevel } from '../src/risk/sintesis.js';
 
 const NONE = { hujan: null, banjir: null, longsor: null };
 
@@ -75,6 +75,55 @@ describe('aturan komponen', () => {
     assert.equal(volcanoLevel(1), 0);
     assert.equal(volcanoLevel(3), 2);
     assert.equal(volcanoLevel(4), 3);
+  });
+});
+
+describe('kerentanan dasar: persen satu desimal ditemani luasnya', () => {
+  // Semua angka di sini buatan. Luas wilayah 2.000 km², jadi 1 km² = 0,05%.
+  const dari = (banjir, longsor, luas = 2000) => exposureOf({ banjir_km2: banjir, longsor_km2: longsor }, luas);
+
+  test('persen lama tidak berubah bentuk maupun nilainya, dan luas kelas tinggi ikut dikirim', () => {
+    assert.deepEqual(dari(496, 1.9), { banjir_tinggi_pct: 24.8, longsor_tinggi_pct: 0.1, banjir_tinggi_km2: 496, longsor_tinggi_km2: 1.9 });
+    assert.deepEqual(Object.keys(dari(496, 1.9)), ['banjir_tinggi_pct', 'longsor_tinggi_pct', 'banjir_tinggi_km2', 'longsor_tinggi_km2']);
+  });
+
+  test('kelas tinggi yang ada tetapi di bawah 0,05% luas: persennya 0, luasnya tetap di atas nol', () => {
+    // 0,6 km² dari 24.711 km² = 0,0024%: keadaan seperti ini pernah tampil "0%".
+    const sempit = exposureOf({ banjir_km2: 7215.6, longsor_km2: 0.6 }, 24711);
+    assert.deepEqual([sempit.longsor_tinggi_pct, sempit.longsor_tinggi_km2], [0, 0.6]);
+    assert.equal(sempit.banjir_tinggi_pct, 29.2);
+    // Luas sekecil apa pun tidak dibulatkan menjadi 0.
+    assert.equal(dari(0.0004, 0).banjir_tinggi_km2, 0.0004);
+  });
+
+  test('di sekitar batas pembulatan: 0,045% menjadi 0, dan 0,05% ke atas menjadi 0,1', () => {
+    assert.deepEqual([dari(0.9, 0).banjir_tinggi_pct, dari(0.9, 0).banjir_tinggi_km2], [0, 0.9]);
+    assert.equal(dari(1, 0).banjir_tinggi_pct, 0.1);
+    assert.equal(dari(1.1, 0).banjir_tinggi_pct, 0.1);
+    assert.equal(dari(2.9, 0).banjir_tinggi_pct, 0.1);
+    assert.equal(dari(3.1, 0).banjir_tinggi_pct, 0.2);
+    // Hitung sel utuh bisa sedikit melebihi luas wilayah; angkanya dikirim apa adanya.
+    assert.equal(dari(2100, 0).banjir_tinggi_pct, 105);
+    assert.equal(dari(2000, 0).banjir_tinggi_pct, 100);
+  });
+
+  test('nol terukur, bahaya tanpa baris, dan kab/kota tanpa baris adalah tiga keadaan berbeda', () => {
+    assert.deepEqual(dari(0, 0), { banjir_tinggi_pct: 0, longsor_tinggi_pct: 0, banjir_tinggi_km2: 0, longsor_tinggi_km2: 0 });
+    // max(...) FILTER memberi null bila baris bahaya itu tidak ada.
+    assert.deepEqual(dari(12, null), { banjir_tinggi_pct: 0.6, longsor_tinggi_pct: null, banjir_tinggi_km2: 12, longsor_tinggi_km2: null });
+    assert.deepEqual(exposureOf({ banjir_km2: 12 }, 2000), { banjir_tinggi_pct: 0.6, longsor_tinggi_pct: null, banjir_tinggi_km2: 12, longsor_tinggi_km2: null });
+    assert.equal(exposureOf(undefined, 2000), null);
+    assert.equal(exposureOf(null, 2000), null);
+  });
+
+  test('luas wilayah yang tidak diketahui: persen null, luas kelas tetap dikirim', () => {
+    for (const luas of [0, null, undefined]) {
+      assert.deepEqual(exposureOf({ banjir_km2: 12, longsor_km2: 0 }, luas), { banjir_tinggi_pct: null, longsor_tinggi_pct: null, banjir_tinggi_km2: 12, longsor_tinggi_km2: 0 });
+    }
+  });
+
+  test('luas yang tiba sebagai teks dibaca sebagai angka', () => {
+    assert.deepEqual(dari('496', '0'), { banjir_tinggi_pct: 24.8, longsor_tinggi_pct: 0, banjir_tinggi_km2: 496, longsor_tinggi_km2: 0 });
   });
 });
 
