@@ -4,12 +4,16 @@
 // ketukan cerita yang memakai kalimat yang sama. Jalankan di e2e/: npm run test:skrip
 //
 // Semua angka di berkas ini buatan untuk pengujian, bukan data wilayah sungguhan.
+// Kalimat yang sama diperiksa terhadap data semua kab/kota oleh scripts/cek-narasi.mjs
+// (npm run narasi): angka buatan hanya menguji keadaan yang terpikir oleh penulis ujinya.
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { buildScenes } from '../../web/src/lib/cerita-wilayah.js';
+import { classRows, compareHigh, facilityReading, headline, km2, pct, recordYears, rowPct, shareKind, summaryText } from '../../web/src/lib/analisis-wilayah.js';
+import { buildScenes, naturalShare } from '../../web/src/lib/cerita-wilayah.js';
 import { usedSources } from '../../web/src/lib/medan-kelas.js';
-import { buildFindings, EVIDENCE, groupFindings, recordsReading } from '../../web/src/lib/temuan-wilayah.js';
-import { snapshotOf, terrainPart } from '../../web/src/ui/infografis-wilayah.js';
+import { buildFindings, EVIDENCE, groupFindings, normalKind, patchReading, recordsReading } from '../../web/src/lib/temuan-wilayah.js';
+import { readingHtml } from '../../web/src/ui/analisis-wilayah.js';
+import { patchHeadline, snapshotOf, terrainPart } from '../../web/src/ui/infografis-wilayah.js';
 
 const SUMBER = ['inarisk', 'batas', 'pvmbg', 'open-meteo', 'osm'].map((id) => ({ id, lembaga: id, produk: `produk ${id}`, tautan: `https://contoh.test/${id}`, atribusi: id }));
 const kelas = (rendah, sedang, tinggi) => [
@@ -154,12 +158,54 @@ describe('temuan wilayah: peta bahaya', () => {
     assert.match(teks(temuan({ summary: ringkasan({ bahaya: { status: 'belum_dimuat' } }) }), 'kelas'), /belum dimuat ke basis data ini/);
   });
 
+  const petak = (persen, jumlah) => ({ terluas_km2: persen * 4, persen_kelas: persen, jumlah_bagian: jumlah, bbox: [0, 0, 1, 1] });
+
   test('bidang terluas: kata-katanya mengikuti bagiannya terhadap seluruh kelas tinggi', () => {
-    const dengan = (persen) => teks(temuan({ summary: ringkasan({ bahaya: { petak_tinggi: { terluas_km2: persen * 4, persen_kelas: persen, jumlah_bagian: 9, bbox: [0, 0, 1, 1] } } }) }), 'petak');
-    assert.equal(dengan(100), 'Kelas tinggi berupa satu bidang yang bersambung seluas 400,0 km².');
+    const dengan = (persen, jumlah = 9) => teks(temuan({ summary: ringkasan({ bahaya: { petak_tinggi: petak(persen, jumlah) } }) }), 'petak');
+    assert.equal(dengan(100, 1), 'Kelas tinggi berupa satu bidang yang bersambung seluas 400,0 km².');
     assert.equal(dengan(62.5), 'Lebih dari separuh kelas tinggi (62,5%) berada di satu bidang yang bersambung seluas 250,0 km².');
     assert.equal(dengan(40), 'Bidang kelas tinggi terluas yang bersambung seluas 160,0 km², 40,0% dari seluruh kelas tinggi.');
     assert.equal(dengan(20), 'Kelas tinggi tidak terkumpul di satu tempat: bidang terluasnya yang bersambung (80,0 km²) hanya 20,0% dari seluruh kelas tinggi.');
+    // Di bawah 99,5% jumlah bidangnya tidak disebut, dan kalimatnya tetap benar untuk berapa pun bidangnya.
+    assert.equal(dengan(99.4, 3), 'Lebih dari separuh kelas tinggi (99,4%) berada di satu bidang yang bersambung seluas 397,6 km².');
+  });
+
+  // Keadaan ini ditemukan pada data sungguhan (14 Des 2026): sembilan bidang, yang
+  // terluas 99,622% kelas tinggi, ditulis "satu bidang" karena persennya ≥ 99,5.
+  test('jumlah bidang dibaca dari geometrinya: persentase bidang terluas tidak pernah menjadikannya "satu bidang"', () => {
+    for (const persen of [99.5, 99.622, 99.95, 99.999, 100]) {
+      const summary = ringkasan({ bahaya: { petak_tinggi: petak(persen, 9) } });
+      const panel = teks(temuan({ summary }), 'petak');
+      const lisan = teks(temuan({ summary }, { spoken: true }), 'petak');
+      const cerita = buildScenes({ summary, records: [] }).find((scene) => scene.id === 'petak').beats[0].text;
+      const lembar = patchHeadline(petak(persen, 9), 'Kabupaten Uji Satu');
+      for (const text of [panel, lisan, cerita, lembar]) {
+        assert.match(text, /9 bidang/, text);
+        assert.doesNotMatch(text, /berupa satu bidang|(^|[^\d.,])100(,0)?(%| persen)/, text);
+      }
+      // Bagian yang membulat ke 100% selagi bidangnya masih beberapa ditulis "lebih dari 99,9%".
+      for (const text of [panel, lembar]) assert.equal(/lebih dari 99,9%/.test(text), persen >= 99.95, text);
+      for (const text of [lisan, cerita]) assert.equal(/lebih dari 99,9 persen/.test(text), persen >= 99.95, text);
+    }
+    const summary = ringkasan({ bahaya: { petak_tinggi: petak(99.622, 9) } });
+    assert.equal(teks(temuan({ summary }), 'petak'), 'Kelas tinggi terdiri dari 9 bidang. Bidang terluas mencakup 398,5 km² atau 99,6% dari total luas kelas tinggi.');
+    assert.equal(
+      buildScenes({ summary, records: [] }).find((scene) => scene.id === 'petak').beats[0].text,
+      'Kelas tinggi di Kabupaten Uji Satu terdiri dari 9 bidang. Bidang terluas mencakup 398,5 kilometer persegi atau 99,6 persen dari total luas kelas tinggi.',
+    );
+    assert.equal(patchHeadline(petak(99.622, 9), 'Kabupaten Uji Satu'), 'Dari 9 bidang kelas tinggi di Kabupaten Uji Satu, yang terluas mencakup 99,6% dari total luas kelas tinggi.');
+    assert.equal(patchHeadline(petak(99.999, 2), 'Kabupaten Uji Satu'), 'Dari 2 bidang kelas tinggi di Kabupaten Uji Satu, yang terluas mencakup lebih dari 99,9% dari total luas kelas tinggi.');
+  });
+
+  test('"satu bidang" hanya untuk kelas tinggi yang memang satu bidang, di panel, cerita, dan lembar', () => {
+    const satu = ringkasan({ bahaya: { petak_tinggi: petak(100, 1) } });
+    assert.equal(buildScenes({ summary: satu, records: [] }).find((scene) => scene.id === 'petak').beats[0].text, 'Kelas tinggi di Kabupaten Uji Satu berupa satu bidang yang bersambung, seluas 400 kilometer persegi.');
+    assert.equal(patchHeadline(petak(100, 1), 'Kabupaten Uji Satu'), 'Kelas tinggi di Kabupaten Uji Satu berupa satu bidang yang bersambung.');
+    assert.deepEqual([patchReading(petak(100, 1)).single, patchReading(petak(100, 2)).single, patchReading(petak(99.7, 1)).dominant], [true, false, false]);
+    // Dua bidang pun bukan satu bidang, walau yang kedua hanya serpihan di garis batas.
+    assert.equal(teks(temuan({ summary: ringkasan({ bahaya: { petak_tinggi: petak(99.997, 2) } }) }), 'petak'), 'Kelas tinggi terdiri dari 2 bidang. Bidang terluas mencakup 400,0 km² atau lebih dari 99,9% dari total luas kelas tinggi.');
+    // Halaman bidang terluas untuk bagian yang lain: bagiannya dulu, lalu letaknya.
+    assert.equal(patchHeadline(petak(55.8, 38), 'Kabupaten Uji Satu'), '55,8% dari seluruh kelas tinggi di Kabupaten Uji Satu berada di satu bidang yang bersambung.');
   });
 
   test('luas gabungan: bertumpang, hampir tidak bertumpang, atau hanya satu bahaya yang punya kelas tinggi', () => {
@@ -167,6 +213,10 @@ describe('temuan wilayah: peta bahaya', () => {
     assert.equal(dengan({}), 'Kelas tinggi banjir (120,0 km²) dan kelas tinggi longsor (400,0 km²) bertumpang tindih di 30,0 km²; gabungan uniknya 49,0% wilayah, bukan jumlah dua persentasenya.');
     // Irisan di bawah 1% dari kelas tinggi yang lebih sempit.
     assert.equal(dengan({ irisan: { luas_km2: 0.4, persen_wilayah: 0.04 }, gabungan: { luas_km2: 519.6, persen_wilayah: 52 } }), 'Kelas tinggi banjir (120,0 km²) dan kelas tinggi longsor (400,0 km²) hampir tidak bertumpang tindih (0,40 km²); gabungan uniknya 52,0% wilayah.');
+    // Irisan yang persis nol bukan "hampir tidak": tidak ada sel yang berkelas tinggi di keduanya.
+    assert.equal(dengan({ irisan: { luas_km2: 0, persen_wilayah: 0 }, gabungan: { luas_km2: 520, persen_wilayah: 52 } }), 'Kelas tinggi banjir (120,0 km²) dan kelas tinggi longsor (400,0 km²) tidak bertumpang tindih pada data ini; gabungan uniknya 52,0% wilayah.');
+    // Irisan yang ada tetapi sangat sempit tidak ditulis 0,00 km².
+    assert.equal(dengan({ irisan: { luas_km2: 0.0026, persen_wilayah: 0 }, gabungan: { luas_km2: 520, persen_wilayah: 52 } }), 'Kelas tinggi banjir (120,0 km²) dan kelas tinggi longsor (400,0 km²) hampir tidak bertumpang tindih (kurang dari 0,01 km²); gabungan uniknya 52,0% wilayah.');
     assert.equal(dengan({ banjir_tinggi: { luas_km2: 0, persen_wilayah: 0 }, irisan: { luas_km2: 0, persen_wilayah: 0 } }), 'Dari dua bahaya yang dipetakan, hanya longsor yang punya kelas tinggi di wilayah ini (400,0 km²); kelas tinggi banjir tidak ada pada data ini.');
     assert.equal(dengan({ banjir_tinggi: { luas_km2: 0, persen_wilayah: 0 }, longsor_tinggi: { luas_km2: 0, persen_wilayah: 0 } }), null);
   });
@@ -201,6 +251,17 @@ describe('temuan wilayah: medan', () => {
     );
   });
 
+  test('rentang tengah yang ujungnya sama pada angka yang tampil ditulis bertemu di ujung itu, bukan "tidak bertumpang"', () => {
+    // Tinggi 14,0–22,0° dan sedang 9,0–14,0°: keduanya memuat 14,0°.
+    const sentuh = medan({ ...MEDAN_SEARAH, sedang: [500, q(9, 12, 14), q(150, 320, 500)] });
+    assert.equal(teks(temuan({ summary: ringkasan(), terrain: sentuh }), 'medan-tumpang'), 'Separuh sel kelas tinggi berlereng 14,0–22,0°, dan separuh sel kelas sedang 9,0–14,0°: kedua rentang itu bertemu tepat di 14,0°.');
+    assert.equal(teks(temuan({ summary: ringkasan(), terrain: sentuh }, { spoken: true }), 'medan-tumpang'), 'Separuh sel kelas tinggi berlereng 14 sampai 22 derajat, dan separuh sel kelas sedang 9 sampai 14 derajat: kedua rentang itu bertemu tepat di 14 derajat.');
+    // Banjir, ketinggian dalam meter bulat: 5–6 m dan 6–8 m.
+    const banjir = ringkasan({ bahaya: { id: 'banjir' }, riwayat: { status: 'tanpa_inventaris', alasan: 'uji', jumlah: null } });
+    const dataran = medan({ tinggi: [900, q(0.1, 0.2, 0.4), q(5, 6, 6)], rendah: [300, q(0.2, 0.3, 0.5), q(6, 7, 8)] }, { bahaya: 'banjir' });
+    assert.equal(teks(temuan({ summary: banjir, terrain: dataran }), 'medan-tumpang'), 'Separuh sel kelas tinggi berada di ketinggian 5–6 m, dan separuh sel kelas rendah 6–8 m: kedua rentang itu bertemu tepat di 6 m.');
+  });
+
   test('banjir dibaca dari ketinggian: kelas lebih rendah yang letaknya lebih rendah adalah urutan yang berlawanan', () => {
     const banjir = ringkasan({ bahaya: { id: 'banjir' }, riwayat: { status: 'tanpa_inventaris', alasan: 'uji', jumlah: null } });
     const lembah = medan({ tinggi: [900, q(0.2, 0.6, 1.1), q(3, 8, 20)], sedang: [400, q(1, 2, 4), q(15, 40, 80)], rendah: [300, q(3, 6, 9), q(60, 150, 300)] }, { bahaya: 'banjir' });
@@ -233,6 +294,24 @@ describe('temuan wilayah: kejadian tercatat, fasilitas, dan indikasi', () => {
     assert.match(dengan(50, banding(20, [11.2, 33], 40)), /Catatan lebih jarang di kelas tinggi daripada bila tersebar merata menurut luas\.$/);
     // Di bawah sepuluh catatan tidak ada tafsiran.
     assert.equal(dengan(9, banding(60, [30, 85], 40)), '9 catatan gerakan tanah PVMBG jatuh di dalam Kabupaten Uji Satu: terlalu sedikit untuk dibandingkan dengan luas kelas.');
+    // Catatannya cukup, tetapi tidak ada luas kelas untuk dibandingkan: alasannya bukan "terlalu sedikit".
+    assert.equal(dengan(25, null), '25 catatan gerakan tanah PVMBG jatuh di dalam Kabupaten Uji Satu; raster kelas bahaya belum dimuat, jadi belum bisa dibandingkan dengan luas kelas.');
+  });
+
+  test('wilayah tanpa kelas tinggi: catatan tidak dibandingkan dengan kelas yang luasnya nol', () => {
+    const barisNol = banding(0, [0, 24.2], 0).map((row) => (row.kelas === 'tinggi' ? { ...row, catatan: 0, rasio: null } : row));
+    const tanpaTinggi = ringkasan({ bahaya: { kelas: kelas(40, 50, 0), petak_tinggi: null }, riwayat: { status: 'ada', jumlah: 12, rentang: { awal: '2017-01-01', akhir: '2024-05-01' }, per_kelas: { rendah: 5, sedang: 7, tinggi: 0, tanpa_nilai: 0 }, banding_luas: barisNol } });
+    const kalimat = teks(temuan({ summary: tanpaTinggi }), 'catatan');
+    assert.equal(kalimat, 'Dari 12 catatan gerakan tanah PVMBG, tidak ada catatan yang jatuh di kelas tinggi; kelas itu tidak ada di wilayah ini pada data ini. Perbandingan dengan luas kelas tinggi tidak dibuat.');
+    assert.doesNotMatch(kalimat, /0,0%|selang|belum menunjukkan/);
+    // Panel (di bawah tabel) dan cerita memakai bacaan yang sama.
+    assert.match(readingHtml(tanpaTinggi), /Tidak ada catatan yang jatuh di kelas tinggi; kelas itu tidak ada di wilayah ini pada data ini\. Perbandingan dengan luas kelas tinggi tidak dibuat\./);
+    const cerita = buildScenes({ summary: tanpaTinggi, records: [] }).find((scene) => scene.id === 'catatan').text;
+    assert.match(cerita, /Tidak ada catatan yang jatuh di kelas tinggi; kelas itu tidak ada/);
+    assert.doesNotMatch(cerita, /selang 95 persen/);
+    // Kelas tinggi yang ada tetapi sempit: luasnya (dibulatkan server ke 0,0) tidak ditulis 0,0%.
+    const sempit = ringkasan({ bahaya: { kelas: [{ id: 'rendah', luas_km2: 400, persen_wilayah: 40 }, { id: 'sedang', luas_km2: 499.7, persen_wilayah: 49.97 }, { id: 'tinggi', luas_km2: 0.3, persen_wilayah: 0.03 }] }, riwayat: { status: 'ada', jumlah: 12, banding_luas: barisNol } });
+    assert.match(teks(temuan({ summary: sempit }), 'catatan'), /jatuh di kelas tinggi, yang luasnya kurang dari 0,1% wilayah\./);
   });
 
   test('arsip kosong tidak berarti tidak pernah longsor; banjir tidak meminjam arsip longsor', () => {
@@ -241,23 +320,44 @@ describe('temuan wilayah: kejadian tercatat, fasilitas, dan indikasi', () => {
   });
 
   test('bacaan catatan untuk tabel panel dan untuk cerita memakai angka yang sama dengan satuan yang berbeda', () => {
+    const dengan = (jumlah, baris) => ringkasan({ riwayat: { status: 'ada', jumlah, banding_luas: baris } });
     const baris = banding(60, [46.2, 72.4], 40);
-    assert.equal(recordsReading(baris, 50).share, '60,0% catatan (selang 95% 46,2–72,4%) jatuh di kelas tinggi, yang luasnya 40,0% wilayah');
-    assert.equal(recordsReading(baris, 50, { spoken: true }).share, '60 persen catatan (selang 95 persen 46,2 sampai 72,4) jatuh di kelas tinggi, yang luasnya 40 persen wilayah');
-    assert.equal(recordsReading(baris, 9).share, null);
-    assert.equal(recordsReading(null, 50), null);
+    assert.equal(recordsReading(dengan(50, baris)).share, '60,0% catatan (selang 95% 46,2–72,4%) jatuh di kelas tinggi, yang luasnya 40,0% wilayah');
+    assert.equal(recordsReading(dengan(50, baris), { spoken: true }).share, '60 persen catatan (selang 95 persen 46,2 sampai 72,4) jatuh di kelas tinggi, yang luasnya 40 persen wilayah');
+    assert.equal(recordsReading(dengan(9, baris)).share, null);
+    assert.equal(recordsReading(dengan(50, null)), null);
+    // Semua catatan di kelas tinggi: 100% yang memang seluruhnya tetap ditulis 100.
+    const semua = banding(100, [92.9, 100], 40).map((row) => (row.kelas === 'tinggi' ? { ...row, catatan: 50 } : { ...row, catatan: 0 }));
+    assert.equal(recordsReading(dengan(50, semua)).share, '100,0% catatan (selang 95% 92,9–100,0%) jatuh di kelas tinggi, yang luasnya 40,0% wilayah');
   });
 
   test('fasilitas: hitungan bila ada, dan keterbatasan peta bila tidak ada yang terpetakan', () => {
     assert.equal(teks(temuan({ summary: ringkasan() }), 'fasilitas'), '7 dari 50 fasilitas yang terpetakan di OpenStreetMap berada di sel kelas tanah longsor tinggi.');
     assert.match(teks(temuan({ summary: ringkasan({ fasilitas: { status: 'kosong', jumlah: 0, di_kelas_tinggi: 0, per_kategori: [] } }) }), 'fasilitas'), /keterbatasan peta, bukan bukti fasilitasnya tidak ada\.$/);
+    // Tanpa kelas tinggi di wilayahnya, "0 dari N di kelas tinggi" tidak ditulis sebagai temuan.
+    const fasilitas = { status: 'ada', jumlah: 19, di_kelas_tinggi: 0, per_kategori: [] };
+    const harap = '19 fasilitas yang terpetakan di OpenStreetMap berada di dalam Kabupaten Uji Satu; wilayah ini tidak punya sel kelas tanah longsor tinggi pada data ini, jadi tidak ada yang dihitung di kelas itu.';
+    assert.equal(teks(temuan({ summary: ringkasan({ fasilitas, bahaya: { kelas: kelas(40, 50, 0), petak_tinggi: null } }) }), 'fasilitas'), harap);
+    assert.equal(teks(temuan({ summary: ringkasan({ fasilitas, bahaya: { status: 'tanpa_kelas', kelas: kelas(0, 0, 0), petak_tinggi: null } }) }), 'fasilitas'), harap);
+    assert.equal(
+      teks(temuan({ summary: ringkasan({ fasilitas, bahaya: { status: 'belum_dimuat', kelas: null, petak_tinggi: null } }) }), 'fasilitas'),
+      '19 fasilitas yang terpetakan di OpenStreetMap berada di dalam Kabupaten Uji Satu; kelas di titiknya belum bisa dibaca selama raster kelas bahaya tanah longsor belum dimuat.',
+    );
+    // Keputusannya satu untuk kalimat temuan, bagian Fasilitas di panel, dan lembar.
+    assert.deepEqual(facilityReading(ringkasan()), { counted: true, why: null, short: null });
+    const tanpaTinggi = facilityReading(ringkasan({ bahaya: { kelas: kelas(40, 50, 0), petak_tinggi: null } }));
+    assert.deepEqual([tanpaTinggi.counted, tanpaTinggi.short], [false, 'tidak ada kelas tanah longsor tinggi di wilayah ini']);
+    assert.match(tanpaTinggi.why, /^wilayah ini tidak punya sel kelas tanah longsor tinggi pada data ini/);
+    const banjir = facilityReading(ringkasan({ bahaya: { id: 'banjir', status: 'belum_dimuat', kelas: null, petak_tinggi: null } }));
+    assert.deepEqual([banjir.counted, banjir.short], [false, 'raster kelas banjir belum dimuat']);
   });
 
   test('indikasi: level dan hujan hari puncak, Normal, atau alasan tidak tersedia; jejak hanya bila cukup hari', () => {
     assert.equal(teks(temuan({ summary: ringkasan() }), 'indikasi'), 'Indikasi SIGAP tanah longsor 14–16 Des: Waspada. Puncaknya 15 Des, dengan prakiraan hujan 31,4 mm di titik penentu.');
+    // Normal tanpa uraian per hari (run beraturan lama): levelnya saja, tanpa alasan.
     const normal = ringkasan();
     normal.indikasi = { ...normal.indikasi, level: 0, label: 'Normal' };
-    assert.equal(teks(temuan({ summary: normal }), 'indikasi'), 'Indikasi SIGAP tanah longsor 14–16 Des: Normal; prakiraan hujan di titik pantau tidak mencapai ambang pemicu.');
+    assert.equal(teks(temuan({ summary: normal }), 'indikasi'), 'Indikasi SIGAP tanah longsor 14–16 Des: Normal.');
     const lewat = ringkasan({ indikasi: { status: 'kedaluwarsa', alasan: 'Prakiraan run terakhir sudah lewat.' } });
     assert.equal(teks(temuan({ summary: lewat }), 'indikasi'), 'Indikasi tiga hari tidak tersedia saat ini: Prakiraan run terakhir sudah lewat.');
     // Jejak harian: enam hari belum disebut, tujuh hari disebut.
@@ -265,6 +365,53 @@ describe('temuan wilayah: kejadian tercatat, fasilitas, dan indikasi', () => {
     const jejak = (n) => teks(temuan({ summary: ringkasan({ jejak_indikasi: { sampai: '2026-12-14', jumlah_hari: 30, hari: hari(n) } }) }), 'jejak');
     assert.equal(jejak(6), null);
     assert.equal(jejak(7), 'Dari 7 hari yang levelnya tersimpan dalam 30 hari terakhir, 3 hari berlevel Waspada ke atas.');
+    // Hari yang tersimpan tanpa level (prakiraan hujannya gagal dimuat) bukan hari yang levelnya tersimpan.
+    const denganKosong = [...hari(7), { tanggal: '2026-12-08', level: null, hujan_mm: null, rules_version: 'v1.1' }, { tanggal: '2026-12-09', level: null, hujan_mm: null, rules_version: 'v1.1' }];
+    assert.equal(teks(temuan({ summary: ringkasan({ jejak_indikasi: { sampai: '2026-12-14', jumlah_hari: 30, hari: denganKosong } }) }), 'jejak'), 'Dari 7 hari yang levelnya tersimpan dalam 30 hari terakhir, 3 hari berlevel Waspada ke atas.');
+    assert.equal(teks(temuan({ summary: ringkasan({ jejak_indikasi: { sampai: '2026-12-14', jumlah_hari: 30, hari: denganKosong.slice(1) } }) }), 'jejak'), null);
+  });
+
+  // Level Normal punya tiga sebab yang berbeda di aturan indikasi; kalimatnya hanya
+  // menyebut yang tersimpan di run itu. Ketiganya ada di data produksi 13 Des 2026.
+  test('indikasi Normal: alasannya dibaca dari yang tersimpan, bukan diandaikan "hujan di bawah ambang"', () => {
+    const uraian = (tingkat, zona) => ({ hujan_hari_mm: 20, hujan_dua_hari_mm: 30, skor: 2.5, tingkat_pemicu: tingkat, kelas_zona: zona, cocok: true });
+    const normal = (hari, ubah = {}) => {
+      const dasar = ringkasan();
+      return { ...dasar, indikasi: { ...dasar.indikasi, level: 0, label: 'Normal', puncak: null, hari: hari.map((u, i) => ({ tanggal: `2026-12-1${4 + i}`, level: 0, hujan_mm: 20, uraian: u })), ...ubah } };
+    };
+    const kalimat = (summary, pilihan) => teks(temuan({ summary }, pilihan), 'indikasi');
+    const cerita = (summary) => buildScenes({ summary, records: [] }).find((scene) => scene.id === 'indikasi').text;
+
+    // 1. Skor di titik penentu tiap hari di bawah ambang pertama.
+    const bawah = normal([uraian(0, 'tinggi'), uraian(0, 'tinggi'), uraian(0, 'sedang')]);
+    assert.equal(normalKind(bawah.indikasi).kind, 'di_bawah');
+    assert.equal(kalimat(bawah), 'Indikasi SIGAP tanah longsor 14–16 Des: Normal. Skor pemicu hujan di titik penentu tiap hari berada di bawah ambang pertama.');
+
+    // 2. Pemicu tingkat 1 tercapai, tetapi di titik berkelas rendah: pada matriks level itu Normal.
+    const rendah = normal([uraian(0, 'rendah'), uraian(1, 'rendah'), uraian(1, 'rendah')]);
+    assert.equal(normalKind(rendah.indikasi).kind, 'pemicu');
+    assert.equal(kalimat(rendah), 'Indikasi SIGAP tanah longsor 14–16 Des: Normal. Pemicu hujan tingkat 1 tercapai pada 15 Des dan 16 Des di titik penentu yang berkelas rendah; pada aturan SIGAP pasangan itu berlevel Normal.');
+    assert.match(kalimat(rendah, { spoken: true }), /tercapai pada 15 Desember dan 16 Desember di titik penentu yang berkelas rendah/);
+    assert.match(cerita(rendah), /adalah Normal\. Pemicu hujan tingkat 1 tercapai pada 15 Desember dan 16 Desember di titik penentu yang berkelas rendah; pada aturan SIGAP pasangan itu berlevel Normal\. Ini indikasi sistem, bukan peringatan resmi\.$/);
+
+    // 3. Tidak ada titik pantau untuk bahaya ini: Normal tanpa hitungan hujan.
+    const tanpaTitik = normal([null, null, null], { titik: null, alasan: 'tidak ada zona bahaya tanah longsor InaRISK seluas ≥ 1 km² di kab/kota ini' });
+    assert.equal(normalKind(tanpaTitik.indikasi).kind, 'tanpa_titik');
+    assert.equal(kalimat(tanpaTitik), 'Indikasi SIGAP tanah longsor 14–16 Des: Normal. Wilayah ini tidak punya titik pantau tanah longsor pada indikasi ini, jadi level itu tidak dihitung dari prakiraan hujan.');
+    assert.match(cerita(tanpaTitik), /adalah Normal\. Wilayah ini tidak punya titik pantau tanah longsor pada indikasi ini, jadi level itu tidak dihitung dari prakiraan hujan\. Ini indikasi sistem/);
+
+    // 4. Ada hari yang alasannya tidak terurai (aturan lama, atau hari tanpa data): tanpa alasan.
+    const sebagian = normal([uraian(0, 'tinggi'), null, uraian(0, 'tinggi')]);
+    assert.equal(normalKind(sebagian.indikasi).kind, null);
+    assert.equal(kalimat(sebagian), 'Indikasi SIGAP tanah longsor 14–16 Des: Normal.');
+    assert.match(cerita(sebagian), /adalah Normal\. Ini indikasi sistem, bukan peringatan resmi\.$/);
+
+    // Tingkat pemicu dibaca dari alasan tersimpan, jadi tetap dipakai bila hitung ulang skornya tidak cocok.
+    const takCocok = normal([uraian(0, 'rendah'), { ...uraian(1, 'rendah'), cocok: false }, uraian(0, 'rendah')]);
+    assert.match(kalimat(takCocok), /Normal\. Pemicu hujan tingkat 1 tercapai pada 15 Des di titik penentu yang berkelas rendah;/);
+
+    // Tidak satu pun menyebut semua titik pantau di bawah ambang: yang tersimpan hanya titik penentu.
+    for (const summary of [bawah, rendah, tanpaTitik, sebagian]) assert.doesNotMatch(`${kalimat(summary)} ${cerita(summary)}`, /di titik pantau tidak mencapai ambang/);
   });
 });
 
@@ -322,6 +469,130 @@ describe('nama wilayah bersingkatan pada narasi', () => {
     assert.match(teks(lisan, 'kelas'), /luas Kabupaten Kepulauan Uji Satu \(400 kilometer persegi\)/);
     assert.match(teks(lisan, 'catatan'), /di dalam Kabupaten Kepulauan Uji Satu;/);
     for (const t of lisan) assert.doesNotMatch(t.text, /Kep\./, t.text);
+  });
+});
+
+describe('pembulatan tidak mengubah arti angkanya', () => {
+  // 1.000 km²: kelas tinggi dan rendah masing-masing 0,1 km², sisanya tanpa kelas.
+  const hampirKosong = () =>
+    ringkasan({
+      bahaya: {
+        kelas: [{ id: 'rendah', luas_km2: 0.1, persen_wilayah: 0.01 }, { id: 'sedang', luas_km2: 0, persen_wilayah: 0 }, { id: 'tinggi', luas_km2: 0.1, persen_wilayah: 0.01 }],
+        berkelas_km2: 0.2,
+        berkelas_persen: 0.02,
+        tanpa_kelas_km2: 999.8,
+        tanpa_kelas_persen: 99.98,
+        petak_tinggi: { terluas_km2: 0.1, persen_kelas: 100, jumlah_bagian: 1, bbox: [0, 0, 1, 1] },
+      },
+    });
+
+  test('bagian yang ada tidak ditulis nol, dan bagian yang belum seluruhnya tidak ditulis 100', () => {
+    assert.deepEqual([pct(0), pct(0.04), pct(0.05), pct(50), pct(99.94), pct(99.95), pct(99.999), pct(100), pct(null)], ['0,0', '< 0,1', '0,1', '50,0', '99,9', '> 99,9', '> 99,9', '100,0', '–']);
+    // Server membulatkan persen ke tiga desimal, jadi keadaannya bisa disebut pemanggil.
+    assert.deepEqual([pct(0, { some: true }), pct(100, { partial: true }), pct(100, { partial: false }), pct(0, { some: false })], ['< 0,1', '> 99,9', '100,0', '0,0']);
+    assert.deepEqual([shareKind(0), shareKind(0.01), shareKind(50), shareKind(99.97), shareKind(100)], ['biasa', 'kecil', 'biasa', 'hampir', 'biasa']);
+    assert.deepEqual([km2(0), km2(0.0002), km2(0.005), km2(0.52), km2(12.34), km2(null)], ['0,0', '< 0,01', '0,01', '0,52', '12,3', '–']);
+  });
+
+  test('baris kelas: bagian tanpa kelas 99,98% tidak tampil 100,0% selagi kelas lain masih ada', () => {
+    const { bahaya } = hampirKosong();
+    assert.deepEqual(Object.fromEntries(classRows(bahaya).map((row) => [row.id, rowPct(row)])), { tinggi: '< 0,1', sedang: '0,0', rendah: '< 0,1', tanpa_kelas: '> 99,9' });
+    assert.equal(headline(hampirKosong()).value, '< 0,1%');
+    assert.match(summaryText(hampirKosong(), null), /- Tanpa kelas: 999,8 km² \(> 99,9%\)/);
+    // Persen yang dibulatkan server menjadi persis 0 atau 100 dibaca dari luasnya.
+    const dibulatkan = { ...bahaya, kelas: [{ id: 'rendah', luas_km2: 0.0002, persen_wilayah: 0 }, ...bahaya.kelas.slice(1)], tanpa_kelas_km2: 999.8998, tanpa_kelas_persen: 100 };
+    const baris = Object.fromEntries(classRows(dibulatkan).map((row) => [row.id, `${km2(row.km2)} km² ${rowPct(row)}%`]));
+    assert.deepEqual([baris.rendah, baris.tanpa_kelas], ['< 0,01 km² < 0,1%', '999,9 km² > 99,9%']);
+    // Wilayah yang seluruhnya satu kelas tetap 100,0%.
+    const penuh = { ...bahaya, kelas: [{ id: 'rendah', luas_km2: 0, persen_wilayah: 0 }, { id: 'sedang', luas_km2: 0, persen_wilayah: 0 }, { id: 'tinggi', luas_km2: 1000, persen_wilayah: 100 }], tanpa_kelas_km2: 0, tanpa_kelas_persen: 0 };
+    assert.equal(rowPct(classRows(penuh).find((row) => row.id === 'tinggi')), '100,0');
+    assert.equal(headline(ringkasan({ bahaya: penuh })).value, '100,0%');
+  });
+
+  test('temuan: "hampir seluruh" tidak diikuti 100%, bagian kecil tidak ditulis 0, dan kalimat diawali huruf besar', () => {
+    for (const pilihan of [{}, { spoken: true }]) {
+      const daftar = temuan({ summary: hampirKosong() }, pilihan);
+      for (const t of daftar) {
+        assert.match(t.text, /^[A-Z0-9]/, t.text);
+        assert.doesNotMatch(t.text, /(^|[^\d.,])100(,0)?(%| persen)/, t.text);
+      }
+    }
+    const layar = temuan({ summary: hampirKosong() });
+    assert.equal(teks(layar, 'kelas'), 'Kurang dari 0,1% luas Kabupaten Uji Satu (0,10 km²) berada di kelas bahaya tanah longsor tinggi.');
+    assert.equal(teks(layar, 'tanpa-kelas'), 'Hampir seluruh wilayah (lebih dari 99,9%) tidak berkelas pada data ini; itu berarti indeks nol atau tanpa nilai, bukan aman.');
+    assert.equal(teks(temuan({ summary: hampirKosong() }, { spoken: true }), 'tanpa-kelas'), 'Hampir seluruh wilayah (lebih dari 99,9 persen) tidak berkelas pada data ini; itu berarti indeks nol atau tanpa nilai, bukan aman.');
+    // Tanpa kelas tinggi: bagian berkelas yang kecil juga tidak ditulis 0,0%.
+    const tanpaTinggi = ringkasan({ bahaya: { kelas: [{ id: 'rendah', luas_km2: 0.3, persen_wilayah: 0.03 }, { id: 'sedang', luas_km2: 0, persen_wilayah: 0 }, { id: 'tinggi', luas_km2: 0, persen_wilayah: 0 }], berkelas_km2: 0.3, berkelas_persen: 0.03, tanpa_kelas_km2: 999.7, tanpa_kelas_persen: 99.97, petak_tinggi: null } });
+    assert.equal(teks(temuan({ summary: tanpaTinggi }), 'kelas'), 'Tidak ada bagian Kabupaten Uji Satu yang masuk kelas bahaya tanah longsor tinggi; kurang dari 0,1% wilayahnya berkelas rendah atau sedang.');
+  });
+
+  test('cerita: angka yang sama dibacakan dengan penjaga yang sama, dan tiap ketukan diawali huruf besar', () => {
+    const adegan = buildScenes({ summary: hampirKosong(), records: [] });
+    const ketukan = (id) => adegan.find((scene) => scene.id === id).beats.map((beat) => beat.text);
+    for (const scene of adegan) for (const beat of scene.beats) assert.match(beat.text, /^[A-Z0-9]/, beat.text);
+    assert.equal(ketukan('pembuka')[1], 'Kurang dari 0,1 persen luas Kabupaten Uji Satu, atau 0,1 kilometer persegi, masuk kelas bahaya tanah longsor tinggi menurut peta InaRISK BNPB yang diolah SIGAP.');
+    assert.equal(ketukan('pembuka')[2], 'Itu kurang dari 1 dari setiap 100 kilometer persegi wilayahnya.');
+    assert.deepEqual(ketukan('sebaran').slice(0, 2), [
+      'Kelas rendah mencakup 0,1 kilometer persegi atau kurang dari 0,1 persen. Kelas sedang tidak ada di wilayah ini pada data ini.',
+      'Lebih dari 99,9 persen wilayah tidak berkelas pada data ini: indeksnya nol atau tanpa nilai, dan itu tidak berarti aman.',
+    ]);
+    assert.doesNotMatch(adegan.map((scene) => scene.text).join(' '), /(^|[^\d.,])(100|0) persen|(^|[^\d.,])0 kilometer persegi/);
+  });
+
+  test('frekuensi alami: "seluruh" hanya untuk yang memang seluruhnya', () => {
+    assert.deepEqual([naturalShare(0), naturalShare(0.5), naturalShare(4.7), naturalShare(38.8), naturalShare(96)], [null, 'kurang dari 1 dari setiap 100', 'sekitar 1 dari setiap 20', 'sekitar 4 dari setiap 10', 'hampir seluruh']);
+    assert.deepEqual([naturalShare(99.97), naturalShare(100), naturalShare(100, { partial: true })], ['hampir seluruh', 'seluruh', 'hampir seluruh']);
+  });
+});
+
+describe('cerita peta: adegan mengikuti data yang ada', () => {
+  const adegan = (masukan, id) => buildScenes({ records: [], ...masukan }).find((scene) => scene.id === id);
+
+  test('kelas yang luasnya nol disebut tidak ada, bukan "0 kilometer persegi"', () => {
+    const hanyaTinggi = ringkasan({ bahaya: { kelas: kelas(0, 0, 40), berkelas_km2: 400, berkelas_persen: 40, tanpa_kelas_km2: 600, tanpa_kelas_persen: 60 } });
+    assert.equal(adegan({ summary: hanyaTinggi }, 'sebaran').beats[0].text, 'Kelas sedang dan kelas rendah tidak ada di wilayah ini pada data ini.');
+    const tanpaRendah = ringkasan({ bahaya: { kelas: kelas(0, 30, 40) } });
+    assert.equal(adegan({ summary: tanpaRendah }, 'sebaran').beats[0].text, 'Kelas sedang mencakup 300 kilometer persegi atau 30 persen. Kelas rendah tidak ada di wilayah ini pada data ini.');
+    assert.equal(adegan({ summary: ringkasan() }, 'sebaran').beats[0].text, 'Kelas sedang mencakup 300 kilometer persegi atau 30 persen, dan kelas rendah 200 kilometer persegi atau 20 persen.');
+  });
+
+  test('pertanyaan "di bagian mana kelas tinggi" hanya diajukan bila kelas tinggi ada dan adegan jawabannya menyusul', () => {
+    const tanya = /Di bagian mana kelas tinggi paling banyak terlihat\?/;
+    const ada = buildScenes({ summary: ringkasan(), records: [] });
+    assert.match(ada.find((scene) => scene.id === 'sebaran').text, tanya);
+    assert.equal(ada[ada.findIndex((scene) => scene.id === 'sebaran') + 1].id, 'petak');
+    const tanpa = buildScenes({ summary: ringkasan({ bahaya: { kelas: kelas(40, 50, 0), petak_tinggi: null } }), records: [] });
+    assert.doesNotMatch(tanpa.find((scene) => scene.id === 'sebaran').text, tanya);
+    assert.equal(tanpa.find((scene) => scene.id === 'petak'), undefined);
+    assert.doesNotMatch(tanpa.map((scene) => scene.text).join(' '), /kelas tinggi paling banyak/);
+  });
+
+  test('rentang catatan ditulis setepat tahun, karena sebagian laporan hanya mencatat tahun atau bulan', () => {
+    assert.deepEqual(
+      [recordYears({ rentang: { awal: '2019-01-01', akhir: '2019-01-10' } }), recordYears({ rentang: { awal: '2016-03-20', akhir: '2024-02-01' } }), recordYears({ rentang: null }), recordYears({ rentang: { awal: undefined, akhir: undefined } })],
+      ['pada 2019', '2016 sampai 2024', null, null],
+    );
+    const satu = ringkasan({ riwayat: { status: 'ada', jumlah: 1, rentang: { awal: '2021-01-01', akhir: '2021-01-01' }, per_kelas: { rendah: 1, sedang: 0, tinggi: 0, tanpa_nilai: 0 }, banding_luas: banding(0, [0, 79.3], 40) } });
+    assert.match(adegan({ summary: satu }, 'catatan').text, /memuat 1 catatan gerakan tanah di dalam Kabupaten Uji Satu, pada 2021: 1 di kelas rendah\./);
+    assert.match(adegan({ summary: ringkasan() }, 'catatan').text, /memuat 50 catatan gerakan tanah di dalam Kabupaten Uji Satu, dari 2010 sampai 2024:/);
+  });
+
+  test('perbandingan dua wilayah: judul dan kalimatnya mengikuti urutan pada angka yang dibacakan', () => {
+    const lain = (tinggiKm2, persen, luas = 2000) => ringkasan({ wilayah: { kode: '98.02', nama: 'Kota Uji Dua', luas_km2: luas }, bahaya: { kelas: [{ id: 'rendah', luas_km2: 100, persen_wilayah: 5 }, { id: 'sedang', luas_km2: 200, persen_wilayah: 10 }, { id: 'tinggi', luas_km2: tinggiKm2, persen_wilayah: persen }] } });
+    const banding2 = (compare) => adegan({ summary: ringkasan(), compare }, 'banding');
+    // Lebih luas di satu wilayah, bagiannya lebih besar di wilayah lain.
+    const silang = banding2(lain(500, 25));
+    assert.equal(silang.title, 'Dua ukuran, dua urutan');
+    assert.match(silang.text, /Kelas tinggi lebih luas di Kota Uji Dua, tetapi bagiannya terhadap seluruh wilayah lebih besar di Kabupaten Uji Satu\. Ukuran wilayah ikut menentukan perbandingan ini\.$/);
+    // Satu wilayah lebih besar di kedua ukuran: judulnya tidak menyebut dua urutan.
+    const searah = banding2(lain(100, 5));
+    assert.equal(searah.title, 'Dua wilayah, dua ukuran');
+    assert.match(searah.text, /Kabupaten Uji Satu lebih besar di kedua ukuran\.$/);
+    // Angka yang dibacakan sama (400 dan 40) tidak disebut "lebih besar".
+    assert.match(banding2(lain(400.04, 40.04, 999)).text, /Kedua wilayah sama pada kedua ukuran\.$/);
+    assert.match(banding2(lain(400.04, 20)).text, /Kedua wilayah sama pada salah satu ukuran\.$/);
+    assert.deepEqual(compareHigh({ luas_km2: 12.34, persen_wilayah: 5.04 }, { luas_km2: 12.31, persen_wilayah: 5.01 }), { wider: null, larger: null });
+    assert.deepEqual(compareHigh({ luas_km2: 12.34, persen_wilayah: 5.04 }, { luas_km2: 80, persen_wilayah: 2 }), { wider: 'b', larger: 'a' });
   });
 });
 

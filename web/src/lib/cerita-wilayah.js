@@ -5,15 +5,18 @@
 //
 // Narasi ditulis untuk dibaca dan dibacakan: satuan ditulis lengkap ("kilometer
 // persegi"), supaya sintesis suara tidak mengeja simbol.
-import { classRows, hazardNoun, highClass, indicationPeriod, indicationPeriodSpoken, spokenName } from './analisis-wilayah.js';
-import { formatDecimal, formatNumber } from './format.js';
+import { areaKind, classRows, compareHigh, count, hazardNoun, highClass, highHints, indicationPeriod, indicationPeriodSpoken, rowHints, shareKind, spokenName } from './analisis-wilayah.js';
+import { capitalize, formatDecimal, formatNumber } from './format.js';
 import { elevationText, slopeText, terrainReading, WHOLE_REGION } from './medan-kelas.js';
-import { buildFindings, MIN_RECORDS_FOR_READING, recordsReading } from './temuan-wilayah.js';
+import { buildFindings, MIN_RECORDS_FOR_READING, normalReading, patchReading, recordsReading } from './temuan-wilayah.js';
 
 // Angka dalam narasi ditulis seperti diucapkan: tanpa nol di belakang koma ("12
-// persen", bukan "12,0 persen"). Pembulatannya sama dengan di panel.
-const km2 = (value) => formatDecimal(value, value !== 0 && Math.abs(value) < 10 ? 2 : 1);
-const pct = (value) => (value > 0 && value < 0.05 ? 'kurang dari 0,1' : formatDecimal(value, 1));
+// persen", bukan "12,0 persen"). Pembulatannya sama dengan di panel, termasuk dua
+// penjaganya: bagian yang ada tidak dibacakan nol, dan bagian yang belum seluruhnya
+// tidak dibacakan 100 (shareKind dan areaKind di lib/analisis-wilayah.js).
+const km2 = (value) => (areaKind(value) === 'kecil' ? 'kurang dari 0,01' : formatDecimal(value, value !== 0 && Math.abs(value) < 10 ? 2 : 1));
+const SHARE_WORDS = { kecil: 'kurang dari 0,1', hampir: 'lebih dari 99,9' };
+const pct = (value, hints) => SHARE_WORDS[shareKind(value, hints)] ?? formatDecimal(value, 1);
 
 const longDay = new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
 const dayName = (isoDate) => longDay.format(new Date(`${isoDate}T00:00:00Z`));
@@ -33,11 +36,12 @@ export const beatDuration = (text) => Math.max(MIN_BEAT_MS, text.length * 62);
 // alami, yang lebih mudah dibayangkan daripada persen. Pembulatannya kasar dan
 // selalu disertai kata "sekitar"; angka persisnya ada di kalimat sebelumnya.
 const NICE_DENOMINATORS = [7, 8, 10, 12, 15, 20, 25, 30, 40, 50, 70, 100];
-export function naturalShare(percent) {
+// partial = masih ada bagian wilayah di luarnya: "seluruh" hanya untuk yang memang
+// seluruhnya, bukan untuk persen yang membulat ke 100.
+export function naturalShare(percent, { partial = percent < 100 } = {}) {
   if (!(percent > 0)) return null;
   if (percent < 0.95) return 'kurang dari 1 dari setiap 100';
-  if (percent >= 99.95) return 'seluruh';
-  if (percent >= 95) return 'hampir seluruh';
+  if (percent >= 95) return partial ? 'hampir seluruh' : 'seluruh';
   if (percent >= 15) return `sekitar ${Math.min(9, Math.round(percent / 10))} dari setiap 10`;
   // Penyebut bulat yang paling dekat dengan 100 ÷ persen.
   const exact = 100 / percent;
@@ -131,18 +135,20 @@ export function buildScenes({ summary, compare = null, records = [], terrain = f
   let opening;
   if (!rows) opening = `Kelas bahaya ${noun} belum dimuat ke basis data ini, jadi cerita ini hanya memuat bagian yang datanya tersedia.`;
   else if (bahaya.status === 'tanpa_kelas') opening = `Raster kelas bahaya ${noun} tidak memuat sel berkelas di ${nama}. Itu berarti indeks nol atau tanpa nilai pada data ini, dan tidak berarti aman.`;
-  else if (!high.luas_km2) opening = `Tidak ada bagian ${nama} yang masuk kelas bahaya ${noun} tinggi pada peta InaRISK BNPB yang diolah SIGAP. ${pct(bahaya.berkelas_persen)} persen wilayahnya berkelas rendah atau sedang.`;
-  else opening = `${pct(high.persen_wilayah)} persen luas ${nama}, atau ${km2(high.luas_km2)} kilometer persegi, masuk kelas bahaya ${noun} tinggi menurut peta InaRISK BNPB yang diolah SIGAP.`;
+  else if (!high.luas_km2) {
+    const classed = pct(bahaya.berkelas_persen, { some: true, partial: bahaya.tanpa_kelas_km2 > 0 });
+    opening = `Tidak ada bagian ${nama} yang masuk kelas bahaya ${noun} tinggi pada peta InaRISK BNPB yang diolah SIGAP. ${capitalize(classed)} persen wilayahnya berkelas rendah atau sedang.`;
+  } else opening = `${pct(high.persen_wilayah, highHints(bahaya))} persen luas ${nama}, atau ${km2(high.luas_km2)} kilometer persegi, masuk kelas bahaya ${noun} tinggi menurut peta InaRISK BNPB yang diolah SIGAP.`;
   const highStage = { classIds: high?.luas_km2 ? ['tinggi'] : null, showRecords: false, showPoints: false };
   // Dari gambaran luas ke wilayahnya: letak dan luas dulu, baru temuannya.
   const where = wilayah.provinsi?.nama
     ? `${nama} berada di ${spokenName(wilayah.provinsi.nama)}, dengan luas ${km2(wilayah.luas_km2)} kilometer persegi.`
     : `${nama} punya luas ${km2(wilayah.luas_km2)} kilometer persegi.`;
-  const share = high?.luas_km2 ? naturalShare(high.persen_wilayah) : null;
+  const share = high?.luas_km2 ? naturalShare(high.persen_wilayah, highHints(bahaya)) : null;
   scenes.push({
     id: 'pembuka',
     title: 'Temuan utama',
-    figure: high?.luas_km2 ? { value: `${pct(high.persen_wilayah)}%`, label: `kelas ${noun} tinggi` } : null,
+    figure: high?.luas_km2 ? { value: `${pct(high.persen_wilayah, highHints(bahaya))}%`, label: `kelas ${noun} tinggi` } : null,
     camera: 'masuk',
     stage: highStage,
     beats: [
@@ -155,7 +161,13 @@ export function buildScenes({ summary, compare = null, records = [], terrain = f
   // 2. Sebaran kelas.
   if (rows && bahaya.status === 'ada') {
     const by = Object.fromEntries(rows.map((row) => [row.id, row]));
-    const none = by.tanpa_kelas.pct > 0 ? ` ${pct(by.tanpa_kelas.pct)} persen wilayah tidak berkelas pada data ini: indeksnya nol atau tanpa nilai, dan itu tidak berarti aman.` : '';
+    const none = by.tanpa_kelas.km2 > 0 ? `${pct(by.tanpa_kelas.pct, rowHints(by.tanpa_kelas))} persen wilayah tidak berkelas pada data ini: indeksnya nol atau tanpa nilai, dan itu tidak berarti aman.` : '';
+    // Kelas yang luasnya nol tidak dibacakan "0 kilometer persegi": disebut tidak ada.
+    const cover = (row) => `${km2(row.km2)} kilometer persegi atau ${pct(row.pct, rowHints(row))} persen`;
+    const [present, absent] = [['sedang', 'rendah'].filter((id) => by[id].km2 > 0), ['sedang', 'rendah'].filter((id) => !(by[id].km2 > 0))];
+    let spread = 'Kelas sedang dan kelas rendah tidak ada di wilayah ini pada data ini.';
+    if (present.length === 2) spread = `Kelas sedang mencakup ${cover(by.sedang)}, dan kelas rendah ${cover(by.rendah)}.`;
+    else if (present.length === 1) spread = `Kelas ${present[0]} mencakup ${cover(by[present[0]])}. Kelas ${absent[0]} tidak ada di wilayah ini pada data ini.`;
     const reveal = (classIds) => ({ classIds, showRecords: false, showPoints: false });
     scenes.push({
       id: 'sebaran',
@@ -164,12 +176,10 @@ export function buildScenes({ summary, compare = null, records = [], terrain = f
       camera: 'wilayah',
       stage: reveal(null),
       beats: [
-        {
-          text: `Kelas sedang mencakup ${km2(by.sedang.km2)} kilometer persegi atau ${pct(by.sedang.pct)} persen, dan kelas rendah ${km2(by.rendah.km2)} kilometer persegi atau ${pct(by.rendah.pct)} persen.`,
-          stage: reveal(['rendah', 'sedang']),
-        },
-        none && { text: none.trim(), stage: reveal(['rendah', 'sedang', 'tanpa_kelas']) },
-        { text: 'Di bagian mana kelas tinggi paling banyak terlihat?', stage: reveal(null), highlight: 'tinggi' },
+        { text: spread, stage: reveal(['rendah', 'sedang']) },
+        none && { text: none, stage: reveal(['rendah', 'sedang', 'tanpa_kelas']) },
+        // Pertanyaan ini dijawab adegan berikutnya; tanpa kelas tinggi tidak ada yang ditanyakan.
+        bahaya.petak_tinggi && high?.luas_km2 ? { text: 'Di bagian mana kelas tinggi paling banyak terlihat?', stage: reveal(null), highlight: 'tinggi' } : null,
       ],
     });
   }
@@ -178,7 +188,11 @@ export function buildScenes({ summary, compare = null, records = [], terrain = f
   // yang bersambung, dihitung server dari sel yang bersisian (bukan kesan dari peta).
   const patch = bahaya.petak_tinggi;
   if (patch && high?.luas_km2 && bahaya.status === 'ada') {
-    const single = patch.persen_kelas >= 99.5;
+    // Jumlah bidang dari geometrinya, bukan dari persentasenya (lib/temuan-wilayah.js).
+    const { single, dominant, patches, share, area } = patchReading(patch, { spoken: true });
+    let largest = `Bidang kelas tinggi terluas yang bersambung mencakup ${area}, ${share} dari seluruh kelas tinggi di ${nama}.`;
+    if (single) largest = `Kelas tinggi di ${nama} berupa satu bidang yang bersambung, seluas ${area}.`;
+    else if (dominant) largest = `Kelas tinggi di ${nama} terdiri dari ${count(patches)} bidang. Bidang terluas mencakup ${area} atau ${share} dari total luas kelas tinggi.`;
     scenes.push({
       id: 'petak',
       title: 'Bagian terluas',
@@ -187,11 +201,7 @@ export function buildScenes({ summary, compare = null, records = [], terrain = f
       focus: patch.bbox,
       stage: { classIds: ['tinggi'], showRecords: false, showPoints: false },
       beats: [
-        {
-          text: single
-            ? `Kelas tinggi di ${nama} berupa satu bidang yang bersambung, seluas ${km2(patch.terluas_km2)} kilometer persegi.`
-            : `Bidang kelas tinggi terluas yang bersambung mencakup ${km2(patch.terluas_km2)} kilometer persegi, ${pct(patch.persen_kelas)} persen dari seluruh kelas tinggi di ${nama}.`,
-        },
+        { text: largest },
         { text: `Bersambung di sini berarti sel raster yang bersisian. Tepinya mengikuti sel berukuran sekitar ${formatNumber(bahaya.resolusi_m)} meter, bukan bentuk lereng di lapangan.` },
       ],
     });
@@ -235,10 +245,11 @@ export function buildScenes({ summary, compare = null, records = [], terrain = f
   } else if (riwayat.status === 'ada') {
     const first = riwayat.rentang.awal.slice(0, 4);
     const last = riwayat.rentang.akhir.slice(0, 4);
-    const span = first === last ? `semuanya pada ${first}` : `dari ${first} sampai ${last}`;
+    let span = `dari ${first} sampai ${last}`;
+    if (first === last) span = riwayat.jumlah === 1 ? `pada ${first}` : `semuanya pada ${first}`;
     // Bila catatannya cukup banyak, bagian catatan di kelas tinggi dibandingkan dengan
     // bagian luasnya: kalimat yang sama dengan panel, dalam bentuk yang dibacakan.
-    const reading = riwayat.jumlah >= MIN_RECORDS_FOR_READING ? recordsReading(riwayat.banding_luas, riwayat.jumlah, { spoken: true }) : null;
+    const reading = riwayat.jumlah >= MIN_RECORDS_FOR_READING ? recordsReading(summary, { spoken: true }) : null;
     const compared = reading?.share ? ` ${reading.share.charAt(0).toUpperCase()}${reading.share.slice(1)}. ${reading.verdict}` : '';
     scenes.push({
       id: 'catatan',
@@ -269,7 +280,8 @@ export function buildScenes({ summary, compare = null, records = [], terrain = f
       const rain = peak?.hujan_mm == null ? '' : ` Puncaknya ${dayName(indikasi.puncak)}: prakiraan hujan ${mm(peak.hujan_mm)} milimeter di titik penentu.`;
       outlook = `Sekarang dari sebaran bahaya ke hujan yang diprakirakan. Untuk ${period}, indikasi SIGAP ${noun} di ${nama} adalah ${indikasi.label}.${rain} Ini indikasi sistem, bukan peringatan resmi.`;
     } else {
-      outlook = `Sekarang dari sebaran bahaya ke hujan yang diprakirakan. Untuk ${period}, indikasi SIGAP ${noun} di ${nama} Normal: prakiraan hujan di titik pantau tidak mencapai ambang pemicu. Ini indikasi sistem, bukan peringatan resmi.`;
+      // Mengapa Normal hanya disebut sejauh tersimpan di run itu (lib/temuan-wilayah.js).
+      outlook = `Sekarang dari sebaran bahaya ke hujan yang diprakirakan. Untuk ${period}, indikasi SIGAP ${noun} di ${nama} adalah Normal. ${normalReading(indikasi, bahaya.id, { spoken: true })} Ini indikasi sistem, bukan peringatan resmi.`;
     }
   } else {
     outlook = `Indikasi tiga hari untuk wilayah ini tidak tersedia saat ini. ${indikasi.alasan ?? ''} Sebaran kelas bahaya tidak bergantung pada bagian ini.`;
@@ -287,14 +299,20 @@ export function buildScenes({ summary, compare = null, records = [], terrain = f
   const other = compare && highClass(compare.bahaya);
   if (high && other) {
     const b = spokenName(compare.wilayah.nama);
-    const wider = high.luas_km2 === other.luas_km2 ? null : high.luas_km2 > other.luas_km2 ? nama : b;
-    const larger = high.persen_wilayah === other.persen_wilayah ? null : high.persen_wilayah > other.persen_wilayah ? nama : b;
+    // Dibandingkan pada angka yang dibacakan: dua angka yang terdengar sama tidak disebut "lebih besar".
+    const order = compareHigh(high, other);
+    const [wider, larger] = [order.wider, order.larger].map((side) => (side ? { a: nama, b }[side] : null));
+    // Judulnya mengikuti datanya: "dua urutan" hanya bila kedua ukuran memang berlawanan.
+    let title = 'Dua wilayah, dua ukuran';
     let reading = 'Kedua wilayah sama pada salah satu ukuran.';
-    if (wider && larger && wider !== larger) reading = `Kelas tinggi lebih luas di ${wider}, tetapi bagiannya terhadap seluruh wilayah lebih besar di ${larger}. Ukuran wilayah ikut menentukan perbandingan ini.`;
-    else if (wider && larger) reading = `${wider} lebih besar di kedua ukuran.`;
+    if (wider && larger && wider !== larger) {
+      title = 'Dua ukuran, dua urutan';
+      reading = `Kelas tinggi lebih luas di ${wider}, tetapi bagiannya terhadap seluruh wilayah lebih besar di ${larger}. Ukuran wilayah ikut menentukan perbandingan ini.`;
+    } else if (wider && larger) reading = `${wider} lebih besar di kedua ukuran.`;
+    else if (!wider && !larger) reading = 'Kedua wilayah sama pada kedua ukuran.';
     scenes.push({
       id: 'banding',
-      title: 'Dua ukuran, dua urutan',
+      title,
       text: `Di ${b}, kelas ${noun} tinggi mencakup ${km2(other.luas_km2)} kilometer persegi atau ${pct(other.persen_wilayah)} persen wilayahnya. Di ${nama}, ${km2(high.luas_km2)} kilometer persegi atau ${pct(high.persen_wilayah)} persen. ${reading}`,
       figure: null,
       camera: 'wilayah',
@@ -317,8 +335,10 @@ export function buildScenes({ summary, compare = null, records = [], terrain = f
   // Kunci warna di kartu cerita: kelas yang benar-benar ada di wilayah ini.
   const keys = rows && bahaya.status === 'ada' ? rows.filter((row) => row.km2 > 0).map((row) => row.id) : [];
   return scenes.map((scene) => {
+    // Ketukan yang diawali angka kecil ("kurang dari 0,1 persen …") tetap berhuruf besar.
     const beats = (scene.beats ?? sentences(scene.text).map((text) => ({ text })))
       .filter(Boolean)
+      .map((beat) => ({ ...beat, text: capitalize(beat.text) }))
       .map((beat) => ({ ...beat, duration: beatDuration(beat.text) }));
     // Adegan tidak lebih singkat dari lama minimumnya: sisanya ditambahkan ke ketukan terakhir.
     const total = beats.reduce((sum, beat) => sum + beat.duration, 0);

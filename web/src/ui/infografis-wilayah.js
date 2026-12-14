@@ -20,21 +20,25 @@ import {
   count,
   creditLine,
   ensurePatterns,
+  facilityReading,
   hazardNoun,
   headline,
+  highHints,
   indicationPeriod,
   km2,
   levelStyle,
   patternId,
   pct,
+  recordYears,
+  rowPct,
   shortDate,
 } from '../lib/analisis-wilayah.js';
 import { naturalShare } from '../lib/cerita-wilayah.js';
-import { escapeHtml, formatDay, formatDayClock, formatDecimal, formatEventDate } from '../lib/format.js';
+import { capitalize, escapeHtml, formatDay, formatDayClock, formatDecimal } from '../lib/format.js';
 import { icons } from '../lib/icons.js';
 import { elevationText, slopeText, usedSources, WHOLE_REGION } from '../lib/medan-kelas.js';
 import { LANDSLIDE_AGES, landslideAgeColor, pillStyle } from '../lib/symbology.js';
-import { buildFindings, EVIDENCE } from '../lib/temuan-wilayah.js';
+import { buildFindings, EVIDENCE, patchReading } from '../lib/temuan-wilayah.js';
 import {
   columnsHtml,
   compareTable,
@@ -299,7 +303,7 @@ function classBlock(summary) {
     <table class="aw-table">
       <thead><tr><th scope="col">Kelas</th><th scope="col" class="is-num">km²</th><th scope="col" class="is-num">% wilayah</th></tr></thead>
       <tbody>
-        ${rows.map((row) => `<tr><th scope="row">${classSwatch(row.id, 12)}${escapeHtml(row.label)}</th><td class="is-num">${km2(row.km2)}</td><td class="is-num">${pct(row.pct)}</td></tr>`).join('')}
+        ${rows.map((row) => `<tr><th scope="row">${classSwatch(row.id, 12)}${escapeHtml(row.label)}</th><td class="is-num">${km2(row.km2)}</td><td class="is-num">${rowPct(row)}</td></tr>`).join('')}
         <tr><th scope="row">Luas wilayah</th><td class="is-num">${km2(summary.wilayah.luas_km2)}</td><td class="is-num">100</td></tr>
       </tbody>
     </table>`;
@@ -367,8 +371,13 @@ function overlapBlock({ overlap, overlapState }) {
 function facilityBlock(summary) {
   const { fasilitas, bahaya } = summary;
   if (fasilitas.status !== 'ada') return '<p class="aw-sheet__muted">Tidak ada fasilitas yang terpetakan di OpenStreetMap untuk wilayah ini.</p>';
+  // Tanpa kelas tinggi di wilayahnya, yang ditulis jumlahnya saja (lihat facilityReading).
+  const reading = facilityReading(summary);
+  const stat = reading.counted
+    ? `<strong>${count(fasilitas.di_kelas_tinggi)} dari ${count(fasilitas.jumlah)}</strong> fasilitas terpetakan berada di sel kelas ${escapeHtml(hazardNoun(bahaya.id))} tinggi`
+    : `<strong>${count(fasilitas.jumlah)}</strong> fasilitas terpetakan; ${escapeHtml(reading.short)}`;
   return `
-    <p class="aw-sheet__stat"><strong>${count(fasilitas.di_kelas_tinggi)} dari ${count(fasilitas.jumlah)}</strong> fasilitas terpetakan berada di sel kelas ${escapeHtml(hazardNoun(bahaya.id))} tinggi</p>
+    <p class="aw-sheet__stat">${stat}</p>
     <p class="aw-sheet__fine">Tempat evakuasi, layanan kesehatan, polisi, dan pemadam dari OpenStreetMap, yang tidak lengkap di semua daerah. Bukan jumlah penduduk terpapar.</p>`;
 }
 
@@ -532,7 +541,7 @@ function pageFinding(snap, findings, pageOf) {
   const { wilayah, bahaya, indikasi } = summary;
   const h = headline(summary);
   const high = bahaya.kelas?.find((k) => k.id === 'tinggi');
-  const share = high?.luas_km2 ? naturalShare(high.persen_wilayah) : null;
+  const share = high?.luas_km2 ? naturalShare(high.persen_wilayah, highHints(bahaya)) : null;
   let shareText = '';
   if (share) shareText = share.endsWith('seluruh') ? `Itu ${share} wilayahnya.` : `Itu ${share} kilometer persegi wilayahnya.`;
   // Kalimat rincian dari headline() ada yang sudah berakhir titik, ada yang belum.
@@ -581,6 +590,15 @@ function pageFinding(snap, findings, pageOf) {
   };
 }
 
+// Kalimat di samping angka besar halaman bidang terluas. Jumlah bidang dibaca dari
+// geometrinya (lib/temuan-wilayah.js), jadi "satu bidang" hanya untuk yang memang satu.
+export function patchHeadline(patch, name) {
+  const { single, dominant, patches, share } = patchReading(patch);
+  if (single) return `Kelas tinggi di ${name} berupa satu bidang yang bersambung.`;
+  if (dominant) return `Dari ${count(patches)} bidang kelas tinggi di ${name}, yang terluas mencakup ${share} dari total luas kelas tinggi.`;
+  return `${capitalize(share)} dari seluruh kelas tinggi di ${name} berada di satu bidang yang bersambung.`;
+}
+
 // Halaman bidang kelas tinggi terluas yang bersambung; dilewati bila tidak ada.
 function pagePatch({ summary, mapData }) {
   const { wilayah, bahaya } = summary;
@@ -589,7 +607,6 @@ function pagePatch({ summary, mapData }) {
   if (!patch || !high?.luas_km2 || !mapData) return null;
   const noun = hazardNoun(bahaya.id);
   const polygon = largestPolygon(mapData.kelas.features.find((f) => f.properties.kelas === 'tinggi')?.geometry);
-  const single = patch.persen_kelas >= 99.5;
   const options = { solid: ['tinggi'], records: false, point: false };
   const flex = { height: 530, min: 380 };
   return {
@@ -599,7 +616,7 @@ function pagePatch({ summary, mapData }) {
     body: `
       ${heroHtml(
         `${km2(patch.terluas_km2)} km²`,
-        single ? `Kelas tinggi di ${wilayah.nama} berupa satu bidang yang bersambung.` : `${pct(patch.persen_kelas)}% dari seluruh kelas tinggi di ${wilayah.nama} berada di satu bidang yang bersambung.`,
+        patchHeadline(patch, wilayah.nama),
         `Kelas ${noun} tinggi seluruhnya ${km2(high.luas_km2)} km².`,
       )}
       <div class="aw-sheet__mapbox aw-page__map">
@@ -617,7 +634,7 @@ function pagePatch({ summary, mapData }) {
             <tbody>
               <tr><th scope="row">Kelas tinggi seluruhnya</th><td class="is-num">${km2(high.luas_km2)} km²</td></tr>
               <tr><th scope="row">Bidang terluas</th><td class="is-num">${km2(patch.terluas_km2)} km²</td></tr>
-              <tr><th scope="row">Bagian dari kelas tinggi</th><td class="is-num">${pct(patch.persen_kelas)}%</td></tr>
+              <tr><th scope="row">Bagian dari kelas tinggi</th><td class="is-num">${pct(patch.persen_kelas, { some: true, partial: patch.jumlah_bagian > 1 })}%</td></tr>
               <tr><th scope="row">Jumlah bidang kelas tinggi</th><td class="is-num">${count(patch.jumlah_bagian)}</td></tr>
             </tbody>
           </table>
@@ -745,9 +762,9 @@ function pageRecords({ summary, mapData }) {
     title: 'Catatan longsor',
     deck: `Laporan pemeriksaan gerakan tanah PVMBG di dalam batas ${wilayah.nama}`,
     body: `
-      ${heroHtml(count(riwayat.jumlah), `catatan gerakan tanah berada di dalam batas ${wilayah.nama}, ${formatEventDate(riwayat.rentang.awal)} sampai ${formatEventDate(riwayat.rentang.akhir)}.`)}
+      ${heroHtml(count(riwayat.jumlah), `catatan gerakan tanah berada di dalam batas ${wilayah.nama}, ${recordYears(riwayat)}.`)}
       ${map}
-      <section>${table}${readingHtml(riwayat.banding_luas, riwayat.jumlah)}</section>
+      <section>${table}${readingHtml(summary)}</section>
       ${charts}
       <p class="aw-sheet__fine">${escapeHtml(ratioNote)}${escapeHtml(coverage)}Inventaris hanya memuat kejadian yang dilaporkan dan diperiksa PVMBG; lokasi sebagian catatan hanya setepat desa. Jumlah catatan bukan frekuensi longsor sebenarnya.</p>`,
     uses: ['pvmbg', 'inarisk', ...(mapData ? ['batas'] : [])],

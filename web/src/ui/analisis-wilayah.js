@@ -10,7 +10,9 @@ import {
   classMeta,
   classRows,
   classSwatch,
+  compareHigh,
   count,
+  facilityReading,
   HAZARD_OPTIONS,
   hazardNoun,
   headline,
@@ -19,9 +21,11 @@ import {
   km2,
   levelStyle,
   pct,
+  recordYears,
+  rowPct,
   shortDate,
 } from '../lib/analisis-wilayah.js';
-import { escapeHtml, formatDay, formatDayClock, formatDecimal, formatEventDate } from '../lib/format.js';
+import { escapeHtml, formatDay, formatDayClock, formatDecimal } from '../lib/format.js';
 import { icons } from '../lib/icons.js';
 import { axisMax, elevationNumber, elevationText, slopeNumber, slopeText, terrainReading, usedSources, WHOLE_REGION } from '../lib/medan-kelas.js';
 import { buildFindings, groupFindings, MIN_RECORDS_FOR_READING, recordsReading } from '../lib/temuan-wilayah.js';
@@ -106,10 +110,10 @@ function classesHtml(summary, { highlighted, patterns }) {
   if (!rows) {
     return section('Sebaran kelas bahaya', '', `<p class="aw-empty">${escapeHtml(bahaya.alasan ?? 'Kelas bahaya belum tersedia.')}</p>`, { id: 'kelas' });
   }
-  const label = rows.map((row) => `${row.label} ${pct(row.pct)}%`).join(', ');
+  const label = rows.map((row) => `${row.label} ${rowPct(row)}%`).join(', ');
   const bar = rows
     .filter((row) => row.pct > 0)
-    .map((row) => `<span class="aw-split__seg aw-split__seg--${row.id}" style="flex-grow:${row.pct};--c:${row.color}" data-tip="${escapeHtml(`${row.label}: ${km2(row.km2)} km² (${pct(row.pct)}%)`)}"></span>`)
+    .map((row) => `<span class="aw-split__seg aw-split__seg--${row.id}" style="flex-grow:${row.pct};--c:${row.color}" data-tip="${escapeHtml(`${row.label}: ${km2(row.km2)} km² (${rowPct(row)}%)`)}"></span>`)
     .join('');
   const list = rows
     .map(
@@ -119,7 +123,7 @@ function classesHtml(summary, { highlighted, patterns }) {
           ${classSwatch(row.id)}
           <span class="aw-class__label">${escapeHtml(row.label)}</span>
           <span class="aw-class__km">${km2(row.km2)}<small> km²</small></span>
-          <span class="aw-class__pct">${pct(row.pct)}%</span>
+          <span class="aw-class__pct">${rowPct(row)}%</span>
         </button>
       </li>`,
     )
@@ -131,7 +135,7 @@ function classesHtml(summary, { highlighted, patterns }) {
      <ul class="aw-classes">${list}</ul>
      <p class="aw-total"><span>Luas wilayah</span><span>${km2(wilayah.luas_km2)}<small> km²</small></span><span>100%</span></p>
      <label class="aw-check"><input type="checkbox" data-action="aw-patterns"${patterns ? ' checked' : ''} /><span>Tampilkan pola pada kelas di peta</span></label>
-     <p class="section-note">Ketuk satu kelas untuk menyorotnya di peta. Keempat baris berjumlah tepat seluas wilayah, karena sel raster dipotong di garis batas. Tanpa kelas berarti indeks nol atau tanpa nilai di raster; itu tidak berarti aman.</p>`,
+     <p class="section-note">Ketuk satu kelas untuk menyorotnya di peta. Keempat baris berjumlah seluas wilayah, karena sel raster dipotong di garis batas; pada angka yang sudah dibulatkan jumlahnya bisa berselisih 0,1 sampai 0,2 km². Tanpa kelas berarti indeks nol atau tanpa nilai di raster; itu tidak berarti aman.</p>`,
     { id: 'kelas' },
   );
 }
@@ -269,7 +273,9 @@ export function trailHtml(trail) {
       cells.push(`<span class="aw-trail__cell" style="--c:${style.color}" data-tip="${escapeHtml(`${shortDate(date)}: ${style.label}${rain} (aturan ${d.rules_version})`)}"></span>`);
     }
   }
-  const stored = trail.hari.length;
+  // Hari yang tersimpan tanpa level (prakiraan hujannya gagal dimuat) tidak dihitung
+  // sebagai hari yang punya level; kotaknya tetap digambar "Tanpa data".
+  const stored = trail.hari.filter((d) => d.level != null).length;
   const raised = trail.hari.filter((d) => d.level > 0).length;
   const versions = [...new Set(trail.hari.map((d) => d.rules_version))];
   const versionNote =
@@ -277,7 +283,7 @@ export function trailHtml(trail) {
       ? ` Level dihitung dengan aturan yang berlaku saat itu (${versions.map(escapeHtml).join(', ')}), jadi lintas versi tidak sebanding langsung.`
       : '';
   const start = new Date(end - (trail.jumlah_hari - 1) * 86_400_000).toISOString().slice(0, 10);
-  const table = stored
+  const table = trail.hari.length
     ? `<details class="aw-tableview"><summary>Lihat sebagai tabel</summary>
          <table class="aw-table"><thead><tr><th scope="col">Tanggal</th><th scope="col">Level</th><th scope="col" class="is-num">Hujan (mm)</th><th scope="col">Aturan</th></tr></thead>
          <tbody>${trail.hari.map((d) => `<tr><th scope="row">${escapeHtml(shortDate(d.tanggal))}</th><td>${escapeHtml(levelStyle(d.level).label)}</td><td class="is-num">${d.hujan_mm == null ? '–' : num(d.hujan_mm, 1)}</td><td>${escapeHtml(d.rules_version)}</td></tr>`).join('')}</tbody></table>
@@ -354,8 +360,8 @@ export function columnsHtml(values, { labels, tips, ariaLabel, every = 1 }) {
 }
 
 // Kalimatnya dari lib/temuan-wilayah.js, sama dengan yang dipakai daftar temuan.
-export function readingHtml(rows, total) {
-  const reading = recordsReading(rows, total);
+export function readingHtml(summary) {
+  const reading = recordsReading(summary);
   if (!reading) return '';
   if (!reading.share) return `<p class="aw-reading">${escapeHtml(reading.verdict)}</p>`;
   return `<p class="aw-reading">${escapeHtml(`${reading.share.charAt(0).toUpperCase()}${reading.share.slice(1)}. ${reading.verdict}`)} Ini deskripsi spasial dari catatan yang dilaporkan, bukan ukuran ketepatan peta bahaya.</p>`;
@@ -466,7 +472,7 @@ function historyHtml(summary) {
   return section(
     'Catatan longsor di wilayah ini',
     `PVMBG · ${first === last ? first : `${first}–${last}`}`,
-    `<p class="aw-lead"><strong>${count(riwayat.jumlah)} catatan</strong> gerakan tanah berada di dalam batas ${escapeHtml(wilayah.nama)}, ${escapeHtml(formatEventDate(riwayat.rentang.awal))} sampai ${escapeHtml(formatEventDate(riwayat.rentang.akhir))}.</p>
+    `<p class="aw-lead"><strong>${count(riwayat.jumlah)} catatan</strong> gerakan tanah berada di dalam batas ${escapeHtml(wilayah.nama)}, ${escapeHtml(recordYears(riwayat))}.</p>
      ${
        riwayat.banding_luas
          ? riwayat.jumlah < MIN_RECORDS_FOR_READING
@@ -474,7 +480,7 @@ function historyHtml(summary) {
            : compareTable(riwayat.banding_luas, 'Catatan menurut kelas di titiknya, terhadap luas kelas')
          : ''
      }
-     ${readingHtml(riwayat.banding_luas, riwayat.jumlah)}
+     ${readingHtml(summary)}
      ${yearChart}${monthChart}${places}${tableView}${national}
      <p class="section-note">${escapeHtml(coverage)} Inventaris hanya memuat kejadian yang dilaporkan dan diperiksa PVMBG; lokasi sebagian catatan hanya setepat desa.</p>`,
     { id: 'riwayat' },
@@ -673,6 +679,8 @@ function facilitiesHtml(summary) {
   if (fasilitas.status !== 'ada') {
     return section('Fasilitas di dalam wilayah', 'OpenStreetMap', '<p class="aw-empty">Tidak ada tempat evakuasi atau fasilitas penting yang terpetakan di OpenStreetMap untuk wilayah ini. Itu keterbatasan peta, bukan bukti fasilitasnya tidak ada.</p>', { id: 'fasilitas' });
   }
+  // Tanpa kelas tinggi di wilayahnya, yang ditulis jumlahnya saja (lihat facilityReading).
+  const reading = facilityReading(summary);
   const rows = fasilitas.per_kategori
     .map(
       (k) => `<tr><th scope="row">${escapeHtml(FACILITY_KINDS[k.kategori]?.label ?? k.kategori)}</th><td class="is-num">${count(k.jumlah)}</td><td class="is-num">${count(k.tinggi)}</td><td class="is-num">${count(k.tanpa_kelas)}</td></tr>`,
@@ -681,7 +689,11 @@ function facilitiesHtml(summary) {
   return section(
     'Fasilitas di dalam wilayah',
     'OpenStreetMap',
-    `<p class="aw-lead"><strong>${count(fasilitas.di_kelas_tinggi)} dari ${count(fasilitas.jumlah)}</strong> fasilitas yang terpetakan berada di sel kelas ${escapeHtml(noun)} tinggi.</p>
+    `<p class="aw-lead">${
+      reading.counted
+        ? `<strong>${count(fasilitas.di_kelas_tinggi)} dari ${count(fasilitas.jumlah)}</strong> fasilitas yang terpetakan berada di sel kelas ${escapeHtml(noun)} tinggi.`
+        : `<strong>${count(fasilitas.jumlah)}</strong> fasilitas terpetakan di dalam wilayah ini; ${escapeHtml(reading.why)}.`
+    }</p>
      <div class="aw-table-scroll"><table class="aw-table">
        <thead><tr><th scope="col">Jenis</th><th scope="col" class="is-num">Jumlah</th><th scope="col" class="is-num">Kelas tinggi</th><th scope="col" class="is-num">Tanpa kelas</th></tr></thead>
        <tbody>${rows}</tbody>
@@ -728,14 +740,16 @@ function compareHtml(summary, compare, regions) {
           <div class="aw-cmp__measure"><span>Luas</span>${meter(h.luas_km2, maxKm)}<strong>${km2(h.luas_km2)}<small> km²</small></strong></div>
           <div class="aw-cmp__measure"><span>Bagian</span>${meter(h.persen_wilayah, maxPct)}<strong>${pct(h.persen_wilayah)}%</strong></div>
         </div>`;
-      const wider = ha.luas_km2 === hb.luas_km2 ? null : ha.luas_km2 > hb.luas_km2 ? a : b;
-      const larger = ha.persen_wilayah === hb.persen_wilayah ? null : ha.persen_wilayah > hb.persen_wilayah ? a : b;
+      // Dibandingkan pada angka yang tampil: dua angka yang tertulis sama tidak disebut "lebih besar".
+      const order = compareHigh(ha, hb);
+      const [wider, larger] = [order.wider, order.larger].map((side) => (side ? { a, b }[side] : null));
       let reading;
       if (wider && larger && wider !== larger) {
         reading = `${wider.wilayah.nama} punya kelas tinggi lebih luas, tetapi bagiannya terhadap seluruh wilayah lebih besar di ${larger.wilayah.nama}. Ukuran wilayah ikut menentukan urutannya.`;
       } else if (wider && larger) {
         reading = `${wider.wilayah.nama} lebih besar di kedua ukuran: luas kelas tinggi dan bagiannya terhadap wilayah.`;
-      } else reading = 'Kedua wilayah sama pada salah satu ukuran.';
+      } else if (!wider && !larger) reading = 'Kedua wilayah sama pada kedua ukuran.';
+      else reading = 'Kedua wilayah sama pada salah satu ukuran.';
       body = `
         <div class="aw-cmp" aria-label="Kelas ${escapeHtml(hazardNoun(a.bahaya.id))} tinggi di dua wilayah">${row(a, ha)}${row(b, hb)}</div>
         <p class="aw-reading">${escapeHtml(reading)}</p>
