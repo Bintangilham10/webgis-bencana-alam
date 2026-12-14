@@ -42,6 +42,8 @@ Image dibangun ulang di VM, biasanya 1–3 menit. Data di basis data tidak berub
 |---|---|
 | Status container | `docker compose -f deploy/compose.yaml ps` |
 | Log API | `docker compose -f deploy/compose.yaml logs -f --tail 100 api` |
+| Galat 502 dari proxy dalam 3 jam terakhir | `docker compose -f deploy/compose.yaml logs --since 3h web 2>&1 \| grep -E 'status.:50[0-9]'` (isi `msg` menyebut sebabnya; "NO_ERROR (remote)" berarti browser yang membatalkan permintaannya) |
+| Sambungan menganggur ke API masih dipakai ulang | `docker compose -f deploy/compose.yaml exec -T api node scripts/cek-sambungan.js` (±8 detik; lihat Catatan) |
 | Kesehatan sumber data | `curl -s https://sigap-bencana.malaysiawest.cloudapp.azure.com/api/health` (bisa dari mana saja) |
 | Cadangan basis data sekarang juga | `bash deploy/backup-db.sh` (jadwal harian dan cara memulihkan: [Cadangan basis data](#cadangan-basis-data)) |
 | Mulai ulang semua | `docker compose -f deploy/compose.yaml restart` |
@@ -223,6 +225,7 @@ docker compose -p sigap-uji -f deploy/compose.yaml down -v
 
 ## Catatan
 
+- **Sambungan antara Caddy dan API.** Caddy menyimpan sambungan yang sudah dipakai ke container `api` dan memakainya ulang, paling lama 2 menit (bawaannya; `Caddyfile` tidak mengaturnya). API menahan sambungan menganggur 130 detik (`server/src/lib/keep-alive.js`), sengaja lebih lama: pihak yang memakai ulang sambungan harus melepasnya lebih dulu. Sebelum 14 Des 2026 API memakai bawaan Node (5 detik, ditutup pada detik ke-6), dan permintaan yang diteruskan Caddy tepat pada saat itu dijawab 502 dengan `connection reset by peer` di log `web`: lima permintaan dari satu muatan halaman, enam detik sesudah muatan sebelumnya. Bila suatu saat `transport http { keepalive ... }` ditulis di `Caddyfile`, batas di API harus tetap di atasnya; `server/test/keep-alive.test.js` membaca `Caddyfile` dan gagal bila urutannya terbalik. Memeriksanya di server: `docker compose -f deploy/compose.yaml exec -T api node scripts/cek-sambungan.js` harus menulis "Keep-Alive: timeout=130" dan "5 dari 5 dijawab".
 - Pada 11 Nov 2026, DNS bawaan Azure (168.63.129.16) di Malaysia West tidak menjawab domain Canonical (`archive.ubuntu.com` dan lainnya), sehingga Docker gagal dipasang. Karena itu `cloud-init.yaml` menambahkan 1.1.1.1 dan 8.8.8.8 sebagai DNS cadangan (`/etc/systemd/resolved.conf.d/10-sigap-dns.conf`).
 - Firewall situs ESDM kadang memblokir IP tertentu. Pada 13 Okt 2026, layanan peta PVMBG menolak IP rumah pengembang (HTTP 403) tetapi menerima IP server ini.
 - `/api/risk` dibatasi 120 permintaan per 10 menit dan `/api/geocode` 60 per menit untuk tiap IP pengunjung (`server/src/lib/rate-limit.js`), supaya kuota gratis Open-Meteo dan antrean Nominatim tidak habis oleh satu pengguna.
