@@ -56,10 +56,13 @@ export function setInstantMoves(value) {
   instantMoves = value;
 }
 
-// Peta "terbang" halus ke tujuan; langsung pindah bila gerakan dikurangi.
+// Peta "terbang" halus ke tujuan; langsung pindah bila gerakan dikurangi. "Langsung"
+// berarti tanpa animasi zoom singkat bawaan Leaflet juga: selama animasi itu berjalan
+// (±250 ms) Leaflet mengabaikan perpindahan berikutnya atau menimpanya saat animasi
+// selesai, sehingga adegan cerita yang berganti cepat meninggalkan lapisan peta pada
+// zoom yang lama.
 export function flyToBounds(map, bounds, options = {}) {
-  if (instantMoves) map.fitBounds(bounds, { ...options, animate: false });
-  else if (prefersReducedMotion()) map.fitBounds(bounds, options);
+  if (instantMoves || prefersReducedMotion()) map.fitBounds(bounds, { ...options, animate: false });
   else map.flyToBounds(bounds, { duration: 1.1, ...options });
 }
 
