@@ -1,0 +1,150 @@
+{
+ "versi": 1,
+ "wilayah": [
+  {
+   "kode": "13.71",
+   "nama": "Kota Padang",
+   "provinsi": "Sumatera Barat",
+   "dibuat": "2026-12-15T04:17:11.270Z",
+   "kB": 69,
+   "faktor": [
+    {
+     "id": "hujan",
+     "status": "ok"
+    },
+    {
+     "id": "lahan",
+     "status": "ok"
+    },
+    {
+     "id": "geologi",
+     "status": "ok"
+    },
+    {
+     "id": "tanah",
+     "status": "ok"
+    },
+    {
+     "id": "lereng",
+     "status": "ok"
+    }
+   ]
+  },
+  {
+   "kode": "32.04",
+   "nama": "Kabupaten Bandung",
+   "provinsi": "Jawa Barat",
+   "dibuat": "2026-12-15T04:16:24.379Z",
+   "kB": 148,
+   "faktor": [
+    {
+     "id": "hujan",
+     "status": "ok"
+    },
+    {
+     "id": "lahan",
+     "status": "ok"
+    },
+    {
+     "id": "geologi",
+     "status": "ok"
+    },
+    {
+     "id": "tanah",
+     "status": "ok"
+    },
+    {
+     "id": "lereng",
+     "status": "ok"
+    }
+   ]
+  },
+  {
+   "kode": "32.17",
+   "nama": "Kabupaten Bandung Barat",
+   "provinsi": "Jawa Barat",
+   "dibuat": "2026-12-15T04:17:41.950Z",
+   "kB": 132,
+   "faktor": [
+    {
+     "id": "hujan",
+     "status": "ok"
+    },
+    {
+     "id": "lahan",
+     "status": "ok"
+    },
+    {
+     "id": "geologi",
+     "status": "ok"
+    },
+    {
+     "id": "tanah",
+     "status": "ok"
+    },
+    {
+     "id": "lereng",
+     "status": "ok"
+    }
+   ]
+  },
+  {
+   "kode": "32.73",
+   "nama": "Kota Bandung",
+   "provinsi": "Jawa Barat",
+   "dibuat": "2026-12-15T04:16:46.803Z",
+   "kB": 37,
+   "faktor": [
+    {
+     "id": "hujan",
+     "status": "ok"
+    },
+    {
+     "id": "lahan",
+     "status": "ok"
+    },
+    {
+     "id": "geologi",
+     "status": "ok"
+    },
+    {
+     "id": "tanah",
+     "status": "ok"
+    },
+    {
+     "id": "lereng",
+     "status": "ok"
+    }
+   ]
+  },
+  {
+   "kode": "32.77",
+   "nama": "Kota Cimahi",
+   "provinsi": "Jawa Barat",
+   "dibuat": "2026-12-15T04:17:44.657Z",
+   "kB": 20,
+   "faktor": [
+    {
+     "id": "hujan",
+     "status": "ok"
+    },
+    {
+     "id": "lahan",
+     "status": "ok"
+    },
+    {
+     "id": "geologi",
+     "status": "ok"
+    },
+    {
+     "id": "tanah",
+     "status": "ok"
+    },
+    {
+     "id": "lereng",
+     "status": "ok"
+    }
+   ]
+  }
+ ]
+}
