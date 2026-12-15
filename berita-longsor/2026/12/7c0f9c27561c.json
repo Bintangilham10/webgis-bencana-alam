@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiuAFBVV95cUxQYlhCaDh0THczbnYwUk9HZ0xtUUFINFNEVWFkc09lMjNYT3lkN0VEYkdzRVRLLU1ObXdDQ2V6OWh5dk1xLUY2MTJaeHAya3E3enBTaVc1eDBqVkR3QU1OQ0UwYnpTTm0zNTUwdC1GaU5ucDNWR0ljLU5SWDFBeWdrSTlLcGpoNzNHY3V1VkduSmpGVUZPcmVKdHdUMXZONHRVQnJmYlRucUVzc1dDOHduSU5EUFdjM3JV",
+  "title": "Kapolres Tegal Salurkan Bantuan bagi Warga Terdampak Longsor di Begawat - RRI.co.id",
+  "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQYlhCaDh0THczbnYwUk9HZ0xtUUFINFNEVWFkc09lMjNYT3lkN0VEYkdzRVRLLU1ObXdDQ2V6OWh5dk1xLUY2MTJaeHAya3E3enBTaVc1eDBqVkR3QU1OQ0UwYnpTTm0zNTUwdC1GaU5ucDNWR0ljLU5SWDFBeWdrSTlLcGpoNzNHY3V1VkduSmpGVUZPcmVKdHdUMXZONHRVQnJmYlRucUVzc1dDOHduSU5EUFdjM3JV?oc=5",
+  "source": "RRI.co.id",
+  "source_url": "https://rri.co.id",
+  "published_at": "2026-12-15T07:35:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-15T08:00:59.505Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.28",
+      "nama": "Kabupaten Tegal",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.76",
+      "nama": "Kota Tegal",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

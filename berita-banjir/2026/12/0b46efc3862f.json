@@ -1,0 +1,26 @@
+{
+  "guid": "CBMib0FVX3lxTE1YcUtEVFpCTTQ0WVJzWlNON2Fhc0MyWkc1bnl3elVLTWpidXlONVp2VFlTczRFWUlIV1NYTEtSSzFOTEdxbjNab0ZTU3hldTJrUmJ0ZFZ1eFlwbEc1Q0JwUEZoRDZhM3BMalo5Y3c2UQ",
+  "title": "Banjir Setinggi Dada Rendam Perumahan Cilejit Bogor - MediaKompeten",
+  "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1YcUtEVFpCTTQ0WVJzWlNON2Fhc0MyWkc1bnl3elVLTWpidXlONVp2VFlTczRFWUlIV1NYTEtSSzFOTEdxbjNab0ZTU3hldTJrUmJ0ZFZ1eFlwbEc1Q0JwUEZoRDZhM3BMalo5Y3c2UQ?oc=5",
+  "source": "MediaKompeten",
+  "source_url": "https://www.mediakompeten.co.id",
+  "published_at": "2026-12-15T06:06:09.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-15T08:00:59.505Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

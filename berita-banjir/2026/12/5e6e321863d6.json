@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwAFBVV95cUxPMkxObm9kOHJ1Z3JvZUlBcVVfLVJTc2ttRUlZSUFkbUhXcm1zR1NYdG5HSjRnM0FKeDVNaGtucWxNc2Mxa0hXYUQxZzcxMjZHZ3M4MWN1T0NaTlhUcHJaS3pQbXI3c0ZpMFhIZ2Z0VHhCSjhmNmRsb3c3b0g4VnpMdDc0MG5NNEhJZC0wVjBiem5xa2dBUlJFZ2lLNFRnUU5MZW0xLTNoT1pnR2daVnhuYXZYcWl5YkRUSC1wc2hnVms",
+  "title": "Banjir 4 Hari di Tigaraksa Tangerang, 300 Warga Mengungsi tetapi Belum Terima Bantuan Makanan - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPMkxObm9kOHJ1Z3JvZUlBcVVfLVJTc2ttRUlZSUFkbUhXcm1zR1NYdG5HSjRnM0FKeDVNaGtucWxNc2Mxa0hXYUQxZzcxMjZHZ3M4MWN1T0NaTlhUcHJaS3pQbXI3c0ZpMFhIZ2Z0VHhCSjhmNmRsb3c3b0g4VnpMdDc0MG5NNEhJZC0wVjBiem5xa2dBUlJFZ2lLNFRnUU5MZW0xLTNoT1pnR2daVnhuYXZYcWl5YkRUSC1wc2hnVms?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://regional.kompas.com",
+  "published_at": "2026-12-15T07:52:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T08:00:59.505Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

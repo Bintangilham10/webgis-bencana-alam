@@ -1,0 +1,26 @@
+{
+  "guid": "CBMinwFBVV95cUxPTlBHZGUxSzZQUFg0OTNiTWZJRVY2STEzamJQVEhhZVU3Ny1KZUNxbU1hSGxDempYbVc1MnhJT2RKa2NPaFpZeVNQWUxsdzdpMVhqWUZndGNYekRBUlVxcFpUSURDbVRzYWJSVXNibTFPQ19GNjhESUlPeXV0R1E2VGR1ZFg2aTNEOFhzdTVaWDVRdHlaOFhmeWxYbTF0clU",
+  "title": "Pemkab Tangerang Fasilitasi Penerbitan Dokumen Kependudukan Korban Banjir - MediaBanten.Com",
+  "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPTlBHZGUxSzZQUFg0OTNiTWZJRVY2STEzamJQVEhhZVU3Ny1KZUNxbU1hSGxDempYbVc1MnhJT2RKa2NPaFpZeVNQWUxsdzdpMVhqWUZndGNYekRBUlVxcFpUSURDbVRzYWJSVXNibTFPQ19GNjhESUlPeXV0R1E2VGR1ZFg2aTNEOFhzdTVaWDVRdHlaOFhmeWxYbTF0clU?oc=5",
+  "source": "MediaBanten.Com",
+  "source_url": "https://mediabanten.com",
+  "published_at": "2026-12-15T04:37:42.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T08:00:59.505Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

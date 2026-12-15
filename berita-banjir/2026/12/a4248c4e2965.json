@@ -1,0 +1,36 @@
+{
+  "guid": "CBMisAFBVV95cUxNakFNczR3ZE5aTjM0X3FjOWVGazZYd2RINlBObmpWdGhKdWk0YUs3Y2ZPUmpzZ0J3VkRJUnowT0NnWDItbnJ4QVhDWnpFR25nRHIxVXZMOGNzRGRSaVhrMTJINUlkY0RNTFhCSXBQRWpuTWwwVlZnNTd3QWRsNzVzRUNpb1FFa0dORHlrTHJUR2wwZFlaMlBWb25Sb1dTU0RwMlRpUnRlR3hqZEtnazcxNA",
+  "title": "Perumahan Bogor-Tangerang Langganan Banjir, Khozin: Izin Jangan Ugal-ugalan! - FPKB DPR RI",
+  "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNakFNczR3ZE5aTjM0X3FjOWVGazZYd2RINlBObmpWdGhKdWk0YUs3Y2ZPUmpzZ0J3VkRJUnowT0NnWDItbnJ4QVhDWnpFR25nRHIxVXZMOGNzRGRSaVhrMTJINUlkY0RNTFhCSXBQRWpuTWwwVlZnNTd3QWRsNzVzRUNpb1FFa0dORHlrTHJUR2wwZFlaMlBWb25Sb1dTU0RwMlRpUnRlR3hqZEtnazcxNA?oc=5",
+  "source": "FPKB DPR RI",
+  "source_url": "https://www.fraksipkb.com",
+  "published_at": "2026-12-15T06:55:53.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T08:00:59.505Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

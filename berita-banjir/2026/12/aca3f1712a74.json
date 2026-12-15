@@ -1,0 +1,36 @@
+{
+  "guid": "CBMikgFBVV95cUxNZnA5ZHVVQ19ieGdQRWZ1ODJYR1A1RjVmOEdfWm5HeC1vMURlczkwWDB3MDZPQnVyREl1dU0wNEpUWjZOSFBIS3J3dUlTQ2s4VXpBQjQwSk95dE1YUTZKMHNJaVo4TnU5TVVVQU9TbkJEdjdBT3FZVFRzaUNXZ2RscXJOYnhHaUdMa1cxYklDaC1xQQ",
+  "title": "Banjir Perumahan Tangerang dan Bogor, DPR Minta Audit Izin - Lintas Lampung",
+  "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNZnA5ZHVVQ19ieGdQRWZ1ODJYR1A1RjVmOEdfWm5HeC1vMURlczkwWDB3MDZPQnVyREl1dU0wNEpUWjZOSFBIS3J3dUlTQ2s4VXpBQjQwSk95dE1YUTZKMHNJaVo4TnU5TVVVQU9TbkJEdjdBT3FZVFRzaUNXZ2RscXJOYnhHaUdMa1cxYklDaC1xQQ?oc=5",
+  "source": "Lintas Lampung",
+  "source_url": "https://web.lintaslampung.com",
+  "published_at": "2026-12-15T07:43:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T08:00:59.505Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

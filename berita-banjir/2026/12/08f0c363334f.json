@@ -1,0 +1,26 @@
+{
+  "guid": "CBMixAFBVV95cUxNazVqRnFZZHUzQ1ZCZkpCZmVZY3N1dER3OEs0M0hFSHhOT0prX01CZGRVcHNTdTJ3emd5MGtfRDBqeWwxR2phRGE5WGV4bGtKLTVEOVVMX0RsSmhwY3JFWnpUVkNyallxY2trdG9KOEJyZDZZSWhvTXNXS05CUFRJMHdIdjVZMU5nT0dRdkNscjJtaG9hZXBuelRZdEVYMXcyTmtrOGZhbDJpaE9kNHY3bVZYWjk3TER3UXpxQS16TFlwZzlf",
+  "title": "Banjir Terjang 4 Kecamatan di Tangerang, 1.552 KK Terdampak, Ketinggian Air Capai 120 Cm - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNazVqRnFZZHUzQ1ZCZkpCZmVZY3N1dER3OEs0M0hFSHhOT0prX01CZGRVcHNTdTJ3emd5MGtfRDBqeWwxR2phRGE5WGV4bGtKLTVEOVVMX0RsSmhwY3JFWnpUVkNyallxY2trdG9KOEJyZDZZSWhvTXNXS05CUFRJMHdIdjVZMU5nT0dRdkNscjJtaG9hZXBuelRZdEVYMXcyTmtrOGZhbDJpaE9kNHY3bVZYWjk3TER3UXpxQS16TFlwZzlf?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://regional.kompas.com",
+  "published_at": "2026-12-15T06:31:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T08:00:59.505Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

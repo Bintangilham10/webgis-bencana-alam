@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwgFBVV95cUxOYW9IUVVnNEloeW9BRjJJU01TcW5wbEdVNTRRUlJqNmhVbnM2YnlfR1kyYTRtQ1pIenRpaHEyRExESWZIcE9fZGxzYndyVFdWQkVwcE5MUGFKaG1LSmprYm54WmpvMEs1SDN0RWw2UzhPSW4xaE5FNW01cXA3WHJnMzdSQmlnTlZyVERHTVBIR1k5NEQ3TjMyX3Q0UkZwSG1CYkRiejZjRFkwcG4tVXQwWlMxRlkzWGVxUXVfUFVYV0kzUQ",
+  "title": "Pemkot Madiun Siagakan Personel dan Logistik Hadapi Ancaman Banjir Musim Hujan - Pemkot Madiun",
+  "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOYW9IUVVnNEloeW9BRjJJU01TcW5wbEdVNTRRUlJqNmhVbnM2YnlfR1kyYTRtQ1pIenRpaHEyRExESWZIcE9fZGxzYndyVFdWQkVwcE5MUGFKaG1LSmprYm54WmpvMEs1SDN0RWw2UzhPSW4xaE5FNW01cXA3WHJnMzdSQmlnTlZyVERHTVBIR1k5NEQ3TjMyX3Q0UkZwSG1CYkRiejZjRFkwcG4tVXQwWlMxRlkzWGVxUXVfUFVYV0kzUQ?oc=5",
+  "source": "Pemkot Madiun",
+  "source_url": "https://pendekarmedia.madiunkota.go.id",
+  "published_at": "2026-12-15T04:39:57.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T08:00:59.505Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "35.19",
+      "nama": "Kabupaten Madiun",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.77",
+      "nama": "Kota Madiun",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
