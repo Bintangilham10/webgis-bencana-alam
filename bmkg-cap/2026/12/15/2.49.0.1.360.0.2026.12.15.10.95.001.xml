@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.15.10.95.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-15T18:25:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-15T18:30:00+09:00</effective>
+    <expires>2026-12-15T20:30:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Papua Pegunungan</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 15 December 2026, 18:30 WIT di sebagian wilayah Papua Pegunungan, khususnya di APALAPSILI, ITLAY HISAGE, PRONGGOLI, SIEPKOSI, YOGOSEM.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 15 December 2026, 20:30 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CPP/2026/12/15/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Papua Pegunungan</areaDesc>
+      <polygon>-4.303,139.216 -4.299,139.201 -4.299,139.166 -4.290,139.139 -4.263,139.120 -4.247,139.102 -4.230,139.102 -4.212,139.107 -4.179,139.098 -4.175,139.113 -4.175,139.114 -4.174,139.115 -4.167,139.144 -4.163,139.158 -4.161,139.167 -4.157,139.187 -4.156,139.189 -4.226,139.205 -4.303,139.216</polygon>
+      <polygon>-3.877,139.380 -3.907,139.381 -3.935,139.374 -3.964,139.354 -4.050,139.337 -4.069,139.322 -4.056,139.301 -4.028,139.266 -4.012,139.247 -3.984,139.237 -3.931,139.230 -3.890,139.232 -3.851,139.241 -3.813,139.311 -3.833,139.329 -3.877,139.380</polygon>
+      <polygon>-4.010,139.211 -4.012,139.247 -4.028,139.266 -4.056,139.301 -4.077,139.334 -4.089,139.349 -4.114,139.362 -4.119,139.352 -4.119,139.351 -4.120,139.344 -4.123,139.331 -4.123,139.330 -4.118,139.307 -4.109,139.301 -4.103,139.281 -4.092,139.266 -4.088,139.241 -4.099,139.233 -4.114,139.230 -4.128,139.213 -4.132,139.146 -4.129,139.131 -4.112,139.103 -4.096,139.084 -4.088,139.068 -4.104,139.057 -4.086,139.050 -4.076,139.040 -4.074,139.048 -4.064,139.051 -4.029,139.097 -4.019,139.144 -4.015,139.172 -4.010,139.204 -4.010,139.211</polygon>
+      <polygon>-4.064,139.051 -4.074,139.048 -4.076,139.040 -4.086,139.050 -4.104,139.057 -4.088,139.068 -4.096,139.084 -4.112,139.103 -4.129,139.131 -4.132,139.146 -4.128,139.213 -4.114,139.230 -4.099,139.233 -4.088,139.241 -4.092,139.266 -4.103,139.281 -4.109,139.301 -4.118,139.307 -4.123,139.330 -4.124,139.327 -4.124,139.326 -4.125,139.322 -4.157,139.187 -4.161,139.167 -4.163,139.158 -4.167,139.144 -4.174,139.115 -4.175,139.114 -4.146,139.066 -4.132,139.045 -4.126,139.045 -4.113,139.038 -4.082,139.036 -4.076,139.032 -4.077,138.987 -4.068,138.977 -4.056,138.993 -4.060,138.997 -4.064,139.051</polygon>
+      <polygon>-4.180,139.379 -4.216,139.357 -4.224,139.343 -4.239,139.307 -4.248,139.297 -4.260,139.294 -4.276,139.266 -4.284,139.252 -4.295,139.247 -4.303,139.216 -4.226,139.205 -4.156,139.189 -4.132,139.283 -4.159,139.305 -4.152,139.329 -4.171,139.371 -4.180,139.379</polygon>
+    </area>
+  </info>
+</alert>
