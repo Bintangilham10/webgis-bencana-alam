@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.15.05.12.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-15T11:45:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-15T11:55:00+07:00</effective>
+    <expires>2026-12-15T14:55:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sumatera Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 15 December 2026, 11:55 WIB di sebagian wilayah Sumatera Utara, khususnya di ALASA TALUMUZOI, ANDAM DEWI, GUNUNGSITOLI ALO'OA, GUNUNGSITOLI UTARA, LOTU, NAMOHALU ESIWA, SIRANDORUNG.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 15 December 2026, 14:55 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSU/2026/12/15/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sumatera Utara</areaDesc>
+      <polygon>2.114,98.409 2.089,98.374 2.072,98.364 2.062,98.349 2.046,98.341 2.045,98.318 2.033,98.310 2.049,98.302 2.049,98.293 2.092,98.270 2.110,98.254 2.116,98.253 2.130,98.259 2.137,98.276 2.159,98.312 2.157,98.325 2.160,98.334 2.148,98.336 2.144,98.354 2.119,98.386 2.114,98.409</polygon>
+      <polygon>2.089,98.464 2.078,98.448 2.064,98.402 2.054,98.396 2.009,98.387 2.016,98.374 2.005,98.365 2.003,98.357 2.018,98.369 2.032,98.360 2.046,98.341 2.062,98.349 2.072,98.364 2.089,98.374 2.114,98.409 2.109,98.426 2.093,98.450 2.089,98.464</polygon>
+      <polygon>1.436,97.394 1.424,97.408 1.403,97.392 1.396,97.392 1.396,97.414 1.391,97.415 1.381,97.425 1.371,97.423 1.358,97.395 1.356,97.381 1.375,97.359 1.367,97.336 1.374,97.325 1.393,97.333 1.410,97.328 1.450,97.299 1.474,97.340 1.488,97.348 1.488,97.377 1.481,97.390 1.476,97.392 1.454,97.385 1.436,97.394</polygon>
+      <polygon>1.347,97.471 1.337,97.479 1.313,97.488 1.305,97.495 1.305,97.495 1.290,97.459 1.274,97.442 1.278,97.411 1.276,97.400 1.278,97.391 1.295,97.380 1.303,97.384 1.323,97.375 1.341,97.356 1.344,97.343 1.367,97.336 1.375,97.359 1.356,97.381 1.358,97.395 1.371,97.423 1.381,97.425 1.393,97.446 1.392,97.454 1.382,97.457 1.370,97.447 1.367,97.448 1.347,97.471</polygon>
+      <polygon>1.274,97.510 1.261,97.494 1.252,97.494 1.238,97.501 1.219,97.488 1.225,97.482 1.218,97.449 1.215,97.444 1.209,97.443 1.188,97.447 1.188,97.421 1.197,97.418 1.213,97.435 1.224,97.441 1.244,97.426 1.246,97.414 1.255,97.401 1.276,97.400 1.278,97.411 1.274,97.442 1.290,97.459 1.305,97.495 1.274,97.510</polygon>
+      <polygon>1.343,97.583 1.322,97.571 1.346,97.535 1.345,97.514 1.330,97.518 1.318,97.513 1.315,97.503 1.305,97.495 1.313,97.488 1.337,97.479 1.347,97.471 1.372,97.478 1.378,97.489 1.390,97.490 1.403,97.499 1.423,97.521 1.420,97.540 1.389,97.542 1.380,97.548 1.371,97.562 1.343,97.583</polygon>
+      <polygon>1.322,97.571 1.312,97.566 1.270,97.577 1.281,97.559 1.285,97.541 1.274,97.510 1.305,97.495 1.305,97.495 1.315,97.503 1.318,97.513 1.330,97.518 1.345,97.514 1.346,97.535 1.322,97.571</polygon>
+    </area>
+  </info>
+</alert>
