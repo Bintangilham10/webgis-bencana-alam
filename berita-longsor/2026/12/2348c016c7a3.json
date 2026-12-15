@@ -1,0 +1,31 @@
+{
+  "guid": "CBMixwFBVV95cUxNLWp2ZXVaeS1KTU9wMHZRZF9IeG1Ic3JxNlNqYWViankwWTBpRHJuMm5WQndQMUNYT1VmM3ExUTIwS1hra2xtcTFIdGVGRS1jUFRjTG9fRXUwT1dDNkd2RTN1SGllOEd3ODlVUE5QbUpjRF9xY18yUXZpU05WMmktU21xcDBDMVZMd0VyWjl3Q2ZnZVd2d0tTd0FiYWRNV3FxcEZFb25qVjA1bURXaXlxZGtUcG9jY3hMcFJIWDFxNmpxMXd6NmZ3",
+  "title": "Tujuh Jam Penanganan, Longsor di Cilawu Berhasil Dibersihkan, Jalur Garut–Tasikmalaya Kembali Normal - deJurnal.com",
+  "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNLWp2ZXVaeS1KTU9wMHZRZF9IeG1Ic3JxNlNqYWViankwWTBpRHJuMm5WQndQMUNYT1VmM3ExUTIwS1hra2xtcTFIdGVGRS1jUFRjTG9fRXUwT1dDNkd2RTN1SGllOEd3ODlVUE5QbUpjRF9xY18yUXZpU05WMmktU21xcDBDMVZMd0VyWjl3Q2ZnZVd2d0tTd0FiYWRNV3FxcEZFb25qVjA1bURXaXlxZGtUcG9jY3hMcFJIWDFxNmpxMXd6NmZ3?oc=5",
+  "source": "deJurnal.com",
+  "source_url": "https://dejurnal.com",
+  "published_at": "2026-12-15T00:08:59.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-15T01:30:54.391Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.06",
+      "nama": "Kabupaten Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.78",
+      "nama": "Kota Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.05",
+      "nama": "Kabupaten Garut",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
