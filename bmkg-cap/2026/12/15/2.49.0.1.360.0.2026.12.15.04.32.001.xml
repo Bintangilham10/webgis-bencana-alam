@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.15.04.32.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-15T11:00:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-15T11:10:00+07:00</effective>
+    <expires>2026-12-15T14:25:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 15 December 2026, 11:10 WIB di sebagian wilayah Jawa Barat, khususnya di KUTAWALUYA, RAWAMERTA, TEMPURAN.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 15 December 2026, 14:25 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJB/2026/12/15/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Barat</areaDesc>
+      <polygon>-6.142,107.360 -6.151,107.366 -6.156,107.382 -6.188,107.381 -6.204,107.371 -6.212,107.371 -6.214,107.347 -6.208,107.332 -6.204,107.325 -6.190,107.327 -6.180,107.322 -6.177,107.302 -6.159,107.305 -6.153,107.317 -6.140,107.320 -6.140,107.332 -6.133,107.338 -6.140,107.348 -6.142,107.360</polygon>
+      <polygon>-6.188,107.392 -6.223,107.387 -6.237,107.391 -6.248,107.388 -6.254,107.381 -6.263,107.379 -6.266,107.349 -6.261,107.346 -6.253,107.330 -6.256,107.323 -6.261,107.322 -6.259,107.310 -6.253,107.305 -6.238,107.303 -6.230,107.298 -6.230,107.308 -6.222,107.315 -6.214,107.331 -6.208,107.332 -6.214,107.347 -6.212,107.371 -6.204,107.371 -6.188,107.381 -6.188,107.392</polygon>
+      <polygon>-6.164,107.512 -6.177,107.508 -6.182,107.504 -6.182,107.499 -6.175,107.498 -6.172,107.492 -6.177,107.483 -6.186,107.477 -6.197,107.479 -6.205,107.487 -6.229,107.487 -6.233,107.490 -6.237,107.455 -6.237,107.449 -6.229,107.448 -6.229,107.434 -6.238,107.431 -6.247,107.402 -6.237,107.391 -6.223,107.387 -6.188,107.392 -6.179,107.394 -6.173,107.403 -6.172,107.413 -6.189,107.422 -6.164,107.439 -6.143,107.442 -6.131,107.458 -6.152,107.479 -6.164,107.512</polygon>
+    </area>
+  </info>
+</alert>
