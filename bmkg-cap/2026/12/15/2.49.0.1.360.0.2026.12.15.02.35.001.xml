@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.15.02.35.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-15T08:30:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-15T09:00:00+07:00</effective>
+    <expires>2026-12-15T12:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 15 December 2026, 09:00 WIB di sebagian wilayah Jawa Timur, khususnya di BATU PUTIH, DASUK, KARANGPENANG, KETAPANG, SOKOBANAH.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 15 December 2026, 12:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/15/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-6.897,113.483 -6.909,113.476 -6.926,113.477 -6.931,113.473 -6.935,113.462 -6.946,113.459 -6.960,113.437 -6.974,113.430 -6.983,113.424 -6.971,113.401 -6.975,113.378 -6.978,113.372 -6.991,113.364 -6.994,113.356 -6.986,113.325 -6.982,113.318 -6.966,113.325 -6.969,113.335 -6.966,113.349 -6.954,113.366 -6.952,113.383 -6.943,113.381 -6.937,113.373 -6.930,113.371 -6.891,113.379 -6.889,113.438 -6.897,113.483</polygon>
+      <polygon>-6.891,113.379 -6.930,113.371 -6.937,113.373 -6.943,113.381 -6.952,113.383 -6.954,113.366 -6.966,113.349 -6.969,113.335 -6.966,113.325 -6.961,113.302 -6.955,113.292 -6.963,113.256 -6.963,113.240 -6.958,113.234 -6.931,113.233 -6.909,113.220 -6.894,113.222 -6.891,113.227 -6.891,113.314 -6.888,113.323 -6.891,113.379</polygon>
+      <polygon>-6.983,113.424 -6.994,113.420 -7.009,113.422 -7.031,113.394 -7.073,113.394 -7.064,113.386 -7.058,113.371 -7.077,113.357 -7.065,113.351 -7.060,113.341 -7.038,113.337 -7.040,113.333 -7.017,113.336 -6.994,113.320 -6.986,113.325 -6.994,113.356 -6.991,113.364 -6.978,113.372 -6.975,113.378 -6.971,113.401 -6.983,113.424</polygon>
+      <polygon>-6.926,113.871 -6.935,113.865 -6.937,113.853 -6.927,113.846 -6.926,113.836 -6.939,113.833 -6.954,113.842 -6.955,113.833 -6.943,113.826 -6.939,113.817 -6.940,113.814 -6.951,113.820 -6.956,113.818 -6.958,113.812 -6.954,113.799 -6.935,113.781 -6.925,113.779 -6.922,113.784 -6.911,113.789 -6.898,113.785 -6.884,113.787 -6.885,113.799 -6.872,113.869 -6.902,113.854 -6.926,113.871</polygon>
+      <polygon>-6.895,114.015 -6.925,114.004 -6.924,113.994 -6.918,113.984 -6.929,113.970 -6.927,113.956 -6.959,113.948 -6.965,113.952 -6.965,113.946 -6.972,113.941 -6.968,113.941 -6.961,113.927 -6.943,113.930 -6.936,113.920 -6.937,113.908 -6.925,113.910 -6.918,113.904 -6.926,113.903 -6.930,113.899 -6.930,113.891 -6.944,113.888 -6.941,113.879 -6.936,113.876 -6.917,113.886 -6.915,113.876 -6.926,113.871 -6.902,113.854 -6.872,113.869 -6.866,113.885 -6.864,113.917 -6.873,113.966 -6.895,114.015</polygon>
+    </area>
+  </info>
+</alert>

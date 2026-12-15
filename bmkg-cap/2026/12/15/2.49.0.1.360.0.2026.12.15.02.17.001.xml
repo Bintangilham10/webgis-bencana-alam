@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.15.02.17.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-15T08:14:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-15T08:24:00+07:00</effective>
+    <expires>2026-12-15T11:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Bengkulu</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 15 December 2026, 08:24 WIB di sebagian wilayah Bengkulu, khususnya di BUNGA MAS, KOTA MANNA, MANNA, PASAR MANNA, PINO.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 15 December 2026, 11:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CBK/2026/12/15/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Bengkulu</areaDesc>
+      <polygon>-4.365,103.024 -4.394,103.016 -4.394,103.012 -4.403,103.003 -4.414,103.007 -4.421,102.990 -4.430,102.982 -4.419,102.939 -4.415,102.917 -4.405,102.917 -4.392,102.930 -4.375,102.923 -4.359,102.929 -4.357,102.986 -4.365,103.024</polygon>
+      <polygon>-4.430,102.982 -4.432,102.984 -4.442,102.978 -4.460,102.976 -4.465,102.979 -4.468,102.978 -4.463,102.971 -4.465,102.966 -4.483,102.967 -4.494,102.960 -4.495,102.951 -4.481,102.953 -4.484,102.941 -4.501,102.938 -4.492,102.905 -4.486,102.898 -4.475,102.905 -4.479,102.915 -4.478,102.929 -4.467,102.926 -4.468,102.930 -4.467,102.935 -4.458,102.940 -4.454,102.937 -4.443,102.938 -4.431,102.944 -4.424,102.939 -4.419,102.939 -4.430,102.982</polygon>
+      <polygon>-4.419,102.939 -4.424,102.939 -4.431,102.944 -4.443,102.938 -4.454,102.937 -4.458,102.940 -4.467,102.935 -4.468,102.930 -4.457,102.929 -4.454,102.923 -4.467,102.900 -4.466,102.900 -4.462,102.902 -4.460,102.897 -4.431,102.877 -4.424,102.876 -4.416,102.883 -4.415,102.917 -4.419,102.939</polygon>
+      <polygon>-4.465,102.979 -4.471,102.995 -4.475,103.024 -4.483,103.038 -4.496,103.034 -4.504,103.024 -4.529,103.019 -4.514,102.987 -4.501,102.938 -4.484,102.941 -4.481,102.953 -4.495,102.951 -4.494,102.960 -4.483,102.967 -4.465,102.966 -4.463,102.971 -4.468,102.978 -4.465,102.979</polygon>
+      <polygon>-4.468,102.930 -4.467,102.926 -4.478,102.929 -4.479,102.915 -4.475,102.905 -4.486,102.898 -4.467,102.900 -4.454,102.923 -4.457,102.929 -4.468,102.930</polygon>
+      <polygon>-4.466,102.900 -4.460,102.897 -4.462,102.902 -4.466,102.900</polygon>
+    </area>
+  </info>
+</alert>
