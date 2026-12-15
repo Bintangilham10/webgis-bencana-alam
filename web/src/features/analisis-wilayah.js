@@ -474,7 +474,7 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
     // kendalinya muat di bagian yang terlihat, dan petanya yang perlu ruang.
     sidebar.setPeekInteractive(true);
     sidebar.collapse();
-    story.start(scenes, { name: state.summary.wilayah.nama });
+    story.start(scenes, { name: state.summary.wilayah.nama, code: state.kode, hazard: state.summary.bahaya.id });
   }
 
   function closeStoryTerrain() {
@@ -497,7 +497,12 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
   }
 
   // Keadaan utuh sebuah adegan: yang tampil saat adegan dibuka, dilangkahi, atau dijeda.
-  function applyScene(scene, _index, { paused = false } = {}) {
+  function applyScene(scene, _index, { paused = false, keepBeat = false, from = -1 } = {}) {
+    if (keepBeat) {
+      clearTimeout(orbitTimer);
+      if (terrainByStory) terrain.setOrbit(false);
+      return;
+    }
     map.closePopup();
     layer.setStage(scene.stage);
     layer.highlight(null);
@@ -506,6 +511,12 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
     layer.setContext(false);
     if (scene.camera === 'medan') {
       flyToRegion();
+      const startOrbit = () => {
+        clearTimeout(orbitTimer);
+        orbitTimer = setTimeout(() => {
+          if (terrainByStory && story.isOpen && story.playing && terrain.isOpen) terrain.setOrbit(true);
+        }, ORBIT_AFTER_TILT_MS);
+      };
       if (!terrain.isOpen) {
         terrainByStory = true;
         terrain.open().then(() => {
@@ -517,16 +528,18 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
             terrain.close();
             return;
           }
-          clearTimeout(orbitTimer);
-          orbitTimer = setTimeout(() => terrainByStory && story.isOpen && terrain.isOpen && terrain.toggleOrbit(), ORBIT_AFTER_TILT_MS);
+          startOrbit();
         });
+      } else if (terrainByStory) {
+        terrain.refit();
+        if (story.playing) startOrbit();
       }
       return;
     }
     closeStoryTerrain();
-    // Adegan pembuka yang sedang diputar memulai kameranya dari ketukan pertama
-    // (pandangan provinsi, lihat applyBeat); selain itu langsung ke wilayahnya.
-    if (scene.camera === 'masuk' && story.playing && scene.beats[0]?.view === 'provinsi') return;
+    // Bila kalimat tujuan mengatur kameranya sendiri, applyBeat akan langsung
+    // menempatkannya. Kalimat lain pada pembuka tetap menampilkan wilayah.
+    if (scene.camera === 'masuk' && scene.beats[from]?.view) return;
     // Adegan yang menyorot satu bagian wilayah (bidang kelas tinggi terluas) mendekat
     // ke kotak batas bagian itu, dengan sedikit ruang di sekelilingnya.
     if (scene.focus) {

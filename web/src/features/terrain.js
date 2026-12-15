@@ -436,6 +436,7 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
       renderReadout();
     },
     toggleOrbit: () => scene?.setOrbit(!scene.orbiting),
+    setOrbit: (active) => scene?.setOrbit(active),
     // Panel berubah lebar (tab Sintesis) atau lembar bawah bergeser.
     refit: () => scene?.setPadding(padding()),
     supports,

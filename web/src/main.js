@@ -216,6 +216,12 @@ function rightControlsWidth() {
 // menghitung ruang itu supaya hasil yang dibidik tidak tersembunyi. `detail` =
 // hasil akan dibuka di panel detail (lembar bawah diperluas di HP).
 function viewPadding({ detail = false } = {}) {
+  if (document.documentElement.classList.contains("is-presenting") && !sidebar.isMobile()) {
+    // Dalam presentasi, takarir menutup tepi bawah. Gunakan seluruh lebar
+    // di atasnya untuk poligon, dengan ruang bagi alat peta di sebelah kanan.
+    const height = $(".aw-story").offsetHeight;
+    return { paddingTopLeft: [42, 36], paddingBottomRight: [TOOLBAR_PAD_PX, height + px("--gap") + 24] };
+  }
   const forResult = detail || sidebar.isDetailOpen();
   // Label jarak menjulur ±30 px di atas titik ujung garis; beri ruang ekstra.
   const top = px("--gap") + px("--topbar-h") + (forResult ? 48 : 16);

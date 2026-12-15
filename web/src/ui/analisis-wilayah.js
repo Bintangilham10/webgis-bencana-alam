@@ -65,11 +65,20 @@ const yearOf = (iso) => iso?.slice(0, 4);
 // ---------- Temuan utama ----------
 function findingHtml(summary) {
   const h = headline(summary);
+  // Video memakai potret data 14 Desember 2026. Sembunyikan tautan bila
+  // wilayah, jenis bahaya, atau angka luas yang dipakai kuis berubah.
+  const quiz = summary.wilayah.kode === '13.71' && summary.bahaya.id === 'longsor'
+    && summary.wilayah.luas_km2 === 698.1546 && highClass(summary.bahaya)?.luas_km2 === 271.125
+    ? new URL('../video/kuis-padang.mp4', import.meta.url).href : null;
   return `
     <section class="aw-finding" aria-label="Temuan utama">
       ${h.value ? `<p class="aw-finding__value">${escapeHtml(h.value)}</p>` : ''}
       <p class="aw-finding__text">${escapeHtml(h.text)}</p>
       ${h.detail ? `<p class="aw-finding__detail">${h.value ? classSwatch('tinggi', 14) : ''}<span>${escapeHtml(h.detail)}</span></p>` : ''}
+      ${quiz ? `<a class="aw-finding__quiz" href="${escapeHtml(quiz)}" target="_blank" rel="noopener"
+        aria-label="Kuis video Kiri atau kanan? 34 detik, buka di tab baru" title="Video 34 detik · Data 14 Desember 2026 · Buka di tab baru">
+        ${icons.play}<span>Kiri atau kanan?</span><small>Kuis · 34 dtk</small>
+      </a>` : ''}
     </section>`;
 }
 

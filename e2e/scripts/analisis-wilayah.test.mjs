@@ -7,10 +7,13 @@
 // Kalimat yang sama diperiksa terhadap data semua kab/kota oleh scripts/cek-narasi.mjs
 // (npm run narasi): angka buatan hanya menguji keadaan yang terpikir oleh penulis ujinya.
 import assert from 'node:assert/strict';
+import { statSync } from 'node:fs';
 import { describe, test } from 'node:test';
 import { classRows, compareHigh, facilityReading, headline, km2, pct, recordYears, rowPct, shareKind, summaryText } from '../../web/src/lib/analisis-wilayah.js';
-import { buildScenes, naturalShare } from '../../web/src/lib/cerita-wilayah.js';
+import { buildScenes, naturalShare, storySubtitles } from '../../web/src/lib/cerita-wilayah.js';
 import { rangeRelation, terrainReading, usedSources } from '../../web/src/lib/medan-kelas.js';
+import { recordedScenes, recordingFor } from '../../web/src/lib/rekaman-cerita.js';
+import recordings from '../../web/src/lib/rekaman-cerita.json' with { type: 'json' };
 import { buildFindings, EVIDENCE, groupFindings, normalKind, patchReading, recordsReading } from '../../web/src/lib/temuan-wilayah.js';
 import { readingHtml } from '../../web/src/ui/analisis-wilayah.js';
 import { patchHeadline, snapshotOf, terrainPart } from '../../web/src/ui/infografis-wilayah.js';
@@ -579,6 +582,72 @@ describe('pembulatan tidak mengubah arti angkanya', () => {
   test('frekuensi alami: "seluruh" hanya untuk yang memang seluruhnya', () => {
     assert.deepEqual([naturalShare(0), naturalShare(0.5), naturalShare(4.7), naturalShare(38.8), naturalShare(96)], [null, 'kurang dari 1 dari setiap 100', 'sekitar 1 dari setiap 20', 'sekitar 4 dari setiap 10', 'hampir seluruh']);
     assert.deepEqual([naturalShare(99.97), naturalShare(100), naturalShare(100, { partial: true })], ['hampir seluruh', 'seluruh', 'hampir seluruh']);
+  });
+});
+
+describe('rekaman suara Cerita Peta', () => {
+  test('semua rekaman ada, punya durasi, dan kalimat yang sama hanya terdaftar sekali', () => {
+    const texts = new Set();
+    for (const [id, clip] of Object.entries(recordings)) {
+      assert.ok(statSync(new URL(`../../web/src/audio/narasi/${id}.mp3`, import.meta.url)).size > 0);
+      assert.ok(clip.duration > 0);
+      assert.ok(!texts.has(clip.text));
+      texts.add(clip.text);
+    }
+  });
+
+  test('penggantian tanggal, wilayah, tingkat, atau satu angka membatalkan kecocokan', () => {
+    const original = recordings['cerita-19'].text;
+    const select = (text) => recordingFor({ id: 'indikasi', beats: [{}, { text }] }, 1);
+    assert.equal(select(original).exact, true);
+    for (const change of [['14', '15'], ['Padang', 'Bogor'], ['Waspada', 'Normal']]) {
+      const clip = select(original.replace(...change));
+      assert.equal(clip.exact, false);
+      assert.doesNotMatch(clip.text, /Padang|Waspada|Desember/);
+    }
+    const text = recordings['cerita-02'].text.replace('38,8', '38,7');
+    assert.equal(recordingFor({ id: 'pembuka', beats: [{}, { text }] }, 1).exact, false);
+  });
+
+  test('waktu rekaman mengikuti MP3, panduan singkat tetap memberi waktu baca', () => {
+    const clip = recordings['cerita-01'];
+    const scene = { id: 'pembuka', beats: [{ text: clip.text, duration: 5000 }, { text: 'Keterangan baru.', duration: 11000 }] };
+    const [timed] = recordedScenes([scene]);
+    assert.equal(timed.beats[0].duration, clip.duration);
+    assert.equal(timed.beats[1].duration, 11000);
+    assert.equal(scene.beats[0].duration, 5000);
+  });
+});
+
+describe('takarir SRT dari narasi', () => {
+  test('pertahankan angka dan urutan kata, paling banyak dua baris per takarir', () => {
+    const scenes = buildScenes({ summary: ringkasan(), records: [] });
+    const cues = storySubtitles(scenes).trim().split('\r\n\r\n');
+    let previous = '00:00:00,000';
+    const captions = cues.map((cue, index) => {
+      const [number, time, ...lines] = cue.split('\r\n');
+      assert.equal(Number(number), index + 1);
+      const [start, end] = time.split(' --> ');
+      assert.equal(start, previous);
+      assert.ok(end > start);
+      previous = end;
+      assert.ok(lines.length >= 1 && lines.length <= 2);
+      assert.ok(lines.every((line) => line.length <= 42));
+      return lines.join(' ');
+    });
+    assert.equal(captions.join(' '), scenes.map((s) => s.text).join(' '));
+  });
+
+  test('tempo mengikuti waktu baca sejak awal cerita, juga saat melewati batas menit', () => {
+    const scenes = [{ beats: [{ text: 'Pertama.', duration: 47_600 }] }, { beats: [{ text: 'Kedua.', duration: 2_400 }] }];
+    assert.match(storySubtitles(scenes, 0.8), /00:00:59,500 --> 00:01:02,500/);
+    assert.match(storySubtitles(scenes, 1.2), /00:00:39,667 --> 00:00:41,667/);
+  });
+
+  test('angka dan satuan masuk baris yang sama', () => {
+    const text = 'Nilai tengah lereng dan ketinggian sel kelas tinggi adalah 17,7 derajat dan 566 meter. Luas wilayah ini 44.994,8 kilometer persegi.';
+    const srt = storySubtitles([{ beats: [{ text, duration: 8_000 }] }]);
+    for (const phrase of ['17,7 derajat', '566 meter', '44.994,8 kilometer persegi']) assert.ok(srt.includes(phrase));
   });
 });
 

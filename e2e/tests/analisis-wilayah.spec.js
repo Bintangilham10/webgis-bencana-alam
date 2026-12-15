@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { openMap, openTab, saveResult, watchErrors } from './helpers.js';
 
@@ -1603,6 +1604,12 @@ test.describe('analisis wilayah dengan gerakan biasa', () => {
     expect(titles).toContain('Bentuk medan');
     await expect(page.locator('html')).toHaveClass(/is-3d/, { timeout: 60_000 });
     await expect(page.locator('.aw-story__text')).toContainText('bukan kemiringan sebenarnya');
+    await page.locator('[data-story="present"]').click();
+    const readout = page.locator('.map3d-readout');
+    await expect(readout).toBeVisible();
+    const elevation = await readout.boundingBox();
+    expect(elevation.y + elevation.height).toBeLessThanOrEqual((await page.locator('.aw-story').boundingBox()).y);
+    await page.locator('[data-story="present"]').click();
     await page.locator('[data-story="next"]').click();
     await expect(page.locator('html')).not.toHaveClass(/is-3d/, { timeout: 30_000 });
     await page.locator('[data-story="exit"]').click();
@@ -1643,7 +1650,7 @@ function installFakeSpeech({ voices, mute = false, utteranceMs = 150 }) {
     },
     getVoices: () => voices,
     speak(utterance) {
-      calls.push({ type: 'speak', text: utterance.text, voice: utterance.voice?.name ?? null, lang: utterance.lang });
+      calls.push({ type: 'speak', text: utterance.text, voice: utterance.voice?.name ?? null, lang: utterance.lang, rate: utterance.rate });
       if (mute) return;
       queue.push(utterance);
       next();
@@ -1675,6 +1682,169 @@ const ONLINE_VOICE = { name: 'Uji Daring', lang: 'id-ID', localService: false };
 const speechCalls = (page) => page.evaluate(() => window.__speechCalls);
 const spokenTexts = async (page) => (await speechCalls(page)).filter((call) => call.type === 'speak').map((call) => call.text);
 
+test('presentasi mempertahankan kalimat, sorotan peta dan tempo saat dijeda @lintas-browser', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.addInitScript(installFakeSpeech, { voices: [LOCAL_VOICE], utteranceMs: 30_000 });
+  await openLinked(page, PADANG);
+  await page.locator('[data-action="aw-story"]').evaluate((el) => el.click());
+  const control = (name) => page.locator(`[data-story="${name}"]`);
+  const caption = page.locator('.aw-story__text [data-beat]:visible');
+  const visibleClasses = () => classPaths(page).evaluateAll((paths) => paths.filter((path) => Number(path.getAttribute('fill-opacity')) > 0).length);
+  await control('toggle').click();
+  await control('present').click();
+  await expect(control('present')).toHaveAttribute('aria-pressed', 'true');
+  await expect(caption).toHaveCount(1);
+  await expect(caption).toHaveAttribute('data-beat', '0');
+  await expect(control('prev')).toBeDisabled();
+  await expect(control('source')).toBeInViewport({ ratio: 1 });
+  await expect.poll(visibleClasses).toBe(0);
+  await control('next').click();
+  await expect(caption).toHaveAttribute('data-beat', '1');
+  await expect.poll(visibleClasses).toBe(1);
+  const text = await caption.innerText();
+  await control('tempo').selectOption('0.8');
+  await expect(control('source')).toHaveValue('sigap');
+  await control('source').selectOption('browser');
+  await expect(caption).toHaveText(text);
+  await control('voice').click();
+  await expect.poll(async () => (await speechCalls(page)).find((c) => c.type === 'speak')).toMatchObject({ text, rate: 0.8, lang: 'id-ID' });
+  await control('toggle').click();
+  await expect(caption).toHaveText(text);
+  await expect(control('toggle')).toContainText('Lanjut');
+  await expect(control('tempo')).toHaveValue('0.8');
+  expect((await speechCalls(page)).at(-1).type).toBe('cancel');
+  expect(await visibleClasses()).toBe(1);
+  await page.keyboard.press('ArrowLeft');
+  await expect(caption).toHaveAttribute('data-beat', '0');
+  await expect.poll(visibleClasses).toBe(0);
+  await page.keyboard.press('ArrowRight');
+  await expect(caption).toHaveText(text);
+  await control('goto').last().click();
+  const [file] = await Promise.all([page.waitForEvent('download'), control('subtitles').click()]);
+  expect(file.suggestedFilename()).toMatch(/^SIGAP-13\.71-.*longsor\.srt$/);
+  const srt = await readFile(await file.path(), 'utf8');
+  expect(srt).toMatch(/^1\r\n00:00:00,000 --> /);
+  expect(srt).toContain('Kota Padang');
+  expect(srt).toContain('BPBD setempat.');
+  await control('exit').click();
+  await expect(page.locator('html')).not.toHaveClass(/is-presenting/);
+  expect(errors).toEqual([]);
+});
+
+test('kuis video Padang hanya dimuat atas permintaan dan mengikuti data longsor', async ({ page }) => {
+  const videos = [];
+  page.context().on('request', (req) => {
+    if (/kuis-padang.*\.mp4/.test(req.url())) videos.push(req.url());
+  });
+  const quiz = page.getByRole('link', { name: /Kuis video Kiri atau kanan/ });
+  await openLinked(page, PADANG);
+  await expect(quiz).toBeVisible();
+  expect(videos).toHaveLength(0);
+  const [pop] = await Promise.all([page.waitForEvent('popup'), quiz.click()]);
+  const movie = pop.locator('video');
+  await expect.poll(() => movie.evaluate((el) => el.readyState)).toBeGreaterThan(0);
+  const info = await movie.evaluate((el) => [el.videoWidth, el.videoHeight, Math.round(el.duration)]);
+  expect(info).toEqual([720, 1280, 34]);
+  expect(videos.length).toBeGreaterThan(0);
+  await pop.close();
+  await openLinked(page, PADANG, 'banjir');
+  await expect(quiz).toHaveCount(0);
+  await openLinked(page, BANDUNG_BARAT);
+  await expect(quiz).toHaveCount(0);
+});
+
+test('rekaman Indonesia diputar tanpa suara bawaan, mengikuti tempo, dan berhenti saat dijeda @lintas-browser', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.addInitScript(installFakeSpeech, { voices: [] });
+  await page.addInitScript(() => {
+    // Simpan elemen pemutar. Pemutaran, penguraian MP3 dan jam medianya tetap asli.
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (...args) {
+      if (this instanceof HTMLAudioElement) window.__storyAudio = this;
+      return play.apply(this, args);
+    };
+  });
+  const requests = [];
+  page.on('request', (request) => {
+    if (request.url().endsWith('.mp3')) requests.push(new URL(request.url()));
+  });
+  await openLinked(page, PADANG);
+  await page.locator('[data-action="aw-story"]').evaluate((el) => el.click());
+  const control = (name) => page.locator(`[data-story="${name}"]`);
+  await control('toggle').click();
+  await control('present').click();
+  await expect(control('voice')).toBeEnabled();
+  await expect(page.locator('.aw-story__note')).toContainText('Narasi sintetis SIGAP · Suara pria');
+  await expect(control('source')).toHaveCount(0);
+  expect(requests).toHaveLength(0);
+  await control('tempo').selectOption('1.2');
+  await control('voice').click();
+  const played = () => page.evaluate(() => window.__storyAudio?.currentTime ?? 0);
+  await expect.poll(played).toBeGreaterThan(0.15);
+  await expect(control('voice')).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => window.__storyAudio.playbackRate)).toBeCloseTo(1.2);
+  expect(requests[0].pathname).toContain('cerita-01');
+  await expect(page.locator('.aw-story__text .is-now')).toHaveAttribute('data-beat', '1', { timeout: 15_000 });
+  await expect.poll(played).toBeGreaterThan(0.15);
+  expect(requests.some((r) => r.pathname.includes('cerita-02'))).toBe(true);
+  expect(requests.every((r) => r.origin === new URL(page.url()).origin)).toBe(true);
+  await control('toggle').click();
+  expect(await page.evaluate(() => window.__storyAudio.paused)).toBe(true);
+  await control('prev').click();
+  await control('toggle').click();
+  await expect.poll(played).toBeGreaterThan(0.1);
+  await control('exit').click();
+  expect(await page.evaluate(() => window.__storyAudio.paused && !window.__storyAudio.src)).toBe(true);
+  expect(await spokenTexts(page)).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('kegagalan MP3 mengembalikan teks dan tombol suara bisa dicoba lagi', async ({ page }) => {
+  await page.addInitScript(installFakeSpeech, { voices: [] });
+  await page.route('**/*.mp3', (route) => route.abort());
+  await openLinked(page, BANDUNG_BARAT);
+  await page.locator('[data-action="aw-story"]').click();
+  const voice = page.locator('[data-story="voice"]');
+  await voice.click();
+  await expect(page.locator('.aw-story__note')).toContainText('Rekaman gagal diputar');
+  await expect(voice).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.aw-story__text .is-now')).toContainText('Bandung Barat');
+  await page.unroute('**/*.mp3');
+  const [response] = await Promise.all([page.waitForResponse('**/*.mp3'), voice.click()]);
+  expect(response.ok()).toBe(true);
+  expect(response.url()).toContain('panduan-awal');
+  await expect(page.locator('.aw-story__note')).toContainText('Panduan suara sintetis');
+  await expect(voice).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('[data-story="exit"]').click();
+});
+
+test('presentasi tanpa suara tetap terbaca di lebar 768 dan 320 piksel', async ({ page }) => {
+  await page.addInitScript(installFakeSpeech, { voices: [] });
+  // Perangkat ini juga tidak bisa mendekode MP3.
+  await page.addInitScript(() => { HTMLMediaElement.prototype.canPlayType = () => ''; });
+  for (const [width, height] of [[768, 720], [320, 640]]) {
+    await page.setViewportSize({ width, height });
+    await openLinked(page, PADANG);
+    await page.locator('[data-action="aw-story"]').evaluate((el) => el.click());
+    await page.keyboard.press('p');
+    await page.keyboard.press('k');
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('[data-story="voice"]')).toBeDisabled();
+    await expect(page.locator('.aw-story__note')).toContainText('Narasi tampil sebagai teks');
+    await expect(page.locator('.aw-story__text [data-beat]:visible')).toHaveAttribute('data-beat', '1');
+    for (const selector of ['.aw-story', '.aw-story__count', '.aw-story__controls']) {
+      expect(await page.locator(selector).evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+    }
+    await expect.poll(() => page.evaluate(() => {
+      const scale = document.querySelector('.leaflet-control-scale').getBoundingClientRect();
+      const card = document.querySelector('.aw-story').getBoundingClientRect();
+      return scale.bottom <= card.top;
+    })).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('html')).not.toHaveClass(/is-presenting/);
+  }
+});
+
 test.describe('suara narasi cerita (mesin suara tiruan)', () => {
   const startStory = async (page) => {
     await openLinked(page, PADANG);
@@ -1684,12 +1854,36 @@ test.describe('suara narasi cerita (mesin suara tiruan)', () => {
   const toggle = (page) => page.locator('[data-story="toggle"]');
   const voice = (page) => page.locator('[data-story="voice"]');
   const note = (page) => page.locator('.aw-story__note');
+  const source = (page) => page.locator('[data-story="source"]');
+
+  test('narator pria Akrab jadi pilihan awal dan pergantian sumber menghentikan suara lama', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.addInitScript(installFakeSpeech, { voices: [LOCAL_VOICE], utteranceMs: 30_000 });
+    await startStory(page);
+    await expect(source(page)).toHaveValue('sigap');
+    await expect(source(page).locator('option:checked')).toHaveText('Pria · Akrab');
+    await expect(note(page)).toContainText('Suara pria “Akrab”');
+    const [clip] = await Promise.all([page.waitForResponse('**/*.mp3'), voice(page).click()]);
+    expect(clip.url()).toContain('cerita-01');
+    expect(await spokenTexts(page)).toEqual([]);
+    const line = page.locator('.aw-story__text .is-now');
+    const first = await line.innerText();
+    await source(page).selectOption('browser');
+    await expect.poll(async () => (await spokenTexts(page))[0]).toBe(first);
+    await source(page).selectOption('sigap');
+    await expect(line).toHaveText(first);
+    await expect(note(page)).toContainText('Suara pria');
+    expect((await speechCalls(page)).at(-1).type).toBe('cancel');
+    await page.locator('[data-story="exit"]').click();
+    expect(errors).toEqual([]);
+  });
 
   test('menyalakan suara saat cerita dijeda langsung membacakan adegan itu, kalimat demi kalimat', async ({ page }) => {
     const errors = watchErrors(page);
     // Suara daring ada lebih dulu di daftar; yang terpasang di perangkat tetap dipilih.
     await page.addInitScript(installFakeSpeech, { voices: [ONLINE_VOICE, LOCAL_VOICE] });
     await startStory(page);
+    await source(page).selectOption('browser');
     // Suara mati bawaan: belum ada yang diminta dari mesin suara.
     await expect(voice(page)).toHaveAttribute('aria-pressed', 'false');
     expect(await spokenTexts(page)).toEqual([]);
@@ -1728,6 +1922,7 @@ test.describe('suara narasi cerita (mesin suara tiruan)', () => {
     await page.addInitScript(installFakeSpeech, { voices: [LOCAL_VOICE], utteranceMs: 30_000 });
     await startStory(page);
     await expect(voice(page)).toHaveAttribute('aria-pressed', 'true');
+    await source(page).selectOption('browser');
     const first = await page.locator('.aw-story__text').innerText();
     await expect.poll(async () => (await spokenTexts(page)).join(' ')).toBe(first);
 
@@ -1749,6 +1944,8 @@ test.describe('suara narasi cerita (mesin suara tiruan)', () => {
     const errors = watchErrors(page);
     await page.addInitScript(installFakeSpeech, { voices: [ONLINE_VOICE], mute: true });
     await startStory(page);
+    await expect(source(page).locator('option[value="browser"]')).toContainText('kirim teks');
+    await source(page).selectOption('browser');
     // Hanya ada suara daring: catatannya mengatakan teks narasi dikirim ke layanan suara browser.
     await expect(note(page)).toContainText('layanan suara daring browser ini');
     await expect(note(page)).toContainText('teks narasi dikirim ke layanan itu');

@@ -32,6 +32,52 @@ export const sceneDuration = (text) => Math.min(MAX_SCENE_MS, Math.max(MIN_SCENE
 const MIN_BEAT_MS = 2_400;
 export const beatDuration = (text) => Math.max(MIN_BEAT_MS, text.length * 62);
 
+// Satukan angka dengan satuannya. Cari pemenggalan yang meratakan panjang
+// baris (maksimum 42 karakter) agar kata terakhir tidak tampil sendirian.
+function subtitleLines(text) {
+  const words = text.match(/\d[\d.,]* (?:kilometer persegi|milimeter|meter|persen|derajat)\b\S*|\S+/gu);
+  const best = [];
+  best[words.length] = { cost: 0 };
+  for (let i = words.length - 1; i >= 0; i--) {
+    let line = '';
+    for (let j = i; j < words.length; j++) {
+      line = line ? `${line} ${words[j]}` : words[j];
+      if (line.length > 42 && j > i) break;
+      const cost = (42 - line.length) ** 2 + best[j + 1].cost;
+      if (!best[i] || cost < best[i].cost) best[i] = { line, cost, next: j + 1 };
+    }
+  }
+  const lines = [];
+  for (let i = 0; i < words.length; i = best[i].next) lines.push(best[i].line);
+  return lines;
+}
+
+// Waktu teks tanpa jeda manual atau suara otomatis. Bagi durasi menurut
+// panjang takarir tanpa menggeser awal ketukan berikutnya.
+export function storySubtitles(scenes, pace = 1) {
+  const stamp = (ms) => new Date(Math.round(ms / pace)).toISOString().slice(11, 23).replace('.', ',');
+  const cues = [];
+  let start = 0;
+  for (const { beats } of scenes) {
+    for (const { text, duration } of beats) {
+      const lines = subtitleLines(text);
+      const length = lines.join(' ').length;
+      let used = 0;
+      for (let i = 0; i < lines.length;) {
+        const take = lines.length - i === 3 && lines[i].length > lines[i + 2].length ? 1 : 2;
+        const block = lines.slice(i, i + take);
+        const begin = stamp(start + (duration * used) / length);
+        i += block.length;
+        used += block.join(' ').length + (i < lines.length ? 1 : 0);
+        const end = stamp(start + (duration * used) / length);
+        cues.push(`${cues.length + 1}\r\n${begin} --> ${end}\r\n${block.join('\r\n')}`);
+      }
+      start += duration;
+    }
+  }
+  return cues.join('\r\n\r\n') + '\r\n';
+}
+
 // "Sekitar 4 dari setiap 10 kilometer persegi": persen ditulis sebagai frekuensi
 // alami, yang lebih mudah dibayangkan daripada persen. Pembulatannya kasar dan
 // selalu disertai kata "sekitar"; angka persisnya ada di kalimat sebelumnya.

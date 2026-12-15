@@ -115,6 +115,25 @@
   color: var(--ink-2);
 }
 
+.aw-finding__quiz {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.aw-finding__quiz svg { width: 18px; height: 18px; }
+.aw-finding__quiz small { color: var(--ink-2); white-space: nowrap; }
+.aw-finding__quiz:is(:hover, :focus-visible) { border-color: currentColor; }
+
 .aw-swatch {
   flex: none;
 }
@@ -1120,7 +1139,43 @@ ul.aw-method {
 }
 
 .aw-story__head > div {
+  flex: 1;
   min-width: 0;
+}
+
+.aw-story__head .detail-eyebrow {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aw-story__present {
+  flex: none;
+  min-height: 44px;
+}
+
+.aw-story__source,
+.aw-story__tempo {
+  height: 42px;
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+:root.is-presenting .aw-story__text [data-beat]:not(.is-now),
+:root.is-presenting .aw-story__figure {
+  display: none;
+}
+
+:root.is-presenting .aw-story__present {
+  color: var(--primary);
+  background: var(--primary-soft);
 }
 
 .aw-story__count {
@@ -1259,6 +1314,13 @@ ul.aw-method {
   min-height: 44px;
 }
 
+:root.is-presenting .aw-story__end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
 .aw-story__controls {
   display: flex;
   flex: none;
@@ -1290,6 +1352,29 @@ ul.aw-method {
   min-height: 44px;
 }
 
+.aw-story__voice span {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  :root.is-presenting .aw-story__controls .aw-story__voice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    width: auto;
+    min-width: 94px;
+    padding-inline: 10px;
+    gap: 6px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  :root.is-presenting .aw-story__voice span {
+    display: inline;
+  }
+}
+
 .aw-story__voice[aria-pressed='true'],
 .aw-story__full[aria-pressed='true'] {
   color: var(--primary);
@@ -1301,6 +1386,21 @@ ul.aw-method {
   min-height: 44px;
 }
 
+.aw-story__narrator {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.aw-story__source {
+  flex: none;
+  max-width: 100%;
+  height: 36px;
+  font-size: 13px;
+}
+
+.aw-story__srt,
 .aw-story__note {
   font-size: 11.5px;
   color: var(--ink-3);
@@ -1331,6 +1431,81 @@ ul.aw-method {
   }
 }
 
+/* Satu kalimat dekat peta. Tinggi panggung tetap saat kalimat berganti
+   sehingga area yang dipakai kamera juga tetap. */
+@media (min-width: 768px) {
+  :root.is-presenting {
+    --present-h: clamp(230px, 31vh, 280px);
+  }
+
+  :root.is-presenting .topbar,
+  :root.is-presenting .map-legend {
+    display: none;
+  }
+
+  :root.is-presenting .sidebar {
+    right: 0;
+    left: 0;
+    width: min(986px, calc(100vw - 2 * var(--gap)));
+    max-height: none;
+    margin-inline: auto;
+  }
+
+  /* Keterangan relief tetap terbaca saat kartu menutupi tepi bawah peta. */
+  :root.is-presenting .map3d-readout {
+    inset: var(--gap) auto auto var(--gap);
+    align-items: flex-start;
+  }
+
+  :root.is-presenting .aw-story {
+    display: grid;
+    grid-template: 'label controls' 44px 'steps steps' 16px 'body body' minmax(0, 1fr) / minmax(0, 1fr) auto;
+    gap: 2px 14px;
+    height: var(--present-h);
+    padding: 12px 24px 16px;
+    background: var(--surface);
+  }
+
+  :root.is-presenting .aw-story__head { grid-area: label; }
+  :root.is-presenting .aw-story__controls { grid-area: controls; }
+  :root.is-presenting .aw-story__steps { grid-area: steps; align-self: center; }
+  :root.is-presenting .aw-story__body {
+    grid-area: body;
+    gap: 5px;
+    padding-top: 6px;
+    text-align: center;
+  }
+  :root.is-presenting .aw-story__title {
+    color: var(--primary);
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  :root.is-presenting .aw-story__text {
+    font-size: clamp(20px, 1.95vw, 27px);
+    line-height: 1.35;
+    font-weight: 650;
+    text-wrap: balance;
+    letter-spacing: -0.018em;
+  }
+  :root.is-presenting .aw-story__key { justify-content: center; }
+  :root.is-presenting .aw-story__narrator { margin-top: auto; justify-content: center; }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  /* Sisakan tempat bagi skala dan atribusi ketika kartu selebar layar tablet. */
+  :root.is-presenting #map .leaflet-bottom.leaflet-right {
+    bottom: calc(var(--gap) + var(--present-h) + 5px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1040px) {
+  :root.is-presenting .aw-story { gap: 0 8px; padding-inline: 12px; }
+  :root.is-presenting .aw-story__controls [data-story='replay'] { display: none; }
+  :root.is-presenting .aw-story__count { font-size: 11px; }
+  :root.is-presenting .aw-story__present,
+  :root.is-presenting .aw-story__exit { padding-inline: 8px; }
+}
+
 /* Tabel tidak pernah melebarkan panel: bila tetap tidak muat, gulirnya di tabel sendiri. */
 .aw-table-scroll {
   max-width: 100%;
@@ -1347,6 +1522,16 @@ ul.aw-method {
     --sheet-peek: 292px;
     --topbar-h: 0px;
   }
+
+  /* Sediakan satu baris tambahan bila narator bisa dipilih. */
+  :root.is-story:has(.aw-story__source) {
+    --sheet-peek: clamp(292px, 55dvh, 340px);
+  }
+
+  .aw-story__narrator .aw-story__note { flex: 1 1 120px; }
+  .aw-story__body { gap: 5px; }
+  .aw-story__key { gap: 4px 8px; font-size: 12px; }
+  .aw-story__key li { gap: 4px; }
 
   :root.is-story .topbar,
   :root.is-story .sheet-handle,
@@ -1381,6 +1566,17 @@ ul.aw-method {
   .aw-story__play {
     min-width: 88px;
   }
+
+  :root.is-presenting .aw-story__controls [data-story='replay'],
+  :root.is-presenting .aw-story__controls [data-story='fullscreen'] {
+    display: none;
+  }
+  :root.is-presenting .aw-story__text { font-size: 17px; font-weight: 650; }
+  :root.is-presenting .aw-story__count { font-size: 11px; }
+  .aw-story__head { gap: 5px; }
+  .aw-story__head .btn { padding-inline: 9px; }
+  :root.is-presenting .aw-story__play { min-width: 74px; padding-inline: 8px; }
+  :root.is-presenting .aw-story__tempo { width: 64px; padding-inline: 2px; }
 
   .aw-finding__value {
     font-size: 46px;

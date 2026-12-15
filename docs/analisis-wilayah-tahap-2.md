@@ -23,7 +23,7 @@ Dua sumber dipakai: pemeriksaan independen terhadap produksi (`e2e/hasil/cek-pro
 | Medan 3D tertinggal terbuka | Bila adegan "Bentuk medan" ditinggalkan sebelum medannya selesai dibuka, medan tetap terbuka di adegan berikutnya | Diperbaiki |
 | Kamera medan 3D tertinggal jauh atau kurang miring | Ditemukan saat adegan medan dilihat ulang untuk butir 3a. Bila adegan itu dituju selagi peta 2D masih berpindah (dari pandangan provinsi, atau dari adegan "Bagian terluas"), medan dibuat dari posisi sesaat peta 2D. Perpindahan yang selesai sebelum medan siap tidak pernah disusul: satu kota tampil sekecil titik di tengah satu pulau. Perpindahan yang selesai sesudahnya memotong gerakan miring: kamera berhenti di 52°, bukan 60° | Diperbaiki (bagian 2.7) |
 | Daftar "Metode", langkah hitung indikasi, dan "Batas tafsir" di panel tampil tanpa nomor, butir, dan indentasi | Ditemukan saat komponen itu dipakai ulang di infografis berseri. Aturan dasar situs (`ul[class], ol[class]` di `base.css`) lebih spesifik daripada satu kelas, jadi gaya daftar yang sudah ditulis sejak tahap 1 tidak pernah berlaku, juga di produksi | Diperbaiki (bagian 2.9) |
-| Suara narasi tidak konsisten antarperangkat | Laptop pengembangan tidak punya suara Indonesia terpasang; browser otomatis tidak punya sama sekali | Dievaluasi (bagian 3), belum dibangun |
+| Suara narasi tidak konsisten antarperangkat | Laptop pengembangan tanpa suara Indonesia terpasang | Pemutar kini memakai rekaman pria SIGAP dan tetap menyediakan suara browser bila ada (bagian 3.2) |
 | CEWS BMKG menjawab 502 | BMKG menolak akses otomatis; antarmuka sudah menuliskannya | Tidak berubah; menunggu jawaban BMKG |
 | Lingkup masih wilayah administrasi | DAS Kuranji dan lima parameter belum ada | Diteliti (bagian 4) |
 
@@ -632,9 +632,25 @@ Pelari evaluasi RQ-A v1.0 tetap menggunakan `createTools` di `server/src/asisten
 
 Arsip harus sesuai tahun, bulan dan nomor dasarian yang diminta. Aplikasi menandai data arsip dan memakai waktu pemeriksaan terakhir yang berhasil. Saat pembaruan ringkasan gagal, angka dan waktu di beranda, daftar pada Ikhtisar dan poligon lama di peta dihapus. Ikhtisar menyediakan tautan ke [daftar peringatan dasarian BMKG](https://www.bmkg.go.id/peringatan-dini/curah-hujan/dasarian). Saat pengujian, arsip Desember baru memuat tanggal 1–10. Uji hilangnya data dan pemulihannya di browser menggunakan simulasi.
 
+### 2.16 Menyajikan satu wilayah dan menyiapkan rekaman (14 Desember 2026)
+
+**Presentasi.** Buka Analisis Wilayah, pilih bahaya, lalu buka Cerita Peta. Pilih **Presentasi** atau tekan `P`. Di layar lebar, teks muncul di bawah peta. Di HP, kendali tetap berada di lembar bawah. Panel biasa tetap tersedia dan menampilkan seluruh narasi adegan.
+
+| Tindakan | Hasil dalam presentasi |
+|---|---|
+| Tekan `K` atau pilih Jeda | Kalimat dan sorotan peta tetap terlihat. Putaran otomatis medan 3D berhenti. Lanjut mengulang kalimat yang sama |
+| Gunakan panah kiri atau kanan | Berpindah satu bagian narasi. Di pembuka Padang, misalnya, peta berpindah dari letak kota di provinsi ke poligon kelas tinggi di dalam kota |
+| Pilih salah satu garis penanda adegan | Langsung menuju topik tersebut |
+| Pilih 0,8×, 1×, atau 1,2× | Mengubah waktu baca teks serta laju yang diminta ke mesin suara. Kembali ke panel mengembalikan tempo ke 1× |
+| Tekan `M` | Menyalakan atau mematikan suara bila suara bahasa Indonesia tersedia. Keterangan di kartu menjelaskan sumber suara |
+| Tekan `F` | Mengubah tampilan layar penuh pada browser yang mendukungnya |
+| Pilih Panel atau tekan `P` | Kembali ke cerita per adegan |
+
+**Takarir untuk rekaman.** Pilih **Unduh takarir SRT** di adegan penutup untuk menyimpan teks seluruh cerita. Saat rekaman SIGAP aktif, waktu mengikuti durasi klip dan tempo yang dipilih. Dalam mode lain, aplikasi memperkirakan waktu baca dari panjang teks. Suara browser, waktu pemuatan, jeda manual, dan perubahan tempo bisa membuat waktunya berbeda dari rekaman layar. Sesuaikan di penyunting video bila perlu. Takarir menyimpan teks peta pada saat cerita dibuka, termasuk periode indikasinya.
+
 ## 3. Evaluasi suara narasi
 
-Keadaan sekarang: sintesis suara browser. Suara bahasa Indonesia yang terpasang di perangkat didahulukan; bila tidak ada, browser menawarkan suara daringnya dan teks narasi dikirim ke layanan suara pembuat browser. Hasilnya berbeda di tiap perangkat, dan di laptop pengembangan (Windows tanpa paket suara Indonesia) hanya suara daring yang ada.
+Di Cerita Peta, tekan **Suara** atau tombol `M` untuk mendengar narasi. Pemutar memilih **Pria · Akrab** setiap kali cerita dibuka di browser yang mendukung MP3. Jika ada suara Indonesia dari browser, gunakan menu **Pilih narator** untuk beralih saat memutar atau menjeda cerita. Suara perangkat dapat membacakan seluruh teks yang berubah mengikuti data. Bila hanya tersedia suara daring, pilihan itu menyebutkan bahwa teks dikirim ke layanan suara browser. Jika audio gagal, teks tetap berjalan.
 
 Pilihan yang ditelusuri. Kolom-kolomnya dibaca dari sumber di bagian 8 oleh agen riset pada 14 Desember 2026; tidak ada yang dijalankan atau didengarkan.
 
@@ -658,7 +674,7 @@ Dua hal yang menentukan dan belum terjawab:
 
 Lisensi data latih Piper Indonesia (INDspeech_NEWS_TTS) adalah non-komersial dengan atribusi. Tafsiran bahwa itu boleh dipakai di situs kuliah yang tidak berbayar adalah tafsiran, bukan nasihat hukum; apakah lisensi data latih menjangkau suara hasil sintesis disebut "belum pasti" oleh dokumentasi Piper sendiri.
 
-### 3.1 Jalur yang paling realistis, dan cara mengujinya di perangkat sendiri
+### 3.1 Evaluasi awal pada 14 Desember dan perangkat uji dengar
 
 Ditambahkan 14 Desember siang, atas permintaan mengevaluasi jalur narasi untuk presentasi dan untuk pemakaian publik. Tidak ada layanan berbayar yang dipakai dan tidak ada teks yang dikirim ke layanan suara mana pun untuk evaluasi ini.
 
@@ -694,7 +710,28 @@ Yang perlu didengarkan, dan belum pernah didengar siapa pun dalam proyek ini:
 
 Yang sudah ditemukan tanpa mendengar: nama bersingkatan "Kep." memotong kalimat narasi dan akan dibaca "Kep". Itu sudah diperbaiki (bagian 2.11.3).
 
-Keputusan yang masih milik pemilik proyek: (1) apakah suara daring tetap ditawarkan dengan keterangan, atau hanya suara terpasang yang dipakai; (2) apakah berkas suara Piper dibangun, sesudah uji dengar dan soal lisensinya.
+### 3.2 Narator pria SIGAP dan pilihan suara browser (15 Desember 2026)
+
+Narator bawaan **Pria · Akrab** menggunakan suara sintetis berbahasa Indonesia. Tim membuat klip di laptop dengan [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2/tree/7936080b41163874f38610f46f438e2c0757f9fd) dan paket Python `voxcpm` versi 2.0.3. Rekaman acuan berasal dari sampel sintetis yang sama dengan pembuka kuis Padang. Model tetap di perangkat pembuat rekaman. Aplikasi hanya menyajikan berkas media, dan naskah rekaman diproses secara lokal.
+
+- `web/src/audio/narasi/` berisi 26 klip kalimat lengkap dan 15 panduan singkat, total sekitar 2,67 MB. Browser mengambil satu klip saat diperlukan setelah suara aktif. Klip tersedia dari asal situs yang sama.
+- `web/src/lib/rekaman-cerita.json` mencatat teks dan durasi dalam milidetik. Untuk menambah kalimat, simpan berkas `cerita-*.mp3` beserta entri bernama sama tanpa ekstensi. Dengarkan angka desimal, satuan dan singkatan lalu cocokkan dengan teks.
+- `web/src/lib/rekaman-cerita.js` mencocokkan seluruh teks kalimat dengan katalog. Perubahan satu angka, nama atau tanggal menggugurkan kecocokan. Untuk kalimat yang belum direkam, panduan umum mengarahkan pembaca ke layar. Jika panduan yang sesuai tidak ada, bagian tersebut hanya memakai teks.
+- Akhir klip menentukan saat sorotan berpindah. Jeda, pergantian narator atau adegan, perubahan tempo, dan keluar dari cerita menghentikan audio sebelumnya. Bila suara browser gagal, tombol suara dapat ditekan lagi untuk mencoba MP3.
+
+**Contoh Padang.** Video memakai potret data 14–16 Desember 2026 dari contoh semula. Semua 24 bagian narasinya memiliki klip yang cocok. Pada presentasi berdurasi 2 menit 38 detik, pergantian tampilan peta dan 41 takarir mengikuti durasi 24 klip Akrab. Ketika periode di aplikasi bergeser ke 15–16 Desember, dua kalimat berubah. Keduanya direkam tersendiri. Situs tetap menyusun kalimat dari data yang sedang ditampilkan.
+
+**Pemeriksaan.** Setelah penggantian suara, 99 tes skrip dan enam skenario browser terkait narator dan pemutaran audio atau video lulus. Pengujian mencakup pemutaran MP3 asli di Chrome, Edge, dan emulasi Android, pergantian narator dan kalimat, tempo, jeda, kegagalan unduhan, dan pemulihan. Pelafalan diperiksa dengan mendengarkan semua 41 klip. Seluruh 24 bagian suara dalam video Padang dicocokkan kembali dengan rekaman dan teks pada layar. Suara bawaan HP fisik belum diuji.
+
+### 3.3 Video kuis Kiri atau kanan? (15 Desember 2026)
+
+Di **Temuan utama** untuk tanah longsor Kota Padang, tautan **Kiri atau kanan?** membuka video vertikal 34 detik di tab baru. Video menggunakan suara pria sintetis, musik orisinal dan hitung mundur. Narator Akrab membacakan pertanyaan, jawaban, perbandingan luas, arti warna merah dan pertanyaan penutup. Waktu sorotan peta dan takarir mengikuti ucapan. Satu jeda hitung mundur memberi penonton waktu untuk memilih. Berkas `web/src/video/kuis-padang.mp4` berukuran 720 × 1280 piksel dan sekitar 3,52 MB. Browser mengambilnya setelah pengguna membuka tautan. Pemutar cerita panjang tetap terpisah dan tanpa musik.
+
+Kuis memakai potret data tanggal 14 Desember 2026. Garis bujur 100,434758° BT membagi wilayah Kota Padang, termasuk pulau-pulaunya, menjadi dua bagian yang masing-masing seluas sekitar 349,08 km². Garis pembanding ini dibuat khusus untuk kuis. Perhitungan memakai irisan poligon kelas tinggi dari API peta dengan setiap bagian dan mengukur luas dalam proyeksi setara luas EPSG 6933.
+
+Dari sekitar 271,13 km² zona merah, 95,37 km² berada di barat dan 175,76 km² di timur. Jadi 64,8% dari **seluruh zona merah** berada di timur. Narator menyebutnya “hampir dua pertiga”. Nilai 38,8% dalam presentasi lengkap memakai **seluruh luas Kota Padang** sebagai penyebut. Angka dalam video menjelaskan sebaran kelas bahaya dan tidak menunjukkan kapan akan terjadi longsor.
+
+Tautan hanya muncul jika kode wilayah, jenis bahaya, luas wilayah dan luas kelas tinggi masih cocok dengan contoh. Bila sumber atau geometri berganti tanpa perubahan luas, penanggung jawab data perlu meninjau kembali video karena pemeriksaan itu tidak membandingkan geometri.
 
 ## 4. DAS Kuranji dan analisis multiparameter
 
@@ -822,7 +859,7 @@ Seri sudah dibangun lebih dulu karena itulah yang paling dekat dengan contoh dar
 **Kesiapan demo.**
 
 - Siap: analisis, cerita, medan 3D, infografis A4, di Chrome dan Edge desktop.
-- Risiko saat demo: suara (pasang paket suara Indonesia Windows atau putar tanpa suara), jaringan (ubin peta dasar dan elevasi datang dari luar; bagian medan menulis "belum tersedia" bila elevasinya gagal diambil), dan wilayah sangat besar (Merauke ±7 detik pada permintaan pertama di produksi, ditambah bagian medannya).
+- Risiko saat demo: suara (coba pemutar dan periksa keluaran audio sebelum presentasi), jaringan (ubin peta dasar dan elevasi datang dari luar; bagian medan menulis "belum tersedia" bila elevasinya gagal diambil), dan wilayah sangat besar (Merauke ±7 detik pada permintaan pertama di produksi, ditambah bagian medannya).
 - Saran: buka wilayah contoh sekali sebelum presentasi supaya jawabannya sudah tersimpan, dan pakai layar penuh.
 
 ## 7. Peta jalan
@@ -833,14 +870,13 @@ Seri sudah dibangun lebih dulu karena itulah yang paling dekat dengan contoh dar
 | 3a (selesai dibangun, menunggu commit dan deploy) | Ketinggian dan lereng tiap kelas di panel dan di adegan "Bentuk medan" (bagian 2.6), kamera medan 3D (2.7) | Sesudah deploy: periksa bagian medan di produksi (sambungan ke sumber elevasi, waktu, memori) |
 | 3b (seri selesai dibangun, menunggu commit dan deploy) | Infografis berseri tiga sampai enam halaman (bagian 2.9). Belum: potret 4:5 dengan ekspor PNG, dan CSV catatan longsor | Untuk 4:5: cara merender lembar ke gambar dengan font yang tersemat |
 | Putaran tinjauan (selesai dibangun, menunggu commit dan deploy) | Keadaan dan "Perbarui seri" di dialog infografis, sumber menurut isi, halaman seri yang ditata ulang, temuan otomatis di panel, cerita, dan infografis, hujan satelit yang lebih ringan, uji lapisan yang menulis sebabnya (bagian 2.11) | Sesudah deploy: verifikasi bagian medan di produksi (bagian 2.12) |
-| 3c | Suara narasi: uji dengar dengan perangkat yang sudah ada (bagian 3.1), lalu, bila diputuskan, skrip pembuat berkas suara | Pemilik proyek mendengarkan dan menilai; keputusan soal suara daring dan lisensi non-komersial |
+| 3c | Pengaturan tempo dan takarir SRT tersedia. Uji dengar dijelaskan di bagian 3.1 | Mutu pelafalan dan pilihan sumber suara untuk publik masih perlu dinilai |
 | 4a | Analisis per DAS dengan batas resmi, dimulai dari DAS Kuranji | Keputusan cara memperoleh geometri (4.1); drafnya sudah ada, belum dikirim |
 | 4b | Indeks kerawanan eksperimental | Sumber bobot yang bisa dibaca dan padanan jenis tanah (4.2, 4.3); tanpa itu tidak dibangun |
 | 5 | Uji di HP sungguhan, Firefox, Safari, pembaca layar; uji pemakaian (SUS) | Milik pemilik proyek |
 
 Usulan lain yang punya dasar dan muat di infrastruktur sekarang:
 
-- **Mode presentasi.** Cerita dengan teks lebih besar dan pengatur tempo, untuk layar kelas. Sebagian besar sudah ada (layar penuh, papan ketik, bab).
 - **Tautan per adegan.** `/?analisis=13.71&cerita=3` membuka cerita di adegan tertentu, supaya satu temuan bisa dibagikan.
 - **Jejak indikasi sebagai adegan.** Tiga puluh hari level harian sudah ada di panel; di cerita ia bisa diputar sebagai garis waktu.
 - **Pembanding yang dipilih data.** Menawarkan wilayah pembanding yang mirip luasnya atau satu provinsi, alih-alih daftar 514 nama.
