@@ -1,0 +1,24 @@
+{
+  "guid": "CBMiswFBVV95cUxQSF9LNFYySWVibW93MXdiVDh1NkNsYUZKSEF6Q180TXlZbm1rQTd6ekk5bzR2NHNjMzBEbTVBcE5UblpRTThDakhMX0hfQjZHOUdqaUZpcTItRVRpNi1XUGVlQlRXSjhHa3NSbG00cU8yQlVLV01SeGdqQi04dTYwQTNyMmVDbFFPUWV3dlpmVkJwVmMyU1U5RDMxZUt2am5RM3NYMmk5ei1RTkZ5eVBLUjZCMA",
+  "title": "Waspada Banjir Rob Pesisir Kaltim-Kalsel dan Hujan Petir di Banjarmasin - EKSPOSKALTIM",
+  "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSF9LNFYySWVibW93MXdiVDh1NkNsYUZKSEF6Q180TXlZbm1rQTd6ekk5bzR2NHNjMzBEbTVBcE5UblpRTThDakhMX0hfQjZHOUdqaUZpcTItRVRpNi1XUGVlQlRXSjhHa3NSbG00cU8yQlVLV01SeGdqQi04dTYwQTNyMmVDbFFPUWV3dlpmVkJwVmMyU1U5RDMxZUt2am5RM3NYMmk5ei1RTkZ5eVBLUjZCMA?oc=5",
+  "source": "EKSPOSKALTIM",
+  "source_url": "https://eksposkaltim.com",
+  "published_at": "2026-12-15T01:47:11.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T04:45:40.830Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "63.71",
+      "nama": "Kota Banjarmasin",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Kalimantan Selatan",
+    "Kalimantan Timur"
+  ]
+}

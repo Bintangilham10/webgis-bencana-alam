@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiU0FVX3lxTFBtVEJ5RThqbms5d0pQV21RWXh4dXRTWVl6dVR0YUdNNVc0V1ZOeWNGY04xanJ3QTJEOERNaVl2aFBsMUdacHE0RVhOaVhRbXBjazdZ",
+  "title": "Banjir Rendam 35 RT di Jakarta Selatan dan Timur - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBtVEJ5RThqbms5d0pQV21RWXh4dXRTWVl6dVR0YUdNNVc0V1ZOeWNGY04xanJ3QTJEOERNaVl2aFBsMUdacHE0RVhOaVhRbXBjazdZ?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-15T02:40:36.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-15T04:45:40.830Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "31.74",
+      "nama": "Kota Administrasi Jakarta Selatan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

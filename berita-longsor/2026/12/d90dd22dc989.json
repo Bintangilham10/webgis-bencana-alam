@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiugFBVV95cUxQSmg0V28zTUtuQ3pFSGdOWnZsM2VYRHQ3M2J4VnhyWkQxTWY5SXU2LVp6cEV6b0hRQ2hkcFZfdEdJNE15bWRYMVZwY3Byc01YdnBldVJhNTZsT1FOTWhJd3Npc3JMQ3I3cmhQYzhLc2NHZmRLRkNuVG1uaDNaY1FpRzRxaW9PblEtMl8zRWM5YXdGQnQ4alAyZFBIYk00ZExXRG4zSWR2NTkzSnRMOFlZTlRaNnZTWHdxS2c",
+  "title": "Longsor Timbun Jalur Garut Tasikmalaya, Antrean Kendaraan Mengular - Bisnis.com",
+  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQSmg0V28zTUtuQ3pFSGdOWnZsM2VYRHQ3M2J4VnhyWkQxTWY5SXU2LVp6cEV6b0hRQ2hkcFZfdEdJNE15bWRYMVZwY3Byc01YdnBldVJhNTZsT1FOTWhJd3Npc3JMQ3I3cmhQYzhLc2NHZmRLRkNuVG1uaDNaY1FpRzRxaW9PblEtMl8zRWM5YXdGQnQ4alAyZFBIYk00ZExXRG4zSWR2NTkzSnRMOFlZTlRaNnZTWHdxS2c?oc=5",
+  "source": "Bisnis.com",
+  "source_url": "https://bandung.bisnis.com",
+  "published_at": "2026-12-15T04:31:33.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-15T04:45:40.830Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.06",
+      "nama": "Kabupaten Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.78",
+      "nama": "Kota Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.05",
+      "nama": "Kabupaten Garut",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

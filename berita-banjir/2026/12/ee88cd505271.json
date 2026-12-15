@@ -1,0 +1,28 @@
+{
+  "guid": "CBMiywFBVV95cUxOTl9Xa19VdDlhUTFBU1JVNFRfUWNPeUM2TjhLbXpoZ1h2MjRncXlIcGd0OEg1aWJST2lYR2ZGb2V6bjU5OFlOOEJtZFJ6eGxwV0U1by00U2Zjb2U5OFFZX3hWa0tPY2JQUlpnbVZ5QWRLaWpKbE54YXk0NTFteXFkTjI2cnVUZU9OaDB4R0pLYnZvWW4yN3cyclpTSXNKZnpJZFVNaUtkZkFiMWVYRlNDVjJYQzFkZnVEUTZIeUtOal94a3laaUlBZFRXNA",
+  "title": "Foto : Banjir Bandang di Bima NTB, Ratusan Rumah dan Lahan Pertanian Terendam Halaman 1 - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOTl9Xa19VdDlhUTFBU1JVNFRfUWNPeUM2TjhLbXpoZ1h2MjRncXlIcGd0OEg1aWJST2lYR2ZGb2V6bjU5OFlOOEJtZFJ6eGxwV0U1by00U2Zjb2U5OFFZX3hWa0tPY2JQUlpnbVZ5QWRLaWpKbE54YXk0NTFteXFkTjI2cnVUZU9OaDB4R0pLYnZvWW4yN3cyclpTSXNKZnpJZFVNaUtkZkFiMWVYRlNDVjJYQzFkZnVEUTZIeUtOal94a3laaUlBZFRXNA?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://regional.kompas.com",
+  "published_at": "2026-12-15T01:47:05.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-15T04:45:40.830Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Nusa Tenggara Barat"
+  ]
+}

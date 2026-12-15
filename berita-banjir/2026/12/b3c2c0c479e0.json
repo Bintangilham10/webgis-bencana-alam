@@ -1,0 +1,23 @@
+{
+  "guid": "CBMiYkFVX3lxTE9nTDhXWFVLTzdaQkZVYmhWVnA2eHR5S2w4UklySFRZMDdKdkI5MmdtS3pBbUhscWh6Q251Z0tRRi11VlRpV25vOVR5ZlV1TU8wVzZ4YnpneDNNUTBGbmlaR2h30gFnQVVfeXFMT3BGLXFyNFoxREdBSXZCblMzQ2VJNFF1M2RUU3JudnFUYnF6cTFYZ2JoLWZXVVlnSWNsd01NRnc0M1QwNUNRYmxucVBkVTREXzhpSVNRSXItbWFnODdwYWZxcUwzci1sdw",
+  "title": "Aceh: 'Saya ketakutan setiap Desember, banjir pasti datang' – Belum pulih dari bencana tahun silam, banjir kembali hantam Bener Meriah Aceh - BBC",
+  "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9nTDhXWFVLTzdaQkZVYmhWVnA2eHR5S2w4UklySFRZMDdKdkI5MmdtS3pBbUhscWh6Q251Z0tRRi11VlRpV25vOVR5ZlV1TU8wVzZ4YnpneDNNUTBGbmlaR2h30gFnQVVfeXFMT3BGLXFyNFoxREdBSXZCblMzQ2VJNFF1M2RUU3JudnFUYnF6cTFYZ2JoLWZXVVlnSWNsd01NRnc0M1QwNUNRYmxucVBkVTREXzhpSVNRSXItbWFnODdwYWZxcUwzci1sdw?oc=5",
+  "source": "BBC",
+  "source_url": "https://www.bbc.com",
+  "published_at": "2026-12-15T03:00:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T04:45:40.830Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.17",
+      "nama": "Kabupaten Bener Meriah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

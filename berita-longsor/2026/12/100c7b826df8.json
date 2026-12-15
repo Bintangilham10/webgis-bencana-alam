@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiygFBVV95cUxOY3hTSE9ZRVo4VWpqUWNFd01aVGFkLXhUVUZ2dXlKbnFIWEgtSFlrNXN4Mmh4X2lUc3ZpUVNGUWZEMTgxZGdMS25xUFM2SkxjU1o2SmlDbzVLZDI2RGktM0lRd1E2TGRfamhnazZWQUhjMGNZc09UYThrUk0tWEpILVBFVmt0SmItZ2tZX0czcnJYX0RDN2c4YVNPZDFid0ZNUXFodVhhbmFPdFc4RmVjdVgybVVYSFJic2JncDdKb0lzMUdXQnJZN1ZR",
+  "title": "Longsor di Jalur Garut - Tasikmalaya Tutup Sebagian Badan Jalan, Arus Lalu Lintas Terhambat - dara.co.id",
+  "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOY3hTSE9ZRVo4VWpqUWNFd01aVGFkLXhUVUZ2dXlKbnFIWEgtSFlrNXN4Mmh4X2lUc3ZpUVNGUWZEMTgxZGdMS25xUFM2SkxjU1o2SmlDbzVLZDI2RGktM0lRd1E2TGRfamhnazZWQUhjMGNZc09UYThrUk0tWEpILVBFVmt0SmItZ2tZX0czcnJYX0RDN2c4YVNPZDFid0ZNUXFodVhhbmFPdFc4RmVjdVgybVVYSFJic2JncDdKb0lzMUdXQnJZN1ZR?oc=5",
+  "source": "dara.co.id",
+  "source_url": "https://www.dara.co.id",
+  "published_at": "2026-12-15T01:56:05.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-15T04:45:40.830Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.06",
+      "nama": "Kabupaten Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.78",
+      "nama": "Kota Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.05",
+      "nama": "Kabupaten Garut",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

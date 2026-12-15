@@ -1,0 +1,21 @@
+{
+  "guid": "CBMi3AFBVV95cUxNYTdNTll2d0FTWDhZZnROcFF2OE5ieXR2emprdnJscWRZWjFKdlpaT24xZnRKYks1RG5aUFN0aGNWc2pKYm1rSlhSLUM0SHMtTzVKYkNsOGJtZ2M2d2NjdTVTZ0ZYOVNyNnAtRWhUR09LdEVVQjFLSHIyRWQ3aFFONEp5QTRrU0RoZGtaZF80QUk1Zk5rXzRoLWFZSkNjeDVMSUZNR2lxWmtJOFVjbjR3YnJhdXIxeWdaS0tGeGRlcUx3MUNqVENucFdtZGZlRjVQSm45SjhaejBlVk5h",
+  "title": "BPBD Pamekasan Petakan Wilayah Rawan Bencana, Waspadai Longsor di Perbukitan serta Angin Kencang di Perkotaan dan Pesisir - Kabar Madura",
+  "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNYTdNTll2d0FTWDhZZnROcFF2OE5ieXR2emprdnJscWRZWjFKdlpaT24xZnRKYks1RG5aUFN0aGNWc2pKYm1rSlhSLUM0SHMtTzVKYkNsOGJtZ2M2d2NjdTVTZ0ZYOVNyNnAtRWhUR09LdEVVQjFLSHIyRWQ3aFFONEp5QTRrU0RoZGtaZF80QUk1Zk5rXzRoLWFZSkNjeDVMSUZNR2lxWmtJOFVjbjR3YnJhdXIxeWdaS0tGeGRlcUx3MUNqVENucFdtZGZlRjVQSm45SjhaejBlVk5h?oc=5",
+  "source": "Kabar Madura",
+  "source_url": "https://kabarmadura.id",
+  "published_at": "2026-12-15T03:05:54.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-15T04:45:40.830Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "35.28",
+      "nama": "Kabupaten Pamekasan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

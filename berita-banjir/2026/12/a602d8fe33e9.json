@@ -1,0 +1,23 @@
+{
+  "guid": "CBMixgFBVV95cUxNWTZydENjSDhoZHRvd3Bhbjh5d0ExSnhKMlQzTDVMb2JuTGsyQ1M2Q3BHVm5KM2k3SmtrX1ZFNEx2SzlfVk1WN01yUXhkcU1QMHNOZXVDUmxaRmYxLUdRZmFzMlpRRGdXRXphX2lhcjFsbXFBckNJR0thRlhndnhmQUh0c2wxclhtQjF6bHRhZTd6aEVDNjJObGpDNElLSm9pUmNFLUNvdEFneUNfc19aQ0RjZFRuRUtUQUotUWJLdXNGSHJvNVE",
+  "title": "BANJIR RENDAM SEJUMLAH RUMAH DAN JALAN DI ACEH BARAT, BPBD SIAGAKAN PERSONEL - BADAN PENANGGULANGAN BENCANA ACEH",
+  "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNWTZydENjSDhoZHRvd3Bhbjh5d0ExSnhKMlQzTDVMb2JuTGsyQ1M2Q3BHVm5KM2k3SmtrX1ZFNEx2SzlfVk1WN01yUXhkcU1QMHNOZXVDUmxaRmYxLUdRZmFzMlpRRGdXRXphX2lhcjFsbXFBckNJR0thRlhndnhmQUh0c2wxclhtQjF6bHRhZTd6aEVDNjJObGpDNElLSm9pUmNFLUNvdEFneUNfc19aQ0RjZFRuRUtUQUotUWJLdXNGSHJvNVE?oc=5",
+  "source": "BADAN PENANGGULANGAN BENCANA ACEH",
+  "source_url": "https://bpba.acehprov.go.id",
+  "published_at": "2026-12-15T04:22:13.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T04:45:40.830Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.05",
+      "nama": "Kabupaten Aceh Barat",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

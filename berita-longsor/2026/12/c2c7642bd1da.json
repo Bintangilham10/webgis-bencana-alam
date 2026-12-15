@@ -1,0 +1,31 @@
+{
+  "guid": "CBMisgFBVV95cUxQM0hPM2tadjdHSVozTVVJcVhCNzN3ZUVTemdIMHA1Mk90OU1oMHNkWTBNRDBNUnk0SGIyVlVwN0FwSXZDWk9nRWtKdGVZRHhFUHpiZXBsNlgtcVNlbEZtY0dIMTBWc0lQX2ZqU01UUm5DRkNlSzZScGRLU3NuMUlEVE5XTTJtMkpnN0dNSU1jaEdEempSeUdTRks2VjYwUUs5c2doVXhtRjMtUHB3aHp2a21n0gG3AUFVX3lxTE9RZjBmTDNsT21sSnNOMUtMOVBZRUh0RGl1bGhkZC1nbmhDdlVEdEk5UjBrYlAwa3hEWVhLa3BmMC02emw2eVY4N0NVaXhBRjd4M3dha2duRFRaN0JxcmlQemZ1X1FHeTAyV29EMWdEbGt3MmZtbU5MWVRwcWlGWkF5SFVnUnpVLU5qZG5hTEdtV3MxSzdES0RBeUdFelRtR28xR3N1OV9EX0p3TlRobEgyeXB5S0JpUQ",
+  "title": "Info Lur! Akses Jalan Magelang-Wonosobo Tertutup Longsor di Kajoran - detikcom",
+  "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQM0hPM2tadjdHSVozTVVJcVhCNzN3ZUVTemdIMHA1Mk90OU1oMHNkWTBNRDBNUnk0SGIyVlVwN0FwSXZDWk9nRWtKdGVZRHhFUHpiZXBsNlgtcVNlbEZtY0dIMTBWc0lQX2ZqU01UUm5DRkNlSzZScGRLU3NuMUlEVE5XTTJtMkpnN0dNSU1jaEdEempSeUdTRks2VjYwUUs5c2doVXhtRjMtUHB3aHp2a21n0gG3AUFVX3lxTE9RZjBmTDNsT21sSnNOMUtMOVBZRUh0RGl1bGhkZC1nbmhDdlVEdEk5UjBrYlAwa3hEWVhLa3BmMC02emw2eVY4N0NVaXhBRjd4M3dha2duRFRaN0JxcmlQemZ1X1FHeTAyV29EMWdEbGt3MmZtbU5MWVRwcWlGWkF5SFVnUnpVLU5qZG5hTEdtV3MxSzdES0RBeUdFelRtR28xR3N1OV9EX0p3TlRobEgyeXB5S0JpUQ?oc=5",
+  "source": "detikcom",
+  "source_url": "https://www.detik.com",
+  "published_at": "2026-12-15T03:30:54.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-15T04:45:40.830Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "33.07",
+      "nama": "Kabupaten Wonosobo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.08",
+      "nama": "Kabupaten Magelang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.71",
+      "nama": "Kota Magelang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

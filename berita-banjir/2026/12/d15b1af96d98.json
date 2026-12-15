@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi8wFBVV95cUxOTk5zQXNmT1lMRThuVTFtd1NHTjhYMDZienB0cWhMVk9xbWh6X2dtb096OU92eFVfZFNSQWZPZXVxWjhjN1dSQnFzVzhTd3BDUTh1ODFxZkNCLURXVUtpSi05bDF4bXlybDFpWUh1R1MyUTU5T1pfOXZtZ2xpOHFrUEZSakFpUU9zUFhMY1B1eG9GRlgyT1RxZXQ2enB2N2lsUks3di1aa3pQTUdwWXhRLVhfdGdSeVRtS0F0bTJNNU91MTNqZXR6RGdfc1RGeW9iN2xkbzNfY2dTc3g5TDJUbUF2RFptc1R5T2FpTFZ5V2xodjQ",
+  "title": "Pemkot Bima Siaga Hadapi Potensi Banjir, Wali Kota Instruksikan Respons Cepat dan Penanganan Akar Masalah - Pemerintah Kota Bima",
+  "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOTk5zQXNmT1lMRThuVTFtd1NHTjhYMDZienB0cWhMVk9xbWh6X2dtb096OU92eFVfZFNSQWZPZXVxWjhjN1dSQnFzVzhTd3BDUTh1ODFxZkNCLURXVUtpSi05bDF4bXlybDFpWUh1R1MyUTU5T1pfOXZtZ2xpOHFrUEZSakFpUU9zUFhMY1B1eG9GRlgyT1RxZXQ2enB2N2lsUks3di1aa3pQTUdwWXhRLVhfdGdSeVRtS0F0bTJNNU91MTNqZXR6RGdfc1RGeW9iN2xkbzNfY2dTc3g5TDJUbUF2RFptc1R5T2FpTFZ5V2xodjQ?oc=5",
+  "source": "Pemerintah Kota Bima",
+  "source_url": "https://kominfotik.bimakota.go.id",
+  "published_at": "2026-12-15T01:38:14.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T04:45:40.830Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

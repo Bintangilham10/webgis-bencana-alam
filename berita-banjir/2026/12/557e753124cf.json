@@ -1,0 +1,26 @@
+{
+  "guid": "CBMilwFBVV95cUxNdWl2MnAtM1VpUklsRkplelQ2OWlvcEQ5RzFEaFdScmVVejFFN245Ym12WElPTmYydW00STh1ZERlbG12bHNfY0dmUFdYb0tsOFBLZTA3UGFpMHFHYkdmMUhaVW56SUk5bGpnSDNOT2JLQ3NBdF94cE5XczU4T0RNSWR1VDlueUpmOE5vQXpEaHd0aDlaYm00",
+  "title": "Jelang Musim Hujan 2027, Alarm Banjir Bandang Bima Kembali Berbunyi - Garda Asakota",
+  "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNdWl2MnAtM1VpUklsRkplelQ2OWlvcEQ5RzFEaFdScmVVejFFN245Ym12WElPTmYydW00STh1ZERlbG12bHNfY0dmUFdYb0tsOFBLZTA3UGFpMHFHYkdmMUhaVW56SUk5bGpnSDNOT2JLQ3NBdF94cE5XczU4T0RNSWR1VDlueUpmOE5vQXpEaHd0aDlaYm00?oc=5",
+  "source": "Garda Asakota",
+  "source_url": "https://gardaasakota.com",
+  "published_at": "2026-12-15T02:30:28.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T04:45:40.830Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

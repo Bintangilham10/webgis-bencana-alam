@@ -1,0 +1,26 @@
+{
+  "guid": "CBMibEFVX3lxTE9wOU50ekhKbkJET09hX1hXWEZVUDNfZmlSSXM3S01talZFYWlGR1lTeGpheDRVZHBrVnB5ZHBrRkVHSUo1Y3hIelMtT1hPSEVoV3NUUVgxcGktS203TGplSkNsYXdQNUxzMS1YTw",
+  "title": "Banjir Rendam Perumahan Westland Park di Parung Panjang Bogor - Demokratis.co.id",
+  "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9wOU50ekhKbkJET09hX1hXWEZVUDNfZmlSSXM3S01talZFYWlGR1lTeGpheDRVZHBrVnB5ZHBrRkVHSUo1Y3hIelMtT1hPSEVoV3NUUVgxcGktS203TGplSkNsYXdQNUxzMS1YTw?oc=5",
+  "source": "Demokratis.co.id",
+  "source_url": "https://demokratis.co.id",
+  "published_at": "2026-12-15T01:12:42.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-15T04:45:40.830Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
