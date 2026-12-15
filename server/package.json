@@ -22,6 +22,8 @@
     "build:stasiun": "node scripts/build-stasiun-cuaca.js",
     "build:seismik": "node scripts/build-stasiun-seismik.js",
     "build:pasut": "node scripts/build-alat-pasut.js",
+    "build:faktor": "node scripts/build-faktor.js",
+    "cek:faktor": "node scripts/cek-faktor.js",
     "export:recorder": "node scripts/export-recorder-wilayah.js",
     "test": "node --test \"test/*.test.js\""
   },
