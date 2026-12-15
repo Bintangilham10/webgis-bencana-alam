@@ -1,0 +1,460 @@
+/* Bagian "Faktor kerawanan longsor" di panel Analisis Wilayah (features/faktor-wilayah.js)
+   dan lapisan petanya. Warna yang mencolok hanya milik data; kendali memakai satu aksen
+   biru dan permukaan polos, sama dengan bagian panel lain. */
+
+/* ---------- Pilihan lapisan ---------- */
+.fk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 4px;
+}
+
+.fk-tabs button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.fk-tabs button[aria-pressed='false']:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.fk-tabs button[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--primary-fill);
+  color: var(--primary-ink);
+  font-weight: 750;
+}
+
+.fk-tabs button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fk-tabs button:focus-visible,
+.fk-row:focus-visible,
+.fk-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.fk-tools {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.fk-range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.fk-range input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--primary-fill);
+}
+
+/* ---------- Legenda dengan luas ---------- */
+.fk-legend {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fk-row {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto 50px;
+  column-gap: 8px;
+  row-gap: 4px;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fk-row:hover {
+  background: var(--surface-2);
+}
+
+.fk-row[aria-pressed='true'] {
+  background: var(--primary-soft);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.fk-row__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.fk-row__label small {
+  margin-left: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.fk-row__num,
+.fk-row__pct {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.fk-row__num {
+  color: var(--ink-2);
+}
+
+.fk-row__pct {
+  font-weight: 750;
+}
+
+.fk-row__bar {
+  grid-column: 2 / -1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.fk-row__bar i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+}
+
+.fk-sw {
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.28);
+  vertical-align: -1px;
+}
+
+/* Tanpa data: kotak kosong bergaris tepi, supaya terbaca tanpa bergantung pada warna. */
+.fk-sw--empty {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--c);
+}
+
+.fk-readout {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.fk-readout.is-on {
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+.fk-readout strong {
+  color: var(--ink);
+}
+
+.fk ul.fk-lines {
+  margin-top: 12px;
+}
+
+.fk-details {
+  margin-top: 12px;
+}
+
+.fk-overview td .fk-sw,
+.fk-cross th .fk-sw,
+.fk-cmp th .fk-sw {
+  margin-right: 6px;
+}
+
+.fk-cross tbody th,
+.fk-cmp tbody th {
+  white-space: normal;
+  font-weight: 600;
+}
+
+.fk-cmp td small,
+.fk-score td small,
+.fk-score th small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.fk-cmp + .fk-cmp,
+.fk .aw-table-scroll + .aw-table-scroll {
+  margin-top: 12px;
+}
+
+.fk-link {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---------- Alur pengolahan ---------- */
+.fk-flow {
+  display: grid;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fk-flow__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  padding: 7px 0;
+}
+
+/* Garis penghubung antarnomor. */
+.fk-flow__step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 37px;
+  bottom: -7px;
+  width: 2px;
+  background: var(--line-strong);
+}
+
+.fk-flow__no {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 12.5px;
+  font-weight: 750;
+}
+
+.fk-flow__step[data-state='selesai'] .fk-flow__no {
+  border-color: var(--primary-fill);
+  background: var(--primary-fill);
+  color: var(--primary-ink);
+}
+
+.fk-flow__step[data-state='belum'] .fk-flow__no {
+  border-style: dashed;
+  border-color: var(--ink-3);
+  color: var(--ink-3);
+}
+
+.fk-flow__step p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.fk-flow__step .fk-flow__title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.fk-flow__state {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--ink-3);
+}
+
+.fk-flow__state::before {
+  content: '· ';
+}
+
+/* ---------- Tabel skor rujukan ---------- */
+.fk-score td,
+.fk-score th {
+  vertical-align: top;
+}
+
+.fk-score tbody th {
+  white-space: normal;
+}
+
+.fk-status {
+  display: block;
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.fk-status[data-status='belum'] {
+  color: var(--ink-2);
+}
+
+/* ---------- Perbandingan dua wilayah ---------- */
+.fk-compare-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.fk-thumbs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.fk-thumb {
+  margin: 0;
+}
+
+.fk-thumb__box {
+  aspect-ratio: 4 / 3;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.fk-thumb__box canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.fk-thumb figcaption {
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.fk-thumb figcaption small {
+  display: block;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+/* ---------- Peta ---------- */
+.fk-raster {
+  image-rendering: pixelated;
+}
+
+/* Selama lapisan faktor tampil, klik di peta dibaca sebagai "nilai di titik ini":
+   poligon kelas yang disembunyikan tidak boleh menangkap kliknya. */
+.is-factor .leaflet-analysis-fill-pane path {
+  pointer-events: none !important;
+}
+
+.fk-popup .leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.fk-popup__title {
+  margin: 0 0 6px;
+  font-weight: 750;
+}
+
+.fk-popup__table {
+  border-collapse: collapse;
+}
+
+.fk-popup__table th {
+  padding: 2px 12px 2px 0;
+  font-weight: 600;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+  opacity: 0.72;
+}
+
+.fk-popup__table td {
+  padding: 2px 0;
+  font-weight: 650;
+}
+
+.fk-popup__note {
+  margin: 8px 0 0;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.fk-maplegend {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fk-maplegend li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.fk-maplegend__pct {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+.fk-maplegend__note {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+@media (pointer: coarse) {
+  .fk-tabs button {
+    min-height: 44px;
+  }
+
+  .fk-row {
+    min-height: 44px;
+  }
+}
