@@ -1,0 +1,28 @@
+{
+  "guid": "CBMixwFBVV95cUxOVGlRMFhZRHZvOVVGb212NmZlWkpFdHZMaDNyLU9oVzdOUHRZeFc2UWZ1Z0k5VGFyNEI0UEpQUHloX25QRVFKYk1LWFoydlctbmNwOW9QN2ptUnJZWmlYSzhtRFNfaW1XS3U4YzI3UTBPVUI4TlV5MUMtUjIwRDBDV09YZldIMVR6REI1UW1fYlZ2VEEyaW8tVTNWQzEwaXZpV1NTV2Joa0ZpaWZ3MS1wNHpSRUtGM3dPUDNFX0JreENaT1VCYTMw",
+  "title": "Banjir Berulang, Kapolda Jabar Buka Peluang Relokasi Asrama Polisi di Cibiru Bandung - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOVGlRMFhZRHZvOVVGb212NmZlWkpFdHZMaDNyLU9oVzdOUHRZeFc2UWZ1Z0k5VGFyNEI0UEpQUHloX25QRVFKYk1LWFoydlctbmNwOW9QN2ptUnJZWmlYSzhtRFNfaW1XS3U4YzI3UTBPVUI4TlV5MUMtUjIwRDBDV09YZldIMVR6REI1UW1fYlZ2VEEyaW8tVTNWQzEwaXZpV1NTV2Joa0ZpaWZ3MS1wNHpSRUtGM3dPUDNFX0JreENaT1VCYTMw?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://bandung.kompas.com",
+  "published_at": "2026-12-15T11:07:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T14:30:53.074Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Barat"
+  ]
+}

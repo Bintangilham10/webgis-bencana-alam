@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiigJBVV95cUxQWnhTU0tKMEtOVHU1eVVRV0J1SHl6UmJ4MTJEbzlxd2Q3QlJJNEZEV2hmdnI4dEpjUXN4bDBxMmdWdGRaV01hRjlqMHgtazlxaUlIUW1CNWI3T1VicjhYQjhuN25LUmJmLXdxV0h6Si1GbVVnQVJxVWlNZW5yZ0hpQmZ4QU9SZ1NSN3FYQjVTSklTSTV0SG1GZ2RrY3ZHZ2JiemtyNk9sdEM5enZYT0h1LVI3d1FESW5TWC1XM2YwM0RIbjM4Y3VabEtIZjR3R2RWUS1Qcl9UeVlLeUxGVjNBdGFFRHFIX0MwdEtkeWxpVFh4T3FCMk5YbUpvU1B0dFlqTHJ0dUpZbW5NUQ",
+  "title": "Longsor di Cilawu Putus Jalur Garut-Tasikmalaya via Singaparna, Polisi Alihkan Arus Lalu Lintas ke Malangbong - Kabar Tasikmalaya",
+  "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQWnhTU0tKMEtOVHU1eVVRV0J1SHl6UmJ4MTJEbzlxd2Q3QlJJNEZEV2hmdnI4dEpjUXN4bDBxMmdWdGRaV01hRjlqMHgtazlxaUlIUW1CNWI3T1VicjhYQjhuN25LUmJmLXdxV0h6Si1GbVVnQVJxVWlNZW5yZ0hpQmZ4QU9SZ1NSN3FYQjVTSklTSTV0SG1GZ2RrY3ZHZ2JiemtyNk9sdEM5enZYT0h1LVI3d1FESW5TWC1XM2YwM0RIbjM4Y3VabEtIZjR3R2RWUS1Qcl9UeVlLeUxGVjNBdGFFRHFIX0MwdEtkeWxpVFh4T3FCMk5YbUpvU1B0dFlqTHJ0dUpZbW5NUQ?oc=5",
+  "source": "Kabar Tasikmalaya",
+  "source_url": "https://kabartasikmalaya.pikiran-rakyat.com",
+  "published_at": "2026-12-15T12:21:18.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-15T14:30:53.074Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.06",
+      "nama": "Kabupaten Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.78",
+      "nama": "Kota Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.05",
+      "nama": "Kabupaten Garut",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,31 @@
+{
+  "guid": "CBMimgFBVV95cUxNa1RDTUtENkxTaDFBaDRaNHJpX3EyYkRoRVh0UFM0NEJoN01uSFlxUWVaVnppbzVhNVZXdjZDQmxsSkkyTjloOTh5d1lMVTdMcTRLdHcyVGpKa2JJemR2Y3BXcUY5bEFoUnVZOWZtc2l2cHhKZWtFRVJzeFR1UUtNek40ZVY2XzNiNEd4Y0ZWT0ZLcjRRcXRLSk9R",
+  "title": "Tebing 5 Meter Longsor di Cilawu, Jalur Garut-Tasikmalaya Buka Tutup - Infogarut",
+  "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNa1RDTUtENkxTaDFBaDRaNHJpX3EyYkRoRVh0UFM0NEJoN01uSFlxUWVaVnppbzVhNVZXdjZDQmxsSkkyTjloOTh5d1lMVTdMcTRLdHcyVGpKa2JJemR2Y3BXcUY5bEFoUnVZOWZtc2l2cHhKZWtFRVJzeFR1UUtNek40ZVY2XzNiNEd4Y0ZWT0ZLcjRRcXRLSk9R?oc=5",
+  "source": "Infogarut",
+  "source_url": "https://infogarut.id",
+  "published_at": "2026-12-15T07:14:37.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-15T14:30:53.074Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.06",
+      "nama": "Kabupaten Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.78",
+      "nama": "Kota Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.05",
+      "nama": "Kabupaten Garut",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

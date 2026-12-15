@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiogFBVV95cUxNOF9oMGM4SVk2Z0ZwM0hKaG82UFhPbzN3azQ3dW9ySGZIY0N6dGpOMHUwQjhBN3ZKOGFYV0xGTGtUQ2hNTXdKcWNKdnMzWGFsTHJfYkRPZ2RZd25MOW1HTW1xRHpibE8zRTJzYldiT0t4NnE5cHVZY3lpSm5KaFJwa0RMSkp3d0VkNXRQRTRuVE55cnF3cURiallPelZfVXFkeXc",
+  "title": "Sukabumi Dikepung Longsor dan Banjir, Puluhan Titik Terdampak - Radar Sukabumi",
+  "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNOF9oMGM4SVk2Z0ZwM0hKaG82UFhPbzN3azQ3dW9ySGZIY0N6dGpOMHUwQjhBN3ZKOGFYV0xGTGtUQ2hNTXdKcWNKdnMzWGFsTHJfYkRPZ2RZd25MOW1HTW1xRHpibE8zRTJzYldiT0t4NnE5cHVZY3lpSm5KaFJwa0RMSkp3d0VkNXRQRTRuVE55cnF3cURiallPelZfVXFkeXc?oc=5",
+  "source": "Radar Sukabumi",
+  "source_url": "https://radarsukabumi.com",
+  "published_at": "2026-12-15T14:25:43.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-15T14:30:53.074Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

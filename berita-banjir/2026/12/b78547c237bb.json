@@ -1,0 +1,33 @@
+{
+  "guid": "CBMixwFBVV95cUxPYi1TdkUxQTJrTEs2enhCbFU3WGhra3pXTjYtWU5BWVY3aDlZdktYV3RSdDZWSFFvaG1vNnlyMnRFVU9kMlgzc3Z4NnFSLThaTTNvODJtcUlXM0VjdXR1NXVCMlgwUUFTb1R3VVJDWm5fWHpYVk02cVRRbVZ2RzB0dDJkYjM2Ykp2YjZwRWFjakYxUkN1ZHdUcWVLQXNqbjhodDE1bEFaZEFWTXZHc3pXNHk4WG8wdC0tVmx4UE44aDZUYm53SFpV",
+  "title": "9 Wilayah Pesisir Jateng Berpotensi Banjir Rob 16 Desember: Dari Pekalongan hingga Rembang - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPYi1TdkUxQTJrTEs2enhCbFU3WGhra3pXTjYtWU5BWVY3aDlZdktYV3RSdDZWSFFvaG1vNnlyMnRFVU9kMlgzc3Z4NnFSLThaTTNvODJtcUlXM0VjdXR1NXVCMlgwUUFTb1R3VVJDWm5fWHpYVk02cVRRbVZ2RzB0dDJkYjM2Ykp2YjZwRWFjakYxUkN1ZHdUcWVLQXNqbjhodDE1bEFaZEFWTXZHc3pXNHk4WG8wdC0tVmx4UE44aDZUYm53SFpV?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://regional.kompas.com",
+  "published_at": "2026-12-15T12:32:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T14:30:53.074Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "33.26",
+      "nama": "Kabupaten Pekalongan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.75",
+      "nama": "Kota Pekalongan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.17",
+      "nama": "Kabupaten Rembang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Tengah"
+  ]
+}

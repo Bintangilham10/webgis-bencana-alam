@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiswFBVV95cUxPY0ptSmFJek10RzFEaVgtXzQyUWpMbG5KT3dCc291bDZXQl9RZW4wbzdUQnk3T2xsSU81bEppVGJBcmRCSTlfanhEa29LOUFhZ0Z0aG8xQ2t2MWV5bUlWTi05MUVWZW54a1MzWVFDMkR6VDBkZzVDOHB1SWJPRjZQMDdDMmZia2I1OFF6VlU0OENGbDlFVC1XaG1QcnFNRmkzZnRMcDdTSFlUaDdoQl9PZEhtdw",
+  "title": "Banjir Rendam Empat Desa di Cidolog Sukabumi, Jalan Provinsi Sempat Lumpuh - Radar Sukabumi",
+  "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPY0ptSmFJek10RzFEaVgtXzQyUWpMbG5KT3dCc291bDZXQl9RZW4wbzdUQnk3T2xsSU81bEppVGJBcmRCSTlfanhEa29LOUFhZ0Z0aG8xQ2t2MWV5bUlWTi05MUVWZW54a1MzWVFDMkR6VDBkZzVDOHB1SWJPRjZQMDdDMmZia2I1OFF6VlU0OENGbDlFVC1XaG1QcnFNRmkzZnRMcDdTSFlUaDdoQl9PZEhtdw?oc=5",
+  "source": "Radar Sukabumi",
+  "source_url": "https://radarsukabumi.com",
+  "published_at": "2026-12-15T14:08:18.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-15T14:30:53.074Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

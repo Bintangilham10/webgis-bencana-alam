@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiyAFBVV95cUxNZFRra05TSFRKUHU5UGZhT1lrSGlod0YxalNKWXVqZDNFSmZTWkZfQmQyZ2lMZDNySS1xMXNUdEJTYzVrTlVpNmVSYXdQQmZsbjRNRF9kU2RKQ2JqSmtQcDFveXNRdVdEWmc1SzZHQjZSSWZZQ3ZLeGRPdUh3bWNBV1VYWVBLWVhsbEx2UjhJWTZWNzZWTjJxRzZUVVN2RzZtMWUxYUFpaHJEdWJqNGM1RXlUd1RhSXNjcC1zOHlDai02cjJPOE5MVw",
+  "title": "Evakuasi Longsor Selesai, Jalur Provinsi Cilawu Garut Arah Tasikmalaya Sudah Kembali Normal - Harapan Rakyat",
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNZFRra05TSFRKUHU5UGZhT1lrSGlod0YxalNKWXVqZDNFSmZTWkZfQmQyZ2lMZDNySS1xMXNUdEJTYzVrTlVpNmVSYXdQQmZsbjRNRF9kU2RKQ2JqSmtQcDFveXNRdVdEWmc1SzZHQjZSSWZZQ3ZLeGRPdUh3bWNBV1VYWVBLWVhsbEx2UjhJWTZWNzZWTjJxRzZUVVN2RzZtMWUxYUFpaHJEdWJqNGM1RXlUd1RhSXNjcC1zOHlDai02cjJPOE5MVw?oc=5",
+  "source": "Harapan Rakyat",
+  "source_url": "https://www.harapanrakyat.com",
+  "published_at": "2026-12-15T11:46:58.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-15T14:30:53.074Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.06",
+      "nama": "Kabupaten Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.78",
+      "nama": "Kota Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.05",
+      "nama": "Kabupaten Garut",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

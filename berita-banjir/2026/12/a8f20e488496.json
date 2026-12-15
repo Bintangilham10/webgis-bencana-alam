@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivAFBVV95cUxPRDR1WktuVlJ4RTlsVFpEaC13RDhOUTBFZ0pLSnBDbndvdHc1cElPSDFkbm5qdUNtTmE5c3BJbkZvd1RIOFlpcjU5S2hyNW1nZUt2VFRkR19mNFVJWmJQN015SkxvQ2QySFZaY3FQVGNkVmQwcENUeUJtZWIxUC1EVDVnbGZQOHNNRkxLdVVKU1FFdm5UZ25LV0NaOHMxQm9DYzFTQWV1dm1oWTYzMG9RQXQwVGVuNVRnbl9lRA",
+  "title": "Petakan Tujuh Titik Rawan Banjir, Pemkot Serang Perkuat Koordinasi dengan BBWSC3 - PPID Kota Serang",
+  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPRDR1WktuVlJ4RTlsVFpEaC13RDhOUTBFZ0pLSnBDbndvdHc1cElPSDFkbm5qdUNtTmE5c3BJbkZvd1RIOFlpcjU5S2hyNW1nZUt2VFRkR19mNFVJWmJQN015SkxvQ2QySFZaY3FQVGNkVmQwcENUeUJtZWIxUC1EVDVnbGZQOHNNRkxLdVVKU1FFdm5UZ25LV0NaOHMxQm9DYzFTQWV1dm1oWTYzMG9RQXQwVGVuNVRnbl9lRA?oc=5",
+  "source": "PPID Kota Serang",
+  "source_url": "https://ppid.serangkota.go.id",
+  "published_at": "2026-12-15T08:33:47.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T14:30:53.074Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "36.04",
+      "nama": "Kabupaten Serang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.73",
+      "nama": "Kota Serang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

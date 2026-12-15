@@ -1,0 +1,26 @@
+{
+  "guid": "CBMic0FVX3lxTE9TRUhpR2lmOE9QOV92YUVXRXhYb1l6SmhrdG12SzdVc1JGU1VwVFF0dUNVQTd3SDZ1WDBfbDZ6VXF5TVFlMEV2OVRJaXBQSkNoMHR4SGU1LTl4QUlJVmIwT2J5V0cxTWJtU1kwR0RvbnJoR2M",
+  "title": "Banjir Rendam 250 KK di Aspol Cibiru Hilir Bandung - MediaKompeten",
+  "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9TRUhpR2lmOE9QOV92YUVXRXhYb1l6SmhrdG12SzdVc1JGU1VwVFF0dUNVQTd3SDZ1WDBfbDZ6VXF5TVFlMEV2OVRJaXBQSkNoMHR4SGU1LTl4QUlJVmIwT2J5V0cxTWJtU1kwR0RvbnJoR2M?oc=5",
+  "source": "MediaKompeten",
+  "source_url": "https://www.mediakompeten.co.id",
+  "published_at": "2026-12-15T13:18:13.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-15T14:30:53.074Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

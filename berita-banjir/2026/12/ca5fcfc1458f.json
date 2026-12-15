@@ -1,0 +1,28 @@
+{
+  "guid": "CBMivwFBVV95cUxQZEs2RlViQkNWbzY4VzMzb1NWcEVEXzdiUU5SN3B2NDFBOVlYbld0NFlMMDBzRFJabkdRNmwwbzY5VzBuT2Y2LWQ1OThuZ3BVdzNJV3hBYkoxVi1qWHRyMFMtZ2VRQkg0d3Rtcmx0eVl3YWg3QjZYd001NjBRN1oxc2I1cUo0YzJkTzBlalNROVBFWW9jY0Fvb1Z6aFNMcmE5TTEya1hVbDNUVHFGRVNqX1R5YXJwRzdmSnEtYW1KRQ",
+  "title": "Rakor dengan Pemprov Banten, Pemkot Serang Fokuskan Penanganan Tujuh Titik Rawan Banjir - serangkota.go.id",
+  "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZEs2RlViQkNWbzY4VzMzb1NWcEVEXzdiUU5SN3B2NDFBOVlYbld0NFlMMDBzRFJabkdRNmwwbzY5VzBuT2Y2LWQ1OThuZ3BVdzNJV3hBYkoxVi1qWHRyMFMtZ2VRQkg0d3Rtcmx0eVl3YWg3QjZYd001NjBRN1oxc2I1cUo0YzJkTzBlalNROVBFWW9jY0Fvb1Z6aFNMcmE5TTEya1hVbDNUVHFGRVNqX1R5YXJwRzdmSnEtYW1KRQ?oc=5",
+  "source": "serangkota.go.id",
+  "source_url": "https://serangkota.go.id",
+  "published_at": "2026-12-15T12:39:39.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T14:30:53.074Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "36.04",
+      "nama": "Kabupaten Serang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.73",
+      "nama": "Kota Serang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Banten"
+  ]
+}
