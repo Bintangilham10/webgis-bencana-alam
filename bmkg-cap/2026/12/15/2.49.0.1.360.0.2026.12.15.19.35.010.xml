@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.15.18.35.010</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-16T00:10:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-16T00:20:00+07:00</effective>
+    <expires>2026-12-16T03:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 16 December 2026, 00:20 WIB di sebagian wilayah Jawa Timur, khususnya di KUTOREJO, MOJOSARI, NGORO, PRAMBON, PUNGGING, SUMBERASIH.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 16 December 2026, 03:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/16/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-7.748,113.179 -7.754,113.174 -7.754,113.168 -7.772,113.164 -7.780,113.165 -7.783,113.179 -7.795,113.182 -7.809,113.178 -7.810,113.182 -7.811,113.182 -7.811,113.169 -7.805,113.158 -7.800,113.153 -7.790,113.150 -7.796,113.127 -7.788,113.134 -7.781,113.135 -7.777,113.130 -7.760,113.138 -7.751,113.132 -7.728,113.134 -7.728,113.142 -7.741,113.151 -7.742,113.157 -7.738,113.170 -7.728,113.168 -7.728,113.172 -7.748,113.179</polygon>
+      <polygon>-7.676,113.262 -7.681,113.258 -7.680,113.243 -7.676,113.262</polygon>
+      <polygon>-7.431,112.570 -7.437,112.576 -7.438,112.588 -7.449,112.594 -7.449,112.612 -7.462,112.620 -7.478,112.613 -7.479,112.605 -7.501,112.603 -7.500,112.600 -7.478,112.570 -7.476,112.560 -7.470,112.538 -7.466,112.539 -7.469,112.549 -7.462,112.560 -7.452,112.564 -7.452,112.560 -7.445,112.555 -7.438,112.558 -7.431,112.570</polygon>
+      <polygon>-7.501,112.603 -7.533,112.630 -7.537,112.644 -7.556,112.662 -7.561,112.671 -7.561,112.664 -7.581,112.654 -7.584,112.661 -7.591,112.660 -7.616,112.628 -7.617,112.621 -7.608,112.607 -7.588,112.609 -7.577,112.601 -7.580,112.594 -7.595,112.585 -7.585,112.576 -7.592,112.574 -7.590,112.570 -7.574,112.573 -7.563,112.583 -7.550,112.586 -7.546,112.593 -7.520,112.606 -7.517,112.607 -7.514,112.596 -7.503,112.597 -7.500,112.600 -7.501,112.603</polygon>
+      <polygon>-7.500,112.600 -7.503,112.597 -7.514,112.596 -7.517,112.607 -7.520,112.606 -7.546,112.593 -7.550,112.586 -7.563,112.583 -7.574,112.573 -7.590,112.570 -7.592,112.574 -7.600,112.573 -7.597,112.558 -7.594,112.557 -7.577,112.548 -7.555,112.545 -7.551,112.539 -7.534,112.543 -7.539,112.549 -7.537,112.558 -7.521,112.567 -7.512,112.568 -7.501,112.558 -7.476,112.560 -7.478,112.570 -7.500,112.600</polygon>
+      <polygon>-7.529,112.520 -7.537,112.521 -7.529,112.534 -7.534,112.543 -7.551,112.539 -7.555,112.545 -7.577,112.548 -7.594,112.557 -7.596,112.536 -7.600,112.536 -7.605,112.525 -7.602,112.510 -7.605,112.504 -7.590,112.502 -7.571,112.494 -7.563,112.499 -7.549,112.499 -7.548,112.502 -7.530,112.497 -7.510,112.505 -7.509,112.517 -7.524,112.516 -7.529,112.520</polygon>
+      <polygon>-7.470,112.538 -7.476,112.560 -7.501,112.558 -7.512,112.568 -7.521,112.567 -7.537,112.558 -7.539,112.549 -7.534,112.543 -7.529,112.534 -7.537,112.521 -7.529,112.520 -7.482,112.526 -7.479,112.523 -7.469,112.528 -7.470,112.538</polygon>
+    </area>
+  </info>
+</alert>

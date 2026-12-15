@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.15.19.52.009</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-16T00:45:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-16T00:55:00+08:00</effective>
+    <expires>2026-12-16T03:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Nusa Tenggara Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 16 December 2026, 00:55 WITA di sebagian wilayah Nusa Tenggara Barat, khususnya di KURIPAN, LINGSAR, SANGGAR, SOROMANDI, SUWELA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 16 December 2026, 03:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CNB/2026/12/16/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Nusa Tenggara Barat</areaDesc>
+      <polygon>-8.589,116.160 -8.585,116.160 -8.584,116.151 -8.572,116.148 -8.566,116.142 -8.564,116.132 -8.555,116.134 -8.549,116.146 -8.518,116.153 -8.506,116.163 -8.491,116.188 -8.479,116.200 -8.480,116.214 -8.456,116.223 -8.451,116.265 -8.443,116.278 -8.456,116.279 -8.489,116.246 -8.514,116.246 -8.527,116.241 -8.548,116.221 -8.562,116.226 -8.569,116.221 -8.572,116.211 -8.587,116.194 -8.589,116.160</polygon>
+      <polygon>-8.640,116.181 -8.642,116.189 -8.674,116.196 -8.679,116.184 -8.673,116.171 -8.675,116.168 -8.712,116.177 -8.716,116.171 -8.728,116.172 -8.727,116.166 -8.721,116.159 -8.708,116.159 -8.695,116.149 -8.671,116.155 -8.665,116.145 -8.659,116.148 -8.653,116.163 -8.640,116.181</polygon>
+      <polygon>-8.420,116.571 -8.424,116.585 -8.437,116.598 -8.456,116.636 -8.463,116.640 -8.509,116.632 -8.538,116.619 -8.555,116.604 -8.552,116.595 -8.555,116.585 -8.559,116.583 -8.535,116.564 -8.508,116.552 -8.499,116.551 -8.470,116.532 -8.450,116.532 -8.422,116.532 -8.418,116.546 -8.424,116.550 -8.427,116.559 -8.426,116.567 -8.420,116.571</polygon>
+      <polygon>-8.370,118.317 -8.377,118.317 -8.383,118.322 -8.400,118.320 -8.420,118.306 -8.436,118.281 -8.437,118.263 -8.438,118.214 -8.436,118.204 -8.418,118.185 -8.415,118.172 -8.406,118.156 -8.405,118.145 -8.390,118.139 -8.378,118.103 -8.361,118.087 -8.351,118.066 -8.340,118.066 -8.321,118.079 -8.303,118.076 -8.287,118.090 -8.275,118.093 -8.269,118.101 -8.253,118.098 -8.245,118.101 -8.223,118.128 -8.217,118.144 -8.207,118.154 -8.211,118.160 -8.230,118.159 -8.243,118.164 -8.252,118.176 -8.269,118.188 -8.273,118.204 -8.285,118.218 -8.317,118.225 -8.332,118.234 -8.350,118.257 -8.336,118.263 -8.335,118.273 -8.343,118.277 -8.355,118.272 -8.361,118.274 -8.365,118.280 -8.370,118.317</polygon>
+      <polygon>-8.482,118.669 -8.474,118.656 -8.454,118.637 -8.457,118.620 -8.422,118.627 -8.414,118.631 -8.412,118.638 -8.408,118.636 -8.404,118.615 -8.408,118.587 -8.399,118.576 -8.359,118.572 -8.358,118.567 -8.365,118.553 -8.379,118.533 -8.366,118.527 -8.348,118.498 -8.344,118.494 -8.329,118.481 -8.300,118.473 -8.290,118.460 -8.271,118.448 -8.269,118.444 -8.246,118.464 -8.251,118.480 -8.243,118.495 -8.261,118.515 -8.264,118.535 -8.264,118.560 -8.269,118.568 -8.276,118.607 -8.292,118.630 -8.288,118.639 -8.292,118.649 -8.345,118.686 -8.358,118.691 -8.368,118.690 -8.377,118.696 -8.392,118.687 -8.396,118.695 -8.413,118.688 -8.432,118.691 -8.459,118.686 -8.472,118.680 -8.482,118.669</polygon>
+      <polygon>-8.452,118.698 -8.449,118.692 -8.447,118.697 -8.452,118.698</polygon>
+    </area>
+  </info>
+</alert>
