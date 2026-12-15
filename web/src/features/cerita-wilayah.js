@@ -17,7 +17,7 @@ import { classMeta, classSwatch, hazardNoun, levelStyle } from '../lib/analisis-
 import { storySubtitles } from '../lib/cerita-wilayah.js';
 import { escapeHtml } from '../lib/format.js';
 import { icons } from '../lib/icons.js';
-import { recordedDuration, recordedScenes, recordingFor } from '../lib/rekaman-cerita.js';
+import { narratorFor, recordedDuration, recordedScenes, recordingFor } from '../lib/rekaman-cerita.js';
 import { pillStyle } from '../lib/symbology.js';
 
 const VOICE_KEY = 'sigap-cerita-suara';
@@ -33,7 +33,6 @@ const START_TIMEOUT_MS = 6_000;
 
 const NOTE_LOCAL = 'Narasi memakai suara bahasa Indonesia yang terpasang di perangkat ini.';
 const NOTE_ONLINE = 'Narasi memakai layanan suara daring browser ini. Saat suara menyala, teks narasi dikirim ke layanan itu.';
-const NOTE_RECORDED = 'Narasi sintetis SIGAP · Suara pria “Akrab”';
 const NOTE_GUIDE = 'Panduan suara sintetis SIGAP. Lihat angka dan tanggal pada layar.';
 const NOTE_AUDIO_ERROR = 'Rekaman gagal diputar. Narasi berlanjut sebagai teks. Tekan tombol suara untuk mencoba lagi.';
 const NOTE_NONE = 'Narasi tampil sebagai teks karena browser ini tidak menyediakan suara bahasa Indonesia.';
@@ -76,6 +75,7 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
   let voiceOn = storedVoice();
   const canPlayMp3 = Boolean(document.createElement('audio').canPlayType('audio/mpeg'));
   let recorded = false;
+  let narrator = narratorFor();
   let audio = null;
   let voiceNote = '';
   let hint = '';
@@ -133,8 +133,8 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
 
   function updateRecordingNote() {
     if (!recorded || !voiceOn || beat < 0 || voiceNote || hint) return;
-    const clip = recordingFor(scenes[index], beat);
-    container.querySelector('.aw-story__note').textContent = clip?.exact ? NOTE_RECORDED : NOTE_GUIDE;
+    const clip = recordingFor(scenes[index], beat, narrator);
+    container.querySelector('.aw-story__note').textContent = clip?.exact ? narrator.note : NOTE_GUIDE;
   }
 
   // Pertahankan kalimat di layar sewaktu kartu digambar ulang saat dijeda.
@@ -250,7 +250,7 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
     const { alive, readFrom, resolve } = controls;
     if (!alive()) return;
     const beat = scene.beats[i];
-    const clip = recordingFor(scene, i);
+    const clip = recordingFor(scene, i, narrator);
     setBeat(i);
     const next = () => {
       if (!alive()) return;
@@ -316,7 +316,7 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
     const fragment = presenting ? 'Kalimat' : 'Adegan';
     const position = presenting ? ` · Kalimat <span class="aw-story__position">${beat + 1}/${scene.beats.length}</span>` : '';
     const voiceLabel = canSpeak ? (voiceOn ? 'Matikan suara narasi' : 'Nyalakan suara narasi') : 'Suara bahasa Indonesia tidak tersedia di browser ini';
-    const sourceNote = recorded ? NOTE_RECORDED : voice ? (voice.localService ? NOTE_LOCAL : NOTE_ONLINE) : NOTE_NONE;
+    const sourceNote = recorded ? narrator.note : voice ? (voice.localService ? NOTE_LOCAL : NOTE_ONLINE) : NOTE_NONE;
     const fullLabel = fullscreenOn() ? 'Keluar dari layar penuh' : 'Layar penuh';
     // Bab: tiap adegan bisa dituju langsung.
     const steps = scenes
@@ -362,7 +362,7 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
         ${ending}
         <div class="aw-story__narrator">
           ${canPlayMp3 && voice ? `<select class="aw-story__source" data-story="source" aria-label="Pilih narator">
-            <option value="sigap"${recorded ? ' selected' : ''}>Pria · Akrab</option>
+            <option value="sigap"${recorded ? ' selected' : ''}>Pria · ${narrator.name}</option>
             <option value="browser"${recorded ? '' : ' selected'}>${voice.localService ? 'Suara perangkat' : 'Suara daring · kirim teks'}</option>
           </select>` : ''}
           <p class="aw-story__note" role="status">${escapeHtml(voiceNote || hint || sourceNote)}</p>
@@ -474,7 +474,7 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
   }
 
   function downloadSubtitles() {
-    const timed = recorded && voiceOn ? recordedScenes(scenes) : scenes;
+    const timed = recorded && voiceOn ? recordedScenes(scenes, narrator) : scenes;
     const blob = new Blob([storySubtitles(timed, pace)], { type: 'application/x-subrip;charset=utf-8' });
     const href = URL.createObjectURL(blob);
     Object.assign(document.createElement('a'), { href, download: subtitleFile }).click();
@@ -547,6 +547,7 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
     // Cerita dimulai hanya dari tombol pengguna; adegan pertama langsung berjalan.
     start(nextScenes, { name, code, hazard }) {
       scenes = nextScenes;
+      narrator = narratorFor(code);
       title = name;
       subject = `${name} · ${hazardNoun(hazard)}`;
       subtitleFile = `SIGAP-${code}-${hazard}.srt`;

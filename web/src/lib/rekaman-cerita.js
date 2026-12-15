@@ -3,15 +3,27 @@
 // periode lain atau dari contoh Padang tidak boleh mengisi angka yang berubah.
 import catalog from './rekaman-cerita.json' with { type: 'json' };
 
-const clips = new Map();
-const sentences = new Map();
-for (const [name, item] of Object.entries(catalog)) {
-  const url = new URL(`../audio/narasi/${name}.mp3`, import.meta.url).href;
-  const exact = name.startsWith('cerita-');
-  const clip = { ...item, url, exact };
-  clips.set(name, clip);
-  if (exact) sentences.set(item.text, clip);
+import padangCatalog from './rekaman-padang.json' with { type: 'json' };
+
+function recordings(name, note, entries, urlFor) {
+  const clips = new Map();
+  const sentences = new Map();
+  for (const [id, item] of Object.entries(entries)) {
+    const clip = { ...item, url: urlFor(id), exact: id.startsWith('cerita-') };
+    clips.set(id, clip);
+    if (clip.exact) sentences.set(clip.text, clip);
+  }
+  return { name, note, clips, sentences };
 }
+
+// Pilih satu katalog untuk seluruh cerita, termasuk panduan dan waktu takarir.
+// URL dibuat saat modul dimuat, tetapi MP3 hanya diambil ketika diputar.
+const akrab = recordings('Akrab', 'Narasi sintetis SIGAP · Suara pria “Akrab”', catalog,
+  (id) => new URL(`../audio/narasi/${id}.mp3`, import.meta.url).href);
+const padang = recordings('SIGAP', 'Narasi sintetis SIGAP · Suara pria untuk Kota Padang', padangCatalog,
+  (id) => new URL(`../audio/narasi-padang/${id}.mp3`, import.meta.url).href);
+
+export const narratorFor = (code) => code === '13.71' ? padang : akrab;
 
 // Panduan tidak menyebut lokasi, angka, atau tingkat bahaya. Jika tidak ada
 // panduan yang sesuai, sediakan waktu untuk membaca teks saja.
@@ -33,7 +45,8 @@ function guide(scene, i) {
   }
 }
 
-export function recordingFor(scene, index) {
+export function recordingFor(scene, index, narrator = akrab) {
+  const { sentences, clips } = narrator;
   return sentences.get(scene.beats[index].text) ?? clips.get(`panduan-${guide(scene, index)}`) ?? null;
 }
 
@@ -42,9 +55,9 @@ export function recordedDuration(beat, clip) {
   return clip?.exact ? clip.duration : Math.max(beat.duration, clip?.duration ?? 0);
 }
 
-export function recordedScenes(scenes) {
+export function recordedScenes(scenes, narrator = akrab) {
   return scenes.map((scene) => ({
     ...scene,
-    beats: scene.beats.map((beat, i) => ({ ...beat, duration: recordedDuration(beat, recordingFor(scene, i)) })),
+    beats: scene.beats.map((beat, i) => ({ ...beat, duration: recordedDuration(beat, recordingFor(scene, i, narrator)) })),
   }));
 }

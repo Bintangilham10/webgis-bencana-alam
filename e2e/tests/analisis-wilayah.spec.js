@@ -1856,13 +1856,13 @@ test.describe('suara narasi cerita (mesin suara tiruan)', () => {
   const note = (page) => page.locator('.aw-story__note');
   const source = (page) => page.locator('[data-story="source"]');
 
-  test('narator pria Akrab jadi pilihan awal dan pergantian sumber menghentikan suara lama', async ({ page }) => {
+  test('narator pria SIGAP untuk Kota Padang dan pergantian sumber menghentikan suara lama', async ({ page }) => {
     const errors = watchErrors(page);
     await page.addInitScript(installFakeSpeech, { voices: [LOCAL_VOICE], utteranceMs: 30_000 });
     await startStory(page);
     await expect(source(page)).toHaveValue('sigap');
-    await expect(source(page).locator('option:checked')).toHaveText('Pria · Akrab');
-    await expect(note(page)).toContainText('Suara pria “Akrab”');
+    await expect(source(page).locator('option:checked')).toHaveText('Pria · SIGAP');
+    await expect(note(page)).toContainText('Suara pria untuk Kota Padang');
     const [clip] = await Promise.all([page.waitForResponse('**/*.mp3'), voice(page).click()]);
     expect(clip.url()).toContain('cerita-01');
     expect(await spokenTexts(page)).toEqual([]);
@@ -1876,6 +1876,16 @@ test.describe('suara narasi cerita (mesin suara tiruan)', () => {
     expect((await speechCalls(page)).at(-1).type).toBe('cancel');
     await page.locator('[data-story="exit"]').click();
     expect(errors).toEqual([]);
+  });
+
+  test('Kabupaten Bandung tetap memakai suara Akrab saat Kota Padang dipilih sebagai pembanding', async ({ page }) => {
+    await page.addInitScript(installFakeSpeech, { voices: [LOCAL_VOICE] });
+    await page.goto('/?analisis=32.04&bahaya=longsor&banding=13.71');
+    await ready(page);
+    await page.locator('[data-action="aw-story"]').click();
+    await expect(source(page).locator('option:checked')).toHaveText('Pria · Akrab');
+    await expect(note(page)).toContainText('Suara pria “Akrab”');
+    await page.locator('[data-story="exit"]').click();
   });
 
   test('menyalakan suara saat cerita dijeda langsung membacakan adegan itu, kalimat demi kalimat', async ({ page }) => {

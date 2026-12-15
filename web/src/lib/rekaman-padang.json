@@ -1,0 +1,166 @@
+{
+  "cerita-01": {
+    "text": "Kota Padang berada di Sumatera Barat, dengan luas 698,2 kilometer persegi.",
+    "duration": 6408
+  },
+  "cerita-02": {
+    "text": "38,8 persen luas Kota Padang, atau 271,1 kilometer persegi, masuk kelas bahaya tanah longsor tinggi menurut peta InaRISK BNPB yang diolah SIGAP.",
+    "duration": 12420
+  },
+  "cerita-03": {
+    "text": "Itu sekitar 4 dari setiap 10 kilometer persegi wilayahnya.",
+    "duration": 3852
+  },
+  "cerita-04": {
+    "text": "Kelas sedang mencakup 83,5 kilometer persegi atau 12 persen, dan kelas rendah 142 kilometer persegi atau 20,3 persen.",
+    "duration": 10800
+  },
+  "cerita-05": {
+    "text": "28,9 persen wilayah tidak berkelas pada data ini: indeksnya nol atau tanpa nilai, dan itu tidak berarti aman.",
+    "duration": 8064
+  },
+  "cerita-06": {
+    "text": "Di bagian mana kelas tinggi paling banyak terlihat?",
+    "duration": 2340
+  },
+  "cerita-07": {
+    "text": "Bidang kelas tinggi terluas yang bersambung mencakup 151,4 kilometer persegi, 55,8 persen dari seluruh kelas tinggi di Kota Padang.",
+    "duration": 10224
+  },
+  "cerita-08": {
+    "text": "Bersambung di sini berarti sel raster yang bersisian. Tepinya mengikuti sel berukuran sekitar 550 meter, bukan bentuk lereng di lapangan.",
+    "duration": 9180
+  },
+  "cerita-09": {
+    "text": "Di medan tiga dimensi, sebaran kelas bisa dibandingkan dengan bentuk permukaan bumi.",
+    "duration": 4536
+  },
+  "cerita-10": {
+    "text": "Nilai tengah lereng dan ketinggian sel kelas tinggi adalah 17,7 derajat dan 566 meter.",
+    "duration": 7380
+  },
+  "cerita-11": {
+    "text": "Untuk sel tanpa kelas, 0,8 derajat dan 13 meter.",
+    "duration": 3744
+  },
+  "cerita-12": {
+    "text": "Nilai tengah lereng sel kelas rendah 15,2 derajat, kelas sedang 12,9 derajat, dan kelas tinggi 17,7 derajat.",
+    "duration": 9360
+  },
+  "cerita-13": {
+    "text": "Separuh sel kelas tinggi berlereng 14 sampai 21,4 derajat, dan separuh sel kelas rendah 11,3 sampai 18,7 derajat: pada ketelitian angka ini kedua rentang itu beririsan.",
+    "duration": 13896
+  },
+  "cerita-14": {
+    "text": "Angka ini dihitung dari data elevasi berpiksel sekitar 153 meter, jadi lerengnya lebih landai daripada di lapangan dan dipakai untuk membandingkan kelas saja.",
+    "duration": 10512
+  },
+  "cerita-15": {
+    "text": "Relief di layar diperbesar supaya terbaca, jadi kemiringan yang terlihat bukan kemiringan sebenarnya.",
+    "duration": 5652
+  },
+  "cerita-16": {
+    "text": "Arsip PVMBG yang tersedia memuat 3 catatan gerakan tanah di dalam Kota Padang, semuanya pada 2017: 2 di kelas tinggi dan 1 tanpa nilai raster.",
+    "duration": 10260
+  },
+  "cerita-17": {
+    "text": "Arsip ini hanya memuat kejadian yang dilaporkan dan diperiksa, jadi jumlahnya bukan seluruh longsor yang pernah terjadi.",
+    "duration": 6840
+  },
+  "cerita-18": {
+    "text": "Sekarang dari sebaran bahaya ke hujan yang diprakirakan.",
+    "duration": 3024
+  },
+  "cerita-19": {
+    "text": "Untuk 14 sampai 16 Desember, indikasi SIGAP tanah longsor di Kota Padang adalah Waspada.",
+    "duration": 6012
+  },
+  "cerita-20": {
+    "text": "Puncaknya Senin, 14 Desember: prakiraan hujan 25,9 milimeter di titik penentu.",
+    "duration": 6408
+  },
+  "cerita-21": {
+    "text": "Ini indikasi sistem, bukan peringatan resmi.",
+    "duration": 2628
+  },
+  "cerita-22": {
+    "text": "Peta ini menunjukkan bagian Kota Padang yang perlu dikaji lebih lanjut, bukan lokasi yang pasti terdampak.",
+    "duration": 5616
+  },
+  "cerita-23": {
+    "text": "Kelasnya berasal dari raster berukuran sekitar 550 meter, jadi satu titik bisa berbeda saat dicek lebih rinci.",
+    "duration": 7524
+  },
+  "cerita-24": {
+    "text": "Untuk keadaan terkini, ikuti peringatan resmi BMKG, PVMBG, dan BPBD setempat.",
+    "duration": 6012
+  },
+  "cerita-25": {
+    "text": "Untuk 15 sampai 16 Desember, indikasi SIGAP tanah longsor di Kota Padang adalah Normal.",
+    "duration": 5760
+  },
+  "cerita-26": {
+    "text": "Skor pemicu hujan di titik penentu tiap hari berada di bawah ambang pertama.",
+    "duration": 4320
+  },
+  "panduan-awal": {
+    "text": "Mari kita lihat letak dan luas wilayah yang dipilih.",
+    "duration": 2700
+  },
+  "panduan-kelas": {
+    "text": "Perhatikan kelas bahaya yang ditampilkan pada peta wilayah ini.",
+    "duration": 3276
+  },
+  "panduan-sebaran": {
+    "text": "Cocokkan warna pada peta dengan legenda, lalu bandingkan luas setiap kelas.",
+    "duration": 4068
+  },
+  "panduan-kosong": {
+    "text": "Area tanpa kelas dapat berarti indeks nol atau data kosong. Tetap periksa kondisi setempat.",
+    "duration": 5292
+  },
+  "panduan-petak": {
+    "text": "Perhatikan bentuk dan luas bidang kelas tinggi yang saling terhubung.",
+    "duration": 3384
+  },
+  "panduan-medan": {
+    "text": "Perhatikan angka ketinggian dan kemiringan lereng untuk membaca bentuk medan.",
+    "duration": 3996
+  },
+  "panduan-catatan": {
+    "text": "Ketersediaan catatan kejadian berbeda untuk setiap wilayah dan jenis bahaya.",
+    "duration": 4284
+  },
+  "panduan-indikasi": {
+    "text": "Periksa periode dan ketersediaan data untuk membaca indikasi tiga hari.",
+    "duration": 3816
+  },
+  "panduan-penutup": {
+    "text": "Gunakan peta ini sebagai bahan kajian awal. Kondisi setiap lokasi perlu diperiksa lebih lanjut.",
+    "duration": 5724
+  },
+  "panduan-banding": {
+    "text": "Bandingkan luas kelas tinggi dan persentasenya terhadap luas masing-masing wilayah.",
+    "duration": 4500
+  },
+  "panduan-proporsi": {
+    "text": "Luasnya bisa juga dibayangkan sebagai bagian dari seluruh wilayah.",
+    "duration": 3816
+  },
+  "panduan-perkiraan": {
+    "text": "Baca periode dan tingkat indikasi yang tertera untuk wilayah ini.",
+    "duration": 3312
+  },
+  "panduan-puncak": {
+    "text": "Perhatikan tanggal puncak dan prakiraan hujan di titik penentu.",
+    "duration": 3528
+  },
+  "panduan-nilai": {
+    "text": "Bandingkan nilai tengah antar kelas pada layar.",
+    "duration": 2412
+  },
+  "panduan-kisaran": {
+    "text": "Perhatikan rentang kemiringan lereng pada setiap kelas.",
+    "duration": 2844
+  }
+}

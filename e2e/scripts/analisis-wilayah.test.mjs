@@ -12,7 +12,7 @@ import { describe, test } from 'node:test';
 import { classRows, compareHigh, facilityReading, headline, km2, pct, recordYears, rowPct, shareKind, summaryText } from '../../web/src/lib/analisis-wilayah.js';
 import { buildScenes, naturalShare, storySubtitles } from '../../web/src/lib/cerita-wilayah.js';
 import { rangeRelation, terrainReading, usedSources } from '../../web/src/lib/medan-kelas.js';
-import { recordedScenes, recordingFor } from '../../web/src/lib/rekaman-cerita.js';
+import { narratorFor, recordedScenes, recordingFor } from '../../web/src/lib/rekaman-cerita.js';
 import recordings from '../../web/src/lib/rekaman-cerita.json' with { type: 'json' };
 import { buildFindings, EVIDENCE, groupFindings, normalKind, patchReading, recordsReading } from '../../web/src/lib/temuan-wilayah.js';
 import { readingHtml } from '../../web/src/ui/analisis-wilayah.js';
@@ -593,6 +593,28 @@ describe('rekaman suara Cerita Peta', () => {
       assert.ok(clip.duration > 0);
       assert.ok(!texts.has(clip.text));
       texts.add(clip.text);
+    }
+  });
+
+  test('Kota Padang memakai rekaman SIGAP asli beserta durasinya, wilayah lain tetap memakai Akrab', () => {
+    const padang = narratorFor('13.71');
+    assert.equal(padang.name, 'SIGAP');
+    for (const [id, clip] of padang.clips) {
+      assert.equal(clip.text, recordings[id].text);
+      assert.ok(statSync(new URL(clip.url)).size > 0);
+    }
+    const beats = ['cerita-01', 'cerita-02'].map((key) => ({ text: recordings[key].text, duration: 5000 }));
+    const scene = { id: 'pembuka', beats };
+    assert.deepEqual(recordedScenes([scene], padang)[0].beats.map((beat) => beat.duration), [6408, 12420]);
+    const changed = { id: 'indikasi', beats: [{}, { text: 'Untuk periode lain.' }] };
+    const guide = recordingFor(changed, 1, padang);
+    assert.ok(guide && !guide.exact);
+    assert.match(guide.url, /narasi-padang\/panduan-perkiraan/);
+    for (const code of ['13.01', '13.72', '32.04', '32.73', undefined]) {
+      const other = narratorFor(code);
+      assert.equal(other.name, 'Akrab');
+      assert.match(recordingFor(changed, 1, other).url, /narasi\/panduan-perkiraan/);
+      assert.equal(recordingFor(scene, 0, other).duration, recordings['cerita-01'].duration);
     }
   });
 

@@ -650,7 +650,7 @@ Arsip harus sesuai tahun, bulan dan nomor dasarian yang diminta. Aplikasi menand
 
 ## 3. Evaluasi suara narasi
 
-Di Cerita Peta, tekan **Suara** atau tombol `M` untuk mendengar narasi. Pemutar memilih **Pria · Akrab** setiap kali cerita dibuka di browser yang mendukung MP3. Jika ada suara Indonesia dari browser, gunakan menu **Pilih narator** untuk beralih saat memutar atau menjeda cerita. Suara perangkat dapat membacakan seluruh teks yang berubah mengikuti data. Bila hanya tersedia suara daring, pilihan itu menyebutkan bahwa teks dikirim ke layanan suara browser. Jika audio gagal, teks tetap berjalan.
+Di Cerita Peta, tekan **Suara** atau tombol `M` untuk mendengar narasi. Pada browser yang mendukung MP3, pemutar memilih **Pria · SIGAP** untuk Kota Padang (13.71) dan **Pria · Akrab** untuk wilayah lain. Wilayah utama menentukan suara, termasuk saat membandingkan dua wilayah. Jika ada suara Indonesia dari browser, gunakan menu **Pilih narator** untuk beralih saat memutar atau menjeda cerita. Suara perangkat dapat membacakan seluruh teks yang berubah mengikuti data. Bila hanya tersedia suara daring, pilihan itu menyebutkan bahwa teks dikirim ke layanan suara browser. Jika audio gagal, teks tetap berjalan.
 
 Pilihan yang ditelusuri. Kolom-kolomnya dibaca dari sumber di bagian 8 oleh agen riset pada 14 Desember 2026; tidak ada yang dijalankan atau didengarkan.
 
@@ -712,7 +712,9 @@ Yang sudah ditemukan tanpa mendengar: nama bersingkatan "Kep." memotong kalimat 
 
 ### 3.2 Narator pria SIGAP dan pilihan suara browser (15 Desember 2026)
 
-Narator bawaan **Pria · Akrab** menggunakan suara sintetis berbahasa Indonesia. Tim membuat klip di laptop dengan [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2/tree/7936080b41163874f38610f46f438e2c0757f9fd) dan paket Python `voxcpm` versi 2.0.3. Rekaman acuan berasal dari sampel sintetis yang sama dengan pembuka kuis Padang. Model tetap di perangkat pembuat rekaman. Aplikasi hanya menyajikan berkas media, dan naskah rekaman diproses secara lokal.
+Narator **Pria · Akrab** menggunakan suara sintetis berbahasa Indonesia. Tim membuat klip di laptop dengan [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2/tree/7936080b41163874f38610f46f438e2c0757f9fd) dan paket Python `voxcpm` versi 2.0.3. Rekaman acuan berasal dari sampel sintetis yang sama dengan pembuka kuis Padang. Model tetap di perangkat pembuat rekaman. Aplikasi hanya menyajikan berkas media, dan naskah rekaman diproses secara lokal.
+
+Untuk Kota Padang, `web/src/audio/narasi-padang/` dan `web/src/lib/rekaman-padang.json` memuat 41 rekaman asli **Pria · SIGAP** dan durasi masing-masing (sekitar 2,44 MB). Klip dibuat secara lokal dengan suara M4 dari [Supertonic 3](https://huggingface.co/Supertone/supertonic-3/tree/3cadd1ee6394adea1bd021217a0e650ede09a323). Cerita longsor dan banjir, panduan, serta takarir memakai katalog wilayah yang sama. Video kuis terpisah tetap memakai Akrab.
 
 - `web/src/audio/narasi/` berisi 26 klip kalimat lengkap dan 15 panduan singkat, total sekitar 2,67 MB. Browser mengambil satu klip saat diperlukan setelah suara aktif. Klip tersedia dari asal situs yang sama.
 - `web/src/lib/rekaman-cerita.json` mencatat teks dan durasi dalam milidetik. Untuk menambah kalimat, simpan berkas `cerita-*.mp3` beserta entri bernama sama tanpa ekstensi. Dengarkan angka desimal, satuan dan singkatan lalu cocokkan dengan teks.
