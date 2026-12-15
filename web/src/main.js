@@ -12,6 +12,7 @@ import "./styles/terrain.css";
 import "./styles/detail.css";
 import "./styles/assistant.css";
 import "./styles/analisis-wilayah.css";
+import "./styles/faktor-wilayah.css";
 import "./styles/landing.css";
 
 import L from "leaflet";
@@ -1109,10 +1110,10 @@ const analysis = createRegionAnalysis({
   openInfographic: (state, options) => import("./ui/infografis-wilayah.js").then((module) => module.openInfographic(state, options)),
 });
 
-function openAnalysis(kode, { nama, provinsi, hazard } = {}) {
+function openAnalysis(kode, { nama, provinsi, hazard, compare, factor } = {}) {
   if (!kode) return;
   map.closePopup();
-  analysis.open(kode, { nama, provinsi, ...(hazard ? { hazard } : {}) });
+  analysis.open(kode, { nama, provinsi, ...(hazard ? { hazard } : {}), ...(compare ? { compare } : {}), ...(factor ? { factor } : {}) });
 }
 
 // ---------- Filter penanda (menu di bilah alat) ----------
@@ -1387,15 +1388,19 @@ const assistant = createAssistant({
 // depan dan langsung membuka kejadiannya.
 const startParams = new URLSearchParams(location.search);
 const fromNotification = startParams.get("notifikasi");
-// Tautan langsung ke analisis satu kab/kota: ?analisis=13.71 (opsional &bahaya=banjir).
-// Kode yang salah bentuk diabaikan; kode yang tidak dikenal dijawab panelnya sendiri.
+// Tautan langsung ke analisis satu kab/kota: ?analisis=13.71 (opsional &bahaya=banjir,
+// &banding=32.73 untuk wilayah pembanding, &faktor=lereng untuk langsung menggambar satu
+// parameter faktor longsor). Kode yang salah bentuk diabaikan; kode yang tidak dikenal
+// dijawab panelnya sendiri.
 const linkedRegion = /^\d{2}\.\d{2}$/.test(startParams.get("analisis") ?? "") ? startParams.get("analisis") : null;
 const linkedHazard = ["longsor", "banjir"].includes(startParams.get("bahaya")) ? startParams.get("bahaya") : undefined;
+const linkedCompare = /^\d{2}\.\d{2}$/.test(startParams.get("banding") ?? "") ? startParams.get("banding") : undefined;
+const linkedFactor = ["hujan", "lahan", "geologi", "tanah", "lereng"].includes(startParams.get("faktor")) ? startParams.get("faktor") : undefined;
 hideSplashWhen(
   $("#splash"),
   Promise.allSettled([refreshEarthquakes(), refreshVolcanoes()]),
 ).then(() => {
-  if (linkedRegion) return landing.enter(() => openAnalysis(linkedRegion, { hazard: linkedHazard }));
+  if (linkedRegion) return landing.enter(() => openAnalysis(linkedRegion, { hazard: linkedHazard, compare: linkedCompare, factor: linkedFactor }));
   if (!fromNotification) return landing.play();
   history.replaceState(null, "", location.pathname);
   landing.enter(() => notifications.show(fromNotification));

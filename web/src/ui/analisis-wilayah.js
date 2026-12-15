@@ -858,6 +858,12 @@ const placeLine = (wilayah) =>
 
 // handlers: onClose, onHazard(id), onHighlight(classId|null), onPatterns(bool),
 // onStory, onPrint, onCheckPoint, onCompare(kode|null), onRetry, onTerrainRetry.
+// Wadah bagian "Faktor kerawanan longsor". Isinya dimiliki features/faktor-wilayah.js,
+// yang memasang elemennya ke wadah ini sesudah tiap penyusunan panel (onMounted), jadi
+// pilihan lapisan dan sorotan pengguna tidak hilang saat data lain tiba.
+const factorSlotHtml = (state) =>
+  state.hazardId === 'longsor' ? section('Faktor kerawanan longsor', 'lima parameter · satu batas', '<div data-faktor-slot></div>', { id: 'faktor' }) : '';
+
 export function createRegionPanel(view, handlers) {
   let current = null;
   const tip = document.createElement('div');
@@ -871,6 +877,8 @@ export function createRegionPanel(view, handlers) {
     view.innerHTML = html;
     view.append(tip);
     tip.hidden = true;
+    // Bagian yang elemennya dimiliki modul lain (faktor kerawanan longsor) dipasang lagi.
+    handlers.onMounted?.(view);
   }
 
   // Bagian pertama yang masih terlihat di panel, dan letaknya di layar. Dipakai sebagai
@@ -893,6 +901,7 @@ export function createRegionPanel(view, handlers) {
       findingHtml(summary),
       findingsHtml(state),
       classesHtml(summary, state),
+      factorSlotHtml(state),
       indicationHtml(summary),
       historyHtml(summary),
       terrainHtml(state),
