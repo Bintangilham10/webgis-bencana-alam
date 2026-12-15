@@ -1,0 +1,19 @@
+{
+  "feed": "autogempa",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+  "first_seen_at": "2026-12-15T11:45:34.977Z",
+  "data": {
+    "Tanggal": "15 Des 2026",
+    "Jam": "18:17:09 WIB",
+    "DateTime": "2026-12-15T11:17:09+00:00",
+    "Coordinates": "-0.96,120.33",
+    "Lintang": "0.96 LS",
+    "Bujur": "120.33 BT",
+    "Magnitude": "3.2",
+    "Kedalaman": "11 km",
+    "Wilayah": "Pusat gempa berada di darat 67 km barat laut Poso",
+    "Potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "Dirasakan": "II-III Parigi",
+    "Shakemap": "20261215181709.mmi.jpg"
+  }
+}
