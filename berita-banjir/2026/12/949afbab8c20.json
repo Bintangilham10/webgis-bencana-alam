@@ -1,0 +1,26 @@
+{
+  "guid": "CBMirgFBVV95cUxNTExiTENqN2JDMkcyclFOX00xSEJSWUM5bzNFX3hucnZ6MGEtMUFyYjhxNG91ajFjdU82OWdQY3JKOU1pUVJweXpWZ3phdHQxRnpLRGZjUEV2MUN0NDZLMzZJQUVma3ZZQ2J1M1VIZ045NFh0c214bkl1WC1fa3BYS2FtYnRHdEZzMnRwR1dQdWI4T29YeDBjWDZnZFNBdktyYWpWbGN6Yng4UFJRRGc",
+  "title": "603 Rumah Terendam Banjir Akibat Hujan Deras di Bandung Raya - republika.co.id",
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTExiTENqN2JDMkcyclFOX00xSEJSWUM5bzNFX3hucnZ6MGEtMUFyYjhxNG91ajFjdU82OWdQY3JKOU1pUVJweXpWZ3phdHQxRnpLRGZjUEV2MUN0NDZLMzZJQUVma3ZZQ2J1M1VIZ045NFh0c214bkl1WC1fa3BYS2FtYnRHdEZzMnRwR1dQdWI4T29YeDBjWDZnZFNBdktyYWpWbGN6Yng4UFJRRGc?oc=5",
+  "source": "republika.co.id",
+  "source_url": "https://rejabar.republika.co.id",
+  "published_at": "2026-12-15T09:07:50.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-15T11:15:49.839Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

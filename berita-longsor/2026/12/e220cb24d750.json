@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi3gFBVV95cUxNeGY1YlpzYzViTHNEYktMa1U5XzU3dW9fRkFPUERLM0xzRVRoMlNLSDhkb2F4TENVVUJiWmh6NUFJaHVtRlBnbjRyU09yUWJ6Y3doTUdLZFVmbk04SlIyTnNDc3dZMnJPd2t3U0Qza0p0QmVhaVBhdl8zQVBoVmZRNlU1eFZnS29TVmwtYzU4MEVuS3lEci1JS2dWUzdQLTdTbXhUMGxVZmQxX19EX1lZcFRNOUZTaUJZNEt6Yl9fVWhZNlFUU2F1QlUwdUdqVTNSZHJjQXNGUGdqNXV5WVE",
+  "title": "Waspada Longsor! Polres Kuningan Pelototi Jalur Perbatasan Darma-Majalengka - Kabar Kuningan",
+  "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNeGY1YlpzYzViTHNEYktMa1U5XzU3dW9fRkFPUERLM0xzRVRoMlNLSDhkb2F4TENVVUJiWmh6NUFJaHVtRlBnbjRyU09yUWJ6Y3doTUdLZFVmbk04SlIyTnNDc3dZMnJPd2t3U0Qza0p0QmVhaVBhdl8zQVBoVmZRNlU1eFZnS29TVmwtYzU4MEVuS3lEci1JS2dWUzdQLTdTbXhUMGxVZmQxX19EX1lZcFRNOUZTaUJZNEt6Yl9fVWhZNlFUU2F1QlUwdUdqVTNSZHJjQXNGUGdqNXV5WVE?oc=5",
+  "source": "Kabar Kuningan",
+  "source_url": "https://kabarkuningan.pikiran-rakyat.com",
+  "published_at": "2026-12-15T11:00:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-15T11:15:49.839Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.10",
+      "nama": "Kabupaten Majalengka",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.08",
+      "nama": "Kabupaten Kuningan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

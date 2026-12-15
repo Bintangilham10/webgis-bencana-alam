@@ -1,0 +1,31 @@
+{
+  "guid": "CBMivAFBVV95cUxPb3FSRHRfS3Q1MnQ1UUN3Y3d5REQyOW0wVnlMckUwU1E5bHdyNVE5RzBkcGtBLTVTSWttdlJ3SmdNYUJ1ZzVXNDZYUHZtRGk5MUJhNHZnZldaVDdYcFZsMl8xS3YxYUV0VlRZRlRITEZINWp6dFVKd241MEhVbjdvaENwZ0t3MS12UHdyWGU4S1J1QnZ2bXlPTmZPdG56UENMT3lNRUhLZzBsc1BJTERhOUxnTmxjMFcyNG56NQ",
+  "title": "Bandung Raya Dikepung Banjir, 603 Rumah Terendam di Kota Bandung, Kabupaten Bandung hingga Cimahi - infobdg.com",
+  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPb3FSRHRfS3Q1MnQ1UUN3Y3d5REQyOW0wVnlMckUwU1E5bHdyNVE5RzBkcGtBLTVTSWttdlJ3SmdNYUJ1ZzVXNDZYUHZtRGk5MUJhNHZnZldaVDdYcFZsMl8xS3YxYUV0VlRZRlRITEZINWp6dFVKd241MEhVbjdvaENwZ0t3MS12UHdyWGU4S1J1QnZ2bXlPTmZPdG56UENMT3lNRUhLZzBsc1BJTERhOUxnTmxjMFcyNG56NQ?oc=5",
+  "source": "infobdg.com",
+  "source_url": "https://www.infobdg.com",
+  "published_at": "2026-12-15T10:17:07.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-15T11:15:49.839Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "32.77",
+      "nama": "Kota Cimahi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

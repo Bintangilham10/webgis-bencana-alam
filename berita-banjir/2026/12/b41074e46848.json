@@ -1,0 +1,23 @@
+{
+  "guid": "CBMijgFBVV95cUxQeWZSZGxkcC1CZmtKT2cwM2FUVnlSbTBQZHFZelpZdk1GUVRVSkk4SUx2MjdJMHUwamF1U05GRGtnbEM0eUV2bnZYck41YjItLUM2eWNFRDF5R1lXekx5dUxBMnY1NW00b1pOU1dxYkpXYzJacGViRVdVOFFXZjdVdXp0OGFQZnl4dGdvVURn",
+  "title": "Banjir Aceh Singkil Rendam 6 Kecamatan, 19.537 Jiwa Terdampak - Waspada Aceh",
+  "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQeWZSZGxkcC1CZmtKT2cwM2FUVnlSbTBQZHFZelpZdk1GUVRVSkk4SUx2MjdJMHUwamF1U05GRGtnbEM0eUV2bnZYck41YjItLUM2eWNFRDF5R1lXekx5dUxBMnY1NW00b1pOU1dxYkpXYzJacGViRVdVOFFXZjdVdXp0OGFQZnl4dGdvVURn?oc=5",
+  "source": "Waspada Aceh",
+  "source_url": "https://waspadaaceh.com",
+  "published_at": "2026-12-15T10:16:42.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T11:15:49.839Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.10",
+      "nama": "Kabupaten Aceh Singkil",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

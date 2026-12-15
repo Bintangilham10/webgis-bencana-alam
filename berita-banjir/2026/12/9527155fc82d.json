@@ -1,0 +1,36 @@
+{
+  "guid": "CBMi7AFBVV95cUxQWnVvZmhBNzk2MmJYNkZLczVrcnVnMnB4QUszYWRLOC1FNFV3U29DQktzSGthdjBodHdjc0liVFdHOWhWV29DeUtQNmQ1S2FDN1Nza1E0anpxdy1zN1BWX3ZCWUhJVUgtQ2RlalRUSGJzRXhXMWpRRkpBU09MSld1elloY0ZNR3gtalc4eWdHSjVOZ3h3bjk5M05venFlSXRRQ0lKbzR0OWREeVJ5djhSTUJqMlh5ZlBmWUR2YkdzTkRsNVlEUGV3ZTFVaFRXX0M3LUNDUVBpLTJ0OEpPdGpvRm83bHZlSDZ5bHFxUQ",
+  "title": "Perumahan di Tangerang-Bogor Jadi Langganan Banjir, Komisi II DPR Minta Kemendagri Awasi Pemda Pemberi Izin - TangerangNews.com",
+  "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQWnVvZmhBNzk2MmJYNkZLczVrcnVnMnB4QUszYWRLOC1FNFV3U29DQktzSGthdjBodHdjc0liVFdHOWhWV29DeUtQNmQ1S2FDN1Nza1E0anpxdy1zN1BWX3ZCWUhJVUgtQ2RlalRUSGJzRXhXMWpRRkpBU09MSld1elloY0ZNR3gtalc4eWdHSjVOZ3h3bjk5M05venFlSXRRQ0lKbzR0OWREeVJ5djhSTUJqMlh5ZlBmWUR2YkdzTkRsNVlEUGV3ZTFVaFRXX0M3LUNDUVBpLTJ0OEpPdGpvRm83bHZlSDZ5bHFxUQ?oc=5",
+  "source": "TangerangNews.com",
+  "source_url": "https://www.tangerangnews.com",
+  "published_at": "2026-12-15T08:39:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T11:15:49.839Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
