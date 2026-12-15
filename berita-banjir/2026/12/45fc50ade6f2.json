@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiyAFBVV95cUxObnRub1dhTXdScWpYcklHT2hHb1NRUWE3T25vNVJ6ZFZxUm1oZUItSlVIZDJoSnFPdkVLVFpjNTc5d0FjVXNWUTVtWU9RU2JvRUh5dkEtN0JWempwV1NoZTg5QzhOazF4YktwZ05Sc0lTSlUxRmpadWRWNzIyNzcyTEwtQW85Wmw2WGZoVEI1M3hSOXdpQzJTRzZRbUNRbVNCZlQ5MDM3YzdNTld4aG1PQ09WRlJKWWlPN3RjQjJIdUhyd2dqTG9heA",
+  "title": "Jalan Kapten Yusuf Bogor Banjir, Drainase Tersumbat Sampah hingga Air dari Kabupaten Meluap - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxObnRub1dhTXdScWpYcklHT2hHb1NRUWE3T25vNVJ6ZFZxUm1oZUItSlVIZDJoSnFPdkVLVFpjNTc5d0FjVXNWUTVtWU9RU2JvRUh5dkEtN0JWempwV1NoZTg5QzhOazF4YktwZ05Sc0lTSlUxRmpadWRWNzIyNzcyTEwtQW85Wmw2WGZoVEI1M3hSOXdpQzJTRzZRbUNRbVNCZlQ5MDM3YzdNTld4aG1PQ09WRlJKWWlPN3RjQjJIdUhyd2dqTG9heA?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://megapolitan.kompas.com",
+  "published_at": "2026-12-15T16:13:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T17:45:42.866Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

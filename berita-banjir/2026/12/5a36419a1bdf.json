@@ -1,0 +1,31 @@
+{
+  "guid": "CBMivgFBVV95cUxNQmZHb19DLUoxZ2hjdW1xWG5jLTJhZDNYVWk2NE1taW5wa2c4SlpfVzJVZVpmRXBFbk9HZnhVcTFQNEtVVnZFeEJOZXBWRVo0RUlxckttcHV6WlZ6aVZNdEZBV3dISmd5TkJ2OFcxbUVIWmVRdFhoTlQyT191UVNJTDl4SHVTLW5ucV9Ecm1aTVZOZkcxRXN0dzhLVVJyZmZEaWh1V28wRlJmYXVOSlNsWGNuV3M0VWpLZENCbThR",
+  "title": "Banjir Bandang Terjang Cimahi dan Bandung, Motor Terseret hingga Rumah Rusak - Enamplus",
+  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNQmZHb19DLUoxZ2hjdW1xWG5jLTJhZDNYVWk2NE1taW5wa2c4SlpfVzJVZVpmRXBFbk9HZnhVcTFQNEtVVnZFeEJOZXBWRVo0RUlxckttcHV6WlZ6aVZNdEZBV3dISmd5TkJ2OFcxbUVIWmVRdFhoTlQyT191UVNJTDl4SHVTLW5ucV9Ecm1aTVZOZkcxRXN0dzhLVVJyZmZEaWh1V28wRlJmYXVOSlNsWGNuV3M0VWpLZENCbThR?oc=5",
+  "source": "Enamplus",
+  "source_url": "https://enamplus.liputan6.com",
+  "published_at": "2026-12-15T14:20:24.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-15T17:45:42.866Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.77",
+      "nama": "Kota Cimahi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,36 @@
+{
+  "guid": "CBMi2gFBVV95cUxPSm1uWm1kaVloSVFGaV9FaXFpR3FRdGZVYzl0OTcxWHZqMmx5cTZXdThYNm95SHdsTWQtY20xaWdiNWU5elFHMElsYnRQY282M0hEei1FYkt5SllmYXFIVXlLVlVreUFRNzBhcjdQc3oyR3U1d1JNRm1OZGtvQW04MDZFQXJoLVRvSmhqVTZKMHFTbi1JUW9WYW9ub0g0cUpsVXhLVnVTajI0Q1ZRN1lpRFhwSjl5T2V4S2l4a1RtT3I4LThyR3lzVmV4dHBHS1QydmNQNlQ1d2V6QQ",
+  "title": "Banjir Kompleks Perumahan di Tangerang dan Bogor Terus Berulang, DPR: Izin Pembangunan Jangan Ugal-Ugalan - Iconomics",
+  "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPSm1uWm1kaVloSVFGaV9FaXFpR3FRdGZVYzl0OTcxWHZqMmx5cTZXdThYNm95SHdsTWQtY20xaWdiNWU5elFHMElsYnRQY282M0hEei1FYkt5SllmYXFIVXlLVlVreUFRNzBhcjdQc3oyR3U1d1JNRm1OZGtvQW04MDZFQXJoLVRvSmhqVTZKMHFTbi1JUW9WYW9ub0g0cUpsVXhLVnVTajI0Q1ZRN1lpRFhwSjl5T2V4S2l4a1RtT3I4LThyR3lzVmV4dHBHS1QydmNQNlQ1d2V6QQ?oc=5",
+  "source": "Iconomics",
+  "source_url": "https://www.theiconomics.com",
+  "published_at": "2026-12-15T15:38:37.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-15T17:45:42.866Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
