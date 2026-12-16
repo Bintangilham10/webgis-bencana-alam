@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiU0FVX3lxTFBFdVdPVjZaOXM3WXNyTWd2T3dnRnd6OFBkV1diN3lvWWZVdnZWYXlvODBfU21abXVlSkNqYkZaVFhWUEpfYTFqYTFiZFpudHQ4TGVB",
+  "title": "Longsor Parkiran Wisma Bahagia Bogor Timbun Lima Motor - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBFdVdPVjZaOXM3WXNyTWd2T3dnRnd6OFBkV1diN3lvWWZVdnZWYXlvODBfU21abXVlSkNqYkZaVFhWUEpfYTFqYTFiZFpudHQ4TGVB?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-15T23:16:47.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-16T03:15:43.614Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

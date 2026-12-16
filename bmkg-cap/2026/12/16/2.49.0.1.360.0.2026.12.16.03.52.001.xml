@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.16.03.52.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-16T10:45:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-16T10:56:00+08:00</effective>
+    <expires>2026-12-16T13:00:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Nusa Tenggara Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 16 December 2026, 10:56 WITA di sebagian wilayah Nusa Tenggara Barat, khususnya di BATU LANTEH, LINGSAR, PRINGGABAYA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 16 December 2026, 13:00 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CNB/2026/12/16/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Nusa Tenggara Barat</areaDesc>
+      <polygon>-8.589,116.160 -8.585,116.160 -8.584,116.151 -8.572,116.148 -8.566,116.142 -8.564,116.132 -8.555,116.134 -8.549,116.146 -8.518,116.153 -8.506,116.163 -8.491,116.188 -8.479,116.200 -8.480,116.214 -8.456,116.223 -8.451,116.265 -8.443,116.278 -8.456,116.279 -8.489,116.246 -8.514,116.246 -8.527,116.241 -8.548,116.221 -8.562,116.226 -8.569,116.221 -8.572,116.211 -8.587,116.194 -8.589,116.160</polygon>
+      <polygon>-8.451,116.698 -8.488,116.662 -8.495,116.662 -8.503,116.671 -8.498,116.676 -8.485,116.671 -8.484,116.675 -8.497,116.678 -8.505,116.677 -8.514,116.666 -8.532,116.658 -8.546,116.659 -8.556,116.667 -8.560,116.666 -8.606,116.624 -8.603,116.610 -8.594,116.601 -8.596,116.593 -8.588,116.588 -8.574,116.589 -8.559,116.583 -8.555,116.585 -8.552,116.595 -8.555,116.604 -8.538,116.619 -8.509,116.632 -8.463,116.640 -8.456,116.636 -8.437,116.598 -8.424,116.585 -8.413,116.599 -8.415,116.615 -8.434,116.649 -8.443,116.692 -8.451,116.698</polygon>
+      <polygon>-8.597,117.357 -8.606,117.340 -8.603,117.325 -8.613,117.304 -8.623,117.265 -8.634,117.254 -8.645,117.273 -8.662,117.282 -8.678,117.306 -8.689,117.297 -8.701,117.299 -8.705,117.280 -8.712,117.246 -8.712,117.197 -8.709,117.162 -8.699,117.117 -8.700,117.086 -8.681,117.071 -8.676,117.061 -8.677,117.056 -8.670,117.049 -8.653,117.055 -8.639,117.067 -8.578,117.101 -8.577,117.134 -8.584,117.144 -8.584,117.169 -8.574,117.179 -8.582,117.191 -8.580,117.203 -8.564,117.222 -8.553,117.227 -8.552,117.232 -8.553,117.242 -8.562,117.262 -8.547,117.295 -8.532,117.292 -8.534,117.309 -8.529,117.320 -8.534,117.335 -8.553,117.352 -8.565,117.356 -8.578,117.344 -8.597,117.357</polygon>
+    </area>
+  </info>
+</alert>

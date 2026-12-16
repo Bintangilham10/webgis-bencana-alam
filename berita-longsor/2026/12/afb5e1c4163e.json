@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi2wFBVV95cUxPeGlmRFRwcVZRY2dwUkFFVDJnc1d3U0hONWg4SDVYMGVYcVhLMzlzdWhQX2F3c242VnVsemRnRWRwRi1OMmdDVTdxOWNBUjJiSEdkR1Y3ZHpETjZjeDNWeGVDVG5LWWZpZS1GMXpDUndOMUhrUExVRjBLRFAxT0JJeGVQRU5CRlE3VWhCS2RWWXdnZkMwQlpTOWhoVFFaR0RsYnlqLXVJbFUzUFowenNXOVpMWHBMTi1zR2hkdTBfUDVGa0MxbVhDOEFNWjM4WnNMajhBOU1aeWhqVzA",
+  "title": "Bandung Raya Dilanda Banjir dan Longsor, BPBD Ingatkan Warga Waspadai Bencana Susulan - Pikiran-Rakyat.com",
+  "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPeGlmRFRwcVZRY2dwUkFFVDJnc1d3U0hONWg4SDVYMGVYcVhLMzlzdWhQX2F3c242VnVsemRnRWRwRi1OMmdDVTdxOWNBUjJiSEdkR1Y3ZHpETjZjeDNWeGVDVG5LWWZpZS1GMXpDUndOMUhrUExVRjBLRFAxT0JJeGVQRU5CRlE3VWhCS2RWWXdnZkMwQlpTOWhoVFFaR0RsYnlqLXVJbFUzUFowenNXOVpMWHBMTi1zR2hkdTBfUDVGa0MxbVhDOEFNWjM4WnNMajhBOU1aeWhqVzA?oc=5",
+  "source": "Pikiran-Rakyat.com",
+  "source_url": "https://www.pikiran-rakyat.com",
+  "published_at": "2026-12-15T10:31:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-16T03:15:43.614Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

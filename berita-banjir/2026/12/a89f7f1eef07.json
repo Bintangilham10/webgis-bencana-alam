@@ -1,0 +1,26 @@
+{
+  "guid": "CBMigwFBVV95cUxQQ3ptSXpyN2IwbVE2dXpJbjlEcXN4TWl1WmI0X2QzLTVaT0QzeHROVzdKS0hieklTNXlOVEl2dWEwOWN0aDZFeVFxbURfMkwtN2NaNHhsWFhxZHUwUXRmVEpYQVY5cjQ0SElGQjlLQ3RUdm1pV3Zkc1pnc1hFRXBUTzZ1MA",
+  "title": "Pemkab Bima Usulkan Penanganan Banjir ke BWS - SUARANTB.com",
+  "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQQ3ptSXpyN2IwbVE2dXpJbjlEcXN4TWl1WmI0X2QzLTVaT0QzeHROVzdKS0hieklTNXlOVEl2dWEwOWN0aDZFeVFxbURfMkwtN2NaNHhsWFhxZHUwUXRmVEpYQVY5cjQ0SElGQjlLQ3RUdm1pV3Zkc1pnc1hFRXBUTzZ1MA?oc=5",
+  "source": "SUARANTB.com",
+  "source_url": "https://suarantb.com",
+  "published_at": "2026-12-16T01:03:35.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-16T03:15:43.614Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

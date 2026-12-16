@@ -1,0 +1,26 @@
+{
+  "guid": "CBMilwFBVV95cUxQbEJKUzJNSGVHeGdCcFJKUWVFMC15YlE5NkxqQXp0RUpVbWJkTENpdWJHZE1ITWVFajVIZWlVeUpiUUhHbERXbnpLWkR2YWNxeTdnZDNZeXU3TUVteXlfZl8xVHU5SFVhMEJhSDh6NkhlYmJ3TkZwOGpxVUJ2aVpYNnBCbHR0alBWTHF0bW9UcGZtTkt4QVVB",
+  "title": "Benahi Bagian Hulu, Pemkot Bima Perkuat Mitigasi Pascabanjir - SUARANTB.com",
+  "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQbEJKUzJNSGVHeGdCcFJKUWVFMC15YlE5NkxqQXp0RUpVbWJkTENpdWJHZE1ITWVFajVIZWlVeUpiUUhHbERXbnpLWkR2YWNxeTdnZDNZeXU3TUVteXlfZl8xVHU5SFVhMEJhSDh6NkhlYmJ3TkZwOGpxVUJ2aVpYNnBCbHR0alBWTHF0bW9UcGZtTkt4QVVB?oc=5",
+  "source": "SUARANTB.com",
+  "source_url": "https://suarantb.com",
+  "published_at": "2026-12-16T01:06:18.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-16T03:15:43.614Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

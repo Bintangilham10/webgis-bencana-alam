@@ -1,0 +1,26 @@
+{
+  "guid": "CBMipwFBVV95cUxQT0JVRFozZVpNWjJadHZvY3FodGd4anQxQzBfUVFHTllTMXRkQkxSUVp1eHJrcHVTa1A4SXd6UkpaZUNYekRNamxGdnJSc195N0lhbktjU2k3cnpNT002Y05WR0ZwQTc4Rm9CMk51UFc1b25hZHktbUlTdHIwSEVnLWtEZENTc29BZlN2cGtBQmNGa2doVXNGQU9VRXdvUTJXYmdrX3laTQ",
+  "title": "Pelopor Kepedulian bersama Tim Rescue Bantu Evakuasi 100 KK Tendampak Banjir Bogor - Koran Satu",
+  "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQT0JVRFozZVpNWjJadHZvY3FodGd4anQxQzBfUVFHTllTMXRkQkxSUVp1eHJrcHVTa1A4SXd6UkpaZUNYekRNamxGdnJSc195N0lhbktjU2k3cnpNT002Y05WR0ZwQTc4Rm9CMk51UFc1b25hZHktbUlTdHIwSEVnLWtEZENTc29BZlN2cGtBQmNGa2doVXNGQU9VRXdvUTJXYmdrX3laTQ?oc=5",
+  "source": "Koran Satu",
+  "source_url": "https://koransatu.id",
+  "published_at": "2026-12-16T02:54:41.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-16T03:15:43.614Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

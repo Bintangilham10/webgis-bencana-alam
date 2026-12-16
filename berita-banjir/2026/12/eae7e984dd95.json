@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiuAFBVV95cUxQWWZuNjdXdHlJcFZ4TktlU0R5NF9qdGMwMElWUVo3ZVFpM0I0M0Y1WXA2Zm41U2RSWUNOaUdRMW4xQ1JybjRjb0ZkODd6RnRFeUN1N3lZdC1qblRDNXlFS2x4R0JxZkZlOE14VjdOa2RiZThlYUszQ3Q0UHhBRnhPcDNHY196MmF5LTd5YUhoc2lCTk1OZnlXb3VJNjdPTHd6X0VqeFdHR1IzNUhSd0plUVlSdlE5SVpr",
+  "title": "Banjir Berulang di Bandung Timur, Mahasiswa Soroti Kegagalan Tata Kelola Ruang Kota - CuplikCom",
+  "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWWZuNjdXdHlJcFZ4TktlU0R5NF9qdGMwMElWUVo3ZVFpM0I0M0Y1WXA2Zm41U2RSWUNOaUdRMW4xQ1JybjRjb0ZkODd6RnRFeUN1N3lZdC1qblRDNXlFS2x4R0JxZkZlOE14VjdOa2RiZThlYUszQ3Q0UHhBRnhPcDNHY196MmF5LTd5YUhoc2lCTk1OZnlXb3VJNjdPTHd6X0VqeFdHR1IzNUhSd0plUVlSdlE5SVpr?oc=5",
+  "source": "CuplikCom",
+  "source_url": "https://www.cuplik.com",
+  "published_at": "2026-12-16T02:53:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-16T03:15:43.614Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
