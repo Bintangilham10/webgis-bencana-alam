@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiqgFBVV95cUxQbjZNX2ZvRlR6NkpkLXZvU1hwTEJ6cFdzUXNDWHJXbEVzVm5UeWQ0N2NaSFlwY1ItRjRodGV0RzEwNGlLUFlnVHFTQVgzUFpZQUlOWEg5cVlHY2RhZlNMZmVCSEJHVjVnNmFjMGw0V01wQjJsN1hjQkszOTlRVUtNTEpGNkVnZUg2Tmx3NUdqNThZWUhKTXlmMF9SYzBTQlgydGZJQ2RCaGhYUQ",
+  "title": "Banjir di Bogor, Kantor Balai Kesejahteraan Sosial Terendam - Tribunnews.com",
+  "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbjZNX2ZvRlR6NkpkLXZvU1hwTEJ6cFdzUXNDWHJXbEVzVm5UeWQ0N2NaSFlwY1ItRjRodGV0RzEwNGlLUFlnVHFTQVgzUFpZQUlOWEg5cVlHY2RhZlNMZmVCSEJHVjVnNmFjMGw0V01wQjJsN1hjQkszOTlRVUtNTEpGNkVnZUg2Tmx3NUdqNThZWUhKTXlmMF9SYzBTQlgydGZJQ2RCaGhYUQ?oc=5",
+  "source": "Tribunnews.com",
+  "source_url": "https://www.tribunnews.com",
+  "published_at": "2026-12-16T16:04:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-16T19:00:49.502Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMirgFBVV95cUxQbFV6azdLMWpyT0lMNmV6djFZSTltWWlFT2ZkamYwM3RrWHhIMGNCYXhoOWl4RkRRUVhTVEFnVGs4UWF2UlhmSXk4d0thMFpmdGtKLXVSZWFZZHFSd0liNnB3cjRDRlFnX3VNVjdZT2RRc1RGYVVXTVQwckFhX0NVeGRwT1dvcUlCZjQ5cExSNi14elJTaERvWC1CVTNGc3hkdnRCazd4M093X1NjTlHSAbMBQVVfeXFMTUdEcUJ2ZTdsVkFTNjR3VEIzSzFZNzliUmlnNS1BNmltM3k5cUJFa1loYTg5eGpjMnpoeTRyNHhKZ1BFS3NydVE1VXpuWnNTc0ZiX3JpREY2TzMxSXozc3RUOWFJVHV6QmR0QmZqbXllNzY1b3lBemxIR3hPVGE1VFdWQ09naU1uajZ2QjN0LXVrRzJ5dmVYVmwydTgxdnB6aEswSFNCUmNaTm9SZWtkMkw0eDQ",
+  "title": "Penanganan Longsor JLS Trenggalek-Tulungagung Butuh Waktu 7 Hari - detikcom",
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQbFV6azdLMWpyT0lMNmV6djFZSTltWWlFT2ZkamYwM3RrWHhIMGNCYXhoOWl4RkRRUVhTVEFnVGs4UWF2UlhmSXk4d0thMFpmdGtKLXVSZWFZZHFSd0liNnB3cjRDRlFnX3VNVjdZT2RRc1RGYVVXTVQwckFhX0NVeGRwT1dvcUlCZjQ5cExSNi14elJTaERvWC1CVTNGc3hkdnRCazd4M093X1NjTlHSAbMBQVVfeXFMTUdEcUJ2ZTdsVkFTNjR3VEIzSzFZNzliUmlnNS1BNmltM3k5cUJFa1loYTg5eGpjMnpoeTRyNHhKZ1BFS3NydVE1VXpuWnNTc0ZiX3JpREY2TzMxSXozc3RUOWFJVHV6QmR0QmZqbXllNzY1b3lBemxIR3hPVGE1VFdWQ09naU1uajZ2QjN0LXVrRzJ5dmVYVmwydTgxdnB6aEswSFNCUmNaTm9SZWtkMkw0eDQ?oc=5",
+  "source": "detikcom",
+  "source_url": "https://www.detik.com",
+  "published_at": "2026-12-16T16:20:04.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-16T19:00:49.502Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.04",
+      "nama": "Kabupaten Tulungagung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.03",
+      "nama": "Kabupaten Trenggalek",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiiAFBVV95cUxOTUdXcEY5aFVsalFobXZDYWhERHNiQjRNTjVyMHZxcWl0THFnTWpneEN4c05BMi1kVUtUZVF6a3Q2UTJ4Qy1HMXZLS01EYWRUWHhKald1M21oak0tY0hkTlRzVzdzNHBkNlY4WUtTRnRXcXp1b2pPbndFbTRHQ21ZejJfd21qY3FC",
+  "title": "DPU Sukabumi Tinjau Lokasi Longsor di Sekarsari - Matanusa",
+  "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOTUdXcEY5aFVsalFobXZDYWhERHNiQjRNTjVyMHZxcWl0THFnTWpneEN4c05BMi1kVUtUZVF6a3Q2UTJ4Qy1HMXZLS01EYWRUWHhKald1M21oak0tY0hkTlRzVzdzNHBkNlY4WUtTRnRXcXp1b2pPbndFbTRHQ21ZejJfd21qY3FC?oc=5",
+  "source": "Matanusa",
+  "source_url": "https://matanusa.net",
+  "published_at": "2026-12-16T13:11:26.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-16T19:00:49.502Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

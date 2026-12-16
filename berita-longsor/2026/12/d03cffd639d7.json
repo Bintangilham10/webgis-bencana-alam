@@ -1,0 +1,26 @@
+{
+  "guid": "CBMinwFBVV95cUxOTjZsM3QyZkJXNjI4a2N0TWM0NG56ejdTdW51WjNOZndleWRhOWNrSC1naTNoZVk0eFlBYm5UTWd2N01GNVgwSm05NzhGQnRab2wtYk45MGRQdlpuR0FKMjVTSUE1YnZ6RWVtVmV1b2ZTWnhzMlB5OEZPajVpRnNGdmZsenlvQWFZZVJPbUdYVXZnSVFYWW9BUE55UVpCZXc",
+  "title": "Disperkim Sukabumi Dampingi Penanganan Korban Longsor Parungkuda - Matanusa",
+  "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOTjZsM3QyZkJXNjI4a2N0TWM0NG56ejdTdW51WjNOZndleWRhOWNrSC1naTNoZVk0eFlBYm5UTWd2N01GNVgwSm05NzhGQnRab2wtYk45MGRQdlpuR0FKMjVTSUE1YnZ6RWVtVmV1b2ZTWnhzMlB5OEZPajVpRnNGdmZsenlvQWFZZVJPbUdYVXZnSVFYWW9BUE55UVpCZXc?oc=5",
+  "source": "Matanusa",
+  "source_url": "https://matanusa.net",
+  "published_at": "2026-12-16T15:04:47.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-16T19:00:49.502Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

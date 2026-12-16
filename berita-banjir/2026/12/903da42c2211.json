@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiuwFBVV95cUxPLV9PLVdmNTdKcndDeDYwSXFEUnhNM0Fld083MWY4UEFvNzZjLTRFdkVjSjA4ZTNiUUQwLV9VRW8tRUlhLVJvajZpRGZGQ3ZFZllhcnN0TjhNdzNjYktwOWRYYzJRR2NkY1loZlJ3U1F6OW1HR1VXejZkOHk0ZmpSTS1fOXlDUlpFX3FjVXBrQjh3QmpzZVNKS09vOUtyNko2RWxpQTJVdm1IVFY0WFktUWhpU0tnUWd4RWQ40gHAAUFVX3lxTE9uUXh0MVVMZUpTcXM3dW1uU0dJWGxBWno3V1V3Z01fNjBjaHdsT0Jhb3gwYzltQ2pzVFZEeGQyQkI5SjgwU2d1bEcxWmwwT3pJWkRYeG1qSXdhN1YwNVpTWHFWdmdqdHdpNHZZN2w2b3VrXzkzU3VwVjBxUnpUMkdmdHlndzk0dHFfcHM3Y1Y1RmZwQ0xRLXg2cEtYVTJjYUpHSE8wWGtFTExEZnh3S1oxSWpWMHJiQndrWkJVTVRROA",
+  "title": "Sentul Bogor Dikabarkan Banjir, Sungai Citaringgul Mulai Surut - Radar Bogor",
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPLV9PLVdmNTdKcndDeDYwSXFEUnhNM0Fld083MWY4UEFvNzZjLTRFdkVjSjA4ZTNiUUQwLV9VRW8tRUlhLVJvajZpRGZGQ3ZFZllhcnN0TjhNdzNjYktwOWRYYzJRR2NkY1loZlJ3U1F6OW1HR1VXejZkOHk0ZmpSTS1fOXlDUlpFX3FjVXBrQjh3QmpzZVNKS09vOUtyNko2RWxpQTJVdm1IVFY0WFktUWhpU0tnUWd4RWQ40gHAAUFVX3lxTE9uUXh0MVVMZUpTcXM3dW1uU0dJWGxBWno3V1V3Z01fNjBjaHdsT0Jhb3gwYzltQ2pzVFZEeGQyQkI5SjgwU2d1bEcxWmwwT3pJWkRYeG1qSXdhN1YwNVpTWHFWdmdqdHdpNHZZN2w2b3VrXzkzU3VwVjBxUnpUMkdmdHlndzk0dHFfcHM3Y1Y1RmZwQ0xRLXg2cEtYVTJjYUpHSE8wWGtFTExEZnh3S1oxSWpWMHJiQndrWkJVTVRROA?oc=5",
+  "source": "Radar Bogor",
+  "source_url": "https://radarbogor.jawapos.com",
+  "published_at": "2026-12-16T16:25:58.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-16T19:00:49.502Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

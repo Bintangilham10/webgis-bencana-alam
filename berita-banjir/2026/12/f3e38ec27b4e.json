@@ -1,0 +1,23 @@
+{
+  "guid": "CBMikwFBVV95cUxQeml0SmlldjNVcGZZVnZ2VUFXeGw3WEtvc19XSmRMTEhUYnBwc3dIdHBjaUtwUDlBekk3S2NxQkZuQW01S0d2V1RKOFg4WnhJdld2UE5hY3RYZ0NTcy14NUt1MUFmMDlCb283UWNPSngyZnVmU2NHNUF3ZkZPcHYySTR2bWtoNnp5OWlFLWxNZkhaWW8",
+  "title": "Hujan Berintensitas Tinggi Picu Banjir Kabupaten Bengkulu Utara - Badan Nasional Penanggulangan Bencana",
+  "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQeml0SmlldjNVcGZZVnZ2VUFXeGw3WEtvc19XSmRMTEhUYnBwc3dIdHBjaUtwUDlBekk3S2NxQkZuQW01S0d2V1RKOFg4WnhJdld2UE5hY3RYZ0NTcy14NUt1MUFmMDlCb283UWNPSngyZnVmU2NHNUF3ZkZPcHYySTR2bWtoNnp5OWlFLWxNZkhaWW8?oc=5",
+  "source": "Badan Nasional Penanggulangan Bencana",
+  "source_url": "https://bnpb.go.id",
+  "published_at": "2026-12-16T14:30:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-16T19:00:49.502Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "17.03",
+      "nama": "Kabupaten Bengkulu Utara",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu"
+  ]
+}
