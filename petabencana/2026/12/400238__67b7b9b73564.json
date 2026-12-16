@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-16T10:15:37.697Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.5924519712,
+        -6.1687987996
+      ]
+    },
+    "properties": {
+      "pkey": "400238",
+      "created_at": "2026-12-16T10:15:06.289Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "d91126c5-2508-41f3-b250-a110f15809a9",
+      "image_url": "https://images.petabencana.id/d91126c5-2508-41f3-b250-a110f15809a9.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 80
+      },
+      "tags": {
+        "city": "KOTA TANGERANG",
+        "district_id": null,
+        "region_code": "3671",
+        "local_area_id": null,
+        "instance_region_code": "ID-BT"
+      },
+      "title": null,
+      "text": "Banjir setinggi lutut terjadi di kawasan JEMBATAN TOTAL PERSADA RAYA, Kecamatan Periuk, Kota Tangerang, Banten, pada Rabu sore ",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
