@@ -1,0 +1,41 @@
+{
+  "guid": "CBMiwwFBVV95cUxOUUd3OTVZa2ZGSTEtbUJSN1VFOXNkcEdHRDgzNURqeDAtVjAyR0hjbGFCU3J1VGlMY3VJcVhXSENlQl9WTWhVR1BpUGhQY2NoWHRMWGxNQUpZUlI4eEhHdFZBZXEtUW5wTzdpZTFqVWN4SFVhWEJlak5sMU9wSWRna0tLSlRiNFpBclNfcFhleG5CX3JEczlzZXdHNmxZUTlIX2Vud250YVJtQUU3UjJWdzJpQVh3OGszZDdoUjZfMGJTZ2PSAcgBQVVfeXFMUFlqYkVrd3FIYzlrZ0xvN0NESnNqVWVVdWxWb2tHUkpIMFBlZXVCc1R0WlNvdi1SbVB4RXdoaWdxZDJHTHJONl9EM3NucTcxYkozWng4aks5dUg3M2tkelBCSHhhUDExenFEWnphMmg2MXhwbEpzTkZKZzhkN2M2cWlNdHJGYUdDVmppZzdoYzg0ZG15cC16SWhOZGgwQ1M1ZEFQSUZpQ2pSSFRjQ1l1dldxTzhaSWxJOTJCWDd0cmZkUXNmQ19pQTk",
+  "title": "Longsoran Tanah Tutup Rel, Perjalanan KA Pangrango Bogor-Sukabumi Tertahan - Lensa Purwakarta - Lensa Purwakarta",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOUUd3OTVZa2ZGSTEtbUJSN1VFOXNkcEdHRDgzNURqeDAtVjAyR0hjbGFCU3J1VGlMY3VJcVhXSENlQl9WTWhVR1BpUGhQY2NoWHRMWGxNQUpZUlI4eEhHdFZBZXEtUW5wTzdpZTFqVWN4SFVhWEJlak5sMU9wSWRna0tLSlRiNFpBclNfcFhleG5CX3JEczlzZXdHNmxZUTlIX2Vud250YVJtQUU3UjJWdzJpQVh3OGszZDdoUjZfMGJTZ2PSAcgBQVVfeXFMUFlqYkVrd3FIYzlrZ0xvN0NESnNqVWVVdWxWb2tHUkpIMFBlZXVCc1R0WlNvdi1SbVB4RXdoaWdxZDJHTHJONl9EM3NucTcxYkozWng4aks5dUg3M2tkelBCSHhhUDExenFEWnphMmg2MXhwbEpzTkZKZzhkN2M2cWlNdHJGYUdDVmppZzdoYzg0ZG15cC16SWhOZGgwQ1M1ZEFQSUZpQ2pSSFRjQ1l1dldxTzhaSWxJOTJCWDd0cmZkUXNmQ19pQTk?oc=5",
+  "source": "Lensa Purwakarta",
+  "source_url": "https://www.lensapurwakarta.com",
+  "published_at": "2026-12-16T13:15:05.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-16T22:00:52.287Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.14",
+      "nama": "Kabupaten Purwakarta",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
