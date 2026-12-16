@@ -1,0 +1,26 @@
+{
+  "guid": "CBMimgFBVV95cUxPMW5kcHNrdEowYU5nOVI2UGVGR0FNNUxjZ1laRkdVVWpNSGRHa1pSV2huLVpyREZuQ25CV0V4YXRqa2VxTWs2X0dMdXVBUXhBTFo2R1M4cHJXNGNxUWM0dmc2MDFOU2xWbWhYc3pSMm50a3BETFFxQ3haZFhVM1Zhd2wzekh1ZjNfdHFEZHY2N3hOTFJsbDlZQ1RB",
+  "title": "Pemkot Cirebon Bersihkan Sungai, Minimalisir Risiko Banjir - Suara Cirebon",
+  "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPMW5kcHNrdEowYU5nOVI2UGVGR0FNNUxjZ1laRkdVVWpNSGRHa1pSV2huLVpyREZuQ25CV0V4YXRqa2VxTWs2X0dMdXVBUXhBTFo2R1M4cHJXNGNxUWM0dmc2MDFOU2xWbWhYc3pSMm50a3BETFFxQ3haZFhVM1Zhd2wzekh1ZjNfdHFEZHY2N3hOTFJsbDlZQ1RB?oc=5",
+  "source": "Suara Cirebon",
+  "source_url": "https://suaracirebon.com",
+  "published_at": "2026-12-16T12:23:08.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-16T16:00:46.138Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.09",
+      "nama": "Kabupaten Cirebon",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.74",
+      "nama": "Kota Cirebon",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

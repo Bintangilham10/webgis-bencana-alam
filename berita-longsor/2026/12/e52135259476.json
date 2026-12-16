@@ -1,0 +1,36 @@
+{
+  "guid": "CBMirgFBVV95cUxOTjZ4VUlzOFhKdlpKcTdodERQbEF3SVBZbVVlQzItQ1Q5N1Y2SXMySUpmZ0VPeDBtOEQydHkxcFRmQ25nQjJSekFJVVVDQlQzeXpXWnhWalFLdE5LRXhIT21tdDRxV2Jvc2hfX0ZjWDZzS29qU1lzdHRMR2J3QldhcnBDUlF0S2JNVmU5X0JPbEZBc2diZ05raFk4SEhycHRldm44SWxYS1Zoc1Q0RGfSAbMBQVVfeXFMTmhnblFiTHFLa3loU2tiZS13VzdmZzEzVnVsMHBNXzQyZFQtSWY5TnVOX0tyUTBCb1JQRV9oQVI5QzhVQ0YyVU5ZWVYzR29OcGJvaUl2UG5mS2J3aFhlMFpEM3BJdlM3RjRTUC01ZW56WDdQa2l0Y19peUwyYlJWekpMZHprZG9Qa2JpTmgxS1JtOEdLTEZsZzNTQllQX0lMRjZ2a3I3dGR1Yl9hQ1Q5Nk9OQ28",
+  "title": "Tanah Longsor di Jalur KA Bogor-Sukabumi, KAI Lakukan Pemulihan - detikTravel",
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTjZ4VUlzOFhKdlpKcTdodERQbEF3SVBZbVVlQzItQ1Q5N1Y2SXMySUpmZ0VPeDBtOEQydHkxcFRmQ25nQjJSekFJVVVDQlQzeXpXWnhWalFLdE5LRXhIT21tdDRxV2Jvc2hfX0ZjWDZzS29qU1lzdHRMR2J3QldhcnBDUlF0S2JNVmU5X0JPbEZBc2diZ05raFk4SEhycHRldm44SWxYS1Zoc1Q0RGfSAbMBQVVfeXFMTmhnblFiTHFLa3loU2tiZS13VzdmZzEzVnVsMHBNXzQyZFQtSWY5TnVOX0tyUTBCb1JQRV9oQVI5QzhVQ0YyVU5ZWVYzR29OcGJvaUl2UG5mS2J3aFhlMFpEM3BJdlM3RjRTUC01ZW56WDdQa2l0Y19peUwyYlJWekpMZHprZG9Qa2JpTmgxS1JtOEdLTEZsZzNTQllQX0lMRjZ2a3I3dGR1Yl9hQ1Q5Nk9OQ28?oc=5",
+  "source": "detikTravel",
+  "source_url": "https://travel.detik.com",
+  "published_at": "2026-12-16T11:32:52.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-16T16:00:46.138Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

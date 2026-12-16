@@ -1,0 +1,36 @@
+{
+  "guid": "CBMimgFBVV95cUxOSHhCNF9rUmwzX1hubUxJX3RZY2lxNFkwdzU1eEZlZHIxYWFTbUI1TEFXbnczWHM3Ml9rZkdQbGN4UFNKazB5aThUTTFvTDRjajVsT1ZFMndLZ20wSzZSVFdfV2JhVndsQ280dG9YakVzd3NzcVVuN3haeFpvQ1Vhems0d1dFdjVYcDZJVjJPLVV2S3ZwQUVRSnNn",
+  "title": "Banjir Terjang Perumahan Tangerang dan Bogor, DPR Desak Audit Izin - Tangerang Update",
+  "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOSHhCNF9rUmwzX1hubUxJX3RZY2lxNFkwdzU1eEZlZHIxYWFTbUI1TEFXbnczWHM3Ml9rZkdQbGN4UFNKazB5aThUTTFvTDRjajVsT1ZFMndLZ20wSzZSVFdfV2JhVndsQ280dG9YakVzd3NzcVVuN3haeFpvQ1Vhems0d1dFdjVYcDZJVjJPLVV2S3ZwQUVRSnNn?oc=5",
+  "source": "Tangerang Update",
+  "source_url": "https://tangerangupdate.com",
+  "published_at": "2026-12-16T09:29:26.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-16T16:00:46.138Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

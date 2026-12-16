@@ -1,0 +1,26 @@
+{
+  "guid": "CBMimwFBVV95cUxNV2RibmFxTThneGJLYzB0RTdjU2pUcVFaVU9kNEpMYi1ESnpLcS1iNmM4dW13T0ZzT3B3TS14a2FQNG5sQlJPbnN1eU9XZ204M09VTVczVjhKeFIweXBHLUtKQ0JCNjhLSTd0UEJzSERteGFTN1RIbjdnUUJCMVlUYzhoeU1LVEM4OWh3YTJmUXk4VU9CaURIdnVmRQ",
+  "title": "Diguyur Hujan Lebat, Kawasan Industri Sentul Bogor Terendam Banjir - Disway",
+  "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNV2RibmFxTThneGJLYzB0RTdjU2pUcVFaVU9kNEpMYi1ESnpLcS1iNmM4dW13T0ZzT3B3TS14a2FQNG5sQlJPbnN1eU9XZ204M09VTVczVjhKeFIweXBHLUtKQ0JCNjhLSTd0UEJzSERteGFTN1RIbjdnUUJCMVlUYzhoeU1LVEM4OWh3YTJmUXk4VU9CaURIdnVmRQ?oc=5",
+  "source": "Disway",
+  "source_url": "https://disway.id",
+  "published_at": "2026-12-16T13:29:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-16T16:00:46.138Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

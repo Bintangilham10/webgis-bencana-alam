@@ -1,0 +1,36 @@
+{
+  "guid": "CBMiwgFBVV95cUxQLWo3bGlzRkVCV2FwV3VfWHZnN0xVd0JLZEl3SDQ1Q2gtc1AwdWJYU2dLNXh1ZFZVWHhpRFVjdFNKVDJiQzNIZ3puY3B5dW40MjN3YXVpMFBvLU9mdF9qZ3NxMjVzR0V4M0h4cEh3a3h0eTFWU2k2UXp0V21KaTd2eG9HMHVIU2FSRU5salptMXJlejRTTWYxZzI1OWptRGJ3U1AwU2dvOWxoTmRFclVKdERQaE50SHZSVk1vMWVtSjhvQdIBxwFBVV95cUxQNTZiQ1czMjRaWjdmODJfMmtGSV9UWW5RNjNPeUVlc2RFX0t6dUlZU1d6TERkZFFsWUE4YlI2dGJ4WTlGQ1J5WkdPM3VoVVlSdk9iTGVuYUZnYldzRTlYTHlUTEQwMzdpOUFmNG42amZaQ1YxandCMVNfV2d4ZmRFRnZvUktjSmlvVWpFUnhVMVQ5dDVocUVUTTg1UFg2bEdlN3U5OTlHaWdSdTNucndOOTJiTEhrcXpfUFhxQTk3dnI5Qm5USDdJ",
+  "title": "Jalur Kereta Bogor-Sukabumi Longsor, Menhub Minta KAI Petakan Wilayah Rawan - detikFinance",
+  "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQLWo3bGlzRkVCV2FwV3VfWHZnN0xVd0JLZEl3SDQ1Q2gtc1AwdWJYU2dLNXh1ZFZVWHhpRFVjdFNKVDJiQzNIZ3puY3B5dW40MjN3YXVpMFBvLU9mdF9qZ3NxMjVzR0V4M0h4cEh3a3h0eTFWU2k2UXp0V21KaTd2eG9HMHVIU2FSRU5salptMXJlejRTTWYxZzI1OWptRGJ3U1AwU2dvOWxoTmRFclVKdERQaE50SHZSVk1vMWVtSjhvQdIBxwFBVV95cUxQNTZiQ1czMjRaWjdmODJfMmtGSV9UWW5RNjNPeUVlc2RFX0t6dUlZU1d6TERkZFFsWUE4YlI2dGJ4WTlGQ1J5WkdPM3VoVVlSdk9iTGVuYUZnYldzRTlYTHlUTEQwMzdpOUFmNG42amZaQ1YxandCMVNfV2d4ZmRFRnZvUktjSmlvVWpFUnhVMVQ5dDVocUVUTTg1UFg2bEdlN3U5OTlHaWdSdTNucndOOTJiTEhrcXpfUFhxQTk3dnI5Qm5USDdJ?oc=5",
+  "source": "detikFinance",
+  "source_url": "https://finance.detik.com",
+  "published_at": "2026-12-16T12:00:16.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-16T16:00:46.138Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,21 @@
+{
+  "guid": "CBMirgFBVV95cUxNRlpUVVhyV2FOb3Q2LW04V01haUtjazBEOE8zZ3FOeGxnSXF3dXdFa21VT1BmTl9LdjYzR21rNHpCZDk2SWFHVHdIdXhIb25HTW9vc1UzNFVKS0NYV0hIUU9Edy1DbGpibkR4dmNsdnp0eVBfZm41bklucXpqMXAzcnVjTGhQQnlWa0NVSERUTDRuazNQTzc3MFJRQXd4T3ptaXZUNUdfVGdMdWZSa1E",
+  "title": "Banjir di Jakarta Berangsur Surut, 14 RT Jakarta Timur Masih Tergenang - Datasatu",
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNRlpUVVhyV2FOb3Q2LW04V01haUtjazBEOE8zZ3FOeGxnSXF3dXdFa21VT1BmTl9LdjYzR21rNHpCZDk2SWFHVHdIdXhIb25HTW9vc1UzNFVKS0NYV0hIUU9Edy1DbGpibkR4dmNsdnp0eVBfZm41bklucXpqMXAzcnVjTGhQQnlWa0NVSERUTDRuazNQTzc3MFJRQXd4T3ptaXZUNUdfVGdMdWZSa1E?oc=5",
+  "source": "Datasatu",
+  "source_url": "https://datasatu.com",
+  "published_at": "2026-12-16T13:41:09.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-16T16:00:46.138Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "31.75",
+      "nama": "Kota Administrasi Jakarta Timur",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,21 @@
+{
+  "guid": "CBMib0FVX3lxTFBYcmFWZWJ3NGh6YUp3bVhhWmctOWJYeU9wZWNJbzNkUUdaOVNSS3RTUS01RW0tSmFHWWVfek54RktxVjVCaGpLbDVwRWFDcHprcmNLSEtuc01zZ0poa0dHTEZVbUZTR3dXa3JWdG9XWQ",
+  "title": "BPBD Catat Enam RT di Jakarta Selatan Terendam Banjir - CentralBatam",
+  "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBYcmFWZWJ3NGh6YUp3bVhhWmctOWJYeU9wZWNJbzNkUUdaOVNSS3RTUS01RW0tSmFHWWVfek54RktxVjVCaGpLbDVwRWFDcHprcmNLSEtuc01zZ0poa0dHTEZVbUZTR3dXa3JWdG9XWQ?oc=5",
+  "source": "CentralBatam",
+  "source_url": "https://centralbatam.co.id",
+  "published_at": "2026-12-16T12:49:34.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-16T16:00:46.138Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "31.74",
+      "nama": "Kota Administrasi Jakarta Selatan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

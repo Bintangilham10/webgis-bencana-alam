@@ -1,0 +1,26 @@
+{
+  "guid": "CBMikgFBVV95cUxPVnRqeVZtTy1wZXBBVE16UXEwQXBOMmNPN2k3TXU5eHllaTBvSldyd0hOMnR6bTc1X3VIck1WX3JOSnpkaHFFM1hfTnpLMkJ6Z0ZleTQtbDdsRVRURWl4WFA5bGl1dTRrXzNRZ1pFSy01TXpFZGJ5YW9qaTI4M3FJLU5HMnJmOFFrRGhpTnFMaXplUQ",
+  "title": "Hujan Deras Picu Longsor di Sukabumi, Akses Antarkampung Terputus - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPVnRqeVZtTy1wZXBBVE16UXEwQXBOMmNPN2k3TXU5eHllaTBvSldyd0hOMnR6bTc1X3VIck1WX3JOSnpkaHFFM1hfTnpLMkJ6Z0ZleTQtbDdsRVRURWl4WFA5bGl1dTRrXzNRZ1pFSy01TXpFZGJ5YW9qaTI4M3FJLU5HMnJmOFFrRGhpTnFMaXplUQ?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-16T13:00:06.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-16T16:00:46.138Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
