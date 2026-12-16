@@ -1,0 +1,26 @@
+{
+  "guid": "CBMixAFBVV95cUxNU3lQZlBiQlA1Q1p0MDNqRVBKUmZJZ2Q3TXI1bENRbWkyb1hQckx3ejNWVkFoMWZnR2hzb2ZoeGc2ajVfRThUZWtjTFBHMzJNUFZFRVR3aDZTN251TGhYZ1puajc4N3EwNHo5TFhqa2g2ZVJ1cEtjaW1SNTFTaFhPSFNmLWYtbGlRcjlVM3RJYlphekp6R2p5azd5bEQzRllPbkhWOWt1Q181bmlNVHQ4b2oxeXAzbllxU0U5R1h5aGJKR1RW",
+  "title": "33 Bencana Terjang Sukabumi, Lima Warga Tertimbun Longsor Susulan di Parakansalak - Radar Sukabumi",
+  "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNU3lQZlBiQlA1Q1p0MDNqRVBKUmZJZ2Q3TXI1bENRbWkyb1hQckx3ejNWVkFoMWZnR2hzb2ZoeGc2ajVfRThUZWtjTFBHMzJNUFZFRVR3aDZTN251TGhYZ1puajc4N3EwNHo5TFhqa2g2ZVJ1cEtjaW1SNTFTaFhPSFNmLWYtbGlRcjlVM3RJYlphekp6R2p5azd5bEQzRllPbkhWOWt1Q181bmlNVHQ4b2oxeXAzbllxU0U5R1h5aGJKR1RW?oc=5",
+  "source": "Radar Sukabumi",
+  "source_url": "https://radarsukabumi.com",
+  "published_at": "2026-12-16T07:33:53.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-16T09:45:37.757Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

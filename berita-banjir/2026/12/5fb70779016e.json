@@ -1,0 +1,28 @@
+{
+  "guid": "CBMi0gFBVV95cUxQckJoTGhabXZCMHZzYlVnbUI2WXR3YkF1d0FRVUNDaXkwd1RMMUNmTDJWRmV6Q2ZuS0R0aTljWmlNdmE4SVloR3pSNXgwQUprVjJzZVRBTUdWaWVoWFpWUXE2THlpUC1ndnZaTFRrMG5xVEh1dTF2UFlFS3FGcmVxSXdrdnJmSHN2bTdxdTFfeGk5T3RoMjFyaUFaSUFVb1ppRC0zTVlFTFgtR3dNN3NoeWZ6Nkp3cjJwSkN4YUxmaFk5bFJyX1JDRm5LV0wzNHU5LVE",
+  "title": "LIVE UPDATE: 24 Warga Trenggalek Dipulangkan dari Papua, Banjir Rendam Belasan Rumah di Bondowoso - Tribun Video",
+  "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQckJoTGhabXZCMHZzYlVnbUI2WXR3YkF1d0FRVUNDaXkwd1RMMUNmTDJWRmV6Q2ZuS0R0aTljWmlNdmE4SVloR3pSNXgwQUprVjJzZVRBTUdWaWVoWFpWUXE2THlpUC1ndnZaTFRrMG5xVEh1dTF2UFlFS3FGcmVxSXdrdnJmSHN2bTdxdTFfeGk5T3RoMjFyaUFaSUFVb1ppRC0zTVlFTFgtR3dNN3NoeWZ6Nkp3cjJwSkN4YUxmaFk5bFJyX1JDRm5LV0wzNHU5LVE?oc=5",
+  "source": "Tribun Video",
+  "source_url": "https://video.tribunnews.com",
+  "published_at": "2026-12-16T07:19:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-16T09:45:37.757Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.03",
+      "nama": "Kabupaten Trenggalek",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.11",
+      "nama": "Kabupaten Bondowoso",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Papua"
+  ]
+}

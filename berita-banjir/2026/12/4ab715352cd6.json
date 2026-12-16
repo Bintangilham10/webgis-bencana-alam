@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivwFBVV95cUxNTzgtRDNkNmg1MHJSYXdsMHE4YkJPNTJsRDg4Z3p6bG81RFZ4VGl2TE9tdy1aWFBOR0h0SnVpaW1kUEUtemZFRmY0Nk1ia1Y0TkpXVWM2bmJZRWd1U2paVzBJM2huTHVXVTZ1WnRiV2JwNzNrdnFuMnprRnVsUEUxZGJTOTVDNU1DWWVvczh5bFNpUlRfOWxfaWVyR1NpUVE0ZllScENIZWRNTmJ2NU5uVmtJQkZGZWdzNElQM0N0MA",
+  "title": "Banjir Berulang di Parung Panjang, Pemkab Bogor Bakal Evaluasi Kawasan Perumahan - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTzgtRDNkNmg1MHJSYXdsMHE4YkJPNTJsRDg4Z3p6bG81RFZ4VGl2TE9tdy1aWFBOR0h0SnVpaW1kUEUtemZFRmY0Nk1ia1Y0TkpXVWM2bmJZRWd1U2paVzBJM2huTHVXVTZ1WnRiV2JwNzNrdnFuMnprRnVsUEUxZGJTOTVDNU1DWWVvczh5bFNpUlRfOWxfaWVyR1NpUVE0ZllScENIZWRNTmJ2NU5uVmtJQkZGZWdzNElQM0N0MA?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://bandung.kompas.com",
+  "published_at": "2026-12-16T09:25:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-16T09:45:37.757Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiqwFBVV95cUxOVGl1TTRYdnhxeTJHUUFGeHBpZHU1YlQtWXQ3bGRVdWlIY3VtNlVVX3JxOVhxS2VZM2c0VlVBM1lla1hjRHo5OVJxN28yUFlNUWxGeGcwZWFXSlVuZDNjeXBPUjFxamVRODBIM2xrQ0JWN2Q4NFoxemRwNmRfZUNZaGtwRm1lRFpTdFppZlVpZjZqcUdVV1RXc3VWcGNMZ1d3Qm5YekpyNEtjaE0",
+  "title": "Hujan Lebat Mengintai Bandung, BPBD Petakan Wilayah Rawan Banjir - jabarekspres.com",
+  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVGl1TTRYdnhxeTJHUUFGeHBpZHU1YlQtWXQ3bGRVdWlIY3VtNlVVX3JxOVhxS2VZM2c0VlVBM1lla1hjRHo5OVJxN28yUFlNUWxGeGcwZWFXSlVuZDNjeXBPUjFxamVRODBIM2xrQ0JWN2Q4NFoxemRwNmRfZUNZaGtwRm1lRFpTdFppZlVpZjZqcUdVV1RXc3VWcGNMZ1d3Qm5YekpyNEtjaE0?oc=5",
+  "source": "jabarekspres.com",
+  "source_url": "https://jabarekspres.com",
+  "published_at": "2026-12-16T08:47:09.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-16T09:45:37.757Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

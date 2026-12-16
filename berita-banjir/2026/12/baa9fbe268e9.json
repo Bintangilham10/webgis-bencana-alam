@@ -1,0 +1,26 @@
+{
+  "guid": "CBMisgFBVV95cUxObzRCZUJyQUxyUkNwcW1uYkdRdW9oV25nWjA2YnBkc2xnQ3BKYUlvWmVjYTRJLUVDblNyZlhObXR0SUdzZDZLcnVDYnlPVVZMSE9JQ09jNDBXR1VlQVcwbHVGZWNHcXpwd0lLZ24ycmp5cFZrcWJtejJNcUg2N0NxVWRwSmd0dC1nem9sU3dJSm4tQ3lfYXhSR1ZxWFJvVFFnbnRLcG5HNERlanVaVHgxNDJn",
+  "title": "BPBD Petakan Titik Rawan Banjir di Bandung, Gedebage hingga Pasteur Masuk Daftar Waspada - infobdg.com",
+  "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxObzRCZUJyQUxyUkNwcW1uYkdRdW9oV25nWjA2YnBkc2xnQ3BKYUlvWmVjYTRJLUVDblNyZlhObXR0SUdzZDZLcnVDYnlPVVZMSE9JQ09jNDBXR1VlQVcwbHVGZWNHcXpwd0lLZ24ycmp5cFZrcWJtejJNcUg2N0NxVWRwSmd0dC1nem9sU3dJSm4tQ3lfYXhSR1ZxWFJvVFFnbnRLcG5HNERlanVaVHgxNDJn?oc=5",
+  "source": "infobdg.com",
+  "source_url": "https://www.infobdg.com",
+  "published_at": "2026-12-16T08:42:00.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-16T09:45:37.757Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

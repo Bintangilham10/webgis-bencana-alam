@@ -1,0 +1,26 @@
+{
+  "guid": "CBMidEFVX3lxTE5TbHFuVnhSZmtBLVpIZVAzcVNnOWM2QVRZUzRFaXZLdUdwczAtLXltN0NLOWJJRjQ5b3Bla2h4SlpyemxwX2owV19vb2RfTF9qVGxwREdwd19PTHd1Nk9sN0FhZXFTM095N1hBazVmcG43N3lp",
+  "title": "Tebing Longsor Bogor Robohkan Tembok Rumah - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5TbHFuVnhSZmtBLVpIZVAzcVNnOWM2QVRZUzRFaXZLdUdwczAtLXltN0NLOWJJRjQ5b3Bla2h4SlpyemxwX2owV19vb2RfTF9qVGxwREdwd19PTHd1Nk9sN0FhZXFTM095N1hBazVmcG43N3lp?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-16T07:39:03.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-16T09:45:37.757Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

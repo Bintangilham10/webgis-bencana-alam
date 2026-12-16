@@ -1,0 +1,26 @@
+{
+  "guid": "CBMioAFBVV95cUxOZHZOc0M4OUdRLTRVYVNoTjBUZ2Z0RzFhX3RzNC1LMTd2Mlo4dWg3NVpTeTRWVzFlYjlDWXh0ZXdFMnRSMlRFWkR1WERtTEx2cTFIaUZ4LWg3dlVBLVdwQWVyRlEyWDZUeVUzMmd1RERXWkZxWTY3Tnc5NVNpa1JDVnZuQmJhT2JOX2J5MDIwdUl1V2NVR1FadW1TR0N0Q3o20gGmAUFVX3lxTE96LXJRTlU0NFZMeWJmU0k5TktSUEZUNklUTGp3VmtPNEdHUHBtTk9uX1BZZTRHLVhoSTgtcUpnOE1abUo1eXNUa0MzRndVaHVyRDFLcHRQS2FBTGV5LXdEN1N0SlBuWWFXUkhidlc1ZlF5VUNkRVhNUm0weXFyZmNENElQUTJSNzBIN25IbDlxdXJqVkxzbm9TV0g2bHhBRVdtbjBPdlE",
+  "title": "Pemkab Bandung Dorong Penanganan Terpadu Banjir di Rancamalang - Koran Jakarta",
+  "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOZHZOc0M4OUdRLTRVYVNoTjBUZ2Z0RzFhX3RzNC1LMTd2Mlo4dWg3NVpTeTRWVzFlYjlDWXh0ZXdFMnRSMlRFWkR1WERtTEx2cTFIaUZ4LWg3dlVBLVdwQWVyRlEyWDZUeVUzMmd1RERXWkZxWTY3Tnc5NVNpa1JDVnZuQmJhT2JOX2J5MDIwdUl1V2NVR1FadW1TR0N0Q3o20gGmAUFVX3lxTE96LXJRTlU0NFZMeWJmU0k5TktSUEZUNklUTGp3VmtPNEdHUHBtTk9uX1BZZTRHLVhoSTgtcUpnOE1abUo1eXNUa0MzRndVaHVyRDFLcHRQS2FBTGV5LXdEN1N0SlBuWWFXUkhidlc1ZlF5VUNkRVhNUm0weXFyZmNENElQUTJSNzBIN25IbDlxdXJqVkxzbm9TV0g2bHhBRVdtbjBPdlE?oc=5",
+  "source": "Koran Jakarta",
+  "source_url": "https://koran-jakarta.com",
+  "published_at": "2026-12-16T09:24:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-16T09:45:37.757Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwAFBVV95cUxOU2tkc2FXbmxSNjFaV256MjRUYzVVelNWWW5KaFg2RjBhV1BMS2hrcF9pcDZMel8wN1lZZVhBQlFVMW9fMVlXbDM1WWxXZkV3TnJNVmRuSHZxaWFwREJucWd3VUdvaUNGTDB2SURlTUs3cWJsbG1Fak9qQlZzdFhFS0lMYWdIUFVxcUFwYVZMM3VfU2g3enhLTnZtYlZjNmwxUVI5anNrR3lnNGdaOXd4bk1uRDJTU1p2MkgxWVhsV0k",
+  "title": "Korban Terakhir Banjir Bandang Bangli Ditemukan Tewas di Perairan Karangasem - Merdeka",
+  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOU2tkc2FXbmxSNjFaV256MjRUYzVVelNWWW5KaFg2RjBhV1BMS2hrcF9pcDZMel8wN1lZZVhBQlFVMW9fMVlXbDM1WWxXZkV3TnJNVmRuSHZxaWFwREJucWd3VUdvaUNGTDB2SURlTUs3cWJsbG1Fak9qQlZzdFhFS0lMYWdIUFVxcUFwYVZMM3VfU2g3enhLTnZtYlZjNmwxUVI5anNrR3lnNGdaOXd4bk1uRDJTU1p2MkgxWVhsV0k?oc=5",
+  "source": "Merdeka",
+  "source_url": "https://www.merdeka.com",
+  "published_at": "2026-12-16T08:52:00.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-16T09:45:37.757Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "51.07",
+      "nama": "Kabupaten Karangasem",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "51.06",
+      "nama": "Kabupaten Bangli",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
