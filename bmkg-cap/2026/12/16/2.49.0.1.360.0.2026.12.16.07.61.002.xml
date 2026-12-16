@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.16.07.61.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-16T13:24:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-16T13:35:00+07:00</effective>
+    <expires>2026-12-16T17:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 16 December 2026, 13:35 WIB di sebagian wilayah Kalimantan Barat, khususnya di PONTIANAK BARAT, PONTIANAK KOTA, PONTIANAK SELATAN, PONTIANAK TENGGARA, PONTIANAK TIMUR, PONTIANAK UTARA, TUMBANG TITI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 16 December 2026, 17:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKB/2026/12/16/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Barat</areaDesc>
+      <polygon>-1.628,110.863 -1.636,110.854 -1.645,110.857 -1.674,110.855 -1.683,110.864 -1.679,110.882 -1.689,110.893 -1.719,110.878 -1.745,110.854 -1.755,110.808 -1.766,110.792 -1.817,110.781 -1.832,110.770 -1.856,110.764 -1.885,110.763 -1.903,110.754 -1.963,110.705 -1.975,110.683 -1.985,110.648 -1.981,110.612 -1.958,110.544 -1.960,110.513 -1.968,110.495 -1.913,110.502 -1.891,110.510 -1.827,110.481 -1.806,110.485 -1.784,110.483 -1.778,110.515 -1.766,110.635 -1.690,110.697 -1.685,110.735 -1.627,110.822 -1.622,110.855 -1.628,110.863</polygon>
+      <polygon>-0.042,109.354 -0.081,109.324 -0.075,109.317 -0.082,109.314 -0.077,109.307 -0.068,109.310 -0.063,109.304 -0.026,109.345 -0.042,109.354</polygon>
+      <polygon>-0.026,109.384 -0.036,109.371 -0.052,109.384 -0.062,109.373 -0.024,109.346 -0.021,109.364 -0.026,109.384</polygon>
+      <polygon>-0.016,109.334 -0.027,109.301 -0.041,109.285 -0.043,109.282 -0.027,109.272 -0.017,109.281 -0.017,109.285 0.002,109.287 -0.003,109.314 -0.016,109.334</polygon>
+      <polygon>0.021,109.371 0.009,109.370 -0.009,109.378 -0.021,109.377 -0.018,109.365 -0.021,109.345 -0.000,109.321 0.008,109.290 0.030,109.297 0.033,109.307 0.038,109.309 0.021,109.371</polygon>
+      <polygon>-0.026,109.345 -0.063,109.304 -0.041,109.285 -0.027,109.301 -0.016,109.334 -0.026,109.345</polygon>
+      <polygon>-0.059,109.368 -0.098,109.343 -0.095,109.340 -0.081,109.324 -0.042,109.354 -0.059,109.368</polygon>
+    </area>
+  </info>
+</alert>
