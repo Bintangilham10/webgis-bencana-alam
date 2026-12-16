@@ -1,0 +1,36 @@
+{
+  "guid": "CBMivwFBVV95cUxOOEpBZjlTX0R6QXhWSzg3NmxRM2tHNV8xVmtBNnl3eHUxaURfeV9WbFJGZEN4UEtoTmwydmt0aFNwZUo2d19CUTFlazZwZWd3VUJlZ3JRbkxjakJTSV9uRVQ3RDdZbkFZb1ZRUmpEUndqWjBFM1hrWHVxVWlfaHFLTFVCLVg1M196enVRZGVic24wMU10RjBsSkRDS3VFNUhzUF9lMmtmTjJ5UzlDRG5FTEVtY1liU0Nubm01bVNjSQ",
+  "title": "Longsor di Jalur KA Pangrango, Perjalanan Bogor-Sukabumi Dihentikan Sementara - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOOEpBZjlTX0R6QXhWSzg3NmxRM2tHNV8xVmtBNnl3eHUxaURfeV9WbFJGZEN4UEtoTmwydmt0aFNwZUo2d19CUTFlazZwZWd3VUJlZ3JRbkxjakJTSV9uRVQ3RDdZbkFZb1ZRUmpEUndqWjBFM1hrWHVxVWlfaHFLTFVCLVg1M196enVRZGVic24wMU10RjBsSkRDS3VFNUhzUF9lMmtmTjJ5UzlDRG5FTEVtY1liU0Nubm01bVNjSQ?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://megapolitan.kompas.com",
+  "published_at": "2026-12-16T10:04:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-16T12:45:45.057Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

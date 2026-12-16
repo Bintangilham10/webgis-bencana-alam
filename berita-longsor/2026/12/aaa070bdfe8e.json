@@ -1,0 +1,36 @@
+{
+  "guid": "CBMiqgFBVV95cUxPbzIxUXZQMGJrTUE1U1Uyenc0d0hUYzU4Z0FDQTc3OW9RTURKR1NwNVVrVnB6eEtubDdwZklYdUJNb1FwZVRlaFFSNXhBYTE3NUlxMHBZeHdsTERDX3JycmxJZDdLMFJBNGM5TFVGN3ZBMnpkaFlpaUZHc0lNNGlxMWI1RUdPT2FEMG5mQkRNbWJRb21JdHBXWlVvVjhzelZ1SmpwbVRwNjVLQQ",
+  "title": "KA Pangrango Bogor-Sukabumi Terdampak Longsor, 2 Jadwal Dibatalkan - BeritaSatu.com",
+  "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbzIxUXZQMGJrTUE1U1Uyenc0d0hUYzU4Z0FDQTc3OW9RTURKR1NwNVVrVnB6eEtubDdwZklYdUJNb1FwZVRlaFFSNXhBYTE3NUlxMHBZeHdsTERDX3JycmxJZDdLMFJBNGM5TFVGN3ZBMnpkaFlpaUZHc0lNNGlxMWI1RUdPT2FEMG5mQkRNbWJRb21JdHBXWlVvVjhzelZ1SmpwbVRwNjVLQQ?oc=5",
+  "source": "BeritaSatu.com",
+  "source_url": "https://www.beritasatu.com",
+  "published_at": "2026-12-16T09:17:37.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-16T12:45:45.057Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,36 @@
+{
+  "guid": "CBMizAFBVV95cUxNTF9Kcm1VWlhaZVJPTjVrVmRERVJITng5QmdHb1V5Z3AyNnd1eFlqSzNpVDdKN3U0TXU1RkFneGZkZ0xmR1hBWnhoMDJZTDY0bUhJdHdlU1paZXJLTXNObWNIS0FMQ2ZEWDJBMk1IOU1KTV8ySkVkWTM4UkMwVExDOGkzUUVSNWNfRms0WDZ5SkNmY3JTOHBwby1LdWVLeWxCalV6dXhSX1hWSTZlYWVTelQyQXdad0pKbWhPeXBkbDlCMFRFTEhrQTlnbDU",
+  "title": "Longsor di Jalur Kereta Bogor-Sukabumi, Operasional KA Pangrango Dihentikan Sementara - republika.co.id",
+  "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNTF9Kcm1VWlhaZVJPTjVrVmRERVJITng5QmdHb1V5Z3AyNnd1eFlqSzNpVDdKN3U0TXU1RkFneGZkZ0xmR1hBWnhoMDJZTDY0bUhJdHdlU1paZXJLTXNObWNIS0FMQ2ZEWDJBMk1IOU1KTV8ySkVkWTM4UkMwVExDOGkzUUVSNWNfRms0WDZ5SkNmY3JTOHBwby1LdWVLeWxCalV6dXhSX1hWSTZlYWVTelQyQXdad0pKbWhPeXBkbDlCMFRFTEhrQTlnbDU?oc=5",
+  "source": "republika.co.id",
+  "source_url": "https://rejabar.republika.co.id",
+  "published_at": "2026-12-16T10:23:25.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-16T12:45:45.057Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

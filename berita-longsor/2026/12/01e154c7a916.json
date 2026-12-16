@@ -1,0 +1,36 @@
+{
+  "guid": "CBMiwAFBVV95cUxNYy1SQjVQdzdEUWhTNzByb0UyNHB0a1h5enlmVG81Y2E0S0RmcjBhWngyd2htOUxucmotYnpFTUpYbmlBblJTQlB3ZUtRbC1oS3BKamlIeDd3X0JwUElJNkdYSGlIalRtSm9lbl82YWExVU83bVFEZFVNLUF4NlFpUUVyX1hYRDFUMm1PeXl6dXd4UUJsalhpb2NCMEN6S1dWdEhBSUM2WGxhVjh3NXRvOXp6d2lGNHlMcjRmcWpLVU0",
+  "title": "Perjalanan KA Bogor-Sukabumi Sempat Lumpuh Imbas Longsor, KAI Minta Maaf - Bisnis.com - Ekonomi",
+  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNYy1SQjVQdzdEUWhTNzByb0UyNHB0a1h5enlmVG81Y2E0S0RmcjBhWngyd2htOUxucmotYnpFTUpYbmlBblJTQlB3ZUtRbC1oS3BKamlIeDd3X0JwUElJNkdYSGlIalRtSm9lbl82YWExVU83bVFEZFVNLUF4NlFpUUVyX1hYRDFUMm1PeXl6dXd4UUJsalhpb2NCMEN6S1dWdEhBSUM2WGxhVjh3NXRvOXp6d2lGNHlMcjRmcWpLVU0?oc=5",
+  "source": "Bisnis.com - Ekonomi",
+  "source_url": "https://ekonomi.bisnis.com",
+  "published_at": "2026-12-16T11:33:02.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-16T12:45:45.057Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

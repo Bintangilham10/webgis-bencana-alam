@@ -1,0 +1,36 @@
+{
+  "guid": "CBMivAFBVV95cUxNMUxqR0FtdVVJTXdyMU9ZS2FxcHVTZG9OTzBLRWlvak1KYVdxS0psaUliWGZHVWd4TDNadjJJNXJ4S1I1czNtbEJRdmN0YllJOEtzSVhvajR1N3dCMW1vQnoxQ0xpeklQNEdPaXN4V1QwNTFqY3VZSll5enhCYkcyZ0VRN2J1NnR6dUdJaUNzbUszVEJYelRQRzRwNDZHenE0bVZpMzFHb051NUQwOXIzNGgwTnotVktPWW8zZtIBwgFBVV95cUxOcXR6cVRGNHlOdVBLV2F5VDFxX1B3czZISlQySDc5aUJRbFo1VmpIbV8ySUpBeHNyTlYwWVJsVUoybEg0Mjd0NlBiTmVBM2tTd2JNbkpBWGQ5b2YzRk9kblpocXBjR0tyUlBSTm8wcG8xVlM4azRuTWFMb0VPUmVrb3FfLVJHMERMeHRLdzU4MmZOLS1CVWt4V0RRcXpVbUY4WjVGYVdTUTBwVVR5UVotS2VwSjZIVnZPeElqbHZLUFVSdw",
+  "title": "KA Bogor-Sukabumi Terdampak Longsor di Cicurug, Penjualan Tiket Disetop Sementara - detikNews",
+  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMUxqR0FtdVVJTXdyMU9ZS2FxcHVTZG9OTzBLRWlvak1KYVdxS0psaUliWGZHVWd4TDNadjJJNXJ4S1I1czNtbEJRdmN0YllJOEtzSVhvajR1N3dCMW1vQnoxQ0xpeklQNEdPaXN4V1QwNTFqY3VZSll5enhCYkcyZ0VRN2J1NnR6dUdJaUNzbUszVEJYelRQRzRwNDZHenE0bVZpMzFHb051NUQwOXIzNGgwTnotVktPWW8zZtIBwgFBVV95cUxOcXR6cVRGNHlOdVBLV2F5VDFxX1B3czZISlQySDc5aUJRbFo1VmpIbV8ySUpBeHNyTlYwWVJsVUoybEg0Mjd0NlBiTmVBM2tTd2JNbkpBWGQ5b2YzRk9kblpocXBjR0tyUlBSTm8wcG8xVlM4azRuTWFMb0VPUmVrb3FfLVJHMERMeHRLdzU4MmZOLS1CVWt4V0RRcXpVbUY4WjVGYVdTUTBwVVR5UVotS2VwSjZIVnZPeElqbHZLUFVSdw?oc=5",
+  "source": "detikNews",
+  "source_url": "https://news.detik.com",
+  "published_at": "2026-12-16T10:21:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-16T12:45:45.057Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,36 @@
+{
+  "guid": "CBMiuAFBVV95cUxOV3IwQnZuSlBNOXVoUTItSm14MzhxZ0FuaWJkUUNpYjJzUWFxUU1oMEFUckZTMzVIUXBScXdnNDdnZ1ctTmNBb0JXLUd1VmtnMUdRdnNubU1JSEVMeGJHLUJyNlBkNFA4MC1jQUR6UWI3bG1xeXhLa09Ca0wzb2JORHVGSFUzMzJVUTFhNXdSc3lGa2lkT2xOM3piVWNzRFY0cjNZZTZadjZmX3hsV3RoWjhBdUowODJq",
+  "title": "KA Pangrango Bogor-Sukabumi Terdampak Longsor, Penumpang Histeris Kelistrikan Tiba-tiba Mati - Bogor24Update",
+  "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOV3IwQnZuSlBNOXVoUTItSm14MzhxZ0FuaWJkUUNpYjJzUWFxUU1oMEFUckZTMzVIUXBScXdnNDdnZ1ctTmNBb0JXLUd1VmtnMUdRdnNubU1JSEVMeGJHLUJyNlBkNFA4MC1jQUR6UWI3bG1xeXhLa09Ca0wzb2JORHVGSFUzMzJVUTFhNXdSc3lGa2lkT2xOM3piVWNzRFY0cjNZZTZadjZmX3hsV3RoWjhBdUowODJq?oc=5",
+  "source": "Bogor24Update",
+  "source_url": "https://bogor24update.id",
+  "published_at": "2026-12-16T12:25:16.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-16T12:45:45.057Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,36 @@
+{
+  "guid": "CBMiyAFBVV95cUxNYi04cFZkalZUTlYtUjlFSGZFanpRcHVKUVdoRTQ1dDR6cWtTVGtvcWF2dVBuX3BldF9VLXY2RHR1ZUhmZjYtUXREcnZtMjZ3NXB6ZVhnbW5ZdGl6c1E2UVFnLWVseGNIWU5jaGxJVW9OZUJ4cFdhNmFvLThSQkNhNVpkSnpBbXM1bG0xNmZoTHNuRkx1VU9sNXE2cGhYXzBaU1dYYmRGQUp3ZXB6UVNEUnYwSFBVQ3p6ZjV6RGo3dEhVMzlvNWtWaQ",
+  "title": "Longsor Tutup Jalur Kereta Bogor-Sukabumi, Perjalanan KA Pangrango Dihentikan Sementara - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNYi04cFZkalZUTlYtUjlFSGZFanpRcHVKUVdoRTQ1dDR6cWtTVGtvcWF2dVBuX3BldF9VLXY2RHR1ZUhmZjYtUXREcnZtMjZ3NXB6ZVhnbW5ZdGl6c1E2UVFnLWVseGNIWU5jaGxJVW9OZUJ4cFdhNmFvLThSQkNhNVpkSnpBbXM1bG0xNmZoTHNuRkx1VU9sNXE2cGhYXzBaU1dYYmRGQUp3ZXB6UVNEUnYwSFBVQ3p6ZjV6RGo3dEhVMzlvNWtWaQ?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://bandung.kompas.com",
+  "published_at": "2026-12-16T10:10:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-16T12:45:45.057Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

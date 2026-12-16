@@ -1,0 +1,36 @@
+{
+  "guid": "CBMirwFBVV95cUxOMUpqU2Jaa1BqUTBOOTNPU1FrYXBjekY0UE5lbkx6SnVRMERKSUZSVy1hUFAxal9XR3N1WF9uenpxREVwOTFNY1NPWmhTRks4S01lVWhEZHBhcE5jdnRhWE52UHk2VnZnS0J4NjUwZUU1S0h5RGxEQVZnN0psUkVzX2prNTA1VGtnS3JqbnF1c1FzTWQzMUhfQnNFbUpQeEVFMTNnMFduUEtqTXl2Umtv0gG0AUFVX3lxTE1fdElsSEdhVEE0cFUwNkl3VGlqam4zTmdHaXE0SHVhamZlVjRmUzRGamRHdFlGc0djcXVWY3dQUGR1cC1jVWZEeVJJZlFMSE5KMnlnRk00LVhBN3h5VzhMR25jMlpieXhfYUtHVHJtVkdEQkp1SUlVblFKQ3lsa1BVNGs5OGI0UkRBOHBFUW9PLUVVRlpNSWVJTVJHeTNsR0lQUXVKMFRpOVRMRmg0NWV2WlNsSA",
+  "title": "KA Bogor-Sukabumi Terdampak Longsor, Penumpang Ramai-ramai Refund Tiket - detikNews",
+  "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMUpqU2Jaa1BqUTBOOTNPU1FrYXBjekY0UE5lbkx6SnVRMERKSUZSVy1hUFAxal9XR3N1WF9uenpxREVwOTFNY1NPWmhTRks4S01lVWhEZHBhcE5jdnRhWE52UHk2VnZnS0J4NjUwZUU1S0h5RGxEQVZnN0psUkVzX2prNTA1VGtnS3JqbnF1c1FzTWQzMUhfQnNFbUpQeEVFMTNnMFduUEtqTXl2Umtv0gG0AUFVX3lxTE1fdElsSEdhVEE0cFUwNkl3VGlqam4zTmdHaXE0SHVhamZlVjRmUzRGamRHdFlGc0djcXVWY3dQUGR1cC1jVWZEeVJJZlFMSE5KMnlnRk00LVhBN3h5VzhMR25jMlpieXhfYUtHVHJtVkdEQkp1SUlVblFKQ3lsa1BVNGs5OGI0UkRBOHBFUW9PLUVVRlpNSWVJTVJHeTNsR0lQUXVKMFRpOVRMRmg0NWV2WlNsSA?oc=5",
+  "source": "detikNews",
+  "source_url": "https://news.detik.com",
+  "published_at": "2026-12-16T11:26:32.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-16T12:45:45.057Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

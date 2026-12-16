@@ -1,0 +1,36 @@
+{
+  "guid": "CBMi1gFBVV95cUxPNzdXTFRBRi1vSEVKdmxQRkdrbGUxU2hWY3haNXNjcFRnS2U2bWEtU1g4cmRKSXl6UFhxVFN4M3ItalNLLWtFTFpSOUN3WEd1X1RkVk5sc2JpMS1qbTJLdDZ3VnlSRkFocG96ZFBjOWs3ZHNESHNPNWlEeUVuNnpmLXRBLWJKR0J2UmEtYU9EdDRUeGp3VFBpcjAyOGxENjlFMzRXN1l0S0plS2tibG0xNThUcndUOWF3YUdFVTB5MzBBRVZOU0J4cWpDVW9jZHg1b1ZJcW53",
+  "title": "KA Pangrango Bogor–Sukabumi Kembali Beroperasi, Dua Kereta Masih Dievakuasi dari Lokasi Longsor - TVRI News",
+  "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPNzdXTFRBRi1vSEVKdmxQRkdrbGUxU2hWY3haNXNjcFRnS2U2bWEtU1g4cmRKSXl6UFhxVFN4M3ItalNLLWtFTFpSOUN3WEd1X1RkVk5sc2JpMS1qbTJLdDZ3VnlSRkFocG96ZFBjOWs3ZHNESHNPNWlEeUVuNnpmLXRBLWJKR0J2UmEtYU9EdDRUeGp3VFBpcjAyOGxENjlFMzRXN1l0S0plS2tibG0xNThUcndUOWF3YUdFVTB5MzBBRVZOU0J4cWpDVW9jZHg1b1ZJcW53?oc=5",
+  "source": "TVRI News",
+  "source_url": "https://nasional.tvrinews.com",
+  "published_at": "2026-12-16T11:08:29.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-16T12:45:45.057Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

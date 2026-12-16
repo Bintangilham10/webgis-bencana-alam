@@ -1,0 +1,36 @@
+{
+  "guid": "CBMixgFBVV95cUxPNWl6WEZUVmdCZjBtMGNMakJ1S25wMFJIVmxHanpobUFUUjJhQlJWam43aERveWxSdVJ1b1lieDJpN1BQMVBtTjVyQ3hScHRmZFNsbnozUG5MUjM0Y1JLUXJnX2xGUTRnMXFlU19HRUZjMEcyOW9JOFBiSEFmSnhPWjIwTVp6eHhYTTM2NTkza3lsZ3poUmpsajAtTjRNSlFDTXp4SEhrN2NXSzVpRV9ibTFPMnJwV0Y0dXhlTVJaWjZ1UTZrRWfSAcsBQVVfeXFMTm5FTU9KVk9KM3Y0NHpoZXY2eHdkNzFSUGlhTTF5eUgxTmxFOW9UNV9fYWFGYkl0U0ZFSFpaYTU5bGRCY2x2dHdFWF90TS1kb0dxVDdGOE9ELVVCcUg0M0xCNTZJMW84MmpzUXZvREhWTEI5TTR5YWFKRll4SEhVU0FLM2N4LVEyeFQzbFVJeGVXeTRlNndrZE50aW1jU3YzMF82a3VpcGJMTnFLeFhfT1Rwb1d6LXJjV0dJX2NURmplTXV0SDFUTFA5dlk",
+  "title": "Jalur KA Bogor-Sukabumi Lumpuh Diterjang Longsor, Penumpang Terdampak - CNBC Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPNWl6WEZUVmdCZjBtMGNMakJ1S25wMFJIVmxHanpobUFUUjJhQlJWam43aERveWxSdVJ1b1lieDJpN1BQMVBtTjVyQ3hScHRmZFNsbnozUG5MUjM0Y1JLUXJnX2xGUTRnMXFlU19HRUZjMEcyOW9JOFBiSEFmSnhPWjIwTVp6eHhYTTM2NTkza3lsZ3poUmpsajAtTjRNSlFDTXp4SEhrN2NXSzVpRV9ibTFPMnJwV0Y0dXhlTVJaWjZ1UTZrRWfSAcsBQVVfeXFMTm5FTU9KVk9KM3Y0NHpoZXY2eHdkNzFSUGlhTTF5eUgxTmxFOW9UNV9fYWFGYkl0U0ZFSFpaYTU5bGRCY2x2dHdFWF90TS1kb0dxVDdGOE9ELVVCcUg0M0xCNTZJMW84MmpzUXZvREhWTEI5TTR5YWFKRll4SEhVU0FLM2N4LVEyeFQzbFVJeGVXeTRlNndrZE50aW1jU3YzMF82a3VpcGJMTnFLeFhfT1Rwb1d6LXJjV0dJX2NURmplTXV0SDFUTFA5dlk?oc=5",
+  "source": "CNBC Indonesia",
+  "source_url": "https://www.cnbcindonesia.com",
+  "published_at": "2026-12-16T10:31:36.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-16T12:45:45.057Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,36 @@
+{
+  "guid": "CBMiyAFBVV95cUxOdTctZHZiZkU2enFKSk1Jd0p4alZPbGZ4aU1YdHlDY1AycTVmTlpCN2N2VHVNV0hyRWtIZkN6QTQ5MEZhQ25vb1V1QktyVFBxT3NlSHBHcmxtZFZlWURRTXRKNVpxcjZDeTlTMndJcmNKR0s4YkNEN2JZemxudmZnaDZKT05UVjZkUTE4UkI2Vm5MX0lsUWh6RWJsa012dW0zV3pvYS1paFhRZzc3TlhVTUdBZlNsTlM3RTc5enlXX1R0c1dJY19HRw",
+  "title": "Longsor di Jalur Bogor-Sukabumi, KAI Tutup Penjualan Tiket 5 Perjalanan KA Pangrango - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOdTctZHZiZkU2enFKSk1Jd0p4alZPbGZ4aU1YdHlDY1AycTVmTlpCN2N2VHVNV0hyRWtIZkN6QTQ5MEZhQ25vb1V1QktyVFBxT3NlSHBHcmxtZFZlWURRTXRKNVpxcjZDeTlTMndJcmNKR0s4YkNEN2JZemxudmZnaDZKT05UVjZkUTE4UkI2Vm5MX0lsUWh6RWJsa012dW0zV3pvYS1paFhRZzc3TlhVTUdBZlNsTlM3RTc5enlXX1R0c1dJY19HRw?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://megapolitan.kompas.com",
+  "published_at": "2026-12-16T10:19:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-16T12:45:45.057Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
