@@ -1,0 +1,26 @@
+{
+  "guid": "CBMinwFBVV95cUxQaUFkYy1RelZyNG1lOFl4M3plVW9iWmtsXzVPbUItNVNIU2RLcjNXWVh3WnRMNGZobExZRGFnNHp0cDJqMkJ2QTFyZWU2Q2psWVpscXpNbEVmWUtBMW5BYl9yY2RGcWowZDdWWk45OWdrMEVDb3NjVkVvbUNmeDBoMjlqWVpITnl2azdmX2ltU2VrUHRpRmxldS1HSFk4SU0",
+  "title": "Tebing Sungai Cipakancilan Bogor Longsor, Sejumlah Kendaraan Tertimbun Tanah - juru ketik",
+  "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQaUFkYy1RelZyNG1lOFl4M3plVW9iWmtsXzVPbUItNVNIU2RLcjNXWVh3WnRMNGZobExZRGFnNHp0cDJqMkJ2QTFyZWU2Q2psWVpscXpNbEVmWUtBMW5BYl9yY2RGcWowZDdWWk45OWdrMEVDb3NjVkVvbUNmeDBoMjlqWVpITnl2azdmX2ltU2VrUHRpRmxldS1HSFk4SU0?oc=5",
+  "source": "juru ketik",
+  "source_url": "https://juruketik.com",
+  "published_at": "2026-12-16T04:40:37.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-16T06:30:54.444Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

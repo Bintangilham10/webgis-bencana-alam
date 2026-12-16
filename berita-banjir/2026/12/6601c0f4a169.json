@@ -1,0 +1,26 @@
+{
+  "guid": "CBMirgFBVV95cUxPZHBuV1JnLUthQWRLOWRNX1B3dkRoZVM2cDhLenJuRmg4S24yRTFOa0dhQWdER3ZDYlc3SV9qOEIyb0Fad1Juei0xT0JFcjRWWkZJU2xhRk80dFVqRVMwNlN3Q2MtVWtQRzFQbG9KcnJYdTB4R1ZNeDZCTjZ6MF9nbExqaFdTT0dPaGM3LVNZU09Da1BfVmROTDBsa25fVjcwVzhZTmd2NFhLcmpxUUE",
+  "title": "Asrama Polisi di Bandung terendam banjir dampak tanggul irigasi jebol - ANTARA News",
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZHBuV1JnLUthQWRLOWRNX1B3dkRoZVM2cDhLenJuRmg4S24yRTFOa0dhQWdER3ZDYlc3SV9qOEIyb0Fad1Juei0xT0JFcjRWWkZJU2xhRk80dFVqRVMwNlN3Q2MtVWtQRzFQbG9KcnJYdTB4R1ZNeDZCTjZ6MF9nbExqaFdTT0dPaGM3LVNZU09Da1BfVmROTDBsa25fVjcwVzhZTmd2NFhLcmpxUUE?oc=5",
+  "source": "ANTARA News",
+  "source_url": "https://www.antaranews.com",
+  "published_at": "2026-12-16T03:24:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-16T06:30:54.444Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

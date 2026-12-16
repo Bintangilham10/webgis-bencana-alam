@@ -1,0 +1,26 @@
+{
+  "guid": "CBMibEFVX3lxTE9RUUozb0tPd241cV9rc3c4UlQ0a0kyQXJDb09nX1JGLUJOeXFxUnhINlJYbXdtazc2cTEyMWxrN0lBdFdnTmVucWRFcGViOEdwZTRRMFpiSWUxak4yZVFQQ3VTVE5xTm1EczIydw",
+  "title": "Banjir Rendam Kantor Dishub Bandung hingga 30 Sentimeter - MediaKompeten",
+  "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9RUUozb0tPd241cV9rc3c4UlQ0a0kyQXJDb09nX1JGLUJOeXFxUnhINlJYbXdtazc2cTEyMWxrN0lBdFdnTmVucWRFcGViOEdwZTRRMFpiSWUxak4yZVFQQ3VTVE5xTm1EczIydw?oc=5",
+  "source": "MediaKompeten",
+  "source_url": "https://www.mediakompeten.co.id",
+  "published_at": "2026-12-16T05:23:08.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-16T06:30:54.444Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

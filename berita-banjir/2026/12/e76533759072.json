@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiekFVX3lxTFB6anJ3aEkySmpHc3NFWXdJTDAxakVQenpuSnB3by04Y0k5bHp4c2d0MjhNQXZ6ZS1uRkNNc1g4V1hENFV1WFNYd1dVUUZvWEhNeTdlRTVSSWJZbjhGejNGWk5LcFA1OGJxSWI4Mk51WkFnVW05SXVWZlN3",
+  "title": "Kantor Dishub Bandung Kembali Terendam Banjir - rmoljabar.id",
+  "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFB6anJ3aEkySmpHc3NFWXdJTDAxakVQenpuSnB3by04Y0k5bHp4c2d0MjhNQXZ6ZS1uRkNNc1g4V1hENFV1WFNYd1dVUUZvWEhNeTdlRTVSSWJZbjhGejNGWk5LcFA1OGJxSWI4Mk51WkFnVW05SXVWZlN3?oc=5",
+  "source": "rmoljabar.id",
+  "source_url": "https://www.rmoljabar.id",
+  "published_at": "2026-12-16T06:23:23.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-16T06:30:54.444Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

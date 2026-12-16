@@ -1,0 +1,26 @@
+{
+  "guid": "CBMikgFBVV95cUxNUy1iTmgxY0g1aG1XSXVaLVg1RkVEaGZKV2NMMmRYN3JKNGx6WUQ4Smt0WEo0cmFpa3ltajZNNTktUkQ4WDJTanZuVUk1NlBrXzlXdDhCTWdET2pWU0x2ck0wRGpwR0pRZE9WeV9Dd19zOGJpVGsxQU5sZ0txMXktUDB4Yks3bTlqd0R6UjJLd0ludw",
+  "title": "Bandung Raya Dikepung Banjir, Ratusan Rumah Terendam Akibat Cuaca Ekstrem - Sekitar Bandung",
+  "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNUy1iTmgxY0g1aG1XSXVaLVg1RkVEaGZKV2NMMmRYN3JKNGx6WUQ4Smt0WEo0cmFpa3ltajZNNTktUkQ4WDJTanZuVUk1NlBrXzlXdDhCTWdET2pWU0x2ck0wRGpwR0pRZE9WeV9Dd19zOGJpVGsxQU5sZ0txMXktUDB4Yks3bTlqd0R6UjJLd0ludw?oc=5",
+  "source": "Sekitar Bandung",
+  "source_url": "https://www.sekitarbandung.com",
+  "published_at": "2026-12-16T03:41:35.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-16T06:30:54.444Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

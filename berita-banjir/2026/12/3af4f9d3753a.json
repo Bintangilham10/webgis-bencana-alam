@@ -1,0 +1,28 @@
+{
+  "guid": "CBMi_wFBVV95cUxPQ1ctZjk4R1BxamJmbGNRRjNmWEZvQ2NFcEFWMHc5LVh4cEpBMld6WjgyVDRobk5QVnFDUTBIWC1mVjRhM25KaXhxNVU5LXFlWXNGQndEV0x5SVFYOVM0bEFXT3VZTkJpUFprQmJJUGYyYXl4MlJPUEsyaU83TTBVaU1CUnAwTDUtblNuaWFIZGNmNS1iNW9tUjBEcEJQZkpPUktUR3RjOTBfbVlyWjQ3MGZtZ19EcEpLZTZvXzJsSHQ2ZVZNNnhUNDJ0b3BXVDliTkZ5SGtfLU1JRmpnQzlWdVhTWkZ6cnFFZXZnUl9peFNPV2RheFNsTXVzb0ZOVW8",
+  "title": "Matangkan Rencana Pengendalian Banjir di Denpasar dan Badung, BWS Bali Penida Bahas Laporan Akhir Masterplan dan DED - Ditjen SDA",
+  "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPQ1ctZjk4R1BxamJmbGNRRjNmWEZvQ2NFcEFWMHc5LVh4cEpBMld6WjgyVDRobk5QVnFDUTBIWC1mVjRhM25KaXhxNVU5LXFlWXNGQndEV0x5SVFYOVM0bEFXT3VZTkJpUFprQmJJUGYyYXl4MlJPUEsyaU83TTBVaU1CUnAwTDUtblNuaWFIZGNmNS1iNW9tUjBEcEJQZkpPUktUR3RjOTBfbVlyWjQ3MGZtZ19EcEpLZTZvXzJsSHQ2ZVZNNnhUNDJ0b3BXVDliTkZ5SGtfLU1JRmpnQzlWdVhTWkZ6cnFFZXZnUl9peFNPV2RheFNsTXVzb0ZOVW8?oc=5",
+  "source": "Ditjen SDA",
+  "source_url": "https://sda.pu.go.id",
+  "published_at": "2026-12-16T02:14:53.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-16T06:30:54.444Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "51.71",
+      "nama": "Kota Denpasar",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "51.03",
+      "nama": "Kabupaten Badung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bali"
+  ]
+}

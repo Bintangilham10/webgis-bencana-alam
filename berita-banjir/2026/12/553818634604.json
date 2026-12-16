@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiekFVX3lxTE80LTNsbU00VUlla2MyRTJGRGVMYXN0eGx1TTdGYTg2QWp3SkQ0NmtWSmFDNll1eDctTWlGZzJ5ZDkzQzlBbElDd1VVU2d1MFRod0g2cFpHMVA0SlZrTGhka1RXckhxeTRxOEpxUGlOZXR1V2NXcS1RbmtR",
+  "title": "Tanggul Jebol di Cibiru Bandung, Banjir Rendam Kawasan Asrama Polisi - Sekitar Bandung",
+  "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE80LTNsbU00VUlla2MyRTJGRGVMYXN0eGx1TTdGYTg2QWp3SkQ0NmtWSmFDNll1eDctTWlGZzJ5ZDkzQzlBbElDd1VVU2d1MFRod0g2cFpHMVA0SlZrTGhka1RXckhxeTRxOEpxUGlOZXR1V2NXcS1RbmtR?oc=5",
+  "source": "Sekitar Bandung",
+  "source_url": "https://www.sekitarbandung.com",
+  "published_at": "2026-12-16T03:19:52.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-16T06:30:54.444Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

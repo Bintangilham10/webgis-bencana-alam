@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiU0FVX3lxTE9YTWVtRWx1VWJybHhrVDJCbm03RjFXMFJNZFV3VnFucU1BenpMb2Q5bXFKZElaU3l2cG5ZTkM1TjBGRndtTkMzR1BfQTRlenZrZ1Zr",
+  "title": "Pemkab Batang Perkuat Peringatan Dini Banjir dan Longsor - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9YTWVtRWx1VWJybHhrVDJCbm03RjFXMFJNZFV3VnFucU1BenpMb2Q5bXFKZElaU3l2cG5ZTkM1TjBGRndtTkMzR1BfQTRlenZrZ1Zr?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-16T04:46:47.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-16T06:30:54.444Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "33.25",
+      "nama": "Kabupaten Batang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
