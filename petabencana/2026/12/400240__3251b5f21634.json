@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-16T10:45:49.013Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.8415481829,
+        -6.4847146001
+      ]
+    },
+    "properties": {
+      "pkey": "400240",
+      "created_at": "2026-12-16T10:42:59.648Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "865a6d9c-3027-442b-a5fd-0dcfc52ed7a0",
+      "image_url": "https://images.petabencana.id/865a6d9c-3027-442b-a5fd-0dcfc52ed7a0.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 79
+      },
+      "tags": {
+        "city": "BOGOR",
+        "district_id": null,
+        "region_code": "3201",
+        "local_area_id": null,
+        "instance_region_code": "ID-JB"
+      },
+      "title": null,
+      "text": "Banjir melanda kawasan Cibinong City Mall, Pakansari, Kecamatan Cibinong, Kabupaten Bogor, Jawa Barat, pada Rabu (16/12/2026).",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
