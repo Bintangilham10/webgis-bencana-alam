@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.16.14.53.012</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-16T22:20:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-16T22:35:00+08:00</effective>
+    <expires>2026-12-17T00:00:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Nusa Tenggara Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 16 December 2026, 22:35 WITA di sebagian wilayah Nusa Tenggara Timur, khususnya di AMARASI SELATAN, BOTIN LEOBELE, KUALIN, MALAKA TIMUR.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 17 December 2026, 00:00 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CNT/2026/12/16/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Nusa Tenggara Timur</areaDesc>
+      <polygon>-10.257,123.960 -10.262,123.970 -10.274,123.976 -10.284,123.949 -10.297,123.942 -10.294,123.931 -10.296,123.919 -10.310,123.889 -10.334,123.861 -10.343,123.821 -10.354,123.799 -10.355,123.788 -10.352,123.785 -10.329,123.777 -10.312,123.777 -10.304,123.802 -10.295,123.815 -10.267,123.800 -10.258,123.818 -10.263,123.825 -10.265,123.860 -10.252,123.863 -10.240,123.860 -10.233,123.867 -10.232,123.890 -10.226,123.905 -10.252,123.925 -10.262,123.942 -10.257,123.960</polygon>
+      <polygon>-10.054,124.498 -10.064,124.524 -10.088,124.511 -10.103,124.498 -10.122,124.475 -10.160,124.417 -10.171,124.390 -10.170,124.337 -10.163,124.330 -10.137,124.332 -10.129,124.331 -10.123,124.324 -10.102,124.323 -10.095,124.327 -10.089,124.345 -10.055,124.371 -10.053,124.389 -10.058,124.398 -10.059,124.446 -10.057,124.450 -10.036,124.455 -10.060,124.481 -10.058,124.494 -10.054,124.498</polygon>
+      <polygon>-9.389,124.944 -9.398,124.941 -9.411,124.944 -9.418,124.939 -9.419,124.930 -9.427,124.928 -9.442,124.942 -9.449,124.958 -9.468,124.961 -9.489,124.950 -9.485,124.940 -9.469,124.925 -9.469,124.919 -9.475,124.917 -9.479,124.910 -9.479,124.900 -9.478,124.888 -9.470,124.879 -9.464,124.877 -9.455,124.881 -9.456,124.900 -9.447,124.904 -9.436,124.899 -9.422,124.899 -9.415,124.894 -9.429,124.877 -9.401,124.860 -9.386,124.862 -9.382,124.863 -9.384,124.874 -9.395,124.882 -9.366,124.900 -9.379,124.923 -9.378,124.933 -9.389,124.944</polygon>
+      <polygon>-9.470,124.879 -9.478,124.888 -9.479,124.900 -9.479,124.910 -9.475,124.917 -9.469,124.919 -9.469,124.925 -9.485,124.940 -9.489,124.950 -9.532,124.925 -9.521,124.901 -9.507,124.886 -9.512,124.877 -9.509,124.873 -9.500,124.862 -9.490,124.867 -9.465,124.856 -9.470,124.879</polygon>
+    </area>
+  </info>
+</alert>
