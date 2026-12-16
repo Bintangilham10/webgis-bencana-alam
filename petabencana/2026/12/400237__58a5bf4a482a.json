@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-16T04:30:45.508Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        121.6188398543,
+        -2.2152876662
+      ]
+    },
+    "properties": {
+      "pkey": "400237",
+      "created_at": "2026-12-16T04:17:57.835Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "9832cd6c-0ecf-46c9-bedb-43d0a1abf6fa",
+      "image_url": "https://images.petabencana.id/9832cd6c-0ecf-46c9-bedb-43d0a1abf6fa.jpg",
+      "disaster_type": "flood",
+      "is_training": true,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 50
+      },
+      "tags": {
+        "city": "MOROWALI",
+        "district_id": null,
+        "region_code": "7206",
+        "local_area_id": null,
+        "instance_region_code": "ID-ST"
+      },
+      "title": null,
+      "text": "Banjir setinggi 50 cm",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
