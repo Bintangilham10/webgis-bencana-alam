@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiygFBVV95cUxNNjdiNElyTDZQMjlPNVJ3R2VYMXd1VUpvSHBpamtDQU10bTB4TEp1QzAtLVhMQWZYNWR3Rjg4Y0ZPRlJKTUszaGJobUstSVdNQ0JTRU5Uc0JORjJtYmJnYzA3MVI0NnFIZ1g2Z24tbTVzOWhYSHlTblM0R2xNajZMVFF1d0N0dkZUTHl0OUd4eU5VV2JGSXJXMjN1SElwYXdBcU1uYXZjbGU1WXJnY0cwVFo1b2FQRmwtbkk3dVpkaS1PdDhoakVfbk1R",
+  "title": "Titik Rawan Banjir Bandung Raya, Kawasan Ini Perlu Diwaspadai Saat Musim Hujan - Pikiran Rakyat Koran",
+  "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNNjdiNElyTDZQMjlPNVJ3R2VYMXd1VUpvSHBpamtDQU10bTB4TEp1QzAtLVhMQWZYNWR3Rjg4Y0ZPRlJKTUszaGJobUstSVdNQ0JTRU5Uc0JORjJtYmJnYzA3MVI0NnFIZ1g2Z24tbTVzOWhYSHlTblM0R2xNajZMVFF1d0N0dkZUTHl0OUd4eU5VV2JGSXJXMjN1SElwYXdBcU1uYXZjbGU1WXJnY0cwVFo1b2FQRmwtbkk3dVpkaS1PdDhoakVfbk1R?oc=5",
+  "source": "Pikiran Rakyat Koran",
+  "source_url": "https://koran.pikiran-rakyat.com",
+  "published_at": "2026-12-15T22:00:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-16T00:00:52.463Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

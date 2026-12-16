@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiyAFBVV95cUxPOUpESGJrZGZuckhqUl90MHNTRDZLcENGMk5QYmRKVDk1U2oxR3pDSmFaZ2k5Mnl1VjlCUjI5OG0xNElEb3JoRW9UWTFKRURjeE04aXBfbXhkTmYxeTZqeFFWQmNqQVVCSm5vM2g4dUdJQTdybnduTHZZRW9COElBQ0lTOUp5R1l3ZHU0azY0SDhXdWwwWUR4eGFCZXdXYnkzb0x1UmJFWFhLQjlwelB5LU1YdGdRLU9aYzNyUVVJR25ka0xpbmVUaA",
+  "title": "Banjir Bandung Raya Rendam Ratusan Rumah, Longsor Terjadi di Sejumlah Wilayah - Pikiran Rakyat Koran",
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPOUpESGJrZGZuckhqUl90MHNTRDZLcENGMk5QYmRKVDk1U2oxR3pDSmFaZ2k5Mnl1VjlCUjI5OG0xNElEb3JoRW9UWTFKRURjeE04aXBfbXhkTmYxeTZqeFFWQmNqQVVCSm5vM2g4dUdJQTdybnduTHZZRW9COElBQ0lTOUp5R1l3ZHU0azY0SDhXdWwwWUR4eGFCZXdXYnkzb0x1UmJFWFhLQjlwelB5LU1YdGdRLU9aYzNyUVVJR25ka0xpbmVUaA?oc=5",
+  "source": "Pikiran Rakyat Koran",
+  "source_url": "https://koran.pikiran-rakyat.com",
+  "published_at": "2026-12-15T22:00:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-16T00:00:52.463Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

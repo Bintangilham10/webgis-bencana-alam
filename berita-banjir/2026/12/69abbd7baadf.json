@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiU0FVX3lxTE5JVzBXQnhCX3ZOLWw1ZEdLbGJSdk93RmJyR0YtZFlxb2FHanpVTmVjUDlsazVJWE5taUN3N2JuajZ6VURJZ0Rod2RsYTl1TVYzOHcw",
+  "title": "Banjir Rendam 35 Rumah di Cilebut Barat Bogor - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5JVzBXQnhCX3ZOLWw1ZEdLbGJSdk93RmJyR0YtZFlxb2FHanpVTmVjUDlsazVJWE5taUN3N2JuajZ6VURJZ0Rod2RsYTl1TVYzOHcw?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-15T23:11:47.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-16T00:00:52.463Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
