@@ -1,0 +1,17 @@
+{
+  "feed": "gempadirasakan",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json",
+  "first_seen_at": "2026-12-16T01:15:39.309Z",
+  "data": {
+    "Tanggal": "16 Des 2026",
+    "Jam": "07:47:27 WIB",
+    "DateTime": "2026-12-16T00:47:27+00:00",
+    "Coordinates": "-8.33,120.39",
+    "Lintang": "8.33 LS",
+    "Bujur": "120.39 BT",
+    "Magnitude": "3.8",
+    "Kedalaman": "9 km",
+    "Wilayah": "Pusat gempa berada di laut 33 km utara Ruteng Manggarai NTT",
+    "Dirasakan": "III Kab. Manggarai"
+  }
+}
