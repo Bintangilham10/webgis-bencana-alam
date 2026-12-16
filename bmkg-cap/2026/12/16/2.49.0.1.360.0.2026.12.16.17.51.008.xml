@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.16.17.51.008</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-17T00:00:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-17T00:20:00+08:00</effective>
+    <expires>2026-12-17T03:00:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Bali</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 17 December 2026, 00:20 WITA di sebagian wilayah Bali, khususnya di SAWAN.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 17 December 2026, 03:00 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CBL/2026/12/17/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Bali</areaDesc>
+      <polygon>-8.063,115.173 -8.077,115.166 -8.085,115.171 -8.091,115.165 -8.106,115.164 -8.125,115.181 -8.140,115.186 -8.179,115.224 -8.207,115.218 -8.245,115.184 -8.245,115.183 -8.242,115.177 -8.223,115.165 -8.188,115.177 -8.162,115.156 -8.154,115.157 -8.134,115.150 -8.120,115.139 -8.114,115.127 -8.082,115.117 -8.078,115.132 -8.065,115.156 -8.063,115.173</polygon>
+    </area>
+  </info>
+</alert>
