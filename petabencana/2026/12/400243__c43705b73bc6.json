@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-17T11:00:56.792Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        110.2559478423,
+        -7.6195466396
+      ]
+    },
+    "properties": {
+      "pkey": "400243",
+      "created_at": "2026-12-17T10:58:16.566Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "e58181a8-cf0e-41d1-9665-9e14fd4ad7e2",
+      "image_url": "https://images.petabencana.id/e58181a8-cf0e-41d1-9665-9e14fd4ad7e2.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 60
+      },
+      "tags": {
+        "city": "MAGELANG",
+        "district_id": null,
+        "region_code": "3308",
+        "local_area_id": null,
+        "instance_region_code": "ID-JT"
+      },
+      "title": null,
+      "text": "Banjir terjadi di kawasan aliran Kali Blongkeng, Desa Sriwedari, Kecamatan Muntilan, Kabupaten Magelang, Jawa Tengah, pada Kamis ",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
