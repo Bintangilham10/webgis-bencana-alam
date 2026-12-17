@@ -1,0 +1,38 @@
+{
+  "guid": "CBMixAFBVV95cUxQQUp6MVJScVdnQ1R1bkZTVmpYYmp6VmlKd0JNNVIxUGJVMlFXM3NpZWZ4TkVnbnF2T1Q3TTRyZkVyYlQ2TmlOWGlTS2t3ZUdDd1M0V29HMUFPMkZVQ1lWemNYOWZOVUhoWVJWNzl0TkhzSk54ejdrTXJRT3ptLVpIMTluNTBOUnAzcUdLM0poQTkwV09fNmx1aURwYkdyQnR6dVlJNUhvZVFvUHFmRjZtdDZGWTh3SjF1QWpyd2JhdUsxd3Nj0gHKAUFVX3lxTE4wWENVSnVWQkpvaWlGM1VNRGdBdmxtOWhYdm01RFJodDRvQ2VCSWJUX290eE5ZRVFtQ2w1d1FVWXh4MER6VWVjZ2dnRFhqa3l1aHppeVVIcXhxWng5SHQzVGttREp3Zlppa016NXZGUFdvTi1NTTlnYm5IS3U0RXdtOHRfcW9SUG9xNHN4ZlBQYnBJTHdTY1JqNnZIYVlXX243VThfZVA2d0xnejMtLUI4Nlk0SERNMUZ6cGtRLVV3Wmw1SG56ekJac1E",
+  "title": "Banjir Landa Tiga Kecamatan di Sarolangun, Akses Jalan di Batang Asai Sempat Lumpuh - Metro Jambi - Metro Jambi",
+  "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQQUp6MVJScVdnQ1R1bkZTVmpYYmp6VmlKd0JNNVIxUGJVMlFXM3NpZWZ4TkVnbnF2T1Q3TTRyZkVyYlQ2TmlOWGlTS2t3ZUdDd1M0V29HMUFPMkZVQ1lWemNYOWZOVUhoWVJWNzl0TkhzSk54ejdrTXJRT3ptLVpIMTluNTBOUnAzcUdLM0poQTkwV09fNmx1aURwYkdyQnR6dVlJNUhvZVFvUHFmRjZtdDZGWTh3SjF1QWpyd2JhdUsxd3Nj0gHKAUFVX3lxTE4wWENVSnVWQkpvaWlGM1VNRGdBdmxtOWhYdm01RFJodDRvQ2VCSWJUX290eE5ZRVFtQ2w1d1FVWXh4MER6VWVjZ2dnRFhqa3l1aHppeVVIcXhxWng5SHQzVGttREp3Zlppa016NXZGUFdvTi1NTTlnYm5IS3U0RXdtOHRfcW9SUG9xNHN4ZlBQYnBJTHdTY1JqNnZIYVlXX243VThfZVA2d0xnejMtLUI4Nlk0SERNMUZ6cGtRLVV3Wmw1SG56ekJac1E?oc=5",
+  "source": "Metro Jambi",
+  "source_url": "https://www.metrojambi.com",
+  "published_at": "2026-12-17T13:19:06.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-17T20:01:02.351Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "15.03",
+      "nama": "Kabupaten Sarolangun",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.25",
+      "nama": "Kabupaten Batang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "18.72",
+      "nama": "Kota Metro",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}

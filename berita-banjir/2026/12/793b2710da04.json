@@ -1,0 +1,21 @@
+{
+  "guid": "CBMilgFBVV95cUxNaHp6aEdOVmlzcFpUd2l6d1NjZGhrZ0taZ0FvZDRxODJIeElVcE9DbXhSY3h1dERwNXJxdE1vQkpkVW5jSFN1M3Vra3RkdUxRUWc3dHNFbVNqYktDQWJSUERRMWwycnNOUy1lelctOFh4TVdSU1FiOFo2TE8zRjEwWFhtSVA3V1BybWNuVmxqWTFnQ1diWlE",
+  "title": "Tim SAR Gabungan Evakuasi Warga Terdampak Banjir di Kota Padang - Pemerintah Kota Padang",
+  "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaHp6aEdOVmlzcFpUd2l6d1NjZGhrZ0taZ0FvZDRxODJIeElVcE9DbXhSY3h1dERwNXJxdE1vQkpkVW5jSFN1M3Vra3RkdUxRUWc3dHNFbVNqYktDQWJSUERRMWwycnNOUy1lelctOFh4TVdSU1FiOFo2TE8zRjEwWFhtSVA3V1BybWNuVmxqWTFnQ1diWlE?oc=5",
+  "source": "Pemerintah Kota Padang",
+  "source_url": "https://padang.go.id",
+  "published_at": "2026-12-17T15:48:52.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T20:01:02.351Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

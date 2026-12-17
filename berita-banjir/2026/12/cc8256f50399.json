@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiqgFBVV95cUxPX28tOVdfR0RibU55djkzdHZXa3hfcnc5UzNPdFRJWW1XbU9XelFkN3FvUGtYS3ZDNmVVazc2OURrTlVOWGJvUXRHSjlZVUhmdlZsb092MTZheFphaVFOcEtuZm54Ulg3M3ZkUTlMeHNNS0JidllKSmJNc0hWNVZDeDZYZ2NMUngyWlpRNDBEQTlFYzJUSlVRMHRBQ3ozZndtNG5yLXFwNnY4Zw",
+  "title": "Luapan Kali Bekasi Meluas, Berikut Sebaran Titik Banjir di Kota Bekasi - Info Bekasi",
+  "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX28tOVdfR0RibU55djkzdHZXa3hfcnc5UzNPdFRJWW1XbU9XelFkN3FvUGtYS3ZDNmVVazc2OURrTlVOWGJvUXRHSjlZVUhmdlZsb092MTZheFphaVFOcEtuZm54Ulg3M3ZkUTlMeHNNS0JidllKSmJNc0hWNVZDeDZYZ2NMUngyWlpRNDBEQTlFYzJUSlVRMHRBQ3ozZndtNG5yLXFwNnY4Zw?oc=5",
+  "source": "Info Bekasi",
+  "source_url": "https://infobekasi.co.id",
+  "published_at": "2026-12-17T07:33:09.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T20:01:02.351Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

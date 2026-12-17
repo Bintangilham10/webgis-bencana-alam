@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiygFBVV95cUxPYkpoTjE5b0hmQnlOUW5IZDd6eWlzZkNHRjFUZ3E4Y3NFMUljc1VWSks0cG1GdERGRVQyamNveGcxaXdHUGVobE5mX202Vmg5d3BacmlzZFpQdG5YdGl6SGxWbjlZLTRIV2N3YkhSUVA2bHZDcUZjSkhsbTFXV0pkc0RxNTViZ1pPcXpYR3Z2dThXQ29fVjYtdnEtYVFJU3RUQ192WXVwdUtfVHl3Y1FrTHFlZVFFRDBXYTNGUnhicXJ5clJlMG9ablVB",
+  "title": "Terjun ke Titik Banjir di Ciwandan, Wali Kota Cilegon Imbau Masyarakat Waspada - Berita Cilegon",
+  "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPYkpoTjE5b0hmQnlOUW5IZDd6eWlzZkNHRjFUZ3E4Y3NFMUljc1VWSks0cG1GdERGRVQyamNveGcxaXdHUGVobE5mX202Vmg5d3BacmlzZFpQdG5YdGl6SGxWbjlZLTRIV2N3YkhSUVA2bHZDcUZjSkhsbTFXV0pkc0RxNTViZ1pPcXpYR3Z2dThXQ29fVjYtdnEtYVFJU3RUQ192WXVwdUtfVHl3Y1FrTHFlZVFFRDBXYTNGUnhicXJ5clJlMG9ablVB?oc=5",
+  "source": "Berita Cilegon",
+  "source_url": "https://berita.cilegon.go.id",
+  "published_at": "2026-12-17T18:00:14.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T20:01:02.351Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "36.72",
+      "nama": "Kota Cilegon",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

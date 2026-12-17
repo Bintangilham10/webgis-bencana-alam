@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiuwFBVV95cUxQU3o0djNISzZIYnlMUkxBZkRQYWQwOGpSS01uSzI2bDhaNHhsTWw2ZjFVR3phMkQxQXpIejhtLXVaR09vS2NsZF8yc3N4R3dpcVpfXzNPa0VMc1JBVjh4LTlqMTRpRkxnOWEwRFVJR0ZCU0FmOEU0QnVCaTF4WFowVEhEMTBNZTVvRHlqYWFYYTMzT3hnSUloalNHQlBaLXlpNFpzNDdUaHNBQnFWbVliSnFNYnZMU1l1RlQ0",
+  "title": "Atasi Banjir Metro, Wali Kota Cilegon Desak Pelebaran Gorong-Gorong - Berita Cilegon",
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQU3o0djNISzZIYnlMUkxBZkRQYWQwOGpSS01uSzI2bDhaNHhsTWw2ZjFVR3phMkQxQXpIejhtLXVaR09vS2NsZF8yc3N4R3dpcVpfXzNPa0VMc1JBVjh4LTlqMTRpRkxnOWEwRFVJR0ZCU0FmOEU0QnVCaTF4WFowVEhEMTBNZTVvRHlqYWFYYTMzT3hnSUloalNHQlBaLXlpNFpzNDdUaHNBQnFWbVliSnFNYnZMU1l1RlQ0?oc=5",
+  "source": "Berita Cilegon",
+  "source_url": "https://berita.cilegon.go.id",
+  "published_at": "2026-12-17T18:11:19.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T20:01:02.351Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "36.72",
+      "nama": "Kota Cilegon",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "18.72",
+      "nama": "Kota Metro",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

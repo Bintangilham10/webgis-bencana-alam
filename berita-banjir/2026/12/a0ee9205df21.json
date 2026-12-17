@@ -1,0 +1,28 @@
+{
+  "guid": "CBMitgFBVV95cUxPRGZrSWI4VzA5N3FHRHFObW9SMUswVWYxM2JLNFBfeVlxWWVGc1VKQ1piNUVVeDdaMWhRQmZaMk9xakFLbGllQlFVbFVOUEdSZVpyTFVJMlk3QmI5UklzSDRlazg3TnotV2JaR1BlWUVXUU5uLURDWXI4TjRkMkJJVzB6QzlvNHVKUl9pajROanFxaEdIcWxtNTdjaHRnamJsLWZtdzBvaUlqakQtNFA0bkZ6Y0FYQQ",
+  "title": "Banjir Bandang Terjang Batang Asai Jambi, 411 Rumah di 12 Desa Terdampak - Media Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRGZrSWI4VzA5N3FHRHFObW9SMUswVWYxM2JLNFBfeVlxWWVGc1VKQ1piNUVVeDdaMWhRQmZaMk9xakFLbGllQlFVbFVOUEdSZVpyTFVJMlk3QmI5UklzSDRlazg3TnotV2JaR1BlWUVXUU5uLURDWXI4TjRkMkJJVzB6QzlvNHVKUl9pajROanFxaEdIcWxtNTdjaHRnamJsLWZtdzBvaUlqakQtNFA0bkZ6Y0FYQQ?oc=5",
+  "source": "Media Indonesia",
+  "source_url": "https://mediaindonesia.com",
+  "published_at": "2026-12-17T13:36:00.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-17T20:01:02.351Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.25",
+      "nama": "Kabupaten Batang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}
