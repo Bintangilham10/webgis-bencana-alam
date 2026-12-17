@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.17.05.53.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-17T12:40:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-17T12:52:00+08:00</effective>
+    <expires>2026-12-17T15:00:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Nusa Tenggara Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 17 December 2026, 12:52 WITA di sebagian wilayah Nusa Tenggara Timur, khususnya di AMABI OEFETO, FATULEU, KUPANG TIMUR, ROTE BARAT LAUT.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 17 December 2026, 15:00 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CNT/2026/12/17/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Nusa Tenggara Timur</areaDesc>
+      <polygon>-9.987,123.860 -9.998,123.865 -10.009,123.863 -10.039,123.869 -10.063,123.869 -10.088,123.896 -10.089,123.918 -10.105,123.922 -10.109,123.919 -10.112,123.907 -10.105,123.898 -10.114,123.892 -10.112,123.868 -10.124,123.846 -10.136,123.839 -10.145,123.841 -10.172,123.856 -10.190,123.859 -10.175,123.840 -10.163,123.833 -10.159,123.827 -10.160,123.818 -10.162,123.802 -10.192,123.781 -10.187,123.770 -10.176,123.767 -10.145,123.767 -10.128,123.761 -10.107,123.767 -10.101,123.759 -10.081,123.749 -10.073,123.757 -10.054,123.762 -10.045,123.770 -10.037,123.813 -10.025,123.820 -10.022,123.833 -10.007,123.847 -9.984,123.855 -9.987,123.860</polygon>
+      <polygon>-9.986,124.132 -9.988,124.140 -10.000,124.148 -10.009,124.149 -10.020,124.165 -10.022,124.163 -10.018,124.144 -10.030,124.145 -10.030,124.129 -10.035,124.115 -10.030,124.103 -10.036,124.081 -10.058,124.067 -10.073,124.070 -10.089,124.062 -10.089,124.031 -10.083,124.025 -10.080,124.016 -10.099,123.995 -10.110,123.965 -10.110,123.949 -10.105,123.922 -10.089,123.918 -10.088,123.896 -10.063,123.869 -10.039,123.869 -10.009,123.863 -9.998,123.865 -9.987,123.860 -9.972,123.903 -9.962,123.917 -9.953,123.912 -9.932,123.914 -9.885,123.936 -9.883,123.939 -9.887,123.951 -9.894,123.959 -9.913,123.961 -9.920,123.966 -9.930,123.988 -9.946,123.977 -9.970,123.988 -9.969,123.994 -9.982,124.012 -9.989,124.015 -10.007,124.008 -10.019,124.019 -10.011,124.053 -10.015,124.065 -10.014,124.083 -9.994,124.124 -9.986,124.132</polygon>
+      <polygon>-10.176,124.004 -10.165,124.000 -10.163,123.993 -10.169,123.978 -10.167,123.972 -10.175,123.948 -10.187,123.935 -10.199,123.910 -10.190,123.859 -10.172,123.856 -10.145,123.841 -10.136,123.839 -10.124,123.846 -10.112,123.868 -10.114,123.892 -10.105,123.898 -10.112,123.907 -10.109,123.919 -10.105,123.922 -10.110,123.949 -10.110,123.965 -10.099,123.995 -10.131,123.992 -10.153,123.999 -10.159,124.005 -10.171,124.007 -10.176,124.004</polygon>
+      <polygon>-10.735,123.021 -10.741,123.022 -10.763,123.013 -10.775,123.024 -10.788,123.017 -10.796,123.021 -10.804,123.020 -10.815,122.975 -10.812,122.963 -10.838,122.941 -10.865,122.907 -10.861,122.900 -10.850,122.898 -10.819,122.862 -10.805,122.839 -10.799,122.844 -10.788,122.837 -10.774,122.834 -10.771,122.847 -10.757,122.862 -10.755,122.898 -10.743,122.931 -10.737,122.934 -10.746,122.948 -10.741,122.982 -10.733,122.988 -10.732,123.007 -10.735,123.021</polygon>
+      <polygon>-10.730,122.957 -10.732,122.944 -10.728,122.947 -10.730,122.957</polygon>
+    </area>
+  </info>
+</alert>
