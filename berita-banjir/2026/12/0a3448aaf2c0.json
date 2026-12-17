@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiigFBVV95cUxOMnFkczlnYjR0VEVjVzNiS1k4eEVKXzBFVVBfak1IVWRUa2NSRVg5bkprTHJrQm12RURMUjlvM19yOUcxTzhoM256Qm9ETWxCeEIxanlpNnJncnpvZjVOMjNzX3R1TjlHSzJXZHEtUDdBZGVkMXhpU3hTWXM4NFh1eExYQ0xHbVlSRFE",
+  "title": "Banjir Bekasi Kembali Rendam 3 Permukiman hingga 2 Meter - Lingkar",
+  "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOMnFkczlnYjR0VEVjVzNiS1k4eEVKXzBFVVBfak1IVWRUa2NSRVg5bkprTHJrQm12RURMUjlvM19yOUcxTzhoM256Qm9ETWxCeEIxanlpNnJncnpvZjVOMjNzX3R1TjlHSzJXZHEtUDdBZGVkMXhpU3hTWXM4NFh1eExYQ0xHbVlSRFE?oc=5",
+  "source": "Lingkar",
+  "source_url": "https://lingkar.co",
+  "published_at": "2026-12-17T09:20:54.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T16:45:47.864Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
