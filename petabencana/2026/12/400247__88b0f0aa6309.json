@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-17T11:30:49.450Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        100.1150752895,
+        -0.3109493264
+      ]
+    },
+    "properties": {
+      "pkey": "400247",
+      "created_at": "2026-12-17T11:23:53.558Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "301002ef-340c-4f11-83b1-cb957cfa354e",
+      "image_url": "https://images.petabencana.id/301002ef-340c-4f11-83b1-cb957cfa354e.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 63
+      },
+      "tags": {
+        "city": "AGAM",
+        "district_id": null,
+        "region_code": "1306",
+        "local_area_id": null,
+        "instance_region_code": "ID-SB"
+      },
+      "title": null,
+      "text": "Tanah longsor melanda Jalan Lintas Maninjau–Lubuk Basung, tepatnya di Jorong Lubuak Sao, Nagari Dalko, Kecamatan Tanjung Raya, Agam",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
