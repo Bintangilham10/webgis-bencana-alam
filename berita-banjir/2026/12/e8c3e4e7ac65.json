@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivgFBVV95cUxPalNKNlFlaURJTDZVejBIa0pMZWhVT0M1VVc0bWgyNEdfVDFpbllqQlVDc044ZmFHNllWVzd5OVNad19TdTcyQ3h1Ynl0NXFLaDcwT0VmWnJsSjB6LUVGVDVfOHF4Wld3WUZUX2VfOFFGLS1CRXJMWXl0TEJvVWtBVFlCMGNWQVNhc0VaTlBnWW1QbEFTcHBrdlZ5RWt4Q3dQNGp1c2c1N1dEVW5zOHA2aWhJSEp0ZWFMN253UDJn",
+  "title": "Banjir Bandung Raya Meluas, Dayeuhkolot hingga Cibiru Hilir Terdampak - Pikiran Rakyat Koran",
+  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPalNKNlFlaURJTDZVejBIa0pMZWhVT0M1VVc0bWgyNEdfVDFpbllqQlVDc044ZmFHNllWVzd5OVNad19TdTcyQ3h1Ynl0NXFLaDcwT0VmWnJsSjB6LUVGVDVfOHF4Wld3WUZUX2VfOFFGLS1CRXJMWXl0TEJvVWtBVFlCMGNWQVNhc0VaTlBnWW1QbEFTcHBrdlZ5RWt4Q3dQNGp1c2c1N1dEVW5zOHA2aWhJSEp0ZWFMN253UDJn?oc=5",
+  "source": "Pikiran Rakyat Koran",
+  "source_url": "https://koran.pikiran-rakyat.com",
+  "published_at": "2026-12-16T22:00:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T01:15:32.442Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

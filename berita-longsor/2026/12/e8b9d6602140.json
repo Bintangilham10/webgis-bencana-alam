@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiuwFBVV95cUxPemMwMjJUQzY2d3F0UFJSN2lfdHhZTFNxZGJhT0FRR19BN3QyZ0V1cGxlWllZUXQyOFhCbjVwN3FmV3lDaExyYmV6WXJtQlI0cmJ0djdMS3J1Z0xTS2JGVXdsNUh5VUVvV25BVkJlbThtYXY1SmRSaGlqR3ZfSXFKbUdtSUhfZ0pBSmdnb0NiaDJxMVBsaUh3R190M2QxU2NkQ2JsQU9hWEItbGNXTkd5MTJrVGoyZkEyMkNr",
+  "title": "Longsor Sukabumi Tewaskan Dua Orang, BPBD Catat 25 Kejadian Bencana - Pikiran Rakyat Koran",
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPemMwMjJUQzY2d3F0UFJSN2lfdHhZTFNxZGJhT0FRR19BN3QyZ0V1cGxlWllZUXQyOFhCbjVwN3FmV3lDaExyYmV6WXJtQlI0cmJ0djdMS3J1Z0xTS2JGVXdsNUh5VUVvV25BVkJlbThtYXY1SmRSaGlqR3ZfSXFKbUdtSUhfZ0pBSmdnb0NiaDJxMVBsaUh3R190M2QxU2NkQ2JsQU9hWEItbGNXTkd5MTJrVGoyZkEyMkNr?oc=5",
+  "source": "Pikiran Rakyat Koran",
+  "source_url": "https://koran.pikiran-rakyat.com",
+  "published_at": "2026-12-16T22:00:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-17T01:15:32.442Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

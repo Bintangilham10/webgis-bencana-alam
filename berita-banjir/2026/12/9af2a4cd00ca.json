@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiU0FVX3lxTE50TXA5b2tnNi1zVF9BWndVSGEzbEpSbXhOaGN3Q2hFaUttZkxFdEVmdDVFVVZnWWdoQzVSck82eG0tLUFZQjF2Z1dXeVZQcEMtMDZB",
+  "title": "Banjir Rendam Sejumlah Wilayah Bekasi, Warga Dievakuasi - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE50TXA5b2tnNi1zVF9BWndVSGEzbEpSbXhOaGN3Q2hFaUttZkxFdEVmdDVFVVZnWWdoQzVSck82eG0tLUFZQjF2Z1dXeVZQcEMtMDZB?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-16T22:29:48.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T01:15:32.442Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

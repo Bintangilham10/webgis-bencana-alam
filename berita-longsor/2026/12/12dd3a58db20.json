@@ -1,0 +1,36 @@
+{
+  "guid": "CBMixwFBVV95cUxPQ0VKU3FpUmlzcGpEdXJDcktIZGwtX3FOMU5tZnNzc1c2c2p0VjdnUWdVdWVrbnFTWmhXM3JtWERmUzROV0duNDZlNWZMZnNSOGhGOW1iRFFMeFNUMWxYSXBJOWRpeHhiS2dkRWU2SlZPNzlJZzVQZVVoVEIzUjZUTkh6ZkR3QUZCbFJrOU82dGgyeFJGa3hra1hYUFI3RGZhSHZBMW1ueXZ0ZzNwOWlKeVFQVXBiYUNVRHltT1JTMDVMZXR0Z2dr",
+  "title": "Perjalanan KA Pangrango Bogor-Sukabumi Kembali Normal Usai Longsor, Tiket Sudah Bisa Dibeli - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPQ0VKU3FpUmlzcGpEdXJDcktIZGwtX3FOMU5tZnNzc1c2c2p0VjdnUWdVdWVrbnFTWmhXM3JtWERmUzROV0duNDZlNWZMZnNSOGhGOW1iRFFMeFNUMWxYSXBJOWRpeHhiS2dkRWU2SlZPNzlJZzVQZVVoVEIzUjZUTkh6ZkR3QUZCbFJrOU82dGgyeFJGa3hra1hYUFI3RGZhSHZBMW1ueXZ0ZzNwOWlKeVFQVXBiYUNVRHltT1JTMDVMZXR0Z2dr?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://megapolitan.kompas.com",
+  "published_at": "2026-12-17T01:05:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-17T01:15:32.442Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

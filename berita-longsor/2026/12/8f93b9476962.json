@@ -1,0 +1,36 @@
+{
+  "guid": "CBMixgFBVV95cUxOVzJCZXZjSXN6aGJUclhkbHpqdHZoR3lRUUR0cXJDWGQ5NlNBVHVPa2lva0I5a3Q2Mm1pcFV1X3kzU3pSY3NIcWotZGtYWXVsUHBwS3FPLTdyUXlSZkNKY2xtUlhFLXRlZ2QtZXdmb3gtYzdDZGRiUmw2NG9RZHBsdER6NFhMcmtZQWVVbTJfcThuWkdNaHd4WWRVLUUxT3pSc0V4YjN6cFZBaW85NzRZNjRiVkJXcVd4b1RraV9HXzZmQ3NMeGc",
+  "title": "Hujan Picu 23 Kejadian Bencana di Sukabumi dan Bogor, Banjir hingga Longsor - Pikiran Rakyat Koran",
+  "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOVzJCZXZjSXN6aGJUclhkbHpqdHZoR3lRUUR0cXJDWGQ5NlNBVHVPa2lva0I5a3Q2Mm1pcFV1X3kzU3pSY3NIcWotZGtYWXVsUHBwS3FPLTdyUXlSZkNKY2xtUlhFLXRlZ2QtZXdmb3gtYzdDZGRiUmw2NG9RZHBsdER6NFhMcmtZQWVVbTJfcThuWkdNaHd4WWRVLUUxT3pSc0V4YjN6cFZBaW85NzRZNjRiVkJXcVd4b1RraV9HXzZmQ3NMeGc?oc=5",
+  "source": "Pikiran Rakyat Koran",
+  "source_url": "https://koran.pikiran-rakyat.com",
+  "published_at": "2026-12-16T22:00:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-17T01:15:32.442Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
