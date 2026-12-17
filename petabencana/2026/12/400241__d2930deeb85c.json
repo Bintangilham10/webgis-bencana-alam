@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-17T00:00:59.426Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        113.2606160586,
+        -7.9491949935
+      ]
+    },
+    "properties": {
+      "pkey": "400241",
+      "created_at": "2026-12-16T23:54:49.646Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "e5bede4a-ac97-4733-844d-f844a4b99cc1",
+      "image_url": "https://images.petabencana.id/e5bede4a-ac97-4733-844d-f844a4b99cc1.jpg",
+      "disaster_type": "flood",
+      "is_training": true,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 100
+      },
+      "tags": {
+        "city": "LUMAJANG",
+        "district_id": null,
+        "region_code": "3508",
+        "local_area_id": null,
+        "instance_region_code": "ID-JI"
+      },
+      "title": null,
+      "text": "Butuhbantuan ",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
