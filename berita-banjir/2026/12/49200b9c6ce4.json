@@ -1,0 +1,31 @@
+{
+  "guid": "CBMi9wFBVV95cUxOU3p5cXI0TVVxdzNZWHA2bmtaR0Z3ZEdScGhtekl1UHlTc19MZFFiM3VDUUVVemMyUWoxQXdlZ2s3ZVlQcjJfTkwyNzJCQ3Vrb2daUENvME45YUlpY2EwMzJFOFV2WFlxekdBbUtoSHFaeUJHOHhkUFlRYV9pbVlpRmJGUzhVaWxkTm8zNldhZ0FQTksxWWdTTlRzRDE2MlA4TU5ONU5uY2VxeTdqSDZuRkFqaXBmOUJNSEpraWhqUXdZdGp1Tm5ZMUNtcjM5b21NOHVxX3VueS1WRklRN280OTAybVVsTTB4QVhRTzVveVRjWFpycGRv",
+  "title": "Kapolres Metro Bekasi Kota Turun Langsung ke Lokasi Banjir Teluk Pucung, Salurkan Bantuan untuk Warga Terdampak - Media Budaya Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOU3p5cXI0TVVxdzNZWHA2bmtaR0Z3ZEdScGhtekl1UHlTc19MZFFiM3VDUUVVemMyUWoxQXdlZ2s3ZVlQcjJfTkwyNzJCQ3Vrb2daUENvME45YUlpY2EwMzJFOFV2WFlxekdBbUtoSHFaeUJHOHhkUFlRYV9pbVlpRmJGUzhVaWxkTm8zNldhZ0FQTksxWWdTTlRzRDE2MlA4TU5ONU5uY2VxeTdqSDZuRkFqaXBmOUJNSEpraWhqUXdZdGp1Tm5ZMUNtcjM5b21NOHVxX3VueS1WRklRN280OTAybVVsTTB4QVhRTzVveVRjWFpycGRv?oc=5",
+  "source": "Media Budaya Indonesia",
+  "source_url": "https://mediabudayaindonesia.com",
+  "published_at": "2026-12-17T11:20:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T13:45:38.490Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "18.72",
+      "nama": "Kota Metro",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

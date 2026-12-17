@@ -1,0 +1,36 @@
+{
+  "guid": "CBMia0FVX3lxTE1YNXhfMWREcEpoRVF4NlhUak1VM2pnS1RjTi10VW1odl95dDFqTzBJaTd5azl1ZkVxNmVzaEtsdGJpbTNod0Izd3M0NkhueW9uYWZXRTl6aTJTV0FLdXdNV1JwQXloZ2JadFdz",
+  "title": "Banjir Rendam Permukiman Jakarta Bogor dan Bekasi - Lensa Hukum",
+  "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1YNXhfMWREcEpoRVF4NlhUak1VM2pnS1RjTi10VW1odl95dDFqTzBJaTd5azl1ZkVxNmVzaEtsdGJpbTNod0Izd3M0NkhueW9uYWZXRTl6aTJTV0FLdXdNV1JwQXloZ2JadFdz?oc=5",
+  "source": "Lensa Hukum",
+  "source_url": "https://lensahukum.co.id",
+  "published_at": "2026-12-17T03:20:26.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-17T13:45:38.490Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

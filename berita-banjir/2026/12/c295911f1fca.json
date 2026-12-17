@@ -1,0 +1,38 @@
+{
+  "guid": "CBMi1wFBVV95cUxNOVJtUGxHR1Njc0l5bnlYc3NDWnZmNXctaTQ4RHlwR0VibFA3TkFfQTU1TnpzdDVkU09tRVhiLVVRN0RBYzc4RWg1WG9naEZUbl9fWWpDZ0M4Z3JjVDZ5d0dDYVRsa0k3cXVzdHN4cnktU09tUzRnMWgxUEpkTFNBQ2R0dERfaVJ5MHYxY3pGMWFuajdMVkZ2bHR1dWVRRTBqZ3o0NjZ3X2JaRHAyVHJ2azRIUzAwMGM0SDhweURhQ2tMejdDb2ozMWVrdWtwcm9GN1VuLXB5d9IB3AFBVV95cUxQVV9QcW9TZUNfVldXQ3NNNDVNNmRMUWZoYmxZOWxMYmwyZDlpcE4yd3U0di1EQVZ5SG9YcktjLWp0QUFZRGtKUVFmZVhrQnZPbzBBWU5LWnVIZlp5LWZFbFZpRTdXZ0ltWmF3ZXRZTTNTOW0tSnVWVEtuTEN4cXlNRU9wRVduamlqTG1OWmJkUTNMazNPa1NSS29ERk5weGJRaGFDX1N4YU1oS21fZmt4eGg5TWtSak93SmZ6QllPNzVQOWZmRkVzQnhsUmRrUnhreU5FUFZCWU0xNXFn",
+  "title": "Banjir Bandang Terjang Sejumlah Desa di Batang Asai Sarolangun, Listrik Padam dan Akses Terganggu - Metro Jambi - Metro Jambi",
+  "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNOVJtUGxHR1Njc0l5bnlYc3NDWnZmNXctaTQ4RHlwR0VibFA3TkFfQTU1TnpzdDVkU09tRVhiLVVRN0RBYzc4RWg1WG9naEZUbl9fWWpDZ0M4Z3JjVDZ5d0dDYVRsa0k3cXVzdHN4cnktU09tUzRnMWgxUEpkTFNBQ2R0dERfaVJ5MHYxY3pGMWFuajdMVkZ2bHR1dWVRRTBqZ3o0NjZ3X2JaRHAyVHJ2azRIUzAwMGM0SDhweURhQ2tMejdDb2ozMWVrdWtwcm9GN1VuLXB5d9IB3AFBVV95cUxQVV9QcW9TZUNfVldXQ3NNNDVNNmRMUWZoYmxZOWxMYmwyZDlpcE4yd3U0di1EQVZ5SG9YcktjLWp0QUFZRGtKUVFmZVhrQnZPbzBBWU5LWnVIZlp5LWZFbFZpRTdXZ0ltWmF3ZXRZTTNTOW0tSnVWVEtuTEN4cXlNRU9wRVduamlqTG1OWmJkUTNMazNPa1NSS29ERk5weGJRaGFDX1N4YU1oS21fZmt4eGg5TWtSak93SmZ6QllPNzVQOWZmRkVzQnhsUmRrUnhreU5FUFZCWU0xNXFn?oc=5",
+  "source": "Metro Jambi",
+  "source_url": "https://www.metrojambi.com",
+  "published_at": "2026-12-17T05:07:14.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-17T13:45:38.490Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "15.03",
+      "nama": "Kabupaten Sarolangun",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.25",
+      "nama": "Kabupaten Batang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "18.72",
+      "nama": "Kota Metro",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}

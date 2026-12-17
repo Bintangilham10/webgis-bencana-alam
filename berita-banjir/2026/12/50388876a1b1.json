@@ -1,0 +1,26 @@
+{
+  "guid": "CBMirgFBVV95cUxQZDAycUJWdDRvWWFiSUYzQzB3eFRrRWVRRDBnbEJXa1RjSWlybTBUWFFzWGo2U01hVGpWdkU2bEFJaFVXenJ5b0lGUkM0am43OTExTVFpd3BlS25hTWF1VUR2OEdHMmQzMi1yNk5IeG9MNDlRdWRObGxJXzRVTlctVjdBU3dxalV4b2pGYzdFR0NBZjIyUFJEXzM0QWo3U2JjcDJSWWxsQ2w1RkF6V0E",
+  "title": "Banjir Dayeuhkolot, Bandung, Rendam Empat Desa dan Kelurahan, 1.063 Warga Terdampak - VOI.ID",
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZDAycUJWdDRvWWFiSUYzQzB3eFRrRWVRRDBnbEJXa1RjSWlybTBUWFFzWGo2U01hVGpWdkU2bEFJaFVXenJ5b0lGUkM0am43OTExTVFpd3BlS25hTWF1VUR2OEdHMmQzMi1yNk5IeG9MNDlRdWRObGxJXzRVTlctVjdBU3dxalV4b2pGYzdFR0NBZjIyUFJEXzM0QWo3U2JjcDJSWWxsQ2w1RkF6V0E?oc=5",
+  "source": "VOI.ID",
+  "source_url": "https://voi.id",
+  "published_at": "2026-12-17T11:15:00.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-17T13:45:38.490Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

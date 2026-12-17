@@ -1,0 +1,31 @@
+{
+  "guid": "CBMi0wFBVV95cUxNRS1DNUh2NHlHRkpSMTNENkhFMlBNbF9GMTIwN2N5ZUlvV2JETEdoVlVJRWxkR2YyQXFvSXVJZS1zanpsYW5GV3dEUWYwQmdldWVyOHl5Qk04clJHc2ZzR3pmU3VFM0NqVDA3THA1OHMzdUlFdl9ZaTFqeURzRlVBWFhxRWI0eW1BNW9mYmw0V1ptYnBOYlJYNjROMDJfNVNOTWxSVTlVZEpaTlQ2ejZRbW5zaC1xYTRDYmxFYjJZT2JFTS1CU3JORFctTGlUOWhmMEtJ",
+  "title": "Foto : Dari Depok hingga Tangerang, Sejumlah Perumahan Terendam Banjir Ada yang Sampai 1 Meter Halaman 1 - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNRS1DNUh2NHlHRkpSMTNENkhFMlBNbF9GMTIwN2N5ZUlvV2JETEdoVlVJRWxkR2YyQXFvSXVJZS1zanpsYW5GV3dEUWYwQmdldWVyOHl5Qk04clJHc2ZzR3pmU3VFM0NqVDA3THA1OHMzdUlFdl9ZaTFqeURzRlVBWFhxRWI0eW1BNW9mYmw0V1ptYnBOYlJYNjROMDJfNVNOTWxSVTlVZEpaTlQ2ejZRbW5zaC1xYTRDYmxFYjJZT2JFTS1CU3JORFctTGlUOWhmMEtJ?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://www.kompas.com",
+  "published_at": "2026-12-17T12:01:53.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-17T13:45:38.490Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.76",
+      "nama": "Kota Depok",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

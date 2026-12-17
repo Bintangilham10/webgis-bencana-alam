@@ -1,0 +1,26 @@
+{
+  "guid": "CBMilAFBVV95cUxOYTdzb3lBeEhBNXk1Ul84ZmZMOTFaRG5NZExJa1NCT3Y3ZzNfQ0JaUkpLWXRhR19oWHpsVElmZE43Q0pkMmhUOVFoQlFOc2tHVEIwcHN3YWxzd21CdmlFMEVLN19aNzhPZUlaN09HYnRwbWMwYUYxWTMyZG5YeldLTjRncW55a0dzNUhUNE5tRkJUbVV6",
+  "title": "1.063 Warga Dayeuhkolot Bandung Terdampak Banjir - MetroTVNews.com",
+  "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOYTdzb3lBeEhBNXk1Ul84ZmZMOTFaRG5NZExJa1NCT3Y3ZzNfQ0JaUkpLWXRhR19oWHpsVElmZE43Q0pkMmhUOVFoQlFOc2tHVEIwcHN3YWxzd21CdmlFMEVLN19aNzhPZUlaN09HYnRwbWMwYUYxWTMyZG5YeldLTjRncW55a0dzNUhUNE5tRkJUbVV6?oc=5",
+  "source": "MetroTVNews.com",
+  "source_url": "https://www.metrotvnews.com",
+  "published_at": "2026-12-17T11:32:09.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T13:45:38.490Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

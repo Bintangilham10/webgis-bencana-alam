@@ -1,0 +1,26 @@
+{
+  "guid": "CBMixAFBVV95cUxPUzBIRHdDR1lyMFA2YU1mQ1pSd1hWcktOZW9WaF9hM2t0TmN0TTlqZ2lsUWNCTmRvdHJxSFJkM25WbWtFY1BlMDhETVltd2VGbC02dDNjci1sQTZWRzg0anZJcTRWcmJSUWJ6bmRVbU5pdE4xV2taLS1vNGNxMzBxQzJQUGJHOWRLQktsS3dTN09GNXQwek84RnBQMXVoUEktVUlUaVQyX050ZmdKZEdQREdzek96N0dLc1ZMUFYxUUlHalhQ",
+  "title": "Bekasi Diterjang Banjir - Polisi Tangkap Truk Isi Chip NVIDIA Curian - CNBC Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPUzBIRHdDR1lyMFA2YU1mQ1pSd1hWcktOZW9WaF9hM2t0TmN0TTlqZ2lsUWNCTmRvdHJxSFJkM25WbWtFY1BlMDhETVltd2VGbC02dDNjci1sQTZWRzg0anZJcTRWcmJSUWJ6bmRVbU5pdE4xV2taLS1vNGNxMzBxQzJQUGJHOWRLQktsS3dTN09GNXQwek84RnBQMXVoUEktVUlUaVQyX050ZmdKZEdQREdzek96N0dLc1ZMUFYxUUlHalhQ?oc=5",
+  "source": "CNBC Indonesia",
+  "source_url": "https://www.cnbcindonesia.com",
+  "published_at": "2026-12-17T11:14:02.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T13:45:38.490Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

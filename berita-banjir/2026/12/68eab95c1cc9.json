@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi3gFBVV95cUxPUXloWU5ONkF1Q09lZTdPQVUtRk9USlBVc3FpNktJY3pQYWlzUGlPZHlIYTNfZTFqZWVYaUxQc0s0d3FlRTNjMC1POGNsSXVXM3VBb1p4VmxUdnJIU2JLdVNXalM3VlJxdVRVWmtOdV80eVFmUWFQUHZyWWN4RWdubzk1VlVoUUtZMjhvam9PLThzcUtJaEFxUmxvVUs1WUZQT0NIdUh3SVBTOVhWc19zNDZTTmtIMFZYWlBrZ2JJZThSMWxHSW1kaC1TS2t6WXNSdjBWdi01NUZ5NVJITGc",
+  "title": "Kementerian PU Kerahkan Alat Berat Tangani Banjir di Parung Panjang Bogor dan Siapkan Normalisasi Su - Sahabat PU",
+  "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPUXloWU5ONkF1Q09lZTdPQVUtRk9USlBVc3FpNktJY3pQYWlzUGlPZHlIYTNfZTFqZWVYaUxQc0s0d3FlRTNjMC1POGNsSXVXM3VBb1p4VmxUdnJIU2JLdVNXalM3VlJxdVRVWmtOdV80eVFmUWFQUHZyWWN4RWdubzk1VlVoUUtZMjhvam9PLThzcUtJaEFxUmxvVUs1WUZQT0NIdUh3SVBTOVhWc19zNDZTTmtIMFZYWlBrZ2JJZThSMWxHSW1kaC1TS2t6WXNSdjBWdi01NUZ5NVJITGc?oc=5",
+  "source": "Sahabat PU",
+  "source_url": "https://sahabat.pu.go.id",
+  "published_at": "2026-12-17T10:31:14.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T13:45:38.490Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

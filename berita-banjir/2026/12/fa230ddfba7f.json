@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiqAFBVV95cUxPYXpFblB0SVlwa2pDNEVEZ2l0ZWZDdFNrY0ZfU2Y5VkNOWWlLdXlZRVBXWWRMQ285cXAwajR1SzZqMGFRNW1IMWViYkpmU2wtbld0MzdQT1VDcFpWcjhmaTd5ZE9TdnBQdzM0M3hHX1JDWFRuSDM4UUVYclg5YmR6QVhPNUhSSGc2TjVLRURPbTJ1TlBRNVNNVUdyU2I1WE5yVWZ3TElLSmc",
+  "title": "Banjir Rendam Dua Kecamatan di Pesisir Selatan, Jalur Padang-Sungai Penuh Terhambat - Sumbarkita.id",
+  "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYXpFblB0SVlwa2pDNEVEZ2l0ZWZDdFNrY0ZfU2Y5VkNOWWlLdXlZRVBXWWRMQ285cXAwajR1SzZqMGFRNW1IMWViYkpmU2wtbld0MzdQT1VDcFpWcjhmaTd5ZE9TdnBQdzM0M3hHX1JDWFRuSDM4UUVYclg5YmR6QVhPNUhSSGc2TjVLRURPbTJ1TlBRNVNNVUdyU2I1WE5yVWZ3TElLSmc?oc=5",
+  "source": "Sumbarkita.id",
+  "source_url": "https://sumbarkita.id",
+  "published_at": "2026-12-17T13:34:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-17T13:45:38.490Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.01",
+      "nama": "Kabupaten Pesisir Selatan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.72",
+      "nama": "Kota Sungai Penuh",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

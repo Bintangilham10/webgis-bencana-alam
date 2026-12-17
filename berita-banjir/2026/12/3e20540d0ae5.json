@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiyAFBVV95cUxOajJITG1pZ3NLNU5LdkFobzZzTEpHMXFrenVQd0l4Nmctd3F4NF9mdXFjNG96NmJSbW9MYWlNenBRYmMwWDVkZi1iNkVjX2VBUFkzQlNqS2dKVHZvdWkxaFBDM19jaFFNSkxhX1hFNXpQSjRsNmdMbGxQdkZIWGdfc3U1dFRyQUNhTkQ0bHdwS3l1TTRsRVVrZy01T3R4UDBSVkYwT3RPS3F0Rzl1T1Qzam5mX1BuLXo3VWFNUGxRZEY0NDZ2elUyZQ",
+  "title": "BKS Citeureup Bogor Terendam Banjir, Puluhan Tunawisma hingga ODGJ Dievakuasi - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOajJITG1pZ3NLNU5LdkFobzZzTEpHMXFrenVQd0l4Nmctd3F4NF9mdXFjNG96NmJSbW9MYWlNenBRYmMwWDVkZi1iNkVjX2VBUFkzQlNqS2dKVHZvdWkxaFBDM19jaFFNSkxhX1hFNXpQSjRsNmdMbGxQdkZIWGdfc3U1dFRyQUNhTkQ0bHdwS3l1TTRsRVVrZy01T3R4UDBSVkYwT3RPS3F0Rzl1T1Qzam5mX1BuLXo3VWFNUGxRZEY0NDZ2elUyZQ?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://bandung.kompas.com",
+  "published_at": "2026-12-16T15:37:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-17T13:45:38.490Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
