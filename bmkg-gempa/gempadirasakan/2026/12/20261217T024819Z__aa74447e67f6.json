@@ -1,0 +1,17 @@
+{
+  "feed": "gempadirasakan",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json",
+  "first_seen_at": "2026-12-17T04:00:56.510Z",
+  "data": {
+    "Tanggal": "17 Des 2026",
+    "Jam": "09:48:19 WIB",
+    "DateTime": "2026-12-17T02:48:19+00:00",
+    "Coordinates": "-4.07,121.81",
+    "Lintang": "4.07 LS",
+    "Bujur": "121.81 BT",
+    "Magnitude": "2.8",
+    "Kedalaman": "10 km",
+    "Wilayah": "Pusat gempa berada di darat 9 km Barat Daya Kolaka Timur",
+    "Dirasakan": "II - III Kolaka Timur"
+  }
+}
