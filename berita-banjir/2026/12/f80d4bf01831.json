@@ -1,0 +1,36 @@
+{
+  "guid": "CBMiYEFVX3lxTE5hdHRhMDBfMFVWZEJJczA3Ni1SUEh6bERWWUVlSUswVTV6N2F5S3MweGZ5bC1abVRPbzUwS01icktXV0JReVFETFg0STl6UUF4YkVDVUlJXy1JUWVtMkN1Rg",
+  "title": "Banjir Rendam Bekasi hingga 2 Meter dan Genangi Jakarta serta Bogor - Limapagi",
+  "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5hdHRhMDBfMFVWZEJJczA3Ni1SUEh6bERWWUVlSUswVTV6N2F5S3MweGZ5bC1abVRPbzUwS01icktXV0JReVFETFg0STl6UUF4YkVDVUlJXy1JUWVtMkN1Rg?oc=5",
+  "source": "Limapagi",
+  "source_url": "https://www.limapagi.id",
+  "published_at": "2026-12-17T03:20:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T04:15:43.552Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

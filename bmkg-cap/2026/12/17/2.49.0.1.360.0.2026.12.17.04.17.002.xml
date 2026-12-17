@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.17.04.17.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-17T10:55:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-17T11:00:00+07:00</effective>
+    <expires>2026-12-17T12:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Bengkulu</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 17 December 2026, 11:00 WIB di sebagian wilayah Bengkulu, khususnya di MUARA KEMUMU, SELEBAR, SINDANG BELITI ULU, SINDANG DATARAN, SUKARAJA, TALANG EMPAT.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 17 December 2026, 12:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CBK/2026/12/17/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Bengkulu</areaDesc>
+      <polygon>-3.431,102.855 -3.454,102.846 -3.465,102.848 -3.485,102.840 -3.507,102.837 -3.538,102.841 -3.535,102.827 -3.529,102.824 -3.530,102.810 -3.537,102.797 -3.512,102.760 -3.519,102.745 -3.519,102.735 -3.507,102.737 -3.479,102.754 -3.454,102.758 -3.429,102.792 -3.412,102.805 -3.402,102.825 -3.403,102.835 -3.407,102.841 -3.431,102.855</polygon>
+      <polygon>-3.507,102.737 -3.519,102.735 -3.519,102.745 -3.512,102.760 -3.537,102.797 -3.547,102.775 -3.545,102.747 -3.553,102.722 -3.547,102.707 -3.548,102.681 -3.540,102.680 -3.538,102.663 -3.505,102.685 -3.500,102.696 -3.498,102.731 -3.507,102.737</polygon>
+      <polygon>-3.838,102.512 -3.879,102.516 -3.907,102.507 -3.920,102.473 -3.952,102.451 -3.975,102.422 -3.963,102.414 -3.960,102.405 -3.968,102.399 -3.984,102.360 -3.982,102.326 -3.989,102.322 -3.994,102.313 -3.965,102.283 -3.952,102.277 -3.940,102.279 -3.924,102.269 -3.940,102.288 -3.942,102.304 -3.929,102.315 -3.912,102.316 -3.910,102.333 -3.901,102.348 -3.891,102.344 -3.887,102.347 -3.883,102.378 -3.865,102.396 -3.861,102.406 -3.852,102.430 -3.847,102.438 -3.846,102.473 -3.837,102.492 -3.838,102.512</polygon>
+      <polygon>-3.688,102.747 -3.685,102.725 -3.678,102.716 -3.651,102.720 -3.645,102.717 -3.613,102.688 -3.607,102.667 -3.607,102.667 -3.596,102.660 -3.584,102.660 -3.548,102.681 -3.547,102.707 -3.553,102.722 -3.545,102.747 -3.547,102.775 -3.537,102.797 -3.530,102.810 -3.552,102.811 -3.571,102.797 -3.586,102.794 -3.599,102.806 -3.612,102.807 -3.626,102.798 -3.633,102.779 -3.643,102.766 -3.667,102.752 -3.688,102.747</polygon>
+      <polygon>-3.756,102.383 -3.790,102.388 -3.791,102.401 -3.798,102.401 -3.799,102.374 -3.802,102.374 -3.805,102.419 -3.852,102.430 -3.861,102.406 -3.857,102.384 -3.842,102.359 -3.822,102.359 -3.797,102.350 -3.783,102.340 -3.765,102.334 -3.754,102.333 -3.756,102.344 -3.751,102.358 -3.756,102.383</polygon>
+      <polygon>-3.861,102.406 -3.865,102.396 -3.883,102.378 -3.887,102.347 -3.891,102.339 -3.882,102.336 -3.850,102.308 -3.846,102.306 -3.832,102.318 -3.821,102.319 -3.810,102.331 -3.797,102.350 -3.822,102.359 -3.842,102.359 -3.857,102.384 -3.861,102.406</polygon>
+    </area>
+  </info>
+</alert>

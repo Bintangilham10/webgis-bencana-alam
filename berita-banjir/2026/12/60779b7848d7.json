@@ -1,0 +1,26 @@
+{
+  "guid": "CBMinAFBVV95cUxNQW1GbTk5NzUtdThfSzJzdWxoOEYtT25FMENHSU00YUdWV1B0a2NLOFl2OHpWMXB0ME5ZLTFsQkFmOEFwS0NOUU5PWkxaS1NrVmhacWQzU2M4U1NfTzQyVmh2WlU5c0x4eGdMblBrQUkzdmVzTzR3SWJ3U1BhTlZ6cC0zSmxlY0pMbWtsajJRUW1ETTZwTFVkbW80Y1g",
+  "title": "Update Banjir Bekasi: Air Kali Turun, Genangan Rumah Naik - BeritaSatu.com",
+  "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNQW1GbTk5NzUtdThfSzJzdWxoOEYtT25FMENHSU00YUdWV1B0a2NLOFl2OHpWMXB0ME5ZLTFsQkFmOEFwS0NOUU5PWkxaS1NrVmhacWQzU2M4U1NfTzQyVmh2WlU5c0x4eGdMblBrQUkzdmVzTzR3SWJ3U1BhTlZ6cC0zSmxlY0pMbWtsajJRUW1ETTZwTFVkbW80Y1g?oc=5",
+  "source": "BeritaSatu.com",
+  "source_url": "https://www.beritasatu.com",
+  "published_at": "2026-12-16T22:32:23.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T04:15:43.552Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

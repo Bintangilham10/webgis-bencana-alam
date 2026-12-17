@@ -1,0 +1,26 @@
+{
+  "guid": "CBMihwFBVV95cUxQZHNmdUNCVk52NV92S1dhYzdOdFdWdnloTGFCOGpwRUxIdDFTY0JSa2VYUnR3UW5ZM2dnbmxWUmZ5T1BxTHhkYm8tSFJVV0cybHNnUUxRY0ZYQ0E5U19pTzNkd3hYRFBIaC1GZGJ4VDE2bkN2Zkd1bVVXZmV6LUJNVDJ5MjVJa0XSAYwBQVVfeXFMTi14THg0cnd2aXZNdEEydDVxSVRJS3QyNlQ2OHRqdWN0Q3dsb3ZOOXo1S0dhYm5EV0RnMVhHWnZDRE1CY3hZLUZHdWRiRE1hVEJsUy0xYUlxeE90cDRtVVNCT0V5YTl3MkFMakhqQmhnNGt3VDRiRWYxY0RBVDVKbnFURzcxN1IwZ19QRmk",
+  "title": "BPBD: Banjir Landa Tiga Permukiman di Bekasi - Koran Jakarta",
+  "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQZHNmdUNCVk52NV92S1dhYzdOdFdWdnloTGFCOGpwRUxIdDFTY0JSa2VYUnR3UW5ZM2dnbmxWUmZ5T1BxTHhkYm8tSFJVV0cybHNnUUxRY0ZYQ0E5U19pTzNkd3hYRFBIaC1GZGJ4VDE2bkN2Zkd1bVVXZmV6LUJNVDJ5MjVJa0XSAYwBQVVfeXFMTi14THg0cnd2aXZNdEEydDVxSVRJS3QyNlQ2OHRqdWN0Q3dsb3ZOOXo1S0dhYm5EV0RnMVhHWnZDRE1CY3hZLUZHdWRiRE1hVEJsUy0xYUlxeE90cDRtVVNCT0V5YTl3MkFMakhqQmhnNGt3VDRiRWYxY0RBVDVKbnFURzcxN1IwZ19QRmk?oc=5",
+  "source": "Koran Jakarta",
+  "source_url": "https://koran-jakarta.com",
+  "published_at": "2026-12-17T04:00:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T04:15:43.552Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivgFBVV95cUxPQlFuZzlEMkVqWExNZDdyaU51SUYySzJ3Z2FqT09FUDNlQjRFVlo4ZkxrcDFyMTF3VFd5blFCcENjSTYtZmpPMTI3aGM5RVYwMkc4ejB3OXJ5ZjJNNVhXeElwd0dFN3dVOWFaX2dVSGR0WXBzSU9XTWtadmhKZ08zY1ZXaXZmZ2MtdHBGRlpoNkMwd2d1UXRTdHpVU2lmWFdaa2dTbzFWcG52UTJaU2hqeXh2Y29MY2gtZndaM0Zn",
+  "title": "Video: Pagi Ini Sejumlah Wilayah Bekasi Masih Banjir, Begini Kondisinya - 20detik",
+  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPQlFuZzlEMkVqWExNZDdyaU51SUYySzJ3Z2FqT09FUDNlQjRFVlo4ZkxrcDFyMTF3VFd5blFCcENjSTYtZmpPMTI3aGM5RVYwMkc4ejB3OXJ5ZjJNNVhXeElwd0dFN3dVOWFaX2dVSGR0WXBzSU9XTWtadmhKZ08zY1ZXaXZmZ2MtdHBGRlpoNkMwd2d1UXRTdHpVU2lmWFdaa2dTbzFWcG52UTJaU2hqeXh2Y29MY2gtZndaM0Zn?oc=5",
+  "source": "20detik",
+  "source_url": "https://20.detik.com",
+  "published_at": "2026-12-17T03:19:38.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T04:15:43.552Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

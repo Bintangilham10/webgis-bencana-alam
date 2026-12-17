@@ -1,0 +1,23 @@
+{
+  "guid": "CBMirgFBVV95cUxOQ252eUlVVi0wV29zVEpyXy1kRkF1UFBuZENwa29zWHprVl9zTTNNaVB1c0VqZkw5Qks4UVhUQnZ3eF9LZEkwQ3dNR1N0UGI0bGdFbmVIUTlKcTVkbHVuQWN2b3RqelZZb0lGTHR1TU81R21PeDM5SVROMi03M0hhbUZzMFNBdTJtZTlkaWxlbkhmelQ5S2VWNDNfOERFOTFhcVBUZDNvaVBKNy1mMEE",
+  "title": "BNPB Petakan 70 Daerah Rawan Bencana Jelang Nataru, Banjir Bengkulu Utara Rendam 254 Rumah - Aktual.com",
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOQ252eUlVVi0wV29zVEpyXy1kRkF1UFBuZENwa29zWHprVl9zTTNNaVB1c0VqZkw5Qks4UVhUQnZ3eF9LZEkwQ3dNR1N0UGI0bGdFbmVIUTlKcTVkbHVuQWN2b3RqelZZb0lGTHR1TU81R21PeDM5SVROMi03M0hhbUZzMFNBdTJtZTlkaWxlbkhmelQ5S2VWNDNfOERFOTFhcVBUZDNvaVBKNy1mMEE?oc=5",
+  "source": "Aktual.com",
+  "source_url": "https://aktual.com",
+  "published_at": "2026-12-17T03:00:34.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T04:15:43.552Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "17.03",
+      "nama": "Kabupaten Bengkulu Utara",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu"
+  ]
+}

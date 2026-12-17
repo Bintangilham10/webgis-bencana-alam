@@ -1,0 +1,26 @@
+{
+  "guid": "CBMijAFBVV95cUxNRmxLa29pb3gyV2p6d1BRTjhIYjM4YXVydHV6V29NWEpaRl9xUko5VUw0TzI0bjhQRlhjRC0yZlI1RS1nVkcyUW9rb0lBZWpsT1Nfc1FzY1IzR2cxNklMM1VoUU9JQmdrWEdnMUdCZFZKa2ZvSEIxdENXOFE4U3B6VHQ2bHJCZzlESFl0Yw",
+  "title": "Hujan Deras Semalam Guyur Pasuruan, Banjir Rendam 4 Kecamatan - beritajatim.com",
+  "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNRmxLa29pb3gyV2p6d1BRTjhIYjM4YXVydHV6V29NWEpaRl9xUko5VUw0TzI0bjhQRlhjRC0yZlI1RS1nVkcyUW9rb0lBZWpsT1Nfc1FzY1IzR2cxNklMM1VoUU9JQmdrWEdnMUdCZFZKa2ZvSEIxdENXOFE4U3B6VHQ2bHJCZzlESFl0Yw?oc=5",
+  "source": "beritajatim.com",
+  "source_url": "https://beritajatim.com",
+  "published_at": "2026-12-17T01:52:23.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-17T04:15:43.552Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

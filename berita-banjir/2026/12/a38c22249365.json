@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiogFBVV95cUxOdUtRRW9kamtFaGR6UHZZQkhraGlGSTFaQ3kyTlpVb0NwTG9wVlVlY3pJMVdJc3FhLWtENmpkZkUxUWJUaVJEV3p2QUtCLXVySEVVOEZFVElmc0ZVMzdlbk1FZ05ZcFozbVBIVnpXMUsyR2RGR3dKQWRSQVlxakpDNXhLXzFJTlRsamVMUzJlV1o5Ny1VREFuWHZYWk9HQjZpemfSAacBQVVfeXFMTy1lREZ1aGtTTk94ZG0tWUs2dGlqVEFUMUh2M2hYcG9pcEhDREFPZGk5cDgtTThzTEZuYXROV3R5a282QVN6dnpZalpZdVdmYUVhNThCeDJUV251M0t3UnhWeGxFN05jeTZqR1FnbGE4R0pWdThva3FscVdpMXF6TVFYN2pLM3JjT3Q1TTBGczRlX01PR3FqTmtrU3JuYU9PVndGV1M5VHc",
+  "title": "Banjir Rendam Sejumlah Wilayah Bekasi, Warga Dievakuasi Petugas Gabungan - FIN.CO.ID",
+  "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOdUtRRW9kamtFaGR6UHZZQkhraGlGSTFaQ3kyTlpVb0NwTG9wVlVlY3pJMVdJc3FhLWtENmpkZkUxUWJUaVJEV3p2QUtCLXVySEVVOEZFVElmc0ZVMzdlbk1FZ05ZcFozbVBIVnpXMUsyR2RGR3dKQWRSQVlxakpDNXhLXzFJTlRsamVMUzJlV1o5Ny1VREFuWHZYWk9HQjZpemfSAacBQVVfeXFMTy1lREZ1aGtTTk94ZG0tWUs2dGlqVEFUMUh2M2hYcG9pcEhDREFPZGk5cDgtTThzTEZuYXROV3R5a282QVN6dnpZalpZdVdmYUVhNThCeDJUV251M0t3UnhWeGxFN05jeTZqR1FnbGE4R0pWdThva3FscVdpMXF6TVFYN2pLM3JjT3Q1TTBGczRlX01PR3FqTmtrU3JuYU9PVndGV1M5VHc?oc=5",
+  "source": "FIN.CO.ID",
+  "source_url": "https://fin.co.id",
+  "published_at": "2026-12-17T02:43:25.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-17T04:15:43.552Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

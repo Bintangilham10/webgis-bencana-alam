@@ -1,0 +1,21 @@
+{
+  "guid": "CBMifEFVX3lxTFAwdldTd2RzUGFSNXBHdzZMWk5EamZCQTVGTHFPbjR5SjI2TExzMzhLbjNFeHBBaGtLdE1oVEcwMkFNNENhdHQ1XzdmWGE5TEQ2aTd2eU94S3NERUg0eWVXbnd1LVRsSDExV1RHWE4yQzlWTU5xZlV1aXVucm8",
+  "title": "Mekarjaya Depok Petakan Empat RW Rawan Banjir - Pemerintah Kota Depok",
+  "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFAwdldTd2RzUGFSNXBHdzZMWk5EamZCQTVGTHFPbjR5SjI2TExzMzhLbjNFeHBBaGtLdE1oVEcwMkFNNENhdHQ1XzdmWGE5TEQ2aTd2eU94S3NERUg0eWVXbnd1LVRsSDExV1RHWE4yQzlWTU5xZlV1aXVucm8?oc=5",
+  "source": "Pemerintah Kota Depok",
+  "source_url": "https://berita.depok.go.id",
+  "published_at": "2026-12-17T01:46:12.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T04:15:43.552Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.76",
+      "nama": "Kota Depok",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

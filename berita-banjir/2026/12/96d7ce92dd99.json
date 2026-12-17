@@ -1,0 +1,26 @@
+{
+  "guid": "CBMikwFBVV95cUxQR1Q3eFRiU0lYdGJqd2dtSHowaXI4dHlzR0hGemNUS3FkQU41bHhCWW1WTXFsQ3F3a2treFoyUTFvWEEzOTlUSFlRM3lHa2xYSlRySVhYYkZqamxOa0FvTS1DaDJ5S3hSYTNpVUhEc0JLRGZUSUZ4Rml2aXZJSnNZaG9xMEhSOTEyb2YtN04yT2syYkU",
+  "title": "Banjir Terjang BKS Citeureup Bogor, Puluhan Warga Binaan Dievakuasi - juru ketik",
+  "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQR1Q3eFRiU0lYdGJqd2dtSHowaXI4dHlzR0hGemNUS3FkQU41bHhCWW1WTXFsQ3F3a2treFoyUTFvWEEzOTlUSFlRM3lHa2xYSlRySVhYYkZqamxOa0FvTS1DaDJ5S3hSYTNpVUhEc0JLRGZUSUZ4Rml2aXZJSnNZaG9xMEhSOTEyb2YtN04yT2syYkU?oc=5",
+  "source": "juru ketik",
+  "source_url": "https://juruketik.com",
+  "published_at": "2026-12-17T03:53:06.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T04:15:43.552Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

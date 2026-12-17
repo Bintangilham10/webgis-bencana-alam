@@ -1,0 +1,26 @@
+{
+  "guid": "CBMidkFVX3lxTE5lWnB0OGhXS0dxb1M3MGk0YnQtU1REVFk4VURKZVJENDAwRE1qek5WLU0ycnN1bkVOQUF1SVhwMld1dVZaV2k4clM2ZGYtem9KQTQ4d1IxY0VNWTZabWJRVmF3azMtSWdoZWhJZHZSR3VEZDFCY0E",
+  "title": "Banjir Rendam 79 RT di Jakarta dan Permukiman Bogor - BeritaJejaring.co.id",
+  "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5lWnB0OGhXS0dxb1M3MGk0YnQtU1REVFk4VURKZVJENDAwRE1qek5WLU0ycnN1bkVOQUF1SVhwMld1dVZaV2k4clM2ZGYtem9KQTQ4d1IxY0VNWTZabWJRVmF3azMtSWdoZWhJZHZSR3VEZDFCY0E?oc=5",
+  "source": "BeritaJejaring.co.id",
+  "source_url": "https://beritajejaring.co.id",
+  "published_at": "2026-12-17T03:25:19.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-17T04:15:43.552Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

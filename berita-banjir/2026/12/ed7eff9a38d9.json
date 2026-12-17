@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivgFBVV95cUxNWWZDZ0sxMF8zU3pJRWlVU1pYdEhZVU8tSXRWNEJsTXA3N3c1ZC1kVWE1bVdZOXBlUjhrMWtwOHgzdnRPUDNsczFON0FPTmRJREdLYV9nY3IyN3ItazR1VnRWc0o4T2Zsc2xXWGVockpYWTUyZU1Jd0RVVG9US295THpSeUU5ejB3RXZOU2w1c0cwTmI3Zmx5X3BTUWdCN190SFJ0RmZQcUlxbklHZ0I2OE9NcUlZVm04QkNwM3lR0gHDAUFVX3lxTE56TGV2c1E0eFhScEpwc1VUVzdGMXNZZk9aS0JvcDkxaTF1M1BRalcxLWJFeksybEFpM21kNXllcXRGaXN4N0xabWZ3QVpoNnQ4TWlLZlJVdWdRSTFTZGFSeXBueWxPS1FDdDdRa0FiaE45ZHhnenlrb3lNQVV0ZnpEYnB5QkcxUGVsa3I0X09fS1ZEOTI2LXFSVGxkRnVGejhrbVJKUjdVLU5LdkxxNXBPd1kzT0NpdjIydEdIaGYzQWNtNA",
+  "title": "Sekolah Terendam Banjir, Puluhan Siswa di Mojokerto Terpaksa Absen - Radar Mojokerto",
+  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWWZDZ0sxMF8zU3pJRWlVU1pYdEhZVU8tSXRWNEJsTXA3N3c1ZC1kVWE1bVdZOXBlUjhrMWtwOHgzdnRPUDNsczFON0FPTmRJREdLYV9nY3IyN3ItazR1VnRWc0o4T2Zsc2xXWGVockpYWTUyZU1Jd0RVVG9US295THpSeUU5ejB3RXZOU2w1c0cwTmI3Zmx5X3BTUWdCN190SFJ0RmZQcUlxbklHZ0I2OE9NcUlZVm04QkNwM3lR0gHDAUFVX3lxTE56TGV2c1E0eFhScEpwc1VUVzdGMXNZZk9aS0JvcDkxaTF1M1BRalcxLWJFeksybEFpM21kNXllcXRGaXN4N0xabWZ3QVpoNnQ4TWlLZlJVdWdRSTFTZGFSeXBueWxPS1FDdDdRa0FiaE45ZHhnenlrb3lNQVV0ZnpEYnB5QkcxUGVsa3I0X09fS1ZEOTI2LXFSVGxkRnVGejhrbVJKUjdVLU5LdkxxNXBPd1kzT0NpdjIydEdIaGYzQWNtNA?oc=5",
+  "source": "Radar Mojokerto",
+  "source_url": "https://radarmojokerto.jawapos.com",
+  "published_at": "2026-12-17T01:34:26.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T04:15:43.552Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.16",
+      "nama": "Kabupaten Mojokerto",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.76",
+      "nama": "Kota Mojokerto",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

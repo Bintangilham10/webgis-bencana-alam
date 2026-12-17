@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiggFBVV95cUxOaGFKdHJOMDF5dTM4YXY1OFIwYndaSmtSNGNhekxYRUFwVE53SXVXR09BX1NQTWpyakNucnBtRlpSUnY4SGJST1BXOEx6SGw5LXM5VFFHaXFkbGFOQmpDVlZ3dGpVUnR2SVA2WHZseFZ6ZlZtWC1pUW5rdUlYS082WVBB",
+  "title": "Banjir Kembali Rendam Bekasi, Air Nyaris Sentuh Atap Rumah - garuda tv",
+  "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOaGFKdHJOMDF5dTM4YXY1OFIwYndaSmtSNGNhekxYRUFwVE53SXVXR09BX1NQTWpyakNucnBtRlpSUnY4SGJST1BXOEx6SGw5LXM5VFFHaXFkbGFOQmpDVlZ3dGpVUnR2SVA2WHZseFZ6ZlZtWC1pUW5rdUlYS082WVBB?oc=5",
+  "source": "garuda tv",
+  "source_url": "https://garuda.tv",
+  "published_at": "2026-12-17T02:56:59.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-17T04:15:43.552Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

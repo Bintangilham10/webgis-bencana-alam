@@ -1,0 +1,33 @@
+{
+  "guid": "CBMixgFBVV95cUxQN05taWpXMmFnWXhFUm1sYUNsRXFoZ216a0RNVG9TckNHblhxZHlQRDhIS0ZrOVJYOEZUZkJLUWZHbnZoMDBabF95ckVJNUpNNm16ZUtRLWc3ZXZHVkRXMEgxazlqTGs4UWI2NE5GRkh3emt2aUhRazV0V0FwdjR1eC1ORlYyRks1ZFhRU2hObzhwLTFFZnRIQm1kN0JMMFdYSE1NZjByQXA2VGk1bU5VX01MTWFFMzVlWmN3R0RQa2hDODQ0NVE",
+  "title": "BPBD Sumsel: Muara Enim, Musi Rawas Utara, OKU, Musi Banyuasin, siaga banjir dan longsor - ANTARA News Sumsel",
+  "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQN05taWpXMmFnWXhFUm1sYUNsRXFoZ216a0RNVG9TckNHblhxZHlQRDhIS0ZrOVJYOEZUZkJLUWZHbnZoMDBabF95ckVJNUpNNm16ZUtRLWc3ZXZHVkRXMEgxazlqTGs4UWI2NE5GRkh3emt2aUhRazV0V0FwdjR1eC1ORlYyRks1ZFhRU2hObzhwLTFFZnRIQm1kN0JMMFdYSE1NZjByQXA2VGk1bU5VX01MTWFFMzVlWmN3R0RQa2hDODQ0NVE?oc=5",
+  "source": "ANTARA News Sumsel",
+  "source_url": "https://sumsel.antaranews.com",
+  "published_at": "2026-12-17T02:07:24.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-17T04:15:43.552Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "16.13",
+      "nama": "Kabupaten Musi Rawas Utara",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "16.06",
+      "nama": "Kabupaten Musi Banyuasin",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "16.03",
+      "nama": "Kabupaten Muara Enim",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Sumatera Selatan"
+  ]
+}

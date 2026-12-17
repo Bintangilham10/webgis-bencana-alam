@@ -1,0 +1,26 @@
+{
+  "guid": "CBMib0FVX3lxTE9XbmgyaWk0X1RhdFRzWDlEQi14amdfaGJkOTh6RE5Ga2h4VzZraW5BbEo4bDBIQ3VGcXJLcXVkcWlVQlVvUWNmM3p6RzRPQms4WFlXRVI3Z0pYa213bmFWdUhLal9fWFBmUnh4eHpDRQ",
+  "title": "BPBD Bekasi Evakuasi Warga Terdampak Banjir di Tiga Wilayah - BeritaJejaring.co.id",
+  "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9XbmgyaWk0X1RhdFRzWDlEQi14amdfaGJkOTh6RE5Ga2h4VzZraW5BbEo4bDBIQ3VGcXJLcXVkcWlVQlVvUWNmM3p6RzRPQms4WFlXRVI3Z0pYa213bmFWdUhLal9fWFBmUnh4eHpDRQ?oc=5",
+  "source": "BeritaJejaring.co.id",
+  "source_url": "https://beritajejaring.co.id",
+  "published_at": "2026-12-17T03:35:46.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-17T04:15:43.552Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

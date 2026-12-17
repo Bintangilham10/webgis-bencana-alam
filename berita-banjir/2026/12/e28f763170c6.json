@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiZ0FVX3lxTE1hZ0s2TU5mRmtKT01PeFZWRklKd09XNVVHWWZIM0xWOVdwb2tzQkNIbTg3X1FFamh6YlFJNHV1V2F3SjFvanZ6UU1UVEhRSjlfanVuZ3JpZEJsQ05vR3FldWEtNzhIVjQ",
+  "title": "Banjir Rendam Kampung Lebak Bekasi hingga 2 Meter - BeritaJejaring.co.id",
+  "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1hZ0s2TU5mRmtKT01PeFZWRklKd09XNVVHWWZIM0xWOVdwb2tzQkNIbTg3X1FFamh6YlFJNHV1V2F3SjFvanZ6UU1UVEhRSjlfanVuZ3JpZEJsQ05vR3FldWEtNzhIVjQ?oc=5",
+  "source": "BeritaJejaring.co.id",
+  "source_url": "https://beritajejaring.co.id",
+  "published_at": "2026-12-17T03:22:22.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-17T04:15:43.552Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

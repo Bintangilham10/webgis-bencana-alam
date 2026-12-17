@@ -1,0 +1,36 @@
+{
+  "guid": "CBMiwAFBVV95cUxOZ1lrNTg1QzJSOUV5STMtNUZ3bEdMZUdPT2twcTd3MWYxR0lOSldEZ01NTE4tVTJuZ1hOVFUxaklwUTgxdkNwMXg5MHFiX2Jjd3FERE5oYnhuazBJdTRsYzZObnd3LUR6d3QzMUVaQTFwYVVoYVlGM01adzdRNk8wWHpTNHZmWGZ3WE0tUVg2aDc2RjVxVTQyUW9Wc0hxdzFpLWtyWFdSbnpYRGVWQVNNMi1ZQzE0MzVYdGlqdnRybnY",
+  "title": "Perjalanan KA Pangrango Sukabumi-Bogor Kembali Normal Setelah Dihantam Longsor - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOZ1lrNTg1QzJSOUV5STMtNUZ3bEdMZUdPT2twcTd3MWYxR0lOSldEZ01NTE4tVTJuZ1hOVFUxaklwUTgxdkNwMXg5MHFiX2Jjd3FERE5oYnhuazBJdTRsYzZObnd3LUR6d3QzMUVaQTFwYVVoYVlGM01adzdRNk8wWHpTNHZmWGZ3WE0tUVg2aDc2RjVxVTQyUW9Wc0hxdzFpLWtyWFdSbnpYRGVWQVNNMi1ZQzE0MzVYdGlqdnRybnY?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://bandung.kompas.com",
+  "published_at": "2026-12-17T02:39:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-17T04:15:43.552Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
