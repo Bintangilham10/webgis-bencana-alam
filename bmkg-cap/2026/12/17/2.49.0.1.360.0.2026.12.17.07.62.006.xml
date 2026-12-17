@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.17.07.62.006</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-17T14:30:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-17T14:35:00+07:00</effective>
+    <expires>2026-12-17T16:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Tengah</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 17 December 2026, 14:35 WIB di sebagian wilayah Kalimantan Tengah, khususnya di CEMPAGA, PULAU MALAN, SUKAMARA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 17 December 2026, 16:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKG/2026/12/17/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Tengah</areaDesc>
+      <polygon>-2.176,113.246 -2.186,113.247 -2.203,113.239 -2.248,113.196 -2.290,113.175 -2.322,113.172 -2.370,113.187 -2.363,113.173 -2.354,113.131 -2.354,113.108 -2.366,113.088 -2.374,113.043 -2.391,113.034 -2.385,113.021 -2.380,113.009 -2.389,112.988 -2.365,112.953 -2.325,112.921 -2.305,112.913 -2.287,112.892 -2.264,112.875 -2.239,112.836 -2.217,112.795 -2.180,112.819 -2.132,112.840 -2.155,112.945 -2.160,112.947 -2.161,112.964 -2.168,112.974 -2.163,112.983 -2.165,113.075 -2.174,113.179 -2.176,113.246</polygon>
+      <polygon>-1.589,113.459 -1.616,113.419 -1.691,113.324 -1.758,113.206 -1.760,113.197 -1.782,113.164 -1.815,113.127 -1.795,113.097 -1.768,113.027 -1.718,112.990 -1.689,113.014 -1.603,113.068 -1.563,113.100 -1.542,113.124 -1.516,113.154 -1.440,113.309 -1.485,113.339 -1.526,113.361 -1.561,113.430 -1.578,113.435 -1.589,113.459</polygon>
+      <polygon>-2.648,111.398 -2.653,111.400 -2.735,111.383 -2.759,111.383 -2.768,111.171 -2.774,111.122 -2.801,111.009 -2.799,111.008 -2.786,111.032 -2.782,111.058 -2.768,111.101 -2.742,111.146 -2.694,111.171 -2.682,111.171 -2.672,111.165 -2.670,111.136 -2.666,111.128 -2.653,111.119 -2.643,111.120 -2.624,111.134 -2.611,111.136 -2.595,111.134 -2.542,111.116 -2.515,111.114 -2.484,111.105 -2.454,111.106 -2.425,111.161 -2.410,111.211 -2.389,111.237 -2.373,111.265 -2.373,111.284 -2.447,111.285 -2.542,111.279 -2.580,111.289 -2.594,111.300 -2.618,111.302 -2.626,111.344 -2.646,111.377 -2.648,111.398</polygon>
+    </area>
+  </info>
+</alert>
