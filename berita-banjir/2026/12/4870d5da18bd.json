@@ -1,0 +1,26 @@
+{
+  "guid": "CBMixwFBVV95cUxNdmZxR3dPS2JYcnMxckhWa09ibW8yd05mdzFPTk9yX0ZOZWs4YTV6ZHhyYmtXQ1dmUVdOc3NndldreU1leHVLZ2QzUHJBVG81SDF0Ui1aeTZnN0tseDhpczRXTUZmY1JXYzZveWdsSF9fQkdNX2NGbFJMRFl2Ny1DbFhzWTkyZzhScFdaaU1vVkpOejdJWUlIa0tQNEJTQkUxU1NaQ1JiMDlIRGg0bmZrczhTU3NfRkdUX2JrbFgyc3hqVlpTUER3",
+  "title": "Banjir di Citeureup Bogor Rendam 49 Rumah Warga, Ketinggian Capai 70 Cm - Jawa Pos",
+  "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNdmZxR3dPS2JYcnMxckhWa09ibW8yd05mdzFPTk9yX0ZOZWs4YTV6ZHhyYmtXQ1dmUVdOc3NndldreU1leHVLZ2QzUHJBVG81SDF0Ui1aeTZnN0tseDhpczRXTUZmY1JXYzZveWdsSF9fQkdNX2NGbFJMRFl2Ny1DbFhzWTkyZzhScFdaaU1vVkpOejdJWUlIa0tQNEJTQkUxU1NaQ1JiMDlIRGg0bmZrczhTU3NfRkdUX2JrbFgyc3hqVlpTUER3?oc=5",
+  "source": "Jawa Pos",
+  "source_url": "https://www.jawapos.com",
+  "published_at": "2026-12-17T08:23:05.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-17T10:30:48.688Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

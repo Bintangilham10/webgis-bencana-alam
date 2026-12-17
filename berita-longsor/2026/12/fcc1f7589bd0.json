@@ -1,0 +1,36 @@
+{
+  "guid": "CBMiowFBVV95cUxOcnBCX01pYzZLaXNZQ0xDbkVuUFMwZ09ocHhlUS03X01VRHVwMWhnZVZfUTFGVmJRcXFISG5MekJVSzlmcVZ6OGJEX1N6NXhKU2xxa0FYTTBWS1ZnOGhIRG1wZnZTYm1BSS02aHlqZzNCMEsyZk12NlByQ3hMcm01Q1d6NW52RUc2WEduczJ1dnYxbmN2MEloUVV2QlA2OXozbXVJ",
+  "title": "Rel Tertutup Longsor di Cicurug, KA Pangrango Bogor-Sukabumi Tertahan - MPN Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOcnBCX01pYzZLaXNZQ0xDbkVuUFMwZ09ocHhlUS03X01VRHVwMWhnZVZfUTFGVmJRcXFISG5MekJVSzlmcVZ6OGJEX1N6NXhKU2xxa0FYTTBWS1ZnOGhIRG1wZnZTYm1BSS02aHlqZzNCMEsyZk12NlByQ3hMcm01Q1d6NW52RUc2WEduczJ1dnYxbmN2MEloUVV2QlA2OXozbXVJ?oc=5",
+  "source": "MPN Indonesia",
+  "source_url": "https://mpnindonesia.com",
+  "published_at": "2026-12-17T07:51:34.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-17T10:30:48.688Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

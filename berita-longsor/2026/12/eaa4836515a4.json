@@ -1,0 +1,26 @@
+{
+  "guid": "CBMihAJBVV95cUxOalQwa3Jwb1BQTUU4NkhDclF0TjROYzFXQjRjc1RNVi1rdjhUY1k2SEVCWXhfbkMyLWw4TWk4OElNN0RsN3RsaE1tZE9HaDNNRjNjbGtjdU83VWJ4SFFBLTl0RmRyMlBBVmthLUFsRjVCVU5pOG1aOXhZUDlNRE1KTzQ0dlp1ZjBWQXh1V3F0THBPcTQ0ZVRndU9UWGNraTV2bkQ5NENvSzJQc2cwNXF2TDJxR2syUXI2Z0ktZlM5azVRQ3owajJRX0JGa3VrRWZRcy1hdE9KbUdlOEZ1VEhzUTRTQm45UTZiVkdXWnV3V2Q2WXJ5aHlYa2tjWlZIRldNVFJITA",
+  "title": "Bencana Tanah Longsor Diduga Dipicu Aliran Air di Perumahan Parungkuda, Kapolres Sukabumi Tunggu Hasi Kajian - Media Pakuan",
+  "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOalQwa3Jwb1BQTUU4NkhDclF0TjROYzFXQjRjc1RNVi1rdjhUY1k2SEVCWXhfbkMyLWw4TWk4OElNN0RsN3RsaE1tZE9HaDNNRjNjbGtjdU83VWJ4SFFBLTl0RmRyMlBBVmthLUFsRjVCVU5pOG1aOXhZUDlNRE1KTzQ0dlp1ZjBWQXh1V3F0THBPcTQ0ZVRndU9UWGNraTV2bkQ5NENvSzJQc2cwNXF2TDJxR2syUXI2Z0ktZlM5azVRQ3owajJRX0JGa3VrRWZRcy1hdE9KbUdlOEZ1VEhzUTRTQm45UTZiVkdXWnV3V2Q2WXJ5aHlYa2tjWlZIRldNVFJITA?oc=5",
+  "source": "Media Pakuan",
+  "source_url": "https://mediapakuan.pikiran-rakyat.com",
+  "published_at": "2026-12-17T09:10:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-17T10:30:48.688Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiqgFBVV95cUxPTU8zY1ZuRzZ4ZnhfNFQ1bjFPS3Jjem12bUJhNXN1SUxkbE9sZTYzb25kRGdMZXBGMnI3eTh3bl9YN19NUnBvelpUbnZDUjViekJWNm9SdVVPOHViS0VrUDZrbS1falNVcm81NFlJaWczYk5PenpmQmtyb0FyTzFZNTNzS0RFMWQ3T0x0Z1gwMl9RbkNVekw0VmxrRExKMWhXYU84c0syUjhDdw",
+  "title": "Pakar Ingatkan Risiko dan Penyebab Longsor di Sukabumi - Bloomberg Technoz",
+  "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPTU8zY1ZuRzZ4ZnhfNFQ1bjFPS3Jjem12bUJhNXN1SUxkbE9sZTYzb25kRGdMZXBGMnI3eTh3bl9YN19NUnBvelpUbnZDUjViekJWNm9SdVVPOHViS0VrUDZrbS1falNVcm81NFlJaWczYk5PenpmQmtyb0FyTzFZNTNzS0RFMWQ3T0x0Z1gwMl9RbkNVekw0VmxrRExKMWhXYU84c0syUjhDdw?oc=5",
+  "source": "Bloomberg Technoz",
+  "source_url": "https://www.bloombergtechnoz.com",
+  "published_at": "2026-12-17T08:40:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-17T10:30:48.688Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

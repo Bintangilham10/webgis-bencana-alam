@@ -1,0 +1,36 @@
+{
+  "guid": "CBMisgFBVV95cUxPVmNlaWZkY09XSl8zdDBYSjh5VGZVM2RpMkdJRVd5ZnlFMXE4ZE9YT1p0S3RuYmNTVWVCc1l1akZqa3Q2Q09UeGJ6RE1SSWJFZUgtY1ZnYW9CSXp1Q2Fkd2ZJSXJlZHRqN0lUdEJmR21NcEVlVnAwVmN5S3RtbzdIMFdPNmxXVnpiaTdzRlEwN2tOVEVtd2wyOERYdjI5a0sxMWQ1YU5scXR2SnE2c0NkZUNn",
+  "title": "Pakar Ungkap Dugaan Penyebab Longsor di Jalur Kereta Bogor-Sukabumi - Wartakotalive.com",
+  "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPVmNlaWZkY09XSl8zdDBYSjh5VGZVM2RpMkdJRVd5ZnlFMXE4ZE9YT1p0S3RuYmNTVWVCc1l1akZqa3Q2Q09UeGJ6RE1SSWJFZUgtY1ZnYW9CSXp1Q2Fkd2ZJSXJlZHRqN0lUdEJmR21NcEVlVnAwVmN5S3RtbzdIMFdPNmxXVnpiaTdzRlEwN2tOVEVtd2wyOERYdjI5a0sxMWQ1YU5scXR2SnE2c0NkZUNn?oc=5",
+  "source": "Wartakotalive.com",
+  "source_url": "https://wartakota.tribunnews.com",
+  "published_at": "2026-12-17T09:36:51.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-17T10:30:48.688Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

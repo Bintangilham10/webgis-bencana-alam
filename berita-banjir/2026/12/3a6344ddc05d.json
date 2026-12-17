@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiyAFBVV95cUxOZkk4dGJMbVY1S2tCMDJsV2tlVXhCMjZoT1VNN05HTjd4c2RGenBHTDVfS0NBMm9LZjNwbFJ2YXJqaUlPRXYybDV0MHg0WW5yNVgwb3pGalRPak04YjZfeFFSYjJCcGIwU1d2bFdXRGxzZG9lR0p0NnVCUy11X0tYVi1MYkFUTXBrNlZWYThLUjNieWxtNEY5Q0JKOXNsOWxMY21TWHptZjF5dVl3WlRoLWs0VVdIaHZjeHdBQ3JmNTJVb0t3ZjBncw",
+  "title": "7 Wilayah di Kota Bekasi Sempat Terendam Banjir Luapan Kali Bekasi, Kini Tersisa Dua Titik - Pojok Bekasi",
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZkk4dGJMbVY1S2tCMDJsV2tlVXhCMjZoT1VNN05HTjd4c2RGenBHTDVfS0NBMm9LZjNwbFJ2YXJqaUlPRXYybDV0MHg0WW5yNVgwb3pGalRPak04YjZfeFFSYjJCcGIwU1d2bFdXRGxzZG9lR0p0NnVCUy11X0tYVi1MYkFUTXBrNlZWYThLUjNieWxtNEY5Q0JKOXNsOWxMY21TWHptZjF5dVl3WlRoLWs0VVdIaHZjeHdBQ3JmNTJVb0t3ZjBncw?oc=5",
+  "source": "Pojok Bekasi",
+  "source_url": "https://bekasi.pojoksatu.id",
+  "published_at": "2026-12-17T09:57:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-17T10:30:48.688Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

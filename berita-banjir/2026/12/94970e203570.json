@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi2wFBVV95cUxPb1ZZRk94YzhFM2hxU1B3ZWZ1amFLMmtVTlh1Mi1UX2dFcnlYa2liTTJnZjhwOWhiUWdUUHNSSkFNa1JtY2I5RHVabTA5bkI2Tmx1QVc0MU9wWFRPeHBueHMySXhiZWtCWlh1M0c0QndYUFJlY2JNbmI1NG5oOEo0djZvd0xBdVI3QWFmOVZyOVc0MS11cHdaMEx6bGlaRWN2dmZkaXdUQ2ppYzZjMk8yc0VJM0ZTeE9PRGhqYk9FemJaNkVfRUIyQ3BoMGlyWFM2c3JiQmQyazVKTnM",
+  "title": "Banjir Rendam Empat Desa di Tambun Utara Bekasi, Ketinggian Air Capai 100 Sentimeter - Media Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPb1ZZRk94YzhFM2hxU1B3ZWZ1amFLMmtVTlh1Mi1UX2dFcnlYa2liTTJnZjhwOWhiUWdUUHNSSkFNa1JtY2I5RHVabTA5bkI2Tmx1QVc0MU9wWFRPeHBueHMySXhiZWtCWlh1M0c0QndYUFJlY2JNbmI1NG5oOEo0djZvd0xBdVI3QWFmOVZyOVc0MS11cHdaMEx6bGlaRWN2dmZkaXdUQ2ppYzZjMk8yc0VJM0ZTeE9PRGhqYk9FemJaNkVfRUIyQ3BoMGlyWFM2c3JiQmQyazVKTnM?oc=5",
+  "source": "Media Indonesia",
+  "source_url": "https://mediaindonesia.com",
+  "published_at": "2026-12-17T08:04:08.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-17T10:30:48.688Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

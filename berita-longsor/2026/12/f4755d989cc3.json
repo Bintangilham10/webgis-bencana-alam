@@ -1,0 +1,36 @@
+{
+  "guid": "CBMieEFVX3lxTE9TLW84cUdSdGJTSnl1eUlFN1Vna2YtZDBFOXNjcUdjMFZPTjZ3cWQxakYyOG43UTBEX0FtY25CM0IwTkJYUzdNSlA1ZzRLRUdQaUF5TnpzcGxfbmdZOS1WUnBqc1N2SjBkYmMwanl5Y0xfVUZpTDBWRQ",
+  "title": "Longsor Hambat Perjalanan KA Pangrango Bogor-Sukabumi, KAI Kerahkan Petugas Evakuasi Material - BeritaTrans",
+  "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9TLW84cUdSdGJTSnl1eUlFN1Vna2YtZDBFOXNjcUdjMFZPTjZ3cWQxakYyOG43UTBEX0FtY25CM0IwTkJYUzdNSlA1ZzRLRUdQaUF5TnpzcGxfbmdZOS1WUnBqc1N2SjBkYmMwanl5Y0xfVUZpTDBWRQ?oc=5",
+  "source": "BeritaTrans",
+  "source_url": "https://www.beritatrans.com",
+  "published_at": "2026-12-17T02:13:35.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-17T10:30:48.688Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi4wFBVV95cUxNTzBOTUpmQWh4enlZUVplMGRJcnY0VjFXd3N0Q0d0QlVnczlTS1YyRzlBcHdwZUN0cTRvY0p1ZWtvbFA0dVFRY2xYdlRoOWdGd2tCcUxxZjRjRmdaN0phWGk3S0lrc2VTOWF5MHd6OUFpZXNUWWp6V29TZmZmZFhJOEJSeTJxVnRLVTNwNmFoNTJuakJqLTlMUEtFMnEwUFRCMkdqOU9vQlpfR2h2eFc5YWZDV3ZpT0oybzFwS1FlN3BweUJkZHRmcXRyZUtNWURaczhibXdVNlhpR2NPQU5TTjU4MA",
+  "title": "Balai Kesejahteraan Sosial di Citeureup Bogor Diterjang Banjir, Kepala UPT: Habis Semua - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNTzBOTUpmQWh4enlZUVplMGRJcnY0VjFXd3N0Q0d0QlVnczlTS1YyRzlBcHdwZUN0cTRvY0p1ZWtvbFA0dVFRY2xYdlRoOWdGd2tCcUxxZjRjRmdaN0phWGk3S0lrc2VTOWF5MHd6OUFpZXNUWWp6V29TZmZmZFhJOEJSeTJxVnRLVTNwNmFoNTJuakJqLTlMUEtFMnEwUFRCMkdqOU9vQlpfR2h2eFc5YWZDV3ZpT0oybzFwS1FlN3BweUJkZHRmcXRyZUtNWURaczhibXdVNlhpR2NPQU5TTjU4MA?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://bandung.kompas.com",
+  "published_at": "2026-12-17T06:26:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T10:30:48.688Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

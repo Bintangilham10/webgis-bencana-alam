@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiuAFBVV95cUxPdmZwbGk3WHBENDJtZHg1R1d5dnE5cXRkVl9hZU5mV3JScTVISkxoQ0lkQ3dpVHpYRnlueXFsSVR6MzJLUVNlNDBtUGVLbldvOTFEbm1va1FvdWNZeGlrdjVDZ3J1eVBYZndXLW1iMGRYeGFhVndobWJyVngxSU1HanNTQTg3emoxbjJveDUwQ181V2djMzE1bTB0NWpmazExel8xZEtKNDBvakdyTVZQVTFqSWtZZ0dH",
+  "title": "Brimob Polda Metro Bantu Bersihkan Lumpur dan Pantau Banjir di Bekasi-Jaktim - Tribratanews",
+  "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPdmZwbGk3WHBENDJtZHg1R1d5dnE5cXRkVl9hZU5mV3JScTVISkxoQ0lkQ3dpVHpYRnlueXFsSVR6MzJLUVNlNDBtUGVLbldvOTFEbm1va1FvdWNZeGlrdjVDZ3J1eVBYZndXLW1iMGRYeGFhVndobWJyVngxSU1HanNTQTg3emoxbjJveDUwQ181V2djMzE1bTB0NWpmazExel8xZEtKNDBvakdyTVZQVTFqSWtZZ0dH?oc=5",
+  "source": "Tribratanews",
+  "source_url": "https://tribratanews.polri.go.id",
+  "published_at": "2026-12-17T07:34:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T10:30:48.688Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "18.72",
+      "nama": "Kota Metro",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
