@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-17T11:15:41.645Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        107.6246466,
+        -6.9863923903
+      ]
+    },
+    "properties": {
+      "pkey": "400244",
+      "created_at": "2026-12-17T11:01:58.784Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "c146e53c-e12b-4412-9f7b-c439f76d3c3e",
+      "image_url": "https://images.petabencana.id/c146e53c-e12b-4412-9f7b-c439f76d3c3e.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 74
+      },
+      "tags": {
+        "city": "BANDUNG",
+        "district_id": null,
+        "region_code": "3204",
+        "local_area_id": null,
+        "instance_region_code": "ID-JB"
+      },
+      "title": null,
+      "text": "Banjir melanda kawasan Kecamatan Dayeuhkolot, Kabupaten Bandung, Jawa Barat, pada Kamis (17/12/2026)",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}

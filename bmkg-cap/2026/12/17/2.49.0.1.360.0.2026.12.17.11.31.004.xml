@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.17.11.31.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-17T17:50:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-17T18:00:00+07:00</effective>
+    <expires>2026-12-17T20:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jakarta</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 17 December 2026, 18:00 WIB di sebagian wilayah Jakarta, khususnya di CIAMPEA, CIBUNGBULANG, KEMANG, RANCA BUNGUR, SAWANGAN, TENJOLAYA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 17 December 2026, 20:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJK/2026/12/17/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jakarta</areaDesc>
+      <polygon>-6.466,106.732 -6.475,106.731 -6.487,106.741 -6.492,106.748 -6.493,106.759 -6.499,106.759 -6.517,106.767 -6.534,106.765 -6.547,106.763 -6.551,106.756 -6.543,106.741 -6.540,106.742 -6.536,106.747 -6.524,106.745 -6.513,106.732 -6.515,106.715 -6.502,106.713 -6.495,106.707 -6.489,106.698 -6.470,106.693 -6.468,106.697 -6.477,106.719 -6.469,106.714 -6.468,106.721 -6.463,106.727 -6.466,106.732</polygon>
+      <polygon>-6.545,106.714 -6.556,106.716 -6.567,106.730 -6.604,106.716 -6.602,106.711 -6.590,106.713 -6.590,106.709 -6.605,106.694 -6.603,106.690 -6.630,106.685 -6.616,106.677 -6.597,106.680 -6.580,106.673 -6.566,106.684 -6.546,106.682 -6.528,106.693 -6.537,106.697 -6.545,106.714</polygon>
+      <polygon>-6.528,106.693 -6.546,106.682 -6.566,106.684 -6.580,106.673 -6.597,106.680 -6.616,106.677 -6.616,106.672 -6.600,106.667 -6.601,106.663 -6.626,106.661 -6.631,106.642 -6.594,106.646 -6.557,106.633 -6.556,106.640 -6.542,106.655 -6.537,106.659 -6.532,106.684 -6.523,106.691 -6.528,106.693</polygon>
+      <polygon>-6.495,106.707 -6.502,106.713 -6.515,106.715 -6.513,106.732 -6.524,106.745 -6.536,106.747 -6.540,106.742 -6.545,106.714 -6.537,106.697 -6.528,106.693 -6.523,106.691 -6.513,106.685 -6.515,106.678 -6.509,106.680 -6.506,106.689 -6.497,106.689 -6.495,106.707</polygon>
+      <polygon>-6.604,106.716 -6.617,106.710 -6.628,106.716 -6.634,106.711 -6.654,106.722 -6.716,106.734 -6.717,106.731 -6.681,106.694 -6.668,106.698 -6.630,106.685 -6.603,106.690 -6.605,106.694 -6.590,106.709 -6.590,106.713 -6.602,106.711 -6.604,106.716</polygon>
+      <polygon>-6.361,106.769 -6.376,106.762 -6.384,106.762 -6.386,106.767 -6.394,106.766 -6.399,106.775 -6.415,106.786 -6.434,106.790 -6.438,106.788 -6.438,106.765 -6.439,106.753 -6.424,106.748 -6.388,106.752 -6.377,106.746 -6.361,106.748 -6.361,106.769</polygon>
+    </area>
+  </info>
+</alert>
