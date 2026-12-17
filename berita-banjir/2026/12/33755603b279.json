@@ -1,0 +1,48 @@
+{
+  "guid": "CBMijAFBVV95cUxNY1hUYVFpd2hSakFqcGpqX2lEWXlTemswU2RJLVR6cFhMb19PUENYNldycy1VVWNCbXQ4bWI4cGVaVllpRW5LbFZscm9GeVdlczY3aklxUzhZcUJlUjVqWWw3eFNocXFadU5vdVN5TnVnMXEwMzB0WTJ2RFR5bGJETnhQbGhxZzcydHdvNQ",
+  "title": "Kondisi Banjir Jabar Hari Ini di Bekasi, Bogor, dan Bandung Raya - Tirto.id",
+  "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNY1hUYVFpd2hSakFqcGpqX2lEWXlTemswU2RJLVR6cFhMb19PUENYNldycy1VVWNCbXQ4bWI4cGVaVllpRW5LbFZscm9GeVdlczY3aklxUzhZcUJlUjVqWWw3eFNocXFadU5vdVN5TnVnMXEwMzB0WTJ2RFR5bGJETnhQbGhxZzcydHdvNQ?oc=5",
+  "source": "Tirto.id",
+  "source_url": "https://tirto.id",
+  "published_at": "2026-12-17T05:47:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Barat"
+  ]
+}

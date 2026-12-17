@@ -1,0 +1,26 @@
+{
+  "guid": "CBMijAFBVV95cUxNeUFNRm45QjhoZk1CTzVLSmY4cVNNdGFFRVVTMFpHcFliWVlxaTYxSFNuVWRWSXBhcVZKV3NENloxdFlGZmJpV19xby13OFBDSHcxc3g1cGdYZGpkUUk2QlgxcUs2Yml1OXVaSmJlNVMtTXFtbHR2VjFuWENzcEhBMmU2WHVEUXZ0QWFBag",
+  "title": "Kali Bekasi Meluap, Beberapa Wilayah Terendam Banjir - bekasitoday.com",
+  "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNeUFNRm45QjhoZk1CTzVLSmY4cVNNdGFFRVVTMFpHcFliWVlxaTYxSFNuVWRWSXBhcVZKV3NENloxdFlGZmJpV19xby13OFBDSHcxc3g1cGdYZGpkUUk2QlgxcUs2Yml1OXVaSmJlNVMtTXFtbHR2VjFuWENzcEhBMmU2WHVEUXZ0QWFBag?oc=5",
+  "source": "bekasitoday.com",
+  "source_url": "https://bekasitoday.com",
+  "published_at": "2026-12-17T05:39:16.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

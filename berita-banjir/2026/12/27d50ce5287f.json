@@ -1,0 +1,26 @@
+{
+  "guid": "CBMijwFBVV95cUxPNTNqYXBJUHBNRmRrb3E3dXhRRzlKazhYZ3JvS2lPTEtoRld2ZzZ4OHFQdEN3NkFpVHNkR0t6VXhfTnE3Sm5lSjJSU2FScGRWSU9tUzRPWVVHVXpUUGw1bzJBM2I3eExMMUFzbmw4d1JiMjk5cm9uZUdRTHJYYWlCYTBzeklfM2pMbzFjdWItcw",
+  "title": "Sungai Cinambo Meluap, Jalan SOR Gedebage Bandung Terendam Banjir - VISI.NEWS",
+  "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPNTNqYXBJUHBNRmRrb3E3dXhRRzlKazhYZ3JvS2lPTEtoRld2ZzZ4OHFQdEN3NkFpVHNkR0t6VXhfTnE3Sm5lSjJSU2FScGRWSU9tUzRPWVVHVXpUUGw1bzJBM2I3eExMMUFzbmw4d1JiMjk5cm9uZUdRTHJYYWlCYTBzeklfM2pMbzFjdWItcw?oc=5",
+  "source": "VISI.NEWS",
+  "source_url": "https://www.visi.news",
+  "published_at": "2026-12-17T06:22:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

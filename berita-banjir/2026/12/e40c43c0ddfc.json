@@ -1,0 +1,26 @@
+{
+  "guid": "CBMisgFBVV95cUxNX1J5VHFWaEQyUUMyVWxOLXpjY1BsM0dNcHJoaE9BcjJOTlBlVlNZY1NXTUVZRVNTUjdWYmZUeVZzcFAtc01VQUIwQTlkWGdCNFRsZV9nZWdOejg1LThVVHNTeXFLb3BQVlZydU9aNV8za3RRZTJPMHd4UDFkUlVLUWdYRENBd2ZxVG9BSHJWckRoa2R6RWhoU0ZWTnFJSzBhQ2NER2FidE1BbEV2T1Nncm9B",
+  "title": "Dampak Luapan Kali Bekasi, Warga Babelan Terobos Banjir Demi Berangkat Kerja - Info Bekasi",
+  "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNX1J5VHFWaEQyUUMyVWxOLXpjY1BsM0dNcHJoaE9BcjJOTlBlVlNZY1NXTUVZRVNTUjdWYmZUeVZzcFAtc01VQUIwQTlkWGdCNFRsZV9nZWdOejg1LThVVHNTeXFLb3BQVlZydU9aNV8za3RRZTJPMHd4UDFkUlVLUWdYRENBd2ZxVG9BSHJWckRoa2R6RWhoU0ZWTnFJSzBhQ2NER2FidE1BbEV2T1Nncm9B?oc=5",
+  "source": "Info Bekasi",
+  "source_url": "https://infobekasi.co.id",
+  "published_at": "2026-12-17T04:44:34.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

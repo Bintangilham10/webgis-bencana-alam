@@ -1,0 +1,26 @@
+{
+  "guid": "CBMipAFBVV95cUxPUmc0REFUUFQyMWNCbDdlRUZGNVo2OEluNXhual95UTNEMmZURGJBQUNxVndIR0VaMkw0ZHRDUlRodldoeEJUZDFWTnZGd3Q5cVlhVGlJb0p3X0ZRbU9TUko4SnBDeDFMQy1QZ0JlYXFSMi1ObjlCRFlicHctcGJ1OFpYYmRFcUdJQ0pGYmRwbTdlOWdfNUxsaGVqRHRzZ1ZZZEhJNNIBqgFBVV95cUxNMDVKX1d6ZUxZdlFFakNKYzlpdzE1LWl6NGktRm53V2k3bXdLRnZxejZwMUdtb2gtOEE2RXhGZkV4ZUR0MU9JRE5FY0Y4ZERKRVFHZFVwMWJaaC1ELW15VFhRNldtWlZuOTVYMHEtb25SZUNldGczRFctOW9fc3dNRXJYeDZBVUhHQ0R1UnQ4MERWSXhlbzhSSk9HVGozVDh0RTZyUXBxS2h1Zw",
+  "title": "Sejumlah Kawasan di Bekasi Banjir Imbas Hujan, Warga Dievakuasi - detikNews",
+  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUmc0REFUUFQyMWNCbDdlRUZGNVo2OEluNXhual95UTNEMmZURGJBQUNxVndIR0VaMkw0ZHRDUlRodldoeEJUZDFWTnZGd3Q5cVlhVGlJb0p3X0ZRbU9TUko4SnBDeDFMQy1QZ0JlYXFSMi1ObjlCRFlicHctcGJ1OFpYYmRFcUdJQ0pGYmRwbTdlOWdfNUxsaGVqRHRzZ1ZZZEhJNNIBqgFBVV95cUxNMDVKX1d6ZUxZdlFFakNKYzlpdzE1LWl6NGktRm53V2k3bXdLRnZxejZwMUdtb2gtOEE2RXhGZkV4ZUR0MU9JRE5FY0Y4ZERKRVFHZFVwMWJaaC1ELW15VFhRNldtWlZuOTVYMHEtb25SZUNldGczRFctOW9fc3dNRXJYeDZBVUhHQ0R1UnQ4MERWSXhlbzhSSk9HVGozVDh0RTZyUXBxS2h1Zw?oc=5",
+  "source": "detikNews",
+  "source_url": "https://news.detik.com",
+  "published_at": "2026-12-16T22:19:34.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

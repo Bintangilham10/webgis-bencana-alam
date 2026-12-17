@@ -1,0 +1,26 @@
+{
+  "guid": "CBMioAFBVV95cUxOdkhXeVJBNy1VbjdGVm1sM2QxUXdGTUtMeTRLOWhkeUxaa3pPMV82RUlsYlpSR2J6TmU2UWNQejZ4UWx4Umx4ekV4TUJNZkFkZ3EzeFp4bW9TcFh3cFFuSWxXanVHaENXQXJJUDJnRUFWekU4SzZDU0luaUxjYUZxSURIOTZudVZYWTZCal9PYnRSY0pfNzFzM3NGT1NFSXV4",
+  "title": "Kiriman Air dari Bogor, Banjir Rendam Akses Utama Jalan Babelan - Info Bekasi",
+  "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOdkhXeVJBNy1VbjdGVm1sM2QxUXdGTUtMeTRLOWhkeUxaa3pPMV82RUlsYlpSR2J6TmU2UWNQejZ4UWx4Umx4ekV4TUJNZkFkZ3EzeFp4bW9TcFh3cFFuSWxXanVHaENXQXJJUDJnRUFWekU4SzZDU0luaUxjYUZxSURIOTZudVZYWTZCal9PYnRSY0pfNzFzM3NGT1NFSXV4?oc=5",
+  "source": "Info Bekasi",
+  "source_url": "https://infobekasi.co.id",
+  "published_at": "2026-12-16T16:47:38.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

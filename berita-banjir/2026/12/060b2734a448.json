@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwwFBVV95cUxOUnFpNlM2QzVOd3RHb3d0MVgtMF9LNjNfSnFKMnAwV1JwWjlIcjBkZVZLTVNSNTBOZDFxZDJEenFSZVBSZVhlRGVLME1xa2x1eHVUckhUMU00X0RaeGhRSl9ISjVkdGFUWkQ2M2EzVllYVy1TZEdzeEE2eHBfWEZ4TVlfOTFyNjZJck5BT3hJSUt3emlGc19JaTdsWnM2ckJ0VnNYUVpqNXBCVjl1amY3UFIySTFlbmR3cEltRjZBNnZRSXM",
+  "title": "Banjir Terjang Sentul Bogor, Jalan dan Permukiman Warga Terendam - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOUnFpNlM2QzVOd3RHb3d0MVgtMF9LNjNfSnFKMnAwV1JwWjlIcjBkZVZLTVNSNTBOZDFxZDJEenFSZVBSZVhlRGVLME1xa2x1eHVUckhUMU00X0RaeGhRSl9ISjVkdGFUWkQ2M2EzVllYVy1TZEdzeEE2eHBfWEZ4TVlfOTFyNjZJck5BT3hJSUt3emlGc19JaTdsWnM2ckJ0VnNYUVpqNXBCVjl1amY3UFIySTFlbmR3cEltRjZBNnZRSXM?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://bandung.kompas.com",
+  "published_at": "2026-12-16T12:34:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

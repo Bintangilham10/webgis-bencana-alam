@@ -1,0 +1,36 @@
+{
+  "guid": "CBMiugFBVV95cUxNQXFvNEUteUVpSHlzN0twclZrZk1hX25uYzFadVk5Z04xX0xuQVA5ZGYzcm5CMDRvd3pnenBYXzZjekNPUi1rZV9fRWFRZHFiQUZKTk9LRUdwSFFadFl6aDJuSUVNRzltclFDeC1CWUpGbm1IUE1Pbk5KLVYwWGlfTXo3dXFjZ0xNRlBfMjlpcnBuRzdKMDQwN1EyYUFMdUJvei1JU0I4Q2FZcWxiQW14eHhBQUZ2UV8taXc",
+  "title": "Longsor Ganggu Perjalanan KA Pangrango Bogor–Sukabumi, 435 Penumpang Dievakuasi - TINTAHIJAU.com",
+  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNQXFvNEUteUVpSHlzN0twclZrZk1hX25uYzFadVk5Z04xX0xuQVA5ZGYzcm5CMDRvd3pnenBYXzZjekNPUi1rZV9fRWFRZHFiQUZKTk9LRUdwSFFadFl6aDJuSUVNRzltclFDeC1CWUpGbm1IUE1Pbk5KLVYwWGlfTXo3dXFjZ0xNRlBfMjlpcnBuRzdKMDQwN1EyYUFMdUJvei1JU0I4Q2FZcWxiQW14eHhBQUZ2UV8taXc?oc=5",
+  "source": "TINTAHIJAU.com",
+  "source_url": "https://www.tintahijau.com",
+  "published_at": "2026-12-17T05:52:17.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

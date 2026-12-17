@@ -1,0 +1,36 @@
+{
+  "guid": "CBMiqgFBVV95cUxOdmFhT01oRDlwTlI2Tm9tRGZRa3FpYk9Qb0lrOFFSWGJvT19OLWxialRTRV9mYjNHR0o1RjdaNjR3RnI3Y2RTZWRhRzZMOGtGT29TTWwxTnBfRVBuTnVMajNyWlBQNmpJOGZGZmdldGhBdWdsa09JYXFMcHV5WTZ1LWZ6Y2V4Zk1ndEdVTVI5NVBJY2MxRExIZUNZVXN5YTU5TXFZRlBMekxrd9IBrwFBVV95cUxPdWxYdG54U2lpTjlFaGtNQXR5cTBlWkhYQzRkSXdLZ1FDZE9UWGpVSUdhQktVTDBFUXFVbW9LSTBUOHVzWVVJQk9HbllSWGRKTVNpaVM0akdvemRFN01RMEV3VENibVJmQmVJbXRUUURoTWotZV9FbjFoalpqRE9jcmY5VlBUTEs1d21WZ0VmZnlKeXhtR250Y1VSSURiam4yczNWenJYOGk5MmNvN3c0",
+  "title": "Banjir Kiriman dari Bogor Rendam Permukiman Teluk Pucung Bekasi - detikNews",
+  "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdmFhT01oRDlwTlI2Tm9tRGZRa3FpYk9Qb0lrOFFSWGJvT19OLWxialRTRV9mYjNHR0o1RjdaNjR3RnI3Y2RTZWRhRzZMOGtGT29TTWwxTnBfRVBuTnVMajNyWlBQNmpJOGZGZmdldGhBdWdsa09JYXFMcHV5WTZ1LWZ6Y2V4Zk1ndEdVTVI5NVBJY2MxRExIZUNZVXN5YTU5TXFZRlBMekxrd9IBrwFBVV95cUxPdWxYdG54U2lpTjlFaGtNQXR5cTBlWkhYQzRkSXdLZ1FDZE9UWGpVSUdhQktVTDBFUXFVbW9LSTBUOHVzWVVJQk9HbllSWGRKTVNpaVM0akdvemRFN01RMEV3VENibVJmQmVJbXRUUURoTWotZV9FbjFoalpqRE9jcmY5VlBUTEs1d21WZ0VmZnlKeXhtR250Y1VSSURiam4yczNWenJYOGk5MmNvN3c0?oc=5",
+  "source": "detikNews",
+  "source_url": "https://news.detik.com",
+  "published_at": "2026-12-17T05:00:51.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

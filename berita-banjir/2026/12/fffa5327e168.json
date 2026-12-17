@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwgFBVV95cUxNbDdvcTZERGx3cjFocEtGY3h6eVZIQTVmUXAtM2p6UEZ6aFRiR3gxdzJQQjBKa0FBQ0I0cWQ4QnNjQm1jYkc0Y2tqdURRcU1BcTFiQ0wzYzZIaTFzY3RUV182ZHdkLW44RjVmZTFSbnJWbTF4a2lWNjhZcnpvN1JNcVc5RzU2X09tY3BQYW9XanBzRjdWX3FDN2RGZWJPeWdETnhWbDZEc2ZpSVdITEtqUEJuVmlfUGNCMUF0djJxNGVCZw",
+  "title": "Banjir Luapan Kali Bekasi Rendam 3 Kecamatan, Ketinggian Air hingga 1 Meter - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNbDdvcTZERGx3cjFocEtGY3h6eVZIQTVmUXAtM2p6UEZ6aFRiR3gxdzJQQjBKa0FBQ0I0cWQ4QnNjQm1jYkc0Y2tqdURRcU1BcTFiQ0wzYzZIaTFzY3RUV182ZHdkLW44RjVmZTFSbnJWbTF4a2lWNjhZcnpvN1JNcVc5RzU2X09tY3BQYW9XanBzRjdWX3FDN2RGZWJPeWdETnhWbDZEc2ZpSVdITEtqUEJuVmlfUGNCMUF0djJxNGVCZw?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://megapolitan.kompas.com",
+  "published_at": "2026-12-17T02:17:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

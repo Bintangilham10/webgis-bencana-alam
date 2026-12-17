@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwwFBVV95cUxOVVJ0TmlDbHVGVmJ4N0VUcnJDQzFzSTNERWktejdhWUM3Vy1kN19RZVBCZzFZVUZuTWtoSFhEMXFrUi1lZjZKSmdwaXRHa01GWFRtYjVuRVY3T19jV1drZGV6Ql9PRExjWDZtN2xhZTJXOGxpS1IyMy1sOGg0RlBfZG1VRnN4TFZpd3AwLS1OLU1OSmJUVDVoWlBRTGZxc3BTT1Z6LTF0XzRFTE9DTV9fMWtSak50c0tubmZjdlZRT0lneVk",
+  "title": "Banjir 1 Meter di Jalan Raya Pisangan Bekasi, Pengendara: Mending Putar Balik Aja - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOVVJ0TmlDbHVGVmJ4N0VUcnJDQzFzSTNERWktejdhWUM3Vy1kN19RZVBCZzFZVUZuTWtoSFhEMXFrUi1lZjZKSmdwaXRHa01GWFRtYjVuRVY3T19jV1drZGV6Ql9PRExjWDZtN2xhZTJXOGxpS1IyMy1sOGg0RlBfZG1VRnN4TFZpd3AwLS1OLU1OSmJUVDVoWlBRTGZxc3BTT1Z6LTF0XzRFTE9DTV9fMWtSak50c0tubmZjdlZRT0lneVk?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://megapolitan.kompas.com",
+  "published_at": "2026-12-17T04:29:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

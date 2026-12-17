@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiU0FVX3lxTE1sSm8tbUwwVzZ3Y3Bsb3l6RzZRSnd0RWFiWFh2bjNNV2RuQmU3dE5tTms3Wkd3dU9LZ2RBUEpzZEhqMEhPZVRpX0tTWFhINmlwMzJv",
+  "title": "Banjir Rendam Bekasi dan Jakarta, Air Capai 2 Meter - شبكة تواصل الإخبارية",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1sSm8tbUwwVzZ3Y3Bsb3l6RzZRSnd0RWFiWFh2bjNNV2RuQmU3dE5tTms3Wkd3dU9LZ2RBUEpzZEhqMEhPZVRpX0tTWFhINmlwMzJv?oc=5",
+  "source": "شبكة تواصل الإخبارية",
+  "source_url": "https://twaslnews1.twaslnews.com",
+  "published_at": "2026-12-17T04:26:46.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

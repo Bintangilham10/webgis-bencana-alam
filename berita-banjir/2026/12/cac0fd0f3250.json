@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwAFBVV95cUxNTUN2b01KUWtqaWdFWjQ0SXpPd0w1a2ZlWC1PVjR6THRxd1RkR0FZLVJBaHRoY2UtamtBM0IwQ2xJYVQ5WjVHM2wtalBDR0JpcjZ5d1E0aDJUQ1hqdU1GU0RnV2dkbmpkOC1yanlRMndtZWZVUmdVOFJwazNGZG1ISWlhWjVLZTJvUExSeS1HRmJGdVR5eVpmYkpwa2lXa1pRdDRUREtWMWtRWWdvT3NQcE9aajVhd0JqQVV1elBILU4",
+  "title": "Daftar Lokasi Banjir Bekasi Hari Ini, dari Tambun Utara hingga Teluk Pucung - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNTUN2b01KUWtqaWdFWjQ0SXpPd0w1a2ZlWC1PVjR6THRxd1RkR0FZLVJBaHRoY2UtamtBM0IwQ2xJYVQ5WjVHM2wtalBDR0JpcjZ5d1E0aDJUQ1hqdU1GU0RnV2dkbmpkOC1yanlRMndtZWZVUmdVOFJwazNGZG1ISWlhWjVLZTJvUExSeS1HRmJGdVR5eVpmYkpwa2lXa1pRdDRUREtWMWtRWWdvT3NQcE9aajVhd0JqQVV1elBILU4?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://megapolitan.kompas.com",
+  "published_at": "2026-12-17T05:24:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

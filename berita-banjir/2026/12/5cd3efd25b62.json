@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiW0FVX3lxTE9PSFY1Q0NDX3ZQRktNdEMzMktrMHU2SmhYdjNveDJsTlpCa0RyU0FzbGI2SHVrQlQ5cjQtLWVTV01CSnlYVUlxTUtoS3AxQTdfNFdLQnpiLVpLZjg",
+  "title": "Banjir Rendam 52 RT di Jakarta Selatan dan Timur - CentralBatam",
+  "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9PSFY1Q0NDX3ZQRktNdEMzMktrMHU2SmhYdjNveDJsTlpCa0RyU0FzbGI2SHVrQlQ5cjQtLWVTV01CSnlYVUlxTUtoS3AxQTdfNFdLQnpiLVpLZjg?oc=5",
+  "source": "CentralBatam",
+  "source_url": "https://centralbatam.co.id",
+  "published_at": "2026-12-17T04:59:27.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "31.74",
+      "nama": "Kota Administrasi Jakarta Selatan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

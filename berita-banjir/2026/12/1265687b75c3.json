@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiugFBVV95cUxOeW1zenMtdHN6OUlRY1NLN0taUjlmVWNVUWRsd3JEbldkcDJmZFJ5SmFmZ05rZVgtUDNlWU9WN2ZXVHI2Vlcxd2VvZ0lJRURiTTV4TGNHSjd4ZVhrbm5Eb3Fxc0NTY3dDdGtaX2JWWWxGWGNST0lUbzRCcjh2azhETkFZTWJ0dm13Q0lkYXVXWjFUMmxfQVhKOElEamYySXhfUlJmdlNmVzlnVUNNaVFrOHdVbTJUU0cxc1HSAb8BQVVfeXFMUHlheEw2U0VIR2RmRUdNalk5RzJsckNwTF94YWlqdWRTZFNiZjNYV0FlaVZuSmZXMWV4ejkzcDlFWlJfeGNrWjVkenN3Y0I0YTV3QjhKSW1WaTU0MVQ0aFJrc0V3amdkTGU3ZEswTEJMakFvdmZUOFdVYjFGTjZNUGRXZW5hdld3YVMwZEc5NGpHOERxdnpwdXVhaGVzeFJFOXRkZGVLcXJ4YklJY0NMZ3dzQWdsSUIxeEh1Q2Rpc3M",
+  "title": "79 RT di Jakarta Terendam Banjir, Brimob Kerahkan 21 Personel ke Bekasi dan Jaktim - Koran Jakarta",
+  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOeW1zenMtdHN6OUlRY1NLN0taUjlmVWNVUWRsd3JEbldkcDJmZFJ5SmFmZ05rZVgtUDNlWU9WN2ZXVHI2Vlcxd2VvZ0lJRURiTTV4TGNHSjd4ZVhrbm5Eb3Fxc0NTY3dDdGtaX2JWWWxGWGNST0lUbzRCcjh2azhETkFZTWJ0dm13Q0lkYXVXWjFUMmxfQVhKOElEamYySXhfUlJmdlNmVzlnVUNNaVFrOHdVbTJUU0cxc1HSAb8BQVVfeXFMUHlheEw2U0VIR2RmRUdNalk5RzJsckNwTF94YWlqdWRTZFNiZjNYV0FlaVZuSmZXMWV4ejkzcDlFWlJfeGNrWjVkenN3Y0I0YTV3QjhKSW1WaTU0MVQ0aFJrc0V3amdkTGU3ZEswTEJMakFvdmZUOFdVYjFGTjZNUGRXZW5hdld3YVMwZEc5NGpHOERxdnpwdXVhaGVzeFJFOXRkZGVLcXJ4YklJY0NMZ3dzQWdsSUIxeEh1Q2Rpc3M?oc=5",
+  "source": "Koran Jakarta",
+  "source_url": "https://koran-jakarta.com",
+  "published_at": "2026-12-17T06:25:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

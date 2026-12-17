@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiugFBVV95cUxPNHQtcHpWMTM5SFJDNWpyM3VHSUYyMnUySHBIejItaThYbDRNblUzZk11RHc2ak9TQ1FfUEJHc2hGR0ZxeExvU3A5TGlBdl8ybnh1RGpSSncxRVpqSVRGZTFDVXMyX2tKRnViZENPVTBLVHdZOGEwWjVKejc1VzNPUUtUZUNJQTdfTGZ4UThZaUFjSUJrLVliTnZybHFoR0NfNFdUWEtNdnNtTmRpdXVid3VneGYydk9HN0E",
+  "title": "Banjir Rendam Dayeuhkolot Bandung, Pengendara Diminta Cari Jalur Alternatif - Media Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNHQtcHpWMTM5SFJDNWpyM3VHSUYyMnUySHBIejItaThYbDRNblUzZk11RHc2ak9TQ1FfUEJHc2hGR0ZxeExvU3A5TGlBdl8ybnh1RGpSSncxRVpqSVRGZTFDVXMyX2tKRnViZENPVTBLVHdZOGEwWjVKejc1VzNPUUtUZUNJQTdfTGZ4UThZaUFjSUJrLVliTnZybHFoR0NfNFdUWEtNdnNtTmRpdXVid3VneGYydk9HN0E?oc=5",
+  "source": "Media Indonesia",
+  "source_url": "https://mediaindonesia.com",
+  "published_at": "2026-12-17T07:01:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

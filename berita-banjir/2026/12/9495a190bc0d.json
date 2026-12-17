@@ -1,0 +1,36 @@
+{
+  "guid": "CBMibEFVX3lxTE9URVMybEwyc1d0ZlpHWG9OSGFqWWhMLWZfRWNNOHkycTVROEdPUEtRWWt1N0xXS1cyRE05SGRYWEVlVFNGbkpkd3dpY2JvcHBOQXJUbWJsUEc0QkVjeGpleE1lMlNycDdsSm5OLQ",
+  "title": "Banjir Rendam Jakarta, Bekasi, dan Bogor pada 17 Desember - bsinews.id",
+  "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9URVMybEwyc1d0ZlpHWG9OSGFqWWhMLWZfRWNNOHkycTVROEdPUEtRWWt1N0xXS1cyRE05SGRYWEVlVFNGbkpkd3dpY2JvcHBOQXJUbWJsUEc0QkVjeGpleE1lMlNycDdsSm5OLQ?oc=5",
+  "source": "bsinews.id",
+  "source_url": "https://bsinews.id",
+  "published_at": "2026-12-17T03:20:31.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

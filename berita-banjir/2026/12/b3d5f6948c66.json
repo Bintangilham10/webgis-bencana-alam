@@ -1,0 +1,31 @@
+{
+  "guid": "CBMitAFBVV95cUxPbTJsOV9RRG1DRE1kenJ0V2VxdGRnVVBtZkM5X082am42dE1INWpkWnd4VkJ1M2VVdzI1N0FrSFpndm90b0FOc211STV5azhJei0zSm5laXh4WThvVVJqZzQzWVN3YlZfMGp6eWcyQ0FHWlk5bnU2c2lyLUNUUUowR3h6M2lZUFY2cmJvNGhheG52a1FId1hqdjlXRlY2VnRGaXhXcEYyeUwtWlJpdkh0d2lOTUvSAboBQVVfeXFMTm5TbVNEUktCR3dKdF9LWE1HQTZmM3NrbVhEMXloSFViRnVwZmp5M3NYcDRNajIzYTVYY1h6MG9LNy1LQnRzVFZyMGhhWXZUSlN4Z0JudGZBTXgtTHkybFRxV2NTMmJwY2RaNlBrZmhQMVpvQlN5Z0laT3BTMWZrVjJBVEdmZTgzVloxLUxUUUowOUFLdzRoVE5ycUtxVnltNUtNUXEta1Izc0xPYjhCaDJDUlJWVGNUWE1B",
+  "title": "Brimob Polda Metro Siapkan Personel Bantu Warga Terdampak Banjir di Bekasi - detikNews",
+  "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbTJsOV9RRG1DRE1kenJ0V2VxdGRnVVBtZkM5X082am42dE1INWpkWnd4VkJ1M2VVdzI1N0FrSFpndm90b0FOc211STV5azhJei0zSm5laXh4WThvVVJqZzQzWVN3YlZfMGp6eWcyQ0FHWlk5bnU2c2lyLUNUUUowR3h6M2lZUFY2cmJvNGhheG52a1FId1hqdjlXRlY2VnRGaXhXcEYyeUwtWlJpdkh0d2lOTUvSAboBQVVfeXFMTm5TbVNEUktCR3dKdF9LWE1HQTZmM3NrbVhEMXloSFViRnVwZmp5M3NYcDRNajIzYTVYY1h6MG9LNy1LQnRzVFZyMGhhWXZUSlN4Z0JudGZBTXgtTHkybFRxV2NTMmJwY2RaNlBrZmhQMVpvQlN5Z0laT3BTMWZrVjJBVEdmZTgzVloxLUxUUUowOUFLdzRoVE5ycUtxVnltNUtNUXEta1Izc0xPYjhCaDJDUlJWVGNUWE1B?oc=5",
+  "source": "detikNews",
+  "source_url": "https://news.detik.com",
+  "published_at": "2026-12-17T05:27:19.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "18.72",
+      "nama": "Kota Metro",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

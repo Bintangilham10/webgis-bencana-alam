@@ -1,0 +1,26 @@
+{
+  "guid": "CBMisgFBVV95cUxPYi03V0F6eEliNWdITV93ck4yOFpVZW9IQlZVRzN5ekI3eGI0WUJXVkdnM1dHUXNRMFlDRk5VbmJlSGJZV3pmQ3ZKOEUzWldzbjd4bHhWSDgxQTg4cl9QNVc0YjZTNVRkb2V0T1lwYmhOaFd6djJ2X3dLbThKQ0I2cV92TVRMRmNBeE5ncmlKaHhXS3AzYUlEMGJITC04aXdlZzgxZGs5VmFhdWhfQ3NRTTFn",
+  "title": "Banjir Rendam Sejumlah Wilayah Bekasi, Jakarta Pantau Kenaikan Air Sungai - NNC Netralnews",
+  "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYi03V0F6eEliNWdITV93ck4yOFpVZW9IQlZVRzN5ekI3eGI0WUJXVkdnM1dHUXNRMFlDRk5VbmJlSGJZV3pmQ3ZKOEUzWldzbjd4bHhWSDgxQTg4cl9QNVc0YjZTNVRkb2V0T1lwYmhOaFd6djJ2X3dLbThKQ0I2cV92TVRMRmNBeE5ncmlKaHhXS3AzYUlEMGJITC04aXdlZzgxZGs5VmFhdWhfQ3NRTTFn?oc=5",
+  "source": "NNC Netralnews",
+  "source_url": "https://www.netralnews.com",
+  "published_at": "2026-12-17T04:18:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

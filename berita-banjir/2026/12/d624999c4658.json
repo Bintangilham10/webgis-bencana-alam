@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiygFBVV95cUxQVUJCN3ZrTGZ4ZzF1TENYWkZFMVp5aEJLVDhLV245Zk1FemhyUnJXU19DRkRGRmpGdkdfeVFRSlNVUkkzSG5tZXRJa3UzdFd4QTFnaTFWcFlmSDFSeHQyeUpVQW9TTE0zemlRc2tOTnBIeHV6MnNMeldrYWdyZ1dTYlVMdE5McHVWUHdkRkNnN1kzMDFlWTliUlhNOWh6eFJqUmM1SFljZmwtWF9LMlFhN3BPaW1WU3pmbHpqeGR1cUU2RHVPQW53V1l3",
+  "title": "Pemkot Cilegon Gelar Rapat Penanganan Banjir, Fokus Evakuasi dan Kesiapsiagaan - Berita Cilegon",
+  "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQVUJCN3ZrTGZ4ZzF1TENYWkZFMVp5aEJLVDhLV245Zk1FemhyUnJXU19DRkRGRmpGdkdfeVFRSlNVUkkzSG5tZXRJa3UzdFd4QTFnaTFWcFlmSDFSeHQyeUpVQW9TTE0zemlRc2tOTnBIeHV6MnNMeldrYWdyZ1dTYlVMdE5McHVWUHdkRkNnN1kzMDFlWTliUlhNOWh6eFJqUmM1SFljZmwtWF9LMlFhN3BPaW1WU3pmbHpqeGR1cUU2RHVPQW53V1l3?oc=5",
+  "source": "Berita Cilegon",
+  "source_url": "https://berita.cilegon.go.id",
+  "published_at": "2026-12-17T06:06:57.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-17T07:30:44.654Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.72",
+      "nama": "Kota Cilegon",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
