@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.18.14.76.003</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-18T21:20:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-18T21:35:00+08:00</effective>
+    <expires>2026-12-18T23:00:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sulawesi Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 18 December 2026, 21:35 WITA di sebagian wilayah Sulawesi Barat, khususnya di BINUANG, MATANGNGA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 18 December 2026, 23:00 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSK/2026/12/18/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sulawesi Barat</areaDesc>
+      <polygon>-3.503,119.474 -3.479,119.453 -3.478,119.440 -3.472,119.429 -3.459,119.427 -3.458,119.419 -3.467,119.411 -3.451,119.384 -3.454,119.378 -3.460,119.379 -3.463,119.374 -3.442,119.356 -3.414,119.350 -3.391,119.353 -3.388,119.384 -3.373,119.406 -3.372,119.422 -3.354,119.445 -3.356,119.451 -3.372,119.461 -3.388,119.463 -3.416,119.472 -3.431,119.470 -3.450,119.478 -3.457,119.476 -3.474,119.491 -3.483,119.491 -3.503,119.474</polygon>
+      <polygon>-3.465,119.391 -3.466,119.395 -3.477,119.394 -3.471,119.389 -3.465,119.391</polygon>
+      <polygon>-3.469,119.419 -3.478,119.414 -3.474,119.409 -3.467,119.415 -3.469,119.419</polygon>
+      <polygon>-3.467,119.371 -3.482,119.374 -3.485,119.365 -3.471,119.363 -3.467,119.371</polygon>
+      <polygon>-3.072,119.224 -3.093,119.226 -3.127,119.254 -3.144,119.252 -3.166,119.256 -3.177,119.265 -3.185,119.280 -3.196,119.287 -3.240,119.291 -3.253,119.295 -3.263,119.305 -3.264,119.300 -3.273,119.294 -3.274,119.289 -3.272,119.262 -3.258,119.256 -3.259,119.234 -3.265,119.229 -3.301,119.225 -3.295,119.202 -3.296,119.194 -3.255,119.190 -3.237,119.193 -3.234,119.197 -3.218,119.197 -3.191,119.178 -3.180,119.177 -3.166,119.167 -3.138,119.167 -3.133,119.162 -3.114,119.159 -3.074,119.214 -3.072,119.224</polygon>
+    </area>
+  </info>
+</alert>
