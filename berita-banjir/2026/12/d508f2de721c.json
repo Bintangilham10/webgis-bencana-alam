@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivwFBVV95cUxQR2N5NEFEUWdPeEFXaU16dmF6clpJSktPcmRYU1dybWZfazc4d2lwdHh3MjZWeUk0RHJoRWlsOHg1THZFU1pMbHJDZ1hFSnRqRW5nMGNzSXJjOFMtZl9sODh3ZFNlNWN0MGpOVlFGRkVyS1hfaE5PMEJXUDBBZUdrbjB1Tlp0dnJ1TEYtd0N6bmRqWFhqRzBScmRDX19WTjdWWGxqRFJsVEgxM2pjZWIyeHdoMkk1a0ptcVEwZWd4MA",
+  "title": "Banjir Bekasi Meluas, Gang Mawar hingga Pondok Gede Permai Terendam - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQR2N5NEFEUWdPeEFXaU16dmF6clpJSktPcmRYU1dybWZfazc4d2lwdHh3MjZWeUk0RHJoRWlsOHg1THZFU1pMbHJDZ1hFSnRqRW5nMGNzSXJjOFMtZl9sODh3ZFNlNWN0MGpOVlFGRkVyS1hfaE5PMEJXUDBBZUdrbjB1Tlp0dnJ1TEYtd0N6bmRqWFhqRzBScmRDX19WTjdWWGxqRFJsVEgxM2pjZWIyeHdoMkk1a0ptcVEwZWd4MA?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://megapolitan.kompas.com",
+  "published_at": "2026-12-18T17:49:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-18T20:45:43.849Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

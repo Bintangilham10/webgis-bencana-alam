@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivgFBVV95cUxNYWY4bkg0TGI5OEhfXzNLLUdycld3SU1nTzJ0STZPNEJrQnpRRmFvckF0UFBBLXlmRTVkdVdZVHpEQlBXN0wtc2MzdkRyRkJIR1gyYUNwOGZIcnk3VUVyYzZKcVFkU0pmRG5wM3lQWEItUHFIMlkyZTJVZF9HM01hY2RxT2lkeUJiOUIyZlBFcVBwVzdKQlpRejRqZHh1MTdhRzRHMjVrMHlYSHJCZ0gxbE01ZEVFclB6VkJoS2hB",
+  "title": "Banjir Luapan Kali Bekasi Rendam Kampung Lengkak, BPBD: Ketinggian Air 1 sampai 1,5 Meter - Radarbekasi.id",
+  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNYWY4bkg0TGI5OEhfXzNLLUdycld3SU1nTzJ0STZPNEJrQnpRRmFvckF0UFBBLXlmRTVkdVdZVHpEQlBXN0wtc2MzdkRyRkJIR1gyYUNwOGZIcnk3VUVyYzZKcVFkU0pmRG5wM3lQWEItUHFIMlkyZTJVZF9HM01hY2RxT2lkeUJiOUIyZlBFcVBwVzdKQlpRejRqZHh1MTdhRzRHMjVrMHlYSHJCZ0gxbE01ZEVFclB6VkJoS2hB?oc=5",
+  "source": "Radarbekasi.id",
+  "source_url": "https://radarbekasi.id",
+  "published_at": "2026-12-18T18:46:22.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-18T20:45:43.849Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

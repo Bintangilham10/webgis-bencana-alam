@@ -1,0 +1,21 @@
+{
+  "guid": "CBMirwFBVV95cUxQT3FkN0tKRG1EbjdrUmFPcFJZMWVKXzhraktJT0xmVWJqdHJuRW9JN0VJQ3hiN2MxQnRpMzdTMkFUVFprZ05kYkZHaFZOd25tY3IxMzFFQjJheTMtc1RvT2RNUml0TnpIbkR6UWhPb1pJTmNaZ0E4TmRUOUhPYVhveVdIUWpIcFdVQ3huODh6Z3NGSlEwWDAyem9MSEVnWVhmSGg1bnkxY1g1WkQyZlZB",
+  "title": "Tim SAR Gabungan Evakuasi Warga Terdampak Banjir di Kota Padang - InfoPublik",
+  "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQT3FkN0tKRG1EbjdrUmFPcFJZMWVKXzhraktJT0xmVWJqdHJuRW9JN0VJQ3hiN2MxQnRpMzdTMkFUVFprZ05kYkZHaFZOd25tY3IxMzFFQjJheTMtc1RvT2RNUml0TnpIbkR6UWhPb1pJTmNaZ0E4TmRUOUhPYVhveVdIUWpIcFdVQ3huODh6Z3NGSlEwWDAyem9MSEVnWVhmSGg1bnkxY1g1WkQyZlZB?oc=5",
+  "source": "InfoPublik",
+  "source_url": "https://infopublik.id",
+  "published_at": "2026-12-18T06:30:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-18T20:45:43.849Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

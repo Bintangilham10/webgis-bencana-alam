@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiugFBVV95cUxPY3hkVUx1TU1yVFJKY1hPdTlXSk9vZ0lUWU4xWDNvWkdnS0JjNm9TY3ZxV3hkSzBIR2ZXNW5ZZVVFaVF0aFhEYmtENFhMX1l5SUFVYlRpT19BNHFpT0lyR3gzNzZ3OHRZRzZIMnY3bUdHNW1HNE1ZbmVCQTFIOWl3WUp1d0Z3WmNyMmVrRDZUbzFHSlJ1VUtOQUs5SmY3b3l6cTR3a1FsRjBYRUI5eDhmcWY1dmZqRlFKRXc",
+  "title": "Jadi Penyebab Banjir, Wali Kota Cilegon Bongkar Bangli di Ciwandan - Berita Cilegon",
+  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPY3hkVUx1TU1yVFJKY1hPdTlXSk9vZ0lUWU4xWDNvWkdnS0JjNm9TY3ZxV3hkSzBIR2ZXNW5ZZVVFaVF0aFhEYmtENFhMX1l5SUFVYlRpT19BNHFpT0lyR3gzNzZ3OHRZRzZIMnY3bUdHNW1HNE1ZbmVCQTFIOWl3WUp1d0Z3WmNyMmVrRDZUbzFHSlJ1VUtOQUs5SmY3b3l6cTR3a1FsRjBYRUI5eDhmcWY1dmZqRlFKRXc?oc=5",
+  "source": "Berita Cilegon",
+  "source_url": "https://berita.cilegon.go.id",
+  "published_at": "2026-12-18T19:40:20.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-18T20:45:43.849Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "36.72",
+      "nama": "Kota Cilegon",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "51.06",
+      "nama": "Kabupaten Bangli",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
