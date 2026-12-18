@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-18T12:45:43.318Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        110.9166060189,
+        -7.0808706719
+      ]
+    },
+    "properties": {
+      "pkey": "400252",
+      "created_at": "2026-12-18T12:33:39.357Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "4b41ce8d-6053-49b1-8c9a-be76585c8f23",
+      "image_url": "https://images.petabencana.id/4b41ce8d-6053-49b1-8c9a-be76585c8f23.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 67
+      },
+      "tags": {
+        "city": "GROBOGAN",
+        "district_id": null,
+        "region_code": "3315",
+        "local_area_id": null,
+        "instance_region_code": "ID-JT"
+      },
+      "title": null,
+      "text": "Banjir melanda kawasan Jalan Yudistira, Kecamatan Purwodadi, pada Jumat (18/12/2026) yang disertai pemadaman listrik di sebagian ",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
