@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiiAFBVV95cUxPVzhyYTJZMnlUazBXOEpzbDItLXVBR0NodHRBeTUxcG0tSjEyMkpselgxM1VnTm1ITEI3eTZPWEpsemVEXzJTTWR1QTd3UTBBclU4SHRLSXZscjF1SlY5SkV3SkUyX1RCMW1JekJyLWcydzZ6RzU0Qk5TSGpYWnBYbmNoV1pXSVBs",
+  "title": "Sofa Belum Kering Banjir Sudah Datang Lagi di Bogor - Kompas.id",
+  "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPVzhyYTJZMnlUazBXOEpzbDItLXVBR0NodHRBeTUxcG0tSjEyMkpselgxM1VnTm1ITEI3eTZPWEpsemVEXzJTTWR1QTd3UTBBclU4SHRLSXZscjF1SlY5SkV3SkUyX1RCMW1JekJyLWcydzZ6RzU0Qk5TSGpYWnBYbmNoV1pXSVBs?oc=5",
+  "source": "Kompas.id",
+  "source_url": "https://www.kompas.id",
+  "published_at": "2026-12-18T06:46:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-18T08:30:10.983Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

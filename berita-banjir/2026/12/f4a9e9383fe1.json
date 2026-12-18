@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiowFBVV95cUxOeC1Jb0VqTnJLQ3AtRlZiX0FVb2FLTGFYS3Utd1lUZWtwTWxJM3ZoSHpCdEtFZnN2SHRFbnNTekxBbVdrdjRJMHNNSDFlZmdRSFpyR0dGU3ZGa18zWTlEei1OdXdZWFMwU2xENHkyVnZHa3YyeDZMWXlIN21sM0R0QmVtZHdJWlNoMkdMVWNLM0hVQUN5aVZtYW9WU0RBZDdlT3J3",
+  "title": "Banjir Rendam Sejumlah Wilayah Tangerang, Pertamina Turun Salurkan Bantuan - Pojoksatu",
+  "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeC1Jb0VqTnJLQ3AtRlZiX0FVb2FLTGFYS3Utd1lUZWtwTWxJM3ZoSHpCdEtFZnN2SHRFbnNTekxBbVdrdjRJMHNNSDFlZmdRSFpyR0dGU3ZGa18zWTlEei1OdXdZWFMwU2xENHkyVnZHa3YyeDZMWXlIN21sM0R0QmVtZHdJWlNoMkdMVWNLM0hVQUN5aVZtYW9WU0RBZDdlT3J3?oc=5",
+  "source": "Pojoksatu",
+  "source_url": "https://pojoksatu.id",
+  "published_at": "2026-12-18T07:31:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-18T08:30:10.983Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
