@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.18.06.76.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-18T11:55:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-18T12:07:00+08:00</effective>
+    <expires>2026-12-18T14:07:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sulawesi Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 18 December 2026, 12:07 WITA di sebagian wilayah Sulawesi Barat, khususnya di ALLU, LIMBORO.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 18 December 2026, 14:07 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSK/2026/12/18/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sulawesi Barat</areaDesc>
+      <polygon>-3.394,119.060 -3.415,119.063 -3.446,119.058 -3.460,119.042 -3.481,119.035 -3.480,119.030 -3.485,119.026 -3.494,119.010 -3.494,118.966 -3.456,118.951 -3.453,118.952 -3.450,118.981 -3.454,118.992 -3.430,119.028 -3.420,119.035 -3.388,119.030 -3.383,119.042 -3.383,119.042 -3.390,119.049 -3.394,119.060</polygon>
+      <polygon>-3.383,119.042 -3.388,119.030 -3.420,119.035 -3.430,119.028 -3.454,118.992 -3.450,118.981 -3.453,118.952 -3.456,118.951 -3.456,118.951 -3.438,118.940 -3.416,118.922 -3.406,118.915 -3.372,118.919 -3.365,118.914 -3.328,118.905 -3.312,118.910 -3.297,118.921 -3.249,118.910 -3.256,118.917 -3.293,118.925 -3.287,118.955 -3.278,118.966 -3.272,118.980 -3.272,118.995 -3.282,118.991 -3.335,118.991 -3.347,119.007 -3.382,119.011 -3.383,119.042</polygon>
+    </area>
+  </info>
+</alert>
