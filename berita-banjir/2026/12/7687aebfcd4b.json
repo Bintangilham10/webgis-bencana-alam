@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiogFBVV95cUxPUFc4SXdBXzlIZnhCbTJzdUMxczVYOFA4T3hIelJ1X28zbkdCaEI3bHpjekhlSnhqVnRLb2U5RnoyYnloVk8yNm05eldaV3YyRjF3bFcyUGdZNGlGRWpEeDRRQ3BqRnhCbXBDemdTQ1VqUHZWVm1YUnFoSnRMVTRkTVZBajhNb1NaNGN4YjZzTENaVGl3dlFQMHpEbU45aE5zR2c",
+  "title": "Banjir Rendam Jalur Nasional Surabaya-Madiun, Macet Mengular hingga 4 Km - Seblang.com",
+  "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPUFc4SXdBXzlIZnhCbTJzdUMxczVYOFA4T3hIelJ1X28zbkdCaEI3bHpjekhlSnhqVnRLb2U5RnoyYnloVk8yNm05eldaV3YyRjF3bFcyUGdZNGlGRWpEeDRRQ3BqRnhCbXBDemdTQ1VqUHZWVm1YUnFoSnRMVTRkTVZBajhNb1NaNGN4YjZzTENaVGl3dlFQMHpEbU45aE5zR2c?oc=5",
+  "source": "Seblang.com",
+  "source_url": "https://seblang.com",
+  "published_at": "2026-12-18T15:27:02.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-18T17:30:50.894Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.78",
+      "nama": "Kota Surabaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.19",
+      "nama": "Kabupaten Madiun",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.77",
+      "nama": "Kota Madiun",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
