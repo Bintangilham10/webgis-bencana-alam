@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi3wFBVV95cUxObDdEa1pXOGV3ZThBQXQzZjNEX19IQ0l5NFdlWlNyRk1DTVllcFJiVTB6QUtON3hLaFUzRWlQTDBaYy1wV1FKVWthLVZ0SnhveEJ1eEplSUlPaDlNenZLZVNyTTJEdV9Mc01ub0FTenUzWDQwbFhReHBGNHRUTTRtMHE0X3dEQTZuRVU5MTc0OXRtZUstcHZyUjlzWGJiQlVxM3dreTc4S0pVSGxleTNfTUVpNHVsSnZmdG9ZTFZ2MWlKVV9oNTc0dDB5cF9RV0lQei1UQ3JRMzFtYVozTWZv",
+  "title": "Turap Belum Rampung, Warga Gaang Mawar Terancam Banjir Luapan Kali Bekasi - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxObDdEa1pXOGV3ZThBQXQzZjNEX19IQ0l5NFdlWlNyRk1DTVllcFJiVTB6QUtON3hLaFUzRWlQTDBaYy1wV1FKVWthLVZ0SnhveEJ1eEplSUlPaDlNenZLZVNyTTJEdV9Mc01ub0FTenUzWDQwbFhReHBGNHRUTTRtMHE0X3dEQTZuRVU5MTc0OXRtZUstcHZyUjlzWGJiQlVxM3dreTc4S0pVSGxleTNfTUVpNHVsSnZmdG9ZTFZ2MWlKVV9oNTc0dDB5cF9RV0lQei1UQ3JRMzFtYVozTWZv?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://megapolitan.kompas.com",
+  "published_at": "2026-12-18T05:00:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-18T05:15:44.070Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

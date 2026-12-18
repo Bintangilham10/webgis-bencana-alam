@@ -1,0 +1,26 @@
+{
+  "guid": "CBMinAFBVV95cUxPa3h4bFltSl9MWHUzb19mWGE2R3V4WHZDMFV3UDQ3WUxZbzF1c2Rrc05yQW52VjR2S0tPZnh0d0dMZ3JUdDdjYUhJMmFIUjRGX1JWQ1RqcDViQy1sMGtTeDh6QTRkMmQ3X3VBendJdmU0VGtfbkhVVllmS3Jyd29fV2t3amFmZ0sxaEp6Nk9TUzk2WEpUU2R1SmZkcGk",
+  "title": "Hujan Mengguyur, Ini 5 Titik Rawan Banjir di Bandung - detikcom",
+  "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPa3h4bFltSl9MWHUzb19mWGE2R3V4WHZDMFV3UDQ3WUxZbzF1c2Rrc05yQW52VjR2S0tPZnh0d0dMZ3JUdDdjYUhJMmFIUjRGX1JWQ1RqcDViQy1sMGtTeDh6QTRkMmQ3X3VBendJdmU0VGtfbkhVVllmS3Jyd29fV2t3amFmZ0sxaEp6Nk9TUzk2WEpUU2R1SmZkcGk?oc=5",
+  "source": "detikcom",
+  "source_url": "https://www.detik.com",
+  "published_at": "2026-12-18T02:30:06.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-18T05:15:44.070Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

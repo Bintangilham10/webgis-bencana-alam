@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiYkFVX3lxTFBwZ3RNQjFWX2N2M0dXdkJGQ2plY01KbFhhWTZIbGdqb1RKaTRXOTV5emxMOVJzNlp2NVJ6NUpzRENSbk5VRDBTa3FWdDV5cV8xQVNCMFFrc1pwVms2NnlDbmpn",
+  "title": "Pidie Diterjang Banjir - Waspada.id",
+  "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBwZ3RNQjFWX2N2M0dXdkJGQ2plY01KbFhhWTZIbGdqb1RKaTRXOTV5emxMOVJzNlp2NVJ6NUpzRENSbk5VRDBTa3FWdDV5cV8xQVNCMFFrc1pwVms2NnlDbmpn?oc=5",
+  "source": "Waspada.id",
+  "source_url": "https://www.waspada.id",
+  "published_at": "2026-12-18T04:03:58.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-18T05:15:44.070Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.07",
+      "nama": "Kabupaten Pidie",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,21 @@
+{
+  "guid": "CBMimwFBVV95cUxNT1o2SWpSZ2tKNlpXc2Q0TG9VenpjUmpyRVlhaTZyU0ZCbTFxQVpOckd3SmdJdlVUWDBtcXVHQ2gzRzhUc3kybnNBOVZQUllBdUJOQThhQVZFOE9iQTdFODBxSkZUWGhGX1VtVkxwTUZ2ajZjSkhEdmpfaU5xSWU2LVpFVk9TLUlCb2prLWl1RHg4cVlWbG9Gam5QZw",
+  "title": "Banjir di Kota Padang, Tim SAR Gabungan Evakuasi Warga - Tribun Sumbar",
+  "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNT1o2SWpSZ2tKNlpXc2Q0TG9VenpjUmpyRVlhaTZyU0ZCbTFxQVpOckd3SmdJdlVUWDBtcXVHQ2gzRzhUc3kybnNBOVZQUllBdUJOQThhQVZFOE9iQTdFODBxSkZUWGhGX1VtVkxwTUZ2ajZjSkhEdmpfaU5xSWU2LVpFVk9TLUlCb2prLWl1RHg4cVlWbG9Gam5QZw?oc=5",
+  "source": "Tribun Sumbar",
+  "source_url": "https://www.tribunsumbar.com",
+  "published_at": "2026-12-18T03:55:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-18T05:15:44.070Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

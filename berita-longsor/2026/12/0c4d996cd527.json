@@ -1,0 +1,26 @@
+{
+  "guid": "CBMingFBVV95cUxOT28zdTN5cm9iY3RFZVFJR05JTkxvbERhS3FyV3BoWkNvT1V4TWFselg1VEFLRlU0SnNBVksxeWR4bkx4ME9nOVJoUk9MWEotZnNzSHdOMllIWnd6V3FvTVluZkgxWDlwZGlLZ2JlSFd5M2FMNjBDQmRjdEVWVTY3VE5yTGxwVlJlZWxUc0VsXzJWblV4eVFHSk9GZmUxZw",
+  "title": "BPBD: ‎40 Bencana Terjadi di Sukabumi dalam Sehari, Longsor Tewaskan 2 Orang ‎ - MediaAksara.id",
+  "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOT28zdTN5cm9iY3RFZVFJR05JTkxvbERhS3FyV3BoWkNvT1V4TWFselg1VEFLRlU0SnNBVksxeWR4bkx4ME9nOVJoUk9MWEotZnNzSHdOMllIWnd6V3FvTVluZkgxWDlwZGlLZ2JlSFd5M2FMNjBDQmRjdEVWVTY3VE5yTGxwVlJlZWxUc0VsXzJWblV4eVFHSk9GZmUxZw?oc=5",
+  "source": "MediaAksara.id",
+  "source_url": "https://mediaaksara.id",
+  "published_at": "2026-12-17T06:14:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-18T05:15:44.070Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

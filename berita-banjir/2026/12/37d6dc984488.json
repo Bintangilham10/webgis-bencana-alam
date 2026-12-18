@@ -1,0 +1,21 @@
+{
+  "guid": "CBMitwFBVV95cUxNMy1GZnJOdTJ0enFYX0FwZmM1dUhYbk1fVVl5azJmZWhzY3h3QWlSYzJMNFBzeVlzVFhWMGpJR1FWWkR6Q1BiT3JLWkcxeko5N1k1R29GbjhBYXlnMUpBbjFvQVhIdkdpaXpDZGc1RTNjTWxqQ25PbU5XMjlWRDBkR1JacG9JUmU3VDZSdExwRkNCcERXODlsemNBVUliRUxlY3JWNGpWcm5qMlUzbHJ4eGdLUG9KeTg",
+  "title": "Berita BANJIR RENDAM SEJUMLAH GAMPONG DI ENAM KECAMATAN KABUPATEN PIDIE - BADAN PENANGGULANGAN BENCANA ACEH",
+  "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNMy1GZnJOdTJ0enFYX0FwZmM1dUhYbk1fVVl5azJmZWhzY3h3QWlSYzJMNFBzeVlzVFhWMGpJR1FWWkR6Q1BiT3JLWkcxeko5N1k1R29GbjhBYXlnMUpBbjFvQVhIdkdpaXpDZGc1RTNjTWxqQ25PbU5XMjlWRDBkR1JacG9JUmU3VDZSdExwRkNCcERXODlsemNBVUliRUxlY3JWNGpWcm5qMlUzbHJ4eGdLUG9KeTg?oc=5",
+  "source": "BADAN PENANGGULANGAN BENCANA ACEH",
+  "source_url": "https://bpba.acehprov.go.id",
+  "published_at": "2026-12-18T03:10:29.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-18T05:15:44.070Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.07",
+      "nama": "Kabupaten Pidie",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}
