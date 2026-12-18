@@ -1,0 +1,26 @@
+{
+  "guid": "CBMioAFBVV95cUxQTjlSZmlPbms4VlpSVmZJMDZFN1ZmZ0FWN1pyUGMwWkwxNUNqZzVKZG1VNU5Id1BVNkxEMnRXTE1PZ1dwaEN0bWttQUEzRHpRYkpoQnZqaG9FbU5ua0dOT0ZIMnBNZ0dJM0JBTC1KRG1mODhDT0lzUGJfUW1CMnNqV0ZIMFpDeEk3akFFN3NXN1ZfRTVZN2hCaG96TDIyUFFY",
+  "title": "Banjir Rendam Jakarta-Bekasi, Akses Jalan Lumpuh Total - BeritaSatu.com",
+  "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTjlSZmlPbms4VlpSVmZJMDZFN1ZmZ0FWN1pyUGMwWkwxNUNqZzVKZG1VNU5Id1BVNkxEMnRXTE1PZ1dwaEN0bWttQUEzRHpRYkpoQnZqaG9FbU5ua0dOT0ZIMnBNZ0dJM0JBTC1KRG1mODhDT0lzUGJfUW1CMnNqV0ZIMFpDeEk3akFFN3NXN1ZfRTVZN2hCaG96TDIyUFFY?oc=5",
+  "source": "BeritaSatu.com",
+  "source_url": "https://www.beritasatu.com",
+  "published_at": "2026-12-17T07:15:38.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-18T02:10:56.074Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

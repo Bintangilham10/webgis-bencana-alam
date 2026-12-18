@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiqgFBVV95cUxQNjhPY05fazJaV2ptTWxSamlNelpibGRfUUh2ZU1GM3AtT0RZeDBrbjExUklZcTZBRFFPWTFlMmZFRUdrSmJmZUhFTTh0R05VbnFDVVVFNEVBWFprcldFckw0RU8zUFdIV0dqNDZtUjU5LXd6YlEyQU9BLVdKd1doakIybThMSXd5ZzZsZHR2Z2c2UGhoamtOVmhMXy0xX1ZNdl8wV1o5U041UdIBogFBVV95cUxNUFg1SjJMSjZIMERpQkxpVHRLWVZtWmZaNzRWaXZjQVBnYmVxLVNNOE5QbkRWUUVqV2lKOGFYbzgxZXJSRDQ0S0pYMjhPekthNm9YWWJZVzZKMHM5cXNMZEpFaWlFZHI2VWYwT2xKamJwbmpXbmJPZ1ZDYVU1bkluSnZ6SHZCZmpscEQ3VURCcEo1YU85b0VUU3RCb2lFSGE4eHc",
+  "title": "Banjir Landa Bekasi hingga Surakarta, Ratusan Keluarga Terdampak - Liputan6.com",
+  "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNjhPY05fazJaV2ptTWxSamlNelpibGRfUUh2ZU1GM3AtT0RZeDBrbjExUklZcTZBRFFPWTFlMmZFRUdrSmJmZUhFTTh0R05VbnFDVVVFNEVBWFprcldFckw0RU8zUFdIV0dqNDZtUjU5LXd6YlEyQU9BLVdKd1doakIybThMSXd5ZzZsZHR2Z2c2UGhoamtOVmhMXy0xX1ZNdl8wV1o5U041UdIBogFBVV95cUxNUFg1SjJMSjZIMERpQkxpVHRLWVZtWmZaNzRWaXZjQVBnYmVxLVNNOE5QbkRWUUVqV2lKOGFYbzgxZXJSRDQ0S0pYMjhPekthNm9YWWJZVzZKMHM5cXNMZEpFaWlFZHI2VWYwT2xKamJwbmpXbmJPZ1ZDYVU1bkluSnZ6SHZCZmpscEQ3VURCcEo1YU85b0VUU3RCb2lFSGE4eHc?oc=5",
+  "source": "Liputan6.com",
+  "source_url": "https://www.liputan6.com",
+  "published_at": "2026-12-18T00:24:25.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-18T02:10:56.074Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.72",
+      "nama": "Kota Surakarta",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

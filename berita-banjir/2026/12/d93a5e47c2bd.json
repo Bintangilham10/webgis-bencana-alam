@@ -1,0 +1,41 @@
+{
+  "guid": "CBMia0FVX3lxTE9aQXpFaVluLVg3X24xS2JHN2tCbVA2T0p0U1pMM0dVTlhMTGFvNUNESzdGN2JtX1poaHBPYS1WRXo2RzhRQ29ZVGJ2YWx3S0dNX0IxdzRrSF9DRlJvdzc5bHpvTXgwNnl5QVBR",
+  "title": "BNPB Catat Banjir Rendam Bekasi Sukabumi dan Surakarta - CentralBatam",
+  "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9aQXpFaVluLVg3X24xS2JHN2tCbVA2T0p0U1pMM0dVTlhMTGFvNUNESzdGN2JtX1poaHBPYS1WRXo2RzhRQ29ZVGJ2YWx3S0dNX0IxdzRrSF9DRlJvdzc5bHpvTXgwNnl5QVBR?oc=5",
+  "source": "CentralBatam",
+  "source_url": "https://centralbatam.co.id",
+  "published_at": "2026-12-18T00:41:30.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-18T02:10:56.074Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.72",
+      "nama": "Kota Surakarta",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
