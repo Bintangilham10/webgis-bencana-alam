@@ -1,0 +1,33 @@
+{
+  "guid": "CBMi4AFBVV95cUxNcURmYWszQjlTOVBYcldrdVR4SEw1TFFMM1hZeE9xTi1iclJwQ0JnZFI4S3h0dzM1QlpFRmRHd1BsQWJNNTRYeU9NQl8weEE0VU1oaHhwRnBrY3pQUlVWQ2ViQnluVlo4ckVoUDJaLUZHZnU0cktDQUdrOGU2UUhCLWlncTF6eEtkMXg3TWc5MUFzSWF2NEJ0aFRDUkNBOUJ1eG84N3dRbE9DTTBrbFZndEkwWW1SNUZadWFEOWFjNlN4MDAwRkpEanRSNC1YTWNXS2NJaF9UZmlIV3huN0lKStIB5gFBVV95cUxPVVpJeVhHLWZpZnlZX3Y1bVNyU2liM04zNzl3YkF3V0xBVkl0bUtLcXhKMEV4RWl5TDh3bWU4ZnZLdnlfc0NaaWlvT0NCUlU3QllRTGF6eDQ2SFZITWJLQjhweUVOTEVkVFp0YWRrZzlGaFlwRmF6OFhMRkNLMEZSZXVXWlZqaHBYMC1kaVJaMUswWXNFM0pheTE2RnRaUWtKRmFwUGUzYXNaQUZjVkZMcWNoYndrcFoyN0kxZFFIUE9xcmxsOGcxSktpeUVQQk1rZVZFaDlVZUVhZVBEeFRYUThQV2Vzdw",
+  "title": "12 Desa Terdampak, Banjir Bandang Terjang Sarolangun, Tiga Daerah Siaga Bencana Hidrometeorologi - Metro Jambi - Metro Jambi",
+  "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNcURmYWszQjlTOVBYcldrdVR4SEw1TFFMM1hZeE9xTi1iclJwQ0JnZFI4S3h0dzM1QlpFRmRHd1BsQWJNNTRYeU9NQl8weEE0VU1oaHhwRnBrY3pQUlVWQ2ViQnluVlo4ckVoUDJaLUZHZnU0cktDQUdrOGU2UUhCLWlncTF6eEtkMXg3TWc5MUFzSWF2NEJ0aFRDUkNBOUJ1eG84N3dRbE9DTTBrbFZndEkwWW1SNUZadWFEOWFjNlN4MDAwRkpEanRSNC1YTWNXS2NJaF9UZmlIV3huN0lKStIB5gFBVV95cUxPVVpJeVhHLWZpZnlZX3Y1bVNyU2liM04zNzl3YkF3V0xBVkl0bUtLcXhKMEV4RWl5TDh3bWU4ZnZLdnlfc0NaaWlvT0NCUlU3QllRTGF6eDQ2SFZITWJLQjhweUVOTEVkVFp0YWRrZzlGaFlwRmF6OFhMRkNLMEZSZXVXWlZqaHBYMC1kaVJaMUswWXNFM0pheTE2RnRaUWtKRmFwUGUzYXNaQUZjVkZMcWNoYndrcFoyN0kxZFFIUE9xcmxsOGcxSktpeUVQQk1rZVZFaDlVZUVhZVBEeFRYUThQV2Vzdw?oc=5",
+  "source": "Metro Jambi",
+  "source_url": "https://www.metrojambi.com",
+  "published_at": "2026-12-18T07:27:39.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-18T11:30:45.669Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "15.03",
+      "nama": "Kabupaten Sarolangun",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "18.72",
+      "nama": "Kota Metro",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}

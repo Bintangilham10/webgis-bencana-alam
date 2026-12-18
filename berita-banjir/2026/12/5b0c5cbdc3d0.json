@@ -1,0 +1,26 @@
+{
+  "guid": "CBMingFBVV95cUxOYU44Yy16YUlodTEyWG12dUpLWlZ2WWVzNE1KaTBpR1JNRjF0TGpIMjVoM0FOZExHV2lFU1lkMWJNYVp1Qk11U19mR01SYTZId0tQV01MTkZ5aGwxMklqTnJjRWw2SUsxUDU2eERickhtSEZoaHo4TlU3RnRtLVlucjRtQXpGd2tlU09mNFdkVm5hWXduQjI5cE9TTFg3dw",
+  "title": "Sungai Citarum Meluap, 1.063 Jiwa di Dayeuhkolot Bandung Terdampak Banjir - Lingkar",
+  "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOYU44Yy16YUlodTEyWG12dUpLWlZ2WWVzNE1KaTBpR1JNRjF0TGpIMjVoM0FOZExHV2lFU1lkMWJNYVp1Qk11U19mR01SYTZId0tQV01MTkZ5aGwxMklqTnJjRWw2SUsxUDU2eERickhtSEZoaHo4TlU3RnRtLVlucjRtQXpGd2tlU09mNFdkVm5hWXduQjI5cE9TTFg3dw?oc=5",
+  "source": "Lingkar",
+  "source_url": "https://lingkar.co",
+  "published_at": "2026-12-18T09:25:13.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-18T11:30:45.669Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

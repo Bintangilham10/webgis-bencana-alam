@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiO0FVX3lxTE45UmRSZGJBcHZXazZyZ01wZlhrcFNSUDk3bWRSa2w5S1VpTS14RnpSVHdiOVpkRHhQY0dF",
+  "title": "Banjir Pesisir Selatan, Satu Korban Meninggal dan 6.350 Warga Terdampak - Howl.link",
+  "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE45UmRSZGJBcHZXazZyZ01wZlhrcFNSUDk3bWRSa2w5S1VpTS14RnpSVHdiOVpkRHhQY0dF?oc=5",
+  "source": "Howl.link",
+  "source_url": "https://t.co",
+  "published_at": "2026-12-18T10:50:15.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-18T11:30:45.669Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.01",
+      "nama": "Kabupaten Pesisir Selatan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

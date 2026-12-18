@@ -1,0 +1,26 @@
+{
+  "guid": "CBMid0FVX3lxTE5yb1Zyam9XU1hPTUMwXzF5eEFJRmZ2b1VCZnpaUU9yXzZuaS1JNk1QNlNheXg5Q29mMG9XSlB5VDhaT25tbVBveWdJWGh4eXRxQWJ3SXl3WU9DWlZ6cGdiT1JKRUNLakVFRFRWS1M0REZVOTFGVGlj",
+  "title": "Dishub Bandung Tutup Sementara Layanan Uji KIR Akibat Banjir - MediaKompeten",
+  "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5yb1Zyam9XU1hPTUMwXzF5eEFJRmZ2b1VCZnpaUU9yXzZuaS1JNk1QNlNheXg5Q29mMG9XSlB5VDhaT25tbVBveWdJWGh4eXRxQWJ3SXl3WU9DWlZ6cGdiT1JKRUNLakVFRFRWS1M0REZVOTFGVGlj?oc=5",
+  "source": "MediaKompeten",
+  "source_url": "https://www.mediakompeten.co.id",
+  "published_at": "2026-12-18T02:39:07.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-18T11:30:45.669Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

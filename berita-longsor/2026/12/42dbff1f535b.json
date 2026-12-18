@@ -1,0 +1,26 @@
+{
+  "guid": "CBMic0FVX3lxTE51YndsTmxGUml0MkRfcG5FUUY5UWJucU1ZVHFzT1ZxcXlTRmRXVENZc1NtOTVaRmxsYjZ2cHRZUWJDN0R5Nk5RZU1QVFlhbVZzRFQyc01wTEJNdnZUUmtna2pmeU1OT0wza3B6QXhMMThUa0k",
+  "title": "Sukabumi Siaga Longsor Jalan dan Rel - Malutpost",
+  "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE51YndsTmxGUml0MkRfcG5FUUY5UWJucU1ZVHFzT1ZxcXlTRmRXVENZc1NtOTVaRmxsYjZ2cHRZUWJDN0R5Nk5RZU1QVFlhbVZzRFQyc01wTEJNdnZUUmtna2pmeU1OT0wza3B6QXhMMThUa0k?oc=5",
+  "source": "Malutpost",
+  "source_url": "https://malutpost.id",
+  "published_at": "2026-12-18T10:56:34.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-18T11:30:45.669Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

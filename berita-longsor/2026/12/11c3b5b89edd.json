@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiqAFBVV95cUxQeFF6Uk9JUGRwRmU0d1pMQlFfdkMzTC1vRDV5Wkpta1BFQTJiekVyQllMV25oVkZoNlFsWXZVRzRGUWd3Q1dIVTM3Q09xLTFXbjZqbFdQT25jZnNEMkdDVHVaRXZ0X2lpa3o0R3BTdE9abTl2QUdIdzRlY0FnRTduSnZWOG9rMjNKNjRXQlBFb0RVZzJaM0h0S2tMc0RPZWhwQnhZVnRVelg",
+  "title": "Longsor di Sukabumi, Kementerian PU Tangani Jalan Nasional dan Lereng Rel - Mitrapol",
+  "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQeFF6Uk9JUGRwRmU0d1pMQlFfdkMzTC1vRDV5Wkpta1BFQTJiekVyQllMV25oVkZoNlFsWXZVRzRGUWd3Q1dIVTM3Q09xLTFXbjZqbFdQT25jZnNEMkdDVHVaRXZ0X2lpa3o0R3BTdE9abTl2QUdIdzRlY0FnRTduSnZWOG9rMjNKNjRXQlBFb0RVZzJaM0h0S2tMc0RPZWhwQnhZVnRVelg?oc=5",
+  "source": "Mitrapol",
+  "source_url": "https://mitrapol.com",
+  "published_at": "2026-12-18T10:00:50.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-18T11:30:45.669Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

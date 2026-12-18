@@ -1,0 +1,26 @@
+{
+  "guid": "CBMitgFBVV95cUxNNVltV2Z0RzJIWmZPaEpqWTNKOUliSFlsOGhEbnpadXlnVzFCZW9mdGxMWU95Um5rYzdWUUJCbjVfZU5XTHl3OWJtOGxVWjRwZG9iZTNIX3M5Q05FWlZqQVdaZTN0Q29FXzFaRDNpenFBSGx0UEc3dEdFT2t5T3ByLUo4N0FkSUlCUHA5aUpBV1ZWR1JsbkZHSEZ2Vk85VzRQU0J6aFU2elJTeXVyanBmbEtUaHFmUdIBuwFBVV95cUxQcHZPbVZqX1dqSGhVSmNxMzlMbUxQSFJLcjB4ZWo3UlZucnNWUmdZX3BOSUxaOUhlSndQQ185U0RJZU50dklURnRDVFU2TGthaUJJM1MxZGMyTmx1QnJPMElGTHdLN19SUERhaEdlWk51MUdoR0ZRNlloeWxkemtfbF85RTdkTUtoT3RmU1F3TG5kVHU1S3FiNGJjVTVVNUZnZmxDVFBfQlRrLTRhRklfVVdOamlfY3V4d09v",
+  "title": "FOTO: Banjir Melanda Kota Padang dan Padang Pariaman - CNN Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNVltV2Z0RzJIWmZPaEpqWTNKOUliSFlsOGhEbnpadXlnVzFCZW9mdGxMWU95Um5rYzdWUUJCbjVfZU5XTHl3OWJtOGxVWjRwZG9iZTNIX3M5Q05FWlZqQVdaZTN0Q29FXzFaRDNpenFBSGx0UEc3dEdFT2t5T3ByLUo4N0FkSUlCUHA5aUpBV1ZWR1JsbkZHSEZ2Vk85VzRQU0J6aFU2elJTeXVyanBmbEtUaHFmUdIBuwFBVV95cUxQcHZPbVZqX1dqSGhVSmNxMzlMbUxQSFJLcjB4ZWo3UlZucnNWUmdZX3BOSUxaOUhlSndQQ185U0RJZU50dklURnRDVFU2TGthaUJJM1MxZGMyTmx1QnJPMElGTHdLN19SUERhaEdlWk51MUdoR0ZRNlloeWxkemtfbF85RTdkTUtoT3RmU1F3TG5kVHU1S3FiNGJjVTVVNUZnZmxDVFBfQlRrLTRhRklfVVdOamlfY3V4d09v?oc=5",
+  "source": "CNN Indonesia",
+  "source_url": "https://www.cnnindonesia.com",
+  "published_at": "2026-12-18T10:05:42.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-18T11:30:45.669Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "13.05",
+      "nama": "Kabupaten Padang Pariaman",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

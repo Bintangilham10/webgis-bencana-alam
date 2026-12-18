@@ -1,0 +1,33 @@
+{
+  "guid": "CBMi1wFBVV95cUxOMmdiX0dDTjVXSGlkRWZIclJFQmsyVUs1Z19BQmJEMFJ4ZnZzaVR2VHlBM1ZFMXRMdl9WNFlVYXVCemNORzJDbmZWMDhoLW1fczFSZ0tRRDI4OXBJc2JVdHhKUFNObVhKTnI4WGJ1M2phT0xpSWNpdmVIeGFIcjBrWXVtd3o2UkZ3dEkxUDBnVHQ3ME1fUEhKeFJ2Z3BMdzhyUlFJR3V4UTZRNjdjdlV3S3RpMWFFVENEN1lTaVlfUW13UDNUM19pX1dnZ2tFeXNSSzVXeG9oSdIB3AFBVV95cUxNcGhqV21VTnpTTkl5MVl1SWM3THhYTlc3aWhhZVVqRFJNSVZ0SEc3WGkxVDhZb3h3dG1WRnJtSjlCRWVxTXFKaWllY2hoZkFDVDBmdjFPSDA4S3NBWFR3RW9GU3NkXzFsdU9TYmo1c21ZenA2X1ZjNlhWeFdUMm04QkVPT0RjSVZzeURUc2NvZUxyeV8xSWR4VkdoMU41emdlcF9XR1VQU1Q4V2h3R3g2eWRva3lMMHFLNHBJZU5wY3Ftb1ZuYmFQalVzemVRQ2U4LWROZmk1SHppNzBv",
+  "title": "12 Desa Terdampak, Banjir Bandang Terjang Sarolangun, Tiga Daerah Siaga Bencana Hidrometeorologi - Metro Jambi - Metro Jambi",
+  "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOMmdiX0dDTjVXSGlkRWZIclJFQmsyVUs1Z19BQmJEMFJ4ZnZzaVR2VHlBM1ZFMXRMdl9WNFlVYXVCemNORzJDbmZWMDhoLW1fczFSZ0tRRDI4OXBJc2JVdHhKUFNObVhKTnI4WGJ1M2phT0xpSWNpdmVIeGFIcjBrWXVtd3o2UkZ3dEkxUDBnVHQ3ME1fUEhKeFJ2Z3BMdzhyUlFJR3V4UTZRNjdjdlV3S3RpMWFFVENEN1lTaVlfUW13UDNUM19pX1dnZ2tFeXNSSzVXeG9oSdIB3AFBVV95cUxNcGhqV21VTnpTTkl5MVl1SWM3THhYTlc3aWhhZVVqRFJNSVZ0SEc3WGkxVDhZb3h3dG1WRnJtSjlCRWVxTXFKaWllY2hoZkFDVDBmdjFPSDA4S3NBWFR3RW9GU3NkXzFsdU9TYmo1c21ZenA2X1ZjNlhWeFdUMm04QkVPT0RjSVZzeURUc2NvZUxyeV8xSWR4VkdoMU41emdlcF9XR1VQU1Q4V2h3R3g2eWRva3lMMHFLNHBJZU5wY3Ftb1ZuYmFQalVzemVRQ2U4LWROZmk1SHppNzBv?oc=5",
+  "source": "Metro Jambi",
+  "source_url": "https://www.metrojambi.com",
+  "published_at": "2026-12-18T07:27:39.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-18T11:30:45.669Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "15.03",
+      "nama": "Kabupaten Sarolangun",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "18.72",
+      "nama": "Kota Metro",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}
