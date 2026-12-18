@@ -1,0 +1,26 @@
+{
+  "guid": "CBMidkFVX3lxTE91ODFJZm81VEt4T0Q0RmZYVXBhdGNvR2tCR2xtQUtJRUIzS2YwQ3BQaG82c2p3UlN1MkFFaWd1TnBkU0dBVVpGYjVyemcxV2d4MFlKNUtPZmhzVUFwM1d0bXZzdWU0MktXeGdYdExlZGpROEtibFE",
+  "title": "Banjir Rendam Lima Wilayah di Pasuruan hingga 80 Sentimeter - MediaKompeten",
+  "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE91ODFJZm81VEt4T0Q0RmZYVXBhdGNvR2tCR2xtQUtJRUIzS2YwQ3BQaG82c2p3UlN1MkFFaWd1TnBkU0dBVVpGYjVyemcxV2d4MFlKNUtPZmhzVUFwM1d0bXZzdWU0MktXeGdYdExlZGpROEtibFE?oc=5",
+  "source": "MediaKompeten",
+  "source_url": "https://www.mediakompeten.co.id",
+  "published_at": "2026-12-18T13:54:03.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-18T14:30:46.885Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

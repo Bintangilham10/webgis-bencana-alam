@@ -1,0 +1,33 @@
+{
+  "guid": "CBMi3AFBVV95cUxPOUlRaUh4cmVaZ2JCNy01eE1fRWdabTJaOHRtWFctUm13SkNJTUFscUJ2TlRUcWZzLXBaQU1Qb29MVThINVZkQlQ2R3ptNDUyVHNodEh6SFZobjZuUng2Q21CeFhPeWctaW90Z1FuUEVodHhKWVdnRWY5MnpxVS1seGUxREJFb3ZKMkJIWUZwVEViY21nSGsyNk5iZGZ4YWRrSGkxejFaSm1IVkF5UDNRcWswU3cxYW5vNjExOEdudmVyQXB5UTNmaHR6THZNZXpYZWlIV3VQRnRJWjlk0gHcAUFVX3lxTE85SVFpSHhyZVpnYkI3LTV4TV9FZ1ptMlo4dG1YVy1SbXdKQ0lNQWxxQnZOVFRxZnMtcFpBTVBvb0xVOEg1VmRCVDZHem00NTJUc2h0SHpIVmhuNm5SeDZDbUJ4WE95Zy1pb3RnUW5QRWh0eEpZV2dFZjkyenFVLWx4ZTFEQkVvdkoyQkhZRnBURWJjbWdIazI2TmJkZnhhZGtIaTF6MVpKbUhWQXlQM1FxazBTdzFhbm82MTE4R252ZXJBcHlRM2ZodHpMdk1lelhlaUhXdVBGdElaOWQ",
+  "title": "12 Desa Terdampak, Banjir Bandang Terjang Sarolangun, Tiga Daerah Siaga Bencana Hidrometeorologi - Metro Jambi - Metro Jambi",
+  "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPOUlRaUh4cmVaZ2JCNy01eE1fRWdabTJaOHRtWFctUm13SkNJTUFscUJ2TlRUcWZzLXBaQU1Qb29MVThINVZkQlQ2R3ptNDUyVHNodEh6SFZobjZuUng2Q21CeFhPeWctaW90Z1FuUEVodHhKWVdnRWY5MnpxVS1seGUxREJFb3ZKMkJIWUZwVEViY21nSGsyNk5iZGZ4YWRrSGkxejFaSm1IVkF5UDNRcWswU3cxYW5vNjExOEdudmVyQXB5UTNmaHR6THZNZXpYZWlIV3VQRnRJWjlk0gHcAUFVX3lxTE85SVFpSHhyZVpnYkI3LTV4TV9FZ1ptMlo4dG1YVy1SbXdKQ0lNQWxxQnZOVFRxZnMtcFpBTVBvb0xVOEg1VmRCVDZHem00NTJUc2h0SHpIVmhuNm5SeDZDbUJ4WE95Zy1pb3RnUW5QRWh0eEpZV2dFZjkyenFVLWx4ZTFEQkVvdkoyQkhZRnBURWJjbWdIazI2TmJkZnhhZGtIaTF6MVpKbUhWQXlQM1FxazBTdzFhbm82MTE4R252ZXJBcHlRM2ZodHpMdk1lelhlaUhXdVBGdElaOWQ?oc=5",
+  "source": "Metro Jambi",
+  "source_url": "https://www.metrojambi.com",
+  "published_at": "2026-12-18T07:27:00.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-18T14:30:46.885Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "15.03",
+      "nama": "Kabupaten Sarolangun",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "18.72",
+      "nama": "Kota Metro",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}

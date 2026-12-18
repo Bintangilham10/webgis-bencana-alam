@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiqgFBVV95cUxPT2NOWlJiZjNWb01iQ0pHVjR3ZS1PYXEwakN1M19kUVNqUEY5QldjdTlMUjdrRS1Oek1DZ09GcnAwQ2pZN2tab0FIdmIwYkVabGRqaUt4N2x3T2drTV9IWlR5UHRTQ3RlYTI0MW1mN3Nua0U0bkVLUlR4LVNiVFlCeVJDRTdBcE9hdVJLSFpZbmtQZ1M2TWFoY1N5ck85ZWRId0NhZjdCckVtUdIBrwFBVV95cUxNQ1pjRkZoLXZONG5YTVh6OS14SXdaOGdPS1NYTnQxTmttRkV4MnZHaThZQllmc0I2eG9zNDJjb3JqNXBwb3FTVVd0Y3Jia2ZmcC1OZnBXZlJDUXU1bXFkc0hlczZXOGZvb1hiVUY2Ulg4ZmlCdFNwZENUZGpnenVIOWV2M05xYlpvckxJOHR4RkNCdHlBNFctRjRaTk5nYVpZTnFmdXRzU0Q5Tll3eUZn",
+  "title": "Permukiman Warga Bondongan Kota Bogor Terendam Banjir - Radar Bogor",
+  "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPT2NOWlJiZjNWb01iQ0pHVjR3ZS1PYXEwakN1M19kUVNqUEY5QldjdTlMUjdrRS1Oek1DZ09GcnAwQ2pZN2tab0FIdmIwYkVabGRqaUt4N2x3T2drTV9IWlR5UHRTQ3RlYTI0MW1mN3Nua0U0bkVLUlR4LVNiVFlCeVJDRTdBcE9hdVJLSFpZbmtQZ1M2TWFoY1N5ck85ZWRId0NhZjdCckVtUdIBrwFBVV95cUxNQ1pjRkZoLXZONG5YTVh6OS14SXdaOGdPS1NYTnQxTmttRkV4MnZHaThZQllmc0I2eG9zNDJjb3JqNXBwb3FTVVd0Y3Jia2ZmcC1OZnBXZlJDUXU1bXFkc0hlczZXOGZvb1hiVUY2Ulg4ZmlCdFNwZENUZGpnenVIOWV2M05xYlpvckxJOHR4RkNCdHlBNFctRjRaTk5nYVpZTnFmdXRzU0Q5Tll3eUZn?oc=5",
+  "source": "Radar Bogor",
+  "source_url": "https://radarbogor.jawapos.com",
+  "published_at": "2026-12-18T12:02:11.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-18T14:30:46.885Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}
