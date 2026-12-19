@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiX0FVX3lxTFBJZ1oxbzJsWUJSZkxXeEFVRWhVX0kzSkJfSTBkUjZjT2FuRlZlS2NnNjNheWVvdHJXT1l4NVpjT0xna0RSVUxjX2VhOUQyOGg4dnNLQnRNTEM1RlJqUUFF",
+  "title": "Banjir Rendam 31 RT di Jakarta Timur, Air Capai 75 Cm - Limapagi",
+  "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBJZ1oxbzJsWUJSZkxXeEFVRWhVX0kzSkJfSTBkUjZjT2FuRlZlS2NnNjNheWVvdHJXT1l4NVpjT0xna0RSVUxjX2VhOUQyOGg4dnNLQnRNTEM1RlJqUUFF?oc=5",
+  "source": "Limapagi",
+  "source_url": "https://www.limapagi.id",
+  "published_at": "2026-12-19T07:11:39.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-19T09:45:41.887Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "31.75",
+      "nama": "Kota Administrasi Jakarta Timur",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

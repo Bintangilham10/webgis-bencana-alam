@@ -1,0 +1,21 @@
+{
+  "guid": "CBMimAFBVV95cUxQWllxSXRoUUlJUkNieEFPZElaaTVhZ3VMSkdZY25tZkZjQ2h6djZMcHF6SFNLNmZnV3gwc0doV2pHRjZpSXcyX1lCQjZ4NlpLWFF1eDItN3VqVWVEUTh0NnF1TkpsNF9MZ2pjdXBXRGMwcV93dmVwSUZlX3d3cWdQQklNRkpnTE9BTFAtVHRxc0NQcUdUZ0lRdA",
+  "title": "Sejumlah Wilayah Kota Bekasi Masih Terdampak Banjir - MetroTVNews.com",
+  "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWllxSXRoUUlJUkNieEFPZElaaTVhZ3VMSkdZY25tZkZjQ2h6djZMcHF6SFNLNmZnV3gwc0doV2pHRjZpSXcyX1lCQjZ4NlpLWFF1eDItN3VqVWVEUTh0NnF1TkpsNF9MZ2pjdXBXRGMwcV93dmVwSUZlX3d3cWdQQklNRkpnTE9BTFAtVHRxc0NQcUdUZ0lRdA?oc=5",
+  "source": "MetroTVNews.com",
+  "source_url": "https://www.metrotvnews.com",
+  "published_at": "2026-12-19T09:29:32.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T09:45:41.887Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

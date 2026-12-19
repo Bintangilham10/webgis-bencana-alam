@@ -1,0 +1,21 @@
+{
+  "guid": "CBMibEFVX3lxTE5adlpBRDRxWThCY2tMT3NBMURsRUhOeFhsenEyVXpvTDlrZUVMU2tVVnI3eklwNWRnLXhoc3ZRZGZZOW8zeHByeFE3dTVpRWVGbG9YMVZsV2hKUDdWMUFGc0lzQTFwdzRWUTVyVw",
+  "title": "Banjir Dompu Rendam 2.357 Rumah Warga - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5adlpBRDRxWThCY2tMT3NBMURsRUhOeFhsenEyVXpvTDlrZUVMU2tVVnI3eklwNWRnLXhoc3ZRZGZZOW8zeHByeFE3dTVpRWVGbG9YMVZsV2hKUDdWMUFGc0lzQTFwdzRWUTVyVw?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-19T07:50:52.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-19T09:45:41.887Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "52.05",
+      "nama": "Kabupaten Dompu",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

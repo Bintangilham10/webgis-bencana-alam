@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiqwFBVV95cUxPenVoamQyQVZRbTJubk9BRXVURzluU2NfbzRGZWVUVkRLMVJCajEzZ3dqbXBqOFk4eUJVZjVLQXlYaDJreG9nRXN2akpPMTZ4N0w1Ri1TS1drUEltNmN3RjFCYVVNZXpOY0lOSFYtOVJqbk1rOUdXdDBsNlhXM2xwMzY1cjZwMmRUTmdLcWViUzVJWGVQX1lWd00tMDdtZVBpSkpWRGVNNG1Fc2c",
+  "title": "Hujan Sejak Pagi, Sejumlah Titik di Banjar dan Banjarbaru Terendam Banjir - Warta Banjar",
+  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPenVoamQyQVZRbTJubk9BRXVURzluU2NfbzRGZWVUVkRLMVJCajEzZ3dqbXBqOFk4eUJVZjVLQXlYaDJreG9nRXN2akpPMTZ4N0w1Ri1TS1drUEltNmN3RjFCYVVNZXpOY0lOSFYtOVJqbk1rOUdXdDBsNlhXM2xwMzY1cjZwMmRUTmdLcWViUzVJWGVQX1lWd00tMDdtZVBpSkpWRGVNNG1Fc2c?oc=5",
+  "source": "Warta Banjar",
+  "source_url": "https://wartabanjar.com",
+  "published_at": "2026-12-19T08:43:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-19T09:45:41.887Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "63.72",
+      "nama": "Kota Banjarbaru",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.79",
+      "nama": "Kota Banjar",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "63.03",
+      "nama": "Kabupaten Banjar",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

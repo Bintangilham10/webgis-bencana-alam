@@ -1,0 +1,36 @@
+{
+  "guid": "CBMiuAFBVV95cUxNWjNTRnpXU0ZGd0lGWnZqd0wtTFZPQk9NajNoUkZWR3RIYk11cDZxemxmY2wzS0lFd0R5Wkc1cGx3Mmw4d0lYajRoUENHSWxSSjNoemE3ekF0NXJXT1NnNklNQjJoM2VrY0Eza1huMll5UE1vbnN1aVZhaTJ0NlZwMWpDYkdpV0ZFQ1RSVXp1MWJFSG5SWVM5Z2NOTWZ6emt6aTBjOGRuRnFYYkduVnZMUVk3R3NOaFhr",
+  "title": "Banjir Kiriman dari Bogor Rendam Bekasi Timur Setinggi 3 Meter, Warga Dievakuasi - Nusantara news",
+  "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWjNTRnpXU0ZGd0lGWnZqd0wtTFZPQk9NajNoUkZWR3RIYk11cDZxemxmY2wzS0lFd0R5Wkc1cGx3Mmw4d0lYajRoUENHSWxSSjNoemE3ekF0NXJXT1NnNklNQjJoM2VrY0Eza1huMll5UE1vbnN1aVZhaTJ0NlZwMWpDYkdpV0ZFQ1RSVXp1MWJFSG5SWVM5Z2NOTWZ6emt6aTBjOGRuRnFYYkduVnZMUVk3R3NOaFhr?oc=5",
+  "source": "Nusantara news",
+  "source_url": "https://nusantara-news.co",
+  "published_at": "2026-12-19T09:14:06.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-19T09:45:41.887Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

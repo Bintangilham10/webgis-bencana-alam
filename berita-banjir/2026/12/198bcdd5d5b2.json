@@ -1,0 +1,26 @@
+{
+  "guid": "CBMisAFBVV95cUxQbV9HS3FZakRjNlh1dXptcHZsSU11dV82RzNvUlFqaFBzdlBycDRrbVR0STdNSDVBR2RyUkhjdG1CeEF6YXdhWEJrdk9ySnQ3a05ueHZ1NVd4aVNEYy1XdHItbUgtQ2tqYW5uWS04MzA5NUlmdkdhRTZISjljUkdNMXB2aHRHZTJuRFc1d0preGhqMm0xMmJyVV9fMVZ1eXhBeTRmbjAyU0Z6MThnRXFnLQ",
+  "title": "Kali Bekasi Meluap, Sejumlah Permukiman Terendam Banjir hingga 3,5 Meter - Pojok Bekasi",
+  "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQbV9HS3FZakRjNlh1dXptcHZsSU11dV82RzNvUlFqaFBzdlBycDRrbVR0STdNSDVBR2RyUkhjdG1CeEF6YXdhWEJrdk9ySnQ3a05ueHZ1NVd4aVNEYy1XdHItbUgtQ2tqYW5uWS04MzA5NUlmdkdhRTZISjljUkdNMXB2aHRHZTJuRFc1d0preGhqMm0xMmJyVV9fMVZ1eXhBeTRmbjAyU0Z6MThnRXFnLQ?oc=5",
+  "source": "Pojok Bekasi",
+  "source_url": "https://bekasi.pojoksatu.id",
+  "published_at": "2026-12-19T08:03:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-19T09:45:41.887Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

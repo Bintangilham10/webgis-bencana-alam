@@ -1,0 +1,26 @@
+{
+  "guid": "CBMipgFBVV95cUxQMm5kUjVxUkFvTHBKVUwzX0xYVjd1MV9MaTU2WG53UDhoR0pZN2l0R3ZoWVFXUnktUFpLQ3BqT1k1OW1QS2swZENvLVozY0JrMDFhbFA2N2xzY2FkSDhMRWRtOEQyX0FDTHh5bEtia3RPM1hvR09XeWVFQ3pBYjdTUThpNXpEWk9SNkhNUEFycFJoRndFb2I4WGlHQVliMzVwUWt2TnV30gGrAUFVX3lxTE1pMnJ0aG9aRm1kZk8tejR4T1ludkVHYXE4TmJaeTFXbWt5bFJaMGlwVkJPblE3aGNQcHZBWUJZcEI2eHc0ZXlJM0NBUHJyRmRvVDNFcDYwdFljNTZyZTdOZkZiRTlZQmxwS0YtdlZHN1F0UU1GYlU3R1FGNHU4TldSbTNSR2Q1ZWQzaDZoMUVRQ1dlY2ZOYXlBTXRtMHpFY0lVazdsWHVLMTR5MA",
+  "title": "Masih Terendam Banjir, Desa Kedungringin Pasuruan Terisolir - detikcom",
+  "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQMm5kUjVxUkFvTHBKVUwzX0xYVjd1MV9MaTU2WG53UDhoR0pZN2l0R3ZoWVFXUnktUFpLQ3BqT1k1OW1QS2swZENvLVozY0JrMDFhbFA2N2xzY2FkSDhMRWRtOEQyX0FDTHh5bEtia3RPM1hvR09XeWVFQ3pBYjdTUThpNXpEWk9SNkhNUEFycFJoRndFb2I4WGlHQVliMzVwUWt2TnV30gGrAUFVX3lxTE1pMnJ0aG9aRm1kZk8tejR4T1ludkVHYXE4TmJaeTFXbWt5bFJaMGlwVkJPblE3aGNQcHZBWUJZcEI2eHc0ZXlJM0NBUHJyRmRvVDNFcDYwdFljNTZyZTdOZkZiRTlZQmxwS0YtdlZHN1F0UU1GYlU3R1FGNHU4TldSbTNSR2Q1ZWQzaDZoMUVRQ1dlY2ZOYXlBTXRtMHpFY0lVazdsWHVLMTR5MA?oc=5",
+  "source": "detikcom",
+  "source_url": "https://www.detik.com",
+  "published_at": "2026-12-19T08:15:17.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T09:45:41.887Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

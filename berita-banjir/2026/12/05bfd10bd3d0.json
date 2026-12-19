@@ -1,0 +1,21 @@
+{
+  "guid": "CBMilAFBVV95cUxNa2VKXzRMMmgxR3htQll1TGY3SUxZV05XYVM5TnZlZWFWSmpjTVJhUnZhUXFDYmY5bW5vWHRlcVlBWlR0N3BOLVI3SWRaTWY3UjFoQzI2YS1wTWhQRGcyRFZ4bEFzUlFLVXppRlZYZjEwZ0tpSlFoM3pGU2IzVWFWSlV4d3dUdnlvMTJENHdqc1RrQk5n",
+  "title": "BNPB: 11.785 Warga Terdampak Banjir Dompu - Validnews",
+  "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNa2VKXzRMMmgxR3htQll1TGY3SUxZV05XYVM5TnZlZWFWSmpjTVJhUnZhUXFDYmY5bW5vWHRlcVlBWlR0N3BOLVI3SWRaTWY3UjFoQzI2YS1wTWhQRGcyRFZ4bEFzUlFLVXppRlZYZjEwZ0tpSlFoM3pGU2IzVWFWSlV4d3dUdnlvMTJENHdqc1RrQk5n?oc=5",
+  "source": "Validnews",
+  "source_url": "https://validnews.id",
+  "published_at": "2026-12-19T04:00:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T09:45:41.887Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "52.05",
+      "nama": "Kabupaten Dompu",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
