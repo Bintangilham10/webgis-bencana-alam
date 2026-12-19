@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.19.03.53.008</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-19T11:00:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-19T11:20:00+08:00</effective>
+    <expires>2026-12-19T13:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Nusa Tenggara Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 19 December 2026, 11:20 WITA di sebagian wilayah Nusa Tenggara Timur, khususnya di RAIJUA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 19 December 2026, 13:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CNT/2026/12/19/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Nusa Tenggara Timur</areaDesc>
+      <polygon>-10.606,121.635 -10.617,121.629 -10.628,121.612 -10.642,121.573 -10.638,121.524 -10.633,121.519 -10.611,121.544 -10.599,121.566 -10.604,121.607 -10.598,121.628 -10.601,121.634 -10.606,121.635</polygon>
+      <polygon>-10.822,121.278 -10.828,121.283 -10.829,121.276 -10.825,121.270 -10.820,121.275 -10.822,121.278</polygon>
+    </area>
+  </info>
+</alert>
