@@ -1,0 +1,43 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-19T13:45:42.099Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        112.922576389,
+        -8.1076448555
+      ]
+    },
+    "properties": {
+      "pkey": "400273",
+      "created_at": "2026-12-19T13:32:29.958Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "a9866fb5-8757-4f97-b1d5-2ca589f16d0f",
+      "image_url": "https://images.petabencana.id/a9866fb5-8757-4f97-b1d5-2ca589f16d0f.jpg",
+      "disaster_type": "volcano",
+      "is_training": false,
+      "report_data": {
+        "report_type": "volcano",
+        "volcanicSigns": [
+          0
+        ],
+        "evacuationNumber": 1,
+        "evacuationArea": true
+      },
+      "tags": {
+        "city": "MALANG",
+        "district_id": null,
+        "region_code": "3507",
+        "local_area_id": null,
+        "instance_region_code": "ID-JI"
+      },
+      "title": null,
+      "text": "Gunung Semeru mengalami erupsi pada Sabtu 19/15 sore, tinggi kolom abu tidak teramati, ",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
