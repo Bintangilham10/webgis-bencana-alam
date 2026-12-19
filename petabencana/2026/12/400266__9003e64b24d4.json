@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-19T12:00:49.778Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.8527042992,
+        -6.2282318556
+      ]
+    },
+    "properties": {
+      "pkey": "400266",
+      "created_at": "2026-12-19T11:54:04.961Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "56cc06a2-75e3-4806-bb46-ff587ab90d33",
+      "image_url": "https://images.petabencana.id/56cc06a2-75e3-4806-bb46-ff587ab90d33.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 39
+      },
+      "tags": {
+        "city": "JAKARTA SELATAN",
+        "district_id": null,
+        "region_code": "3174",
+        "local_area_id": "10298",
+        "instance_region_code": "ID-JK"
+      },
+      "title": null,
+      "text": "",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
