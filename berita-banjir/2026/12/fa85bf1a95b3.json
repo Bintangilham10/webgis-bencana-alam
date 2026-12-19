@@ -1,0 +1,26 @@
+{
+  "guid": "CBMirwFBVV95cUxQRmpvNTRxeGNYc3lSLXl6QjJDRjRVa3ctWkV6VUFTelg0ZEtuV1RTVXhfcThzZVktQ0kwQnZWeVZmcjR3b05pUFVkRmtWWGhEeUZQYlFnWk9URW5FS1FRdnZGcl93d3V1SlRkVGJxaTRUQ3l5dDBIc0FQUFk1NWw0aXczelN6SXFQUUFvTDJIRXRqcENqamVqYnR6dEdNUzI0dThwQVRuSFVoclZfT1Vv",
+  "title": "Banjir Rob Landa Jakarta Utara dan Natuna pada Minggu 20 Desember - BeritaSatu.com",
+  "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQRmpvNTRxeGNYc3lSLXl6QjJDRjRVa3ctWkV6VUFTelg0ZEtuV1RTVXhfcThzZVktQ0kwQnZWeVZmcjR3b05pUFVkRmtWWGhEeUZQYlFnWk9URW5FS1FRdnZGcl93d3V1SlRkVGJxaTRUQ3l5dDBIc0FQUFk1NWw0aXczelN6SXFQUUFvTDJIRXRqcENqamVqYnR6dEdNUzI0dThwQVRuSFVoclZfT1Vv?oc=5",
+  "source": "BeritaSatu.com",
+  "source_url": "https://www.beritasatu.com",
+  "published_at": "2026-12-19T22:30:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T22:45:38.604Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "31.72",
+      "nama": "Kota Administrasi Jakarta Utara",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "21.03",
+      "nama": "Kabupaten Natuna",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

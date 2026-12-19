@@ -1,0 +1,36 @@
+{
+  "guid": "CBMipwFBVV95cUxQMGVQOUVFeVE5d3k5OUpmeXFVS1E1VWpoU1dpTnpkRWJuMHRBdFE4S1htckRQRFlaOTA5VmpBVF8wSmZOV0FwNG91bUNWUVdkT1hjSk5DYXpubVdHOFN6akhDMFR0bHpHcEdTRE00QzBfT2pFc3RDdldhdDhna3Mya1pTUm5qQlM0eWI4aWlFdlAzSDRzSmhhd0pCeEJWSk9oM1Z3REZOUdIBrAFBVV95cUxQLTl6NVFES0c0QTU0eXR0NFl0LVJGNUxHM0xUQmE1bV9OTmdJVndUTFEtRDAtWnA3LU5xV1BlWGVlRE9xZEFnWloxekVQb01KLXdkQTBteXBmMjNuQVptTVJ6end3czhWdFRXbm52U0NOOXJMc1JJNVlVSWFnXzlVdmZBMnEteWtKWldnaHlWQnkxbmQ4dUpidzVRWjc3Z2N1TG1CbmJ4ZTR6ODFO",
+  "title": "KA Pangrango Bogor Sukabumi Tertahan akibat Longsor: - Fokus Satu - Fokus Satu",
+  "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMGVQOUVFeVE5d3k5OUpmeXFVS1E1VWpoU1dpTnpkRWJuMHRBdFE4S1htckRQRFlaOTA5VmpBVF8wSmZOV0FwNG91bUNWUVdkT1hjSk5DYXpubVdHOFN6akhDMFR0bHpHcEdTRE00QzBfT2pFc3RDdldhdDhna3Mya1pTUm5qQlM0eWI4aWlFdlAzSDRzSmhhd0pCeEJWSk9oM1Z3REZOUdIBrAFBVV95cUxQLTl6NVFES0c0QTU0eXR0NFl0LVJGNUxHM0xUQmE1bV9OTmdJVndUTFEtRDAtWnA3LU5xV1BlWGVlRE9xZEFnWloxekVQb01KLXdkQTBteXBmMjNuQVptTVJ6end3czhWdFRXbm52U0NOOXJMc1JJNVlVSWFnXzlVdmZBMnEteWtKWldnaHlWQnkxbmQ4dUpidzVRWjc3Z2N1TG1CbmJ4ZTR6ODFO?oc=5",
+  "source": "Fokus Satu",
+  "source_url": "https://www.fokussatu.id",
+  "published_at": "2026-12-19T16:55:54.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-19T22:45:38.604Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
