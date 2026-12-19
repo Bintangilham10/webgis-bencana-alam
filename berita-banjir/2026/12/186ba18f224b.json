@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiZ0FVX3lxTE8xVnZHNE5FYzZ1REszMmRaYVBVNUN6R3NGY3dKZlRxZXh2VUtuV29jQ1Z0M3QzdlZGVUpfWVpQQWw1bVR4Q1BxREVhck1weG8wXzNSV1diZm1peEl5NERLOHNUSTloVVE",
+  "title": "Banjir Rendam Permukiman Gerbang Taman Kebalen Bekasi - Peradaban.id",
+  "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8xVnZHNE5FYzZ1REszMmRaYVBVNUN6R3NGY3dKZlRxZXh2VUtuV29jQ1Z0M3QzdlZGVUpfWVpQQWw1bVR4Q1BxREVhck1weG8wXzNSV1diZm1peEl5NERLOHNUSTloVVE?oc=5",
+  "source": "Peradaban.id",
+  "source_url": "https://peradaban.id",
+  "published_at": "2026-12-19T01:48:28.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-19T03:15:41.298Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMingFBVV95cUxPUUVOSmRpcHRYMTFnTjd1U3pNREZLT2RzelprSVM0YkVObXhnS1Q3UFZLM2tEOVluZ3RfVGZPY3BZeTF2TzRjRnBWUklvamg0QUpRc3JWeGs4WWF2WWJaQkVrNW1yVmJPVkZTcU1veEV0Wkd0X1AxZGRwaUhfQ0FJX0U5LWloeUxXcE9EZ2lFTEY5d0lDZDVXYXFMWndSZw",
+  "title": "Sejumlah Permukiman Warga di Jalur Kali Bekasi Terendam Banjir - RRI.co.id",
+  "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPUUVOSmRpcHRYMTFnTjd1U3pNREZLT2RzelprSVM0YkVObXhnS1Q3UFZLM2tEOVluZ3RfVGZPY3BZeTF2TzRjRnBWUklvamg0QUpRc3JWeGs4WWF2WWJaQkVrNW1yVmJPVkZTcU1veEV0Wkd0X1AxZGRwaUhfQ0FJX0U5LWloeUxXcE9EZ2lFTEY5d0lDZDVXYXFMWndSZw?oc=5",
+  "source": "RRI.co.id",
+  "source_url": "https://rri.co.id",
+  "published_at": "2026-12-19T00:00:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-19T03:15:41.298Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMipgFBVV95cUxPaVdlYlpOV1l6NkN0UmdVN1dwN09GOXh5WUN4dlBNN3FudTExZWFoUXJtMmtuU0FKRW10UDlySV9wRVFKelBnZGl6LTdjSGpjMUhlLWZFdkxzbC1KLWdGZDRYTmp6d3JwSXQ3QWJqVWhLQmQzdjFXVDR0MGlDbjJHdGQwbC04T2hnQ3NwM201c1ZuVmtHTjlXZWtab1hrXzdRa2ljdjhR0gGrAUFVX3lxTFBsZy0xN2prVnZDcTVsWnhQTlhGeEFQODFoRUJZT2xwNkswZk5tdjVfazl6aGdnRjUwQTB5Qndld0wtMWJHNk1fQ3FzeVZWaHhxcXlMdUtCSFVwNFBIOEtSbTg0NUdUd3lLV083VnpaYmJWdkh2YXJsWlFoRGJRR1NXTVhsaTBIQU1DMDhrTEVlYkE2QjR4bHRLeHdudHRDVk1EbkRaRzNjMV9WTQ",
+  "title": "Permukiman Warga di Bekasi Terendam Banjir Akibat Luapan Sungai - detikNews",
+  "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPaVdlYlpOV1l6NkN0UmdVN1dwN09GOXh5WUN4dlBNN3FudTExZWFoUXJtMmtuU0FKRW10UDlySV9wRVFKelBnZGl6LTdjSGpjMUhlLWZFdkxzbC1KLWdGZDRYTmp6d3JwSXQ3QWJqVWhLQmQzdjFXVDR0MGlDbjJHdGQwbC04T2hnQ3NwM201c1ZuVmtHTjlXZWtab1hrXzdRa2ljdjhR0gGrAUFVX3lxTFBsZy0xN2prVnZDcTVsWnhQTlhGeEFQODFoRUJZT2xwNkswZk5tdjVfazl6aGdnRjUwQTB5Qndld0wtMWJHNk1fQ3FzeVZWaHhxcXlMdUtCSFVwNFBIOEtSbTg0NUdUd3lLV083VnpaYmJWdkh2YXJsWlFoRGJRR1NXTVhsaTBIQU1DMDhrTEVlYkE2QjR4bHRLeHdudHRDVk1EbkRaRzNjMV9WTQ?oc=5",
+  "source": "detikNews",
+  "source_url": "https://news.detik.com",
+  "published_at": "2026-12-18T22:50:45.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T03:15:41.298Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

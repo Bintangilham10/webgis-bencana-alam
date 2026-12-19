@@ -1,0 +1,26 @@
+{
+  "guid": "CBMib0FVX3lxTE5xRldLMC1qSzVqd3RBNkFFSTBhWHdWREFpREN2a3diZS1ISENGdGEyNHUzdWItbVhQc1dzbUZ2X09pT2dkeEUxeUttZzFDWG9BRnEzc2U2WklXQ0xHeHJkSG9kZ0Y1dDl1a1VMUmlNcw",
+  "title": "Kali Bekasi Meluap dan Rendam Permukiman Warga - CentralBatam",
+  "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5xRldLMC1qSzVqd3RBNkFFSTBhWHdWREFpREN2a3diZS1ISENGdGEyNHUzdWItbVhQc1dzbUZ2X09pT2dkeEUxeUttZzFDWG9BRnEzc2U2WklXQ0xHeHJkSG9kZ0Y1dDl1a1VMUmlNcw?oc=5",
+  "source": "CentralBatam",
+  "source_url": "https://centralbatam.co.id",
+  "published_at": "2026-12-19T01:45:26.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-19T03:15:41.298Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

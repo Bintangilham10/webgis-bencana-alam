@@ -1,0 +1,21 @@
+{
+  "guid": "CBMikAFBVV95cUxQVDA3Unh2VXpleGhKUUIzdDZOeUFfMFQ5QjdIU1dEUDZKTWtWeU5ZbnllYXhCcmdsYXBZQ004dVFjUkhESU1IWnVBdG1GbVNDbDk5ZEdpVkh1WTVBdEhzQnNwdzdERzNJSmV2MW52T1BKUEVsbEphd3hNSmg4RlZsZGxHbU9YcC1NNzVBbG0zQnk",
+  "title": "Banjir Pesisir Selatan Tewaskan Satu Warga, 6.350 Jiwa Terdampak - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQVDA3Unh2VXpleGhKUUIzdDZOeUFfMFQ5QjdIU1dEUDZKTWtWeU5ZbnllYXhCcmdsYXBZQ004dVFjUkhESU1IWnVBdG1GbVNDbDk5ZEdpVkh1WTVBdEhzQnNwdzdERzNJSmV2MW52T1BKUEVsbEphd3hNSmg4RlZsZGxHbU9YcC1NNzVBbG0zQnk?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-19T01:06:18.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T03:15:41.298Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.01",
+      "nama": "Kabupaten Pesisir Selatan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

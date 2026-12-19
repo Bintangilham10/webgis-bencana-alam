@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiogFBVV95cUxOWFpOUzRaY0IwMmVlVmlNNGptVGtTM0dIT3BMVFlMdVBGZ1pOaXNlVllxbnhXdmt4M1FxRTlocVQyVzV4YXZ3TnB4Zzc1LVVFaF9fVWxEaVlZY1FTWVo5enNvcU83US1yUlhHVG5UTnJMYUJYR3dHVF9heWEzVGRtVk9VZm5zakZxSDYzN0dyNnRYSkNDdHpoU3JYRTd1TXZyVEE",
+  "title": "Longsor Sukabumi Jadi Alarm, Pengamat Minta Pengawasan 24 Jam - Radar Sukabumi",
+  "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOWFpOUzRaY0IwMmVlVmlNNGptVGtTM0dIT3BMVFlMdVBGZ1pOaXNlVllxbnhXdmt4M1FxRTlocVQyVzV4YXZ3TnB4Zzc1LVVFaF9fVWxEaVlZY1FTWVo5enNvcU83US1yUlhHVG5UTnJMYUJYR3dHVF9heWEzVGRtVk9VZm5zakZxSDYzN0dyNnRYSkNDdHpoU3JYRTd1TXZyVEE?oc=5",
+  "source": "Radar Sukabumi",
+  "source_url": "https://radarsukabumi.com",
+  "published_at": "2026-12-18T14:03:06.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-19T03:15:41.298Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

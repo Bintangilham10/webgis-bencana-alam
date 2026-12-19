@@ -1,0 +1,26 @@
+{
+  "guid": "CBMilgFBVV95cUxPcG5SeW5jcWJxaWxyRmlwRTAyNndhU1ZnQk8yWlFUVlB2eWJUVFZCUE9HZGVZalAtOWpIRS1pR0N2NVhHSE9fRGNqeFUzZElBOFhNcEw4bVZ5Ml96TmQ1QlpVNmlxaFZXVEFDVDlBUXBxUXlUdUhTVml6SG8zeEJ1YWpCZmRTb0ZoM0NOU1c1WlhFeWJsRmc",
+  "title": "Banjir Kiriman Meluas di Bekasi, Gang Mawar Terendam hingga 3,5 Meter - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPcG5SeW5jcWJxaWxyRmlwRTAyNndhU1ZnQk8yWlFUVlB2eWJUVFZCUE9HZGVZalAtOWpIRS1pR0N2NVhHSE9fRGNqeFUzZElBOFhNcEw4bVZ5Ml96TmQ1QlpVNmlxaFZXVEFDVDlBUXBxUXlUdUhTVml6SG8zeEJ1YWpCZmRTb0ZoM0NOU1c1WlhFeWJsRmc?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-18T22:14:40.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-19T03:15:41.298Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
