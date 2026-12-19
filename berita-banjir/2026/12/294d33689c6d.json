@@ -1,0 +1,26 @@
+{
+  "guid": "CBMipAFBVV95cUxNYk44NVh0UTcweXRXSmpBcjhIeHBvUk01S09ObnNfTFlUMU52UU4yWWpzTWt2WVZMTXJiZUdOSHZBNkdKNlY2NHIyMGFWMnlQVWFMdm1CaENLeG92dnpuRFNGTldOQUNwd0xWa0FScGRDWkIwZ21hOHI5eWN3MzhMdkp2cTdUQng3djRJZmZEbVF3QVRtb2V3aTZOTURCbHNDMjVjLdIBqgFBVV95cUxPa1Y3TjdPaVBlRkV6OXd1aVVkclRPQjg5VHh4YzhZelJIWUNXV21tTkpaN1lVdGkyZ0F5ZEJmdDRUaFBYczNEa2llZFJ4QjJ3TVptN0RobE1UN0VONS1MeDJ5Wm5CZ2t0T1V5V2ZEc3RhQi1sZ0RBX1BBSlQ2dXNySVA3ZFF6TzBQNXcxY0FqeEEwbWRvbVpfT0VTLVV4R01uZVQzaWVDc2l0dw",
+  "title": "Banjir Terjadi di Babakan Madang Bogor, Ratusan Warga Terdampak - detikNews",
+  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYk44NVh0UTcweXRXSmpBcjhIeHBvUk01S09ObnNfTFlUMU52UU4yWWpzTWt2WVZMTXJiZUdOSHZBNkdKNlY2NHIyMGFWMnlQVWFMdm1CaENLeG92dnpuRFNGTldOQUNwd0xWa0FScGRDWkIwZ21hOHI5eWN3MzhMdkp2cTdUQng3djRJZmZEbVF3QVRtb2V3aTZOTURCbHNDMjVjLdIBqgFBVV95cUxPa1Y3TjdPaVBlRkV6OXd1aVVkclRPQjg5VHh4YzhZelJIWUNXV21tTkpaN1lVdGkyZ0F5ZEJmdDRUaFBYczNEa2llZFJ4QjJ3TVptN0RobE1UN0VONS1MeDJ5Wm5CZ2t0T1V5V2ZEc3RhQi1sZ0RBX1BBSlQ2dXNySVA3ZFF6TzBQNXcxY0FqeEEwbWRvbVpfT0VTLVV4R01uZVQzaWVDc2l0dw?oc=5",
+  "source": "detikNews",
+  "source_url": "https://news.detik.com",
+  "published_at": "2026-12-19T03:13:44.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T06:30:45.746Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

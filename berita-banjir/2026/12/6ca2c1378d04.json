@@ -1,0 +1,26 @@
+{
+  "guid": "CBMikAFBVV95cUxQSTJ6NzZfTFpBVzlpNnc2NGNldXdMVzdxZTk3S2E3VTdPYVptbndDTUx5QjVWdUpYd29pRF9LaDNxOXN0NXVpV2t3emNSQWM5TFBsU1htbnJkbXhOMXZEYmVtMVhNeVlsSkJNcmlNbVZkY1JmUmNhejcwc3BvbmdPSjR6Ukp0U05ocmdmY3A2b2E",
+  "title": "BPBD Pidie Laporkan Banjir Rendam 30 Rumah di Padang Tiji - Waspada.id",
+  "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSTJ6NzZfTFpBVzlpNnc2NGNldXdMVzdxZTk3S2E3VTdPYVptbndDTUx5QjVWdUpYd29pRF9LaDNxOXN0NXVpV2t3emNSQWM5TFBsU1htbnJkbXhOMXZEYmVtMVhNeVlsSkJNcmlNbVZkY1JmUmNhejcwc3BvbmdPSjR6Ukp0U05ocmdmY3A2b2E?oc=5",
+  "source": "Waspada.id",
+  "source_url": "https://www.waspada.id",
+  "published_at": "2026-12-19T05:03:25.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T06:30:45.746Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.07",
+      "nama": "Kabupaten Pidie",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

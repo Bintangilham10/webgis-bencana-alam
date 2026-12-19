@@ -1,0 +1,21 @@
+{
+  "guid": "CBMivwFBVV95cUxOMWxCT05QOVVGVk1aa1hkNlpTWWNaOEp6XzR0VVVyQjktakNZTGJoZTNYV3ZOUjdjeTFuSExSZzBja25DcEhteW5YZUgtYk43WTE5ZGRSdW50cmppMjBmVERHTmNOYzN0TmhKc2NROWxxb256a2lpbzVxUXhOOHVpYlVvS2F3bjRXTFZWZG82aURlV2o2bWFFZHFoTnBkZ3BtUE5TTTR0LWR2cjY0ZDY5UXVjWE9WNVFmUHpEYXdfQQ",
+  "title": "Kondisi Permukiman Terdampak Banjir Bandang di Padang Pariaman - Media Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOMWxCT05QOVVGVk1aa1hkNlpTWWNaOEp6XzR0VVVyQjktakNZTGJoZTNYV3ZOUjdjeTFuSExSZzBja25DcEhteW5YZUgtYk43WTE5ZGRSdW50cmppMjBmVERHTmNOYzN0TmhKc2NROWxxb256a2lpbzVxUXhOOHVpYlVvS2F3bjRXTFZWZG82aURlV2o2bWFFZHFoTnBkZ3BtUE5TTTR0LWR2cjY0ZDY5UXVjWE9WNVFmUHpEYXdfQQ?oc=5",
+  "source": "Media Indonesia",
+  "source_url": "https://mediaindonesia.com",
+  "published_at": "2026-12-19T06:13:30.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-19T06:30:45.746Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.05",
+      "nama": "Kabupaten Padang Pariaman",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

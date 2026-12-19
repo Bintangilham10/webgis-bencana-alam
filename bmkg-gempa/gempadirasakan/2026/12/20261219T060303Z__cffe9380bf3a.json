@@ -1,0 +1,17 @@
+{
+  "feed": "gempadirasakan",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json",
+  "first_seen_at": "2026-12-19T06:30:45.746Z",
+  "data": {
+    "Tanggal": "19 Des 2026",
+    "Jam": "13:03:03 WIB",
+    "DateTime": "2026-12-19T06:03:03+00:00",
+    "Coordinates": "-4.92,130.44",
+    "Lintang": "4.92 LS",
+    "Bujur": "130.44 BT",
+    "Magnitude": "5.9",
+    "Kedalaman": "15 km",
+    "Wilayah": "Pusat gempa berada di laut 201 km barat daya Seram Bagian Timur",
+    "Dirasakan": "II-III Banda"
+  }
+}

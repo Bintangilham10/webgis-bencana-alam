@@ -1,0 +1,33 @@
+{
+  "guid": "CBMiygFBVV95cUxNZnlvQmVmbWhKYmdoeHhBSjZ0UW15d2lJZjBuQmhma0c1Y0JXaEt3S1djbWhTSDZWdkVNMFZTNnZibkxGcEtqR2RfcmdvZ3hNTE92cWJzNkNMWWM3dDhMTmFKWHhab2d1eGtNcW02alZzU255MVZQMU9haW10ZUI1ZTJna3BWbllRMmNCUGR1bHF5S09kNTJFTllCVzlfUW5hcHp3TV94LXJ0TEhkSXZ3S3BZU19qVERuYXZiYlNLM1ZtQ21xMkVEWU13",
+  "title": "Banjir Rendam Puluhan Rumah di Pidie, Jalan Nasional Banda Aceh-Medan Sempat Terendam - Prohaba.co",
+  "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNZnlvQmVmbWhKYmdoeHhBSjZ0UW15d2lJZjBuQmhma0c1Y0JXaEt3S1djbWhTSDZWdkVNMFZTNnZibkxGcEtqR2RfcmdvZ3hNTE92cWJzNkNMWWM3dDhMTmFKWHhab2d1eGtNcW02alZzU255MVZQMU9haW10ZUI1ZTJna3BWbllRMmNCUGR1bHF5S09kNTJFTllCVzlfUW5hcHp3TV94LXJ0TEhkSXZ3S3BZU19qVERuYXZiYlNLM1ZtQ21xMkVEWU13?oc=5",
+  "source": "Prohaba.co",
+  "source_url": "https://prohaba.tribunnews.com",
+  "published_at": "2026-12-19T04:32:38.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T06:30:45.746Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.71",
+      "nama": "Kota Banda Aceh",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.07",
+      "nama": "Kabupaten Pidie",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "12.71",
+      "nama": "Kota Medan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwAFBVV95cUxPWEkwSzFzMy1mM00tVFdaVkxqUmMzOURSZjVJZmFyNGxWRGcxbE1OWjZYTHBSTWtrX3lEVERLSXd0R3ZDM0xuRUNqU2h5eE1OTU5Ibk1tRkI0WGl3NnA5NXgxckpxZEpHS2pjZ2RER2ptc3JWbm9QY1dOeFQ4STlwc0NQNGliZ0pRZE1fSUlxMGNoVDlqSDAyNklHd3hWbWVGM2J0WmVRbDgteU83aVI4UUhLMW9iU3lyMDdqejBGcVM",
+  "title": "Sungai Wrati Meluap, 5 Desa di Pasuruan Terendam Banjir hingga 1 Meter - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPWEkwSzFzMy1mM00tVFdaVkxqUmMzOURSZjVJZmFyNGxWRGcxbE1OWjZYTHBSTWtrX3lEVERLSXd0R3ZDM0xuRUNqU2h5eE1OTU5Ibk1tRkI0WGl3NnA5NXgxckpxZEpHS2pjZ2RER2ptc3JWbm9QY1dOeFQ4STlwc0NQNGliZ0pRZE1fSUlxMGNoVDlqSDAyNklHd3hWbWVGM2J0WmVRbDgteU83aVI4UUhLMW9iU3lyMDdqejBGcVM?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://surabaya.kompas.com",
+  "published_at": "2026-12-19T04:50:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T06:30:45.746Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiswFBVV95cUxPeVFTVy01SjRrcFB6N3lNRzN3SWV1X284QmRnRm90Q1BBeVNoWWJEVUFSaVZQTVJxdGJXYmd3UkwtV3FmOTU3cVFUV3QyQnpDMzJnSnRQdFhqVWY1blZXVXRQU2lqV240VFpWZ3BQbzR5clVvX1JxcGhsaWZHWHBlUFlhQVZIeHVsaDBVb2xTLVk0SHVwOEl4YVM2WHR5MHZrUHRuNmdwZU9WV1RrMWtqOWs3VQ",
+  "title": "Tak Hanya Jaga Listrik Nataru, PLN Tasikmalaya Hadir Bantu Korban Longsor di Ciamis - Analisa Global",
+  "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPeVFTVy01SjRrcFB6N3lNRzN3SWV1X284QmRnRm90Q1BBeVNoWWJEVUFSaVZQTVJxdGJXYmd3UkwtV3FmOTU3cVFUV3QyQnpDMzJnSnRQdFhqVWY1blZXVXRQU2lqV240VFpWZ3BQbzR5clVvX1JxcGhsaWZHWHBlUFlhQVZIeHVsaDBVb2xTLVk0SHVwOEl4YVM2WHR5MHZrUHRuNmdwZU9WV1RrMWtqOWs3VQ?oc=5",
+  "source": "Analisa Global",
+  "source_url": "https://www.analisaglobal.com",
+  "published_at": "2026-12-19T04:15:48.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-19T06:30:45.746Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.06",
+      "nama": "Kabupaten Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.78",
+      "nama": "Kota Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.07",
+      "nama": "Kabupaten Ciamis",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

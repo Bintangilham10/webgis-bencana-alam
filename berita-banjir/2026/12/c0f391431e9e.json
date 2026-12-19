@@ -1,0 +1,26 @@
+{
+  "guid": "CBMizwFBVV95cUxPTnN1bl9oRVhqT0g5bjBwRGZwRXJLa0tiS0cxS2J3UXdQMGVxVXBlMnJQNGFmM2tKN01GM1RhOWs2dUViVkFmbnRKSE5nS0x1cU5Kbk10cWRKdXBYbDl6M1hzTEhjNGpFNlgtUzYwSk1Pd2ExZUhCYTVWYWRVenpJT2hZN0FVSlhrT0YwVk9FUlk5RGI5SFUzejNJNU1QblQ2QXV6TEpYdEZvUG1hel9SNW9aTFJlVUs4a3ZBUUtOWnBWUXl0MnItLW45SmNRUGs",
+  "title": "Pos Pantau P2C Meluap, Gerbang Taman Kebalen Bekasi Terendam Banjir Hampir Semeter - Pikiran Rakyat Bekasi",
+  "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPTnN1bl9oRVhqT0g5bjBwRGZwRXJLa0tiS0cxS2J3UXdQMGVxVXBlMnJQNGFmM2tKN01GM1RhOWs2dUViVkFmbnRKSE5nS0x1cU5Kbk10cWRKdXBYbDl6M1hzTEhjNGpFNlgtUzYwSk1Pd2ExZUhCYTVWYWRVenpJT2hZN0FVSlhrT0YwVk9FUlk5RGI5SFUzejNJNU1QblQ2QXV6TEpYdEZvUG1hel9SNW9aTFJlVUs4a3ZBUUtOWnBWUXl0MnItLW45SmNRUGs?oc=5",
+  "source": "Pikiran Rakyat Bekasi",
+  "source_url": "https://bekasi.pikiran-rakyat.com",
+  "published_at": "2026-12-19T05:38:15.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T06:30:45.746Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

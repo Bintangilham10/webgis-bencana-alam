@@ -1,0 +1,26 @@
+{
+  "guid": "CBMixgFBVV95cUxONEVLNHpaUFBwbGtXYnRXSEpxTTJiSy10WVVUai1iRVVzNG9CNk83T1llektBX2RmR1VMc3BGcUppWE5Pdm4xbUNUdHkyMHVkS0puMHFZam1OU1pOVnBsdFBYbGYxbzJnd1k5S2lmdU45X25vUEN1bDBuTExXNXFLN1I4Xy0tX0Ztci1JTHY4YWlGWGE2WGpkTU82bUlPX0lhSlJTMnFydjhmdG1vaVFkZ1M5SW1TQk1XZTA0WkV6RkJ5MGczVHc",
+  "title": "Rumah Terendam Banjir, 1 Keluarga di Mojokerto Tidur di Mobil bersama Bayi - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxONEVLNHpaUFBwbGtXYnRXSEpxTTJiSy10WVVUai1iRVVzNG9CNk83T1llektBX2RmR1VMc3BGcUppWE5Pdm4xbUNUdHkyMHVkS0puMHFZam1OU1pOVnBsdFBYbGYxbzJnd1k5S2lmdU45X25vUEN1bDBuTExXNXFLN1I4Xy0tX0Ztci1JTHY4YWlGWGE2WGpkTU82bUlPX0lhSlJTMnFydjhmdG1vaVFkZ1M5SW1TQk1XZTA0WkV6RkJ5MGczVHc?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://surabaya.kompas.com",
+  "published_at": "2026-12-19T06:13:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T06:30:45.746Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.16",
+      "nama": "Kabupaten Mojokerto",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.76",
+      "nama": "Kota Mojokerto",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

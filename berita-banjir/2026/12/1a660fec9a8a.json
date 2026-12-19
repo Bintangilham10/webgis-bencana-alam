@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiY0FVX3lxTE9DX2x2X05mOVNzNWFfMFlNMzU1SXpSRkc4cWRLWXBGLW4zTTJuME1vdTVsdWl6WkExZHVlMFhMdDl1M2xyVjNES0ZQUW9hanh1bWt3dkJtZU1XaTZuYWNIRW95Zw",
+  "title": "Banjir 1,5 Meter Rendam Kampung Lengkak Bekasi - Limapagi",
+  "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9DX2x2X05mOVNzNWFfMFlNMzU1SXpSRkc4cWRLWXBGLW4zTTJuME1vdTVsdWl6WkExZHVlMFhMdDl1M2xyVjNES0ZQUW9hanh1bWt3dkJtZU1XaTZuYWNIRW95Zw?oc=5",
+  "source": "Limapagi",
+  "source_url": "https://www.limapagi.id",
+  "published_at": "2026-12-19T03:51:49.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-19T06:30:45.746Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

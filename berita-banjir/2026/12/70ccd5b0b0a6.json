@@ -1,0 +1,31 @@
+{
+  "guid": "CBMi0wFBVV95cUxNY2hfdWRZOFZiQ0h2ejhDSlcyOE9JTVI3NmdRb3VmWDVTZ1NGYmp5ZjdtVkdFbjEtcG1tUXNUTHhjeUVVeVpJZHhGU3JuUlF1bk9oUHJPaDF3U05IRGxFNXVhUUdlbTdLRlpPVnV3VXJyR1p2cE1BdzJwQ0x6dVZjTTFzN0pfR2JPZF9YVEdIV2tMT3pod3ctZTRkTkk5dmUtNjVxRUZkLVQxckFOV29KTGpIbnZpSkJjckprcmxpd09VekU5aHpWSFF4ZVFWT21LZkZV",
+  "title": "Jalan Nasional Madiun-Surabaya Terendam hingga 1 Meter, Bus Terjebak 2 Jam Tak Bisa Putar Balik - Tribunjatim.com",
+  "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNY2hfdWRZOFZiQ0h2ejhDSlcyOE9JTVI3NmdRb3VmWDVTZ1NGYmp5ZjdtVkdFbjEtcG1tUXNUTHhjeUVVeVpJZHhGU3JuUlF1bk9oUHJPaDF3U05IRGxFNXVhUUdlbTdLRlpPVnV3VXJyR1p2cE1BdzJwQ0x6dVZjTTFzN0pfR2JPZF9YVEdIV2tMT3pod3ctZTRkTkk5dmUtNjVxRUZkLVQxckFOV29KTGpIbnZpSkJjckprcmxpd09VekU5aHpWSFF4ZVFWT21LZkZV?oc=5",
+  "source": "Tribunjatim.com",
+  "source_url": "https://jatim.tribunnews.com",
+  "published_at": "2026-12-19T02:34:19.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-19T06:30:45.746Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.78",
+      "nama": "Kota Surabaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.19",
+      "nama": "Kabupaten Madiun",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.77",
+      "nama": "Kota Madiun",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

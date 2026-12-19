@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiowFBVV95cUxPWXBoLUVIYmc5QjBydG9rZ2x1ZVU2ei1KS2s0amZ5aXZDUVVQeFdWWGF5bVBuNXRPNzc1ZXozNzFuUGJtak9KdWxrb0NCYWlwdEJncV9Wa0tVNll4cjFGSllCUFpIR0QwUFNHR0djdXpseDlvelNUb3Z3ZDZXaHFac29jbkdHa1VrNVFsM2xoQVVBN3kxMUI0TGZjdmZlVlZ4WExz0gGoAUFVX3lxTFBOVW1ORnV0VjFfdVBJcDZXZktybEd3Y3UwZ0hoX3BicFo5elhydXFPQm91UE50ME1ZdFJNemNDR3I2alpnUER6LXNYejJrUFJQclNWVU56QzQ2dmFRN01MNTZ6M1h2MmVWaEU1OFRXZHB6ZGRRdVFBelZjWThpaTd1ZlhyRFNVdTNRZXYxMEV6MnUzdU5XWVZHLWstTUgxZFIteDg2QnM3Xw",
+  "title": "Keluh Kesah Warga Terjang Banjir di SOR Gedebage Bandung - detikcom",
+  "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWXBoLUVIYmc5QjBydG9rZ2x1ZVU2ei1KS2s0amZ5aXZDUVVQeFdWWGF5bVBuNXRPNzc1ZXozNzFuUGJtak9KdWxrb0NCYWlwdEJncV9Wa0tVNll4cjFGSllCUFpIR0QwUFNHR0djdXpseDlvelNUb3Z3ZDZXaHFac29jbkdHa1VrNVFsM2xoQVVBN3kxMUI0TGZjdmZlVlZ4WExz0gGoAUFVX3lxTFBOVW1ORnV0VjFfdVBJcDZXZktybEd3Y3UwZ0hoX3BicFo5elhydXFPQm91UE50ME1ZdFJNemNDR3I2alpnUER6LXNYejJrUFJQclNWVU56QzQ2dmFRN01MNTZ6M1h2MmVWaEU1OFRXZHB6ZGRRdVFBelZjWThpaTd1ZlhyRFNVdTNRZXYxMEV6MnUzdU5XWVZHLWstTUgxZFIteDg2QnM3Xw?oc=5",
+  "source": "detikcom",
+  "source_url": "https://www.detik.com",
+  "published_at": "2026-12-19T03:27:16.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T06:30:45.746Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

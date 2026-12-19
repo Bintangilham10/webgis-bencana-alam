@@ -1,0 +1,26 @@
+{
+  "guid": "CBMickFVX3lxTE5wX2h0TlFnZkd4ZklleDRwd3BtU2wycjVwNUtJaERURkFHVEY3QkVYQXFXWDIwWjhFNXNidmg3bUo5RWJpUlR4UnZRSmFFSl8yVWdJczZfQTViRnJtOURjQzF2dUpmWnNqSUJWNklNRm1yQQ",
+  "title": "Banjir Rendam Kampung Lengkak dan Kebalen Bekasi - CentralBatam",
+  "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5wX2h0TlFnZkd4ZklleDRwd3BtU2wycjVwNUtJaERURkFHVEY3QkVYQXFXWDIwWjhFNXNidmg3bUo5RWJpUlR4UnZRSmFFSl8yVWdJczZfQTViRnJtOURjQzF2dUpmWnNqSUJWNklNRm1yQQ?oc=5",
+  "source": "CentralBatam",
+  "source_url": "https://centralbatam.co.id",
+  "published_at": "2026-12-19T03:51:28.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-19T06:30:45.746Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

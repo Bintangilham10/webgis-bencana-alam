@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiwgFBVV95cUxQQzFvdlY4ZU5Qd1d2LTNjcjRUbjNGQkNMSmRJcU85THJRbDVYWXhyZDJSakF2TkwtS19DRlhkUEt4d2NxSmYxMWtyWXQyaEdDMEpyUV85QkcweHgzTlFFblMyZjlqbzNPZFZvTVpsWjg1VzhMWEZyMU91Wld5aUt5cTdCWUVUZTNNS1podzZ3TktMVXFpbUxvNGIwNmF0ejJ5NlUwQWtYTHFIY19GQ0ZXOW5wRXhTUkkzY2UyUmJ3Y1BrQQ",
+  "title": "Banjir Rendam Padang dan Padang Pariaman, Satu Warga Pesisir Selatan Meninggal, Soal Hujan dan Kesiapsiagaan - BULIR.ID",
+  "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQzFvdlY4ZU5Qd1d2LTNjcjRUbjNGQkNMSmRJcU85THJRbDVYWXhyZDJSakF2TkwtS19DRlhkUEt4d2NxSmYxMWtyWXQyaEdDMEpyUV85QkcweHgzTlFFblMyZjlqbzNPZFZvTVpsWjg1VzhMWEZyMU91Wld5aUt5cTdCWUVUZTNNS1podzZ3TktMVXFpbUxvNGIwNmF0ejJ5NlUwQWtYTHFIY19GQ0ZXOW5wRXhTUkkzY2UyUmJ3Y1BrQQ?oc=5",
+  "source": "BULIR.ID",
+  "source_url": "https://bulir.id",
+  "published_at": "2026-12-19T03:47:42.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-19T06:30:45.746Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.01",
+      "nama": "Kabupaten Pesisir Selatan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.05",
+      "nama": "Kabupaten Padang Pariaman",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
