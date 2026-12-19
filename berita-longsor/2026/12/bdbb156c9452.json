@@ -1,0 +1,26 @@
+{
+  "guid": "CBMisgFBVV95cUxQX3haWmk1ZWdMNDhDaGdrbkVnby0wb3huLXNpbTZZNDZ1Q2VqcFpHc0QxTFpKY0hnQ1BaemVmTmhkZXFybzE3dFA2Wkc2R0l4M0VxZWpUU3paMjhDNmJURUhCRUs0UkdFNExaVlFzSHBYWVI0ZnZDaWw1azNHdmRUYWlSN0JyZU9raW5kZlRpUnlvOFplcU4wVW1TRU9pVWpRVW9JWDhYNmRUWXg3SURyQnBB",
+  "title": "Video: Situasi di Kutawaringin Bandung Usai Diterjang Longsor - 20detik",
+  "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQX3haWmk1ZWdMNDhDaGdrbkVnby0wb3huLXNpbTZZNDZ1Q2VqcFpHc0QxTFpKY0hnQ1BaemVmTmhkZXFybzE3dFA2Wkc2R0l4M0VxZWpUU3paMjhDNmJURUhCRUs0UkdFNExaVlFzSHBYWVI0ZnZDaWw1azNHdmRUYWlSN0JyZU9raW5kZlRpUnlvOFplcU4wVW1TRU9pVWpRVW9JWDhYNmRUWXg3SURyQnBB?oc=5",
+  "source": "20detik",
+  "source_url": "https://20.detik.com",
+  "published_at": "2026-12-19T12:11:43.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-19T13:00:52.730Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

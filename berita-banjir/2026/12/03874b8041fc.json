@@ -1,0 +1,21 @@
+{
+  "guid": "CBMivAFBVV95cUxQeUZlMzdxVFdpOXRGYVdCR2l5MkY2cDlEVEZKSXYyeEFKanJaN2g1dXdPN2U1WlM2UnhpS25WRS0wYnRkcVM1ZlpDX2owS2tYcVJXR1haTzAta1B5eE9oSGVDSUU5anhnMVMyZ3VkMmRuSUZiNkVuOTUxblYzNXhPNzhyN0phT3g2NXdnQktoZC1WbXNkVVlmNExwUjIyYnlUTkxyS3kxYjM4S2doLXpxSjI3eHRWUGx3dXFBMg",
+  "title": "Pemkot Cilegon Perkuat Koordinasi Tangani Banjir di Sejumlah Wilayah - Berita Cilegon",
+  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQeUZlMzdxVFdpOXRGYVdCR2l5MkY2cDlEVEZKSXYyeEFKanJaN2g1dXdPN2U1WlM2UnhpS25WRS0wYnRkcVM1ZlpDX2owS2tYcVJXR1haTzAta1B5eE9oSGVDSUU5anhnMVMyZ3VkMmRuSUZiNkVuOTUxblYzNXhPNzhyN0phT3g2NXdnQktoZC1WbXNkVVlmNExwUjIyYnlUTkxyS3kxYjM4S2doLXpxSjI3eHRWUGx3dXFBMg?oc=5",
+  "source": "Berita Cilegon",
+  "source_url": "https://berita.cilegon.go.id",
+  "published_at": "2026-12-19T09:22:44.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T13:00:52.730Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "36.72",
+      "nama": "Kota Cilegon",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

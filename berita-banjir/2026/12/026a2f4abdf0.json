@@ -1,0 +1,26 @@
+{
+  "guid": "CBMizwFBVV95cUxPTmxKdjFYMTkwWUtGWEtOUlkwOGhmaUdWUjJIRXJkemhFNDFJc1g4REZaWTFLbk5FcGxSQjNSUmJXMlZObU4tQnZYT0Y3VGhuMmRKV1lnamc2Z1dBdmFocllmUjNvSDRTMTgySGxwOEZ2V2JLeE52a1AxWko5Zk4wemRWSDRMeC02Y25ISXVNcG54bkVVSXNJUU9pc2E2dlplQUJEZW0wOXBhUVdrYno5RkxHb2dROUdQY3FyOVBUVHZrQ2U4UTF1ODBHRFNGbDg",
+  "title": "Jalan Utama Taman Narogong Bekasi Terendam Banjir, Pengendara Terpaksa Putar Balik - Pikiran Rakyat Bekasi",
+  "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPTmxKdjFYMTkwWUtGWEtOUlkwOGhmaUdWUjJIRXJkemhFNDFJc1g4REZaWTFLbk5FcGxSQjNSUmJXMlZObU4tQnZYT0Y3VGhuMmRKV1lnamc2Z1dBdmFocllmUjNvSDRTMTgySGxwOEZ2V2JLeE52a1AxWko5Zk4wemRWSDRMeC02Y25ISXVNcG54bkVVSXNJUU9pc2E2dlplQUJEZW0wOXBhUVdrYno5RkxHb2dROUdQY3FyOVBUVHZrQ2U4UTF1ODBHRFNGbDg?oc=5",
+  "source": "Pikiran Rakyat Bekasi",
+  "source_url": "https://bekasi.pikiran-rakyat.com",
+  "published_at": "2026-12-19T10:23:22.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-19T13:00:52.730Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

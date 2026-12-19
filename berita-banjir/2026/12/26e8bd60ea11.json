@@ -1,0 +1,26 @@
+{
+  "guid": "CBMikwFBVV95cUxQQXo3NzUxM2Y2NUFpOGtaakQ5LTJNY3dnOGNmTjMtSGhobWNKZC1ZckltdXBjTGxER0VjQmVmYndmNzhHbXpjYTV1YVY2R0VoOGZkUmVuQ0VQRkduYVhONThmbkt3QkxoRndOS0pWY3l1Y3hzUS15YlZERWZQSEVMTEh1UC1GUmFqeVpxQnNLTTNDU1E",
+  "title": "Diguyur Hujan Deras, Dua Desa di Pasuruan Terendam Banjir - VOICE Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQQXo3NzUxM2Y2NUFpOGtaakQ5LTJNY3dnOGNmTjMtSGhobWNKZC1ZckltdXBjTGxER0VjQmVmYndmNzhHbXpjYTV1YVY2R0VoOGZkUmVuQ0VQRkduYVhONThmbkt3QkxoRndOS0pWY3l1Y3hzUS15YlZERWZQSEVMTEh1UC1GUmFqeVpxQnNLTTNDU1E?oc=5",
+  "source": "VOICE Indonesia",
+  "source_url": "https://voiceindonesia.co",
+  "published_at": "2026-12-19T10:51:19.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-19T13:00:52.730Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

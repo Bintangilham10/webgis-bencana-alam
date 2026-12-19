@@ -1,0 +1,26 @@
+{
+  "guid": "CBMickFVX3lxTE5pZXNsVTY3aURuSjI4RTJUbldubG01aHBZcUtXU0ZRbS1lRmtsc3ZlSGp0RFNkMjNRUEtUZ2JIMlFOT1VZRWJSV1BJSWlPUUJCaVBUVXJDalFpZWlqaEk2NHRQVFlnZC1BZklEbU5lNV92dw",
+  "title": "Banjir Rendam Bekasi dan Jakarta, Aktivitas Warga Terganggu - CentralBatam",
+  "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5pZXNsVTY3aURuSjI4RTJUbldubG01aHBZcUtXU0ZRbS1lRmtsc3ZlSGp0RFNkMjNRUEtUZ2JIMlFOT1VZRWJSV1BJSWlPUUJCaVBUVXJDalFpZWlqaEk2NHRQVFlnZC1BZklEbU5lNV92dw?oc=5",
+  "source": "CentralBatam",
+  "source_url": "https://centralbatam.co.id",
+  "published_at": "2026-12-19T12:44:43.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-19T13:00:52.730Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

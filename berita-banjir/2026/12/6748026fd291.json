@@ -1,0 +1,26 @@
+{
+  "guid": "CBMipAFBVV95cUxPUEo3bHB6dVBTLWl4cFhuVUNpN1hYU0pWcS1iRmhLazdHV0t3c25EMDFxYWhUSXpfVHgyWWM0c1RRZU9ENm0yenkyVVR5ZG5sUk1RYV9NWV9qSUpjZFp1Tkd3REZlQnBjRXFQamk3bl85RGNlZTZDM0RlemlCek9fb1M4b1hlNi16eEo4WG92YzJ4SHo1RmRiVTlJNWlpVGtVcV9zag",
+  "title": "Banjir Bandang Terjang Parakansalak Sukabumi, Tiga Rumah dan Jembatan Terdampak - lingkar pena",
+  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUEo3bHB6dVBTLWl4cFhuVUNpN1hYU0pWcS1iRmhLazdHV0t3c25EMDFxYWhUSXpfVHgyWWM0c1RRZU9ENm0yenkyVVR5ZG5sUk1RYV9NWV9qSUpjZFp1Tkd3REZlQnBjRXFQamk3bl85RGNlZTZDM0RlemlCek9fb1M4b1hlNi16eEo4WG92YzJ4SHo1RmRiVTlJNWlpVGtVcV9zag?oc=5",
+  "source": "lingkar pena",
+  "source_url": "https://lingkarpena.id",
+  "published_at": "2026-12-19T12:27:44.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-19T13:00:52.730Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

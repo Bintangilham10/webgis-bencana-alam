@@ -1,0 +1,26 @@
+{
+  "guid": "CBMikgFBVV95cUxPbnNBOV85UTE5cTU3UWJ5UnZON1Y4a2E4cFdyWlg0T09HMm5RMUFfRVdDNy0wRm5jc1VYelJVUUxPUUZhR0pOQVNjZmZ4NHFtOFppR0F0SzNwSDA1aWhfUXN4VUZ6V1VrQkZMdWNIdkJxc0NIdVlRSzlHUE54aVQ5VmxIWFVMaG44amlGODNkN0doQQ",
+  "title": "Banjir Tinggi di Serang, 84 Jiwa Masih Mengungsi - Tribratanews",
+  "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbnNBOV85UTE5cTU3UWJ5UnZON1Y4a2E4cFdyWlg0T09HMm5RMUFfRVdDNy0wRm5jc1VYelJVUUxPUUZhR0pOQVNjZmZ4NHFtOFppR0F0SzNwSDA1aWhfUXN4VUZ6V1VrQkZMdWNIdkJxc0NIdVlRSzlHUE54aVQ5VmxIWFVMaG44amlGODNkN0doQQ?oc=5",
+  "source": "Tribratanews",
+  "source_url": "https://tribratanews.polri.go.id",
+  "published_at": "2026-12-19T05:32:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T13:00:52.730Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.04",
+      "nama": "Kabupaten Serang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.73",
+      "nama": "Kota Serang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
