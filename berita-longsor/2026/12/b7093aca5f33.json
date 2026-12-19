@@ -1,0 +1,41 @@
+{
+  "guid": "CBMixAFBVV95cUxNOG1yNEtxY2RRbGprMHJFOWZ3VF80OTBKR0dhYU1GZW85MlhkM0g1Y1NIcU5tNjNsTGQzZ2RVLUhfbjBhREVON1RCV1c1a20zOFRsWFU4UW8wMUN0LVhTTjBXOHpCYzdfaV9LX1VlOGZpczUydXJjN01YeGp3OXZqN0VxMTltc2h0MGJsU05OOHdiSTBGNzRNN2dfeDBtb0ljSlRvbUlDNGNYX3BMNERYN1VnY0ZFTDBBM0pES2VKV0tHX3ZF",
+  "title": "Tebing Sungai Longsor dan Tanggul Jebol Landa Wilayah Depok, Bogor, hingga Bekasi - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNOG1yNEtxY2RRbGprMHJFOWZ3VF80OTBKR0dhYU1GZW85MlhkM0g1Y1NIcU5tNjNsTGQzZ2RVLUhfbjBhREVON1RCV1c1a20zOFRsWFU4UW8wMUN0LVhTTjBXOHpCYzdfaV9LX1VlOGZpczUydXJjN01YeGp3OXZqN0VxMTltc2h0MGJsU05OOHdiSTBGNzRNN2dfeDBtb0ljSlRvbUlDNGNYX3BMNERYN1VnY0ZFTDBBM0pES2VKV0tHX3ZF?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://regional.kompas.com",
+  "published_at": "2026-12-19T13:41:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-19T16:15:39.733Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.76",
+      "nama": "Kota Depok",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

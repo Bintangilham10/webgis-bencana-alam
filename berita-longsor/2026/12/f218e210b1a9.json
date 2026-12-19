@@ -1,0 +1,21 @@
+{
+  "guid": "CBMikAFBVV95cUxNc1hCSlE0RmQzcERzenMxdUtxNDdOTWVSTUJDS3EwcHVPU2RxRnliQk44dlRPcHlYbDAzNHZlc3RpSFVJUzhZbFJULVFoMkd1eXJQWTBHbTRZbEp2VlkwM3pKa1hNbEsxUlpkdXFLazNDWnhWWFpjbHFha013cklKM0MzVkYzbWlQdDkxRXROWDE",
+  "title": "BPBD Tangani Kejadian Longsor di Kutawaringin Kabupaten Bandung - TemaNews",
+  "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNc1hCSlE0RmQzcERzenMxdUtxNDdOTWVSTUJDS3EwcHVPU2RxRnliQk44dlRPcHlYbDAzNHZlc3RpSFVJUzhZbFJULVFoMkd1eXJQWTBHbTRZbEp2VlkwM3pKa1hNbEsxUlpkdXFLazNDWnhWWFpjbHFha013cklKM0MzVkYzbWlQdDkxRXROWDE?oc=5",
+  "source": "TemaNews",
+  "source_url": "https://www.temanews.id",
+  "published_at": "2026-12-19T14:32:23.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-19T16:15:39.733Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

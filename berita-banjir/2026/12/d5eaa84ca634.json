@@ -1,0 +1,23 @@
+{
+  "guid": "CBMiwwFBVV95cUxPcUJuQVIzVjUzTUloWWFSZUV1bWsweUtTSWlabDN3dnlJWDA4NDQxVk9KZnV3blBzbEVXSVZNVkRra0ZVWGtqODcwLW1oSFZMWmhzVW9aUE1vZnJyMTBsUG05Vk5QekpCWHNiclJFVXctZ3RJeGtEa3E3YzVqWnRGaFk2TWlrRUF2V2s0cUhUSEx3RUFmdmlBSmF3ZTVZMDRtdGM4ZlpQNk5ibHNmU1hwRW5sNTh2MWVjSkVfV0FvcU5XTTQ",
+  "title": "Ditpolairud Polda Jateng Terjunkan Tim untuk Evakuasi Korban Banjir di Kota Semarang - Tribratanews",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPcUJuQVIzVjUzTUloWWFSZUV1bWsweUtTSWlabDN3dnlJWDA4NDQxVk9KZnV3blBzbEVXSVZNVkRra0ZVWGtqODcwLW1oSFZMWmhzVW9aUE1vZnJyMTBsUG05Vk5QekpCWHNiclJFVXctZ3RJeGtEa3E3YzVqWnRGaFk2TWlrRUF2V2s0cUhUSEx3RUFmdmlBSmF3ZTVZMDRtdGM4ZlpQNk5ibHNmU1hwRW5sNTh2MWVjSkVfV0FvcU5XTTQ?oc=5",
+  "source": "Tribratanews",
+  "source_url": "https://tribratanews.polri.go.id",
+  "published_at": "2026-12-19T09:38:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T16:15:39.733Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": [
+    "Jawa Tengah"
+  ]
+}

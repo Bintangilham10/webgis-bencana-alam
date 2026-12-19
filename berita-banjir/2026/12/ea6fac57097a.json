@@ -1,0 +1,26 @@
+{
+  "guid": "CBMikAFBVV95cUxOS1NENzJraTUzNG16eGZVM3g4Q1dnR21BeW1fcmpYQktlVTZNZXV4dURLT1BRRnlycTZRRWlEblFqWmJ4Q1VMdkdYMzktelNFV1F6SFhOTDJ1bmVVNXJRbXg5MXB6VXlCQ1hhTXJBdFRPSGxwVVd4US16VDlQZDBGRnMtdWp3SE54dWQ1aFJCY2M",
+  "title": "Pasang Mata • Banjir Rendam Sejumlah Lokasi Di Rawalumbu Bekasi - detikcom",
+  "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOS1NENzJraTUzNG16eGZVM3g4Q1dnR21BeW1fcmpYQktlVTZNZXV4dURLT1BRRnlycTZRRWlEblFqWmJ4Q1VMdkdYMzktelNFV1F6SFhOTDJ1bmVVNXJRbXg5MXB6VXlCQ1hhTXJBdFRPSGxwVVd4US16VDlQZDBGRnMtdWp3SE54dWQ1aFJCY2M?oc=5",
+  "source": "detikcom",
+  "source_url": "https://m.detik.com",
+  "published_at": "2026-12-19T10:41:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-19T16:15:39.733Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
