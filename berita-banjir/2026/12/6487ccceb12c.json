@@ -1,0 +1,33 @@
+{
+  "guid": "CBMiuAFBVV95cUxOREUtcUxyTmxFNGVGR3I2bEFOZ3lhRjkySTJiZzJOdWNTOEhJOGNnUVhXN09YRzdXRWdaNmZJb1JORmNabktjX1U1akVXeC0yQjB4QzBDRnl0NG9CWE9XZnVPNHpsV3BpMlljUmF1OHUwNVloLU9GQl9zU3A0cFRmMV9SbmQ3WmhtbkRyTEJQYTBOM2liQkluR2lDaENYOHAwZUg0LXVQQUdtdXYyanBuZ29BTDRuWFVy",
+  "title": "Sejumlah Wilayah Kalsel Terendam Banjir, Tabalong dan Banjar Paling Terdampak - borneonews",
+  "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOREUtcUxyTmxFNGVGR3I2bEFOZ3lhRjkySTJiZzJOdWNTOEhJOGNnUVhXN09YRzdXRWdaNmZJb1JORmNabktjX1U1akVXeC0yQjB4QzBDRnl0NG9CWE9XZnVPNHpsV3BpMlljUmF1OHUwNVloLU9GQl9zU3A0cFRmMV9SbmQ3WmhtbkRyTEJQYTBOM2liQkluR2lDaENYOHAwZUg0LXVQQUdtdXYyanBuZ29BTDRuWFVy?oc=5",
+  "source": "borneonews",
+  "source_url": "https://borneonews.co.id",
+  "published_at": "2026-12-19T09:50:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-19T19:30:47.512Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "63.09",
+      "nama": "Kabupaten Tabalong",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.79",
+      "nama": "Kota Banjar",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "63.03",
+      "nama": "Kabupaten Banjar",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Kalimantan Selatan"
+  ]
+}

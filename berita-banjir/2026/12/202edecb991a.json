@@ -1,0 +1,21 @@
+{
+  "guid": "CBMieEFVX3lxTE9jTkpka1BoQ1QyaXU4RlB6bS1CT1RCYnVETkxLR2VHRHN4Q1d4V3d3eGJ3RlZyS2UyX2F2MWhjSkdCN2xnSTRnZFVxTkdWMnBZUXZ3Y2wydFlja2pfdFVCSmFaWEsyNUhLSVpiRENqaHNrazhFZEdoTQ",
+  "title": "Padang Pariaman Siaga Banjir dan Longsor - Malutpost",
+  "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9jTkpka1BoQ1QyaXU4RlB6bS1CT1RCYnVETkxLR2VHRHN4Q1d4V3d3eGJ3RlZyS2UyX2F2MWhjSkdCN2xnSTRnZFVxTkdWMnBZUXZ3Y2wydFlja2pfdFVCSmFaWEsyNUhLSVpiRENqaHNrazhFZEdoTQ?oc=5",
+  "source": "Malutpost",
+  "source_url": "https://malutpost.id",
+  "published_at": "2026-12-19T16:25:37.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T19:30:47.512Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "13.05",
+      "nama": "Kabupaten Padang Pariaman",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

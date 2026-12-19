@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiekFVX3lxTE1pVW8tdXRNNVZtMUkteFp5S3Q2Wmg2M2pCcUhtQjlfOTduN1JJdHlSN20zWXRPTEJ4dE9ySTdidnd2SklHT2NxMlkzSkZJbHBHVk8yVG16M1RMbS0wS21uZ2gtZUh1TnZVd19UQ1BEZUJ5OHZURmh6M1lB",
+  "title": "Banjir Bandang dan Longsor Terjang Mamasa - berita prioritas",
+  "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1pVW8tdXRNNVZtMUkteFp5S3Q2Wmg2M2pCcUhtQjlfOTduN1JJdHlSN20zWXRPTEJ4dE9ySTdidnd2SklHT2NxMlkzSkZJbHBHVk8yVG16M1RMbS0wS21uZ2gtZUh1TnZVd19UQ1BEZUJ5OHZURmh6M1lB?oc=5",
+  "source": "berita prioritas",
+  "source_url": "https://beritaprioritas.com",
+  "published_at": "2026-12-19T19:16:13.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-19T19:30:47.512Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "76.03",
+      "nama": "Kabupaten Mamasa",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
