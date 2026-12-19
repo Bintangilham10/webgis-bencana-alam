@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.19.05.51.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-19T13:45:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-19T13:50:00+08:00</effective>
+    <expires>2026-12-19T15:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Bali</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 19 December 2026, 13:50 WITA di sebagian wilayah Bali, khususnya di KUBU.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 19 December 2026, 15:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CBL/2026/12/19/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Bali</areaDesc>
+      <polygon>-8.300,115.619 -8.307,115.608 -8.324,115.599 -8.329,115.590 -8.330,115.564 -8.346,115.539 -8.344,115.518 -8.345,115.507 -8.342,115.494 -8.332,115.480 -8.311,115.466 -8.312,115.462 -8.302,115.446 -8.289,115.440 -8.280,115.430 -8.273,115.429 -8.264,115.435 -8.252,115.453 -8.242,115.455 -8.243,115.448 -8.222,115.442 -8.214,115.441 -8.198,115.454 -8.181,115.436 -8.178,115.441 -8.166,115.457 -8.178,115.471 -8.182,115.486 -8.206,115.512 -8.230,115.556 -8.300,115.619</polygon>
+    </area>
+  </info>
+</alert>
