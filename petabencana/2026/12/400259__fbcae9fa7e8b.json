@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-19T11:45:41.847Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        106.8099075005,
+        -6.2243132887
+      ]
+    },
+    "properties": {
+      "pkey": "400259",
+      "created_at": "2026-12-19T11:39:12.713Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "fddd0879-8237-4c87-9924-335014aa557f",
+      "image_url": "https://images.petabencana.id/fddd0879-8237-4c87-9924-335014aa557f.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 18
+      },
+      "tags": {
+        "city": "JAKARTA SELATAN",
+        "district_id": null,
+        "region_code": "3174",
+        "local_area_id": "8992",
+        "instance_region_code": "ID-JK"
+      },
+      "title": null,
+      "text": "Banjir , air masuk pacific place",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
