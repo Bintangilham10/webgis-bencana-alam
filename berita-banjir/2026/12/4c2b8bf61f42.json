@@ -1,0 +1,26 @@
+{
+  "guid": "CBMirAFBVV95cUxORW5XeVRUanF4YUxiYXRrYXVrYm1jdkdhTFpqellvQlJzWnNyN2JmRXY4MTBNc0lhNDJpb0ROSEZGUGlKdzI3d2pyX0NqYml1bFpGbi1kTGg1X3R5UnJuc0dwOXBJbEhvUnpLVThtQTRzems4VTR3bllLMXh6Y3pBd0NielVLQ2RJOE1zeTgzOE9zb2prTW1MaUpCa3V5eTEyUFlEbGFYbFljZ3Ji0gGyAUFVX3lxTFAyNGVBczczZGZkVVNoQlFGSVM1VTg2X2kzSXBWamIzdFNHTkx3Um9HVm1SdmJ4UDFvWDItSE02NTRaWjhKajFpZFhtSkp1TnhEbGttUlY5ck5pa3RSYUxDNDh2a1JWMUp3WXRucU4wVzlMUEt3ckVVSzlsVEp1V1RubWdJbGkwS3FmYzgwZUtyQkhjbG40alVLclN6VGpzbVdBNFdEUFJqZ2V1aWR3WWlmUkE",
+  "title": "Normalisasi Sungai CBL Bekasi Dikebut untuk Kurangi Risiko Banjir - detikNews",
+  "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORW5XeVRUanF4YUxiYXRrYXVrYm1jdkdhTFpqellvQlJzWnNyN2JmRXY4MTBNc0lhNDJpb0ROSEZGUGlKdzI3d2pyX0NqYml1bFpGbi1kTGg1X3R5UnJuc0dwOXBJbEhvUnpLVThtQTRzems4VTR3bllLMXh6Y3pBd0NielVLQ2RJOE1zeTgzOE9zb2prTW1MaUpCa3V5eTEyUFlEbGFYbFljZ3Ji0gGyAUFVX3lxTFAyNGVBczczZGZkVVNoQlFGSVM1VTg2X2kzSXBWamIzdFNHTkx3Um9HVm1SdmJ4UDFvWDItSE02NTRaWjhKajFpZFhtSkp1TnhEbGttUlY5ck5pa3RSYUxDNDh2a1JWMUp3WXRucU4wVzlMUEt3ckVVSzlsVEp1V1RubWdJbGkwS3FmYzgwZUtyQkhjbG40alVLclN6VGpzbVdBNFdEUFJqZ2V1aWR3WWlmUkE?oc=5",
+  "source": "detikNews",
+  "source_url": "https://news.detik.com",
+  "published_at": "2026-12-18T23:00:06.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T00:00:52.238Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

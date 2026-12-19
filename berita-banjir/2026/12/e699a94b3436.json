@@ -1,0 +1,26 @@
+{
+  "guid": "CBMia0FVX3lxTE9KVm9rYmZwOGNmejlxQUhEcTU5ak5kb2FubVNWVmJUcWhSczRFTVZaUXNSSDhxaXRUTEtNTXE1NkphYlBxU0V4cmVnV0N3MW44S1VqV1hzV1Z2RmIzdWFNNVhJSW1LbGkyMUhJ0gFwQVVfeXFMTkkzTktQMXBsRUtNNnpjbnZTbkFUTE5LUGtDUkdaUTROSklzRjhMdnpWQjkxYmVJcHQwQTIzV2V2andQdTlhT3BDT0p4T190eXNkT2hvQzE0SjB4ekpkb01LaVhZT3RSTVJxaFdQR0RZYg",
+  "title": "Banjir di Bekasi - ANTARA Foto",
+  "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9KVm9rYmZwOGNmejlxQUhEcTU5ak5kb2FubVNWVmJUcWhSczRFTVZaUXNSSDhxaXRUTEtNTXE1NkphYlBxU0V4cmVnV0N3MW44S1VqV1hzV1Z2RmIzdWFNNVhJSW1LbGkyMUhJ0gFwQVVfeXFMTkkzTktQMXBsRUtNNnpjbnZTbkFUTE5LUGtDUkdaUTROSklzRjhMdnpWQjkxYmVJcHQwQTIzV2V2andQdTlhT3BDT0p4T190eXNkT2hvQzE0SjB4ekpkb01LaVhZT3RSTVJxaFdQR0RZYg?oc=5",
+  "source": "ANTARA Foto",
+  "source_url": "https://www.antarafoto.com",
+  "published_at": "2026-12-18T21:04:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-19T00:00:52.238Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
