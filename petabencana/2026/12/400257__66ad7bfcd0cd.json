@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-19T09:30:45.813Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        107.6068453165,
+        -6.9202002966
+      ]
+    },
+    "properties": {
+      "pkey": "400257",
+      "created_at": "2026-12-19T09:16:42.710Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "4b66ef69-23b2-4908-bc09-451b36c6786e",
+      "image_url": "https://images.petabencana.id/4b66ef69-23b2-4908-bc09-451b36c6786e.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 36
+      },
+      "tags": {
+        "city": "KOTA BANDUNG",
+        "district_id": null,
+        "region_code": "3273",
+        "local_area_id": null,
+        "instance_region_code": "ID-JB"
+      },
+      "title": null,
+      "text": "Hujan deras memicu banjir di kawasan Jalan Soekarno-Hatta (sekitar Jalan Leuwi Panjang, Kelurahan Situsaeur, Kota Bandung) pada 19-12-26",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
