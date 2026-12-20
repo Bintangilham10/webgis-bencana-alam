@@ -100,7 +100,9 @@ test.describe('peringatan hujan BMKG (CEWS) tidak tersedia', () => {
     await openTab(page, 'Lapisan');
     await page.locator('#feature-tab-hujan').click();
     await page.locator('#feature-panel-hujan .switch-row', { hasText: 'Peringatan hujan tinggi BMKG' }).click();
-    const areas = page.locator('.leaflet-warnings-pane path');
+    // Pane ini dipakai bersama poligon peringatan dini cuaca (CAP) yang menyala sejak
+    // awal dan selalu berarsir, jadi yang dihitung hanya poligon tanpa arsiran itu.
+    const areas = page.locator('.leaflet-warnings-pane path:not([fill^="url(#cap-hatch"])');
     const legend = page.locator('[data-legend-live="cews"]').first();
     await expect(areas).toHaveCount(1);
     await expect(legend).toContainText('arsip SIGAP');
