@@ -4,9 +4,12 @@
 // wilayah kecil, besar, kepulauan, dan yang selnya terlalu sedikit, dan apakah rute lain
 // tetap terlayani selama server menghitung.
 //
-// Hanya membaca (GET); tidak ada yang ditulis ke server. Wilayah yang diminta di sini
-// ikut tersimpan di cache server selama 24 jam, sama seperti permintaan pengguna, jadi
-// angka "pertama" hanya berarti pada putaran pertama sesudah server dinyalakan ulang.
+// Hanya mengirim GET. Server menyimpan hasil tiap wilayah yang dihitungnya di basis
+// datanya (tabel medan_kelas), sama seperti untuk permintaan pengguna, jadi angka
+// "pertama" hanya berarti untuk wilayah yang belum pernah dihitung server itu. Asal tiap
+// jawaban (dihitung, dari basis data, atau dari memori) dan lama tiap tahapnya dibaca
+// dari header Server-Timing; server lama yang tidak mengirim header itu dinilai dari
+// lama jawabannya saja.
 // Memori dan CPU server tidak bisa dibaca dari sini: lihat docs/analisis-wilayah-tahap-2.md.
 //
 // Pemakaian (di e2e/):
@@ -55,10 +58,31 @@ async function timed(path) {
     } catch {
       // Bukan JSON (mis. halaman galat proksi): dicatat sebagai teks pendek.
     }
-    return { ms: Math.round(performance.now() - start), status: res.status, body, text: body ? null : text.slice(0, 120), retryAfter: res.headers.get('retry-after') };
+    return { ms: Math.round(performance.now() - start), status: res.status, body, text: body ? null : text.slice(0, 120), retryAfter: res.headers.get('retry-after'), server: serverTiming(res.headers.get('server-timing')) };
   } catch (err) {
-    return { ms: Math.round(performance.now() - start), status: 0, body: null, text: err.name === 'TimeoutError' ? 'tidak dijawab dalam 120 detik' : err.message };
+    return { ms: Math.round(performance.now() - start), status: 0, body: null, text: err.name === 'TimeoutError' ? 'tidak dijawab dalam 120 detik' : err.message, server: null };
   }
+}
+
+// Header Server-Timing rute /medan (server/src/risk/medan-layanan.js): asal jawaban
+// ("hitung", "simpanan", atau "memori") dan lama tiap tahap menurut server. null bila
+// server tidak mengirimnya.
+function serverTiming(header) {
+  const items = String(header ?? '').split(',').map((item) => item.trim());
+  const pick = (name) => items.find((item) => item === name || item.startsWith(`${name};`));
+  const dur = (item) => (item?.match(/dur=([\d.]+)/) ? Number(item.match(/dur=([\d.]+)/)[1]) : null);
+  const desc = (item) => item?.match(/desc="([^"]*)"/)?.[1] ?? null;
+  const medan = pick('medan');
+  if (!medan) return null;
+  const tiles = pick('ubin');
+  return { asal: desc(medan), total_ms: dur(medan), ...(tiles && { ubin_ms: dur(tiles), ubin: desc(tiles), lain_ms: dur(pick('lain')) }) };
+}
+// " (server: 1848 ms = ubin 1324 ms [4 ubin 4 percobaan] + lain 524 ms)" atau asalnya saja.
+const ORIGIN = { hitung: 'dihitung', simpanan: 'dari basis data', memori: 'dari memori' };
+function describeServer(server) {
+  if (!server) return '';
+  if (server.asal !== 'hitung') return ` (${ORIGIN[server.asal] ?? server.asal})`;
+  return ` (server: ${server.total_ms} ms = ubin ${server.ubin_ms} ms [${server.ubin}] + lain ${server.lain_ms} ms)`;
 }
 
 const problems = [];
@@ -95,7 +119,8 @@ async function region({ kode, sifat }) {
   if (first.status === 404) row.rute_tidak_ada = true;
   if (!check(first.status === 200, `${kode}: HTTP ${first.status} ${first.text ?? first.body?.error ?? ''}`)) return row;
   Object.assign(row, inspect(kode, 'longsor', first));
-  row.dari_cache = first.ms < cachedBelow && row.status === 'ada';
+  row.server = first.server;
+  row.dari_cache = first.server ? first.server.asal !== 'hitung' : first.ms < cachedBelow && row.status === 'ada';
   if (first.ms > SLOW_MS) row.catatan = `hitungan pertama lebih dari ${SLOW_MS / 1000} detik`;
   // Permintaan yang sama lagi, lalu bahaya kedua: keduanya harus dijawab dari hasil tersimpan.
   const again = await timed(path('longsor'));
@@ -105,6 +130,9 @@ async function region({ kode, sifat }) {
   check(again.status === 200 && JSON.stringify(again.body) === JSON.stringify(first.body), `${kode}: permintaan kedua tidak sama dengan yang pertama`);
   check(again.ms < cachedBelow, `${kode}: permintaan kedua ${again.ms} ms (hasil tidak tersimpan?)`);
   check(second.status === 200 && second.ms < cachedBelow, `${kode}: bahaya kedua ${second.ms} ms, HTTP ${second.status} (elevasi diambil ulang?)`);
+  // Menurut servernya sendiri: yang kedua dan bahaya kedua tidak dihitung lagi.
+  check(again.server?.asal !== 'hitung', `${kode}: permintaan kedua dihitung lagi oleh server`);
+  check(second.server?.asal !== 'hitung', `${kode}: bahaya kedua dihitung lagi oleh server`);
   const flood = inspect(kode, 'banjir', second);
   if (row.status === 'ada' && flood?.status === 'ada') check(flood.sel === row.sel, `${kode}: jumlah sel banjir ${flood.sel} ≠ longsor ${row.sel}`);
   return row;
@@ -135,7 +163,7 @@ async function concurrent() {
     }
   })();
   const start = performance.now();
-  const results = await Promise.all(CONCURRENT.map((kode) => timed(`/api/analisis-wilayah/${kode}/medan?bahaya=longsor`).then((r) => ({ kode, ms: r.ms, http: r.status, status: r.body?.status ?? null, alasan: r.body?.reason ?? null, ubin: r.body?.ubin ?? null }))));
+  const results = await Promise.all(CONCURRENT.map((kode) => timed(`/api/analisis-wilayah/${kode}/medan?bahaya=longsor`).then((r) => ({ kode, ms: r.ms, http: r.status, status: r.body?.status ?? null, alasan: r.body?.reason ?? null, ubin: r.body?.ubin ?? null, server: r.server }))));
   const during = await others();
   running = false;
   await pinger;
@@ -147,7 +175,7 @@ async function concurrent() {
     wilayah: results,
     seluruhnya_ms: Math.round(performance.now() - start),
     // Hanya jawaban 200 yang bisa berasal dari hasil tersimpan; galat yang cepat bukan.
-    sudah_tersimpan: results.filter((r) => r.http === 200 && r.ms < cachedBelow).map((r) => r.kode),
+    sudah_tersimpan: results.filter((r) => r.http === 200 && (r.server ? r.server.asal !== 'hitung' : r.ms < cachedBelow)).map((r) => r.kode),
     health_selama_hitungan: { n: pings.length, gagal: failed, median_ms: times[Math.floor(times.length / 2)] ?? null, maks_ms: times.at(-1) ?? null },
     rute_lain_sesudahnya: during,
   };
@@ -170,7 +198,10 @@ for (const item of REGIONS) {
   const row = await region(item);
   rows.push(row);
   const detail = row.status === 'ada' ? `${row.sel} sel, ${row.ubin} ubin, langkah ${row.langkah_contoh}` : (row.status ?? row.alasan ?? '');
-  console.log(`  ${row.kode}  ${String(row.pertama_ms).padStart(6)} ms${row.dari_cache ? ' (tersimpan)' : ''}  lalu ${row.kedua_ms ?? '-'} ms, bahaya kedua ${row.bahaya_kedua_ms ?? '-'} ms  ${detail}  [${row.sifat}]`);
+  // Server lama tanpa header Server-Timing: asalnya ditaksir dari lama jawabannya.
+  let origin = describeServer(row.server);
+  if (!row.server && row.dari_cache) origin = ' (tersimpan)';
+  console.log(`  ${row.kode}  ${String(row.pertama_ms).padStart(6)} ms${origin}  lalu ${row.kedua_ms ?? '-'} ms, bahaya kedua ${row.bahaya_kedua_ms ?? '-'} ms  ${detail}  [${row.sifat}]`);
   // Sumber elevasi gagal: server menahan permintaan berikutnya selama 30 detik, jadi
   // wilayah lain akan ikut dijawab 503 tanpa dicoba. Berhenti di sini.
   if (row.http === 503 && row.alasan === 'elevasi_tidak_tersedia') break;
