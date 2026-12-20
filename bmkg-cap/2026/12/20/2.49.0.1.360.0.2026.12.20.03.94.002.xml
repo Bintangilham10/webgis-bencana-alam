@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.20.03.94.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-20T10:45:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-20T10:50:00+09:00</effective>
+    <expires>2026-12-20T12:30:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Papua Tengah</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 20 December 2026, 10:50 WIT di sebagian wilayah Papua Tengah, khususnya di MIMIKA TENGAH, MIMIKA TIMUR.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 20 December 2026, 12:30 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CPT/2026/12/20/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Papua Tengah</areaDesc>
+      <polygon>-4.606,136.507 -4.607,136.542 -4.616,136.600 -4.618,136.653 -4.619,136.664 -4.624,136.714 -4.663,136.730 -4.672,136.730 -4.708,136.729 -4.743,136.734 -4.782,136.727 -4.838,136.729 -4.838,136.729 -4.856,136.720 -4.848,136.703 -4.841,136.696 -4.846,136.678 -4.839,136.667 -4.833,136.643 -4.792,136.564 -4.790,136.544 -4.781,136.533 -4.777,136.536 -4.773,136.534 -4.767,136.515 -4.747,136.493 -4.731,136.505 -4.695,136.520 -4.655,136.517 -4.606,136.507 -4.606,136.507</polygon>
+      <polygon>-4.856,136.702 -4.856,136.705 -4.855,136.689 -4.856,136.702</polygon>
+      <polygon>-4.856,136.720 -4.856,136.720 -4.838,136.729 -4.856,136.720</polygon>
+    </area>
+  </info>
+</alert>
