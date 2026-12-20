@@ -1,0 +1,166 @@
+{
+  "panduan-arsip-air": {
+    "text": "Tanpa data lokasi kejadian banjir, kita belum bisa mencocokkan sebaran ini dengan kejadian di lapangan.",
+    "duration": 4986
+  },
+  "panduan-awal-kab": {
+    "text": "Kita mulai dari Kabupaten Bandung, di Jawa Barat. Coba lihat batas wilayahnya di peta.",
+    "duration": 4860
+  },
+  "panduan-awal-kota": {
+    "text": "Sekarang kita lihat Kota Bandung, di Jawa Barat. Perhatikan dulu batas kotanya.",
+    "duration": 4359
+  },
+  "panduan-baca-selang": {
+    "text": "Kita juga perlu melihat selang perkiraannya. Dari situ kita bisa membaca seberapa kuat perbedaan yang terlihat.",
+    "duration": 5498
+  },
+  "panduan-banding-balikan": {
+    "text": "Sekarang kembali ke wilayah utama. Coba lihat lagi luas dan persentasenya.",
+    "duration": 4229
+  },
+  "panduan-banding-mula": {
+    "text": "Kita beralih ke wilayah pembanding. Perhatikan bagian yang masuk kelas tinggi dan persentasenya.",
+    "duration": 4946
+  },
+  "panduan-banding-simpulan": {
+    "text": "Jadi, wilayah mana yang lebih besar kalau kita pakai kedua ukuran tadi?",
+    "duration": 3321
+  },
+  "panduan-bd-air": {
+    "text": "Tanah yang jenuh air lebih mudah bergerak di lereng. Periode pengukuran hujan pada peta ini belum tercantum.",
+    "duration": 5369
+  },
+  "panduan-bd-akar": {
+    "text": "Akar tumbuhan membantu mengikat tanah, sementara tajuknya menahan sebagian air hujan. Di sini kita melihat penutup lahannya.",
+    "duration": 6934
+  },
+  "panduan-bd-bagian": {
+    "text": "Sekarang perhatikan bagian yang masuk kelas bahaya tinggi. Apakah polanya masih sama kalau kita lihat seluruh wilayah?",
+    "duration": 6041
+  },
+  "panduan-bd-banding": {
+    "text": "Karena cara menghitungnya sama, kita bisa membandingkan faktor fisik di kedua wilayah.",
+    "duration": 4058
+  },
+  "panduan-bd-batas": {
+    "text": "Dua lapisan peta ini menunjukkan kesamaan lokasi. Kita belum bisa menarik kesimpulan tentang sebab akibat.",
+    "duration": 6006
+  },
+  "panduan-bd-batu": {
+    "text": "Sekarang kita lihat peta geologi. Perhatikan simbol batuan yang menempati bagian paling luas di wilayah ini.",
+    "duration": 5411
+  },
+  "panduan-bd-beda": {
+    "text": "Seberapa besar sebenarnya perbedaan di antara kedua wilayah ini?",
+    "duration": 3078
+  },
+  "panduan-bd-curam": {
+    "text": "Berapa bagian wilayah yang kemiringannya lebih dari tiga puluh persen?",
+    "duration": 3425
+  },
+  "panduan-bd-dekat": {
+    "text": "Kalau kita melihat Bandung dari atas, wilayah yang berdekatan ternyata bisa punya karakter bahaya longsor yang berbeda.",
+    "duration": 5877
+  },
+  "panduan-bd-dualahan": {
+    "text": "Lalu, apa yang paling banyak menutupi permukaan di masing-masing wilayah?",
+    "duration": 3554
+  },
+  "panduan-bd-dualereng": {
+    "text": "Coba bandingkan persentase lereng di atas tiga puluh persen di kedua wilayah.",
+    "duration": 3731
+  },
+  "panduan-bd-duatinggi": {
+    "text": "Kalau kita lihat nilai tengah ketinggiannya, wilayah mana yang lebih tinggi?",
+    "duration": 3783
+  },
+  "panduan-bd-faktor": {
+    "text": "Sekarang kita lihat faktor fisik di wilayah yang sama, satu per satu.",
+    "duration": 3946
+  },
+  "panduan-bd-garis": {
+    "text": "Sekarang lihat garis di atas peta lereng. Garis ini menunjukkan batas kelas bahaya longsor tinggi.",
+    "duration": 5270
+  },
+  "panduan-bd-hujan": {
+    "text": "Kita mulai dari curah hujan. Warna yang paling luas menunjukkan kelas hujan yang paling banyak dijumpai di wilayah ini.",
+    "duration": 5999
+  },
+  "panduan-bd-irisan": {
+    "text": "Coba lihat bagian yang beririsan. Angkanya bisa berbeda karena luas yang dipakai sebagai pembanding juga berbeda.",
+    "duration": 5753
+  },
+  "panduan-bd-lahan": {
+    "text": "Kalau dilihat dari atas, apa yang paling banyak menutupi permukaan wilayah ini? Coba perhatikan warna di peta.",
+    "duration": 5957
+  },
+  "panduan-bd-lapuk": {
+    "text": "Jenis batuan dan tingkat pelapukannya ikut membentuk bahan di lereng. Untuk membaca peta ini, perhatikan dulu simbolnya.",
+    "duration": 6228
+  },
+  "panduan-bd-lereng": {
+    "text": "Untuk membaca kemiringan lereng, kita pakai persentase. Perhatikan kelas lereng yang paling luas di peta.",
+    "duration": 5583
+  },
+  "panduan-bd-nama": {
+    "text": "Ada satu nama batuan yang masih perlu diperiksa. Namanya mengikuti data sumber, dan belum dicocokkan dengan peta asli.",
+    "duration": 6112
+  },
+  "panduan-bd-proporsi": {
+    "text": "Kita pakai persentase luas wilayah supaya perbandingannya lebih mudah dibaca.",
+    "duration": 4074
+  },
+  "panduan-bd-resap": {
+    "text": "Tekstur dan ketebalan tanah memengaruhi seberapa cepat air meresap. Peta ini memakai hasil pemodelan skala global.",
+    "duration": 5941
+  },
+  "panduan-bd-satuan": {
+    "text": "Persen dan derajat punya arti berbeda. Sebagai contoh, lereng seratus persen sama dengan empat puluh lima derajat.",
+    "duration": 6546
+  },
+  "panduan-bd-sumber": {
+    "text": "Sumber data untuk tiap faktor bisa dilihat di layar. Semuanya diolah pada batas wilayah yang sama.",
+    "duration": 5498
+  },
+  "panduan-bd-tanah": {
+    "text": "Selanjutnya, kita lihat kelompok tanah. Coba temukan kelompok dengan sebaran paling luas di peta ini.",
+    "duration": 5522
+  },
+  "panduan-bd-utama": {
+    "text": "Kita lihat dulu wilayah utama, lalu kembali ke perbandingan ini.",
+    "duration": 3395
+  },
+  "panduan-catatan-bandung": {
+    "text": "Di peta ini, tiap titik mewakili satu catatan gerakan tanah. Perhatikan tahun kejadian dan sebarannya di setiap kelas.",
+    "duration": 6362
+  },
+  "panduan-elevasi": {
+    "text": "Angka ini berasal dari data ketinggian. Ukuran pikselnya membuat lereng di peta tampak lebih landai daripada di lapangan.",
+    "duration": 6434
+  },
+  "panduan-jejak-kelas": {
+    "text": "Dari semua kejadian yang tercatat, berapa bagian yang masuk kelas tinggi? Bandingkan dengan luas kelas itu di peta.",
+    "duration": 6125
+  },
+  "panduan-kelas-medan": {
+    "text": "Kalau kita urutkan menurut kelas bahaya, seperti apa perbedaan nilai tengahnya?",
+    "duration": 3819
+  },
+  "panduan-kelas-utama": {
+    "text": "Bagian merah menunjukkan kelas bahaya tinggi. Kalau kita jumlahkan, berapa bagian dari seluruh wilayah yang masuk kelas ini?",
+    "duration": 6060
+  },
+  "panduan-rentang-lereng": {
+    "text": "Sekarang, coba lihat rentang kemiringan lerengnya. Apakah rentang di kelas tinggi beririsan dengan kelas yang lain?",
+    "duration": 6096
+  },
+  "panduan-rentang-tinggi": {
+    "text": "Perhatikan batas bawah dan batas atas ketinggian di tiap kelas. Di bagian mana kedua rentang ini bertemu?",
+    "duration": 5372
+  },
+  "panduan-tanpa-air": {
+    "text": "Data lokasi kejadian banjir belum tersedia di sini.",
+    "duration": 2682
+  }
+}
