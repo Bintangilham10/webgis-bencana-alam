@@ -1596,7 +1596,8 @@ test.describe('analisis wilayah dengan gerakan biasa', () => {
     await expect(page.locator('.aw-story__title')).toHaveText('Temuan utama');
     await page.locator('[data-story="toggle"]').click();
     const titles = [];
-    for (let i = 0; i < 8; i++) {
+    // Dengan adegan faktor longsor, 'Bentuk medan' bisa menjadi adegan kesembilan.
+    for (let i = 0; i < 12; i++) {
       titles.push(await page.locator('.aw-story__title').innerText());
       if (titles.at(-1) === 'Bentuk medan') break;
       await page.locator('[data-story="next"]').click();
@@ -1826,6 +1827,8 @@ test('presentasi tanpa suara tetap terbaca di lebar 768 dan 320 piksel', async (
     await page.setViewportSize({ width, height });
     await openLinked(page, PADANG);
     await page.locator('[data-action="aw-story"]').evaluate((el) => el.click());
+    // Pemutar dimuat saat diminta: tombol papan ketik baru berlaku setelah kartunya tampil.
+    await expect(page.locator('.aw-story__title')).toBeVisible();
     await page.keyboard.press('p');
     await page.keyboard.press('k');
     await page.keyboard.press('ArrowRight');
@@ -1843,6 +1846,37 @@ test('presentasi tanpa suara tetap terbaca di lebar 768 dan 320 piksel', async (
     await page.keyboard.press('Escape');
     await expect(page.locator('html')).not.toHaveClass(/is-presenting/);
   }
+});
+
+test('poster 4:5 mengunduh PNG wilayah dan bisa kembali ke seri serta lembar tunggal @lintas-browser', async ({ page }) => {
+  const errors = watchErrors(page);
+  await openLinked(page, PADANG);
+  const { wilayah, bahaya } = await api(page, `${PADANG}?bahaya=longsor`);
+  await page.locator('[data-action="aw-print"]').evaluate((el) => el.click());
+  const dialog = sheetDialog(page);
+  const mode = (name) => dialog.locator(`[data-mode="${name}"]`);
+  await expect(mode('ringkas')).toHaveAttribute('aria-pressed', 'true');
+  await mode('poster').click();
+  const image = dialog.locator('img.aw-poster');
+  await expect(image).toBeVisible();
+  const alt = await image.getAttribute('alt');
+  expect(alt).toContain(wilayah.nama);
+  expect(alt).toContain(`Tinggi ${id.format(bahaya.kelas.find((k) => k.id === 'tinggi').persen_wilayah)}%`);
+  expect(await dialog.locator('.aw-dialog__bar').evaluate((bar) => bar.scrollWidth - bar.clientWidth)).toBeLessThanOrEqual(1);
+  const [file] = await Promise.all([page.waitForEvent('download'), dialog.locator('[data-action="download"]').click()]);
+  expect(file.suggestedFilename()).toBe(`SIGAP-${PADANG}-longsor-1080x1350.png`);
+  const bytes = await readFile(await file.path());
+  expect(bytes.subarray(1, 4).toString()).toBe('PNG');
+  expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1080, 1350]);
+  await mode('seri').click();
+  await expect(page.locator('#aw-print .aw-poster')).toHaveCount(0);
+  await expect(dialog.locator('[data-action="download"]')).toBeHidden();
+  expect((await printedKeys(page)).length).toBeGreaterThan(1);
+  await mode('ringkas').click();
+  await expect(page.locator('#aw-print .aw-sheet')).toHaveCount(1);
+  await dialog.locator('[data-action="close"]').click();
+  await expect(page.locator('#aw-print')).toHaveCount(0);
+  expect(errors).toEqual([]);
 });
 
 test.describe('suara narasi cerita (mesin suara tiruan)', () => {
@@ -1882,9 +1916,13 @@ test.describe('suara narasi cerita (mesin suara tiruan)', () => {
     await page.addInitScript(installFakeSpeech, { voices: [LOCAL_VOICE] });
     await page.goto('/?analisis=32.04&bahaya=longsor&banding=13.71');
     await ready(page);
+    // Cerita perbandingan baru terbuka setelah ringkasan wilayah pembanding tiba.
+    await expect(page.locator('.aw-cmp__row')).toHaveCount(2);
     await page.locator('[data-action="aw-story"]').click();
-    await expect(source(page).locator('option:checked')).toHaveText('Pria · Akrab');
-    await expect(note(page)).toContainText('Suara pria “Akrab”');
+    // Menu narator menulis "Pria · SIGAP" untuk semua wilayah. Rekaman Akrab dikenali
+    // dari keterangannya, yang berbeda dari keterangan rekaman Kota Padang.
+    await expect(source(page).locator('option:checked')).toHaveText('Pria · SIGAP');
+    await expect(note(page)).toContainText('Suara pria SIGAP');
     await page.locator('[data-story="exit"]').click();
   });
 
