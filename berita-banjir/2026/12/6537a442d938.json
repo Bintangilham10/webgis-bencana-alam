@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi0gFBVV95cUxQeHNVUjlrWHVUUnMtTmZLNEFjRHB3dm1oVjNKS2NfVnhiMGN0eEIxcXJBT0UwZWVSTmUzai1BeV9DcVdUaEkyTHB4TjFSdGo0d0ozR09XOFJ5X1ZScUY1T1FYUkxhdXJpTzZOaFpDN1lnU1BvQkhFQmxJMnR4Qmpabnd2czRDTm04eU94cU5ObWJaSERJMDFXVDZvbnhDdnptWWV5Z1psd29qNnBFSzRDaGRsenYwcXBxZ0lPVUpkRnJCbUJ5RGRicXZHQUVaYUN4M0E",
+  "title": "Banjir Bandung Raya Bertahan Berhari-hari, 21.149 Jiwa Terdampak di Kabupaten Bandung - Pikiran Rakyat Koran",
+  "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQeHNVUjlrWHVUUnMtTmZLNEFjRHB3dm1oVjNKS2NfVnhiMGN0eEIxcXJBT0UwZWVSTmUzai1BeV9DcVdUaEkyTHB4TjFSdGo0d0ozR09XOFJ5X1ZScUY1T1FYUkxhdXJpTzZOaFpDN1lnU1BvQkhFQmxJMnR4Qmpabnd2czRDTm04eU94cU5ObWJaSERJMDFXVDZvbnhDdnptWWV5Z1psd29qNnBFSzRDaGRsenYwcXBxZ0lPVUpkRnJCbUJ5RGRicXZHQUVaYUN4M0E?oc=5",
+  "source": "Pikiran Rakyat Koran",
+  "source_url": "https://koran.pikiran-rakyat.com",
+  "published_at": "2026-12-20T22:00:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-20T23:45:39.653Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
