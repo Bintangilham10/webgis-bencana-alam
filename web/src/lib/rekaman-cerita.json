@@ -162,5 +162,281 @@
   "panduan-kisaran": {
     "text": "Perhatikan rentang kemiringan lereng pada setiap kelas.",
     "duration": 3024
+  },
+  "panduan-awal-13-06": {
+    "text": "Kita mulai dari Kabupaten Agam. Coba lihat posisinya di peta Sumatera Barat.",
+    "nama": "Kabupaten Agam",
+    "provinsi": "Sumatera Barat",
+    "duration": 4514
+  },
+  "panduan-awal-13-10": {
+    "text": "Nah, ini Kabupaten Dharmasraya di Sumatera Barat. Yuk, lihat batas wilayahnya.",
+    "nama": "Kabupaten Dharmasraya",
+    "provinsi": "Sumatera Barat",
+    "duration": 4233
+  },
+  "panduan-awal-13-09": {
+    "text": "Coba cari Kabupaten Kepulauan Mentawai di peta Sumatera Barat. Ketemu?",
+    "nama": "Kabupaten Kepulauan Mentawai",
+    "provinsi": "Sumatera Barat",
+    "duration": 4418
+  },
+  "panduan-awal-13-07": {
+    "text": "Sekarang kita ke Sumatera Barat. Yang kamu lihat ini Kabupaten Lima Puluh Kota.",
+    "nama": "Kabupaten Lima Puluh Kota",
+    "provinsi": "Sumatera Barat",
+    "duration": 4413
+  },
+  "panduan-awal-13-05": {
+    "text": "Lihat garis batas ini. Di dalamnya ada wilayah Kabupaten Padang Pariaman, Sumatera Barat.",
+    "nama": "Kabupaten Padang Pariaman",
+    "provinsi": "Sumatera Barat",
+    "duration": 5050
+  },
+  "panduan-awal-13-08": {
+    "text": "Kita mulai dari Kabupaten Pasaman. Coba lihat posisinya di peta Sumatera Barat.",
+    "nama": "Kabupaten Pasaman",
+    "provinsi": "Sumatera Barat",
+    "duration": 4178
+  },
+  "panduan-awal-13-12": {
+    "text": "Nah, ini Kabupaten Pasaman Barat di Sumatera Barat. Yuk, lihat batas wilayahnya.",
+    "nama": "Kabupaten Pasaman Barat",
+    "provinsi": "Sumatera Barat",
+    "duration": 4636
+  },
+  "panduan-awal-13-01": {
+    "text": "Coba cari Kabupaten Pesisir Selatan di peta Sumatera Barat. Ketemu?",
+    "nama": "Kabupaten Pesisir Selatan",
+    "provinsi": "Sumatera Barat",
+    "duration": 4143
+  },
+  "panduan-awal-13-03": {
+    "text": "Sekarang kita ke Sumatera Barat. Yang kamu lihat ini Kabupaten Sijunjung.",
+    "nama": "Kabupaten Sijunjung",
+    "provinsi": "Sumatera Barat",
+    "duration": 3972
+  },
+  "panduan-awal-13-02": {
+    "text": "Lihat garis batas ini. Di dalamnya ada wilayah Kabupaten Solok, Sumatera Barat.",
+    "nama": "Kabupaten Solok",
+    "provinsi": "Sumatera Barat",
+    "duration": 4754
+  },
+  "panduan-awal-13-11": {
+    "text": "Kita mulai dari Kabupaten Solok Selatan. Coba lihat posisinya di peta Sumatera Barat.",
+    "nama": "Kabupaten Solok Selatan",
+    "provinsi": "Sumatera Barat",
+    "duration": 4502
+  },
+  "panduan-awal-13-04": {
+    "text": "Nah, ini Kabupaten Tanah Datar di Sumatera Barat. Yuk, lihat batas wilayahnya.",
+    "nama": "Kabupaten Tanah Datar",
+    "provinsi": "Sumatera Barat",
+    "duration": 4906
+  },
+  "panduan-awal-13-75": {
+    "text": "Coba cari Kota Bukittinggi di peta Sumatera Barat. Ketemu?",
+    "nama": "Kota Bukittinggi",
+    "provinsi": "Sumatera Barat",
+    "duration": 3611
+  },
+  "panduan-awal-13-74": {
+    "text": "Sekarang kita ke Sumatera Barat. Yang kamu lihat ini Kota Padang Panjang.",
+    "nama": "Kota Padang Panjang",
+    "provinsi": "Sumatera Barat",
+    "duration": 3722
+  },
+  "panduan-awal-13-77": {
+    "text": "Lihat garis batas ini. Di dalamnya ada wilayah Kota Pariaman, Sumatera Barat.",
+    "nama": "Kota Pariaman",
+    "provinsi": "Sumatera Barat",
+    "duration": 4392
+  },
+  "panduan-awal-13-76": {
+    "text": "Kita mulai dari Kota Payakumbuh. Coba lihat posisinya di peta Sumatera Barat.",
+    "nama": "Kota Payakumbuh",
+    "provinsi": "Sumatera Barat",
+    "duration": 4272
+  },
+  "panduan-awal-13-73": {
+    "text": "Nah, ini Kota Sawahlunto di Sumatera Barat. Yuk, lihat batas wilayahnya.",
+    "nama": "Kota Sawahlunto",
+    "provinsi": "Sumatera Barat",
+    "duration": 5066
+  },
+  "panduan-awal-13-72": {
+    "text": "Coba cari Kota Solok di peta Sumatera Barat. Ketemu?",
+    "nama": "Kota Solok",
+    "provinsi": "Sumatera Barat",
+    "duration": 3184
+  },
+  "cerita-riwayat-banjir": {
+    "text": "SIGAP belum punya inventaris kejadian banjir bertitik.",
+    "duration": 2910
+  },
+  "cerita-arsip-banjir": {
+    "text": "Karena itu sebaran kelas ini belum bisa dibandingkan dengan kejadian yang tercatat, dan arsip longsor tidak dipakai sebagai penggantinya.",
+    "duration": 6782
+  },
+  "cerita-arsip-kosong": {
+    "text": "Itu tidak berarti tidak pernah terjadi longsor: arsip hanya memuat kejadian yang dilaporkan dan diperiksa.",
+    "duration": 5551
+  },
+  "cerita-indikasi-kosong": {
+    "text": "Indikasi tiga hari untuk wilayah ini tidak tersedia saat ini.",
+    "duration": 3246
+  },
+  "cerita-kelas-tetap": {
+    "text": "Sebaran kelas bahaya tidak bergantung pada bagian ini.",
+    "duration": 2775
+  },
+  "cerita-abu": {
+    "text": "Area abu-abu tidak punya kelas pada data ini.",
+    "duration": 2463
+  },
+  "cerita-dua-kelas": {
+    "text": "Kelas sedang dan kelas rendah tidak ada di wilayah ini pada data ini.",
+    "duration": 3375
+  },
+  "cerita-tanpa-titik-banjir": {
+    "text": "Wilayah ini tidak punya titik pantau banjir pada indikasi ini, jadi level itu tidak dihitung dari prakiraan hujan.",
+    "duration": 5858
+  },
+  "cerita-tanpa-titik-longsor": {
+    "text": "Wilayah ini tidak punya titik pantau tanah longsor pada indikasi ini, jadi level itu tidak dihitung dari prakiraan hujan.",
+    "duration": 6282
+  },
+  "cerita-perbandingan": {
+    "text": "Ukuran wilayah ikut menentukan perbandingan ini.",
+    "duration": 2606
+  },
+  "panduan-banjir": {
+    "text": "Coba lihat bagian yang disorot. Seberapa luas wilayah yang masuk kelas bahaya banjir tinggi?",
+    "duration": 4664
+  },
+  "panduan-longsor": {
+    "text": "Nah, kalau semua area merah ini digabung, seberapa luas bagian yang masuk kelas bahaya longsor tinggi?",
+    "duration": 5101
+  },
+  "panduan-lereng": {
+    "text": "Coba bandingkan rentang lereng kedua kelas. Di mana letak batas masing-masing rentang?",
+    "duration": 4822
+  },
+  "panduan-piksel": {
+    "text": "Seberapa rinci bentuk lerengnya terlihat, bergantung pada ukuran piksel data ketinggiannya.",
+    "duration": 4490
+  },
+  "panduan-banding-kedua": {
+    "text": "Sekarang, lihat angka wilayah satunya. Coba bandingkan luas dan persentasenya.",
+    "duration": 4308
+  },
+  "panduan-banding-hasil": {
+    "text": "Apakah urutannya sama kalau kita bandingkan persentasenya?",
+    "duration": 3053
+  },
+  "panduan-jejak": {
+    "text": "Coba bandingkan catatan di kelas tinggi dengan bagian wilayah yang masuk kelas itu.",
+    "duration": 3723
+  },
+  "panduan-arsip": {
+    "text": "Baca hasilnya bersama jumlah catatan yang tersedia. Data ini hanya mencakup kejadian yang dilaporkan.",
+    "duration": 5600
+  },
+  "panduan-alasan": {
+    "text": "Perhatikan keterangan di layar untuk memahami bagaimana sistem membaca data hujan.",
+    "duration": 3900
+  },
+  "cerita-porsi-kurang-dari-1-100": {
+    "text": "Itu kurang dari 1 dari setiap 100 kilometer persegi wilayahnya.",
+    "duration": 3542
+  },
+  "cerita-porsi-1-100": {
+    "text": "Itu sekitar 1 dari setiap 100 kilometer persegi wilayahnya.",
+    "duration": 3500
+  },
+  "cerita-porsi-1-70": {
+    "text": "Itu sekitar 1 dari setiap 70 kilometer persegi wilayahnya.",
+    "duration": 3348
+  },
+  "cerita-porsi-1-50": {
+    "text": "Itu sekitar 1 dari setiap 50 kilometer persegi wilayahnya.",
+    "duration": 3686
+  },
+  "cerita-porsi-1-40": {
+    "text": "Itu sekitar 1 dari setiap 40 kilometer persegi wilayahnya.",
+    "duration": 3450
+  },
+  "cerita-porsi-1-30": {
+    "text": "Itu sekitar 1 dari setiap 30 kilometer persegi wilayahnya.",
+    "duration": 3602
+  },
+  "cerita-porsi-1-25": {
+    "text": "Itu sekitar 1 dari setiap 25 kilometer persegi wilayahnya.",
+    "duration": 3894
+  },
+  "cerita-porsi-1-20": {
+    "text": "Itu sekitar 1 dari setiap 20 kilometer persegi wilayahnya.",
+    "duration": 3836
+  },
+  "cerita-porsi-1-15": {
+    "text": "Itu sekitar 1 dari setiap 15 kilometer persegi wilayahnya.",
+    "duration": 3666
+  },
+  "cerita-porsi-1-12": {
+    "text": "Itu sekitar 1 dari setiap 12 kilometer persegi wilayahnya.",
+    "duration": 3605
+  },
+  "cerita-porsi-1-10": {
+    "text": "Itu sekitar 1 dari setiap 10 kilometer persegi wilayahnya.",
+    "duration": 3859
+  },
+  "cerita-porsi-1-8": {
+    "text": "Itu sekitar 1 dari setiap 8 kilometer persegi wilayahnya.",
+    "duration": 3537
+  },
+  "cerita-porsi-1-7": {
+    "text": "Itu sekitar 1 dari setiap 7 kilometer persegi wilayahnya.",
+    "duration": 3341
+  },
+  "cerita-porsi-2-10": {
+    "text": "Itu sekitar 2 dari setiap 10 kilometer persegi wilayahnya.",
+    "duration": 3312
+  },
+  "cerita-porsi-3-10": {
+    "text": "Itu sekitar 3 dari setiap 10 kilometer persegi wilayahnya.",
+    "duration": 3580
+  },
+  "cerita-porsi-5-10": {
+    "text": "Itu sekitar 5 dari setiap 10 kilometer persegi wilayahnya.",
+    "duration": 3290
+  },
+  "cerita-porsi-6-10": {
+    "text": "Itu sekitar 6 dari setiap 10 kilometer persegi wilayahnya.",
+    "duration": 3350
+  },
+  "cerita-porsi-7-10": {
+    "text": "Itu sekitar 7 dari setiap 10 kilometer persegi wilayahnya.",
+    "duration": 3400
+  },
+  "cerita-porsi-8-10": {
+    "text": "Itu sekitar 8 dari setiap 10 kilometer persegi wilayahnya.",
+    "duration": 3615
+  },
+  "cerita-porsi-9-10": {
+    "text": "Itu sekitar 9 dari setiap 10 kilometer persegi wilayahnya.",
+    "duration": 3471
+  },
+  "cerita-porsi-hampir-seluruh": {
+    "text": "Itu hampir seluruh wilayahnya.",
+    "duration": 1719
+  },
+  "cerita-porsi-seluruh": {
+    "text": "Itu seluruh wilayahnya.",
+    "duration": 1511
+  },
+  "panduan-ketinggian": {
+    "text": "Coba bandingkan rentang ketinggian kedua kelas. Apa yang kamu lihat dari angka di layar?",
+    "duration": 4454
   }
 }
