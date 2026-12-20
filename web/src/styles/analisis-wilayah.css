@@ -1435,7 +1435,11 @@ ul.aw-method {
    sehingga area yang dipakai kamera juga tetap. */
 @media (min-width: 768px) {
   :root.is-presenting {
-    --present-h: clamp(230px, 31vh, 280px);
+    --present-h: clamp(252px, 33vh, 280px);
+  }
+
+  :root.is-presenting:has(.aw-story__source) {
+    --present-h: clamp(272px, 35vh, 290px);
   }
 
   :root.is-presenting .topbar,
@@ -1744,6 +1748,26 @@ ul.aw-method {
 
 .aw-dialog__bar .icon-btn:hover {
   transform: none;
+}
+
+.aw-dialog__bar [hidden] { display: none; }
+.aw-dialog__bar [data-action='download'] { text-decoration: none; }
+.aw-poster {
+  display: block;
+  width: min(100%, 794px);
+  height: auto;
+  margin: auto;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
+}
+.aw-poster-note {
+  padding: 24px;
+  text-align: center;
+  color: var(--ink-2);
+}
+#aw-print .aw-poster {
+  width: 210mm;
+  margin: 0;
+  box-shadow: none;
 }
 
 .aw-dialog__stage {
@@ -2778,7 +2802,8 @@ ul.aw-page__read {
   }
 
   .aw-dialog__mode button {
-    flex: 1;
+    flex: 1 1 auto;
+    padding-inline: 5px;
     min-height: 44px;
     font-size: 13px;
   }
