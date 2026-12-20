@@ -158,6 +158,81 @@ class HitungTest(unittest.TestCase):
         self.assertTrue(math.isnan(units.loc[('C', TANGGAL[0]), 'level_v1']))
 
 
+class PembandingTest(unittest.TestCase):
+    """Skor pembanding protokol versi 1.1 (bagian 4.4): jumlah hujan 3 hari, hujan efektif
+    3 hari cara BILEWS, dan ambang operasional BILEWS yang direkonstruksi."""
+
+    def test_kolom_baku_tetap_dan_pembanding_menyusul(self):
+        self.assertEqual(indikasi.KOLOM_SKOR, ('skor_pemicu', 'hujan_1hari', 'level_v1', 'level_v02', 'level_arsip'))
+        self.assertEqual(indikasi.KOLOM_PEMBANDING, {indikasi.LONGSOR: ('hujan_3hari', 'ar3_bilews', 'bilews_op'), indikasi.BANJIR: ('hujan_3hari',)})
+        by_code = indikasi.titik_per_kode(TITIK)
+        longsor = indikasi.hitung_siklus(siklus(), by_code)
+        self.assertEqual(list(longsor.columns), ['kode', 'tanggal', 'k', 'zona', 'skor_pemicu', 'hujan_1hari', 'level_v1', 'level_v02',
+                                                 'hujan_3hari', 'ar3_bilews', 'bilews_op', 'level_arsip'])
+        banjir = indikasi.hitung_siklus(siklus(), by_code, bahaya=indikasi.BANJIR)
+        self.assertEqual(list(banjir.columns), ['kode', 'tanggal', 'k', 'zona', 'skor_pemicu', 'hujan_1hari', 'level_v1', 'level_v02', 'hujan_3hari', 'level_arsip'])
+
+    def test_nilai_tertinggi_dari_titik_longsor(self):
+        table = hitung()
+        # Hari ke-0: titik pertama 40 mm setelah 20 dan 30 mm (jumlah 90; AR3 = 40 + 0,9*20 + 0,81*30 = 82,3);
+        # titik kedua 120 mm setelah dua hari kering (jumlah 120; AR3 120). Keduanya melampaui kedua ambang Jawa (30 dan 64 mm).
+        self.assertEqual(tuple(table.loc[('A', 0), ['hujan_3hari', 'ar3_bilews', 'bilews_op']]), (120.0, 120.0, 2.0))
+        # Hari ke-1: 160 mm setelah 40 dan 20 mm di titik pertama.
+        self.assertEqual(tuple(table.loc[('A', 1), ['hujan_3hari', 'ar3_bilews', 'bilews_op']]), (220.0, 212.2, 2.0))
+        # Hari ke-2: 5 mm setelah 160 dan 40 mm. Hujan hari itu di bawah 30 mm, AR3 181,4 di atas 64 mm: satu ambang.
+        self.assertEqual(tuple(table.loc[('A', 2), ['hujan_3hari', 'ar3_bilews', 'bilews_op']]), (205.0, 181.4, 1.0))
+        # Hari ke-3: titik kedua kosong, titik pertama 0 mm setelah 5 dan 160 mm.
+        self.assertEqual(tuple(table.loc[('A', 3), ['hujan_3hari', 'ar3_bilews', 'bilews_op']]), (165.0, 134.1, 1.0))
+
+    def test_tanpa_zona_longsor_tetap_berskor(self):
+        # B tidak punya titik longsor: levelnya 0, tetapi pembanding dihitung dari titik acuannya (60 mm setelah 10 dan 10 mm).
+        row = hitung().loc[('B', 0)]
+        self.assertEqual((row['level_v1'], row['hujan_3hari'], row['ar3_bilews'], row['bilews_op']), (0, 80.0, 77.1, 2.0))
+        kosong = hitung().loc[('D', 0)]
+        self.assertTrue(all(math.isnan(kosong[name]) for name in ('hujan_3hari', 'ar3_bilews', 'bilews_op')))
+
+    def test_hari_sebelumnya_yang_kosong_dihitung_nol(self):
+        rain = {**HUJAN, '1.100,100.100': [0, NAN, 20, 40, 0, 0, 0], '1.200,100.200': [NAN] * 7}
+        row = hitung(siklus(hujan=rain)).loc[('A', 0)]
+        self.assertEqual((row['hujan_3hari'], row['ar3_bilews'], row['bilews_op']), (60.0, 58.0, 1.0))
+
+    def test_jumlah_dibulatkan_supaya_sama_dengan_ambangnya(self):
+        # 0,3 + 0,2 + 0,1 dalam biner bukan 0,6; tanpa pembulatan nilai itu tidak sama dengan ambang 0,6.
+        self.assertNotEqual(0.3 + (0.2 + 0.1), 0.6)
+        rain = {**HUJAN, '1.100,100.100': [0, 0.1, 0.2, 0.3, 0, 0, 0], '1.200,100.200': [NAN] * 7}
+        row = hitung(siklus(hujan=rain)).loc[('A', 0)]
+        self.assertEqual(row['hujan_3hari'], 0.6)
+        self.assertEqual(row['ar3_bilews'], 0.561)          # 0,3 + 0,9*0,2 + 0,81*0,1
+
+    def test_ambang_bilews_mengikuti_pulau(self):
+        # 31 mm setelah 40 dan 30 mm: AR3 = 91,3. Di Jawa (30 dan 64 mm) dua ambang terlampaui; di Sumatra
+        # (32,86 dan 91,29 mm) hanya ambang 3 hari; di Kalimantan (33,47 dan 113,87 mm) tidak ada.
+        points = [{'kode': kode, 'hazard': 'longsor', 'urutan': 1, 'kelas': 3, 'lat': 1.1, 'lon': 100.1} for kode in ('32.01', '13.06', '61.01', '51.01')]
+        rain = {'1.100,100.100': [0, 30, 40, 31, 0, 0, 0]}
+        table = indikasi.hitung_siklus(siklus(hujan=rain), indikasi.titik_per_kode(points)).set_index(['kode', 'k'])
+        self.assertEqual(table.loc[('32.01', 0), 'ar3_bilews'], 91.3)
+        self.assertEqual([table.loc[(kode, 0), 'bilews_op'] for kode in ('32.01', '13.06', '61.01')], [2.0, 1.0, 0.0])
+        self.assertEqual(table.loc[('51.01', 0), 'bilews_op'], 2.0)      # pulau di luar tabel ambang memakai ambang Jawa
+        # Kolom baku tidak bergantung pada pulau.
+        self.assertEqual(len({table.loc[(kode, 0), 'skor_pemicu'] for kode in ('32.01', '13.06', '61.01', '51.01')}), 1)
+
+    def test_banjir_hanya_jumlah_tiga_hari(self):
+        titik = TITIK + [{'kode': 'E', 'hazard': 'banjir', 'urutan': 1, 'kelas': 3, 'lat': 1.1, 'lon': 100.1}]
+        table = indikasi.hitung_siklus(siklus(), indikasi.titik_per_kode(titik), bahaya=indikasi.BANJIR).set_index(['kode', 'k'])
+        self.assertEqual([table.loc[('E', k), 'hujan_3hari'] for k in range(4)], [90.0, 220.0, 205.0, 165.0])
+        self.assertNotIn('bilews_op', table.columns)
+
+    def test_satuan_gabungan_membawa_pembanding_bila_diminta(self):
+        table = indikasi.hitung_siklus(siklus(), indikasi.titik_per_kode(TITIK))
+        peta = {'A': 'A+B', 'B': 'A+B', 'C': 'C', 'D': 'D'}
+        self.assertEqual(list(indikasi.skor_satuan(table, peta).columns), ['satuan', 'tanggal', *indikasi.KOLOM_SKOR])
+        kolom = indikasi.KOLOM_SKOR + indikasi.KOLOM_PEMBANDING[indikasi.LONGSOR]
+        units = indikasi.skor_satuan(table, peta, kolom).set_index(['satuan', 'tanggal'])
+        self.assertEqual(list(units.columns), list(kolom))
+        self.assertEqual(units.loc[('A+B', TANGGAL[0]), 'hujan_3hari'], 120.0)          # A 120, B 80
+        self.assertEqual(units.loc[('A+B', TANGGAL[1]), 'hujan_3hari'], 220.0)
+
+
 class BanjirTest(unittest.TestCase):
     """Hitung ulang untuk banjir (PROTOKOL_BANJIR.md bagian 4.2): titik pantau banjir, kelas
     bahaya banjir, aturan yang berjalan tanpa akumulasi 3 hari, dan calon aturan."""
