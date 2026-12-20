@@ -6,6 +6,7 @@
 // Narasi ditulis untuk dibaca dan dibacakan: satuan ditulis lengkap ("kilometer
 // persegi"), supaya sintesis suara tidak mengeja simbol.
 import { areaKind, classRows, compareHigh, count, hazardNoun, highClass, highHints, indicationPeriod, indicationPeriodSpoken, rowHints, shareKind, spokenName } from './analisis-wilayah.js';
+import { factorStory, insertFactorScenes } from './cerita-faktor.js';
 import { capitalize, formatDecimal, formatNumber } from './format.js';
 import { elevationText, slopeText, terrainReading, WHOLE_REGION } from './medan-kelas.js';
 import { buildFindings, MIN_RECORDS_FOR_READING, normalReading, patchReading, recordsReading } from './temuan-wilayah.js';
@@ -144,10 +145,13 @@ function terrainBeats(medan, summary) {
     { text: `Untuk ${who(contrast)}, ${pair(contrast)}.`, highlight: mark(contrast) },
   ];
   for (const finding of buildFindings({ summary, terrain: medan }, { spoken: true })) {
-    if (SPOKEN_TERRAIN_FINDINGS.has(finding.id)) beats.push({ text: finding.text, highlight: finding.about ?? null });
+    if (!SPOKEN_TERRAIN_FINDINGS.has(finding.id)) continue;
+    const guide = finding.id === 'medan-kelas' ? 'nilai' : lead === 'slope' ? 'lereng' : 'ketinggian';
+    beats.push({ text: finding.text, highlight: finding.about ?? null, guide });
   }
   beats.push({
     text: `Angka ini dihitung dari data elevasi berpiksel sekitar ${formatNumber(medan.piksel_m)} meter, jadi lerengnya lebih landai daripada di lapangan dan dipakai untuk membandingkan kelas saja.`,
+    guide: 'piksel',
   });
   const figure =
     lead === 'elev'
@@ -166,8 +170,11 @@ export function featuredRecord(records) {
 
 // snapshot: { summary, compare (ringkasan wilayah pembanding atau null), records
 // (properti catatan dari data peta), terrain (medan 3D dipakai di adegan medan),
-// medan (ketinggian dan lereng tiap kelas dari API, atau null bila belum terhitung) }.
-export function buildScenes({ summary, compare = null, records = [], terrain = false, medan = null }) {
+// medan (ketinggian dan lereng tiap kelas dari API, atau null bila belum terhitung),
+// faktor (berkas faktor kerawanan longsor wilayah ini dari lib/faktor-wilayah.js, atau
+// null: cerita lalu persis seperti tanpa fitur itu), faktorBanding (berkas yang sama
+// untuk wilayah pembanding, atau null) }.
+export function buildScenes({ summary, compare = null, records = [], terrain = false, medan = null, faktor = null, faktorBanding = null }) {
   const { wilayah, bahaya, riwayat, indikasi } = summary;
   // Narasi dibaca dan dibacakan, jadi nama ditulis seperti diucapkan.
   const nama = spokenName(wilayah.nama);
@@ -192,13 +199,14 @@ export function buildScenes({ summary, compare = null, records = [], terrain = f
   const share = high?.luas_km2 ? naturalShare(high.persen_wilayah, highHints(bahaya)) : null;
   scenes.push({
     id: 'pembuka',
+    kode: wilayah.kode,
     title: 'Temuan utama',
     figure: high?.luas_km2 ? { value: `${pct(high.persen_wilayah, highHints(bahaya))}%`, label: `kelas ${noun} tinggi` } : null,
     camera: 'masuk',
     stage: highStage,
     beats: [
       { text: where, stage: { classIds: [], showRecords: false, showPoints: false }, view: 'provinsi' },
-      { text: opening, stage: highStage, view: 'wilayah' },
+      { text: opening, stage: highStage, view: 'wilayah', guide: bahaya.status === 'ada' && high?.luas_km2 ? bahaya.id : 'kelas' },
       share && { text: share.endsWith('seluruh') ? `Itu ${share} wilayahnya.` : `Itu ${share} kilometer persegi wilayahnya.`, stage: highStage },
     ],
   });
@@ -379,7 +387,11 @@ export function buildScenes({ summary, compare = null, records = [], terrain = f
   // sebuah adegan selalu sama dengan gabungan ketukannya.
   // Kunci warna di kartu cerita: kelas yang benar-benar ada di wilayah ini.
   const keys = rows && bahaya.status === 'ada' ? rows.filter((row) => row.km2 > 0).map((row) => row.id) : [];
-  return scenes.map((scene) => {
+  // Adegan faktor fisik (lib/cerita-faktor.js) disisipkan bila berkas faktornya ada untuk
+  // wilayah ini. Adegan itu membawa kunci warnanya sendiri (legend) karena petanya bukan
+  // kelas bahaya. Tanpa berkas faktor, urutan dan isi cerita tidak berubah.
+  const ordered = faktor ? insertFactorScenes(scenes, factorStory(faktor, { summary, compare, faktorBanding })) : scenes;
+  return ordered.map((scene) => {
     // Ketukan yang diawali angka kecil ("kurang dari 0,1 persen …") tetap berhuruf besar.
     const beats = (scene.beats ?? sentences(scene.text).map((text) => ({ text })))
       .filter(Boolean)
