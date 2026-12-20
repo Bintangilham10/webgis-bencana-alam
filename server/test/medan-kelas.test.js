@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
 import { SEL_DERAJAT } from '../src/risk/analisis-wilayah.js';
-import { alamatUbin, bacaPng, elevasiUbin, kuartil, meterPerPiksel, MIN_SEL_KELAS, ringkasMedan, ubinDibutuhkan, xPiksel, yPiksel, ZOOM_MEDAN } from '../src/risk/medan-kelas.js';
+import { alamatUbin, bacaPng, elevasiUbin, kuartil, meterPerPiksel, MIN_SEL_KELAS, muatUbin, ringkasMedan, ubinDibutuhkan, xPiksel, yPiksel, ZOOM_MEDAN } from '../src/risk/medan-kelas.js';
 import { buatPng, ubinTerrarium } from './fixtures/ubin-terrarium.js';
 
 // Bagian medan per kelas yang tidak membutuhkan basis data atau jaringan. Kueri sel,
@@ -40,6 +40,49 @@ const ubinUntuk = (sel, elevasi) =>
       return [kunci, elevasiUbin(ubinTerrarium(x, y, elevasi))];
     }),
   );
+
+describe('antrean ubin elevasi', () => {
+  const keys = Array.from({ length: 13 }, (_, i) => i);
+  const png = ubinTerrarium(0, 0, () => 123);
+
+  test('tetap enam unduhan paling banyak dan tidak menunggu satu ubin lambat', async () => {
+    const first = Promise.withResolvers();
+    const calls = [];
+    let active = 0;
+    let maximum = 0;
+    const result = muatUbin(keys, async (z, x, y) => {
+      calls.push(x);
+      maximum = Math.max(maximum, ++active);
+      await (x === 0 ? first.promise : Promise.resolve());
+      active--;
+      return png;
+    });
+    await new Promise((done) => setImmediate(done));
+    first.resolve();
+    assert.deepEqual(calls, keys);
+    assert.equal(maximum, 6);
+    const tiles = await result;
+    assert.equal(tiles.size, keys.length);
+    assert.equal(tiles.get(0)[0], 123);
+  });
+
+  test('hentikan pengambilan baru setelah gagal dan tunggu sisa unduhan', async () => {
+    const gate = Promise.withResolvers();
+    let calls = 0;
+    let done = false;
+    const result = muatUbin(keys, async () => {
+      if (++calls === 1) throw new Error('gagal mengambil PNG');
+      await gate.promise;
+      return png;
+    });
+    const checked = assert.rejects(result, /gagal mengambil PNG/).then(() => { done = true; });
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(done, false);
+    gate.resolve();
+    await checked;
+    assert.equal(calls, 6);
+  });
+});
 
 describe('medan per kelas: fungsi murni', () => {
   test('pengurai PNG sama dengan pengurai rujukan pada potongan ubin asli', () => {
