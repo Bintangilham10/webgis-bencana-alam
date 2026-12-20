@@ -17,9 +17,14 @@ Jalankan dari root repo:
         kendali negatif saja: tanggal kejadian diacak, hasilnya harus sekitar 0,5
     research/.venv/Scripts/python research/08_verifikasi_prakiraan.py uji
         uji yang sebenarnya; menulis results/rq_l4_ringkasan.md, .csv, dan rq_l4_kasus.csv
+    research/.venv/Scripts/python research/08_verifikasi_prakiraan.py pembanding
+        pembanding tambahan protokol versi 1.1 pada bagian A (hujan 3 hari, BILEWS, dan
+        perbandingan pada frekuensi menyala yang sama); menulis results/rq_l4_pembanding.md,
+        .csv, dan rq_l4_pembanding_kasus.csv tanpa menyentuh hasil uji
 
 Bagian B (bulan-bulan sesudah November 2026) memakai langkah yang sama dengan
-`--bagian b --akhir 2026-12-31` (tanggal terakhir bulan yang sudah lengkap).
+`--bagian b --akhir 2026-12-31` (tanggal terakhir bulan yang sudah lengkap). Untuk bagian B
+pembanding tambahan ikut dihitung langkah `uji`, dengan ambang yang dibekukan dari bagian A.
 
 Dengan `--bahaya banjir` langkah yang sama menjalankan kajian banjir (RQ-F,
 PROTOKOL_BANJIR.md): kejadian dari berita banjir, skor di titik pantau banjir, dan
@@ -78,6 +83,61 @@ NAMA_PULAU = {
     'sulawesi': 'Sulawesi', 'maluku': 'Maluku', 'papua': 'Papua',
 }
 
+# ---------- pembanding tambahan (protokol versi 1.1, bagian 4.4 dan 6.1) ----------
+# Skor pembanding sendiri ada di indikasi.KOLOM_PEMBANDING. Semua tetapan di bawah ini
+# ditulis di protokol sebelum data bagian B disusun.
+NAMA_PEMBANDING = {
+    'hujan_3hari': 'Hujan 3 hari (jumlah, prakiraan)',
+    'ar3_bilews': 'Hujan efektif 3 hari cara BILEWS',
+    'bilews_op': 'Ambang operasional BILEWS, direkonstruksi (0/1/2)',
+}
+# Selisih AUC yang dilaporkan, per kajian: (skor, pembanding).
+PASANGAN_PEMBANDING = {
+    'longsor': ((SKOR_UTAMA, 'hujan_3hari'), (SKOR_UTAMA, 'ar3_bilews'), (SKOR_UTAMA, 'bilews_op'), ('level_v1', 'bilews_op'), ('hujan_3hari', 'hujan_1hari')),
+    'banjir': ((SKOR_UTAMA, 'hujan_3hari'), ('hujan_3hari', 'hujan_1hari')),
+}
+# Pasangan yang dibaca dengan batas kesetaraan: setara bila selang 90% selisih AUC-nya
+# seluruhnya di dalam (-BATAS_SETARA, +BATAS_SETARA) pada kedua cara klaster.
+PASANGAN_SETARA = {
+    'longsor': ((SKOR_UTAMA, 'hujan_3hari'), (SKOR_UTAMA, 'ar3_bilews')),
+    'banjir': ((SKOR_UTAMA, 'hujan_3hari'),),
+}
+BATAS_SETARA = 0.05
+TARAF_SETARA = 0.90
+# Aturan acuan untuk perbandingan pada frekuensi menyala yang sama: (nama, skor, batas).
+ACUAN = {
+    'longsor': (('waspada', 'level_v1', 1), ('bilews', 'bilews_op', 1)),
+    'banjir': (('waspada', 'level_v1', 1),),
+}
+NAMA_ACUAN = {'waspada': 'level Waspada ke atas', 'bilews': 'sekurangnya satu ambang operasional BILEWS terlampaui'}
+# Skor kontinu yang diberi ambang setara dengan tiap aturan acuan.
+SKOR_SETARA = {
+    'longsor': (SKOR_UTAMA, 'hujan_3hari', 'ar3_bilews', 'hujan_1hari'),
+    'banjir': (SKOR_UTAMA, 'hujan_3hari', 'hujan_1hari'),
+}
+# Ketelitian ambang setara: skor pemicu 6 desimal (seperti ambang di aplikasi), lainnya mm.
+DESIMAL_AMBANG = {SKOR_UTAMA: 6}
+AMBANG_BEKU_NAMA, AMBANG_PERIODE_NAMA = 'ambang beku', 'ambang periode ini'
+# Ambang setara yang dibekukan dari semua jendela bagian A (3 Okt-30 Nov 2026, terbitan
+# utama; tanpa data kejadian), dan berapa jendela yang menyalakan aturan acuannya di sana.
+# Nilainya tertulis di protokol versi 1.1 (longsor bagian 8, banjir bagian 9); langkah
+# `pembanding` menghitungnya ulang dari arsip bagian A dan berhenti bila hasilnya lain.
+AMBANG_BEKU = {
+    'longsor': {
+        'waspada': {'menyala': 6026, 'jendela': 28851, 'ambang': {SKOR_UTAMA: 2.737238, 'hujan_3hari': 56.1, 'ar3_bilews': 50.77, 'hujan_1hari': 22.7}},
+        'bilews': {'menyala': 2951, 'jendela': 28851, 'ambang': {SKOR_UTAMA: 2.952391, 'hujan_3hari': 73.3, 'ar3_bilews': 66.198, 'hujan_1hari': 29.9}},
+    },
+    'banjir': {
+        'waspada': {'menyala': 4856, 'jendela': 28851, 'ambang': {SKOR_UTAMA: 2.692068, 'hujan_3hari': 53.517, 'hujan_1hari': 21.3}},
+    },
+}
+# Commit yang mengunci versi 1.0 protokol tiap kajian (waktu commit), dan kapan hasil
+# bagian A pertama kali dihitung di bawah versi itu.
+KUNCI_AWAL = {
+    'longsor': ('03f8b25b7', '2026-12-07T03:03:54+07:00', '2026-12-06 20:07 UTC'),
+    'banjir': ('516562b00', '2026-12-07T21:30:15+07:00', '2026-12-07 14:34 UTC'),
+}
+
 
 @dataclass(frozen=True)
 class Kajian:
@@ -109,6 +169,9 @@ KAJIAN_LONGSOR = Kajian(
         'level_lama': 'level v0.2',
         'prakiraan': 'skor pemicu dan level v1.0 dihitung ulang dari hujan yang sama.',
         'batasan': '- Aturan v1.0 baru berjalan di aplikasi sejak 7 Des 2026; untuk bagian A levelnya dihitung ulang dari prakiraan hujan yang terekam saat itu.',
+        'pembanding_a': '**Eksploratif.** Pembanding ini ditambahkan protokol versi 1.1 pada 13 Des 2026, sesudah hasil bagian A terlihat, dan angka hujan 3 hari serta '
+                        'BILEWS pada data ini sudah dihitung sebelum versi itu dikunci (protokol bagian 10.1). Hipotesis H4a dan H4b serta angkanya di '
+                        '`results/rq_l4_ringkasan.md` tidak berubah. Uji yang ditetapkan sebelumnya untuk pembanding ini adalah bagian B.',
     },
 )
 NAMA_SKOR_BANJIR = {
@@ -135,8 +198,14 @@ KAJIAN_BANJIR = Kajian(
         'batasan': '- Berita bagian A diambil mundur (paling banyak 100 judul per kueri per hari, kebanyakan hanya bertanggal), jadi daftar kejadiannya lebih jarang '
                    'daripada rekaman langsung. Calon aturan banjir belum pernah berjalan di aplikasi.\n'
                    '- Hujan dinilai di titik pantau banjir kab/kota itu sendiri. Banjir kiriman dari hujan di hulu, di kab/kota lain, tidak terwakili.',
+        'pembanding_a': '**Retrospektif.** Pembanding ini dan cara bacanya ditetapkan protokol versi 1.1 pada 13 Des 2026, sebelum angka di bawah ini dihitung, '
+                        'tetapi pada data yang hasil utamanya (HFa, HFb) sudah diketahui dan sesudah pembanding yang sama dihitung untuk longsor pada periode '
+                        'yang sama (protokol bagian 11.1). Hipotesis HFa dan HFb serta angkanya di `results/rq_f_ringkasan.md` tidak berubah. Uji yang '
+                        'ditetapkan sebelumnya untuk pembanding ini adalah bagian B.',
     },
 )
+PEMBANDING_B = ('Pembanding ini, ambang bekunya, dan cara bacanya ditetapkan di protokol versi 1.1 sebelum daftar kejadian bagian B disusun. '
+                'Bukan hipotesis utama: putusan di atas tidak bergantung padanya.')
 # Kajian yang sedang berjalan; main() menggantinya menurut --bahaya.
 KAJIAN = KAJIAN_LONGSOR
 # Berita isi-mundur dengan hari kueri sampai tanggal ini masuk berkas beku bagian A;
@@ -149,6 +218,17 @@ def pilih_kajian(nama: str) -> Kajian:
     global KAJIAN
     KAJIAN = KAJIAN_BANJIR if nama == 'banjir' else KAJIAN_LONGSOR
     return KAJIAN
+
+
+def kolom_skor() -> tuple[str, ...]:
+    """Kolom skor per satuan wilayah untuk kajian yang berjalan: kolom baku, lalu skor
+    pembanding protokol versi 1.1."""
+    return indikasi.KOLOM_SKOR + indikasi.KOLOM_PEMBANDING[KAJIAN.bahaya]
+
+
+def nama_skor(skor: str) -> str:
+    """Nama skor untuk tulisan hasil: skor kajian yang berjalan atau skor pembanding."""
+    return KAJIAN.nama_skor.get(skor) or NAMA_PEMBANDING[skor]
 
 
 def berkas_berita_beku(bagian_b: bool = False):
@@ -442,22 +522,23 @@ def langkah_inventaris(bagian: Bagian) -> None:
 def skor_semua_siklus(folder, peta: dict[str, str]) -> tuple[dict, pd.DataFrame]:
     """Skor per satuan wilayah untuk tiap siklus 00Z dan 12Z di folder arsip.
 
-    Hasil pertama: {(jam, tanggal prakiraan pertama): {(satuan, tanggal): nilai KOLOM_SKOR}}.
+    Hasil pertama: {(jam, tanggal prakiraan pertama): {(satuan, tanggal): nilai kolom_skor()}}.
     Hasil kedua: satu baris per siklus dengan hasil pencocokan terhadap level terarsip.
     Siklus dikenali dari jam inisialisasi dan tanggal prakiraan pertamanya, yaitu hari
     ketika siklus itu tersedia (siklus 12Z baru tersedia lewat tengah malam WIB)."""
     points = indikasi.muat_titik()
     sidik = indikasi.sidik_titik(points)
     by_code = indikasi.titik_per_kode(points)
+    kolom = kolom_skor()
     scores, rows = {}, []
     for file in indikasi.daftar_siklus(folder):
         cycle = indikasi.baca_siklus(file)
         if cycle.jam not in (0, 12):
             continue
         table = indikasi.hitung_siklus(cycle, by_code, bahaya=KAJIAN.bahaya)
-        units = indikasi.skor_satuan(table, peta)
+        units = indikasi.skor_satuan(table, peta, kolom)
         scores[(cycle.jam, cycle.tanggal[0])] = {
-            (row.satuan, row.tanggal): tuple(getattr(row, name) for name in indikasi.KOLOM_SKOR) for row in units.itertuples()
+            (row.satuan, row.tanggal): tuple(getattr(row, name) for name in kolom) for row in units.itertuples()
         }
         first = table[table['k'] == 0]
         rows.append({
@@ -525,15 +606,17 @@ def commit_inventaris(bagian: Bagian) -> str | None:
 def nilai_jendela(scores: dict, satuan: str, akhir: date, lebar: int, terbitan: Terbitan) -> dict:
     """Nilai tertinggi tiap skor dalam jendela `lebar` hari yang berakhir pada `akhir`,
     semuanya dari satu siklus. Kosong (nan) bila siklus itu tidak ada, tidak menjangkau
-    seluruh jendela, atau ada hari yang nilainya kosong."""
+    seluruh jendela, atau ada hari yang nilainya kosong. Skor pembanding yang tidak
+    dibawa siklus itu juga kosong."""
     days = jendela(akhir, lebar)
-    out = dict.fromkeys(indikasi.KOLOM_SKOR, np.nan)
+    kolom = kolom_skor()
+    out = dict.fromkeys(kolom, np.nan)
     cycle = scores.get((terbitan.jam, days[0] - timedelta(days=terbitan.k0)))
     values = [cycle.get((satuan, day)) for day in days] if cycle else [None]
     if any(v is None for v in values):
         return out
-    for j, name in enumerate(indikasi.KOLOM_SKOR):
-        column = [v[j] for v in values]
+    for j, name in enumerate(kolom):
+        column = [v[j] if j < len(v) else np.nan for v in values]
         if all(math.isfinite(x) for x in column):
             out[name] = max(column)
     return out
@@ -577,7 +660,7 @@ def susun_sampel(table: pd.DataFrame, scores: dict, lebar: int, terbitan: Terbit
                 'cews': cews_jendela(cews_data, episode.satuan, akhir, lebar),
                 'ens_p90': ens_jendela(ens_data, episode.satuan, akhir, lebar),
             })
-    columns = ['kasus_id', 'jenis', 'satuan', 'akhir', *indikasi.KOLOM_SKOR, *SKOR_LUAR]
+    columns = ['kasus_id', 'jenis', 'satuan', 'akhir', *kolom_skor(), *SKOR_LUAR]
     return pd.DataFrame(rows, columns=columns)
 
 
@@ -603,13 +686,13 @@ def auc(sample: pd.DataFrame, skor: str, klaster: pd.Series) -> dict:
     return {'nilai': nilai, 'bawah': bawah, 'atas': atas, 'n_kasus': len(per), 'n_klaster': int(labels.nunique())}
 
 
-def selisih(sample: pd.DataFrame, a: str, b: str, klaster: pd.Series) -> dict:
+def selisih(sample: pd.DataFrame, a: str, b: str, klaster: pd.Series, level: float = 0.95) -> dict:
     """AUC skor a dikurangi AUC skor b pada baris yang punya kedua skor."""
     valid = sample.dropna(subset=[a, b])
     pa = metrik.konkordansi_kasus(valid, a, (RUJUKAN,))['konkordansi']
     pb = metrik.konkordansi_kasus(valid, b, (RUJUKAN,))['konkordansi']
     labels = klaster.reindex(pa.index)
-    nilai, bawah, atas = metrik.rata_ci(pa - pb.reindex(pa.index), klaster=labels)
+    nilai, bawah, atas = metrik.rata_ci(pa - pb.reindex(pa.index), level=level, klaster=labels)
     return {'nilai': nilai, 'bawah': bawah, 'atas': atas, 'n_kasus': len(pa), 'n_klaster': int(labels.nunique()),
             'a': float(pa.mean()) if len(pa) else np.nan, 'b': float(pb.mean()) if len(pb) else np.nan}
 
@@ -640,6 +723,94 @@ def laju_semua(scores: dict, satuan: list[str], bagian: Bagian, lebar: int, terb
                 total += 1
                 hit += value >= ambang
     return {'nilai': hit / total if total else np.nan, 'n_jendela': total}
+
+
+# ---------- pembanding tambahan: frekuensi menyala yang sama ----------
+
+def tabel_semua_jendela(scores: dict, satuan: list[str], bagian: Bagian, lebar: int, terbitan: Terbitan) -> pd.DataFrame:
+    """Skor jendela di semua satuan wilayah pada semua hari periode itu, satu baris per
+    jendela. Tidak membaca kejadian: dipakai untuk mengukur seberapa sering sebuah aturan
+    menyala dan untuk menurunkan ambang setara."""
+    rows = [
+        nilai_jendela(scores, unit, bagian.awal + timedelta(days=j), lebar, terbitan)
+        for j in range((bagian.akhir - bagian.awal).days + 1) for unit in satuan
+    ]
+    return pd.DataFrame(rows, columns=list(kolom_skor()))
+
+
+def ambang_setara(values, laju: float, desimal: int) -> float:
+    """Ambang yang membuat sebuah skor menyala kira-kira sesering `laju`: kuantil
+    ke-(1 - laju) dari nilai yang ada (interpolasi linear), dibulatkan ke `desimal`.
+    Tidak ada data kejadian yang ikut menentukannya."""
+    values = np.asarray(values, float)
+    values = values[np.isfinite(values)]
+    if not len(values) or not math.isfinite(laju):
+        return np.nan
+    return round(float(np.quantile(values, min(1.0, max(0.0, 1.0 - laju)))), desimal)
+
+
+def ambang_periode(semua: pd.DataFrame) -> dict:
+    """Untuk tiap aturan acuan kajian yang berjalan: berapa jendela periode itu yang
+    menyalakannya, dan ambang tiap skor kontinu yang membuat skor itu menyala sesering
+    aturan acuan. Bentuknya sama dengan AMBANG_BEKU untuk satu kajian."""
+    out = {}
+    for nama, skor, batas in ACUAN[KAJIAN.nama]:
+        valid = semua[skor].dropna()
+        menyala, jendela_ = int((valid >= batas).sum()), int(len(valid))
+        laju_acuan = menyala / jendela_ if jendela_ else np.nan
+        out[nama] = {
+            'menyala': menyala, 'jendela': jendela_,
+            'ambang': {s: ambang_setara(semua[s], laju_acuan, DESIMAL_AMBANG.get(s, indikasi.DESIMAL_MM)) for s in SKOR_SETARA[KAJIAN.nama]},
+        }
+    return out
+
+
+def beda_ambang(hitung: dict, beku: dict) -> list[str]:
+    """Butir ambang hasil hitung ulang yang tidak sama dengan ambang beku (kosong = sama)."""
+    out = []
+    for nama, isi in beku.items():
+        baru = hitung.get(nama) or {'ambang': {}}
+        out += [f'{nama}: {key} {baru.get(key)} (beku {isi[key]})' for key in ('menyala', 'jendela') if baru.get(key) != isi[key]]
+        out += [f'{nama}: ambang {skor} {baru["ambang"].get(skor)} (beku {nilai})' for skor, nilai in isi['ambang'].items()
+                if not np.isclose(baru['ambang'].get(skor, np.nan), nilai, rtol=0, atol=1e-9)]
+    return out
+
+
+def laju_selisih(sample: pd.DataFrame, skor: str, ambang: float, acuan: str, batas: float, klaster: pd.Series) -> dict:
+    """Bagian jendela kasus yang menyala menurut aturan `skor >= ambang` dikurangi bagian
+    yang menyala menurut aturan acuan `acuan >= batas`, pada kasus yang sama (kasus yang
+    punya kedua skor dan sekurangnya satu jendela rujukan berskor), dengan selang 95%."""
+    valid = sample.dropna(subset=[skor, acuan])
+    berujukan = valid.loc[valid['jenis'] == RUJUKAN, 'kasus_id']
+    cases = valid[(valid['jenis'] == KASUS) & valid['kasus_id'].isin(berujukan)].drop_duplicates('kasus_id').set_index('kasus_id')
+    a = (cases[skor] >= ambang).astype(float)
+    b = (cases[acuan] >= batas).astype(float)
+    labels = klaster.reindex(cases.index)
+    nilai, bawah, atas = metrik.rata_ci(a - b, klaster=labels)
+    return {'nilai': nilai, 'bawah': bawah, 'atas': atas, 'n_kasus': len(cases), 'n_klaster': int(labels.nunique()),
+            'a': float(a.mean()) if len(a) else np.nan, 'b': float(b.mean()) if len(b) else np.nan}
+
+
+def baris_setara(main: pd.DataFrame, semua: pd.DataFrame, tanggal: pd.Series, daftar: dict, jenis: str) -> list[dict]:
+    """Baris hasil untuk satu himpunan ambang (`daftar` berbentuk seperti AMBANG_BEKU satu
+    kajian; `jenis` = ambang beku atau ambang periode ini): untuk aturan acuan dan tiap
+    skor kontinu pada ambangnya, seberapa sering ia menyala di jendela kasus, di jendela
+    rujukan, dan di semua jendela periode itu; lalu selisih bagian jendela kasus yang
+    menyala terhadap aturan acuan."""
+    rows = []
+    for nama, skor_acuan, batas in ACUAN[KAJIAN.nama]:
+        if nama not in daftar:
+            continue
+        aturan = [(skor_acuan, float(batas))] + [(skor, float(daftar[nama]['ambang'][skor])) for skor in SKOR_SETARA[KAJIAN.nama]]
+        for skor, ambang in aturan:
+            valid = semua[skor].dropna()
+            semua_menyala = float((valid >= ambang).mean()) if len(valid) else np.nan
+            hasil = {**laju(main, skor, ambang, tanggal), 'ambang': ambang, 'laju_semua': semua_menyala, 'n_jendela': int(len(valid))}
+            rows.append(baris('pembanding_laju', f'{nama} | {jenis}', UTAMA.nama, skor, hasil))
+            if skor != skor_acuan:
+                beda = {**laju_selisih(main, skor, ambang, skor_acuan, batas, tanggal), 'ambang': ambang}
+                rows.append(baris('pembanding_laju_selisih', f'{nama} | {jenis}', UTAMA.nama, skor, beda, pembanding=skor_acuan))
+    return rows
 
 
 def baris(bagian: str, analisis: str, terbitan: str, skor: str, hasil: dict, pembanding: str = '') -> dict:
@@ -829,12 +1000,47 @@ def bagian_sensitivitas(bagian: Bagian, items: list[dict], wilayah: list[dict], 
     return rows
 
 
+SKOR_ACUAN_PEMBANDING = (SKOR_UTAMA, 'hujan_1hari', 'level_v1')
+
+
+def analisis_pembanding(table: pd.DataFrame, scores: dict, main: pd.DataFrame, info: pd.DataFrame, semua: pd.DataFrame,
+                        beku: dict, periode: bool) -> list[dict]:
+    """Baris hasil untuk pembanding tambahan (protokol versi 1.1, bagian 6.1): AUC tiap
+    pembanding di samping pemicu, hujan 1 hari, dan level; selisih AUC dengan dua cara
+    klaster beserta selang 90% untuk batas kesetaraan; AUC pembanding menurut waktu
+    terbit; dan perbandingan pada frekuensi menyala yang sama dengan ambang `beku`
+    (dan, bila `periode`, juga dengan ambang yang disetarakan di periode itu sendiri).
+
+    `main` = sampel kasus dan rujukan pada terbitan utama; `semua` = skor di semua
+    jendela periode itu (tabel_semua_jendela). Tidak ada baris hasil lain yang berubah."""
+    tanggal = info['klaster_tanggal']
+    pembanding = indikasi.KOLOM_PEMBANDING[KAJIAN.bahaya]
+    rows = [baris('pembanding_auc', 'utama', UTAMA.nama, skor, auc(main, skor, tanggal)) for skor in SKOR_ACUAN_PEMBANDING + pembanding]
+    for a, b in PASANGAN_PEMBANDING[KAJIAN.nama]:
+        for cara in CARA_KLASTER:
+            sempit = selisih(main, a, b, info[cara], level=TARAF_SETARA)
+            hasil = {**selisih(main, a, b, info[cara]), 'bawah90': sempit['bawah'], 'atas90': sempit['atas']}
+            rows.append(baris('pembanding_selisih', cara, UTAMA.nama, a, hasil, pembanding=b))
+    for terbitan in TERBITAN:
+        sample = main if terbitan == UTAMA else susun_sampel(table, scores, LEBAR, terbitan)
+        rows += [baris('pembanding_terbitan', f'{terbitan.jam_sebelum_jendela:+.1f} jam', terbitan.nama, skor, auc(sample, skor, tanggal)) for skor in pembanding]
+    rows += baris_setara(main, semua, tanggal, beku, AMBANG_BEKU_NAMA)
+    if periode:
+        rows += baris_setara(main, semua, tanggal, ambang_periode(semua), AMBANG_PERIODE_NAMA)
+    return rows
+
+
 def analisis(bagian: Bagian, items: list[dict], wilayah: list[dict], scores: dict, cews_data, audit: pd.DataFrame | None,
              ens_data: dict | None = None, daftar_longsor: pd.DataFrame | None = None) -> tuple[pd.DataFrame, dict, pd.DataFrame]:
     """Semua angka hasil. Hasil: tabel baris hasil, keputusan hipotesis, dan tabel per kasus.
 
     `ens_data` (ringkasan ensemble) dan `daftar_longsor` (daftar kejadian longsor periode
-    yang sama, untuk menandai episode yang bertepatan) hanya dipakai kajian banjir."""
+    yang sama, untuk menandai episode yang bertepatan) hanya dipakai kajian banjir.
+
+    Untuk bagian B, baris pembanding tambahan protokol versi 1.1 (analisis_pembanding)
+    ikut dihitung dan skor pembanding ikut masuk tabel per kasus. Untuk bagian A baris
+    dan kolomnya sama dengan sebelum versi 1.1; pembandingnya ditulis langkah
+    `pembanding` ke berkas tersendiri."""
     peta = berita.peta_satuan(wilayah)
     table = tabel_inventaris(items, wilayah, bagian)
     info = info_kasus(table)
@@ -855,17 +1061,23 @@ def analisis(bagian: Bagian, items: list[dict], wilayah: list[dict], scores: dic
     rows += bagian_sensitivitas(bagian, items, wilayah, scores, main, info, audit)
     negatif = kendali_negatif(table, berita.hari_berita(items, peta), scores, bagian)
     rows.append(baris('kendali_negatif', f'{N_ACAK} kali acak', UTAMA.nama, SKOR_UTAMA, negatif))
+    dengan_pembanding = bagian.nama == 'B'
+    if dengan_pembanding:
+        semua = tabel_semua_jendela(scores, sorted(set(peta.values())), bagian, LEBAR, UTAMA)
+        rows += analisis_pembanding(table, scores, main, info, semua, AMBANG_BEKU[KAJIAN.nama], periode=True)
 
     cases = main[main['jenis'] == KASUS].set_index('kasus_id')
     per = metrik.konkordansi_kasus(main, SKOR_UTAMA, (RUJUKAN,))
     luar = [name for name in SKOR_LUAR if name in KAJIAN.nama_skor]
-    per_kasus = table.set_index('id')[['nama', 'awal', 'n_penerbit']].join(cases[list(indikasi.KOLOM_SKOR) + luar]).join(per)
+    kolom_kasus = list(indikasi.KOLOM_SKOR) + (list(indikasi.KOLOM_PEMBANDING[KAJIAN.bahaya]) if dengan_pembanding else []) + luar
+    per_kasus = table.set_index('id')[['nama', 'awal', 'n_penerbit']].join(cases[kolom_kasus]).join(per)
     per_kasus = per_kasus.join(info[[name for name in ('bandang', 'longsor') if name in info]])
     return pd.DataFrame(rows), keputusan, per_kasus.reset_index()
 
 
 # ---------- tulisan hasil ----------
 
+GARIS_TIGA_KOLOM = '|---|---|---|'
 GARIS_TUJUH_KOLOM = '|---|---|---|---|---|---|---|'
 
 
@@ -898,17 +1110,158 @@ def teks_cap_tanggal(inv: dict) -> str:
             f"cap tanggalnya sama dengan tanggal terbit WIB pada {cap['sama']} ({persen(cap['sama'] / cap['dibandingkan'])}).")
 
 
+def bacaan_selisih(t, p, uji_setara: bool) -> str:
+    """Kalimat baca untuk satu selisih AUC dari kedua cara klaster (`t` per tanggal, `p`
+    per provinsi x bulan; masing-masing punya bawah, atas, bawah90, atas90).
+
+    "berbeda" = selang 95% tidak memuat 0 pada kedua cara, searah. Untuk pasangan yang
+    diuji kesetaraannya: "setara" = selang 90% seluruhnya di dalam batas kesetaraan pada
+    kedua cara (dua uji satu sisi pada taraf 5%). Selain itu tidak ada yang disimpulkan."""
+    angka = [r[name] for r in (t, p) for name in ('bawah', 'atas', 'bawah90', 'atas90')]
+    if not all(isinstance(x, (int, float)) and math.isfinite(x) for x in angka):
+        return '–'
+    beda = (t['bawah'] > 0 and p['bawah'] > 0) or (t['atas'] < 0 and p['atas'] < 0)
+    setara = uji_setara and all(-BATAS_SETARA < r['bawah90'] and r['atas90'] < BATAS_SETARA for r in (t, p))
+    batas = f'±{BATAS_SETARA:.2f}'.replace('.', ',')
+    if setara:
+        return f'berbeda, tetapi di dalam batas {batas}' if beda else f'setara dalam batas {batas}'
+    if beda:
+        return 'berbeda'
+    return 'tidak ditemukan perbedaan' + ('; kesetaraan tidak dapat disimpulkan' if uji_setara else '')
+
+
+def tulisan_ambang(skor: str, ambang: float) -> str:
+    if skor in SKOR_SETARA[KAJIAN.nama]:
+        return f'≥ {ambang:.3f}' if skor == SKOR_UTAMA else f'≥ {ambang:g} mm'
+    return f'≥ {ambang:g}'
+
+
+CATATAN_BILEWS = ('Ambang operasional BILEWS di sini direkonstruksi: ambang hujan 1 hari dan hujan efektif 3 hari per pulau, dikenakan pada prakiraan ECMWF IFS di titik '
+                  'pantau aplikasi. Ini bukan penilaian atas sistem BILEWS yang berjalan, yang memakai data hujan dan kisinya sendiri. Skornya hanya bernilai 0, 1, atau 2, '
+                  'jadi banyak pasangan seri dan AUC-nya lebih dekat ke 0,5 daripada skor kontinu; perbandingan yang setimpal untuk aturan berambang ada di tabel frekuensi di bawah.')
+CATATAN_SETARA = ('Tiap skor kontinu diberi ambang yang membuatnya menyala sesering aturan acuan di semua jendela, tanpa melihat kejadian. "Ambang beku" ditetapkan dari semua jendela '
+                  'bagian A (3 Okt–30 Nov 2026) dan tidak diubah; kolom "Semua jendela" menunjukkan seberapa sering aturan itu sebenarnya menyala di periode ini. '
+                  '"Ambang periode ini" disetarakan pada jendela periode ini sendiri. Kolom terakhir: bagian jendela kasus yang menyala, dikurangi angka yang sama untuk aturan acuan.')
+
+
+def _bagian(table: pd.DataFrame, nama: str) -> pd.DataFrame:
+    return table[table['bagian'] == nama]
+
+
+def _tabel_auc_pembanding(table: pd.DataFrame) -> list[str]:
+    lines = ['### AUC berpasangan (terbitan utama)', '', '| Skor | AUC [selang 95%] | n kasus (klaster) |', GARIS_TIGA_KOLOM]
+    lines += [f"| {nama_skor(r.skor)} | {selang(r._asdict())} | {n_teks(r._asdict())} |" for r in _bagian(table, 'pembanding_auc').itertuples()]
+    if 'bilews_op' in indikasi.KOLOM_PEMBANDING[KAJIAN.bahaya]:
+        lines += ['', CATATAN_BILEWS]
+    return lines
+
+
+def _tabel_selisih_pembanding(table: pd.DataFrame, baca_setara: bool) -> list[str]:
+    batas = f'±{BATAS_SETARA:.2f}'.replace('.', ',')
+    cara_baca = (f'Selang 90% dipakai untuk batas kesetaraan {batas} (dua uji satu sisi pada taraf 5%); bacaan berlaku bila terpenuhi pada kedua cara klaster.'
+                 if baca_setara else
+                 f'Selang 90% dicantumkan supaya bisa dibandingkan dengan bagian B. Bacaan kesetaraan (batas {batas}) hanya berlaku untuk bagian B, karena batas itu '
+                 'ditetapkan sesudah selang bagian A untuk longsor terlihat; di sini bacaannya hanya "berbeda" atau "tidak ditemukan perbedaan".')
+    lines = ['### Selisih AUC pada kasus yang sama', '', cara_baca, '',
+             '| Skor − pembanding | Klaster tanggal: selisih [selang 95%] | Klaster provinsi × bulan [selang 95%] | Selang 90% (tanggal; provinsi × bulan) | n kasus | Bacaan |',
+             '|---|---|---|---|---|---|']
+    diff = _bagian(table, 'pembanding_selisih').set_index(['skor', 'pembanding', 'analisis'])
+    for a, b in PASANGAN_PEMBANDING[KAJIAN.nama]:
+        if (a, b, 'klaster_tanggal') not in diff.index:
+            continue
+        t, p = diff.loc[(a, b, 'klaster_tanggal')], diff.loc[(a, b, 'klaster_prov')]
+        sempit = '; '.join(f"[{fmt(r['bawah90'])}, {fmt(r['atas90'])}]" for r in (t, p))
+        lines.append(f"| {nama_skor(a)} − {nama_skor(b)} ({fmt(t['a'])} − {fmt(t['b'])}) | {selang(t)} | [{fmt(p['bawah'])}, {fmt(p['atas'])}] | {sempit} | {int(t['n_kasus'])} | "
+                     f"{bacaan_selisih(t, p, baca_setara and (a, b) in PASANGAN_SETARA[KAJIAN.nama])} |")
+    return lines
+
+
+def _tabel_terbitan_pembanding(table: pd.DataFrame) -> list[str]:
+    pembanding = indikasi.KOLOM_PEMBANDING[KAJIAN.bahaya]
+    lines = ['### Pembanding menurut waktu terbit', '', '| Terbitan | Tersedia sebelum jendela | ' + ' | '.join(nama_skor(s) for s in pembanding) + ' | n kasus |',
+             '|---|---|' + '---|' * (len(pembanding) + 1)]
+    lead = _bagian(table, 'pembanding_terbitan')
+    for terbitan in TERBITAN:
+        rows = lead[lead['terbitan'] == terbitan.nama].set_index('skor')
+        if rows.empty:
+            continue
+        cells = ' | '.join(selang(rows.loc[s]) for s in pembanding)
+        mark = ' (utama)' if terbitan == UTAMA else ''
+        lines.append(f"| {terbitan.nama}{mark} | {terbitan.jam_sebelum_jendela:+.1f} jam | {cells} | {int(rows.loc[pembanding[0], 'n_kasus'])} |")
+    return lines
+
+
+def _baris_setara(rows: pd.DataFrame, beda: pd.DataFrame) -> list[str]:
+    """Baris tabel untuk satu aturan acuan dan satu jenis ambang."""
+    lines = []
+    for r in rows.itertuples():
+        d = r._asdict()
+        lawan = selang(beda.loc[(r.analisis, r.skor)]) if (r.analisis, r.skor) in beda.index else 'acuan'
+        lines.append(f"| {nama_skor(r.skor)} | {tulisan_ambang(r.skor, d['ambang'])} | {persen(d['laju_semua'])} (n={int(d['n_jendela'])}) | {persen(d['a'])} | {persen(d['b'])} | "
+                     f"{selang(d)} | {lawan} | {int(d['n_kasus'])} |")
+    return lines
+
+
+def _tabel_setara(table: pd.DataFrame) -> list[str]:
+    lines = ['### Pada frekuensi menyala yang sama', '', CATATAN_SETARA]
+    rate, beda = _bagian(table, 'pembanding_laju'), _bagian(table, 'pembanding_laju_selisih').set_index(['analisis', 'skor'])
+    for nama, skor_acuan, _ in ACUAN[KAJIAN.nama]:
+        for jenis in (AMBANG_BEKU_NAMA, AMBANG_PERIODE_NAMA):
+            rows = rate[rate['analisis'] == f'{nama} | {jenis}']
+            if rows.empty:
+                continue
+            lines += ['', f'**Acuan: {nama_skor(skor_acuan)}, {NAMA_ACUAN[nama]}; {jenis}.**', '',
+                      '| Aturan | Ambang | Semua jendela | Jendela kasus | Jendela rujukan | Kasus − rujukan [selang 95%] | Kasus: aturan − acuan [selang 95%] | n kasus |',
+                      '|---|---|---|---|---|---|---|---|',
+                      *_baris_setara(rows, beda)]
+    lines += ['', 'Aturan yang lebih sering menyala menangkap lebih banyak kejadian dengan sendirinya; karena itu perbandingan antaraturan dibaca pada frekuensi yang sama, '
+                  f'dan "semua jendela" tetap bukan ukuran alarm palsu ({KAJIAN.nama} yang tidak diberitakan tidak terlihat).']
+    return lines
+
+
+def tulisan_pembanding(table: pd.DataFrame, status: str, baca_setara: bool) -> list[str]:
+    """Bagian tulisan hasil untuk pembanding tambahan protokol versi 1.1; kosong bila
+    tabelnya tidak memuat baris pembanding. `status` = kalimat tentang kedudukan angka
+    ini (eksploratif, retrospektif, atau ditetapkan sebelumnya). `baca_setara` = selisih
+    AUC ikut dibaca dengan batas kesetaraan (hanya bagian B)."""
+    if _bagian(table, 'pembanding_auc').empty:
+        return []
+    tabel = (_tabel_auc_pembanding(table), _tabel_selisih_pembanding(table, baca_setara), _tabel_terbitan_pembanding(table), _tabel_setara(table))
+    lines = ['## Pembanding tambahan (protokol versi 1.1)', '', status]
+    for isi in tabel:
+        lines += ['', *isi]
+    return [*lines, '']
+
+
+def sisipan_pembanding(table: pd.DataFrame) -> list[str]:
+    """Bagian pembanding untuk ringkasan hasil uji bagian B, didahului baris kosong; kosong
+    bila tabelnya tidak memuat baris pembanding (bagian A)."""
+    tambahan = tulisan_pembanding(table, PEMBANDING_B, baca_setara=True)
+    return ['', *tambahan[:-1]] if tambahan else []
+
+
+def catatan_versi_awal(bag: Bagian, kunci: dict) -> str:
+    """Kalimat untuk kepala hasil bagian A yang dihitung ulang di bawah versi protokol yang
+    lebih baru (mis. setelah lembar audit diisi): versi mana yang mengunci hipotesisnya."""
+    awal = KUNCI_AWAL[KAJIAN.nama]
+    if bag.nama != 'A' or kunci['protokol']['commit'].startswith(awal[0]):
+        return ''
+    return (f" Hipotesis dan angka bagian A pertama kali dihitung {awal[2]} di bawah versi 1.0 protokol (commit `{awal[0]}`, {awal[1]}); "
+            'versi sesudahnya menambah pembanding untuk bagian B dan tidak mengubah angka itu.')
+
+
 def markdown(table: pd.DataFrame, keputusan: dict, meta: dict) -> str:
     def part(bagian: str) -> pd.DataFrame:
         return table[table['bagian'] == bagian]
 
     inv, bag = meta['inventaris'], meta['bagian']
+    riwayat = catatan_versi_awal(bag, meta['kunci'])
     lines = [
         f"# Hasil {KAJIAN.rq} — indikasi {KAJIAN.nama} pada prakiraan yang terekam, bagian {bag.nama} ({bag.awal} s.d. {bag.akhir})",
         '',
         f"Dihitung {meta['dihitung']}. Protokol `research/{KAJIAN.protokol.name}` commit `{meta['kunci']['protokol']['commit'][:9]}` "
         f"({meta['kunci']['protokol']['waktu']}); daftar kejadian `results/{bag.stem}_kejadian.csv` commit `{meta['kunci']['kejadian']['commit'][:9]}`. "
-        f"Arsip perekam (branch `arsip-data`) commit `{inv['arsip']['commit'][:9]}` ({inv['arsip']['waktu']}).",
+        f"Arsip perekam (branch `arsip-data`) commit `{inv['arsip']['commit'][:9]}` ({inv['arsip']['waktu']})." + riwayat,
         '',
         f"**Kejadian.** {inv['berita']} judul berita {KAJIAN.nama} {KAJIAN.teks['berita']}; {inv['kejadian_luas']} berlabel kejadian di Indonesia, {inv['kejadian_ketat']} lolos saringan "
         f"(tanpa kata imbauan, berita lanjutan, dan {KAJIAN.teks['kecuali']}). Dari {inv['sel']} sel satuan wilayah × tanggal terbit, {inv['sel_cukup_penerbit']} diberitakan "
@@ -941,13 +1294,13 @@ def markdown(table: pd.DataFrame, keputusan: dict, meta: dict) -> str:
         '## AUC berpasangan per skor (terbitan utama)',
         '',
         '| Skor | AUC [selang 95%] | n kasus (klaster) |',
-        '|---|---|---|',
+        GARIS_TIGA_KOLOM,
     ]
     for r in part('auc').itertuples():
         lines.append(f"| {nama_skor[r.skor]} | {selang(r._asdict())} | {n_teks(r._asdict())} |")
     lines += ['', 'Level 0–3 hanya punya empat nilai, jadi banyak pasangan seri (dihitung setengah) dan AUC-nya lebih dekat ke 0,5 daripada skor kontinu. '
               'CEWS berlaku per dasarian; baris pada dasarian tanpa produk terarsip tidak ikut.' + teks.get('catatan_skor', ''), '',
-              '### Selisih AUC pada kasus yang sama', '', '| Skor − pembanding | Selisih [selang 95%] | n kasus (klaster) |', '|---|---|---|']
+              '### Selisih AUC pada kasus yang sama', '', '| Skor − pembanding | Selisih [selang 95%] | n kasus (klaster) |', GARIS_TIGA_KOLOM]
     for r in part('selisih').itertuples():
         d = r._asdict()
         lines.append(f"| {nama_skor[r.skor]} − {nama_skor[r.pembanding]} ({fmt(d['a'])} − {fmt(d['b'])}) | {selang(d)} | {n_teks(d)} |")
@@ -996,6 +1349,7 @@ def markdown(table: pd.DataFrame, keputusan: dict, meta: dict) -> str:
     else:
         lines.append(f"Belum diisi. Lembar `results/{bag.stem}_audit.csv` memuat semua episode dalam urutan acak dengan judul dan tautan beritanya; setelah diisi, jalankan ulang langkah `uji` "
                      'untuk menambahkan ketepatan daftar kejadian dan analisis pada episode yang lolos audit.')
+    lines += sisipan_pembanding(table)
     lines += ['', '## Batasan', '',
               f'- Tanggal kejadian didekati dari tanggal terbit berita pertama; jendela 2 hari menampung berita yang terbit sehari setelah {KAJIAN.nama}nya, tidak lebih.',
               '- Kab/kota diambil dari judul berita. Salah lokasi dan berita lanjutan yang lolos saringan membuat kasus tertukar dengan hari biasa, jadi mendorong AUC ke arah 0,5.',
@@ -1007,7 +1361,7 @@ def markdown(table: pd.DataFrame, keputusan: dict, meta: dict) -> str:
 
 
 KUNCI_BARIS = ['bagian', 'analisis', 'terbitan', 'skor', 'pembanding']
-KOLOM_ANGKA = ['n_kasus', 'n_klaster', 'nilai', 'bawah', 'atas', 'a', 'b', 'laju_semua', 'rata']
+KOLOM_ANGKA = ['n_kasus', 'n_klaster', 'nilai', 'bawah', 'atas', 'a', 'b', 'laju_semua', 'rata', 'bawah90', 'atas90', 'ambang']
 
 
 def beda_dari_hasil_lama(old: pd.DataFrame, new: pd.DataFrame) -> list[str]:
@@ -1111,14 +1465,72 @@ def langkah_uji(bagian: Bagian, acak: bool, timpa: bool) -> None:
     print(f"Tersimpan: {output.name}, {bagian.berkas('ringkasan.md').name}, {bagian.berkas('kasus.csv').name}")
 
 
+def markdown_pembanding(table: pd.DataFrame, meta: dict) -> str:
+    """Tulisan hasil langkah `pembanding` (bagian A): kepala, kedudukan angkanya, lalu
+    tabel yang sama dengan bagian pembanding di ringkasan bagian B."""
+    inv, bag, kunci = meta['inventaris'], meta['bagian'], meta['kunci']
+    lines = [
+        f"# Pembanding tambahan {KAJIAN.rq} — indikasi {KAJIAN.nama} pada prakiraan yang terekam, bagian {bag.nama} ({bag.awal} s.d. {bag.akhir})",
+        '',
+        f"Dihitung {meta['dihitung']}. Protokol `research/{KAJIAN.protokol.name}` commit `{kunci['protokol']['commit'][:9]}` ({kunci['protokol']['waktu']}); "
+        f"daftar kejadian `results/{bag.stem}_kejadian.csv` commit `{kunci['kejadian']['commit'][:9]}`. Arsip perekam (branch `arsip-data`) commit "
+        f"`{inv['arsip']['commit'][:9]}` ({inv['arsip']['waktu']}). Kasus, jendela, rujukan, terbitan utama, dan cara hitung selangnya sama dengan "
+        f"`results/{bag.stem}_ringkasan.md`; berkas itu tidak diubah oleh langkah ini.",
+        '',
+        *tulisan_pembanding(table, KAJIAN.teks['pembanding_a'], baca_setara=False),
+    ]
+    return '\n'.join(lines)
+
+
+def langkah_pembanding(bagian: Bagian, timpa: bool) -> None:
+    """Pembanding tambahan protokol versi 1.1 pada bagian A, ditulis ke berkas tersendiri
+    (hasil uji bagian A tidak disentuh). Ambang setara dihitung ulang dari semua jendela
+    bagian A dan harus sama dengan AMBANG_BEKU, yang dipakai bagian B."""
+    if bagian.nama != 'A':
+        raise SystemExit('Langkah pembanding hanya untuk bagian A. Untuk bagian B pembanding tambahan ikut dihitung langkah uji.')
+    kunci = kunci_uji(bagian)
+    inv = json.loads(bagian.berkas(BERKAS_INVENTARIS).read_text(encoding='utf-8'))
+    commit = commit_inventaris(bagian)
+    salin_arsip('sigap-indikasi', commit)
+    items, _ = muat_berita_kajian(bagian, commit)
+    wilayah = berita.muat_wilayah()
+    peta = berita.peta_satuan(wilayah)
+    table = tabel_inventaris(items, wilayah, bagian)
+    pastikan_daftar_sama(bagian, table, commit)
+    scores, cycles = skor_semua_siklus(arsip.ARCHIVE_DIR / 'sigap-indikasi', peta)
+    pastikan_cocok(cycles)
+
+    semua = tabel_semua_jendela(scores, sorted(set(peta.values())), bagian, LEBAR, UTAMA)
+    beku = AMBANG_BEKU[KAJIAN.nama]
+    beda = beda_ambang(ambang_periode(semua), beku)
+    if beda:
+        raise SystemExit('Ambang setara yang dihitung ulang dari bagian A tidak sama dengan ambang beku di protokol:\n  ' + '\n  '.join(beda))
+    info = info_kasus(table)
+    main = susun_sampel(table, scores, LEBAR, UTAMA)
+    results = pd.DataFrame(analisis_pembanding(table, scores, main, info, semua, beku, periode=False))
+    output = bagian.berkas('pembanding.csv')
+    if output.exists() and not timpa:
+        changed = beda_dari_hasil_lama(pd.read_csv(output), results)
+        if changed:
+            raise SystemExit('Angka yang sudah dilaporkan berubah; hasil lama tidak ditimpa (pakai --timpa bila memang disengaja):\n  ' + '\n  '.join(changed[:20]))
+    cases = main[main['jenis'] == KASUS].set_index('kasus_id')
+    kolom = list(dict.fromkeys(SKOR_SETARA[KAJIAN.nama] + indikasi.KOLOM_PEMBANDING[KAJIAN.bahaya] + tuple(skor for _, skor, _ in ACUAN[KAJIAN.nama])))
+    per_kasus = table.set_index('id')[['nama', 'awal']].join(cases[kolom]).reset_index()
+    meta = {'bagian': bagian, 'inventaris': inv, 'kunci': kunci, 'dihitung': sekarang().strftime('%Y-%m-%d %H:%M UTC')}
+    results.to_csv(output, index=False, lineterminator='\n')
+    per_kasus.to_csv(bagian.berkas('pembanding_kasus.csv'), index=False, lineterminator='\n')
+    bagian.berkas('pembanding.md').write_text(markdown_pembanding(results, meta), encoding='utf-8')
+    print(f"Tersimpan: {output.name}, {bagian.berkas('pembanding.md').name}, {bagian.berkas('pembanding_kasus.csv').name}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('langkah', choices=('inventaris', 'siklus', 'uji'))
+    parser.add_argument('langkah', choices=('inventaris', 'siklus', 'uji', 'pembanding'))
     parser.add_argument('--bahaya', choices=('longsor', 'banjir'), default='longsor', help='kajian yang dijalankan: longsor (RQ-L4, bawaan) atau banjir (RQ-F)')
     parser.add_argument('--bagian', choices=('a', 'b'), default='a')
     parser.add_argument('--akhir', help='bagian B: tanggal terakhir bulan yang sudah lengkap (YYYY-MM-DD)')
     parser.add_argument('--acak-label', action='store_true', help='uji: kendali negatif saja, tanpa kunci protokol')
-    parser.add_argument('--timpa', action='store_true', help='uji: timpa hasil lama walau angkanya berubah')
+    parser.add_argument('--timpa', action='store_true', help='uji dan pembanding: timpa hasil lama walau angkanya berubah')
     args = parser.parse_args()
     pilih_kajian(args.bahaya)
     bagian = bagian_dari(args.bagian, args.akhir)
@@ -1126,6 +1538,8 @@ def main() -> None:
         langkah_inventaris(bagian)
     elif args.langkah == 'siklus':
         langkah_siklus(bagian)
+    elif args.langkah == 'pembanding':
+        langkah_pembanding(bagian, args.timpa)
     else:
         langkah_uji(bagian, args.acak_label, args.timpa)
 
