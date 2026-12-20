@@ -87,10 +87,12 @@ def tambah_fitur(table):
 # Sistem peringatan dini longsor nasional (Hidayat dkk. 2019; Yuniawan dkk. 2022)
 # memakai hujan 1 hari dan hujan anteseden efektif 3 hari AR3 = R0 + k·R1 + k²·R2
 # dengan k = 0,9. Dua ambang terlampaui = peringatan merah, satu = kuning. Nilai
-# ambang per pulau dikutip dari Tabel S1 Faqi, Yuniawan & Sutanto (pracetak Research
-# Square rs-9938553, "existing operational thresholds"); Sulawesi dan Papua memakai
-# ambang Jawa. Pulau di luar tabel itu (Bali, Nusa Tenggara, Maluku) di sini juga
-# diberi ambang Jawa dan ditandai.
+# ambang per pulau dikutip dari Tabel S1 Faqi, Yuniawan & Sutanto ("existing operational
+# thresholds"), dibaca dari pracetaknya (Research Square rs-9938553). Artikelnya terbit
+# sebagai Faqi, Yuniawan & Sutanto (2026), Natural Hazards 122, 737,
+# doi:10.1007/s11069-026-08513-y; nilai di versi terbit belum dicocokkan ulang.
+# Sulawesi dan Papua memakai ambang Jawa. Pulau di luar tabel itu (Bali, Nusa Tenggara,
+# Maluku) di sini juga diberi ambang Jawa dan ditandai.
 AMBANG_BILEWS = {
     'sumatra': (32.86, 91.29),
     'jawa': (30.0, 64.0),
