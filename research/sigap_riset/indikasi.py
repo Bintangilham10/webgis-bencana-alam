@@ -21,6 +21,15 @@ bahaya banjirnya (PROTOKOL_BANJIR.md bagian 4): `level_v02` menjadi aturan banji
 berjalan di aplikasi sampai v1.0 (kategori hujan hari itu x kelas bahaya, tanpa
 akumulasi 3 hari) dan `level_v1` calon penggantinya (tingkat pemicu x kelas bahaya),
 yang berjalan di aplikasi sejak aturan v1.1.
+
+Sejak versi 1.1 kedua protokol itu (bagian 4.4), dari hujan yang sama ikut dihitung
+skor pembanding yang tidak pernah dipakai aplikasi (KOLOM_PEMBANDING):
+
+    hujan_3hari   jumlah hujan hari itu dan dua hari sebelumnya (mm)
+    ar3_bilews    hujan anteseden efektif 3 hari cara BILEWS (mm); hanya longsor
+    bilews_op     ambang operasional BILEWS yang direkonstruksi pada hujan ini (0/1/2); hanya longsor
+
+Kolom yang sudah ada tidak berubah karenanya.
 """
 
 from __future__ import annotations
@@ -36,7 +45,7 @@ import numpy as np
 import pandas as pd
 
 from .paths import ROOT
-from .pemicu import V1_AMBANG, V1_KOEFISIEN, level_v1, level_v02
+from .pemicu import BILEWS_K, V1_AMBANG, V1_KOEFISIEN, level_v1, level_v02, pulau, skor_bilews
 
 TITIK = ROOT.parent / 'recorder' / 'data' / 'titik-pantau.json'
 ATURAN_V02, ATURAN_V1, ATURAN_V11 = 'v0.2', 'v1.0', 'v1.1'
@@ -49,6 +58,16 @@ KOLOM_ARSIP = {
     BANJIR: {ATURAN_V02: 'level_v02', ATURAN_V1: 'level_v02', ATURAN_V11: 'level_v1'},
 }
 KOLOM_SKOR = ('skor_pemicu', 'hujan_1hari', 'level_v1', 'level_v02', 'level_arsip')
+# Skor pembanding per jenis bahaya (protokol versi 1.1, bagian 4.4). Ambang operasional
+# BILEWS adalah ambang longsor, jadi tidak dihitung untuk banjir.
+KOLOM_PEMBANDING = {
+    LONGSOR: ('hujan_3hari', 'ar3_bilews', 'bilews_op'),
+    BANJIR: ('hujan_3hari',),
+}
+# Hujan terarsip berketelitian 0,1 mm. Jumlah dan jumlah berbobotnya dibulatkan ke 0,001 mm
+# supaya nilai yang sama tidak terpisah oleh galat pembulatan biner ketika dibandingkan
+# dengan ambang.
+DESIMAL_MM = 3
 
 
 @dataclass(frozen=True)
@@ -157,12 +176,31 @@ def _terhitung(values) -> float:
 KOLOM_HITUNG = ('skor_pemicu', 'hujan_1hari', 'level_v1', 'level_v02')
 
 
-def _nilai_titik(rain: np.ndarray, i: int, kelas: int, pemicu: Pemicu, bahaya: str = LONGSOR) -> dict | None:
+def _ada(rain: np.ndarray, i: int) -> float:
+    """Hujan pada kolom ke-i; 0 bila kolom itu di luar berkas atau kosong (seperti di aplikasi)."""
+    return float(rain[i]) if i >= 0 and math.isfinite(rain[i]) else 0.0
+
+
+def _nilai_pembanding(rain: np.ndarray, i: int, p0: float, p12: float, bahaya: str, nama_pulau: str | None) -> dict:
+    """Skor pembanding satu titik pantau pada kolom hujan ke-i (protokol versi 1.1, bagian 4.4).
+    Tidak ada yang dipakai aplikasi, jadi tidak ada level terarsip untuk dicocokkan."""
+    out = {'hujan_3hari': round(p0 + p12, DESIMAL_MM)}
+    if bahaya == LONGSOR:
+        # Hujan anteseden efektif 3 hari BILEWS: AR3 = R0 + k R1 + k^2 R2 dengan k = 0,9,
+        # dan ambang operasional per pulau (pemicu.AMBANG_BILEWS): 0, 1, atau 2 ambang terlampaui.
+        ar3 = round(p0 + BILEWS_K * _ada(rain, i - 1) + BILEWS_K**2 * _ada(rain, i - 2), DESIMAL_MM)
+        out['ar3_bilews'] = ar3
+        out['bilews_op'] = skor_bilews(p0, ar3, nama_pulau)
+    return out
+
+
+def _nilai_titik(rain: np.ndarray, i: int, kelas: int, pemicu: Pemicu, bahaya: str = LONGSOR, nama_pulau: str | None = None) -> dict | None:
     """Skor dan level satu titik pantau pada kolom hujan ke-i; None bila hujan hari itu
     kosong. Urutan penjumlahan mengikuti aplikasi (recorder/src/lib/warning-rules.js),
     supaya pembulatan di dekat ambang sama. Untuk banjir, `level_v02` adalah aturan yang
     berjalan di aplikasi (kategori hujan hari itu x kelas bahaya banjir, tanpa akumulasi
-    3 hari), dan `level_v1` adalah calon penggantinya (tingkat pemicu x kelas bahaya banjir)."""
+    3 hari), dan `level_v1` adalah calon penggantinya (tingkat pemicu x kelas bahaya banjir).
+    `nama_pulau` hanya dipakai skor pembanding BILEWS."""
     if not math.isfinite(rain[i]):
         return None
     p0 = float(rain[i])
@@ -175,16 +213,17 @@ def _nilai_titik(rain: np.ndarray, i: int, kelas: int, pemicu: Pemicu, bahaya: s
         'hujan_1hari': p0,
         'level_v1': level_v1(pemicu.tingkat(score), kelas),
         'level_v02': level_v02(p0, r3, kelas),
+        **_nilai_pembanding(rain, i, p0, p12, bahaya, nama_pulau),
     }
 
 
-def _nilai_kab(points: list[dict], berzona: bool, hujan: dict, i: int, pemicu: Pemicu, bahaya: str = LONGSOR) -> dict:
+def _nilai_kab(points: list[dict], berzona: bool, hujan: dict, i: int, pemicu: Pemicu, bahaya: str = LONGSOR, nama_pulau: str | None = None) -> dict:
     """Nilai tertinggi dari titik-titik satu kab/kota pada kolom hujan ke-i; nan bila
     tidak ada titiknya yang berhujan hari itu."""
-    best = dict.fromkeys(KOLOM_HITUNG, np.nan)
+    best = dict.fromkeys(KOLOM_HITUNG + KOLOM_PEMBANDING[bahaya], np.nan)
     for point in points:
         rain = hujan.get(point['kunci'])
-        values = None if rain is None else _nilai_titik(rain, i, int(point['kelas']) if berzona else 0, pemicu, bahaya)
+        values = None if rain is None else _nilai_titik(rain, i, int(point['kelas']) if berzona else 0, pemicu, bahaya, nama_pulau)
         for name, value in (values or {}).items():
             if not best[name] >= value:      # juga benar selama best[name] masih nan
                 best[name] = value
@@ -201,10 +240,11 @@ def hitung_siklus(siklus: Siklus, by_code: dict[str, list[dict]], pemicu: Pemicu
     untuk banjir yang dipakai titik pantau di zona bahaya banjir dan level banjir terarsip).
 
     Kolom: kode, tanggal, k (urutan tanggal prakiraan, mulai 0), zona (punya titik pantau
-    longsor), skor_pemicu, hujan_1hari, level_v1, level_v02, level_arsip. Level kosong
-    (nan) berarti hujan tidak tersedia, sama seperti `null` di arsip. Kab/kota tanpa
-    titik pantau longsor selalu berlevel 0 di aplikasi; skor_pemicu dan hujan_1hari-nya
-    dihitung dari titik pantau lain (acuan dan banjir) supaya tetap punya skor."""
+    longsor), skor_pemicu, hujan_1hari, level_v1, level_v02, skor pembanding jenis bahaya
+    itu (KOLOM_PEMBANDING), level_arsip. Level kosong (nan) berarti hujan tidak tersedia,
+    sama seperti `null` di arsip. Kab/kota tanpa titik pantau longsor selalu berlevel 0 di
+    aplikasi; skor_pemicu, hujan_1hari, dan skor pembandingnya dihitung dari titik pantau
+    lain (acuan dan banjir) supaya tetap punya skor."""
     n_past = len(siklus.lalu)
     arsip = siklus.level_arsip if bahaya == LONGSOR else siklus.level_arsip_banjir
     rows = []
@@ -213,8 +253,9 @@ def hitung_siklus(siklus: Siklus, by_code: dict[str, list[dict]], pemicu: Pemicu
         # Tanpa zona bahaya itu: Normal selama ada titiknya yang berhujan.
         tanpa_zona = 0.0 if any(p['kunci'] in siklus.hujan for p in points) else np.nan
         archived = arsip.get(kode)
+        nama_pulau = pulau(kode)
         for k, day in enumerate(siklus.tanggal):
-            best = _nilai_kab(zone or points, bool(zone), siklus.hujan, n_past + k, pemicu, bahaya)
+            best = _nilai_kab(zone or points, bool(zone), siklus.hujan, n_past + k, pemicu, bahaya, nama_pulau)
             if not zone:
                 best['level_v1'] = best['level_v02'] = tanpa_zona
             rows.append({'kode': kode, 'tanggal': day, 'k': k, 'zona': bool(zone), **best, 'level_arsip': _level_terarsip(archived, k)})
@@ -233,8 +274,9 @@ def beda_dari_arsip(siklus: Siklus, table: pd.DataFrame, bahaya: str = LONGSOR) 
     return table.loc[~same, ['kode', 'tanggal', 'k', column, 'level_arsip']]
 
 
-def skor_satuan(table: pd.DataFrame, peta: dict[str, str]) -> pd.DataFrame:
+def skor_satuan(table: pd.DataFrame, peta: dict[str, str], kolom: tuple[str, ...] = KOLOM_SKOR) -> pd.DataFrame:
     """Skor per satuan wilayah per tanggal: nilai tertinggi dari kab/kota anggotanya
-    (kabupaten dan kota bernama sama digabung, lihat berita.peta_satuan)."""
+    (kabupaten dan kota bernama sama digabung, lihat berita.peta_satuan). `kolom` =
+    kolom yang dibawa; bawaannya kolom baku, tanpa skor pembanding."""
     out = table.assign(satuan=table['kode'].map(peta))
-    return out.groupby(['satuan', 'tanggal'], as_index=False)[list(KOLOM_SKOR)].max()
+    return out.groupby(['satuan', 'tanggal'], as_index=False)[list(kolom)].max()
