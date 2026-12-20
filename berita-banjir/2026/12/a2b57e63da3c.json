@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiugFBVV95cUxQNDkwTUxFTFJOT3I5UElFVzJ6Q0FIVHZqc2VERVgybXVXdmtWdUxYUE5EaWF4NmdDNGpHdndTbndYYmM2SFhIUTNTMDFIRHh1Q1NVQ0dwdXYtX1pVQzRLRS1ETlh3U2N6NFVpeDZ6U2p6LWtYdjlNTmxNNk9ma0UyYTc2SFpFYW9CbnJoRzJpVnk1RUE4enV5RHdkYm1jLXViZkpURlE5a0VpQ0dqdWxUUW9SQWhpVXFmLXc",
+  "title": "400 KK Terdampak Banjir di Kedungringin Pasuruan, Bantuan Makanan Siap Saji Mulai Disalurkan - Radar Bangsa",
+  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNDkwTUxFTFJOT3I5UElFVzJ6Q0FIVHZqc2VERVgybXVXdmtWdUxYUE5EaWF4NmdDNGpHdndTbndYYmM2SFhIUTNTMDFIRHh1Q1NVQ0dwdXYtX1pVQzRLRS1ETlh3U2N6NFVpeDZ6U2p6LWtYdjlNTmxNNk9ma0UyYTc2SFpFYW9CbnJoRzJpVnk1RUE4enV5RHdkYm1jLXViZkpURlE5a0VpQ0dqdWxUUW9SQWhpVXFmLXc?oc=5",
+  "source": "Radar Bangsa",
+  "source_url": "https://radarbangsa.co.id",
+  "published_at": "2026-12-20T07:09:29.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-20T08:00:57.925Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,33 @@
+{
+  "guid": "CBMi3AFBVV95cUxNX2cwMXpSdHJuY0ZCS3pOMzhoYW12cG1uTmhnaGhNc3F0V2ZkY2FucjNWcWo3N2ZJMHFpaEdtb2E5dDRkWUJJS09FS0NKZ2tXeFhEc2Fua2JRVFo1blV1R0lWUGtmQTd4eGtvSlZYUWVhSTZMYV94VkR6aTNOYmJidE4zdWFnaElkSVhGX1VaRkxDMC1ic09PeVgyUmRCbVJEZ3BXMkU5YUVoU2VNWWpiODZkWlNrSm95dGxEVWhjT1lienA3b2tXYkE5NjZJNVVYazJmaDVkUC0wNU9S0gHiAUFVX3lxTE13WkZGcDJCRXV2dFdTeWZRUEhESWVCclBhZDdFNld6QWYycDNFRGZqUHBvQXppR1VfUlI5MWZnZHREN3ZER3RDZzZXa3oyWkZuTWFHWG1fRGU0ZngyVWhOZG1ZZW9EcUcyUkdxSHRjb01HbWdkWFhRWWpMUEtLN3dOaFNGVUhLaDJnRTIwd0NwN0hlTkdxQThGdFVLY3Z1bG1YZHBuMlJNRGs3NnVad0VMX1N1cGMtYW95cW1MNTFJMUZ3MHlIMHpQZ2lqOHItWTcwUjlIaXZhdzc4c1JabnJOWUE",
+  "title": "Ratusan Rumah Terendam Banjir Bandang di Jambi, 7 Desa Sempat Terisolasi akibat Longsor - Suara Merdeka Pekalongan - Suara Merdeka Pekalongan",
+  "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNX2cwMXpSdHJuY0ZCS3pOMzhoYW12cG1uTmhnaGhNc3F0V2ZkY2FucjNWcWo3N2ZJMHFpaEdtb2E5dDRkWUJJS09FS0NKZ2tXeFhEc2Fua2JRVFo1blV1R0lWUGtmQTd4eGtvSlZYUWVhSTZMYV94VkR6aTNOYmJidE4zdWFnaElkSVhGX1VaRkxDMC1ic09PeVgyUmRCbVJEZ3BXMkU5YUVoU2VNWWpiODZkWlNrSm95dGxEVWhjT1lienA3b2tXYkE5NjZJNVVYazJmaDVkUC0wNU9S0gHiAUFVX3lxTE13WkZGcDJCRXV2dFdTeWZRUEhESWVCclBhZDdFNld6QWYycDNFRGZqUHBvQXppR1VfUlI5MWZnZHREN3ZER3RDZzZXa3oyWkZuTWFHWG1fRGU0ZngyVWhOZG1ZZW9EcUcyUkdxSHRjb01HbWdkWFhRWWpMUEtLN3dOaFNGVUhLaDJnRTIwd0NwN0hlTkdxQThGdFVLY3Z1bG1YZHBuMlJNRGs3NnVad0VMX1N1cGMtYW95cW1MNTFJMUZ3MHlIMHpQZ2lqOHItWTcwUjlIaXZhdzc4c1JabnJOWUE?oc=5",
+  "source": "Suara Merdeka Pekalongan",
+  "source_url": "https://pekalongan.suaramerdeka.com",
+  "published_at": "2026-12-19T10:12:54.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-20T08:00:57.925Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.26",
+      "nama": "Kabupaten Pekalongan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.75",
+      "nama": "Kota Pekalongan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivgFBVV95cUxNYkVROEVmTHBrcjBqUzdKemJlcHZ5NFJxcmxXXzFDWEZ3cFQxU2hjZDdMUmFIR3dydGlZY3RTemk4MEhGazNlUEZNOHVSRGc1VDhaUVNoQ3hOQjV4eDZKZlR1MFExUHg1QkEwWjFLRE9lZ1J1MlFsdF9GYkNVSklOS0ctY2xSZS1HcWZ6bnl4TjJicHltcE43MUFKQktTaWNNeFAzMDFWcXBRN2xRSmJEV3A0QTF6ZktvdHVLV3ln",
+  "title": "Banjir dan Longsor Terjang 5 Kecamatan di Solok, 1 Jalan Putus Total - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNYkVROEVmTHBrcjBqUzdKemJlcHZ5NFJxcmxXXzFDWEZ3cFQxU2hjZDdMUmFIR3dydGlZY3RTemk4MEhGazNlUEZNOHVSRGc1VDhaUVNoQ3hOQjV4eDZKZlR1MFExUHg1QkEwWjFLRE9lZ1J1MlFsdF9GYkNVSklOS0ctY2xSZS1HcWZ6bnl4TjJicHltcE43MUFKQktTaWNNeFAzMDFWcXBRN2xRSmJEV3A0QTF6ZktvdHVLV3ln?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://regional.kompas.com",
+  "published_at": "2026-12-20T06:55:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-20T08:00:57.925Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.02",
+      "nama": "Kabupaten Solok",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.72",
+      "nama": "Kota Solok",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

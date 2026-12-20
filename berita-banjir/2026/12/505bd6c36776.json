@@ -1,0 +1,28 @@
+{
+  "guid": "CBMiyAFBVV95cUxQakVDX1pXT0xFeVMyRHJWa1pILWlZRXdQd3dhOFR1ai1Wc1cxOGZ1blo2THMxM3IxeHRYUE9KdTNiQW44MXYtVTVLNHdvTDVoTEEwZWhkd1JiaFprTm4xTWhZRUpxT2o0TzJKLW9meVdjOTBLZXUxUC02bENUcDc0cDZVbWttaFphSlVscjFSNWZLTDJuOU9nNTNNemZCLWcyOG9iSXNsd0hDTFI1VFFxQl81VjFNdEtudHczemN2SjFPay14a3lfVA",
+  "title": "GEUBRAK Desak APH Awasi Pengelolaan Bantuan Banjir Rp50 Miliar dari Deli Serdang ke Aceh Timur - Media Transparancy",
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQakVDX1pXT0xFeVMyRHJWa1pILWlZRXdQd3dhOFR1ai1Wc1cxOGZ1blo2THMxM3IxeHRYUE9KdTNiQW44MXYtVTVLNHdvTDVoTEEwZWhkd1JiaFprTm4xTWhZRUpxT2o0TzJKLW9meVdjOTBLZXUxUC02bENUcDc0cDZVbWttaFphSlVscjFSNWZLTDJuOU9nNTNNemZCLWcyOG9iSXNsd0hDTFI1VFFxQl81VjFNdEtudHczemN2SjFPay14a3lfVA?oc=5",
+  "source": "Media Transparancy",
+  "source_url": "https://www.mediatransparancy.com",
+  "published_at": "2026-12-20T06:29:47.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-20T08:00:57.925Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "12.07",
+      "nama": "Kabupaten Deli Serdang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "11.03",
+      "nama": "Kabupaten Aceh Timur",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
