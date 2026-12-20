@@ -1,15 +1,10 @@
 {
-  "updated_at": "2026-12-14T17:30:45.161Z",
-  "hash": "be8b7e434eae",
+  "updated_at": "2026-12-20T23:00:52.779Z",
+  "hash": "bd96ed7616fe",
   "volcanoes": [
     {
       "name": "Awu",
       "region": "Sulawesi Utara",
-      "level": 3
-    },
-    {
-      "name": "Merapi",
-      "region": "Daerah Istimewa Yogyakarta dan Jawa Tengah",
       "level": 3
     },
     {
@@ -275,6 +270,11 @@
     {
       "name": "Mahawu",
       "region": "Sulawesi Utara",
+      "level": 1
+    },
+    {
+      "name": "Merapi",
+      "region": "Daerah Istimewa Yogyakarta dan Jawa Tengah",
       "level": 1
     },
     {
