@@ -34,6 +34,9 @@ const START_TIMEOUT_MS = 6_000;
 const NOTE_LOCAL = 'Narasi memakai suara bahasa Indonesia yang terpasang di perangkat ini.';
 const NOTE_ONLINE = 'Narasi memakai layanan suara daring browser ini. Saat suara menyala, teks narasi dikirim ke layanan itu.';
 const NOTE_GUIDE = 'Panduan suara sintetis SIGAP. Lihat angka dan tanggal pada layar.';
+// Kalimat tanpa rekaman (mis. adegan faktor fisik): tidak ada suara yang diputar, dan
+// catatannya mengatakan begitu, bukan menyebut panduan yang tidak berbunyi.
+const NOTE_NO_CLIP = 'Kalimat ini belum punya rekaman suara. Teksnya tetap tampil di layar.';
 const NOTE_AUDIO_ERROR = 'Rekaman gagal diputar. Narasi berlanjut sebagai teks. Tekan tombol suara untuk mencoba lagi.';
 const NOTE_NONE = 'Narasi tampil sebagai teks karena browser ini tidak menyediakan suara bahasa Indonesia.';
 const NOTE_SILENT = 'Suara tidak keluar di browser ini, jadi narasi dilanjutkan sebagai teks. Tekan tombol suara untuk mencoba lagi.';
@@ -56,6 +59,11 @@ function storedVoice() {
   }
 }
 
+// Contoh warna polos untuk kunci adegan faktor: bentuk dan kelasnya sama dengan
+// classSwatch (lib/analisis-wilayah.js), hanya isinya satu warna, bukan pola kelas.
+const colorSwatch = (color, size = 16) =>
+  `<svg class="aw-swatch" width="${size}" height="${size}" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="15" height="15" rx="3" fill="${escapeHtml(color)}" stroke="rgba(128,128,128,0.55)"/></svg>`;
+
 // Tombol papan ketik hanya berlaku bila fokus tidak sedang di kolom isian.
 const typingIn = (target) => target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
 
@@ -77,6 +85,31 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
   let recorded = false;
   let narrator = narratorFor();
   let audio = null;
+  let checkpoint = null;
+  let deadline = null;
+  let heard = false;
+  let missed = false;
+  // Hanya satu lintasan utuh tanpa lompatan yang bisa dipakai sebagai jam SRT.
+  let timeline = null;
+  let measured = null;
+  let lastTick = 0;
+  function markTime(i) {
+    if (!timeline) return;
+    const now = performance.now();
+    const expected = timeline.at(-1);
+    if (expected) expected.duration = now - lastTick;
+    if (i !== null) timeline.push({ beat: scenes[index].beats[i], duration: 0 });
+    lastTick = now;
+  }
+
+  function waitForBeat(next, ms) {
+    deadline = performance.now() + ms;
+    timer = setTimeout(() => {
+      deadline = null;
+      next();
+    }, ms);
+  }
+
   let voiceNote = '';
   let hint = '';
   let title = '';
@@ -104,6 +137,7 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
     clearTimeout(timer);
     clearTimeout(speechTimer);
     timer = 0;
+    deadline = null;
     speechTimer = 0;
     token++;
     stopAudio();
@@ -116,6 +150,8 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
 
   // Ketukan yang sedang dibaca: ditandai di teks dan diteruskan ke peta.
   function setBeat(next) {
+    if (playing && next >= 0) markTime(next);
+    missed = false;
     beat = next;
     const text = container.querySelector('.aw-story__text');
     text?.classList.toggle('is-playing', next >= 0);
@@ -129,12 +165,24 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
     }
     revealBeat();
     if (next >= 0) onBeat?.(scenes[index], next);
+    const scene = scenes[index];
+    if (scene.id === 'banding') {
+      container.querySelector('.aw-story__head .detail-eyebrow').textContent = storyLabel(scene);
+      const key = container.querySelector('.aw-story__key');
+      if (key) key.innerHTML = classKey(scene);
+    }
   }
 
   function updateRecordingNote() {
     if (!recorded || !voiceOn || beat < 0 || voiceNote || hint) return;
+    if (missed) {
+      container.querySelector('.aw-story__note').textContent = 'Klip ini gagal dimuat. Suara dicoba lagi pada kalimat berikutnya.';
+      return;
+    }
     const clip = recordingFor(scenes[index], beat, narrator);
-    container.querySelector('.aw-story__note').textContent = clip?.exact ? narrator.note : NOTE_GUIDE;
+    let note = NOTE_NO_CLIP;
+    if (clip) note = clip.exact ? narrator.note : NOTE_GUIDE;
+    container.querySelector('.aw-story__note').textContent = note;
   }
 
   // Pertahankan kalimat di layar sewaktu kartu digambar ulang saat dijeda.
@@ -149,7 +197,7 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
   // Menunggu narasi adegan selesai, ketukan demi ketukan: ucapan (bila suara nyala)
   // atau waktu baca. Janji ini tidak pernah selesai bila adegannya diganti atau
   // dijeda (token berubah).
-  function narrate(scene, start) {
+  function narrate(scene, start, resume) {
     const mine = ++token;
     const alive = () => mine === token && playing;
     return new Promise((resolve) => {
@@ -160,10 +208,11 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
       const readFrom = (i) => {
         if (!alive()) return;
         setBeat(i);
-        timer = setTimeout(() => (i + 1 < scene.beats.length ? readFrom(i + 1) : alive() && resolve()), scene.beats[i].duration / pace);
+        const rest = i === start ? resume?.remaining : null;
+        waitForBeat(() => (i + 1 < scene.beats.length ? readFrom(i + 1) : alive() && resolve()), rest ?? scene.beats[i].duration / pace);
       };
       if (voiceOn && recorded) {
-        playRecording(scene, start, { alive, readFrom, resolve });
+        playRecording(scene, start, { alive, readFrom, resolve }, resume);
         return;
       }
       const voice = voiceOn ? indonesianVoice() : null;
@@ -246,7 +295,7 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
 
   // Satu elemen untuk seluruh cerita, termasuk di HP yang memerlukan sentuhan
   // pengguna untuk memulai audio. Tidak ada permintaan MP3 saat suara mati.
-  function playRecording(scene, i, controls) {
+  function playRecording(scene, i, controls, resume) {
     const { alive, readFrom, resolve } = controls;
     if (!alive()) return;
     const beat = scene.beats[i];
@@ -257,18 +306,28 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
       if (i + 1 === scene.beats.length) resolve();
       else playRecording(scene, i + 1, controls);
     };
-    if (!clip) {
-      timer = setTimeout(next, beat.duration / pace);
+    if (resume?.remaining != null || !clip) {
+      waitForBeat(next, resume?.remaining ?? beat.duration / pace);
       return;
     }
+    const begun = performance.now();
     audio ??= new Audio();
     let settled = false;
-    const finish = (failed) => {
+    const finish = (failed, blocked = false) => {
       if (!alive() || settled) return;
       settled = true;
       clearTimeout(speechTimer);
       if (failed) {
         stopAudio();
+        // Satu file yang tersendat tidak mematikan semua rekaman sesudahnya.
+        // Di Bandung, coba juga klip kedua bila pembukanya gagal dimuat.
+        if (!blocked && (heard || narrator.bandung)) {
+          missed = true;
+          updateRecordingNote();
+          const left = beat.duration / pace - (performance.now() - begun);
+          waitForBeat(next, Math.max(350, left));
+          return;
+        }
         voiceOn = false;
         voiceNote = NOTE_AUDIO_ERROR;
         render();
@@ -276,7 +335,7 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
         return;
       }
       const rest = (recordedDuration(beat, clip) - clip.duration) / pace;
-      timer = setTimeout(next, rest);
+      waitForBeat(next, rest);
     };
     // Akhir berkas menentukan pergantian kalimat. Batas waktu hanya dipakai
     // untuk koneksi macet atau browser yang tidak mengirim kejadian 'ended'.
@@ -284,21 +343,39 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
       clearTimeout(speechTimer);
       speechTimer = setTimeout(() => finish(true), ms);
     };
-    audio.onplaying = () => timeout(clip.duration / pace + START_TIMEOUT_MS);
+    audio.onplaying = () => {
+      if (!alive() || settled) return;
+      heard = true;
+      timeout(clip.duration / pace + START_TIMEOUT_MS);
+    };
     audio.onended = () => finish(false);
     audio.onerror = () => finish(true);
-    timeout(START_TIMEOUT_MS);
+    timeout(heard ? 4_000 : START_TIMEOUT_MS);
     try {
       audio.defaultPlaybackRate = pace;
       audio.src = clip.url;
+      if (resume?.position > 0 && resume.url === clip.url) audio.currentTime = resume.position;
       audio.playbackRate = pace;
-      audio.play().catch(() => finish(true));
+      audio.play().catch((err) => finish(true, err?.name === 'NotAllowedError'));
     } catch {
       finish(true);
     }
   }
 
   const fullscreenOn = () => Boolean(document.fullscreenElement);
+
+  function storyLabel(scene) {
+    if (scene.otherName && beat >= 0) {
+      if (beat === 0 && scene.noComparisonMap) return 'Peta pembanding belum tersedia';
+      return 'Peta · ' + (beat === 0 ? scene.otherName : scene.mainName);
+    }
+    return presenting ? subject : `Cerita peta · ${title}`;
+  }
+
+  function classKey(scene) {
+    const ids = scene.otherKeys && beat === 0 ? (scene.noComparisonMap ? [] : scene.otherKeys) : scene.keys;
+    return ids.map((id) => `<li>${classSwatch(id, 12)}<span>${escapeHtml(classMeta(id).label)}</span></li>`).join('');
+  }
 
   function render() {
     if (!open) return;
@@ -329,15 +406,20 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
       .join('');
     const text = scene.beats.map((item, i) => `<span data-beat="${i}"${i === beat ? ' class="is-now"' : ''}>${escapeHtml(item.text)}</span>`).join(' ');
     // Kunci warna kelas yang tampil di adegan ini: selama cerita legenda peta dilipat.
-    const key = scene.keys?.length
-      ? `<ul class="aw-story__key" aria-label="Kunci warna kelas">${scene.keys.map((id) => `<li>${classSwatch(id, 12)}<span>${escapeHtml(classMeta(id).label)}</span></li>`).join('')}</ul>`
-      : '';
+    // Adegan faktor fisik membawa kuncinya sendiri (scene.legend, lib/cerita-faktor.js),
+    // karena petanya saat itu bukan kelas bahaya.
+    let key = '';
+    if (scene.legend?.length) {
+      key = `<ul class="aw-story__key" aria-label="Kunci warna peta">${scene.legend.map((item) => `<li>${colorSwatch(item.color, 12)}<span>${escapeHtml(item.label)}</span></li>`).join('')}</ul>`;
+    } else if (scene.keys?.length) {
+      key = `<ul class="aw-story__key" aria-label="Kunci warna kelas">${classKey(scene)}</ul>`;
+    }
     const subtitles = presenting && last
       ? `<button type="button" class="btn btn-secondary" data-story="subtitles" aria-describedby="aw-srt-hint">${icons.download}<span>Unduh takarir SRT</span></button>`
       : '';
     const ending = last
       ? `<p class="aw-story__end"><button type="button" class="btn btn-secondary" data-story="print">${icons.printer}<span>Buat infografis</span></button>${subtitles}</p>
-         ${subtitles ? `<p id="aw-srt-hint" class="aw-story__srt">Waktu takarir mengikuti tempo ${recorded && voiceOn ? 'rekaman SIGAP' : 'teks'} dari awal cerita tanpa jeda manual.</p>` : ''}`
+         ${subtitles ? `<p id="aw-srt-hint" class="aw-story__srt">${measured ? 'Waktu takarir mengikuti pemutaran yang baru selesai.' : 'Waktu takarir dihitung dari tempo pilihan tanpa jeda manual.'}</p>` : ''}`
       : '';
     // Isi digambar ulang tiap adegan: kendali yang sedang difokus dicari lagi sesudahnya.
     const focused = container.contains(document.activeElement) ? document.activeElement : null;
@@ -347,7 +429,7 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
     container.innerHTML = `
       <div class="aw-story__head">
         <div>
-          <p class="detail-eyebrow">${escapeHtml(presenting ? subject : `Cerita peta · ${title}`)}</p>
+          <p class="detail-eyebrow">${escapeHtml(storyLabel(scene))}</p>
           <p class="aw-story__count">Adegan ${index + 1} dari ${scenes.length}${position}</p>
         </div>
         <button type="button" class="btn btn-secondary aw-story__present" data-story="present" aria-pressed="${presenting}" title="Mode presentasi (P)">${presenting ? 'Panel' : 'Presentasi'}</button>
@@ -362,7 +444,7 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
         ${ending}
         <div class="aw-story__narrator">
           ${canPlayMp3 && voice ? `<select class="aw-story__source" data-story="source" aria-label="Pilih narator">
-            <option value="sigap"${recorded ? ' selected' : ''}>Pria · ${narrator.name}</option>
+            <option value="sigap"${recorded ? ' selected' : ''}>Pria · SIGAP</option>
             <option value="browser"${recorded ? '' : ' selected'}>${voice.localService ? 'Suara perangkat' : 'Suara daring · kirim teks'}</option>
           </select>` : ''}
           <p class="aw-story__note" role="status">${escapeHtml(voiceNote || hint || sourceNote)}</p>
@@ -371,7 +453,7 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
       <div class="aw-story__controls">
         <button type="button" class="icon-btn" data-story="prev" aria-label="${fragment} sebelumnya" title="${fragment} sebelumnya (panah kiri)"${index === 0 && (!presenting || beat <= 0) ? ' disabled' : ''}>${icons.chevronLeft}</button>
         <button type="button" class="btn btn-primary aw-story__play" data-story="toggle" title="Putar atau jeda (spasi)">${
-          playing ? `${icons.pause}<span>Jeda</span>` : finished || (!presenting && last) ? `${icons.refresh}<span>Ulangi</span>` : `${icons.play}<span>Lanjut</span>`
+          playing ? `${icons.pause}<span>Jeda</span>` : finished ? `${icons.refresh}<span>Ulangi</span>` : `${icons.play}<span>Lanjut</span>`
         }</button>
         <button type="button" class="icon-btn" data-story="next" aria-label="${fragment} berikutnya" title="${fragment} berikutnya (panah kanan)"${last && (!presenting || beat === scene.beats.length - 1) ? ' disabled' : ''}>${icons.chevronRight}</button>
         ${presenting ? `<select class="aw-story__tempo" data-story="tempo" aria-label="Tempo teks dan suara" title="Tempo teks dan suara">
@@ -393,8 +475,14 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
     }
   }
 
-  async function run(target, { from = 0 } = {}) {
+  async function run(target, { from = 0, automatic = false, resume = null } = {}) {
     stopNarration();
+    checkpoint = null;
+    missed = false;
+    if (!automatic) {
+      timeline = playing && target === 0 && from === 0 && !resume ? [] : null;
+      measured = null;
+    }
     index = Math.max(0, Math.min(scenes.length - 1, target));
     finished = false;
     beat = presenting ? from : -1;
@@ -405,9 +493,14 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
       if (presenting) setBeat(from);
       return;
     }
-    await narrate(scenes[index], from);
-    if (index < scenes.length - 1) run(index + 1);
+    await narrate(scenes[index], from, resume);
+    if (index < scenes.length - 1) run(index + 1, { automatic: true });
     else {
+      markTime(null);
+      if (timeline && timeline.length === scenes.reduce((n, item) => n + item.beats.length, 0)) {
+        measured = [{ beats: timeline.map(({ beat, duration }) => ({ text: beat.text, duration })) }];
+      }
+      timeline = null;
       playing = false;
       finished = true;
       if (!presenting) beat = -1;
@@ -419,6 +512,13 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
   function setPlaying(value) {
     playing = value;
     if (!value) {
+      timeline = null;
+      checkpoint = {
+        from: Math.max(0, beat),
+        position: audio?.currentTime ?? 0,
+        url: audio?.currentSrc,
+        remaining: deadline == null ? null : Math.max(0, deadline - performance.now()),
+      };
       stopNarration();
       // Pertahankan kalimat dan sorotan ketika pemapar berhenti untuk menjelaskan.
       if (!presenting) beat = -1;
@@ -426,16 +526,17 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
       onScene(scenes[index], index, { paused: true, keepBeat: presenting });
       return;
     }
-    // Lanjut dari adegan terakhir = mengulang dari awal.
-    if (presenting && !finished) run(index, { from: beat });
-    else run(index === scenes.length - 1 ? 0 : index);
+    if (finished) run(0);
+    else run(index, { from: checkpoint?.from ?? Math.max(0, beat), resume: checkpoint });
   }
 
   function togglePresentation() {
     presenting = !presenting;
     document.documentElement.classList.toggle('is-presenting', presenting);
     if (!presenting) pace = 1;
-    run(index, { from: presenting ? Math.max(0, beat) : 0 });
+    const paused = checkpoint;
+    run(index, { from: paused?.from ?? Math.max(0, beat) });
+    if (!playing) checkpoint = paused;
   }
 
   function step(delta) {
@@ -456,10 +557,9 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
     } catch {
       // Penyimpanan diblokir: pilihan berlaku untuk sesi ini saja.
     }
-    // Saat dinyalakan, baca dari awal adegan atau dari kalimat yang sedang
-    // dipresentasikan. Mematikan suara tidak mengubah jeda.
+    // Ganti sumber suara di kalimat aktif tanpa mengulang seluruh adegan.
     if (voiceOn) playing = true;
-    run(index, { from: presenting ? beat : 0 });
+    run(index, { from: checkpoint?.from ?? Math.max(beat, 0) });
   }
 
   function toggleFullscreen() {
@@ -475,7 +575,7 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
 
   function downloadSubtitles() {
     const timed = recorded && voiceOn ? recordedScenes(scenes, narrator) : scenes;
-    const blob = new Blob([storySubtitles(timed, pace)], { type: 'application/x-subrip;charset=utf-8' });
+    const blob = new Blob([measured ? storySubtitles(measured, 1) : storySubtitles(timed, pace)], { type: 'application/x-subrip;charset=utf-8' });
     const href = URL.createObjectURL(blob);
     Object.assign(document.createElement('a'), { href, download: subtitleFile }).click();
     setTimeout(() => URL.revokeObjectURL(href), 1_000);
@@ -490,7 +590,9 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
       return;
     }
     if (!open || !presenting || event.target.dataset.story !== 'tempo') return;
-    pace = Number(event.target.value);
+    const nextPace = Number(event.target.value);
+    if (checkpoint?.remaining != null) checkpoint.remaining *= pace / nextPace;
+    pace = nextPace;
     if (playing) run(index, { from: beat });
   });
 
@@ -548,6 +650,7 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
     start(nextScenes, { name, code, hazard }) {
       scenes = nextScenes;
       narrator = narratorFor(code);
+      heard = false;
       title = name;
       subject = `${name} · ${hazardNoun(hazard)}`;
       subtitleFile = `SIGAP-${code}-${hazard}.srt`;
@@ -562,6 +665,7 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
       run(0);
       container.querySelector('.aw-story__title')?.focus({ preventScroll: true });
     },
+    shortcut: (key) => onKeydown(new KeyboardEvent('keydown', { key })),
     pause: () => open && playing && setPlaying(false),
     // Pengguna menggerakkan peta saat cerita berjalan: dijeda, dengan keterangan.
     pauseToExplore() {
@@ -573,6 +677,7 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
       if (!open) return;
       stopNarration();
       open = false;
+      checkpoint = timeline = measured = null;
       playing = false;
       beat = -1;
       container.hidden = true;
