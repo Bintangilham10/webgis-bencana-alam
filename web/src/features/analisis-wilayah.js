@@ -60,6 +60,7 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
   let controller = null;
   let state = null;
   let story = null;
+  let storyRequest = 0;
   let attached = false;
   let hidden = [];
   let before = null;
@@ -184,7 +185,7 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
       setLegend(null);
       return;
     }
-    const { summary } = state;
+    const summary = state.compare?.mapData && layer.shown === state.compare.mapData ? state.compare.summary : state.summary;
     // Lapisan faktor yang sedang digambar membawa legendanya sendiri.
     const factorBlock = faktor.legendBlock();
     if (factorBlock) {
@@ -283,6 +284,7 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
 
   function loadCompare(kode) {
     if (!state?.summary) return;
+    storyRequest++;
     faktor.setCompare(kode || null);
     if (!kode) {
       state.compare = null;
@@ -290,19 +292,21 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
       return;
     }
     const mine = seq;
-    const same = () => mine === seq && state?.compare?.kode === kode;
-    state.compare = { kode, loading: true };
+    const comparison = { kode, loading: true };
+    const same = () => mine === seq && state?.compare === comparison;
+    state.compare = comparison;
     panel.render(state, { keepScroll: true });
-    getJson(`/api/analisis-wilayah/${encodeURIComponent(kode)}?bahaya=${state.hazardId}`, { signal: controller.signal })
+    comparison.ready = getJson(`/api/analisis-wilayah/${encodeURIComponent(kode)}?bahaya=${state.hazardId}`, { signal: controller.signal })
       .then((summary) => {
         if (!same()) return;
-        state.compare = { kode, summary };
-        panel.render(state, { keepScroll: true });
+        if (summary.wilayah?.kode !== kode || summary.bahaya?.id !== state.hazardId) throw new Error('Data pembanding tidak cocok.');
+        Object.assign(comparison, { loading: false, summary });
+        refreshPanel();
       })
       .catch((err) => {
         if (err.name === 'AbortError' || !same()) return;
-        state.compare = { kode, error: err.message };
-        panel.render(state, { keepScroll: true });
+        Object.assign(comparison, { loading: false, error: err.message });
+        refreshPanel();
       });
   }
 
@@ -315,7 +319,7 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
     state.terrain = null;
     state.terrainState = 'memuat';
     state.terrainReason = null;
-    getJson(`/api/analisis-wilayah/${encodeURIComponent(state.kode)}/medan?bahaya=${state.hazardId}`, { signal: controller.signal })
+    state.terrainReady = getJson(`/api/analisis-wilayah/${encodeURIComponent(state.kode)}/medan?bahaya=${state.hazardId}`, { signal: controller.signal })
       .then((terrain) => {
         if (!current()) return;
         // Jawaban untuk wilayah atau bahaya lain tidak pernah ditampilkan di sini.
@@ -498,11 +502,70 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
   // ---------- Cerita ----------
   const storyTerrain = () => Boolean(terrain) && !sidebar.isMobile() && !prefersReducedMotion() && hasWebGl();
 
+  // Hanya cerita perbandingan yang membutuhkan poligon kedua.
+  async function loadStoryMap(comparison) {
+    if (!comparison || comparison.mapData) return;
+    const { kode } = comparison;
+    const { hazardId } = state;
+    try {
+      const data = await getJson(`/api/analisis-wilayah/${encodeURIComponent(kode)}/peta?bahaya=${hazardId}`, { signal: controller.signal });
+      if (state?.compare === comparison && data.kode === kode && data.bahaya === hazardId && data.batas?.geometry && data.kelas?.features) {
+        comparison.mapData = data;
+      }
+    } catch {
+      // Angka tetap dapat dibandingkan tanpa mewarnai wilayah yang keliru.
+    }
+  }
+
+  // Saat modul atau poligon masih dimuat, simpan pintasan navigasi yang
+  // ditekan tepat sesudah tombol Putar. Jangan teruskan ke peta di belakang.
   async function startStory() {
+    if (!state?.mapData) return prepareStory();
+    const keys = [];
+    const remember = (event) => {
+      if (story?.isOpen || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+      if (event.target?.closest?.('input, textarea, select, [contenteditable]')) return;
+      if (!['p', 'P', 'k', 'K', 'ArrowRight', 'ArrowLeft', 'Home'].includes(event.key)) return;
+      keys.push(event.key);
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    document.addEventListener('keydown', remember, true);
+    try {
+      const started = await prepareStory();
+      if (started && story?.isOpen) keys.forEach((key) => story.shortcut(key));
+    } finally {
+      document.removeEventListener('keydown', remember, true);
+    }
+  }
+
+  async function prepareStory() {
     if (!state?.summary) return;
     if (!state.mapData) {
       panel.setStatus(state.mapState === 'gagal' ? 'Poligon kelas gagal dimuat, jadi cerita belum bisa diputar.' : 'Poligon kelas masih dimuat. Coba lagi sebentar.');
       return;
+    }
+    const request = ++storyRequest;
+    const selected = state;
+    const sheetAtClick = sheetSeq;
+    const comparison = selected.compare;
+    const currentRequest = () => selected === state && request === storyRequest && sheetAtClick === sheetSeq && !story?.isOpen;
+    // Beri waktu untuk data yang hampir siap, tanpa mengunci pemutar bila sumber elevasi lambat.
+    const bandung = selected.kode === '32.04' || selected.kode === '32.73';
+    if (comparison || (bandung && selected.terrainState === 'memuat')) {
+      panel.setStatus(comparison ? 'Menyiapkan peta kedua wilayah…' : 'Menyiapkan data medan…');
+      let timeout;
+      await Promise.race([
+        Promise.all([selected.terrainReady, comparison?.ready, loadStoryMap(comparison)]),
+        new Promise((resolve) => { timeout = setTimeout(resolve, 3200); }),
+      ]);
+      clearTimeout(timeout);
+      if (!currentRequest()) return;
+      if (comparison?.loading) {
+        panel.setStatus('Data perbandingan masih dimuat. Tekan Putar cerita lagi setelah data siap.');
+        return;
+      }
+      panel.setStatus('');
     }
     // Pemutar dan katalog audio hanya diperlukan saat cerita benar-benar dibuka.
     // Periksa lagi wilayah dan infografis setelah unduhan agar klik lama tidak
@@ -513,7 +576,7 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
       panel.setStatus('Menyiapkan cerita…');
       try {
         const { createStoryPlayer } = await import('./cerita-wilayah.js');
-        if (current !== state || story) return;
+        if (!currentRequest() || story) return;
         panel.setStatus('');
         if (sheetAtStart !== sheetSeq) return;
         story = createStoryPlayer({ container: storyEl, onScene: applyScene, onBeat: applyBeat, onAction: storyAction, onExit: endStory });
@@ -532,6 +595,13 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
       faktor: state.faktorState === 'siap' ? state.faktor : null,
       faktorBanding: state.faktorBanding ?? null,
     });
+    for (const scene of scenes) {
+      if (scene.id === 'banding') {
+        scene.mainName = state.summary.wilayah.nama;
+        scene.otherName = comparison.summary.wilayah.nama;
+        scene.otherKeys = classRows(comparison.summary.bahaya)?.filter((row) => row.km2 > 0).map((row) => row.id) ?? [];
+      }
+    }
     faktor.show(null);
     setHighlight(null);
     panelEl.hidden = true;
@@ -542,6 +612,7 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
     sidebar.setPeekInteractive(true);
     sidebar.collapse();
     story.start(scenes, { name: state.summary.wilayah.nama, code: state.kode, hazard: state.summary.bahaya.id });
+    return true;
   }
 
   function closeStoryTerrain() {
@@ -563,6 +634,21 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
     moveByApp(() => flyToBounds(map, L.latLngBounds([box[1], box[0]], [box[3], box[2]]), { ...viewPadding() }));
   }
 
+  // Kalimat pertama perbandingan membahas wilayah kedua. Ganti poligon,
+  // tooltip dan legenda bersama-sama, lalu pulihkan peta utama saat keluar.
+  function selectStoryMap(other) {
+    const comparison = state.compare;
+    const target = other && comparison?.mapData ? comparison.mapData : state.mapData;
+    if (layer.shown === target) return false;
+    if (target === state.mapData) draw();
+    else {
+      layer.show(target, { rows: classRows(comparison.summary.bahaya) ?? [] });
+      layer.setPatterns(patterns);
+    }
+    renderLegend();
+    return true;
+  }
+
   // Keadaan utuh sebuah adegan: yang tampil saat adegan dibuka, dilangkahi, atau dijeda.
   function applyScene(scene, _index, { paused = false, keepBeat = false, from = -1 } = {}) {
     if (keepBeat) {
@@ -571,7 +657,9 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
       return;
     }
     map.closePopup();
-    layer.setStage(scene.stage);
+    const other = scene.id === 'banding' && from === 0;
+    selectStoryMap(other);
+    layer.setStage(other && !state.compare?.mapData ? { ...scene.stage, classIds: [] } : scene.stage);
     layer.highlight(null);
     // Adegan faktor menggambar satu parameter di peta; adegan lain kembali ke kelas bahaya.
     faktor.show(scene.faktor ?? null, { outline: Boolean(scene.garisTinggi) });
@@ -631,6 +719,13 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
   // Satu ketukan narasi selama cerita diputar: peta mengikuti kalimatnya.
   function applyBeat(scene, i) {
     const beat = scene.beats[i];
+    if (scene.id === 'banding') {
+      const other = i === 0;
+      const changed = selectStoryMap(other);
+      scene.noComparisonMap = other && !state.compare?.mapData;
+      layer.setStage(scene.noComparisonMap ? { ...scene.stage, classIds: [] } : scene.stage);
+      if (changed) flyToRegion();
+    }
     if (beat.stage) layer.setStage(beat.stage);
     layer.highlight(beat.highlight ?? null);
     if (scene.faktor) faktor.highlight(beat.faktorSorot ?? null);
@@ -651,6 +746,7 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
     closeStoryTerrain();
     map.closePopup();
     faktor.show(null, { outline: false });
+    selectStoryMap(false);
     layer.setStage({});
     layer.highlight(null);
     layer.setContext(false);
