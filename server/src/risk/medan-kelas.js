@@ -17,8 +17,8 @@
 //           tapaknya; tiap kelas diringkas dengan median dan kuartil nilai per sel.
 import { inflateSync } from 'node:zlib';
 import { query } from '../db.js';
-import { fetchBuffer } from '../lib/http.js';
 import { BAHAYA, denganKoneksi, galatTerlaluBerat, SEL_DERAJAT } from './analisis-wilayah.js';
+import { buatPengambilUbin } from './medan-ubin.js';
 
 export const ZOOM_MEDAN = 10;
 // 256 = 2^8: indeks ubin dan piksel di dalam ubin diambil dengan geser dan topeng bit.
@@ -35,7 +35,6 @@ const MAKS_UBIN = 96;
 // Kelas dengan sel lebih sedikit dari ini tidak diringkas: kuartil dari segelintir sel
 // tidak menggambarkan apa-apa.
 export const MIN_SEL_KELAS = 30;
-const SUMBER_UBIN = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium';
 const SERENTAK = 6;
 // Setelah sumber elevasi gagal, permintaan berikutnya langsung dijawab "tidak tersedia"
 // selama jeda ini, supaya permintaan tidak mengantre menunggu batas waktu yang sama.
@@ -222,13 +221,14 @@ export function ringkasKelas(kelas, { elevasi, lereng }) {
 export const ringkasMedan = (sel, ubin) => ringkasKelas(sel.map((s) => s.kelas), medanSel(sel, ubin));
 
 // ---------- sumber: sel raster dan ubin elevasi ----------
-// Sambungan ke penyimpanan ubin kadang terputus sesaat (terukur: dua kali berturut-turut
-// dalam satu detik), jadi satu ubin dicoba sampai empat kali dengan jeda 1, 2, dan 4 detik.
-export const ambilUbinTerrain = (z, x, y) => fetchBuffer(`${SUMBER_UBIN}/${z}/${x}/${y}.png`, { timeoutMs: 8_000, retries: 3 });
-
 const ID_BAHAYA = Object.keys(BAHAYA);
-const LUAS = "SELECT ST_Area(geom::geography) / 1e6 AS luas_km2 FROM wilayah WHERE kode = $1 AND tingkat <> 'provinsi'";
-const RASTER_TERMUAT = 'SELECT DISTINCT hazard FROM bahaya_raster';
+// Cukup satu petak per bahaya untuk memastikan raster telah dimuat. Pemeriksaan
+// ini ikut permintaan profil, tanpa membaca seluruh daftar petak setiap kali.
+const PROFIL = `
+  SELECT ST_Area(geom::geography) / 1e6 AS luas_km2,
+    ARRAY(SELECT id FROM unnest($2::text[]) AS b(id)
+          WHERE EXISTS (SELECT 1 FROM bahaya_raster r WHERE r.hazard = b.id)) AS termuat
+  FROM wilayah WHERE kode = $1 AND tingkat <> 'provinsi'`;
 // Pusat sel raster di dalam wilayah beserta kelasnya untuk tiap bahaya (0 = tanpa
 // kelas). Grid raster berimpit dengan kelipatan 0,005° (scripts/seed-bahaya.js), jadi
 // pusat sel ke-n ada di (n + 0,5) × 0,005°. $2 = langkah contoh: hanya sel yang nomor
@@ -262,16 +262,28 @@ const SEL = `
 const galatElevasi = (cause) =>
   Object.assign(new Error('Data elevasi sedang tidak bisa diambil. Coba lagi beberapa saat lagi.', { cause }), { status: 503, reason: 'elevasi_tidak_tersedia' });
 
-async function muatUbin(kunci, ambilUbin) {
+// Ubin yang cepat selesai langsung memberi tempat bagi ubin berikutnya.
+// Saat satu gagal, tunggu unduhan yang telanjur berjalan sebelum melepas antrean.
+export async function muatUbin(kunci, ambilUbin) {
   const ubin = new Map();
-  for (let i = 0; i < kunci.length; i += SERENTAK) {
-    await Promise.all(
-      kunci.slice(i, i + SERENTAK).map(async (k) => {
-        const { x, y } = alamatUbin(k);
-        ubin.set(k, elevasiUbin(await ambilUbin(ZOOM_MEDAN, x, y)));
-      }),
-    );
+  let berikut = 0;
+  let gagal = false;
+  async function ambilBerikutnya() {
+    while (!gagal && berikut < kunci.length) {
+      const k = kunci[berikut++];
+      const { x, y } = alamatUbin(k);
+      try {
+        const png = await ambilUbin(ZOOM_MEDAN, x, y);
+        if (!gagal) ubin.set(k, elevasiUbin(png));
+      } catch (err) {
+        gagal = true;
+        throw err;
+      }
+    }
   }
+  const hasil = await Promise.allSettled(Array.from({ length: Math.min(SERENTAK, kunci.length) }, ambilBerikutnya));
+  const galat = hasil.find((item) => item.status === 'rejected');
+  if (galat) throw galat.reason;
   return ubin;
 }
 
@@ -280,7 +292,7 @@ async function muatUbin(kunci, ambilUbin) {
 // bahaya: yang berbeda antarbahaya hanya kelas di tiap sel. Melempar galat berstatus
 // 503 bila ubin elevasi tidak bisa diambil. ambilUbin(z, x, y) → Buffer PNG dan
 // sekarang() bisa diganti untuk pengujian.
-export function buatPemuatMedan({ ambilUbin = ambilUbinTerrain, sekarang = Date.now } = {}) {
+export function buatPemuatMedan({ ambilUbin = buatPengambilUbin(), sekarang = Date.now } = {}) {
   let jedaSampai = 0;
   // Ubin satu wilayah besar memakai puluhan megabita, jadi dihitung satu wilayah sekali.
   let antrean = Promise.resolve();
@@ -291,7 +303,7 @@ export function buatPemuatMedan({ ambilUbin = ambilUbinTerrain, sekarang = Date.
   };
 
   return async function muat(kode) {
-    const { rows: profil } = await query(LUAS, [kode]);
+    const { rows: profil } = await query(PROFIL, [kode, ID_BAHAYA]);
     if (!profil.length) return null;
     const dasar = {
       kode,
@@ -303,7 +315,7 @@ export function buatPemuatMedan({ ambilUbin = ambilUbinTerrain, sekarang = Date.
     };
     // Bentuk jawaban: satu ringkasan per bahaya. Bahaya yang rasternya belum dimuat
     // tidak punya kelas untuk dibandingkan, jadi tidak diringkas.
-    const termuat = new Set((await query(RASTER_TERMUAT)).rows.map((r) => r.hazard));
+    const termuat = new Set(profil[0].termuat);
     const perBahaya = (susun) => Object.fromEntries(ID_BAHAYA.map((id) => [id, { ...dasar, bahaya: id, ...(termuat.has(id) ? susun(id) : { status: 'belum_dimuat', kelas: [], seluruh: null }) }]));
     if (!termuat.size) return perBahaya();
     if (sekarang() < jedaSampai) throw galatElevasi();
