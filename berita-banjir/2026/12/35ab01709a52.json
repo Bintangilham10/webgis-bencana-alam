@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwwFBVV95cUxOMXRrSGdSUld6dzFVWU5OeXVvREwzdGlrOHA0STk5VlRMd0pOXzgtbVFCaS1xQWt0R2hoamUycjRKY2tOcVlKVWdvRnZKeXRkam45eXlOQXhDbWpYbno3V1FZSjFrTlk2MFowNXBXX0ZuLW0tUXBMdmFpbEthVUFmVXNJWkwxSjYwZ1MwSlF0OXJkTXdsQldWektHUUdremlnTk5pSUNjQnVMQ2lLNHBPTXNiN05QT29LY2hGVlVIRkhKaWM",
+  "title": "Banjir Pasuruan Belum Surut, Jalan Antardusun Terendam dan Bantuan Mulai Disalurkan - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOMXRrSGdSUld6dzFVWU5OeXVvREwzdGlrOHA0STk5VlRMd0pOXzgtbVFCaS1xQWt0R2hoamUycjRKY2tOcVlKVWdvRnZKeXRkam45eXlOQXhDbWpYbno3V1FZSjFrTlk2MFowNXBXX0ZuLW0tUXBMdmFpbEthVUFmVXNJWkwxSjYwZ1MwSlF0OXJkTXdsQldWektHUUdremlnTk5pSUNjQnVMQ2lLNHBPTXNiN05QT29LY2hGVlVIRkhKaWM?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://surabaya.kompas.com",
+  "published_at": "2026-12-20T11:04:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-20T14:30:46.968Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

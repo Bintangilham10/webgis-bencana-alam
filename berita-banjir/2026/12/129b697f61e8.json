@@ -1,0 +1,31 @@
+{
+  "guid": "CBMidkFVX3lxTE53c3BHTzlWZnlmNzZUUkJDZi02UTBjcTZFR0hTNjg0bFJfZ0s5bF9UVjJQdlFoX3lUZl9jMUpveVh2dllhUlktVVRLdGtlMTNlOGVSUGFpVHdqT0hPMDdHSUFqVlI3a2JTVmw2OHVDTmVjSWx5ZEE",
+  "title": "Bencana Banjir Terjang Blora dan Solok - Malutpost",
+  "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE53c3BHTzlWZnlmNzZUUkJDZi02UTBjcTZFR0hTNjg0bFJfZ0s5bF9UVjJQdlFoX3lUZl9jMUpveVh2dllhUlktVVRLdGtlMTNlOGVSUGFpVHdqT0hPMDdHSUFqVlI3a2JTVmw2OHVDTmVjSWx5ZEE?oc=5",
+  "source": "Malutpost",
+  "source_url": "https://malutpost.id",
+  "published_at": "2026-12-20T12:56:12.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-20T14:30:46.968Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.02",
+      "nama": "Kabupaten Solok",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.72",
+      "nama": "Kota Solok",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.16",
+      "nama": "Kabupaten Blora",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
