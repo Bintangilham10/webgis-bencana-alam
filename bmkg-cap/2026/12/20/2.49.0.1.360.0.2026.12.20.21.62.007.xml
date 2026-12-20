@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.20.21.62.007</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-21T02:30:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-21T02:40:00+07:00</effective>
+    <expires>2026-12-21T04:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Tengah</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 21 December 2026, 02:40 WIB di sebagian wilayah Kalimantan Tengah, khususnya di MANUHING.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 21 December 2026, 04:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKG/2026/12/21/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Tengah</areaDesc>
+      <polygon>-1.244,113.389 -1.249,113.392 -1.255,113.395 -1.262,113.399 -1.283,113.410 -1.285,113.411 -1.296,113.416 -1.314,113.426 -1.326,113.432 -1.330,113.438 -1.332,113.440 -1.351,113.463 -1.362,113.484 -1.402,113.530 -1.535,113.595 -1.575,113.625 -1.578,113.646 -1.607,113.648 -1.640,113.676 -1.655,113.600 -1.653,113.588 -1.637,113.563 -1.647,113.545 -1.671,113.519 -1.670,113.507 -1.658,113.492 -1.603,113.483 -1.589,113.459 -1.578,113.435 -1.561,113.430 -1.526,113.361 -1.485,113.339 -1.440,113.309 -1.344,113.241 -1.343,113.277 -1.329,113.381 -1.278,113.357 -1.253,113.349 -1.242,113.388 -1.244,113.389</polygon>
+    </area>
+  </info>
+</alert>
