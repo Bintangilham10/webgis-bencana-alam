@@ -1,0 +1,26 @@
+{
+  "guid": "CBMijAFBVV95cUxPQlNPdy1XdjJUbEo0b2toLS1Ud0hteXBKSnlnc3BqVUxqekxKMkZjUUFBYTBHSU5weGk0LU82TVd4THJadVpsc2xtNEQ3QkJKN1NMcDU5ejB3eVkyV3lVTUlNbC12OXhXc3Y4REVnOXNTa05fUXRiN1M3VjFlZFdFbzZVSFBHclRPMkdoSA",
+  "title": "Banjir Bandung Rendam Permukiman, 5.083 Warga Terdampak - rayatimes.id",
+  "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPQlNPdy1XdjJUbEo0b2toLS1Ud0hteXBKSnlnc3BqVUxqekxKMkZjUUFBYTBHSU5weGk0LU82TVd4THJadVpsc2xtNEQ3QkJKN1NMcDU5ejB3eVkyV3lVTUlNbC12OXhXc3Y4REVnOXNTa05fUXRiN1M3VjFlZFdFbzZVSFBHclRPMkdoSA?oc=5",
+  "source": "rayatimes.id",
+  "source_url": "https://rayatimes.id",
+  "published_at": "2026-12-20T08:42:49.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-20T11:01:12.618Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

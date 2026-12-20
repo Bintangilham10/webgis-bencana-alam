@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiekFVX3lxTE9SZW9xeS0tWGRWYklMR2dlUmxrdGF0NWJySWhMazVIUGdZSTRndUpSQzF0VVdGVllSWEFULXJ0bTdYeWQ5MDhsUEtKZ0ZUMmJkMGtQekZJQUxrcDYwM1BnVkF2RUotREFQRGJpOVFFZ0pzejNnSnAzRERB",
+  "title": "Banjir Rendam Lima Puluh Kota, Warga Dievakuasi - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9SZW9xeS0tWGRWYklMR2dlUmxrdGF0NWJySWhMazVIUGdZSTRndUpSQzF0VVdGVllSWEFULXJ0bTdYeWQ5MDhsUEtKZ0ZUMmJkMGtQekZJQUxrcDYwM1BnVkF2RUotREFQRGJpOVFFZ0pzejNnSnAzRERB?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-20T08:19:02.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-20T11:01:12.618Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.07",
+      "nama": "Kabupaten Lima Puluh Kota",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiogFBVV95cUxQQ1RRQ3hoWkF0MTZzWm5pNjExVFkyb2Q5ZmIwSmNyNkZnTGRucEFfWEwySExDS1EteDhfbDM1LXNDWENUTnEzOFljam9yTGRTY0huVlR0OTRPTDJxZ2lKVzlZZUtKZVZMWkRXOWIzTDBuZ2RIYmVweTg2NlUtUHdNT3ljSG1pWmpmc1ltWnRjOFhVd0JNbjNVVGM2WlU5aS0wd3fSAacBQVVfeXFMT0pkNzJ4WERLN0NiMXlaMTFwS3gyVWF3RkEwQjRfZ1ZqVHAxdm5MT1Ffc2Etck9xazZUZEhhNzFDcEZQcWlqNFRDZDhUYUZqbkNkYmpIWHMzUm42YzF1dV80T0t1YzEtOFlnbUR5ZDFENG1hVml4eXl2QzZNbTkyM1NMSTN4TTNyYjZXem00VGkxMGZsTE5XbjcwSVpuY2xEVHZJVzlOLW8",
+  "title": "Tanah di Jatisampurna Bekasi Longsor AKibat Diguyur Hujan Deras - Koran Jakarta",
+  "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ1RRQ3hoWkF0MTZzWm5pNjExVFkyb2Q5ZmIwSmNyNkZnTGRucEFfWEwySExDS1EteDhfbDM1LXNDWENUTnEzOFljam9yTGRTY0huVlR0OTRPTDJxZ2lKVzlZZUtKZVZMWkRXOWIzTDBuZ2RIYmVweTg2NlUtUHdNT3ljSG1pWmpmc1ltWnRjOFhVd0JNbjNVVGM2WlU5aS0wd3fSAacBQVVfeXFMT0pkNzJ4WERLN0NiMXlaMTFwS3gyVWF3RkEwQjRfZ1ZqVHAxdm5MT1Ffc2Etck9xazZUZEhhNzFDcEZQcWlqNFRDZDhUYUZqbkNkYmpIWHMzUm42YzF1dV80T0t1YzEtOFlnbUR5ZDFENG1hVml4eXl2QzZNbTkyM1NMSTN4TTNyYjZXem00VGkxMGZsTE5XbjcwSVpuY2xEVHZJVzlOLW8?oc=5",
+  "source": "Koran Jakarta",
+  "source_url": "https://koran-jakarta.com",
+  "published_at": "2026-12-20T07:22:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-20T11:01:12.618Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
