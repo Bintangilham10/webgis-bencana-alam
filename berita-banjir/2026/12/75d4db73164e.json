@@ -1,0 +1,26 @@
+{
+  "guid": "CBMixgFBVV95cUxNTFRqdmdOLWZOYmtpb1ZmdG1SNEl2cWdUSnlhZXJDU2F4MHVtazI2S2FfeWpCY1RlOHNRT3REejB1NGN2T3c4MDRnclYzRU1sbHBMckdYeThsaFJXdkJnb0N0UzQ4SU5EOWVQLUd3ck8wOWdyMnJ6dnV6YWt0RUE3WHlJVzZfc0ZFS2dsdTd6ckFuWkpOTUtxTlI4S2tsSE5uaEc0OUtFWWZzbm1OWkh2OUlKaVRoSlB6V3NKQUlJc0Y2aDJMd0E",
+  "title": "Hujan Lebat Sejak Siang, Komplek Bumi Atlet Bandung Kembali Terendam Banjir - suara indonesia",
+  "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNTFRqdmdOLWZOYmtpb1ZmdG1SNEl2cWdUSnlhZXJDU2F4MHVtazI2S2FfeWpCY1RlOHNRT3REejB1NGN2T3c4MDRnclYzRU1sbHBMckdYeThsaFJXdkJnb0N0UzQ4SU5EOWVQLUd3ck8wOWdyMnJ6dnV6YWt0RUE3WHlJVzZfc0ZFS2dsdTd6ckFuWkpOTUtxTlI4S2tsSE5uaEc0OUtFWWZzbm1OWkh2OUlKaVRoSlB6V3NKQUlJc0Y2aDJMd0E?oc=5",
+  "source": "suara indonesia",
+  "source_url": "https://suaraindonesia.co.id",
+  "published_at": "2026-12-20T15:30:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-20T17:31:01.090Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiuAFBVV95cUxOU3FhTXdxNzJOR2ZYWWhRaG5jNll4dll5MmlNdnpsWG90Z09Dek1Nb2lGR21pbzgzTlJUMmFBV01EcmZpX2JEYm1tV0lQc3pMNWNqb205WktLOXh3LXVQSkFyaVpRYUJRaHdhR0E5TUFSR1ZPTGkxM3lXOUJDTFc1WXZTOUdSM2w1alpJM1lyWVdBU1RVTGdreU5SN09GazI3NzlJWER5Z1liUU4yUDB6eWVaT3FzR0FK0gG-AUFVX3lxTE5tTjVLei1OaUtGU1hWLUVrZ3haaUZyb0dON1ktX0NNZ1NwZU9CR2xBUjFodW5zbE95QVdpYlZ5VnhpUmRJQW9RZjRRUVdfMkduVnMwZFd2YkJocWxUcTNQMElaZkdiamNtZzV4ZHlJUEg4UkpzOE1iVWFUQXVES01Jc0YtU0lBN1ltNVZZeTlpY1A5SzRuX19aQXJnZ2s3MzVMbzJ2SGZZZUNwMWRKVU9hVjM5eFozSGtqTkl1VWc",
+  "title": "Permukiman Warga Cibuluh hingga Tanah Baru Bogor Terendam Banjir - Radar Bogor",
+  "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOU3FhTXdxNzJOR2ZYWWhRaG5jNll4dll5MmlNdnpsWG90Z09Dek1Nb2lGR21pbzgzTlJUMmFBV01EcmZpX2JEYm1tV0lQc3pMNWNqb205WktLOXh3LXVQSkFyaVpRYUJRaHdhR0E5TUFSR1ZPTGkxM3lXOUJDTFc1WXZTOUdSM2w1alpJM1lyWVdBU1RVTGdreU5SN09GazI3NzlJWER5Z1liUU4yUDB6eWVaT3FzR0FK0gG-AUFVX3lxTE5tTjVLei1OaUtGU1hWLUVrZ3haaUZyb0dON1ktX0NNZ1NwZU9CR2xBUjFodW5zbE95QVdpYlZ5VnhpUmRJQW9RZjRRUVdfMkduVnMwZFd2YkJocWxUcTNQMElaZkdiamNtZzV4ZHlJUEg4UkpzOE1iVWFUQXVES01Jc0YtU0lBN1ltNVZZeTlpY1A5SzRuX19aQXJnZ2s3MzVMbzJ2SGZZZUNwMWRKVU9hVjM5eFozSGtqTkl1VWc?oc=5",
+  "source": "Radar Bogor",
+  "source_url": "https://radarbogor.jawapos.com",
+  "published_at": "2026-12-20T13:11:16.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-20T17:31:01.090Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

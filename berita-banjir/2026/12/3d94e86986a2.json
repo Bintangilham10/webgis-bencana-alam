@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi5wFBVV95cUxOMjlQTWhaRnhHd0lsRmZibEhOdlRNVG5CMDN1Z2RydHBoVEFINTJmTUdUYUR6UHRHdGJ0MWhLMmduVElOSGlwdjhsNUtIZ1UzNTVfR2JQenBzZ1lhRkpZQ2J4dUNoX2kxbi1vanNGZmctRnJoOWJJcUc1Z0YxdTV0Vm5UY1BKZzZEOUJlVVFnYmpuSTFQMDJrRjV4cUZkYTdMS1g4OHM2ay1NcTBwdmRITnByQm84RlBJejZTbW9ZekVRa0M4VENNaUNnc3pvYlVxTHZyTVpiRkNjc1VGeGpoVW9FaFk0Vkk",
+  "title": "Banjir Sempat Rendam Permukiman di Bogor Utara, Diduga akibat Pendangkalan Kali Ciluar - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOMjlQTWhaRnhHd0lsRmZibEhOdlRNVG5CMDN1Z2RydHBoVEFINTJmTUdUYUR6UHRHdGJ0MWhLMmduVElOSGlwdjhsNUtIZ1UzNTVfR2JQenBzZ1lhRkpZQ2J4dUNoX2kxbi1vanNGZmctRnJoOWJJcUc1Z0YxdTV0Vm5UY1BKZzZEOUJlVVFnYmpuSTFQMDJrRjV4cUZkYTdMS1g4OHM2ay1NcTBwdmRITnByQm84RlBJejZTbW9ZekVRa0M4VENNaUNnc3pvYlVxTHZyTVpiRkNjc1VGeGpoVW9FaFk0Vkk?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://megapolitan.kompas.com",
+  "published_at": "2026-12-20T14:39:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-20T17:31:01.090Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
