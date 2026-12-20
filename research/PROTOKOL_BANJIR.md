@@ -1,8 +1,8 @@
 # Protokol Analisis RQ-F — Indikasi banjir SIGAP pada prakiraan yang terekam, musim hujan 2026
 
-**Versi 1.0, 7 Desember 2026.** Dikunci sebelum skor atau level indikasi di hari banjir 2026 dibandingkan dengan hari lain. Commit git yang memuat file ini menjadi cap waktunya. Langkah `uji --bahaya banjir` di `08_verifikasi_prakiraan.py` menolak berjalan sebelum file ini, daftar kejadian (`results/rq_f_kejadian.csv`, `results/rq_f_inventaris.json`), dan berkas berita yang dibekukan (`results/rq_f_berita.jsonl.gz`) dikomit tanpa perubahan dan commit itu ada di `origin/main`. Perubahan setelah hasil terlihat hanya boleh dibuat sebagai versi baru, disertai alasan dan catatan apa yang berubah.
+**Versi 1.1, 13 Desember 2026.** Versi 1.0 dikunci pada 7 Desember 2026 (commit `516562b00`), sebelum skor atau level indikasi di hari banjir 2026 dibandingkan dengan hari lain; hipotesis dan hasil bagian A (Oktober–November 2026) dihitung di bawah versi itu dan tidak berubah, begitu juga keputusan untuk aplikasi (bagian 8). Versi 1.1 menambah satu pembanding dan cara bacanya (bagian 4.4, 6.1, dan 9). Versi ini ditulis sesudah hasil bagian A terlihat, sebelum pembanding itu dihitung pada kejadian banjir mana pun, dan sebelum daftar kejadian bagian B disusun (bagian 11.1). Commit git yang memuat file ini menjadi cap waktunya. Langkah `uji --bahaya banjir` dan `pembanding --bahaya banjir` di `08_verifikasi_prakiraan.py` menolak berjalan sebelum file ini, daftar kejadian (`results/rq_f_kejadian.csv`, `results/rq_f_inventaris.json`), dan berkas berita yang dibekukan (`results/rq_f_berita.jsonl.gz`) dikomit tanpa perubahan dan commit itu ada di `origin/main`. Perubahan setelah hasil terlihat hanya boleh dibuat sebagai versi baru, disertai alasan dan catatan apa yang berubah.
 
-Protokol ini memakai rancangan, kode, dan ukuran yang sama dengan [`PROTOKOL_LONGSOR_PROSPEKTIF.md`](PROTOKOL_LONGSOR_PROSPEKTIF.md) (RQ-L4). Yang berbeda disebut di bagian 1; selebihnya aturan RQ-L4 berlaku apa adanya. Apa saja yang sudah diketahui ketika protokol ini ditulis ada di bagian 11.
+Protokol ini memakai rancangan, kode, dan ukuran yang sama dengan [`PROTOKOL_LONGSOR_PROSPEKTIF.md`](PROTOKOL_LONGSOR_PROSPEKTIF.md) (RQ-L4). Yang berbeda disebut di bagian 1; selebihnya aturan RQ-L4 berlaku apa adanya. Apa saja yang sudah diketahui ketika protokol ini ditulis ada di bagian 11; untuk versi 1.1, di bagian 11.1.
 
 ## 1. Pertanyaan
 
@@ -98,6 +98,18 @@ Sama dengan RQ-L4 bagian 4.3: jendela kasus dua hari (tanggal awal episode dan s
 
 Skor ensemble memakai rekaman sehari sebelum jendela mulai, yang memuat kedua hari jendela; itu waktu keputusan yang sama dengan terbitan utama. Rekaman itu tidak menjangkau hari ketiga, jadi skor ensemble hanya dilaporkan untuk jendela dua hari.
 
+### 4.4 Pembanding tambahan (versi 1.1)
+
+Di versi 1.0 pembanding hujannya hujan satu hari dan persentil ke-90 ensemble satu hari, sedangkan pemicu yang diuji memakai hujan tiga hari. Supaya terlihat apakah yang bekerja adalah akumulasi tiga hari itu sendiri atau bentuk dan koefisien pemicunya, versi 1.1 menambah satu pembanding:
+
+| Skor | Isi |
+|---|---|
+| `hujan_3hari` | P0 + P1 + P2 (mm) di titik pantau banjir: jumlah hujan hari itu dan dua hari sebelumnya (hari yang kosong dihitung 0), tanpa bobot dan tanpa logaritma; nilai tertinggi di antara titik pantau banjir kab/kota itu, dibulatkan ke 0,001 mm |
+
+- Akumulasi beberapa hari adalah pembanding yang wajar untuk banjir: ia menggambarkan tanah dan sungai yang sudah terisi sebelum hujan hari itu.
+- Ambang operasional BILEWS dan hujan efektifnya, yang ditambahkan untuk longsor di PROTOKOL_LONGSOR_PROSPEKTIF.md bagian 4.4, **tidak dipakai di sini**. Itu ambang longsor, bukan standar operasional banjir, dan belum ada dasar untuk memindahkannya ke banjir.
+- Pembanding ini tidak dipakai aplikasi, dan aturan aplikasi tidak diubah oleh versi ini.
+
 ## 5. Rujukan
 
 Sama dengan RQ-L4 bagian 5: jendela dua hari di satuan yang sama yang berakhir pada hari yang sama dalam pekan, di bulan kalender yang sama; dibuang bila ada berita banjir berlabel `kejadian` (tanpa saringan 3.1) yang menyebut satuan itu pada salah satu hari jendela atau sehari sesudahnya. Dari 115 episode, 111 punya sekurangnya satu jendela rujukan (26 punya satu, 28 dua, 36 tiga, 21 empat). Daftar rujukan tiap kasus ikut dikomit di `results/rq_f_kejadian.csv`.
@@ -112,6 +124,17 @@ AUC berpasangan dan selang kepercayaannya sama dengan RQ-L4 bagian 6: bootstrap 
 - **HFb.** AUC `level_v1` (calon aturan) lebih tinggi daripada AUC `level_v02` (aturan yang berjalan) pada kasus yang sama.
 
 Sebuah hipotesis dinyatakan terdukung hanya bila batas bawah selang 95%-nya memenuhi syarat (di atas 0,5 untuk HFa, di atas 0 untuk HFb) pada **kedua** cara klaster. Angkanya dilaporkan apa pun hasilnya.
+
+### 6.1 Pelengkap yang ditetapkan sebelumnya (versi 1.1)
+
+Bukan hipotesis utama: putusan HFa dan HFb, dan keputusan di bagian 8, tidak bergantung padanya. Cara hitung dan cara bacanya sama dengan PROTOKOL_LONGSOR_PROSPEKTIF.md bagian 6.1; yang berlaku untuk banjir:
+
+- **Selisih AUC** dengan selang 95% pada kedua cara klaster: pemicu − `hujan_3hari`, dan `hujan_3hari` − `hujan_1hari`. "Berbeda" hanya bila selang 95%-nya tidak memuat 0 pada kedua cara klaster, dengan arah yang sama; selain itu "tidak ditemukan perbedaan".
+- **Kesetaraan** untuk pemicu − `hujan_3hari`: setara dalam batas ±0,05 bila selang 90% selisihnya seluruhnya di dalam (−0,05; +0,05) pada kedua cara klaster. Batas itu diambil dari RQ-L4 tanpa diubah, dan bacaan kesetaraan hanya berlaku untuk bagian B.
+- **Perbandingan pada frekuensi menyala yang sama**, dengan satu aturan acuan: `level_v1` ≥ 1, yaitu Waspada ke atas menurut aturan banjir yang berjalan di aplikasi sejak v1.1. Skor yang diberi ambang setara: `skor_pemicu`, `hujan_3hari`, dan `hujan_1hari`. Ambang beku diturunkan dari semua jendela bagian A (nilainya di bagian 9); ambang periode ini dari jendela periode yang dianalisis.
+- AUC `hujan_3hari` di kelima terbitan.
+
+Untuk bagian B semuanya dihitung langkah `uji --bahaya banjir`. Untuk bagian A ditulis langkah `pembanding --bahaya banjir` ke berkas tersendiri (`results/rq_f_pembanding.md` dan `.csv`), supaya hasil bagian A yang sudah dilaporkan tidak berubah. Angka bagian A itu retrospektif: pembanding dan cara bacanya ditetapkan sebelum dihitung, tetapi pada data yang hasil utamanya sudah diketahui (bagian 11.1).
 
 ## 7. Analisis pelengkap dan sensitivitas
 
@@ -140,6 +163,13 @@ Semuanya dilaporkan apa pun hasilnya dan tidak mengubah putusan.
 - Sebelum `uji --bahaya banjir --bagian b` dijalankan, daftar kejadian bagian B (`results/rq_f_b_kejadian.csv`, `rq_f_b_inventaris.json`) dan berkas beku tambahannya dikomit dan di-push; skrip menolak berjalan tanpa itu.
 - Skor, jendela, rujukan, hipotesis, dan aturan putusan sama dengan bagian A. Rekaman langsung memuat lebih banyak judul per hari daripada pengisian mundur, jadi jumlah episode per bulan di bagian B tidak bisa dibandingkan langsung dengan bagian A.
 - Bila calon aturan dipasang (bagian 8), level banjir yang terarsip sesudah itu adalah level calon aturan yang benar-benar dihitung saat itu, dan hitung ulang dicocokkan dengannya menurut versi aturan tiap siklus. Bila skrip bertemu versi aturan yang belum dikenalnya, ia berhenti di pencocokan itu.
+- Sejak versi 1.1, pembanding `hujan_3hari` (4.4) dan pelengkap di 6.1 ikut dihitung untuk bagian B, untuk gabungan bulan yang sudah lengkap. Ambang beku, dari semua 28.851 jendela bagian A pada terbitan utama, tanpa data kejadian:
+
+  | Aturan acuan | Jendela bagian A yang menyala | `skor_pemicu` | `hujan_3hari` | `hujan_1hari` |
+  |---|---|---|---|---|
+  | `level_v1` ≥ 1 | 4.856 (16,83%) | ≥ 2,692068 | ≥ 53,517 mm | ≥ 21,3 mm |
+
+  Nilai ini tertulis juga di `08_verifikasi_prakiraan.py` (`AMBANG_BEKU`). Langkah `pembanding --bahaya banjir` menghitungnya ulang dari arsip bagian A dan berhenti bila hasilnya berbeda.
 
 ## 10. Keterbatasan yang sudah diketahui
 
@@ -155,6 +185,13 @@ Semuanya dilaporkan apa pun hasilnya dan tidak mengubah putusan.
 - Bagian A bukan uji prospektif untuk calon aturan: prakiraan hujannya terekam sebelum kejadian, tetapi level calon aturan dihitung belakangan.
 - Dengan sekitar 100 kasus, selang 95% untuk AUC skor kontinu selebar kira-kira ±0,10.
 
+Ditambahkan pada versi 1.1:
+
+- Hampir semua titik pantau banjir berkelas bahaya tinggi, jadi `level_v1` ≥ 1 praktis sama dengan tingkat pemicu ≥ 1. Ambang setara `skor_pemicu` di bagian 9 (2,692068) hampir sama dengan ambang tingkat pemicu pertama (2,691682). Perbandingan aturan acuan dengan `skor_pemicu` pada ambang setaranya karena itu hampir tidak memberi informasi baru; yang informatif adalah perbandingannya dengan `hujan_3hari` dan `hujan_1hari`.
+- `hujan_3hari` dihitung di titik pantau banjir kab/kota itu sendiri, seperti skor lainnya. Banjir kiriman dari hujan di hulu tetap tidak terwakili.
+- Menyamakan frekuensi menyala berarti menyamakan beban peringatan, bukan ketepatan. "Semua jendela yang menyala" tetap bukan alarm palsu.
+- Angka pembanding bagian A retrospektif, dan periodenya sama dengan RQ-L4, yang pembanding serupanya sudah terlihat (bagian 11.1).
+
 ## 11. Yang sudah diketahui ketika protokol ini dikunci
 
 - Semua hasil RQ-L1 sampai RQ-L4, termasuk hasil RQ-L4 bagian A pada arsip prakiraan dan periode yang sama (AUC pemicu untuk longsor 0,721; level v1.0 lebih baik daripada v0.2).
@@ -168,6 +205,14 @@ Semuanya dilaporkan apa pun hasilnya dan tidak mengubah putusan.
 - Kode diuji dengan data buatan (`research/tests/`), dan setelah kode bersama diperluas untuk banjir, hasil RQ-L4 bagian A dihitung ulang dan sama persis di semua 72 baris.
 - Belum pernah dihitung: skor atau level apa pun di jendela kasus banjir yang sebenarnya, dan perbandingan apa pun antara jendela kasus dan jendela rujukan.
 
+### 11.1 Yang sudah diketahui ketika versi 1.1 ditulis (13 Des 2026)
+
+- Semua hasil bagian A RQ-F di `results/rq_f_ringkasan.md`, termasuk bahwa pemicu tidak lebih baik daripada hujan satu hari (selisih −0,025 [−0,082; 0,034]) dan bahwa calon aturan sudah dipasang sebagai aturan banjir v1.1.
+- Semua yang tertulis di PROTOKOL_LONGSOR_PROSPEKTIF.md bagian 10.1. Pada longsor, di periode dan arsip prakiraan yang sama, tidak ditemukan perbedaan antara pemicu dan jumlah hujan tiga hari (AUC 0,721 dan 0,734). 24 dari 115 episode banjir bertepatan dengan episode longsor itu.
+- Ambang beku di bagian 9, dihitung dari semua jendela bagian A tanpa data kejadian banjir.
+- **Belum pernah dihitung**: `hujan_3hari` di jendela kasus banjir mana pun, dan perbandingan apa pun yang melibatkannya pada kejadian banjir, di bagian A maupun bagian B.
+- Dari Desember 2026 yang sudah terlihat hanya hal yang tidak dihubungkan dengan kejadian: level banjir yang direkam dan ditampilkan aplikasi sejak aturan v1.1 berjalan, dan berapa kab/kota yang berlevel Waspada ke atas per siklus. Judul berita banjir Desember direkam perekam sejak 7 Des 2026 dan diisi mundur untuk 3–6 Des 2026; belum disusun menjadi daftar kejadian.
+
 ## 12. Reprodusibilitas
 
 - Berita bagian A: `node recorder/scripts/berita-mundur.js --dari 2026-09-25 --sampai 2026-12-02 --keluar research/data/arsip-mundur` (dari root repo; butuh `npm ci` di `recorder/`). Hasil pencarian Google News untuk hari yang sama bisa berubah dari waktu ke waktu, jadi yang dipakai analisis adalah berkas beku yang dikomit, bukan hasil pengambilan ulang.
@@ -175,7 +220,10 @@ Semuanya dilaporkan apa pun hasilnya dan tidak mengubah putusan.
 - `uji` menyusun ulang daftar kejadian dari berkas beku dan berhenti bila hasilnya tidak sama dengan daftar yang dikomit; ia juga menolak menimpa hasil lama bila ada angka yang berubah.
 - Seed tetap: bootstrap 20260927; urutan lembar audit dan kendali negatif 20261207.
 - Keluaran: `results/rq_f_ringkasan.md` dan `.csv` (semua angka), `results/rq_f_kasus.csv` (skor per kasus pada terbitan utama). Keluaran mencatat commit protokol, commit daftar kejadian, dan commit arsip.
+- Sejak versi 1.1, bagian A: `08_verifikasi_prakiraan.py pembanding --bahaya banjir` menulis `results/rq_f_pembanding.md`, `.csv`, dan `rq_f_pembanding_kasus.csv`. Langkah itu butuh kunci yang sama dengan `uji`, tidak menyentuh berkas hasil `uji`, dan menolak menimpa hasilnya sendiri bila ada angka yang berubah. Untuk bagian B pembanding ikut ditulis `uji --bahaya banjir --bagian b`.
+- `research/tests/test_regresi_prakiraan.py` menghitung ulang seluruh analisis bagian A dari arsip pada commit yang tercatat dan membandingkannya dengan hasil yang dikomit (dijalankan dengan `SIGAP_UJI_ARSIP=1`).
 
 ## 13. Riwayat versi
 
-- **1.0 (7 Des 2026)**: versi awal.
+- **1.0 (7 Des 2026)**: versi awal. Dikunci di commit `516562b00`; hasil bagian A dihitung di bawah versi ini.
+- **1.1 (13 Des 2026)**: menambah pembanding jumlah hujan tiga hari (4.4), pelengkap yang ditetapkan sebelumnya termasuk batas kesetaraan dan perbandingan pada frekuensi menyala yang sama (6.1), ambang beku (9), keterbatasan terkait (10), catatan apa yang sudah diketahui (11.1), dan langkah `pembanding` (12). Alasannya: PROTOKOL_LONGSOR_PROSPEKTIF.md versi 1.1 menambah pembanding tiga hari untuk longsor, dan aturan banjir memakai pemicu yang sama; tanpa pembanding itu tidak terlihat apakah yang bekerja adalah akumulasi tiga harinya atau bentuk pemicunya. Ambang operasional BILEWS tidak ditambahkan untuk banjir. Tidak berubah: pertanyaan, data, berkas berita beku, daftar kejadian bagian A, jendela, rujukan, hipotesis HFa dan HFb, aturan putusannya, keputusan untuk aplikasi, dan semua angka bagian A yang sudah dilaporkan. Aturan aplikasi tidak diubah.
