@@ -1,0 +1,29 @@
+{
+  "guid": "CBMihgJBVV95cUxNc0o1aVQtOWR6bFA2X1BhX1lnS0xCLTRQNWRqSUxKYXZrcEV3VHgzZjI5YVpyS2M2NGVQTE1iM1VsQXFoelNkNS11aG9kcmJPcGJseC15NE4xeUJ6T0dVS1FaTllTYWdnTVZXZklaaDlESldQVFF6TU13d3B1TnZXYXhOS0sxNTdvMldXYU5iWUVMaUFCc05EYzl0ZFpoUGZwQ3Q0Q0loWllKRUNFR2pVeG9HT014ck5TeHlGdXQtMUtJQVFYTlFtRVlGSWkxWlhZQXlTTThCU3lBMHlDRTNoWlplaVVxTVdkX21pNk53VEdQekM2SjNucHZDZUFtR1N1NmhFNXZB",
+  "title": "Banjir Akhir Tahun Terjadi di Sumut, Bandung, hingga NTB - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNc0o1aVQtOWR6bFA2X1BhX1lnS0xCLTRQNWRqSUxKYXZrcEV3VHgzZjI5YVpyS2M2NGVQTE1iM1VsQXFoelNkNS11aG9kcmJPcGJseC15NE4xeUJ6T0dVS1FaTllTYWdnTVZXZklaaDlESldQVFF6TU13d3B1TnZXYXhOS0sxNTdvMldXYU5iWUVMaUFCc05EYzl0ZFpoUGZwQ3Q0Q0loWllKRUNFR2pVeG9HT014ck5TeHlGdXQtMUtJQVFYTlFtRVlGSWkxWlhZQXlTTThCU3lBMHlDRTNoWlplaVVxTVdkX21pNk53VEdQekM2SjNucHZDZUFtR1N1NmhFNXZB?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://nasional.kompas.com",
+  "published_at": "2026-12-20T16:58:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-20T20:45:34.469Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Sumatera Utara",
+    "Nusa Tenggara Barat"
+  ]
+}

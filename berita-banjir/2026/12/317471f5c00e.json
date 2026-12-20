@@ -1,0 +1,39 @@
+{
+  "guid": "CBMi1AFBVV95cUxPOHNLNURJbUd3V1FZSUdETGdrMU8zdTd2dXYwR21scy1zUGVuWFNzdmktUWFPdmVXR0FubEtCanlDcHYyOENHM2cxNmlNUDdKZm5BRXJvWXZWMk95Um1xRzkxTnhHSG9vTlROaG02dDlWVDRxLUd3bE9fLUc0M1kwRmpwLW1hcUkxZGZEbTNjWFpEaXJGWXNubVBBU0c4WHdoNDcwMGxwcDZyNTkweFNfdDY4a1FFdThoaG13V01BQm94cWl6d3VKNFdyeU9kcTl3UEt5cg",
+  "title": "Update Banjir Nasional: Bandung Terendam 3.000 Rumah, Jatim Meluas, Sumbar Evakuasi Warga, Jakarta dan Bekasi Terdampak - AFU.id",
+  "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPOHNLNURJbUd3V1FZSUdETGdrMU8zdTd2dXYwR21scy1zUGVuWFNzdmktUWFPdmVXR0FubEtCanlDcHYyOENHM2cxNmlNUDdKZm5BRXJvWXZWMk95Um1xRzkxTnhHSG9vTlROaG02dDlWVDRxLUd3bE9fLUc0M1kwRmpwLW1hcUkxZGZEbTNjWFpEaXJGWXNubVBBU0c4WHdoNDcwMGxwcDZyNTkweFNfdDY4a1FFdThoaG13V01BQm94cWl6d3VKNFdyeU9kcTl3UEt5cg?oc=5",
+  "source": "AFU.id",
+  "source_url": "https://afu.id",
+  "published_at": "2026-12-20T18:00:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-20T20:45:34.469Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Timur",
+    "Sumatera Barat"
+  ]
+}

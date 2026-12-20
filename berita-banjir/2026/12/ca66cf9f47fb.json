@@ -1,0 +1,23 @@
+{
+  "guid": "CBMiwAFBVV95cUxQN1hNY2lVMVl0T0JIYzBFbFRBeDBtd2tqUGVGY2lmSTNIdW5jMDlOZVh3S1Y1QmhUTk5lUDI1c0hFQnV3N3I4YUg0SEdDOTBhejhiT1U2cXRYRUluN0QtZ1drMzNMS18wZkJ0NFFrX3h3TjhkVklCdWJMNXlwRS00NmRKdkZ4b3p1WVQxY3JfYTNuR3NMV0lGdDkyaHh3dl8wbDlGQzlkdFBTWWRKTkU0YWNlZDVidTlodUxYekxRa3E",
+  "title": "Satbrimob Polda Sultra Turun Tangan Evakuasi Korban Banjir di Wilayah Kota Kendari - Tribratanews",
+  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQN1hNY2lVMVl0T0JIYzBFbFRBeDBtd2tqUGVGY2lmSTNIdW5jMDlOZVh3S1Y1QmhUTk5lUDI1c0hFQnV3N3I4YUg0SEdDOTBhejhiT1U2cXRYRUluN0QtZ1drMzNMS18wZkJ0NFFrX3h3TjhkVklCdWJMNXlwRS00NmRKdkZ4b3p1WVQxY3JfYTNuR3NMV0lGdDkyaHh3dl8wbDlGQzlkdFBTWWRKTkU0YWNlZDVidTlodUxYekxRa3E?oc=5",
+  "source": "Tribratanews",
+  "source_url": "https://tribratanews.polri.go.id",
+  "published_at": "2026-12-20T11:35:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-20T20:45:34.469Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "74.71",
+      "nama": "Kota Kendari",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": [
+    "Sulawesi Tenggara"
+  ]
+}
