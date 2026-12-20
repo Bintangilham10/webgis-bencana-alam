@@ -36,6 +36,9 @@ import {
 import { naturalShare } from '../lib/cerita-wilayah.js';
 import { capitalize, escapeHtml, formatDay, formatDayClock, formatDecimal } from '../lib/format.js';
 import { icons } from '../lib/icons.js';
+import { D2R, fitProjection, pathOf, scaleBar } from '../lib/peta-cetak.js';
+import { factorPages, factorStylesReady } from './faktor-halaman.js';
+import { createPoster } from './poster-wilayah.js';
 import { elevationText, slopeText, usedSources, WHOLE_REGION } from '../lib/medan-kelas.js';
 import { LANDSLIDE_AGES, landslideAgeColor, pillStyle } from '../lib/symbology.js';
 import { buildFindings, EVIDENCE, patchReading } from '../lib/temuan-wilayah.js';
@@ -66,61 +69,7 @@ const WIDE_W = 714;
 const THUMB_W = 330;
 const THUMB_H = 204;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-const EARTH_RADIUS_M = 6_378_137;
-const D2R = Math.PI / 180;
-const NICE_KM = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500];
 const EVIDENCE_BY_ID = Object.fromEntries(EVIDENCE.map((evidence) => [evidence.id, evidence]));
-
-const mercator = ([lon, lat]) => [lon * D2R, Math.log(Math.tan(Math.PI / 4 + (lat * D2R) / 2))];
-
-// Proyeksi Web Mercator yang memuat kotak [barat, selatan, timur, utara] ke bidang gambar.
-function fitProjection([west, south, east, north], width, height, pad) {
-  const [x0, y0] = mercator([west, south]);
-  const [x1, y1] = mercator([east, north]);
-  const scale = Math.min((width - 2 * pad) / Math.max(x1 - x0, 1e-9), (height - 2 * pad) / Math.max(y1 - y0, 1e-9));
-  const ox = (width - (x1 - x0) * scale) / 2 - x0 * scale;
-  const oy = (height + (y1 - y0) * scale) / 2 + y0 * scale;
-  return {
-    scale,
-    project(coordinate) {
-      const [x, y] = mercator(coordinate);
-      return [x * scale + ox, oy - y * scale];
-    },
-  };
-}
-
-// Poligon → atribut d. Titik dibulatkan 0,1 px dan titik kembar berurutan dibuang,
-// supaya wilayah bergaris pantai rumit tidak menghasilkan jalur berukuran megabita.
-function pathOf(geometry, project) {
-  if (!geometry) return '';
-  const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
-  let d = '';
-  for (const polygon of polygons) {
-    for (const ring of polygon) {
-      let last = null;
-      let part = '';
-      let points = 0;
-      for (const coordinate of ring) {
-        const [x, y] = project(coordinate);
-        const key = `${x.toFixed(1)},${y.toFixed(1)}`;
-        if (key === last) continue;
-        part += `${points ? 'L' : 'M'}${key}`;
-        last = key;
-        points++;
-      }
-      if (points >= 3) d += `${part}Z`;
-    }
-  }
-  return d;
-}
-
-// Skala batang: panjang bulat yang mendekati seperempat lebar peta, pada lintang tengah.
-function scaleBar(projection, latitude, width) {
-  const metersPerPx = (EARTH_RADIUS_M * Math.cos(latitude * D2R)) / projection.scale;
-  const target = (metersPerPx * width) / 4 / 1000;
-  const km = NICE_KM.reduce((best, step) => (Math.abs(Math.log(step / target)) < Math.abs(Math.log(best / target)) ? step : best));
-  return { km, px: (km * 1000) / metersPerPx };
-}
 
 // ---------- Potret dan bagian yang tiba belakangan ----------
 // Bagian itu milik ringkasan ini? Jawaban untuk wilayah atau bahaya lain tidak dipakai,
@@ -152,6 +101,9 @@ export function snapshotOf(state) {
     terrain: terrainOk ? state.terrain : null,
     terrainState: settled(terrainOk, state.terrainState),
     terrainReason,
+    // Lima parameter fisik (lib/faktor-wilayah.js), hanya bila berkasnya sudah dimuat
+    // dan memang untuk wilayah ini. Dipakai bentuk "Seri faktor".
+    faktor: state.faktorState === 'siap' && state.faktor?.kode === summary.wilayah.kode ? state.faktor : null,
   };
 }
 
@@ -994,11 +946,31 @@ function contentPages(snap) {
   return pages.map((page) => ({ ...page, uses: page.uses.filter((id) => available.has(id)) }));
 }
 
+// Halaman "Seri faktor" (ui/faktor-halaman.js): temuan utama yang sama dengan seri
+// biasa, lalu alur, tabel skor rujukan, satu peta per parameter, irisan dengan kelas
+// bahaya, dan penutup. Hanya untuk longsor, dan hanya bila potretnya memuat data faktor;
+// selain itu daftar kosong dan pilihannya tidak ditawarkan.
+function factorSeries(snap) {
+  if (!snap.faktor || snap.summary.bahaya.id !== 'longsor') return [];
+  const { summary, mapData } = snap;
+  const first = pageFinding(snap, findingsOf(snap), () => null);
+  const pages = factorPages(snap, {
+    first,
+    hazardMap: mapData ? (options) => mapSvg(mapData, summary, options) : null,
+    inset: mapData ? insetSvg(mapData) : '',
+  });
+  const available = new Set(usedSources(summary, first.uses.includes('terrain-tiles') ? snap.terrain : null).map((source) => source.id));
+  return pages.map((page) => ({ ...page, uses: page.uses.filter((id) => available.has(id)) }));
+}
+
 // Jalur gambar peta bisa berukuran megabita. Untuk mengukur tinggi isi halaman, isinya
 // tidak diperlukan: cukup kotak SVG-nya.
 const withoutMapPaths = (html) => html.replace(/(<svg class="aw-sheet__map"[^>]*>)[\s\S]*?<\/svg>/g, '$1</svg>');
 
 let active = null;
+// Gaya halaman seri faktor dimuat terpisah (lihat ui/faktor-halaman.js). Halamannya
+// baru disusun dan diukur setelah gaya itu siap.
+let factorStyled = false;
 
 // state = keadaan analisis saat tombol ditekan (objek pengendali, yang terus diperbarui
 // selama analisisnya terbuka). Lembar dibuat dari potretnya saat ini; perubahan sesudah
@@ -1012,7 +984,7 @@ export function openInfographic(state, { onRetryTerrain } = {}) {
   let snap = snapshotOf(state);
   let live = state;
   let mode = 'ringkas';
-  let sheets = { ringkas: [], seri: [] };
+  let sheets = { ringkas: [], seri: [], faktor: [] };
   // Kalimat konfirmasi sesudah "Perbarui" ditekan; tampil sampai keadaan berubah lagi.
   let confirmation = '';
   let closed = false;
@@ -1030,8 +1002,11 @@ export function openInfographic(state, { onRetryTerrain } = {}) {
       <div class="sx-seg aw-dialog__mode" role="group" aria-label="Bentuk infografis">
         <button type="button" data-mode="ringkas" aria-pressed="true">1 halaman</button>
         <button type="button" data-mode="seri" aria-pressed="false"></button>
+        <button type="button" data-mode="faktor" aria-pressed="false" title="Lima parameter fisik, satu peta per halaman" hidden></button>
+        <button type="button" data-mode="poster" aria-pressed="false" title="Poster PNG 1080 × 1350"${snap.mapData && summary.bahaya.kelas ? '' : ' disabled'}>Poster 4:5</button>
       </div>
       <button type="button" class="btn btn-primary" data-action="print">${icons.printer}<span>Cetak atau simpan PDF</span></button>
+      <a class="btn btn-primary" data-action="download" aria-label="Unduh PNG 1080 × 1350" hidden>${icons.download}<span>Unduh PNG</span></a>
       <button type="button" class="icon-btn" data-action="close" aria-label="Tutup pratinjau infografis" title="Tutup">${icons.close}</button>
     </div>
     <div class="aw-dialog__note" hidden>
@@ -1049,6 +1024,44 @@ export function openInfographic(state, { onRetryTerrain } = {}) {
   const note = dialog.querySelector('.aw-dialog__note');
   const notes = dialog.querySelector('.aw-dialog__notes');
   const actions = dialog.querySelector('.aw-dialog__noteactions');
+  const download = dialog.querySelector('[data-action="download"]');
+  download.download = `SIGAP-${summary.wilayah.kode}-${summary.bahaya.id}-1080x1350.png`;
+  let imageUrl = null;
+  let creating = false;
+
+  // Satu gambar dipakai untuk pratinjau dan unduhan. Hanya dua bagian tetap
+  // (ringkasan dan poligon) yang digambar, sehingga hasil tidak bergantung
+  // pada waktu masuknya elevasi atau indikasi baru.
+  async function showPoster() {
+    stage.innerHTML = '<p class="aw-poster-note" role="status">Menyiapkan poster 1080 × 1350…</p>';
+    print.replaceChildren();
+    if (creating) return;
+    if (!imageUrl) {
+      creating = true;
+      try {
+        const blob = await createPoster(snap);
+        if (closed) return;
+        imageUrl = URL.createObjectURL(blob);
+      } catch {
+        if (!closed && mode === 'poster') {
+          stage.innerHTML = '<p class="aw-poster-note" role="alert">Poster belum bisa dibuat. Pilih lagi Poster 4:5 untuk mencoba ulang atau gunakan lembar A4.</p>';
+        }
+        return;
+      } finally {
+        creating = false;
+      }
+    }
+    if (mode !== 'poster') return;
+    const image = new Image();
+    image.src = imageUrl;
+    image.className = 'aw-poster';
+    const detail = classRows(summary.bahaya).map((r) => `${r.label} ${rowPct(r)}% (${km2(r.km2)} km²)`).join(', ');
+    image.alt = `Peta bahaya ${hazardNoun(summary.bahaya.id)} ${summary.wilayah.nama}. ${detail}. Sumber InaRISK BNPB.`;
+    stage.replaceChildren(image);
+    print.replaceChildren(image.cloneNode());
+    download.href = imageUrl;
+    download.hidden = false;
+  }
 
   // Skala pratinjau mengikuti lebar dialog.
   const scale = () => {
@@ -1092,9 +1105,27 @@ export function openInfographic(state, { onRetryTerrain } = {}) {
     const content = contentPages(snap);
     let pages = [...content, ...pageMethod(snap, content, false)];
     if (!fitPage(pages.at(-1), pages.length, pages.length).fits) pages = [...content, ...pageMethod(snap, content, true)];
-    sheets = { ringkas: [sheetHtml(snap)], seri: pages.map((page, i) => fitPage(page, i + 1, pages.length).html) };
+    sheets = { ringkas: [sheetHtml(snap)], seri: pages.map((page, i) => fitPage(page, i + 1, pages.length).html), faktor: [] };
     probe.innerHTML = '';
     dialog.querySelector('[data-mode="seri"]').textContent = `Seri ${sheets.seri.length} halaman`;
+    buildFactor();
+  }
+  // Seri faktor hanya ditawarkan bila ada halamannya (data faktor wilayah ini, longsor)
+  // dan gaya halamannya sudah dimuat; sebelum itu tombolnya tersembunyi.
+  function buildFactor() {
+    const factor = factorStyled ? factorSeries(snap) : [];
+    sheets.faktor = factor.map((page, i) => fitPage(page, i + 1, factor.length).html);
+    probe.innerHTML = '';
+    const factorButton = dialog.querySelector('[data-mode="faktor"]');
+    // Label panjang di layar lebar, label pendek di HP (bilahnya dua baris di sana).
+    factorButton.setAttribute('aria-label', `Seri faktor ${sheets.faktor.length} halaman`);
+    factorButton.innerHTML = `<span class="fks-long">Seri faktor ${sheets.faktor.length} halaman</span><span class="fks-short" aria-hidden="true">Faktor ${sheets.faktor.length} hal.</span>`;
+    factorButton.hidden = !sheets.faktor.length;
+    // Dengan empat pilihan bentuk, pilihannya pindah ke baris kedua bilah supaya judul
+    // dialog tidak terjepit (styles/faktor-halaman.css).
+    dialog.querySelector('.aw-dialog__mode').classList.toggle('fks-four', sheets.faktor.length > 0);
+    dialog.querySelector('.aw-dialog__bar').classList.toggle('fks-wide', sheets.faktor.length > 0);
+    if (mode === 'faktor' && !sheets.faktor.length) mode = 'seri';
   }
   // Halaman yang sedang terlihat paling atas di pratinjau (kunci halaman seri).
   const pageInView = () => {
@@ -1105,11 +1136,22 @@ export function openInfographic(state, { onRetryTerrain } = {}) {
   // Pratinjau dan salinan cetak selalu memuat lembar yang sama.
   function show(which, { page = null } = {}) {
     mode = which;
+    for (const button of dialog.querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    dialog.querySelector('[data-action="print"]').hidden = mode === 'poster';
+    download.hidden = true;
+    renderNote();
+    if (mode === 'poster') {
+      document.title = `${fileTitle}, poster 4×5`;
+      stage.scrollTop = 0;
+      showPoster();
+      return;
+    }
     stage.innerHTML = sheets[mode].map((html) => `<div class="aw-dialog__scaler">${html}</div>`).join('');
     print.innerHTML = sheets[mode].join('');
-    for (const button of dialog.querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
     // Nama berkas PDF mengikuti judul dokumen selama pratinjau terbuka.
-    document.title = mode === 'seri' ? `${fileTitle}, seri ${sheets.seri.length} halaman` : fileTitle;
+    if (mode === 'seri') document.title = `${fileTitle}, seri ${sheets.seri.length} halaman`;
+    else if (mode === 'faktor') document.title = `${fileTitle}, seri faktor ${sheets.faktor.length} halaman`;
+    else document.title = fileTitle;
     scale();
     const target = page ? stage.querySelector(`.aw-sheet[data-page="${page}"]`)?.parentElement : null;
     stage.scrollTop = target ? Math.max(0, target.offsetTop - stage.offsetTop - 12) : 0;
@@ -1151,6 +1193,12 @@ export function openInfographic(state, { onRetryTerrain } = {}) {
       } else if (overlapState === 'gagal') items.push({ id: 'gabungan', kind: 'gagal', text: 'Luas gabungan kelas tinggi banjir dan longsor gagal dimuat, jadi lembar ini tanpa angka itu.' });
       else items.push({ id: 'gabungan', kind: 'memuat', text: 'Luas gabungan kelas tinggi banjir dan longsor masih dihitung, jadi lembar ini belum memuatnya.' });
     }
+    // Berkas faktor (berkas statis) biasanya sudah ada saat pratinjau dibuka; bila baru
+    // tiba sesudahnya, seri faktor ditawarkan lewat tombol yang sama.
+    if (!snap.faktor && now?.faktor && snap.summary.bahaya.id === 'longsor') {
+      refresh ??= 'Perbarui lembar';
+      items.push({ id: 'faktor', kind: 'tiba', text: 'Lima parameter fisik wilayah ini selesai dimuat sesudah pratinjau ini dibuka. Seri faktor bisa ditambahkan.' });
+    }
     const shownRun = snap.summary.indikasi.run?.id;
     if (now && live.newRun && live.newRun !== shownRun) {
       items.push({ id: 'run', kind: 'run', text: `Indikasi baru sudah dihitung (run ${Number(live.newRun)}). Lembar ini tetap memakai run ${Number(shownRun)}; untuk memakai run baru, tutup pratinjau ini lalu tekan Perbarui di panel.` });
@@ -1165,6 +1213,10 @@ export function openInfographic(state, { onRetryTerrain } = {}) {
   let confirmedAt = '';
   const signature = (items) => items.map((item) => `${item.id}:${item.kind}`).join('|');
   function renderNote() {
+    if (mode === 'poster') {
+      note.hidden = true;
+      return;
+    }
     const { items, refresh } = describe();
     if (confirmation && signature(items) !== confirmedAt) confirmation = '';
     const lines = [confirmation ? `<p data-note="diperbarui">${escapeHtml(confirmation)}</p>` : '', ...items.map((item) => `<p data-note="${item.id}" data-kind="${item.kind}">${escapeHtml(item.text)}</p>`)].join('');
@@ -1194,11 +1246,12 @@ export function openInfographic(state, { onRetryTerrain } = {}) {
   function refreshSheets() {
     const now = fresh();
     if (!now) return;
-    const before = { pages: sheets.seri.length, terrain: terrainPart(snap).state, overlap: Boolean(snap.overlap) };
+    const before = { pages: sheets.seri.length, terrain: terrainPart(snap).state, overlap: Boolean(snap.overlap), factor: sheets.faktor.length };
     snap = {
       ...snap,
       ...(now.terrainState === 'siap' && snap.terrainState !== 'siap' ? { terrain: now.terrain, terrainState: 'siap', terrainReason: null } : {}),
       ...(now.overlap && !snap.overlap ? { overlap: now.overlap, overlapState: 'siap' } : {}),
+      ...(now.faktor && !snap.faktor ? { faktor: now.faktor } : {}),
     };
     const page = pageInView();
     const scrollTop = stage.scrollTop;
@@ -1208,6 +1261,7 @@ export function openInfographic(state, { onRetryTerrain } = {}) {
     const added = [];
     if (before.terrain !== 'ada' && terrainPart(snap).state === 'ada') added.push('halaman medan');
     if (!before.overlap && snap.overlap) added.push('luas gabungan banjir dan longsor');
+    if (!before.factor && sheets.faktor.length) added.push(`seri faktor ${sheets.faktor.length} halaman`);
     confirmation = `Diperbarui: seri kini ${sheets.seri.length} halaman${sheets.seri.length === before.pages ? ' (jumlahnya tetap)' : ''}${added.length ? `, memuat ${added.join(' dan ')}` : ''}.`;
     confirmedAt = signature(describe().items);
     renderNote();
@@ -1219,6 +1273,7 @@ export function openInfographic(state, { onRetryTerrain } = {}) {
 
   function cleanup() {
     closed = true;
+    if (imageUrl) URL.revokeObjectURL(imageUrl);
     observer.disconnect();
     root.classList.remove('has-sheet');
     document.title = previousTitle;
@@ -1258,7 +1313,14 @@ export function openInfographic(state, { onRetryTerrain } = {}) {
   dialog.showModal();
   build();
   show('ringkas');
-  renderNote();
   active = handle;
+  // Gaya seri faktor biasanya sudah siap pada pembukaan kedua dan seterusnya; pada
+  // pembukaan pertama pilihannya muncul begitu gayanya selesai dimuat.
+  if (!factorStyled) {
+    factorStylesReady.then(() => {
+      factorStyled = true;
+      if (!closed) buildFactor();
+    });
+  }
   return handle;
 }
