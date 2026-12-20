@@ -14,7 +14,7 @@ import {
   tumpangTindih,
   ukuranGeometri,
 } from '../risk/analisis-wilayah.js';
-import { buatPemuatMedan } from '../risk/medan-kelas.js';
+import { buatLayananMedan, waktuMedan } from '../risk/medan-layanan.js';
 import { createOutlookLoader } from './outlook.js';
 
 const SATU_JAM_MS = 60 * 60 * 1000;
@@ -83,8 +83,10 @@ const TIDAK_ADA = { error: 'Kab/kota dengan kode itu tidak ditemukan' };
 
 // loadOutlook() → indikasi run terakhir atau null; di aplikasi ini pemuat yang sama
 // dengan /api/outlook (app.js), supaya run dan jendela harinya selalu sama.
-// ambilUbin(z, x, y) → Buffer PNG ubin elevasi; hanya diganti untuk pengujian.
-export function createAnalisisWilayahRouter({ loadOutlook = createOutlookLoader(), now = () => new Date(), ambilUbin } = {}) {
+// ambilUbin(z, x, y) → Buffer PNG ubin elevasi, simpananMedan (tempat hasil medan
+// disimpan; null = tidak disimpan), dan catatMedan (penerima baris catatan waktu)
+// hanya diganti untuk pengujian.
+export function createAnalisisWilayahRouter({ loadOutlook = createOutlookLoader(), now = () => new Date(), ambilUbin, simpananMedan, catatMedan } = {}) {
   const router = Router();
 
   // Bagian yang hanya berubah saat seed ulang disimpan terpisah dari indikasi, yang
@@ -101,8 +103,14 @@ export function createAnalisisWilayahRouter({ loadOutlook = createOutlookLoader(
   // Hanya berubah saat seed ulang, dan menghitungnya butuh beberapa detik di server kecil.
   const nasional = memoize(() => muatRujukanNasional(), SATU_HARI_MS);
   // Medan tidak berubah dan kelas hanya berubah saat seed ulang; hasilnya kecil (±2 KB
-  // per wilayah, untuk kedua bahaya sekaligus).
-  const medan = memoize(buatPemuatMedan({ ambilUbin, sekarang: () => now().getTime() }), SATU_HARI_MS, { maxEntries: MAKS_MEDAN_TERSIMPAN });
+  // per wilayah, untuk kedua bahaya sekaligus). Di balik simpanan memori ini hasilnya
+  // juga disimpan di basis data (risk/medan-layanan.js), jadi tiap wilayah dihitung
+  // sekali saja walau API dimulai ulang.
+  const medan = memoize(
+    buatLayananMedan({ ambilUbin, sekarang: () => now().getTime(), simpanan: simpananMedan, tulis: catatMedan }),
+    SATU_HARI_MS,
+    { maxEntries: MAKS_MEDAN_TERSIMPAN },
+  );
 
   // Hitungan yang melewati batas waktu dijawab 503 dengan pesan yang bisa ditampilkan;
   // galat lain diteruskan ke penangan galat aplikasi (500 tanpa rincian).
@@ -176,6 +184,9 @@ export function createAnalisisWilayahRouter({ loadOutlook = createOutlookLoader(
     const hasil = await atau503(res, medan(minta.kode));
     if (hasil === undefined) return;
     if (!hasil) return res.status(404).json(TIDAK_ADA);
+    // Dari mana jawaban ini dan berapa lama tiap tahapnya (lihat waktuMedan).
+    const waktu = waktuMedan(hasil);
+    if (waktu) res.set('Server-Timing', waktu);
     res.set('Cache-Control', 'public, max-age=3600').json(hasil[minta.bahaya]);
   });
 

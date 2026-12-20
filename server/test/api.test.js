@@ -51,6 +51,8 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
         calls.ubin++;
         return ubinPalsu(...args);
       },
+      // Satu baris catatan waktu per hitungan medan; tidak ditulis ke keluaran uji.
+      catatMedan: () => {},
     },
     route: {
       valhalla: (...args) => routeFakes.valhalla(...args),
@@ -177,7 +179,7 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
     const { migrate } = await import('../db/migrate.js');
     await migrate();
     await pool.query(
-      'TRUNCATE events, volcanoes, sync_logs, faults, wilayah, wilayah_bahaya, titik_pantau, bahaya_raster, indikasi_run, indikasi_wilayah, indikasi_hari, glofas_thresholds, cap_alerts, cap_alert_wilayah, notifications, facilities, synop_reports, api_keys, api_usage, push_subscriptions, push_deliveries, asisten_log',
+      'TRUNCATE events, volcanoes, sync_logs, faults, wilayah, wilayah_bahaya, titik_pantau, bahaya_raster, medan_kelas, indikasi_run, indikasi_wilayah, indikasi_hari, glofas_thresholds, cap_alerts, cap_alert_wilayah, notifications, facilities, synop_reports, api_keys, api_usage, push_subscriptions, push_deliveries, asisten_log',
     );
     ({ syncEarthquakes } = await import('../src/jobs/sync-earthquakes.js'));
     ({ syncVolcanoes } = await import('../src/jobs/sync-volcanoes.js'));
@@ -2765,6 +2767,193 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
         assert.deepEqual([pulih.status, pulih.body.status, pulih.body.seluruh.sel], [200, 'ada', 400]);
         assert.deepEqual(pulih.body.seluruh.elevasi_m, { q1: 40, median: 40, q3: 40 });
         assert.ok(calls.ubin > sebelum);
+      });
+
+      describe('hasil disimpan di basis data', () => {
+        // API yang baru dimulai (memori kosong) di atas basis data yang sama, dengan
+        // penghitung ubin dan catatan waktunya sendiri.
+        // tundaMs = lama tiap ubin "diambil".
+        const apiBaru = async ({ elevasi = bidang, tundaMs = 0, ...opsi } = {}) => {
+          const { createApp } = await import('../src/app.js');
+          const hitung = { ubin: 0 };
+          const catatan = [];
+          const ambilUbin = async (_z, x, y) => {
+            hitung.ubin++;
+            if (tundaMs) await new Promise((resolve) => setTimeout(resolve, tundaMs));
+            if (elevasi instanceof Error) throw elevasi;
+            return ubinTerrarium(x, y, elevasi);
+          };
+          const app = createApp({ services: { ...services, analisisWilayah: { now: () => analysisNow, ambilUbin, catatMedan: (baris) => catatan.push(baris), ...opsi } } }).listen(0);
+          const minta = async (path) => {
+            const res = await fetch(`http://localhost:${app.address().port}/api${path}`);
+            return { status: res.status, waktu: res.headers.get('server-timing'), teks: await res.text() };
+          };
+          return { minta, hitung, catatan, tutup: () => new Promise((resolve) => app.close(resolve)) };
+        };
+        const baris = async (kode) => (await pool.query('SELECT versi, hasil, lama_ms FROM medan_kelas WHERE kode = $1', [kode])).rows[0];
+        const persegi = (w, s, e, n) => `ST_Multi(ST_MakeEnvelope(${w}, ${s}, ${e}, ${n}, 4326))`;
+        const LERENG = '/analisis-wilayah/96.07/medan?bahaya=longsor';
+        // Teks jawaban yang dihitung, untuk dibandingkan dengan jawaban dari simpanan.
+        let teksDihitung;
+
+        before(async () => {
+          // Kota Simpan: persegi 0,05° di dalam raster longsor Kota Lereng (kolom 1–10 tinggi).
+          await pool.query(`
+            INSERT INTO wilayah (kode, nama, tingkat, induk_kode, titik, geom) VALUES
+              ('96.07', 'Kota Simpan', 'kota', '96', ST_SetSRID(ST_MakePoint(122.025, -3.025), 4326), ${persegi(122, -3.05, 122.05, -3)}),
+              ('96.08', 'Kota Gagal', 'kota', '96', ST_SetSRID(ST_MakePoint(122.075, -3.025), 4326), ${persegi(122.05, -3.05, 122.1, -3)})`);
+        });
+
+        test('hitungan pertama membawa catatan waktu tiap tahap dan tersimpan; sesudah itu dijawab dari memori', async () => {
+          // Tiap ubin butuh 80 ms, supaya lama mengambil ubin terlihat di catatan waktunya.
+          const api = await apiBaru({ tundaMs: 80 });
+          try {
+            assert.equal(await baris('96.07'), undefined);
+            const pertama = await api.minta(LERENG);
+            assert.equal(pertama.status, 200);
+            teksDihitung = pertama.teks;
+            const body = JSON.parse(pertama.teks);
+            assert.deepEqual([body.status, body.seluruh.sel, body.ubin], ['ada', 100, api.hitung.ubin]);
+            // Lama seluruhnya = mengambil ubin + sisanya (basis data, hitung, antre).
+            const waktu = pertama.waktu.match(/^medan;desc="hitung";dur=(\d+), ubin;desc="(\d+) ubin (\d+) percobaan";dur=(\d+), lain;dur=(\d+)$/);
+            assert.ok(waktu, pertama.waktu);
+            const [total, ubin, percobaan, ubinMs, lainMs] = waktu.slice(1).map(Number);
+            assert.deepEqual([ubin, percobaan, ubinMs + lainMs], [body.ubin, body.ubin, total]);
+            // Ubin diambil serentak: paling cepat satu kali 80 ms, dan tidak lebih lama dari seluruhnya.
+            assert.ok(ubinMs >= 70 && ubinMs <= total, `ubin ${ubinMs} ms dari ${total} ms`);
+            assert.equal(api.catatan.length, 1);
+            assert.match(api.catatan[0], new RegExp(`^Medan 96\\.07 dihitung ${total} ms: ubin ${ubinMs} ms \\(${ubin} ubin, ${ubin} percobaan\\), lain ${lainMs} ms$`));
+            // Baris tersimpan memuat kedua bahaya, persis seperti yang dikirim.
+            const tersimpan = await baris('96.07');
+            assert.deepEqual(tersimpan.hasil.longsor, body);
+            assert.equal(tersimpan.hasil.banjir.bahaya, 'banjir');
+            assert.equal(tersimpan.lama_ms, total);
+            assert.match(tersimpan.versi, /^[0-9a-f]{64}$/);
+            // Permintaan berikutnya, juga untuk bahaya lain: dari memori, tanpa ubin dan tanpa catatan baru.
+            const sebelum = api.hitung.ubin;
+            for (const path of [LERENG, '/analisis-wilayah/96.07/medan?bahaya=banjir']) assert.equal((await api.minta(path)).waktu, 'medan;desc="memori"', path);
+            assert.deepEqual([api.hitung.ubin, api.catatan.length], [sebelum, 1]);
+          } finally {
+            await api.tutup();
+          }
+        });
+
+        test('API yang dimulai ulang menjawab dari basis data, tanpa mengambil ubin, dengan teks yang sama', async () => {
+          const baru = await apiBaru();
+          try {
+            const kini = await baru.minta(LERENG);
+            assert.deepEqual([kini.status, baru.hitung.ubin, baru.catatan.length], [200, 0, 0]);
+            assert.match(kini.waktu, /^medan;desc="simpanan";dur=\d+$/);
+            // Urutan kunci dan angkanya sama persis dengan jawaban yang dihitung test sebelumnya.
+            assert.equal(kini.teks, teksDihitung);
+            assert.equal((await baru.minta(LERENG)).waktu, 'medan;desc="memori"');
+            // Bahaya kedua dari baris yang sama.
+            const banjir = JSON.parse((await baru.minta('/analisis-wilayah/96.07/medan?bahaya=banjir')).teks);
+            assert.deepEqual([banjir.bahaya, banjir.seluruh.sel, baru.hitung.ubin], ['banjir', 100, 0]);
+          } finally {
+            await baru.tutup();
+          }
+        });
+
+        test('simpanan hanya dipakai selama raster dan batas wilayahnya sama; bila berubah dihitung lagi dan ditimpa', async () => {
+          const versiAwal = (await baris('96.07')).versi;
+          // Raster kelas berubah (seed ulang): satu petak banjir baru, jauh dari wilayah uji.
+          const { rows } = await pool.query(
+            "INSERT INTO bahaya_raster (hazard, rast) VALUES ('banjir', ST_AddBand(ST_MakeEmptyRaster(4, 4, 100.0, 5.0, 0.005, -0.005, 0, 0, 4326), '8BUI'::text, 2, 0)) RETURNING rid",
+          );
+          let api = await apiBaru();
+          try {
+            const ulang = await api.minta(LERENG);
+            assert.match(ulang.waktu, /^medan;desc="hitung"/);
+            assert.ok(api.hitung.ubin > 0, 'raster berubah: dihitung lagi');
+            const versiRaster = (await baris('96.07')).versi;
+            assert.notEqual(versiRaster, versiAwal);
+
+            // Batas wilayah berubah: separuh barat saja, jadi 5 × 10 sel.
+            await pool.query(`UPDATE wilayah SET geom = ${persegi(122, -3.05, 122.025, -3)} WHERE kode = '96.07'`);
+            await api.tutup();
+            api = await apiBaru();
+            const sempit = await api.minta(LERENG);
+            assert.match(sempit.waktu, /^medan;desc="hitung"/);
+            assert.equal(JSON.parse(sempit.teks).seluruh.sel, 50);
+            const versiBatas = (await baris('96.07')).versi;
+            assert.ok(versiBatas !== versiRaster && versiBatas !== versiAwal);
+
+            // Tidak ada yang berubah lagi: API berikutnya membaca baris yang baru itu.
+            await api.tutup();
+            api = await apiBaru();
+            const tetap = await api.minta(LERENG);
+            assert.match(tetap.waktu, /^medan;desc="simpanan"/);
+            assert.deepEqual([JSON.parse(tetap.teks).seluruh.sel, api.hitung.ubin], [50, 0]);
+          } finally {
+            await api.tutup();
+            await pool.query('DELETE FROM bahaya_raster WHERE rid = $1', [rows[0].rid]);
+          }
+        });
+
+        test('elevasi yang gagal diambil tidak disimpan', async () => {
+          const api = await apiBaru({ elevasi: new Error('HTTP 503 dari https://contoh.invalid/ubin.png') });
+          const galat = console.error;
+          console.error = () => {};
+          try {
+            const gagal = await api.minta('/analisis-wilayah/96.08/medan?bahaya=longsor');
+            assert.deepEqual([gagal.status, gagal.waktu, JSON.parse(gagal.teks).reason], [503, null, 'elevasi_tidak_tersedia']);
+            assert.ok(api.hitung.ubin > 0);
+            assert.equal(await baris('96.08'), undefined);
+            assert.equal(api.catatan.length, 0);
+          } finally {
+            console.error = galat;
+            await api.tutup();
+          }
+        });
+
+        test('simpanan yang tidak bisa dibaca atau ditulis tidak menggagalkan jawaban; masalahnya dicatat sekali', async () => {
+          const rusak = {
+            baca: async () => {
+              throw new Error('relation "medan_kelas" does not exist');
+            },
+            simpan: async () => {
+              throw new Error('tidak boleh dipanggil: sidiknya tidak terbaca');
+            },
+          };
+          const hanyaBaca = {
+            baca: async () => ({ versi: 'sidik-uji', hasil: null }),
+            simpan: async () => {
+              throw new Error('cannot execute INSERT in a read-only transaction');
+            },
+          };
+          const keluhan = [];
+          const galat = console.error;
+          console.error = (...isi) => keluhan.push(isi.join(' '));
+          const apis = [await apiBaru({ simpananMedan: rusak }), await apiBaru({ simpananMedan: hanyaBaca }), await apiBaru({ simpananMedan: null })];
+          try {
+            for (const api of apis) {
+              // Dua wilayah per API: keluhannya tetap satu.
+              for (const kode of ['96.07', '96.08']) {
+                const jawab = await api.minta(`/analisis-wilayah/${kode}/medan?bahaya=longsor`);
+                assert.equal(jawab.status, 200);
+                assert.match(jawab.waktu, /^medan;desc="hitung"/);
+              }
+              assert.ok(api.hitung.ubin > 0);
+            }
+            assert.deepEqual(keluhan.map((isi) => isi.match(/^Simpanan medan tidak bisa (\w+)/)?.[1]), ['dibaca', 'ditulis']);
+            // Tanpa simpanan (null) dan dengan simpanan rusak, baris Kota Gagal tidak pernah tertulis.
+            assert.equal(await baris('96.08'), undefined);
+          } finally {
+            console.error = galat;
+            await Promise.all(apis.map((api) => api.tutup()));
+          }
+        });
+
+        test('kab/kota yang tidak ada dijawab 404 tanpa menghitung apa pun', async () => {
+          const api = await apiBaru();
+          try {
+            const tiada = await api.minta('/analisis-wilayah/96.99/medan?bahaya=longsor');
+            assert.deepEqual([tiada.status, tiada.waktu, api.hitung.ubin, api.catatan.length], [404, null, 0, 0]);
+          } finally {
+            await api.tutup();
+          }
+        });
       });
 
       // Test terakhir di berkas ini: raster banjir dihapus dan tidak dipasang lagi.
