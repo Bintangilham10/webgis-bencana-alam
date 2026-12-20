@@ -108,7 +108,7 @@ Cara hitungnya (`server/src/risk/medan-kelas.js`, rute `GET /api/analisis-wilaya
 3. **Elevasi.** Terrain Tiles (sumber yang sama dengan tampilan 3D; di Indonesia dari SRTM), pada **zoom 10 untuk semua wilayah**, piksel ±153 m. Satu zoom dipakai karena lereng bergantung pada resolusi dan angka antarwilayah harus sebanding. Piksel laut (elevasi negatif) dihitung 0 m. Server tidak punya pustaka gambar, jadi ubin PNG diurai dengan pengurai kecil di atas zlib bawaan Node.
 4. **Lereng.** Metode Horn pada jendela 3 × 3 piksel, dalam derajat.
 5. **Ringkasan.** Tiap sel mendapat rata-rata elevasi dan lereng dari piksel yang pusatnya di dalam tapaknya (±13 piksel); tiap kelas diringkas dengan nilai tengah dan kuartil dari nilai per sel. Kelas dengan kurang dari 30 sel hanya dilaporkan jumlahnya.
-6. **Sekali untuk dua bahaya.** Elevasi satu wilayah diambil sekali; yang berbeda antara longsor dan banjir hanya kelas di tiap sel. Hasilnya disimpan 24 jam.
+6. **Sekali untuk dua bahaya.** Longsor dan banjir memakai elevasi yang sama, dengan kelas masing-masing di tiap sel. API menyimpan hasil per kabupaten atau kota di memori hingga 24 jam dan di tabel `medan_kelas` (migrasi 015). Saat hasil tidak ada lagi di memori, termasuk setelah API dimulai ulang, server memeriksa versi raster kelas, batas wilayah, dan metode perhitungan. Jika ketiganya masih cocok, hasil tersimpan bisa dipakai tanpa mengunduh ulang ubin. Jika tabel belum tersedia, API tetap bisa menghitung dan menyimpan hasil di memori.
 
 Di panel, tiap kelas digambar sebagai satu baris pada sumbu yang sama: batang dari kuartil pertama sampai ketiga, garis tegak di nilai tengah, dan nilai tengahnya ditulis di kanan. Lereng disebut lebih dulu untuk longsor, ketinggian lebih dulu untuk banjir. Ada tampilan tabel dan tautan ke data JSON-nya, dan Terrain Tiles masuk daftar sumber data panel bila bagian ini memang memuat angka (bagian 2.11.1). Warna batang adalah warna kelas di peta, bukan palet baru. Pemeriksa palet meluluskan keterbedaannya untuk buta warna (selisih terkecil antarwarna bersebelahan 14,0) dan kontrasnya terhadap panel gelap, tetapi menandai kuning sebagai terlalu terang untuk palet kategorikal (kontras 1,55 terhadap latar putih) dan abu-abu "tanpa kelas" sebagai tak berwarna, yang memang disengaja. Karena itu tiap baris tetap berlabel teks, batangnya bergaris tepi, dan tabelnya tersedia.
 
@@ -648,9 +648,26 @@ Arsip harus sesuai tahun, bulan dan nomor dasarian yang diminta. Aplikasi menand
 
 **Takarir untuk rekaman.** Pilih **Unduh takarir SRT** di adegan penutup untuk menyimpan teks seluruh cerita. Saat rekaman SIGAP aktif, waktu mengikuti durasi klip dan tempo yang dipilih. Dalam mode lain, aplikasi memperkirakan waktu baca dari panjang teks. Suara browser, waktu pemuatan, jeda manual, dan perubahan tempo bisa membuat waktunya berbeda dari rekaman layar. Sesuaikan di penyunting video bila perlu. Takarir menyimpan teks peta pada saat cerita dibuka, termasuk periode indikasinya.
 
+**Poster.** Buka **Infografis → Poster 4:5 → Unduh PNG**. Poster 1.080 × 1.350 piksel dibuat di browser dari batas dan poligon yang sudah dimuat. Proyeksi serta skala batang pada lintang tengah sama dengan versi A4. Poster memuat kelas InaRISK, batas wilayah, luas, persentase, arah utara, sumber dan tanggal pengolahan. Peta kecil menunjukkan letak di provinsi bila batas provinsi tersedia. Perhitungan medan dan indikasi tiga hari tidak ikut dalam poster, sehingga unduhan tidak perlu menunggu keduanya.
+
+Contoh dari basis data lokal untuk bahaya tanah longsor memperlihatkan mengapa luas kelas dan cakupan data perlu dibaca bersama.
+
+| Wilayah | Yang terlihat di poster |
+|---|---|
+| Kota Padang | Kelas tinggi 38,8% atau 271,1 km² dari luas wilayah 698,2 km² |
+| Kabupaten Batanghari | Kelas tinggi kurang dari 0,1% dengan luas 1,92 km² |
+| Kota Banjarbaru | Kelas tinggi 0,0 km². Luas kelas rendah positif dan kurang dari 0,01 km² |
+| Kabupaten Administrasi Kepulauan Seribu | Temuan utama menampilkan 100,0% tanpa kelas. Indeks nol atau nilai kosong pada raster tidak menjamin keamanan lokasi |
+
+**Waktu pemuatan medan.** Pemeriksaan ketersediaan raster dan luas wilayah memakai satu kueri. Server memproses hingga enam ubin berbeda sekaligus. Setiap ubin yang selesai langsung memberi tempat untuk ubin berikutnya. Jika respons belum tiba setelah 2,5 detik, server dapat memulai permintaan cadangan untuk ubin yang sama. Batasnya empat percobaan dan 15 detik per ubin. Jika satu ubin gagal diperoleh, server berhenti mengambil ubin baru dan menunggu pekerjaan yang masih berjalan sebelum memproses wilayah berikutnya.
+
+Dalam satu uji ulang di laptop, kedua cara memakai 52 berkas PNG Merauke dan rekaman jeda respons yang sama. Pengambilan dan penguraian ubin berlangsung 14,47 detik dengan kelompok tetap dan 8,57 detik dengan antrean baru. Hasil elevasi setiap ubin identik. Pemeriksaan terpisah atas ringkasan banjir dan longsor di Padang, Kepulauan Seribu, dan Merauke juga memberi hasil yang sama sebelum dan sesudah perubahan. Angka waktu ini hanya mencakup tahap ubin dalam simulasi lokal. Waktu permintaan pertama di server produksi masih perlu diukur. Untuk itu tiap jawaban rute medan membawa header `Server-Timing` yang menyebut asalnya (dihitung, dari tabel `medan_kelas`, atau dari memori) dan lama tiap tahapnya. Cara membacanya ada di [deploy/README.md](../deploy/README.md), dan `npm run medan` di `e2e/` menuliskannya per wilayah.
+
+**Cakupan pengujian lokal, 14–15 Desember.** Seluruh 356 tes server dan 96 tes skrip lulus. Tes server berjalan dengan basis data uji terpisah. Untuk Analisis Wilayah, 39 skenario Chrome desktop, 9 skenario emulasi HP Android di Chrome dan 2 skenario Edge lulus. Uji Edge mencakup presentasi dengan suara tiruan dan unduhan poster. Browser memakai API lokal dengan akses baca ke data wilayah dan salinan ubin elevasi. Setelah keterangan elevasi dipindahkan ke kiri atas agar tidak tertutup kartu, 11 skenario terkait dijalankan ulang dan lulus. Pengujian ini belum mencakup HP fisik atau pengukuran kinerja rilis baru di produksi.
+
 ## 3. Evaluasi suara narasi
 
-Di Cerita Peta, tekan **Suara** atau tombol `M` untuk mendengar narasi. Pada browser yang mendukung MP3, pemutar memilih **Pria · SIGAP** untuk Kota Padang (13.71) dan **Pria · Akrab** untuk wilayah lain. Wilayah utama menentukan suara, termasuk saat membandingkan dua wilayah. Jika ada suara Indonesia dari browser, gunakan menu **Pilih narator** untuk beralih saat memutar atau menjeda cerita. Suara perangkat dapat membacakan seluruh teks yang berubah mengikuti data. Bila hanya tersedia suara daring, pilihan itu menyebutkan bahwa teks dikirim ke layanan suara browser. Jika audio gagal, teks tetap berjalan.
+Di Cerita Peta, tekan **Suara** atau tombol `M` untuk mendengar narasi. Pada browser yang mendukung MP3, pemutar memakai rekaman, dan menu narator menamainya **Pria · SIGAP** untuk semua wilayah. Kota Padang (13.71) punya rekamannya sendiri. Wilayah lain memakai rekaman umum, yang di kode dan di bagian 3.2 bernama Akrab. Keterangan di kartu membedakan keduanya: "Suara pria untuk Kota Padang" atau "Suara pria SIGAP". Wilayah utama menentukan rekaman yang dipakai, termasuk saat membandingkan dua wilayah. Jika ada suara Indonesia dari browser, gunakan menu **Pilih narator** untuk beralih saat memutar atau menjeda cerita. Suara perangkat dapat membacakan seluruh teks yang berubah mengikuti data. Bila hanya tersedia suara daring, pilihan itu menyebutkan bahwa teks dikirim ke layanan suara browser. Jika audio gagal, teks tetap berjalan.
 
 Pilihan yang ditelusuri. Kolom-kolomnya dibaca dari sumber di bagian 8 oleh agen riset pada 14 Desember 2026; tidak ada yang dijalankan atau didengarkan.
 
@@ -810,18 +827,18 @@ Sebagai fitur (bagian 2.6) angka ini sudah masuk panel dan adegan "Bentuk medan"
 
 ## 5. Infografis: format lain dan seri
 
-Yang ada: satu lembar A4 potret yang dicetak atau disimpan sebagai PDF lewat dialog cetak browser.
+Dialog Infografis menyediakan satu lembar A4, seri A4, dan poster PNG. Untuk tanah longsor di wilayah yang punya berkas faktor, dialog juga menawarkan seri faktor. Satu lembar A4 tetap menjadi pilihan awal.
 
 | Usulan | Bisa dengan yang ada? | Catatan |
 |---|---|---|
-| Potret 4:5 (1.080 × 1.350 px) untuk media sosial | Ya | Lembarnya HTML dan petanya SVG mandiri, jadi tata letak kedua tinggal disusun. Ekspor PNG perlu merender lembar ke kanvas; font harus disematkan supaya hasilnya sama di semua perangkat |
+| Potret 4:5 (1.080 × 1.350 px) untuk media sosial | **Sudah dibangun** (bagian 2.16) | Digambar di kanvas setelah font siap. Pratinjau dan unduhan memakai berkas PNG yang sama |
 | Salindia 16:9 | Ya | Untuk presentasi: satu angka, satu peta |
 | Seri beberapa halaman dari data yang ada | **Sudah dibangun** (bagian 2.9, ditata ulang di 2.11.2) | Tiga sampai enam halaman, bergantung data: temuan, peta kelas, dan yang terbaca dari data; bidang terluas; kelas terhadap medan; catatan longsor terhadap kelas; indikasi tiga hari dan cara hitungnya; metode, batas tafsir, sumber yang dipakai, dan yang tidak dimuat |
 | Halaman medan (lereng dan ketinggian per kelas) | **Sudah dibangun**, sebagai halaman seri | |
-| Seri sepuluh halaman dengan lima parameter | Belum | Menunggu sumber bobot dan data tanah (4.2, 4.3). Halaman lima parameter tidak dibuat dari data yang tidak ada |
+| Seri sepuluh halaman dengan lima parameter | **Sudah dibangun tanpa indeks berbobot** (15 Desember, [faktor-kerawanan-longsor.md](faktor-kerawanan-longsor.md)) | Sampai sepuluh halaman: alur pengolahan, tabel skor rujukan, satu peta per parameter, tabulasi silang dengan kelas InaRISK, dan penutup. Halaman hanya dibuat bila datanya ada. Skor dan bobot tidak dijumlahkan menjadi indeks (4.2) |
 | Ekspor CSV catatan longsor | Ya | Kelas, tahun, dan sumber tiap catatan |
 
-Seri sudah dibangun lebih dulu karena itulah yang paling dekat dengan contoh dari dosen dan seluruh datanya sudah ada. Berikutnya 4:5 dan CSV.
+Seri memuat metode dan sumber secara terperinci. Poster merangkum sebaran kelas satu wilayah dalam satu gambar.
 
 ## 6. Penilaian kritis
 
@@ -868,10 +885,10 @@ Seri sudah dibangun lebih dulu karena itulah yang paling dekat dengan contoh dar
 
 | Tahap | Isi | Prasyarat |
 |---|---|---|
-| 2 (selesai dibangun, menunggu commit dan deploy) | Tata letak HP, cerita sebagai panggung, bidang terluas, gerak kamera | Dilihat pemilik proyek di HP sungguhan |
-| 3a (selesai dibangun, menunggu commit dan deploy) | Ketinggian dan lereng tiap kelas di panel dan di adegan "Bentuk medan" (bagian 2.6), kamera medan 3D (2.7) | Sesudah deploy: periksa bagian medan di produksi (sambungan ke sumber elevasi, waktu, memori) |
-| 3b (seri selesai dibangun, menunggu commit dan deploy) | Infografis berseri tiga sampai enam halaman (bagian 2.9). Belum: potret 4:5 dengan ekspor PNG, dan CSV catatan longsor | Untuk 4:5: cara merender lembar ke gambar dengan font yang tersemat |
-| Putaran tinjauan (selesai dibangun, menunggu commit dan deploy) | Keadaan dan "Perbarui seri" di dialog infografis, sumber menurut isi, halaman seri yang ditata ulang, temuan otomatis di panel, cerita, dan infografis, hujan satelit yang lebih ringan, uji lapisan yang menulis sebabnya (bagian 2.11) | Sesudah deploy: verifikasi bagian medan di produksi (bagian 2.12) |
+| 2 | Tata letak HP, cerita, bidang terluas dan gerak kamera tersedia. Mode presentasi dijelaskan di bagian 2.16 | Uji di HP sungguhan |
+| 3a | Ketinggian dan lereng tiap kelas tersedia di panel dan di adegan “Bentuk medan” (bagian 2.6), kamera 3D di bagian 2.7 | Ukur ulang waktu dan memori di produksi setelah perubahan antrean pada bagian 2.16 |
+| 3b | Infografis berseri tiga sampai enam halaman (bagian 2.9) dan poster PNG (bagian 2.16) | Ekspor CSV catatan longsor masih berupa usulan |
+| Putaran tinjauan | Pembaruan seri, sumber, temuan otomatis dan hujan satelit (bagian 2.11) | Hasil pemeriksaan produksi tercatat di bagian 2.14.6 dan 2.14.7 |
 | 3c | Pengaturan tempo dan takarir SRT tersedia. Uji dengar dijelaskan di bagian 3.1 | Mutu pelafalan dan pilihan sumber suara untuk publik masih perlu dinilai |
 | 4a | Analisis per DAS dengan batas resmi, dimulai dari DAS Kuranji | Keputusan cara memperoleh geometri (4.1); drafnya sudah ada, belum dikirim |
 | 4b | Indeks kerawanan eksperimental | Sumber bobot yang bisa dibaca dan padanan jenis tanah (4.2, 4.3); tanpa itu tidak dibangun |
