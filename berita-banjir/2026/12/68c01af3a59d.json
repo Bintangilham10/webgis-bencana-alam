@@ -1,0 +1,26 @@
+{
+  "guid": "CBMilAFBVV95cUxQZUZXcDEyVGpkUTdtRHpRMHpUTmRKaEFhUXVtcWI4akJWZDhCa3FyenZWMUktbWZzNUN4Y3hFMWxMQnRWTVJXQS1fNUswNXY1ajU5T29heW5XODZzbVFleWluSjEwTWRGeXZGM0cta2RObjA1YVB3VUxZb3JfMnBTRDNwN0xseTJIcXg1ZjA1RVRNa3p20gGaAUFVX3lxTE1CQjBqT1J2dUp5M1U0QWE1aHBZeGJEZTNSeHdQc19mX3RXY0dVTjQ2TkI0Yi1QN3R5VjhkREhNeUJUOGF6N0pzU0s0SUNsSUU4RUgzOV9YRXhzNEhqT2RYSEMzYllUMXVYdzVYVXp1dERfT2hweGtPeEVrYVY4S3dRWFZ4SjYtX0VCYXZqc1B1OFNGYjlHSjktX1E",
+  "title": "Titik Banjir Pasuruan Meluas ke Wilayah Timur - detikcom",
+  "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZUZXcDEyVGpkUTdtRHpRMHpUTmRKaEFhUXVtcWI4akJWZDhCa3FyenZWMUktbWZzNUN4Y3hFMWxMQnRWTVJXQS1fNUswNXY1ajU5T29heW5XODZzbVFleWluSjEwTWRGeXZGM0cta2RObjA1YVB3VUxZb3JfMnBTRDNwN0xseTJIcXg1ZjA1RVRNa3p20gGaAUFVX3lxTE1CQjBqT1J2dUp5M1U0QWE1aHBZeGJEZTNSeHdQc19mX3RXY0dVTjQ2TkI0Yi1QN3R5VjhkREhNeUJUOGF6N0pzU0s0SUNsSUU4RUgzOV9YRXhzNEhqT2RYSEMzYllUMXVYdzVYVXp1dERfT2hweGtPeEVrYVY4S3dRWFZ4SjYtX0VCYXZqc1B1OFNGYjlHSjktX1E?oc=5",
+  "source": "detikcom",
+  "source_url": "https://www.detik.com",
+  "published_at": "2026-12-20T03:45:55.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-20T05:00:52.492Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

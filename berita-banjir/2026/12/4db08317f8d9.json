@@ -1,0 +1,33 @@
+{
+  "guid": "CBMiygFBVV95cUxQZzVhMnFWZW1TUExfczRsT21nWkY4LXFnQV9nRHZRRXNJcURVbk5xT1pwa3ZPTV85VDZ4RHNWdENndXJoZDJ6d3JQbE5qZVFtSHhVS2dDLU9HRWIzTV9iY3JUMmlQWGw1VlVQajM1cU1kV0tIMmp1a3FFNG1CaGpscXFjang3bGU5ZzN0U1pYcU5POEkxaGJnN2hXdHZIbGZ0YldwdlVWaEZkOEtDMnB5THMzX1J6d3BWMV9PcUxjTzFyVkhMTTVZZUZn0gHPAUFVX3lxTE9wMlBqYkpPVXNfODMyZUVTeE5BZ2FXaXhmTFhYdUhlVlRidXNHQ25YVmx4SGdQbUF0WEVyRjQyMlNucE5wdUlkdkFaaGFyX3ZMRmtZaW9JdTg2MzdPSUEwQmhBVGxUa3o1RjBvZ2J0dlRjTXlYdGpSRWFlWVhyUW1kR3Z2ZkJ4LXZjcGNJRnBYMEdHWGtJQWVvbnlNc00zaWV2WHlzeDRFRUxIbTUzZXowUFdGUURBcW5PNVdvWWV2ZWZKNlRIVlNxZ2kyak9sVQ",
+  "title": "411 Rumah Terendam Banjir Bandang di Jambi, 7 Desa Sempat Terisolasi akibat Longsor - Urban Bandung - Urban Jabar",
+  "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQZzVhMnFWZW1TUExfczRsT21nWkY4LXFnQV9nRHZRRXNJcURVbk5xT1pwa3ZPTV85VDZ4RHNWdENndXJoZDJ6d3JQbE5qZVFtSHhVS2dDLU9HRWIzTV9iY3JUMmlQWGw1VlVQajM1cU1kV0tIMmp1a3FFNG1CaGpscXFjang3bGU5ZzN0U1pYcU5POEkxaGJnN2hXdHZIbGZ0YldwdlVWaEZkOEtDMnB5THMzX1J6d3BWMV9PcUxjTzFyVkhMTTVZZUZn0gHPAUFVX3lxTE9wMlBqYkpPVXNfODMyZUVTeE5BZ2FXaXhmTFhYdUhlVlRidXNHQ25YVmx4SGdQbUF0WEVyRjQyMlNucE5wdUlkdkFaaGFyX3ZMRmtZaW9JdTg2MzdPSUEwQmhBVGxUa3o1RjBvZ2J0dlRjTXlYdGpSRWFlWVhyUW1kR3Z2ZkJ4LXZjcGNJRnBYMEdHWGtJQWVvbnlNc00zaWV2WHlzeDRFRUxIbTUzZXowUFdGUURBcW5PNVdvWWV2ZWZKNlRIVlNxZ2kyak9sVQ?oc=5",
+  "source": "Urban Jabar",
+  "source_url": "https://bandung.urbanjabar.com",
+  "published_at": "2026-12-19T09:18:59.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-20T05:00:52.492Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}

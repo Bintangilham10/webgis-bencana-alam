@@ -1,0 +1,26 @@
+{
+  "guid": "CBMisAFBVV95cUxQWkdIakNhVFFvc2oxU29ZTlUwMFVra043bGNhRWpvNHNPQUFGU2xQQUZ6bUVFNWItTUJnTG16Nmp6TUhLWTFsUUxPQWpvNkcwZkJLX3R2RDVBeGVtbVVuU1R5TFotUl8yMVpJdE9WMFlpX2I5aFFWdjl1SzdiZmZKM1l1TjBkVTdpaUdMc3dIaGlNc3BzSFNCSFAyUm5rYmtaazZKMVlqOFlaSm1NTVM3ZQ",
+  "title": "BAZNAS Tanggap Bencana Gerak Cepat Evakuasi Warga Terdampak Banjir di Bogor - BAZNAS",
+  "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQWkdIakNhVFFvc2oxU29ZTlUwMFVra043bGNhRWpvNHNPQUFGU2xQQUZ6bUVFNWItTUJnTG16Nmp6TUhLWTFsUUxPQWpvNkcwZkJLX3R2RDVBeGVtbVVuU1R5TFotUl8yMVpJdE9WMFlpX2I5aFFWdjl1SzdiZmZKM1l1TjBkVTdpaUdMc3dIaGlNc3BzSFNCSFAyUm5rYmtaazZKMVlqOFlaSm1NTVM3ZQ?oc=5",
+  "source": "BAZNAS",
+  "source_url": "https://baznas.go.id",
+  "published_at": "2026-12-20T02:32:29.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-20T05:00:52.492Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

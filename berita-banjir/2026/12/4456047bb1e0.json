@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiuAFBVV95cUxNUXlUQ21JdWk5SURpZXA3YnItaXdrQkpJZTNSRS1pQ1ZEdTRvMndFV1licFB1ZERLWVBTTlZvZkxOTjlVYXpYcTlleVZ5d0RBTURGN18xZEtBSDdvdGhNU1Njb0FISnhsYU9yTTRWVFBPdTJDajcyVnBiUnMweFk0YnpTWDVGejR6SjRnaUpNUHE3Q2dJWDQ3UmJkOGZjNF9RSGdyVVVPTmFDNGpEYXFIZnJ6QjNpeGd0",
+  "title": "Banjir Terjang 50 Kota dan Solok Selatan, Tim SAR Padang Dikerahkan Evakuasi Warga yang Terjebak - Sakato.co.id",
+  "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUXlUQ21JdWk5SURpZXA3YnItaXdrQkpJZTNSRS1pQ1ZEdTRvMndFV1licFB1ZERLWVBTTlZvZkxOTjlVYXpYcTlleVZ5d0RBTURGN18xZEtBSDdvdGhNU1Njb0FISnhsYU9yTTRWVFBPdTJDajcyVnBiUnMweFk0YnpTWDVGejR6SjRnaUpNUHE3Q2dJWDQ3UmJkOGZjNF9RSGdyVVVPTmFDNGpEYXFIZnJ6QjNpeGd0?oc=5",
+  "source": "Sakato.co.id",
+  "source_url": "https://sakato.co.id",
+  "published_at": "2026-12-20T03:58:51.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-20T05:00:52.492Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.11",
+      "nama": "Kabupaten Solok Selatan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
