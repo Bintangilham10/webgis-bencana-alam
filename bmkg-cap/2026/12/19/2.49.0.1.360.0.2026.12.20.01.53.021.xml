@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.20.01.53.021</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-20T06:40:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-20T06:50:00+08:00</effective>
+    <expires>2026-12-20T09:09:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Nusa Tenggara Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 20 December 2026, 06:50 WITA di sebagian wilayah Nusa Tenggara Timur, khususnya di KUPANG BARAT, SEMAU.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 20 December 2026, 09:09 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CNT/2026/12/20/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Nusa Tenggara Timur</areaDesc>
+      <polygon>-10.226,123.393 -10.243,123.361 -10.239,123.346 -10.229,123.339 -10.225,123.350 -10.202,123.369 -10.161,123.389 -10.133,123.398 -10.126,123.427 -10.114,123.452 -10.131,123.463 -10.162,123.470 -10.164,123.480 -10.155,123.491 -10.163,123.506 -10.174,123.507 -10.183,123.503 -10.183,123.486 -10.196,123.461 -10.205,123.452 -10.218,123.452 -10.217,123.445 -10.229,123.431 -10.231,123.423 -10.227,123.418 -10.208,123.421 -10.210,123.411 -10.204,123.396 -10.209,123.392 -10.216,123.395 -10.226,123.393</polygon>
+      <polygon>-10.085,123.558 -10.095,123.558 -10.089,123.553 -10.085,123.558</polygon>
+      <polygon>-10.233,123.433 -10.242,123.441 -10.247,123.431 -10.238,123.427 -10.233,123.433</polygon>
+      <polygon>-10.289,123.585 -10.302,123.575 -10.305,123.562 -10.332,123.565 -10.333,123.554 -10.328,123.547 -10.328,123.539 -10.356,123.486 -10.360,123.467 -10.354,123.456 -10.336,123.464 -10.326,123.463 -10.317,123.476 -10.272,123.500 -10.248,123.489 -10.224,123.490 -10.218,123.526 -10.210,123.528 -10.214,123.543 -10.227,123.557 -10.226,123.566 -10.219,123.575 -10.224,123.578 -10.246,123.571 -10.264,123.581 -10.289,123.585</polygon>
+    </area>
+  </info>
+</alert>
