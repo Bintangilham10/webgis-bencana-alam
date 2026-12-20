@@ -12,7 +12,7 @@ import { describe, test } from 'node:test';
 import { classRows, compareHigh, facilityReading, headline, km2, pct, recordYears, rowPct, shareKind, summaryText } from '../../web/src/lib/analisis-wilayah.js';
 import { buildScenes, naturalShare, storySubtitles } from '../../web/src/lib/cerita-wilayah.js';
 import { rangeRelation, terrainReading, usedSources } from '../../web/src/lib/medan-kelas.js';
-import { narratorFor, recordedScenes, recordingFor } from '../../web/src/lib/rekaman-cerita.js';
+import { narratorFor, recordedDuration, recordedScenes, recordingFor } from '../../web/src/lib/rekaman-cerita.js';
 import recordings from '../../web/src/lib/rekaman-cerita.json' with { type: 'json' };
 import { buildFindings, EVIDENCE, groupFindings, normalKind, patchReading, recordsReading } from '../../web/src/lib/temuan-wilayah.js';
 import { readingHtml } from '../../web/src/ui/analisis-wilayah.js';
@@ -631,12 +631,77 @@ describe('rekaman suara Cerita Peta', () => {
     assert.equal(recordingFor({ id: 'pembuka', beats: [{}, { text }] }, 1).exact, false);
   });
 
-  test('waktu rekaman mengikuti MP3, panduan singkat tetap memberi waktu baca', () => {
+  test('pembuka daerah memerlukan kode, nama dan provinsi yang cocok', () => {
+    const opening = (wilayah) => buildScenes({ summary: ringkasan({ wilayah }) })[0];
+    const region = { kode: '13.75', nama: 'Kota Bukittinggi', provinsi: { nama: 'Sumatera Barat' } };
+    assert.match(recordingFor(opening(region), 0).text, /Kota Bukittinggi/);
+    for (const change of [{ kode: '13.72' }, { nama: 'Kota Solok' }, { provinsi: { nama: 'Provinsi Uji' } }, { provinsi: null }]) {
+      assert.equal(recordingFor(opening({ ...region, ...change }), 0).text, recordings['panduan-awal'].text);
+    }
+    for (const [key, clip] of Object.entries(recordings)) {
+      if (!key.startsWith('panduan-awal-')) continue;
+      const kode = key.slice('panduan-awal-'.length).replace('-', '.');
+      const scene = opening({ kode, nama: clip.nama, provinsi: { nama: clip.provinsi } });
+      assert.equal(recordingFor(scene, 0).text, clip.text);
+      assert.ok(clip.text.includes(clip.nama) && clip.text.includes(clip.provinsi));
+    }
+  });
+
+  test('panduan kelas tinggi mengikuti bahaya, data kosong tetap netral', () => {
+    for (const id of ['banjir', 'longsor']) {
+      const opening = (bahaya = {}) => buildScenes({ summary: ringkasan({ bahaya: { id, ...bahaya } }) })[0];
+      assert.equal(recordingFor(opening(), 1).text, recordings['panduan-' + id].text);
+      for (const absent of [{ kelas: kelas(60, 30, 0) }, { status: 'tanpa_kelas', kelas: kelas(0, 0, 0) }, { status: 'belum_ada', kelas: null }]) {
+        assert.equal(recordingFor(opening(absent), 1).text, recordings['panduan-kelas'].text);
+      }
+    }
+  });
+
+  test('seluruh variasi proporsi memiliki rekaman persis sesuai kalimat di layar', () => {
+    const shares = new Set();
+    for (let i = 1; i <= 10000; i++) shares.add(naturalShare(i / 100));
+    for (const share of shares) {
+      const unit = share.endsWith('seluruh') ? '' : ' kilometer persegi';
+      const text = `Itu ${share}${unit} wilayahnya.`;
+      const clip = recordingFor({ id: 'pembuka', beats: [{}, {}, { text }] }, 2);
+      assert.equal(clip.exact, true, text);
+      assert.equal(clip.text, text);
+    }
+  });
+
+  test('panduan rentang dan ukuran piksel mengikuti isi adegan medan, termasuk dalam tampilan 2D', () => {
+    for (const id of ['banjir', 'longsor']) {
+      for (const terrain of [true, false]) {
+        const summary = ringkasan({ bahaya: { id } });
+        // Gunakan ukuran selain 153 m agar tidak cocok dengan rekaman utuh Padang.
+        const scene = satu(buildScenes({ summary, terrain, medan: medan(MEDAN_SEARAH, { bahaya: id, piksel_m: 187 }) }), 'medan');
+        const range = scene.beats.findIndex((b) => b.text.startsWith('Separuh sel'));
+        const pixels = scene.beats.findIndex((b) => b.text.includes('berpiksel'));
+        assert.ok(range >= 0 && pixels > range);
+        assert.equal(recordingFor(scene, range).text, recordings[id === 'banjir' ? 'panduan-ketinggian' : 'panduan-lereng'].text);
+        assert.equal(recordingFor(scene, pixels).text, recordings['panduan-piksel'].text);
+      }
+    }
+  });
+
+  test('jeda panduan dibatasi tanpa memotong klip atau mempersingkat teks yang tidak bersuara', () => {
+    const longText = { duration: 12524 };
+    const guide = { exact: false, duration: 5131 };
+    assert.equal(recordedDuration(longText, guide), 5631);
+    assert.equal(recordedDuration({ duration: 5300 }, guide), 5300);
+    assert.equal(recordedDuration({ duration: 3000 }, guide), 5131);
+    assert.equal(recordedDuration(longText, null), 12524);
+    assert.equal(recordedDuration(longText, { ...guide, exact: true }), 5131);
+  });
+
+  test('takarir rekaman mengikuti durasi klip dan jeda panduan', () => {
     const clip = recordings['cerita-01'];
     const scene = { id: 'pembuka', beats: [{ text: clip.text, duration: 5000 }, { text: 'Keterangan baru.', duration: 11000 }] };
     const [timed] = recordedScenes([scene]);
     assert.equal(timed.beats[0].duration, clip.duration);
-    assert.equal(timed.beats[1].duration, 11000);
+    const guide = recordingFor(scene, 1);
+    assert.equal(timed.beats[1].duration, guide.duration + 500);
+    assert.equal(scene.beats[1].duration, 11000);
     assert.equal(scene.beats[0].duration, 5000);
   });
 });
