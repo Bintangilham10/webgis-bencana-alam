@@ -1,8 +1,8 @@
 # Protokol Analisis RQ-L4 — Indikasi longsor SIGAP pada prakiraan yang terekam, musim hujan 2026
 
-**Versi 1.0, 7 Desember 2026.** Dikunci sebelum skor atau level indikasi di hari kejadian 2026 dibandingkan dengan hari lain. Commit git yang memuat file ini menjadi cap waktunya. Langkah `uji` di `08_verifikasi_prakiraan.py` menolak berjalan sebelum file ini dan daftar kejadian (`results/rq_l4_kejadian.csv`, `results/rq_l4_inventaris.json`) dikomit tanpa perubahan dan commit itu ada di `origin/main`. Perubahan setelah hasil terlihat hanya boleh dibuat sebagai versi baru, disertai alasan dan catatan apa yang berubah.
+**Versi 1.1, 13 Desember 2026.** Versi 1.0 dikunci pada 7 Desember 2026 (commit `03f8b25b7`), sebelum skor atau level indikasi di hari kejadian 2026 dibandingkan dengan hari lain; hipotesis dan hasil bagian A (Oktober–November 2026) dihitung di bawah versi itu dan tidak berubah. Versi 1.1 menambah pembanding dan cara bacanya untuk bagian B (bagian 4.4, 6.1, dan 8). Versi ini ditulis sesudah hasil bagian A terlihat, dan sebelum daftar kejadian bagian B disusun atau skor apa pun di hari kejadian Desember 2026 dihitung (bagian 10.1). Commit git yang memuat file ini menjadi cap waktunya. Langkah `uji` dan `pembanding` di `08_verifikasi_prakiraan.py` menolak berjalan sebelum file ini dan daftar kejadian (`results/rq_l4_kejadian.csv`, `results/rq_l4_inventaris.json`) dikomit tanpa perubahan dan commit itu ada di `origin/main`. Perubahan setelah hasil terlihat hanya boleh dibuat sebagai versi baru, disertai alasan dan catatan apa yang berubah.
 
-Protokol ini melanjutkan [`PROTOKOL_LONGSOR.md`](PROTOKOL_LONGSOR.md) (RQ-L2/L3). Model SIGAP-L, cara menghitung AUC berpasangan, dan bootstrap klaster di sana tetap berlaku kecuali disebut lain di sini. Apa saja yang sudah diketahui ketika protokol ini ditulis ada di bagian 10.
+Protokol ini melanjutkan [`PROTOKOL_LONGSOR.md`](PROTOKOL_LONGSOR.md) (RQ-L2/L3). Model SIGAP-L, cara menghitung AUC berpasangan, dan bootstrap klaster di sana tetap berlaku kecuali disebut lain di sini. Apa saja yang sudah diketahui ketika protokol ini ditulis ada di bagian 10; untuk versi 1.1, di bagian 10.1.
 
 ## 1. Pertanyaan
 
@@ -90,6 +90,23 @@ Hitung ulang ini dicocokkan dengan level yang tersimpan di tiap siklus menurut v
 - **Terbitan utama** = siklus 00Z yang tanggal prakiraan pertamanya sehari sebelum jendela mulai (ditulis `00Z+1`). Siklus itu tersedia sekitar pukul 13.40 WIB, 10 jam sebelum jendela mulai, jadi seluruh jendela masih prakiraan.
 - Terbitan lain dilaporkan sebagai pelengkap: `12Z+0` (tersedia sekitar 01.40 WIB pada hari pertama jendela, jadi jendela sudah berjalan 1–2 jam), `12Z+1` (22 jam sebelum jendela), `00Z+2` (34 jam), dan `12Z+2` (46 jam).
 
+### 4.4 Pembanding tambahan (versi 1.1)
+
+Pemicu SIGAP-L pada dasarnya skor hujan tiga hari: hujan hari itu dan jumlah hujan dua hari sebelumnya. Pembanding hujan di versi 1.0 hanya hujan satu hari. Sistem peringatan dini longsor yang sudah ada di Indonesia juga memakai hujan satu hari dan hujan tiga hari (Hidayat dkk. 2019; Yuniawan dkk. 2022). Tanpa pembanding tiga hari tidak bisa dikatakan apakah bentuk dan koefisien SIGAP-L menambah sesuatu di atas jumlah hujan tiga hari biasa.
+
+Ketiga skor di bawah ini dihitung dari hujan terarsip yang sama dan di titik pantau longsor yang sama dengan skor di 4.2, lalu diambil nilai tertingginya per kab/kota dan per satuan wilayah dengan cara yang sama. P1 dan P2 = hujan sehari dan dua hari sebelumnya; hari yang kosong dihitung 0.
+
+| Skor | Isi |
+|---|---|
+| `hujan_3hari` | P0 + P1 + P2 (mm): jumlah hujan tiga hari, tanpa bobot dan tanpa logaritma |
+| `ar3_bilews` | P0 + 0,9·P1 + 0,81·P2 (mm): hujan anteseden efektif tiga hari cara BILEWS (k = 0,9), besaran yang sama dengan pembanding di PROTOKOL_LONGSOR.md bagian 9 |
+| `bilews_op` | Ambang operasional BILEWS yang **direkonstruksi**: 0 = tidak ada ambang terlampaui, 1 = salah satu, 2 = keduanya, yaitu P0 ≥ ambang 1 hari dan `ar3_bilews` ≥ ambang 3 hari. Ambang (mm): Sumatra 32,86 dan 91,29; Jawa 30,00 dan 64,00; Kalimantan 33,47 dan 113,87; Sulawesi dan Papua memakai ambang Jawa. Bali, Nusa Tenggara, dan Maluku tidak ada di sumbernya dan di sini diberi ambang Jawa |
+
+- Hujan terarsip berketelitian 0,1 mm. `hujan_3hari` dan `ar3_bilews` dibulatkan ke 0,001 mm, supaya nilai yang sama tidak terpisah oleh pembulatan biner ketika dibandingkan dengan ambang.
+- Sumber ambang: Tabel S1 dan bagian 2.3 Faqi, Yuniawan & Sutanto, dibaca dari pracetaknya (Research Square rs-9938553), yang merujuk Hidayat dkk. (2019) dan Yuniawan dkk. (2022). Artikelnya sudah terbit: Faqi, Yuniawan & Sutanto (2026), *Natural Hazards* 122, 737, doi:10.1007/s11069-026-08513-y (daring 19 November 2026). Nilai ambang di versi terbit belum dicocokkan ulang dengan pracetaknya.
+- `bilews_op` **bukan penilaian atas sistem BILEWS yang berjalan**. Sistem itu memakai data hujan dan kisinya sendiri; di sini ambangnya dikenakan pada prakiraan ECMWF IFS di titik pantau aplikasi. Yang diukur adalah apa yang terjadi bila ambang itu dipakai apa adanya pada hujan prakiraan ini.
+- Tidak ada pembanding ini yang dipakai aplikasi, dan aturan aplikasi tidak diubah oleh versi ini.
+
 ## 5. Rujukan
 
 Rancangannya kasus-silang berstrata waktu, sama seperti rujukan sebulan di PROTOKOL_LONGSOR.md bagian 4. Untuk tiap kasus, **jendela rujukan** adalah jendela dua hari di satuan wilayah yang sama yang berakhir pada hari yang sama dalam pekan, di bulan kalender yang sama (selang 7, 14, 21, atau 28 hari sebelum atau sesudah awal episode). Skornya dihitung persis seperti jendela kasus, dari siklus dengan jarak terbit yang sama.
@@ -111,6 +128,27 @@ Karena pembandingnya kab/kota yang sama pada hari lain, perbedaan liputan berita
 
 Sebuah hipotesis dinyatakan terdukung hanya bila batas bawah selang 95%-nya memenuhi syarat (di atas 0,5 untuk H4a, di atas 0 untuk H4b) pada **kedua** cara klaster. Angkanya dilaporkan apa pun hasilnya.
 
+### 6.1 Pelengkap yang ditetapkan sebelumnya untuk bagian B (versi 1.1)
+
+Bukan hipotesis utama: putusan H4a dan H4b tidak bergantung padanya. Semuanya pada terbitan utama dan jendela dua hari, pada kasus yang sama dengan hipotesis, dan dilaporkan apa pun hasilnya.
+
+**Selisih AUC** pada kasus yang sama, dengan selang 95% pada kedua cara klaster: pemicu − `hujan_3hari`, pemicu − `ar3_bilews`, pemicu − `bilews_op`, `level_v1` − `bilews_op`, dan `hujan_3hari` − `hujan_1hari`. Sebuah selisih disebut "berbeda" hanya bila selang 95%-nya tidak memuat 0 pada kedua cara klaster, dengan arah yang sama. Selain itu yang ditulis adalah "tidak ditemukan perbedaan"; itu bukan bukti bahwa kedua skor sama baiknya.
+
+**Kesetaraan**, untuk pemicu − `hujan_3hari` dan pemicu − `ar3_bilews`. Kedua skor disebut setara dalam batas ±0,05 bila selang 90% selisih AUC-nya seluruhnya berada di dalam (−0,05; +0,05) pada kedua cara klaster (dua uji satu sisi, masing-masing pada taraf 5%). Bila tidak, kesetaraan tidak disimpulkan.
+
+- Batas 0,05 dipilih sebagai selisih terkecil yang masih berarti di sini: setengah dari lebar ±0,10 yang diharapkan untuk selang satu AUC dengan sekitar 100 kasus (bagian 9), setengah dari selisih H4b di bagian A (0,101), dan sedikit di bawah selisih pemicu terhadap hujan satu hari di bagian A (0,062).
+- Bacaan kesetaraan hanya berlaku untuk bagian B. Batas itu ditetapkan sesudah selang bagian A terlihat (bagian 10.1), jadi untuk bagian A selang 90%-nya dilaporkan tanpa bacaan kesetaraan.
+
+**Perbandingan pada frekuensi menyala yang sama.** Aturan yang lebih sering menyala menangkap lebih banyak kejadian dengan sendirinya, jadi aturan berambang dibandingkan pada frekuensi yang sama.
+
+- Aturan acuannya dua: `level_v1` ≥ 1 (Waspada ke atas, aturan aplikasi) dan `bilews_op` ≥ 1 (sekurangnya satu ambang BILEWS terlampaui).
+- Untuk tiap acuan, tiap skor kontinu (`skor_pemicu`, `hujan_3hari`, `ar3_bilews`, `hujan_1hari`) diberi **ambang setara**: kuantil ke-(1 − f) dari skor jendela itu di semua jendela (489 satuan × semua hari periode, terbitan utama), dengan f = bagian jendela yang menyalakan aturan acuan. Kuantilnya dihitung dengan interpolasi linear (`numpy.quantile`) dan dibulatkan 6 desimal untuk skor pemicu dan ke 0,001 mm untuk hujan. Ambang ini tidak memakai data kejadian.
+- **Ambang beku** = ambang setara dari semua jendela bagian A, dipakai apa adanya di bagian B (nilainya di bagian 8). Di bagian B aturan-aturan itu tidak lagi menyala sama sering; frekuensi yang sebenarnya dilaporkan di sampingnya.
+- **Ambang periode ini** = ambang setara yang diturunkan dari jendela periode yang dianalisis itu sendiri, supaya perbandingannya tetap pada frekuensi yang sama. Di bagian A keduanya sama.
+- Yang dilaporkan untuk tiap aturan: bagian jendela kasus yang menyala, bagian jendela rujukan yang menyala (dirata-rata per kasus), selisihnya dengan selang 95%, bagian semua jendela yang menyala, dan selisih bagian jendela kasus yang menyala terhadap aturan acuan pada kasus yang sama, dengan selang 95% (klaster tanggal).
+
+**Menurut waktu terbit.** AUC `hujan_3hari`, `ar3_bilews`, dan `bilews_op` di kelima terbitan (4.3).
+
 ## 7. Analisis pelengkap dan sensitivitas
 
 Semuanya dilaporkan apa pun hasilnya dan tidak mengubah putusan.
@@ -127,6 +165,7 @@ Semuanya dilaporkan apa pun hasilnya dan tidak mengubah putusan.
   - tiap tanggal awal diberi bobot yang sama (hanya `skor_pemicu`);
   - episode yang lolos audit manual (3.4), setelah lembarnya diisi.
 - **Kendali negatif**: akhir jendela tiap kasus diganti hari acak di bulan dan satuan yang sama yang jendelanya bersih dari berita, 200 kali (seed 20261207). AUC `skor_pemicu` yang diharapkan 0,5.
+- Sejak versi 1.1: pembanding tambahan (4.4) dengan pelengkap di 6.1. Untuk bagian B dihitung langkah `uji`. Untuk bagian A ditulis langkah `pembanding` ke berkas tersendiri (`results/rq_l4_pembanding.md` dan `.csv`), supaya hasil bagian A yang sudah dilaporkan tidak berubah; angka itu eksploratif (bagian 10.1).
 
 ## 8. Bagian B: bulan-bulan berikutnya
 
@@ -135,6 +174,14 @@ Semuanya dilaporkan apa pun hasilnya dan tidak mengubah putusan.
 - Sebelum `uji --bagian b` dijalankan, daftar kejadian bagian B (`results/rq_l4_b_kejadian.csv` dan `rq_l4_b_inventaris.json`, yang mencatat commit arsipnya) dikomit dan di-push; skrip menolak berjalan tanpa itu. Lembar auditnya dibuat dengan cara yang sama.
 - Skor, jendela, rujukan, hipotesis, dan aturan putusan sama dengan bagian A. Sejak 7 Desember 2026 pukul 01.38 WIB aplikasi menjalankan aturan v1.0, jadi untuk siklus yang direkam sesudah itu level yang terarsip adalah level v1.0 yang benar-benar dihitung saat itu, dan hitung ulang dicocokkan dengannya.
 - Bila aturan aplikasi berganti versi lagi, skrip berhenti di pencocokan itu, dan kelanjutannya butuh versi baru protokol ini.
+- Sejak versi 1.1, skor pembanding (4.4) dan pelengkap di 6.1 ikut dihitung untuk bagian B, untuk gabungan bulan yang sudah lengkap. Ambang beku, dari semua 28.851 jendela bagian A pada terbitan utama:
+
+  | Aturan acuan | Jendela bagian A yang menyala | `skor_pemicu` | `hujan_3hari` | `ar3_bilews` | `hujan_1hari` |
+  |---|---|---|---|---|---|
+  | `level_v1` ≥ 1 | 6.026 (20,89%) | ≥ 2,737238 | ≥ 56,1 mm | ≥ 50,77 mm | ≥ 22,7 mm |
+  | `bilews_op` ≥ 1 | 2.951 (10,23%) | ≥ 2,952391 | ≥ 73,3 mm | ≥ 66,198 mm | ≥ 29,9 mm |
+
+  Nilai ini tertulis juga di `08_verifikasi_prakiraan.py` (`AMBANG_BEKU`). Langkah `pembanding` menghitungnya ulang dari arsip bagian A dan berhenti bila hasilnya berbeda.
 
 ## 9. Keterbatasan yang sudah diketahui
 
@@ -149,6 +196,14 @@ Semuanya dilaporkan apa pun hasilnya dan tidak mengubah putusan.
 - CEWS berlaku per dasarian dan produk dasarian I November 2026 tidak terarsip; perbandingan dengan CEWS hanya memakai baris yang produknya ada.
 - Dengan sekitar 100 kasus, selang 95% untuk AUC skor kontinu selebar kira-kira ±0,10 (terlihat pada uji alur bertanggal acak, bagian 10). AUC di bawah kira-kira 0,60 tidak akan terbedakan dari 0,5, dan selisih antarskor yang lebih kecil dari itu tidak akan terlihat.
 
+Ditambahkan pada versi 1.1:
+
+- `bilews_op` adalah rekonstruksi ambang pada prakiraan ECMWF IFS, bukan keluaran sistem BILEWS (4.4). Ambang itu disusun untuk hujan satelit GPM. Hujan prakiraan model punya sebaran yang lain, jadi frekuensi menyala dan tangkapannya di sini tidak menggambarkan kinerja BILEWS yang berjalan.
+- CEWS adalah peringatan curah hujan tinggi per dasarian untuk keperluan yang lebih luas, bukan produk longsor harian. Pembandingnya di sini hari lain di bulan yang sama, sering di dasarian yang sama. AUC CEWS yang dekat 0,5 menunjukkan bahwa produk sepuluh harian tidak dirancang untuk memilih hari, bukan bahwa produknya keliru.
+- Skor pemicu, `hujan_3hari`, dan `ar3_bilews` dihitung dari tiga hari hujan yang sama dan urutannya hampir sama (korelasi peringkat 0,98 sampai 1,00 di semua jendela bagian A). Selisih kecil di antara ketiganya ditentukan oleh segelintir kasus.
+- Menyamakan frekuensi menyala berarti menyamakan beban peringatan, bukan ketepatan. "Semua jendela yang menyala" tetap bukan alarm palsu.
+- Untuk bagian A semua angka pembanding eksploratif (bagian 10.1).
+
 ## 10. Yang sudah diketahui ketika protokol ini dikunci
 
 - Hasil RQ-L1 dan hasil tahap 1 RQ-L2/L3, termasuk AUC SIGAP-L pada kejadian 2022–2025 dan pada prakiraan lama 2024–2025.
@@ -161,6 +216,20 @@ Semuanya dilaporkan apa pun hasilnya dan tidak mengubah putusan.
 - Seluruh langkah `uji` juga dijalankan sekali pada data asli dengan tanggal kejadian diacak (cara yang sama dengan kendali negatif, satu pengacakan), untuk memastikan alurnya berjalan sampai selesai. Hasilnya seperti yang diharapkan dari data tanpa hubungan: AUC pemicu 0,49 [0,39; 0,60], skor lain 0,47–0,50, tidak ada hipotesis yang terdukung. Dari keluaran itu ikut terlihat angka yang tidak bergantung pada kejadian: 20,9% dari semua jendela dua hari berlevel Waspada ke atas menurut aturan v1.0 (6,5% Siaga ke atas) dan 3,7% menurut v0.2 (0,1%), serta bahwa CEWS hanya punya skor untuk sekitar 70 dari 101 kasus.
 - Belum pernah dihitung: skor atau level apa pun di jendela kasus yang sebenarnya, dan perbandingan apa pun antara jendela kasus dan jendela rujukan.
 
+### 10.1 Yang sudah diketahui ketika versi 1.1 ditulis (13 Des 2026)
+
+- Semua hasil bagian A di `results/rq_l4_ringkasan.md`, dan hasil bagian A RQ-F dan RQ-H.
+- Pembanding di 4.4 **sudah dihitung pada data bagian A** pada 13 Des 2026, di luar langkah `uji`, setelah hasil bagian A terbit. Pemeriksaan itu eksploratif dan mengikuti telaah pihak luar atas repositori ini. Yang terlihat, semuanya pada terbitan utama dan 101 kasus:
+  - AUC: `hujan_3hari` 0,734 [0,630; 0,815], `ar3_bilews` 0,720 [0,614; 0,803], `bilews_op` 0,560 [0,513; 0,608]; di samping pemicu 0,721 dan hujan 1 hari 0,659.
+  - Selisih AUC, klaster tanggal lalu klaster provinsi × bulan: pemicu − `hujan_3hari` −0,013 [−0,041; 0,016] dan [−0,040; 0,014], dengan selang 90% [−0,036; 0,011] dan [−0,035; 0,009]; pemicu − `ar3_bilews` 0,001 [−0,027; 0,029] dan [−0,020; 0,025]; pemicu − `bilews_op` 0,161 [0,090; 0,222] dan [0,111; 0,222]; `level_v1` − `bilews_op` 0,074 [0,026; 0,118] dan [0,035; 0,123]; `hujan_3hari` − `hujan_1hari` 0,075 [0,006; 0,135] dan [0,019; 0,130].
+  - Pada frekuensi `level_v1` ≥ 1 (20,89% dari semua jendela), jendela kasus yang menyala dari 101: `level_v1` 46, `hujan_3hari` 47, `ar3_bilews` 45, `skor_pemicu` 40, `hujan_1hari` 36. Pada frekuensi `bilews_op` ≥ 1 (10,23%): `bilews_op` 24, `skor_pemicu` 25, `hujan_3hari` 24, `ar3_bilews` 23, `hujan_1hari` 19.
+  - Korelasi peringkat di semua 28.851 jendela: pemicu dengan `hujan_3hari` 0,983 dan dengan `ar3_bilews` 0,987. Pemicu dan `hujan_3hari` memberi konkordansi yang sama pada 87 dari 101 kasus.
+  - AUC di kelima terbitan, dari `12Z+0` sampai `12Z+2`: `hujan_3hari` 0,714; 0,734; 0,700; 0,687; 0,678. `ar3_bilews` 0,720; 0,720; 0,705; 0,690; 0,691. `bilews_op` 0,577; 0,560; 0,566; 0,577; 0,580.
+- Pembanding, pasangan selisih, batas kesetaraan ±0,05, dan kedua aturan acuan ditetapkan sesudah angka-angka itu terlihat. Karena itu untuk bagian A semuanya eksploratif, dan bacaan kesetaraan hanya berlaku untuk bagian B.
+- Ambang beku di bagian 8 dihitung dari semua jendela bagian A, tanpa data kejadian.
+- Dari Desember 2026 yang sudah terlihat hanya hal yang tidak dihubungkan dengan kejadian: level yang direkam dan ditampilkan aplikasi sejak aturan v1.0 berjalan, dan berapa kab/kota yang berlevel Waspada ke atas per siklus. Berita longsor Desember direkam perekam seperti biasa.
+- Belum pernah dilakukan: menyusun daftar kejadian bagian B, dan menghitung skor atau level apa pun di jendela kasus bagian B.
+
 ## 11. Reprodusibilitas
 
 - Urutan: `08_verifikasi_prakiraan.py inventaris` → `siklus` → `uji`. Langkah `inventaris` hanya membaca berita; `siklus` hanya membaca prakiraan; `uji` menggabungkannya.
@@ -168,7 +237,11 @@ Semuanya dilaporkan apa pun hasilnya dan tidak mengubah putusan.
 - `uji` membandingkan hasilnya dengan berkas hasil yang sudah ada dan menolak menimpanya bila ada angka lama yang berubah. Baris baru boleh bertambah, misalnya setelah lembar audit diisi.
 - Seed tetap: bootstrap 20260927; urutan lembar audit dan kendali negatif 20261207.
 - Keluaran: `results/rq_l4_ringkasan.md` dan `.csv` (semua angka), `results/rq_l4_kasus.csv` (skor per kasus pada terbitan utama). Keluaran mencatat commit protokol, commit daftar kejadian, dan commit arsip.
+- Sejak versi 1.1, bagian A: `08_verifikasi_prakiraan.py pembanding` menulis `results/rq_l4_pembanding.md`, `.csv`, dan `rq_l4_pembanding_kasus.csv` (skor pembanding tiap kasus pada terbitan utama). Langkah itu butuh kunci yang sama dengan `uji`, tidak menyentuh berkas hasil `uji`, dan menolak menimpa hasilnya sendiri bila ada angka yang berubah.
+- Sejak versi 1.1, bagian B: pembanding ikut ditulis `uji --bagian b` ke ringkasan dan tabel per kasus bagian B.
+- `research/tests/test_regresi_prakiraan.py` menghitung ulang seluruh analisis bagian A dari arsip pada commit yang tercatat dan membandingkannya dengan hasil yang dikomit: tidak ada angka yang berubah dan tidak ada baris yang bertambah. Uji itu dijalankan dengan `SIGAP_UJI_ARSIP=1`.
 
 ## 12. Riwayat versi
 
-- **1.0 (7 Des 2026)**: versi awal.
+- **1.0 (7 Des 2026)**: versi awal. Dikunci di commit `03f8b25b7`; hasil bagian A dihitung di bawah versi ini.
+- **1.1 (13 Des 2026)**: menambah pembanding hujan tiga hari dan BILEWS (4.4), pelengkap yang ditetapkan sebelumnya untuk bagian B termasuk batas kesetaraan dan perbandingan pada frekuensi menyala yang sama (6.1), ambang beku (8), keterbatasan terkait (9), catatan apa yang sudah diketahui (10.1), dan langkah `pembanding` (11). Alasannya: setelah hasil bagian A terbit, pemeriksaan eksploratif tidak menemukan perbedaan antara skor pemicu dan jumlah hujan tiga hari biasa pada data itu, dan versi 1.0 tidak punya pembanding tiga hari. Tidak berubah: pertanyaan, data, daftar kejadian bagian A, jendela, rujukan, hipotesis H4a dan H4b, aturan putusannya, dan semua angka bagian A yang sudah dilaporkan. Aturan aplikasi tidak diubah.
