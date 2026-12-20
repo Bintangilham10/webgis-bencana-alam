@@ -12,16 +12,21 @@ export class HttpError extends Error {
 }
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const isRetryable = (err) => !(err instanceof HttpError) || err.status === 429 || err.status >= 500;
+// Galat jaringan, batas waktu, 429, dan 5xx layak dicoba lagi; 4xx lain tidak.
+export const isRetryable = (err) => !(err instanceof HttpError) || err.status === 429 || err.status >= 500;
 
-async function request(url, init, { timeoutMs = 20_000, retries = 1 } = {}, read = (res) => res.text()) {
+// options.signal (opsional) membatalkan permintaan dari luar, di samping batas waktunya:
+// dipakai pemanggil yang menjalankan beberapa percobaan dan menghentikan yang kalah.
+async function request(url, init, { timeoutMs = 20_000, retries = 1, signal } = {}, read = (res) => res.text()) {
   for (let attempt = 0; ; attempt++) {
     try {
-      const res = await fetch(url, { ...init, headers: { 'User-Agent': USER_AGENT, ...init.headers }, signal: AbortSignal.timeout(timeoutMs) });
+      const limit = AbortSignal.timeout(timeoutMs);
+      const res = await fetch(url, { ...init, headers: { 'User-Agent': USER_AGENT, ...init.headers }, signal: signal ? AbortSignal.any([signal, limit]) : limit });
       if (!res.ok) throw new HttpError(url, res.status);
       return await read(res);
     } catch (err) {
-      if (attempt < retries && isRetryable(err)) {
+      // Yang dibatalkan pemanggilnya tidak dicoba lagi.
+      if (attempt < retries && isRetryable(err) && !signal?.aborted) {
         await sleep(1_000 * 2 ** attempt);
         continue;
       }
