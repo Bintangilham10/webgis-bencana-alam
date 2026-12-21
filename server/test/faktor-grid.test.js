@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { deflateSync } from 'node:zlib';
 import {
-  KELAS_LERENG, LANGKAH_SEL, MAKS_SEL_KOTAK, bacaTiff16, buatGrid, bulatkan, isiPoligon, kelasLereng, kuartil, latSel, lerengHorn, lonSel,
+  KELAS_LERENG, LANGKAH_SEL, MAKS_SEL_KOTAK, bacaTiff16, buatGrid, bulatkan, gridWilayah, isiPoligon, kelasLereng, kuartil, latSel, lerengHorn, lonSel,
   luasBaris, luasPerKode, luasPersegi, meterPerPiksel, persenDariDerajat, pikselX, pikselY, silang,
 } from '../src/risk/faktor-grid.js';
 
@@ -28,6 +28,18 @@ const diPusat = (sel, lon, lat) => sel[(7.5 - lat) * G8.lebar + (lon - 0.5)];
 const perBaris = (sel) => Array.from({ length: G8.tinggi }, (_, j) => terisi(sel.subarray(j * G8.lebar, (j + 1) * G8.lebar)));
 
 describe('grid analisis', () => {
+  test('selisih luas wilayah kecil memicu satu kali penghalusan kecuali langkah dipaksa', () => {
+    const kotak = [0, 0, 0.01024, 0.01];
+    const geometri = { type: 'Polygon', coordinates: [persegi(...kotak)] };
+    const w = { kotak, geometri, luas_km2: luasPersegi(0, 0.01, 0.01024) };
+    const paksa = gridWilayah(w, 0.0005);
+    const otomatis = gridWilayah(w);
+    assert.equal(paksa.grid.langkah, 0.0005);
+    assert.equal(otomatis.grid.langkah, 0.00025);
+    assert.ok(Math.abs(otomatis.dalamKm2 - w.luas_km2) < Math.abs(paksa.dalamKm2 - w.luas_km2));
+    assert.equal(gridWilayah({ ...w, luas_km2: paksa.dalamKm2 }).grid.langkah, 0.0005);
+  });
+
   test('kotak pembatas dibulatkan keluar ke kelipatan langkah', () => {
     const kotak = [107.2512, -7.3094, 107.9388, -6.8123];
     const g = buatGrid(kotak, 0.001);
