@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.21.03.35.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-21T10:00:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-21T10:20:00+07:00</effective>
+    <expires>2026-12-21T12:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 21 December 2026, 10:20 WIB di sebagian wilayah Jawa Timur, khususnya di KENDIT, KLABANG.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 21 December 2026, 12:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/21/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-7.792,113.937 -7.805,113.947 -7.811,113.969 -7.846,113.967 -7.901,113.998 -7.898,113.984 -7.904,113.975 -7.864,113.958 -7.861,113.951 -7.849,113.945 -7.830,113.941 -7.828,113.936 -7.836,113.928 -7.837,113.893 -7.823,113.881 -7.825,113.845 -7.812,113.837 -7.796,113.850 -7.795,113.881 -7.801,113.899 -7.789,113.918 -7.792,113.937</polygon>
+      <polygon>-7.699,113.925 -7.717,113.934 -7.740,113.981 -7.757,113.978 -7.760,113.958 -7.765,113.951 -7.776,113.938 -7.792,113.937 -7.789,113.918 -7.801,113.899 -7.795,113.881 -7.796,113.850 -7.780,113.853 -7.773,113.861 -7.749,113.864 -7.723,113.849 -7.713,113.861 -7.680,113.868 -7.687,113.874 -7.696,113.896 -7.701,113.921 -7.699,113.925</polygon>
+    </area>
+  </info>
+</alert>
