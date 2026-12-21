@@ -1,0 +1,21 @@
+{
+  "guid": "CBMifEFVX3lxTE9fVlR5YklCcHVjR0dDbTdIMnZMY05xMjVuTm9xelJoRno4d0VmWWNWR21tTU9zZ1FWaW5aSEZWWEFvWklYN0dHLXpQN3hrM2VjTFhDZ1FPc0p3X3h2MkdDMlEzSHl4bzgzejVVa2Ewd0xTQ0dzbDVGUHdfcHY",
+  "title": "Underpass Warungbambu Karawang Terendam Banjir - Radar Karawang",
+  "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9fVlR5YklCcHVjR0dDbTdIMnZMY05xMjVuTm9xelJoRno4d0VmWWNWR21tTU9zZ1FWaW5aSEZWWEFvWklYN0dHLXpQN3hrM2VjTFhDZ1FPc0p3X3h2MkdDMlEzSHl4bzgzejVVa2Ewd0xTQ0dzbDVGUHdfcHY?oc=5",
+  "source": "Radar Karawang",
+  "source_url": "https://radarkarawang.id",
+  "published_at": "2026-12-21T02:51:32.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-21T06:00:53.122Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.15",
+      "nama": "Kabupaten Karawang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

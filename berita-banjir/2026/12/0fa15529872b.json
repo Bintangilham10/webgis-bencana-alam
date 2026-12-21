@@ -1,0 +1,26 @@
+{
+  "guid": "CBMingFBVV95cUxObWdwN2RYSjRfajJqRGVhb2FwZ0diTTR4ZTVQbjhOSFl1TG9WLVpWUXZLcmpleVBKc29leGx2ZjJXS3pndU0wdTMxUVREQWYyU0tLR0FNeEVGWTh6WW52V0ZFOWlvbmkwNFFGWUJCLWVQa1VHVjNKZW5uaF9VLW5iaW5IOS13Q1ZoMjlZT0FQMXVjS0FYbUVWLVZMSWhNUdIBowFBVV95cUxNNDlzQTlRSU1JWUM4TDVWSFhfOU8zdkxvN0VKYzZ0QUExYzVraV84RFFRSWQ0TXk2Zkh0YTBLOFNjcjE3aENSYjU4blhBUWdMaE82czJEbXU1Z2puWUFMOUFCZzZXOXlIbkxNZW9tNzQ2US15a0xWb1JvVnhkZ1hlUTFrTW44bXUyVGdIcFdJeTUzU25vaWotZTNEbzgyME50UWNr",
+  "title": "Bandung Dikepung Banjir di 13 Titik, 16 Pohon Tumbang - detikcom",
+  "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxObWdwN2RYSjRfajJqRGVhb2FwZ0diTTR4ZTVQbjhOSFl1TG9WLVpWUXZLcmpleVBKc29leGx2ZjJXS3pndU0wdTMxUVREQWYyU0tLR0FNeEVGWTh6WW52V0ZFOWlvbmkwNFFGWUJCLWVQa1VHVjNKZW5uaF9VLW5iaW5IOS13Q1ZoMjlZT0FQMXVjS0FYbUVWLVZMSWhNUdIBowFBVV95cUxNNDlzQTlRSU1JWUM4TDVWSFhfOU8zdkxvN0VKYzZ0QUExYzVraV84RFFRSWQ0TXk2Zkh0YTBLOFNjcjE3aENSYjU4blhBUWdMaE82czJEbXU1Z2puWUFMOUFCZzZXOXlIbkxNZW9tNzQ2US15a0xWb1JvVnhkZ1hlUTFrTW44bXUyVGdIcFdJeTUzU25vaWotZTNEbzgyME50UWNr?oc=5",
+  "source": "detikcom",
+  "source_url": "https://www.detik.com",
+  "published_at": "2026-12-21T03:32:58.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-21T06:00:53.122Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi0gFBVV95cUxQWU9TcnB0R2lWWWdBUTVNeTNnb3NBVVp1UmdQTGtHMXdqaHpfRDkwczVmbzBuSFpvbU1PVURGYk95bmczUHZRSXJxX0swYUlnbjN1Xy1OQTU2ME9fZjhKQ1FUbUNmcS1EQkpDcTFtVmRLdXZXZmZUeVFLVW9ZWjJOODBWWjNxTHc1dGxhaUdiN3JSTjgyZkhJSnIxeW00VnphaDNHaFM1WVp3YU5YUkRYMHRHb3pybjFLT2RKYk5VOFFVVUs1RTdyYU1fR0g1S2dYLWfSAdcBQVVfeXFMUEQtRVFJQkxELTdZdjUyNW4ybzNNdi0tMDFsbmd4SXlndExwalRhQjdma0ItYmpNZmptQzFIYzZJZ0xnc2N4NzlHNFFmeGdlajViWkpTd2pBZmxWeThWRXJQekp2dGRpb2llWVh3S1pLeFBfYW9JWU5Da2MzTmRETGYxQ2I1cGkzazlQSFhmSVZNRlpmNHlOcjdDZzF0NXljWXYwRHRvd2UxVUFHQzBiSmdZejloS0x4a1hqMXpjY1pwc1ZVY2pySWVraUFiSklGMUUwTHo3cjQ",
+  "title": "Hujan Lagi, Banjir Pasuruan Meluas ke Rejoso, Empat Dusun Terendam hingga 60 Sentimeter - Radar Bromo",
+  "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQWU9TcnB0R2lWWWdBUTVNeTNnb3NBVVp1UmdQTGtHMXdqaHpfRDkwczVmbzBuSFpvbU1PVURGYk95bmczUHZRSXJxX0swYUlnbjN1Xy1OQTU2ME9fZjhKQ1FUbUNmcS1EQkpDcTFtVmRLdXZXZmZUeVFLVW9ZWjJOODBWWjNxTHc1dGxhaUdiN3JSTjgyZkhJSnIxeW00VnphaDNHaFM1WVp3YU5YUkRYMHRHb3pybjFLT2RKYk5VOFFVVUs1RTdyYU1fR0g1S2dYLWfSAdcBQVVfeXFMUEQtRVFJQkxELTdZdjUyNW4ybzNNdi0tMDFsbmd4SXlndExwalRhQjdma0ItYmpNZmptQzFIYzZJZ0xnc2N4NzlHNFFmeGdlajViWkpTd2pBZmxWeThWRXJQekp2dGRpb2llWVh3S1pLeFBfYW9JWU5Da2MzTmRETGYxQ2I1cGkzazlQSFhmSVZNRlpmNHlOcjdDZzF0NXljWXYwRHRvd2UxVUFHQzBiSmdZejloS0x4a1hqMXpjY1pwc1ZVY2pySWVraUFiSklGMUUwTHo3cjQ?oc=5",
+  "source": "Radar Bromo",
+  "source_url": "https://radarbromo.jawapos.com",
+  "published_at": "2026-12-21T03:57:13.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-21T06:00:53.122Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
