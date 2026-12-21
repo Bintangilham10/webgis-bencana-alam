@@ -59,7 +59,7 @@ Batas wilayah diambil dari tabel `wilayah` di basis data SIGAP, yaitu batas yang
 ### 3.2 Grid analisis
 
 - Sel berbentuk persegi dalam derajat (WGS84). Tepi grid selalu kelipatan bulat dari langkahnya, dan kotak pembatas wilayah dibulatkan keluar ke kelipatan itu. Akibatnya dua kali olah atas wilayah yang sama memberi grid yang sama.
-- Langkah dipilih dari 0,0005°; 0,001°; 0,002°; 0,004°; 0,008°: yang terhalus dengan jumlah sel kotak pembatas tidak lebih dari 420.000. Batas ini menjaga ukuran berkas dan waktu olah. Bila tidak ada yang memenuhi, langkah terkasar dipakai. Langkah bisa dipaksa dengan `--langkah`.
+- Langkah dipilih dari 0,0005°; 0,001°; 0,002°; 0,004°; 0,008°: yang terhalus dengan jumlah sel kotak pembatas tidak lebih dari 420.000. Batas ini menjaga ukuran berkas dan waktu olah. Bila tidak ada yang memenuhi, langkah terkasar dipakai. Bila selisih luas absolut mencapai 0,1%, pengolah mencoba sekali lagi dengan setengah langkah. Grid baru dipakai hanya bila selisih mengecil dan jumlah sel tetap paling banyak 420.000. Opsi `--langkah` mempertahankan pilihan pengguna.
 - Kota Bandung mendapat langkah 0,0005° (sel ±55 m); Kabupaten Bandung dan Kota Padang 0,001° (sel ±111 m).
 
 ### 3.3 Aturan pusat sel
@@ -266,11 +266,11 @@ Menambah kabupaten atau kota lain:
 1. Jalankan skrip dengan kodenya (bentuk `NN.NN`; harus ada di tabel `wilayah` dan bukan provinsi).
 2. Periksa keluaran di terminal: jumlah objek, kategori, dan baris `GAGAL` bila ada sumber yang tidak menjawab.
 3. Jalankan uji: `cd server && node --test test/faktor-grid.test.js`, lalu `cd e2e && node --test scripts/faktor-wilayah.test.mjs`. Uji kedua memeriksa setiap wilayah yang ada di indeks: tiap angka ringkasan dihitung ulang dari grid di berkas yang sama. Kelima parameter hanya diwajibkan siap untuk tiga wilayah prioritas.
-4. Lihat `grid.selisih_persen`. Uji menuntut di bawah 0,1%. Kota Cimahi (32.77), yang sudah ada di indeks, berselisih 0,114% pada langkah 0,0005° dan ditandai di uji sebagai pekerjaan yang belum diputuskan.
+4. Lihat `grid.selisih_persen`. Uji menuntut di bawah 0,1%. Untuk Kota Cimahi (32.77), grid 0,0005° berselisih +0,114%. Pengolahan ulang 21 Desember 2026 memakai `npm run build:faktor -- 32.77 --langkah 0.00025` dari `server/` dan menghasilkan selisih −0,037%. Langkah yang lebih rapat memperhalus aproksimasi batas. Resolusi asli sumber tetap sama.
 
 ## 9. Batas
 
-- **Luas adalah taksiran dari grid.** Selisihnya terhadap luas geodesik 0,001% sampai 0,017% untuk tiga wilayah di sini, tetapi bisa lebih besar untuk wilayah kecil (Kota Cimahi 0,114%). Aturan pusat sel bisa meleset sampai setengah sel di sepanjang sisi lurus yang sejajar grid; pada batas yang berliku galat itu sebagian besar saling meniadakan. Contoh terburuknya ada di `faktor-grid.test.js`: segitiga siku separuh persegi 0,1° pada langkah 0,0005° terhitung 19.900 sel, 0,5% di bawah luas geometrinya (20.000 sel).
+- **Luas adalah taksiran dari grid.** Selisihnya terhadap luas geodesik 0,001% sampai 0,017% untuk tiga wilayah di sini, tetapi bisa lebih besar untuk wilayah kecil (Kota Cimahi 0,114% sebelum grid diperhalus). Aturan pusat sel bisa meleset sampai setengah sel di sepanjang sisi lurus yang sejajar grid; pada batas yang berliku galat itu sebagian besar saling meniadakan. Contoh terburuknya ada di `faktor-grid.test.js`: segitiga siku separuh persegi 0,1° pada langkah 0,0005° terhitung 19.900 sel, 0,5% di bawah luas geometrinya (20.000 sel).
 - **Batas wilayah di basis data disederhanakan.** Luas di sini bukan luas resmi, dan sel di dekat batas bisa masuk atau keluar secara berbeda dari batas yang lebih rinci.
 - **Lereng bergantung pada resolusi.** Angka di sini berlaku untuk piksel ±38 m. Hitungan yang sama pada resolusi lain memberi angka lain (tahap 2, bagian 4.4), jadi lereng hanya boleh dibandingkan pada resolusi yang sama. Tiap sel analisis membaca satu piksel, bukan rata-rata selnya.
 - **Resolusi lapisan tidak sama.** Grid analisis 55 sampai 111 m, sedangkan kelas InaRISK ±550 m, tanah ±230 m, geologi 1:100.000, dan poligon hujan jauh lebih kasar. Menyamakan grid tidak menambah kerincian lapisan yang kasar. Tabulasi silang dibatasi oleh lapisan yang paling kasar di antara keduanya.

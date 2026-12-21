@@ -191,7 +191,7 @@ API aplikasi (bukan API pengembang `/api/v1`).
 | `GET /api/analisis-wilayah` | Daftar 514 kab/kota: kode, nama, tingkat, provinsi |
 | `GET /api/analisis-wilayah/:kode?bahaya=longsor\|banjir` | Ringkasan: wilayah, bahaya (termasuk `petak_tinggi`: bidang kelas tinggi terluas yang bersambung, sejak tahap 2), riwayat, fasilitas, indikasi, jejak indikasi, sumber (hanya yang datanya ikut di ringkasan itu: analisis banjir tanpa PVMBG, dan tanpa indikasi maupun jejak harian tanpa Open-Meteo), kualitas |
 | `GET /api/analisis-wilayah/:kode/peta?bahaya=` | Batas, poligon kelas, catatan, titik pantau, garis besar provinsi |
-| `GET /api/analisis-wilayah/:kode/tumpang-tindih` | Kelas tinggi banjir, longsor, irisan, gabungan unik |
+| `GET /api/analisis-wilayah/:kode/tumpang-tindih` | Kelas tinggi banjir, longsor, irisan dan gabungan unik. Bila salah satu raster belum dimuat, `status` bernilai `belum_dimuat`, daftar `belum_dimuat` menyebut raster yang kurang dan keempat hasil bernilai `null`. Nol hanya diberikan untuk luas terukur. |
 | `GET /api/analisis-wilayah/:kode/medan?bahaya=longsor\|banjir` | Ketinggian dan lereng sel tiap kelas (sejak butir 3a): jumlah sel, nilai tengah dan kuartil elevasi (m) dan lereng (°) per kelas dan untuk seluruh wilayah, ukuran piksel elevasi, langkah contoh, dan keterangan sumber elevasinya (`sumber`). Menjawab 503 `elevasi_tidak_tersedia` bila sumber elevasinya tidak bisa dihubungi |
 
 Kode salah bentuk dan bahaya tak dikenal dijawab 400; kab/kota yang tidak ada 404. Bila indikasi gagal dimuat, statistik wilayah tetap dikirim dengan `indikasi.status = "gagal"`.
