@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-21T08:15:46.731Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        105.8782491079,
+        -6.587546649
+      ]
+    },
+    "properties": {
+      "pkey": "400279",
+      "created_at": "2026-12-21T08:09:25.304Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "9a7d6487-52a3-4f29-9605-09d31b8c5ef0",
+      "image_url": "https://images.petabencana.id/9a7d6487-52a3-4f29-9605-09d31b8c5ef0.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 120
+      },
+      "tags": {
+        "city": "PANDEGLANG",
+        "district_id": null,
+        "region_code": "3601",
+        "local_area_id": null,
+        "instance_region_code": "ID-BT"
+      },
+      "title": null,
+      "text": "50 rumah warga di Kampung Cikayas, Desa Cikayas, Kec. Angsana, Kab. Pandeglang, terendam banjir akibat luapan Kali Cileor 21 Des dini hari",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
