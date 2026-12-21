@@ -199,6 +199,8 @@ const TUMPANG_TINDIH = `
     SELECT t.hazard, ST_CollectionExtract(ST_Intersection(t.g, w.geom), 3) AS g FROM tinggi t CROSS JOIN w
   )
   SELECT
+    EXISTS (SELECT 1 FROM bahaya_raster WHERE hazard = 'banjir') AS ada_banjir,
+    EXISTS (SELECT 1 FROM bahaya_raster WHERE hazard = 'longsor') AS ada_longsor,
     COALESCE((SELECT ST_Area(g::geography) FROM potong WHERE hazard = 'banjir'), 0) / 1e6 AS banjir_km2,
     COALESCE((SELECT ST_Area(g::geography) FROM potong WHERE hazard = 'longsor'), 0) / 1e6 AS longsor_km2,
     COALESCE((SELECT ST_Area(ST_Intersection(b.g, l.g)::geography) FROM potong b, potong l
@@ -735,12 +737,20 @@ export async function tumpangTindih(kode) {
   if (!profil.length) return null;
   const luas = profil[0].luas_km2;
   const rows = await denganKoneksi(async (tanya) => (await tanya(TUMPANG_TINDIH, [kode])).rows);
+  const belum = ['banjir', 'longsor'].filter((id) => !rows[0][`ada_${id}`]);
+  if (belum.length) {
+    return {
+      kode, status: 'belum_dimuat', belum_dimuat: belum, luas_wilayah_km2: bulat(luas),
+      banjir_tinggi: null, longsor_tinggi: null, irisan: null, gabungan: null,
+    };
+  }
   const { banjir_km2: banjir, longsor_km2: longsor, irisan_km2: irisan } = rows[0];
   const gabungan = banjir + longsor - irisan;
   const bagian = (km2) => ({ luas_km2: bulat(km2), persen_wilayah: persen(km2, luas) });
   return {
     kode,
     luas_wilayah_km2: bulat(luas),
+    status: 'ada',
     banjir_tinggi: bagian(banjir),
     longsor_tinggi: bagian(longsor),
     irisan: bagian(irisan),
