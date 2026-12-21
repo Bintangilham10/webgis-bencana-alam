@@ -13,7 +13,7 @@
 
 Earthquakes, volcanoes, floods, landslides, and heavy rain on one map, checked against official data from BMKG, PVMBG, and BNPB.
 
-[![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-3c873a?logo=nodedotjs&logoColor=white)](server/package.json)
+[![Node.js 22.12+](https://img.shields.io/badge/Node.js-22.12%2B-3c873a?logo=nodedotjs&logoColor=white)](server/package.json)
 [![PostGIS 3.6](https://img.shields.io/badge/PostGIS-3.6-336791?logo=postgresql&logoColor=white)](docker-compose.yml)
 [![Leaflet 1.9](https://img.shields.io/badge/Leaflet-1.9-199900?logo=leaflet&logoColor=white)](web/package.json)
 [![MapLibre GL JS 6](https://img.shields.io/badge/MapLibre_GL_JS-6-396cb2?logo=maplibre&logoColor=white)](web/package.json)
@@ -411,7 +411,7 @@ GitHub runs scheduled workflows much less often than requested, about 6 times a 
 
 ## Quick start
 
-Requirements: Node.js 22 or newer and Docker Desktop. Python 3.11 is needed only for `research/`.
+Use Node.js 22.12 or newer and Docker Desktop. Python 3.11 is needed only for `research/`.
 
 ```bash
 docker compose up -d          # PostGIS on localhost:5433
@@ -511,7 +511,7 @@ Every endpoint returns JSON; spatial data is GeoJSON with `[lon, lat]` coordinat
 | `GET /api/landslides` | Landslide history from PVMBG and MAGMA |
 | `GET /api/cap` | BMKG nowcast weather warnings in force: sub-district polygons with event, severity, validity in local time, and regencies |
 | `GET /api/notifications?limit=30` | Notifications from the last 24 hours (earthquakes, volcano level changes, weather warnings), newest first, and the number of live listeners |
-| `GET /api/stream` | Server-Sent Events stream of new notifications; a reconnect with `Last-Event-ID` replays those missed in the last 24 hours |
+| `GET /api/stream` | Server-Sent Events stream. Use `?after=<id>` with the newest ID in the initial list (0 for an empty list). On reconnect, `Last-Event-ID` takes precedence. Replay covers all missed notifications from the last 24 hours in batches of 50. |
 | `GET /api/push/key` | The server's Web Push public key; 503 when push is not enabled on the server |
 | `POST /api/push/subscriptions` | Registers or updates a browser's push subscription: the push service address and its keys, the "only around my location" choice, and the area (rounded to 0.1° by the server). Only known push service addresses are accepted. `DELETE` with `endpoint` removes it |
 | `POST /api/push/test` | Sends one test message to the subscription that asks for it |

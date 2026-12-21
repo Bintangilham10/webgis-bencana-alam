@@ -118,7 +118,7 @@ Tugas Besar mata kuliah Teknologi Pemetaan Berbasis Web (ACK4LBB3), Telkom Unive
 
 ## Menjalankan secara lokal
 
-Prasyarat: Node.js 22 atau lebih baru dan Docker Desktop.
+Gunakan Node.js 22.12 atau lebih baru dan Docker Desktop.
 
 ```bash
 docker compose up -d        # database di localhost:5433
@@ -206,7 +206,7 @@ Rinciannya ada di [`e2e/README.md`](e2e/README.md#latensi-notifikasi).
 | `GET /api/outlook` | Indikasi SIGAP 3 hari terbaru: level hujan lebat, banjir, dan tanah longsor per kab/kota beserta alasan, hari puncak, dan titik pantau terparah, plus jumlah kab/kota per level |
 | `GET /api/cap` | Peringatan dini cuaca BMKG yang sedang berlaku: poligon kecamatan beserta jenis, tingkat, masa berlaku (waktu setempat), dan kab/kota (GeoJSON) |
 | `GET /api/notifications?limit=30` | Notifikasi 24 jam terakhir (gempa, perubahan level gunung api, peringatan cuaca), terbaru dulu, dan jumlah pendengar yang tersambung |
-| `GET /api/stream` | Aliran Server-Sent Events untuk notifikasi baru; sambungan ulang dengan `Last-Event-ID` menerima yang terlewat dalam 24 jam terakhir |
+| `GET /api/stream` | Aliran Server-Sent Events. Gunakan `?after=<id>` dengan ID terbaru dari daftar awal (0 bila kosong). Saat tersambung kembali, `Last-Event-ID` diutamakan. Semua pesan yang terlewat dalam 24 jam terakhir dikirim per 50 pesan. |
 | `GET /api/push/key` | Kunci publik Web Push server; 503 bila server tidak mengaktifkan push |
 | `POST /api/push/subscriptions` | Mendaftarkan atau memperbarui langganan push browser: alamat layanan push dan kuncinya, pilihan "hanya sekitar lokasi saya", dan wilayah (dibulatkan server ke 0,1°). Hanya alamat layanan push yang dikenal yang diterima. `DELETE` dengan `endpoint` menghapusnya |
 | `POST /api/push/test` | Mengirim satu pesan uji ke langganan yang memintanya |
