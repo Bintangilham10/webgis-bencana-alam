@@ -88,10 +88,15 @@ export function parseCap(xml) {
   const polygons = areas.flatMap((area) => elements(area, 'polygon').map((value) => parsePolygon(decode(value))).filter(Boolean));
   const sent = isoOrNull(text(xml, 'sent'));
   const expires = isoOrNull(text(info, 'expires'));
-  if (!sent || !expires) throw new Error(`CAP ${identifier} tanpa waktu kirim atau kedaluwarsa`);
+  const msgType = text(xml, 'msgType');
+  // Rujukan Cancel/Update tetap perlu diproses meskipun pesan itu sendiri
+  // tidak membawa masa berlaku dan poligon untuk peta.
+  if (!sent || (!expires && msgType !== 'Cancel' && msgType !== 'Update')) {
+    throw new Error(`CAP ${identifier} tanpa waktu kirim atau kedaluwarsa`);
+  }
   return {
     identifier,
-    msg_type: text(xml, 'msgType'),
+    msg_type: msgType,
     status: text(xml, 'status'),
     references: parseReferences(text(xml, 'references')),
     sent,
@@ -109,6 +114,9 @@ export function parseCap(xml) {
     polygons,
   };
 }
+
+// Pesan uji/latihan juga bisa memuat poligon atau merujuk peringatan nyata.
+export const isOperationalCap = (cap) => cap.status === 'Actual' && ['Alert', 'Update', 'Cancel'].includes(cap.msg_type);
 
 export async function fetchCapFeed({ getText = fetchText } = {}) {
   return parseRss(await getText(RSS_URL, { timeoutMs: 20_000 }));
