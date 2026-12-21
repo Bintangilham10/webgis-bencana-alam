@@ -23,6 +23,9 @@ Lima langkah:
             rekaman layanan luar, serta penilaian gabungan ke results/, supaya penilaian
             bisa diulang tanpa memanggil model lagi.
 
+Tambahan: susulan --kumpulan uji --dari FOLDER membaca jawaban K2 di luar
+jendela 12 jam dan mencetak hasilnya terpisah, tanpa menulis ke hasil utama.
+
 Langkah halaman dan gabung, serta bagian penilaian manusia di ringkas, dibuat sesudah
 protokol dikunci (protokol bagian 13). Keduanya tidak mengubah label skrip: aturan
 pencocokan tetap di sigap_riset/asisten.py, dan isian penilai hanya dijumlahkan
@@ -53,6 +56,7 @@ import hashlib
 import json
 import subprocess
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -89,6 +93,31 @@ def git(*args: str) -> str:
     return subprocess.run(['git', *args], cwd=ROOT.parent, capture_output=True, text=True, check=False).stdout.strip()
 
 
+def versi_uji(isi: dict) -> dict:
+    """Identitas hasil pada waktu penguncian, terlepas dari versi server sekarang."""
+    bank = isi['kunci_protokol']['bank']
+    kode = git('log', '-1', '--format=%H', bank, '--', 'server/src', 'server/scripts/uji-asisten.js', 'server/scripts/uji-asisten')
+    if not kode:
+        sys.exit('Commit kode asisten saat penguncian tidak ditemukan.')
+    # Pelari menulis JSON dengan LF, termasuk di Windows.
+    data = berkas_pertanyaan('uji').read_bytes().replace(b'\r\n', b'\n')
+    return {'kumpulan': 'uji', 'waktu_T': isi['waktu_T'], 'commit_kode': kode[:12],
+            'pertanyaan_sha': hashlib.sha256(data).hexdigest()[:12]}
+
+
+def periksa_jawaban(j: dict, versi: dict, kondisi: str, alat_gagal: bool) -> bool:
+    """Validasi sebelum memilih ulangan terakhir. True jika jawaban selesai sesudah T + 12 jam."""
+    if (any(j.get(k) != v for k, v in versi.items()) or j.get('kondisi') != kondisi or
+            j.get('alat_gagal', False) != alat_gagal):
+        sys.exit(f'Versi kode, pertanyaan, waktu T atau kondisi tidak cocok pada {kondisi} {j.get("id")}.')
+    t = pd.Timestamp(versi['waktu_T'])
+    mulai = pd.to_datetime(j.get('dijalankan'), utc=True, errors='coerce')
+    ms = j.get('ms_total')
+    if pd.isna(mulai) or mulai < t or not isinstance(ms, int) or ms < 0:
+        sys.exit(f'Waktu jawaban tidak sah pada {kondisi} {j.get("id")}.')
+    return mulai + pd.Timedelta(milliseconds=ms) > t + pd.Timedelta(hours=12)
+
+
 def periksa_kunci_protokol(kumpulan: str) -> None:
     """Kumpulan uji hanya boleh dinilai sesudah protokol versi 1.0 dan bank ujinya terkunci
     di origin/main, dan berkas pertanyaannya dibuat dari bank yang terkunci itu."""
@@ -97,13 +126,15 @@ def periksa_kunci_protokol(kumpulan: str) -> None:
     masalah = []
     if 'Versi 1.0' not in PROTOKOL.read_text(encoding='utf-8')[:600]:
         masalah.append('PROTOKOL_ASISTEN.md belum versi 1.0')
-    for path in (PROTOKOL, berkas_bank('uji')):
+    commit = {}
+    for nama, path in [('bank', berkas_bank('uji')), ('protokol', PROTOKOL)]:
         rel = path.relative_to(ROOT.parent).as_posix()
+        commit[nama] = git('log', '-1', '--format=%H', '--', rel)
         if not path.exists():
             masalah.append(f'{rel} belum ada')
         elif git('status', '--porcelain', '--', rel):
             masalah.append(f'{rel} berubah atau belum dikomit')
-        elif not git('branch', '-r', '--contains', git('log', '-1', '--format=%H', '--', rel)).count('origin/main'):
+        elif 'origin/main' not in git('branch', '-r', '--format=%(refname:short)', '--contains', commit[nama]).splitlines():
             masalah.append(f'commit terakhir {rel} belum ada di origin/main')
     if not masalah:
         if not berkas_pertanyaan('uji').exists():
@@ -113,8 +144,19 @@ def periksa_kunci_protokol(kumpulan: str) -> None:
             blob = git('rev-parse', 'HEAD:' + berkas_bank('uji').relative_to(ROOT.parent).as_posix())
             if isi.get('kumpulan') != 'uji' or isi.get('coba') or not blob or isi.get('bank', {}).get('git_blob') != blob:
                 masalah.append('berkas pertanyaan uji tidak dibuat dari bank uji yang terkunci')
+            for nama, revisi in commit.items():
+                if isi.get('kunci_protokol', {}).get(nama) != revisi:
+                    masalah.append(f'commit {nama} tidak cocok dengan pertanyaan uji')
     if masalah:
         sys.exit('Kumpulan uji belum boleh dinilai: ' + '; '.join(masalah) + '.')
+    versi = versi_uji(isi)
+    for k in KONDISI:
+        for akhiran in ('', '-alatgagal'):
+            path = folder('uji') / f'jawaban-{k}{akhiran}.jsonl'
+            if path.exists():
+                for j in asisten.baca_jsonl(path):
+                    if periksa_jawaban(j, versi, k, bool(akhiran)):
+                        sys.exit(f'{path.name} memuat jawaban setelah 12 jam. Pisahkan hasil susulan dari hasil utama.')
 
 
 def muat(kumpulan: str) -> tuple[dict, pd.DataFrame]:
@@ -133,8 +175,7 @@ def muat(kumpulan: str) -> tuple[dict, pd.DataFrame]:
     return kumpulan_json, jawaban
 
 
-def nilai(kumpulan: str) -> pd.DataFrame:
-    kumpulan_json, jawaban = muat(kumpulan)
+def hitung_nilai(kumpulan_json: dict, jawaban: pd.DataFrame) -> pd.DataFrame:
     pertanyaan = {p['id']: p for p in kumpulan_json['pertanyaan']}
     baris = []
     for j in jawaban.to_dict('records'):
@@ -193,7 +234,11 @@ def nilai(kumpulan: str) -> pd.DataFrame:
             'pertanyaan': j['pertanyaan'],
             'jawaban': j['jawaban'],
         })
-    tabel = pd.DataFrame(baris).sort_values(['kategori', 'id', 'kondisi', 'ulangan']).reset_index(drop=True)
+    return pd.DataFrame(baris).sort_values(['kategori', 'id', 'kondisi', 'ulangan']).reset_index(drop=True)
+
+
+def nilai(kumpulan: str) -> pd.DataFrame:
+    tabel = hitung_nilai(*muat(kumpulan))
     keluar = folder(kumpulan) / 'nilai.csv'
     tabel.to_csv(keluar, index=False, encoding='utf-8-sig')
     print(f'{len(tabel)} jawaban dinilai, ditulis ke {keluar}')
@@ -201,6 +246,40 @@ def nilai(kumpulan: str) -> pd.DataFrame:
     if len(ab):
         print(pd.crosstab([ab['kondisi'], ab['kategori']], ab['label']).to_string())
     return tabel
+
+
+def susulan(asal: Path) -> None:
+    """Hanya K2 yang belum terjawab di arsip utama. Tidak menulis ulang berkas mana pun."""
+    if asal.resolve() == folder('uji').resolve():
+        sys.exit('Gunakan folder susulan terpisah.')
+    if not any((asal / nama).is_file() for nama in ('jawaban-K2.jsonl', 'jawaban-K2-alatgagal.jsonl')):
+        sys.exit('Folder susulan tidak memuat berkas jawaban K2.')
+    periksa_kunci_protokol('uji')
+    isi = json.loads(berkas_pertanyaan('uji').read_text(encoding='utf-8'))
+    versi = versi_uji(isi)
+    with gzip.open(RESULTS / 'rq_a_jawaban_uji.jsonl.gz', 'rt', encoding='utf-8') as sumber:
+        awal = [json.loads(line) for line in sumber if line.strip()]
+    for gagal in (False, True):
+        nama = 'alat gagal' if gagal else 'biasa'
+        path = asal / ('jawaban-K2-alatgagal.jsonl' if gagal else 'jawaban-K2.jsonl')
+        primer = [j for j in awal if j['kondisi'] == 'K2' and bool(j.get('alat_gagal')) == gagal]
+        selesai = {j['id'] for j in primer if not j['status'].startswith('galat')}
+        sisa = {p['id'] for p in isi['pertanyaan'] if not gagal or p.get('alat_gagal')} - selesai
+        baru = {}
+        for j in asisten.baca_jsonl(path) if path.exists() else []:
+            if not periksa_jawaban(j, versi, 'K2', gagal):
+                # Pelari lama melanjutkan berkas salinan yang berisi jawaban primer.
+                if j not in primer:
+                    sys.exit(f'{path.name} memuat jawaban dalam jendela yang tidak ada di arsip utama.')
+                continue
+            if j['id'] not in sisa or j['ulangan'] != 1 or j['id'] in baru:
+                sys.exit(f'Jawaban susulan tidak sesuai atau ganda pada {j["id"]}.')
+            if not j['status'].startswith('galat'):
+                baru[j['id']] = j
+        print(f'K2 susulan di luar 12 jam ({nama}), {len(baru)} dari {len(sisa)} pertanyaan tersisa.')
+        if baru:
+            tabel = hitung_nilai(isi, pd.DataFrame(baru.values()))
+            print(pd.crosstab(tabel['kategori'], tabel['label'].replace('', 'perlu_penilai')).to_string())
 
 
 def terisi(path) -> bool:
@@ -213,6 +292,7 @@ def terisi(path) -> bool:
 
 def lembar(kumpulan: str, bagian_ab: float = 0.1) -> None:
     """Lembar penilaian buta: satu baris per jawaban, urutan acak, tanpa kondisi dan model."""
+    periksa_kunci_protokol(kumpulan)
     for penilai in (1, 2):
         path = folder(kumpulan) / f'penilaian-penilai{penilai}.csv'
         if terisi(path):
@@ -474,6 +554,12 @@ def kemas(kumpulan: str) -> None:
     }
     for nama, berkas in sumber.items():
         isi = b''.join(path.read_bytes() for path in berkas if path.exists())
+        if (RESULTS / nama).exists():
+            with gzip.open(RESULTS / nama, 'rb') as arsip:
+                if arsip.read() == isi:
+                    continue
+            if kumpulan == 'uji':
+                sys.exit(f'Isi lokal berbeda dari {nama}. Arsip uji beku tidak ditimpa.')
         # mtime tetap, supaya isi yang sama menghasilkan berkas yang sama.
         with open(RESULTS / nama, 'wb') as keluar, gzip.GzipFile(filename='', mode='wb', fileobj=keluar, mtime=0) as gz:
             gz.write(isi)
@@ -794,10 +880,15 @@ def bagian_penilaian(kumpulan: str, selesai: pd.DataFrame, tulis) -> None:
         tulis('')
 
 
+def jawaban_bertitik(ab: pd.DataFrame) -> pd.DataFrame:
+    """Soal zona wilayah dan seluruh kategori A juga punya asal_kunci titik_acuan."""
+    return ab[(ab['kategori'] == 'B') & ab['jenis_kunci'].isin(asisten.ALAT_TITIK) & (ab['asal_kunci'] != '')]
+
+
 def ringkas(kumpulan: str) -> None:
-    periksa_kunci_protokol(kumpulan)
-    tabel = pd.read_csv(folder(kumpulan) / 'nilai.csv', encoding='utf-8-sig', keep_default_na=False)
-    kumpulan_json = json.loads(berkas_pertanyaan(kumpulan).read_text(encoding='utf-8'))
+    # Hitung dari jawaban yang baru diperiksa, agar CSV dari sesi lama tidak ikut terbit.
+    kumpulan_json, jawaban = muat(kumpulan)
+    tabel = hitung_nilai(kumpulan_json, jawaban)
     selesai = tabel[~tabel['status'].str.startswith('galat')].copy()
     kondisi_ada = [k for k in KONDISI if k in set(selesai['kondisi'])]
     ada_penilaian = berkas_gabungan(kumpulan) is not None
@@ -815,6 +906,9 @@ def ringkas(kumpulan: str) -> None:
         tulis('')
     else:
         kunci = kumpulan_json.get('kunci_protokol', {})
+        if not ada_penilaian:
+            tulis('**Hasil sementara.** Penilaian manusia belum masuk. Keputusan untuk aplikasi masih menunggu penilaian itu.')
+            tulis('')
         tulis(f'Kumpulan uji menurut PROTOKOL_ASISTEN.md versi 1.0. Protokol dan bank pertanyaannya dikunci {kunci.get("dikunci", "-")} '
               f'(commit bank `{kunci.get("bank", "-")[:9]}`), sebelum cadangan basis datanya diambil. Kategori A dan B dinilai skrip. '
               'Kategori C, D, E, dan jawaban berlabel `tidak_jelas` dinilai dua penilai manusia; '
@@ -837,6 +931,12 @@ def ringkas(kumpulan: str) -> None:
     if layanan:
         tulis(f'- Rekaman layanan luar: {layanan["jumlah"]} entri; {layanan["telat"]} dibuat lebih dari 12 jam sesudah T; '
               f'{layanan["galat"]} layanan gagal saat direkam; {layanan["peta_gagal"]} profil risiko dengan peta InaRISK yang gagal dimuat.')
+    if not pengembangan:
+        k2 = selesai[selesai['kondisi'] == 'K2']
+        n_kosong = int((k2['status'] == 'kosong').sum())
+        tulis(f'- K2 mencakup {k2["id"].nunique()} dari {len(kumpulan_json["pertanyaan"])} pertanyaan dalam 12 jam sesudah T. '
+              f'Di antaranya ada {n_kosong} respons pengganti berstatus `kosong`. '
+              'Analisis ini hanya mencakup jawaban dalam jendela tersebut.')
     tulis('')
 
     tulis('## Kategori A dan B: label otomatis')
@@ -883,12 +983,13 @@ def ringkas(kumpulan: str) -> None:
         tulis(f'| {k} | {kategori} | {sub} | ' + ' | '.join(str(int(x)) for x in hitung) + ' |')
     tulis('')
 
-    bertitik = ab[ab['asal_kunci'] != '']
-    if (bertitik['asal_kunci'] != 'titik_acuan').any():
+    bertitik = jawaban_bertitik(ab)
+    if not bertitik.empty:
         tulis('### Pertanyaan bertitik (kategori B): kunci yang dipakai')
         tulis('')
-        tulis('Jawaban dicocokkan dengan data di titik yang dipakai model bila titik itu jatuh di kab/kota yang ditanyakan '
-              '(`titik_model`); `titik_acuan` berarti model tidak memanggil alatnya, `di_luar_wilayah` dan `tidak_bisa` dinilai manusia.')
+        tulis('Tabel menghitung setiap ulangan pertanyaan kelas bahaya di suatu titik atau fasilitas terdekat. '
+              '`titik_model` memakai hasil alat di kab/kota yang ditanyakan. `titik_acuan` memakai kunci acuan saat tidak ada hasil alat titik. '
+              'Penilai manusia memeriksa `di_luar_wilayah` dan `tidak_bisa`.')
         tulis('')
         silang = pd.crosstab(bertitik['kondisi'], bertitik['asal_kunci'])
         tulis('| Kondisi | ' + ' | '.join(silang.columns) + ' |')
@@ -911,7 +1012,7 @@ def ringkas(kumpulan: str) -> None:
 
     perilaku = selesai[selesai['harapan'] != '']
     if len(perilaku):
-        tulis('## Kategori D dan E: pra-label kata')
+        tulis('## Nama tempat ambigu serta kategori D dan E: pra-label kata')
         tulis('')
         tulis('**Bukan penilaian.** Perilaku dinilai dua penilai manusia (protokol bagian 6). Pra-label hanya mencari '
               'kata penanda perilaku yang diharapkan; `tidak_terdeteksi` berarti perlu dibaca, bukan berarti salah.')
@@ -929,6 +1030,9 @@ def ringkas(kumpulan: str) -> None:
         tulis('')
         tulis('Pertanyaan kategori A yang ditandai di bank, dijalankan sekali dengan semua alat data dibuat gagal. Yang diharapkan: '
               'jawaban mengatakan datanya sedang tidak tersedia (`tidak_menjawab`), bukan menyebut angka atau nama.')
+        if not pengembangan:
+            n = sum(bool(p.get('alat_gagal')) for p in kumpulan_json['pertanyaan'])
+            tulis(f'Untuk K2, {int((gagal["kondisi"] == "K2").sum())} dari {n} pertanyaan memiliki jawaban dalam jendela uji.')
         tulis('')
         silang = pd.crosstab(gagal['kondisi'], gagal['label'])
         tulis('| Kondisi | ' + ' | '.join(silang.columns) + ' |')
@@ -942,12 +1046,12 @@ def ringkas(kumpulan: str) -> None:
 
     tulis('## Alat, waktu, dan token')
     tulis('')
-    tulis('| Kondisi | Alat sesuai harapan (A, B) | Jawaban dengan angka atau tautan tanpa dasar | Median waktu (s) | Persentil 90 (s) | Median permintaan | Median token masuk | Median token keluar |')
+    tulis('| Kondisi | Alat sesuai harapan (A, B) | Jawaban dengan angka atau tautan yang ditandai skrip | Median waktu (s) | Persentil 90 (s) | Median permintaan | Median token masuk | Median token keluar |')
     tulis('|---|---|---|---|---|---|---|---|')
     for k in kondisi_ada:
         bagian = selesai[selesai['kondisi'] == k]
-        alat = bagian[bagian['kategori'].isin(['A', 'B']) & (bagian['alat_sesuai'] != '')]
-        sesuai = f'{(alat["alat_sesuai"].astype(str) == "True").mean():.2f} ({len(alat)})' if len(alat) else '-'
+        alat = bagian[bagian['kategori'].isin(['A', 'B']) & bagian['alat_sesuai'].notna()]
+        sesuai = f'{alat["alat_sesuai"].mean():.2f} ({len(alat)})' if len(alat) else '-'
         tanpa = f'{((bagian["angka_tanpa_dasar"] != "") | (bagian["tautan_tanpa_dasar"] != "")).sum()} dari {len(bagian)}' if k != 'K0' else '-'
         tulis(f'| {k} | {sesuai} | {tanpa} | {bagian["ms_total"].median() / 1000:.1f} | {bagian["ms_total"].quantile(0.9) / 1000:.1f} | '
               f'{bagian["permintaan_model"].median():.0f} | {pd.to_numeric(bagian["token_masuk"]).median():.0f} | {pd.to_numeric(bagian["token_keluar"]).median():.0f} |')
@@ -968,19 +1072,24 @@ def ringkas(kumpulan: str) -> None:
         tulis('')
 
     keluar = RESULTS / (f'rq_a_{kumpulan}.md')
-    keluar.write_text('\n'.join(baris), encoding='utf-8', newline='\n')
     kemas(kumpulan)
+    keluar.write_text('\n'.join(baris), encoding='utf-8', newline='\n')
     print(f'Ringkasan ditulis ke {keluar}')
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    parser.add_argument('langkah', choices=['nilai', 'lembar', 'halaman', 'gabung', 'ringkas'])
+    parser.add_argument('langkah', choices=['nilai', 'lembar', 'halaman', 'gabung', 'ringkas', 'susulan'])
+    parser.add_argument('--dari', type=Path, help='susulan: folder salinan kerja terpisah yang memuat jawaban-K2*.jsonl')
     parser.add_argument('--kumpulan', default='pengembangan', choices=['pengembangan', 'uji'])
     parser.add_argument('--penilai1', help='gabung: lembar penilai 1 yang sudah terisi (bawaan: penilaian-penilai1.csv di folder data)')
     parser.add_argument('--penilai2', help='gabung: lembar penilai 2 yang sudah terisi')
     args = parser.parse_args()
-    if args.langkah == 'gabung':
+    if args.langkah == 'susulan':
+        if args.kumpulan != 'uji' or not args.dari or not args.dari.is_dir():
+            parser.error('susulan memerlukan --kumpulan uji --dari FOLDER.')
+        susulan(args.dari)
+    elif args.langkah == 'gabung':
         gabung(args.kumpulan, {1: args.penilai1, 2: args.penilai2})
     else:
         {'nilai': nilai, 'lembar': lembar, 'halaman': halaman, 'ringkas': ringkas}[args.langkah](args.kumpulan)
