@@ -1,0 +1,168 @@
+{
+  "archive": "5b0aef1066327b3b3f10d2aa533683b75d41df9d",
+  "atol": 1e-12,
+  "historis": {
+    "file": "rq_l23_ringkasan.csv",
+    "rows": 297,
+    "columns": 17,
+    "sha256_lf": "fdd1d983b6b15437ef6ceff45dc5450fa711ce819497dae2efb21b73c35c7b50"
+  },
+  "longsor": {
+    "tables": [
+      {
+        "file": "rq_l4_ringkasan.csv",
+        "rows": 72,
+        "columns": 20,
+        "sha256_lf": "d355d66da6607c1e8911e2c934a8feddffa29af914d84a68f5d9c2bf63bc2a85"
+      },
+      {
+        "file": "rq_l4_kasus.csv",
+        "rows": 109,
+        "columns": 12,
+        "sha256_lf": "39dd6f93a9e03a45141545d0e173f24a9c4e3f4725abc9dab62b0bbeb39fc6fc"
+      },
+      {
+        "file": "rq_l4_pembanding.csv",
+        "rows": 49,
+        "columns": 17,
+        "sha256_lf": "fadc902a69443d0b9221bdd9e292c11baf2192d2f3ef63db89d8ee82688a7d0e"
+      }
+    ],
+    "cycles": 133,
+    "cells": 273448,
+    "mismatches": 0,
+    "exploratory_deletion": {
+      "skor_pemicu": {
+        "n": 101,
+        "n_reference_windows": 251,
+        "auc": 0.7211221122112212,
+        "date": {
+          "clusters": 45,
+          "min": 0.693840579710145,
+          "max": 0.7356902356902358
+        },
+        "unit": {
+          "clusters": 64,
+          "min": 0.7125850340136055,
+          "max": 0.7405498281786943
+        }
+      },
+      "hujan_1hari": {
+        "n": 101,
+        "n_reference_windows": 251,
+        "auc": 0.6592409240924093,
+        "date": {
+          "clusters": 45,
+          "min": 0.631340579710145,
+          "max": 0.6725589225589227
+        },
+        "unit": {
+          "clusters": 64,
+          "min": 0.648809523809524,
+          "max": 0.679421768707483
+        }
+      },
+      "hujan_3hari": {
+        "n": 101,
+        "n_reference_windows": 251,
+        "auc": 0.7343234323432344,
+        "date": {
+          "clusters": 45,
+          "min": 0.7083333333333334,
+          "max": 0.75
+        },
+        "unit": {
+          "clusters": 64,
+          "min": 0.7261904761904763,
+          "max": 0.7508591065292097
+        }
+      }
+    }
+  },
+  "banjir": {
+    "tables": [
+      {
+        "file": "rq_f_ringkasan.csv",
+        "rows": 83,
+        "columns": 20,
+        "sha256_lf": "d8fd2ac39da4d685d427f5d4881c461ad1fa130cd7571fd0b7c8ceaa767f4a37"
+      },
+      {
+        "file": "rq_f_kasus.csv",
+        "rows": 115,
+        "columns": 15,
+        "sha256_lf": "62bfa370c4600da908ffef22d675af49bbb1582ce6f4feca6ed2d2630b35593a"
+      },
+      {
+        "file": "rq_f_pembanding.csv",
+        "rows": 20,
+        "columns": 17,
+        "sha256_lf": "4d6ffbab8815c1c67dc7bb86222588f3965d064e94c545cf014bf845c4acab9b"
+      }
+    ],
+    "cycles": 133,
+    "cells": 273448,
+    "mismatches": 0,
+    "exploratory_deletion": {
+      "skor_pemicu": {
+        "n": 111,
+        "n_reference_windows": 268,
+        "auc": 0.6741741741741741,
+        "date": {
+          "clusters": 44,
+          "min": 0.6618589743589743,
+          "max": 0.7126984126984126
+        },
+        "unit": {
+          "clusters": 73,
+          "min": 0.6651090342679127,
+          "max": 0.690031152647975
+        }
+      },
+      "hujan_1hari": {
+        "n": 111,
+        "n_reference_windows": 268,
+        "auc": 0.698948948948949,
+        "date": {
+          "clusters": 44,
+          "min": 0.6905864197530865,
+          "max": 0.7246031746031747
+        },
+        "unit": {
+          "clusters": 73,
+          "min": 0.6905864197530865,
+          "max": 0.7117737003058104
+        }
+      },
+      "hujan_3hari": {
+        "n": 111,
+        "n_reference_windows": 268,
+        "auc": 0.647897897897898,
+        "date": {
+          "clusters": 44,
+          "min": 0.6312893081761006,
+          "max": 0.6730158730158731
+        },
+        "unit": {
+          "clusters": 73,
+          "min": 0.6378504672897196,
+          "max": 0.6627725856697819
+        }
+      }
+    }
+  },
+  "hujan": [
+    {
+      "file": "rq_h_ringkasan.csv",
+      "rows": 54,
+      "columns": 12,
+      "sha256_lf": "e87158d90f68d29412e6c08023a33da71672cf580832e3e17d549c604f22aab5"
+    },
+    {
+      "file": "rq_h_hari_stasiun.csv",
+      "rows": 1175,
+      "columns": 10,
+      "sha256_lf": "09c581e5745c5acdf7de05cc48e4d28b5e210d17af7bf24a6a343345e4a831ff"
+    }
+  ]
+}
