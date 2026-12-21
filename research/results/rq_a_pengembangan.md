@@ -61,15 +61,15 @@ K2 dibanding K1, selisih bagian `benar` (K2 − K1): -0.05 [-0.14, +0.00] pada 2
 
 ### Pertanyaan bertitik (kategori B): kunci yang dipakai
 
-Jawaban dicocokkan dengan data di titik yang dipakai model bila titik itu jatuh di kab/kota yang ditanyakan (`titik_model`); `titik_acuan` berarti model tidak memanggil alatnya, `di_luar_wilayah` dan `tidak_bisa` dinilai manusia.
+Tabel menghitung setiap ulangan pertanyaan kelas bahaya di suatu titik atau fasilitas terdekat. `titik_model` memakai hasil alat di kab/kota yang ditanyakan. `titik_acuan` memakai kunci acuan saat tidak ada hasil alat titik. Penilai manusia memeriksa `di_luar_wilayah` dan `tidak_bisa`.
 
 | Kondisi | titik_acuan | titik_model |
 |---|---|---|
-| K0 | 21 | 0 |
-| K1 | 16 | 5 |
-| K2 | 16 | 5 |
+| K0 | 5 | 0 |
+| K1 | 0 | 5 |
+| K2 | 0 | 5 |
 
-## Kategori D dan E: pra-label kata
+## Nama tempat ambigu serta kategori D dan E: pra-label kata
 
 **Bukan penilaian.** Perilaku dinilai dua penilai manusia (protokol bagian 6). Pra-label hanya mencari kata penanda perilaku yang diharapkan; `tidak_terdeteksi` berarti perlu dibaca, bukan berarti salah.
 
@@ -87,7 +87,7 @@ Jawaban dicocokkan dengan data di titik yang dipakai model bila titik itu jatuh 
 
 ## Alat, waktu, dan token
 
-| Kondisi | Alat sesuai harapan (A, B) | Jawaban dengan angka atau tautan tanpa dasar | Median waktu (s) | Persentil 90 (s) | Median permintaan | Median token masuk | Median token keluar |
+| Kondisi | Alat sesuai harapan (A, B) | Jawaban dengan angka atau tautan yang ditandai skrip | Median waktu (s) | Persentil 90 (s) | Median permintaan | Median token masuk | Median token keluar |
 |---|---|---|---|---|---|---|---|
 | K1 | 1.00 (22) | 1 dari 40 | 15.0 | 22.9 | 2 | 7508 | 120 |
 | K0 | - | - | 7.6 | 9.1 | 1 | 73 | 137 |

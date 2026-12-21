@@ -305,7 +305,7 @@ Remove-Item Env:DATABASE_URL
 ```
 
 - Perkiraan dari uji coba pengembangan: sekitar 970 permintaan dan 2 jam untuk K1, 390 permintaan dan 50 menit untuk K0, 540 permintaan dan 45 menit untuk K2. Semua jawaban harus selesai dalam 12 jam sesudah T.
-- Pelari berhenti sendiri bila penyedia gagal tiga kali berturut-turut atau batasnya tidak pulih (mis. kuota harian habis); perintah yang sama melanjutkannya dari jawaban yang belum ada.
+- Pelari berhenti bila penyedia gagal tiga kali berturut-turut atau batasnya tidak pulih. Selama jendela 12 jam, perintah yang sama melanjutkan pertanyaan yang belum terjawab. Kode, bank, waktu T dan sidik berkas pertanyaan harus cocok dengan uji semula. Sesudah jendela itu, ikuti langkah susulan K2 di bawah.
 - `siapkan --kumpulan uji --coba` mengisi bank tanpa memeriksa kunci protokol dan menulis ke `data/asisten/uji-coba/`, yang tidak dibaca `jalankan`. Itu dipakai untuk memeriksa bank pada basis data lain tanpa bertanya ke model.
 
 Sesudah `nilai` dan `lembar`, kategori C, D, E, jawaban berlabel `tidak_jelas`, dan contoh acak sepersepuluh label skrip dinilai dua penilai secara terpisah (protokol bagian 6). Cara menilainya ada di [`PETUNJUK_PENILAI_ASISTEN.md`](PETUNJUK_PENILAI_ASISTEN.md).
@@ -330,9 +330,19 @@ Uji coba pada kumpulan pengembangan (13 Des 2026, satu ulangan) ada di [`results
 **Jalannya uji (13 Des 2026).** Cadangan basis data produksi diambil 13 Des 2026 pukul 06:10:39 UTC (waktu T; `sigap-2026-12-13T061039Z.dump`, sha256 `e4d22174c247`), sesudah commit pengunci. `siapkan` menghasilkan 198 pertanyaan; dua pertanyaan gempa dilewati karena gempa terkuatnya tidak tunggal, dan tidak diganti. Berkas pertanyaan dengan kuncinya ([`results/rq_a_pertanyaan_uji.json`](results/rq_a_pertanyaan_uji.json)), jawaban yang sudah ada (`results/rq_a_jawaban_uji.jsonl.gz`), dan rekaman layanan luar (`results/rq_a_rekaman_uji.jsonl.gz`) dibekukan hari itu juga. **Ringkasan `results/rq_a_uji.md` belum dikomit, jadi belum ada hasil uji:** K2 belum lengkap dan penilaian dua penilai belum ada.
 
 - K1 berjalan 13:13–15:16 WIB (406 jawaban), K0 15:22–16:10 WIB (386 jawaban), dan lima pertanyaan dengan alat dibuat gagal dijalankan pada K1 pukul 16:11 WIB. Semuanya di dalam jendela 12 jam, dan tidak ada rekaman layanan yang dibuat di luar jendela itu.
-- **K2 baru 186 dari 198 pertanyaan.** Kuota gratis `gemini-3.5-flash-lite` ternyata 500 permintaan per hari, kurang dari kebutuhan K2, dan habis pukul 16:08 WIB. Pelari berhenti seperti yang ditetapkan protokol bagian 5. Dua belas pertanyaan sisanya dan lima pertanyaan alat-gagal K2 dijalankan dengan perintah yang sama sesudah kuota pulih (sekitar 15:00 WIB 14 Des), yaitu di luar jendela 12 jam; jawaban itu dilaporkan terpisah (protokol bagian 3). K2 pembanding deskriptif, bukan bagian HA1 sampai HA3.
+- **K2 baru 186 dari 198 pertanyaan.** Kuota gratis `gemini-3.5-flash-lite` sebesar 500 permintaan per hari habis pukul 16:08 WIB. Pelari berhenti sesuai protokol bagian 5. Dua belas pertanyaan sisanya dan lima pertanyaan saat alat gagal hanya bisa dilaporkan sebagai susulan di luar jendela 12 jam. K2 adalah pembanding deskriptif di luar HA1 sampai HA3.
 - **Penyimpangan: kode di folder kerja berubah saat uji berjalan.** Pukul 13:57 WIB, ketika K1 sedang berjalan, lima commit yang tidak terkait uji ini mengubah `server/src` di `main` (cara cek risiko melaporkan CEWS BMKG yang menolak). Proses K1 sudah memuat kodenya sebelum itu, jadi K1 seluruhnya memakai kode pada commit pengunci. K0 dan K2 sempat dimulai pukul 15:16 WIB dari folder kerja yang sudah berubah dan dihentikan dua menit kemudian. Delapan jawaban K0 dan empat jawaban K2 dari percobaan itu disisihkan sebelum ada yang dinilai, hanya berdasarkan versi kodenya, dan disimpan di `results/rq_a_jawaban_uji_disisihkan.jsonl.gz`. Kedua kondisi lalu dijalankan seluruhnya dari salinan kerja git pada commit `787850e0a`, yang isi `server/`-nya sama dengan commit pengunci. Semua jawaban yang dianalisis mencatat `commit_kode` yang sama (`7288de081c7c`). Tiga belas permintaan Gemini dari percobaan yang disisihkan ikut memakan kuota harian tadi.
 - Yang diuji adalah kode asisten pada commit pengunci. Perubahan CEWS sesudahnya, yang berjalan di server produksi sejak sore 13 Des, tidak ikut diuji.
+
+**Susulan K2 dan batas data utama.** Untuk mengumpulkan jawaban susulan, jalankan pelari asli hanya di salinan kerja Git terpisah yang bersih pada `787850e0a`. Pastikan `git log -1 --format=%H -- server/src server/scripts/uji-asisten.js server/scripts/uji-asisten` menghasilkan commit berawalan `7288de081c7c`. Gunakan kembali basis data evaluasi beku, berkas pertanyaan uji, salinan `jawaban-K2.jsonl` dan `rekaman-layanan.jsonl` dari uji utama. Pertahankan nama dan lokasi relatif berkas di salinan itu. Jangan menjalankan `siapkan` lagi. Jalankan kedua perintah K2 di atas dari salinan tersebut. Keduanya memakai kuota model. Simpan seluruh hasil dan rekaman baru di sana.
+
+Dari repo utama, baca hasil susulan terpisah dengan perintah berikut. Ganti lokasi contoh dengan folder data di salinan kerja tadi.
+
+```powershell
+research\.venv\Scripts\python research\16_evaluasi_asisten.py susulan --kumpulan uji --dari ..\sigap-uji-beku\research\data\asisten\uji
+```
+
+Langkah ini memeriksa versi dan waktu setiap jawaban, melewati salinan persis data utama, dan mencetak jumlah serta label otomatis hanya untuk pertanyaan yang tersisa. Tidak ada berkas yang ditulis. Tahap `ringkas` menghitung ulang label dari jawaban yang diperiksa dan menjaga isi arsip uji beku. Tabel titik hanya menghitung pertanyaan `risiko_titik` dan `evakuasi_dekat`, satu baris data per ulangan. Perbaikan tabel tidak mengubah aturan label atau hipotesis.
 
 ## Struktur
 
