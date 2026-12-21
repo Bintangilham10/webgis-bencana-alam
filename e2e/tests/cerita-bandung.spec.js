@@ -41,18 +41,25 @@ test('Bandung mempertahankan posisi MP3 saat jeda, termasuk di adegan terakhir',
 });
 
 test('Bandung melanjutkan suara pada kalimat berikutnya jika satu MP3 gagal', async ({ page }) => {
-  await page.route('**/panduan-kelas-utama*.mp3', (r) => r.abort());
+  const broken = /\/panduan-kelas-utama[^/]*\.mp3$/;
+  await page.route(broken, (route) => route.abort());
   await start(page, '32.73');
   await story(page, 'present').click();
-  await story(page, 'voice').click();
-  await expect.poll(() => position(page)).toBeGreaterThan(0.25);
-  await story(page, 'next').click();
+  // Jika pembuka lambat, klip pertama yang bersuara bisa sudah kalimat ketiga.
+  // Biarkan cerita maju sendiri sampai permintaan yang sengaja digagalkan.
+  await Promise.all([
+    page.waitForEvent('requestfailed', { predicate: (req) => broken.test(req.url()), timeout: 20_000 }),
+    story(page, 'voice').click(),
+  ]);
+  await expect(page.locator('.aw-story__text .is-now')).toHaveAttribute('data-beat', '1');
   await expect(page.locator('.aw-story__note')).toContainText('Klip ini gagal dimuat');
   await expect(story(page, 'voice')).toHaveAttribute('aria-pressed', 'true');
   // Kalimat ketiga pembuka punya rekaman utuh untuk setiap nilainya (cerita-porsi-*),
   // jadi suara berlanjut dengan rekaman kalimat itu, bukan dengan panduan umum.
-  await expect.poll(() => file(page), { timeout: 16000 }).toContain('cerita-porsi-');
-  await expect.poll(() => position(page)).toBeGreaterThan(0.2);
+  await expect.poll(() => page.evaluate(() => {
+    const clip = window.__playingClip;
+    return clip?.currentSrc.includes('cerita-porsi-') && !clip.paused ? clip.currentTime : 0;
+  }), { timeout: 16_000 }).toBeGreaterThan(0.2);
   await story(page, 'exit').click();
 });
 
