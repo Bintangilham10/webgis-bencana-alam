@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiugFBVV95cUxPMmsyOW5ONGFQaHZoemV0X0dXb21ZaDB0Vk9pZXgzakVNbEJPdEpFTUJKSVhLNGRsd1pNMkpEb2thWjdlV3ozLWk4SEFSbHlKeFdQQjlXTVJhOXl3Rm83TFVYcXRINms0SlJ1UTZkQXZONk44Qnc4SWhiYzlyazBFQ3R5ejhlaUpONmV0eWFvY0U3UVZkczZQN00zM0djdDdTNHFzaHlxNU5VTU1YVWdzZWNoMllaVjVWY3c",
+  "title": "Pakar Hidrometeorologi ITB Ungkap Strategi Mengurangi Risiko Banjir di Cekungan Bandung - Institut Teknologi Bandung",
+  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPMmsyOW5ONGFQaHZoemV0X0dXb21ZaDB0Vk9pZXgzakVNbEJPdEpFTUJKSVhLNGRsd1pNMkpEb2thWjdlV3ozLWk4SEFSbHlKeFdQQjlXTVJhOXl3Rm83TFVYcXRINms0SlJ1UTZkQXZONk44Qnc4SWhiYzlyazBFQ3R5ejhlaUpONmV0eWFvY0U3UVZkczZQN00zM0djdDdTNHFzaHlxNU5VTU1YVWdzZWNoMllaVjVWY3c?oc=5",
+  "source": "Institut Teknologi Bandung",
+  "source_url": "https://itb.ac.id",
+  "published_at": "2026-12-21T01:05:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-21T02:45:41.442Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

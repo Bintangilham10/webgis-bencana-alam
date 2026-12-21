@@ -1,0 +1,33 @@
+{
+  "guid": "CBMi2wFBVV95cUxPNWVmcWdBQUFGM01tY0dIVzd0aEttamhaeXpSMnJVM1ExM0tLb0tqUVZCcVBmeEhnOGFCa3J1LVA4aXlxaWZSNHlVWktKWUJNTVFtRmhvc185cHg2M1hma0wydHFLZzdCdDhWVXZRYnB4SjNQMDh5WVJZZXlRMlh1Tkc3SHo3TnhqX3hSdFpQdUF2dHVqN0NyeGZMY0FTUWZ5U3M3SmJCU090UU1DeE9ZV2xZa2pnYUlsSTFmbzRBU2pLckVIcHpDZlpTRzFpenYzb180VnZfTVIyYlk",
+  "title": "Populer Sumbar: Longsor Putus Jalan di Solok, Kondisi Bencana Sijunjung hingga Limapuluh Kota - Tribunpadang.com",
+  "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPNWVmcWdBQUFGM01tY0dIVzd0aEttamhaeXpSMnJVM1ExM0tLb0tqUVZCcVBmeEhnOGFCa3J1LVA4aXlxaWZSNHlVWktKWUJNTVFtRmhvc185cHg2M1hma0wydHFLZzdCdDhWVXZRYnB4SjNQMDh5WVJZZXlRMlh1Tkc3SHo3TnhqX3hSdFpQdUF2dHVqN0NyeGZMY0FTUWZ5U3M3SmJCU090UU1DeE9ZV2xZa2pnYUlsSTFmbzRBU2pLckVIcHpDZlpTRzFpenYzb180VnZfTVIyYlk?oc=5",
+  "source": "Tribunpadang.com",
+  "source_url": "https://padang.tribunnews.com",
+  "published_at": "2026-12-20T23:48:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-21T02:45:41.442Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.03",
+      "nama": "Kabupaten Sijunjung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.02",
+      "nama": "Kabupaten Solok",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.72",
+      "nama": "Kota Solok",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Sumatera Barat"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "guid": "CBMivAFBVV95cUxPeHJGWDJsaHg3VU8xRHB2RDl4T0Z4Ym4yR3U5NlF6U1hLOURZZXh4TF85NzBSMEZRNkd5UXZHWUR5dDBSbmhEUERpRGlPMmdZSUR0TmtrWXNiWEt3T2dEd096bVRaRHpGenhuUUxBSFAxajdZNXhuOFF1ZWVHdVRiUW13WnU2MFQzd2ZRSXVGNlB6bk9JUVhRZ25yaTAzS25pbzlPZEJMT0RRMFBmNlFXWHpHM1RuRkFZZ1lBWA",
+  "title": "Kapolda Jateng Bersama Forkopimda Tinjau Posko Siaga Bencana Banjir di Semarang - Tribratanews",
+  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPeHJGWDJsaHg3VU8xRHB2RDl4T0Z4Ym4yR3U5NlF6U1hLOURZZXh4TF85NzBSMEZRNkd5UXZHWUR5dDBSbmhEUERpRGlPMmdZSUR0TmtrWXNiWEt3T2dEd096bVRaRHpGenhuUUxBSFAxajdZNXhuOFF1ZWVHdVRiUW13WnU2MFQzd2ZRSXVGNlB6bk9JUVhRZ25yaTAzS25pbzlPZEJMT0RRMFBmNlFXWHpHM1RuRkFZZ1lBWA?oc=5",
+  "source": "Tribratanews",
+  "source_url": "https://tribratanews.polri.go.id",
+  "published_at": "2026-12-20T14:30:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-21T02:45:41.442Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Tengah"
+  ]
+}

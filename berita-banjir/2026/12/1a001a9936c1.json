@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiygFBVV95cUxNYnlTVzJNR0pteU8xVzllWUxTNFZoREl2emlJSi1aemJZX25EV3lYU2NlUW1SNnd0V2tXRnlpWHd6aWc5aXpKSGJaNVhsTVYtcjRMM0M1OUI1eXN0QlJmY0VrdXpWUlFEV2Z4aFJTZ3liS29lbVVfNmZNdkRnRTJzVExMbzJ3WTJFcGRwYTJrS1dWNEdHVlhuS18zaW1vNUxuZ2VaZ0JDd21hTnRPUGtnckNNaGtubFZjaUJVa2dsSHRLTWU0eFpseTdB",
+  "title": "Banjir Rendam Ratusan Rumah di Parung Panjang, DT Peduli Bogor Turunkan Tim Evakuasi - DT Peduli",
+  "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNYnlTVzJNR0pteU8xVzllWUxTNFZoREl2emlJSi1aemJZX25EV3lYU2NlUW1SNnd0V2tXRnlpWHd6aWc5aXpKSGJaNVhsTVYtcjRMM0M1OUI1eXN0QlJmY0VrdXpWUlFEV2Z4aFJTZ3liS29lbVVfNmZNdkRnRTJzVExMbzJ3WTJFcGRwYTJrS1dWNEdHVlhuS18zaW1vNUxuZ2VaZ0JDd21hTnRPUGtnckNNaGtubFZjaUJVa2dsSHRLTWU0eFpseTdB?oc=5",
+  "source": "DT Peduli",
+  "source_url": "https://dtpeduli.org",
+  "published_at": "2026-12-21T01:37:13.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-21T02:45:41.442Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

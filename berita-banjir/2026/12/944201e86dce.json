@@ -1,0 +1,26 @@
+{
+  "guid": "CBMitgFBVV95cUxPODNEZm1lTlRtVVlDYTNidXhiVTdTTVR4dDVpbkdOclNJM0ZnSFI1cno1cG9QaXFKR1VHLXIwRzBEM1pVZmU3QmVnQjB4U2U2UEpLRFlIUEtvMGNxY2VzUUdDUHg3Z3BEZmJibEstZkJhcmUzZnNVNnlLMTJOR1puV295MVBQZjFWUkM3SkYxdmZUTm5Vb2xwLVBzbElROUJNd0R0SWJERGpQeVpoTXZjamtsN01RQdIBuwFBVV95cUxPNkdCMDVFNEU2RW9EY2ZXdTY0QnRSLU5iOFZRMDRNd1YwMnUyUmphRWdGYk9Qb0QtUE92RWFXRmtxUHRZeVl0NUhjcVVKam9JSHhTdGs3NUkybV9uYUVKMXk5ODRVc0dDNDdSemxqbzd1XzRpM1luVDl5WkVWQ1BjaGhhbFFCcVYxZFp2ekpsYThEc09ER1JiMWllQmptekEtWGZZcWlPWVRvS3huQTU5NmM3TEYzQWxoWV9r",
+  "title": "Tanggul Jebol Pemicu Banjir di Mojokerto Diperbaiki Darurat - Radar Mojokerto",
+  "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPODNEZm1lTlRtVVlDYTNidXhiVTdTTVR4dDVpbkdOclNJM0ZnSFI1cno1cG9QaXFKR1VHLXIwRzBEM1pVZmU3QmVnQjB4U2U2UEpLRFlIUEtvMGNxY2VzUUdDUHg3Z3BEZmJibEstZkJhcmUzZnNVNnlLMTJOR1puV295MVBQZjFWUkM3SkYxdmZUTm5Vb2xwLVBzbElROUJNd0R0SWJERGpQeVpoTXZjamtsN01RQdIBuwFBVV95cUxPNkdCMDVFNEU2RW9EY2ZXdTY0QnRSLU5iOFZRMDRNd1YwMnUyUmphRWdGYk9Qb0QtUE92RWFXRmtxUHRZeVl0NUhjcVVKam9JSHhTdGs3NUkybV9uYUVKMXk5ODRVc0dDNDdSemxqbzd1XzRpM1luVDl5WkVWQ1BjaGhhbFFCcVYxZFp2ekpsYThEc09ER1JiMWllQmptekEtWGZZcWlPWVRvS3huQTU5NmM3TEYzQWxoWV9r?oc=5",
+  "source": "Radar Mojokerto",
+  "source_url": "https://radarmojokerto.jawapos.com",
+  "published_at": "2026-12-21T00:36:23.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-21T02:45:41.442Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.16",
+      "nama": "Kabupaten Mojokerto",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.76",
+      "nama": "Kota Mojokerto",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
