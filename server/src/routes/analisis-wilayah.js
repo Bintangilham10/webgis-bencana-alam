@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { query } from '../db.js';
 import { memoize } from '../lib/cache.js';
 import { wibDate } from '../lib/recorder.js';
 import {
@@ -91,6 +92,9 @@ export function createAnalisisWilayahRouter({ loadOutlook = createOutlookLoader(
 
   // Bagian yang hanya berubah saat seed ulang disimpan terpisah dari indikasi, yang
   // mengikuti run dan hari WIB lewat pemuat indikasi.
+  // Nomor revisi membedakan semua hasil sebelum dan sesudah seed, juga
+  // saat permintaan lama masih menghitung. Cache tetap dibatasi ukuran/umur.
+  const revisi = async () => (await query('SELECT revisi FROM versi_peta')).rows[0].revisi;
   const dasar = simpanTerbatas(
     (key) => {
       const [kode, bahaya] = key.split('|');
@@ -98,16 +102,17 @@ export function createAnalisisWilayahRouter({ loadOutlook = createOutlookLoader(
     },
     { ttlMs: SATU_JAM_MS, maksEntri: MAKS_WILAYAH_TERSIMPAN, maksUkuran: MAKS_GEOMETRI_TERSIMPAN, ukuran: ukuranGeometri },
   );
-  const tumpang = memoize((kode) => tumpangTindih(kode), SATU_JAM_MS, { maxEntries: MAKS_WILAYAH_TERSIMPAN });
-  const daftar = memoize(() => daftarWilayah(), SATU_JAM_MS);
+  const tumpang = memoize((key) => tumpangTindih(key.split('|')[0]), SATU_JAM_MS, { maxEntries: MAKS_WILAYAH_TERSIMPAN });
+  const daftar = memoize(() => daftarWilayah(), SATU_JAM_MS, { maxEntries: 2 });
   // Hanya berubah saat seed ulang, dan menghitungnya butuh beberapa detik di server kecil.
-  const nasional = memoize(() => muatRujukanNasional(), SATU_HARI_MS);
+  const nasional = memoize(() => muatRujukanNasional(), SATU_HARI_MS, { maxEntries: 2 });
   // Medan tidak berubah dan kelas hanya berubah saat seed ulang; hasilnya kecil (±2 KB
   // per wilayah, untuk kedua bahaya sekaligus). Di balik simpanan memori ini hasilnya
   // juga disimpan di basis data (risk/medan-layanan.js), jadi tiap wilayah dihitung
   // sekali saja walau API dimulai ulang.
+  const muatMedan = buatLayananMedan({ ambilUbin, sekarang: () => now().getTime(), simpanan: simpananMedan, tulis: catatMedan });
   const medan = memoize(
-    buatLayananMedan({ ambilUbin, sekarang: () => now().getTime(), simpanan: simpananMedan, tulis: catatMedan }),
+    (key) => muatMedan(key.split('|')[0]),
     SATU_HARI_MS,
     { maxEntries: MAKS_MEDAN_TERSIMPAN },
   );
@@ -130,7 +135,7 @@ export function createAnalisisWilayahRouter({ loadOutlook = createOutlookLoader(
 
   // Daftar kab/kota untuk pemilih wilayah di panel (tanpa geometri).
   router.get('/analisis-wilayah', async (req, res) => {
-    res.set('Cache-Control', 'public, max-age=3600').json({ wilayah: await daftar('semua') });
+    res.set('Cache-Control', 'public, no-cache').json({ wilayah: await daftar(await revisi()) });
   });
 
   // Ringkasan: profil, luas per kelas, riwayat, fasilitas, indikasi, sumber, dan catatan
@@ -138,7 +143,8 @@ export function createAnalisisWilayahRouter({ loadOutlook = createOutlookLoader(
   router.get('/analisis-wilayah/:kode', async (req, res) => {
     const minta = bacaPermintaan(req, res);
     if (!minta) return;
-    const hasil = await atau503(res, dasar(`${minta.kode}|${minta.bahaya}`));
+    const versi = await revisi();
+    const hasil = await atau503(res, dasar(`${minta.kode}|${minta.bahaya}|${versi}`));
     if (hasil === undefined) return;
     if (!hasil) return res.status(404).json(TIDAK_ADA);
     const sekarang = now();
@@ -149,31 +155,32 @@ export function createAnalisisWilayahRouter({ loadOutlook = createOutlookLoader(
           console.error('Indikasi untuk analisis wilayah gagal dimuat', err);
           return { status: 'gagal', alasan: 'Indikasi 3 hari gagal dimuat; statistik wilayah tetap berlaku.' };
         }),
-      BAHAYA[minta.bahaya].inventaris ? atauNull(nasional('longsor'), 'Rujukan nasional') : null,
+      BAHAYA[minta.bahaya].inventaris ? atauNull(nasional(versi), 'Rujukan nasional') : null,
       atauNull(muatJejak(minta.kode, minta.bahaya, wibDate(sekarang)), 'Jejak indikasi'),
     ]);
-    res.set('Cache-Control', 'public, max-age=300').json(susunRingkasan(hasil, indikasi, sekarang, { nasional: rujukan, jejak }));
+    res.set('Cache-Control', 'public, no-cache').json(susunRingkasan(hasil, indikasi, sekarang, { nasional: rujukan, jejak }));
   });
 
   // Geometri untuk peta, dari hitungan yang sama dengan ringkasan.
   router.get('/analisis-wilayah/:kode/peta', async (req, res) => {
     const minta = bacaPermintaan(req, res);
     if (!minta) return;
-    const hasil = await atau503(res, dasar(`${minta.kode}|${minta.bahaya}`));
+    const versi = await revisi();
+    const hasil = await atau503(res, dasar(`${minta.kode}|${minta.bahaya}|${versi}`));
     if (hasil === undefined) return;
     if (!hasil) return res.status(404).json(TIDAK_ADA);
     // susunPeta mengembalikan teks JSON jadi (geometri tidak diurai di server).
-    res.set('Cache-Control', 'public, max-age=3600').type('application/json').send(susunPeta(hasil));
+    res.set('Cache-Control', 'public, no-cache').type('application/json').send(susunPeta(hasil));
   });
 
   // Luas kelas tinggi banjir dan longsor beserta gabungannya yang unik.
   router.get('/analisis-wilayah/:kode/tumpang-tindih', async (req, res) => {
     const minta = bacaPermintaan(req, res, { butuhBahaya: false });
     if (!minta) return;
-    const hasil = await atau503(res, tumpang(minta.kode));
+    const hasil = await atau503(res, tumpang(`${minta.kode}|${await revisi()}`));
     if (hasil === undefined) return;
     if (!hasil) return res.status(404).json(TIDAK_ADA);
-    res.set('Cache-Control', 'public, max-age=3600').json(hasil);
+    res.set('Cache-Control', 'public, no-cache').json(hasil);
   });
 
   // Ketinggian dan lereng tiap kelas (deskriptif). Elevasinya diambil dari luar, jadi
@@ -181,13 +188,13 @@ export function createAnalisisWilayahRouter({ loadOutlook = createOutlookLoader(
   router.get('/analisis-wilayah/:kode/medan', async (req, res) => {
     const minta = bacaPermintaan(req, res);
     if (!minta) return;
-    const hasil = await atau503(res, medan(minta.kode));
+    const hasil = await atau503(res, medan(`${minta.kode}|${await revisi()}`));
     if (hasil === undefined) return;
     if (!hasil) return res.status(404).json(TIDAK_ADA);
     // Dari mana jawaban ini dan berapa lama tiap tahapnya (lihat waktuMedan).
     const waktu = waktuMedan(hasil);
     if (waktu) res.set('Server-Timing', waktu);
-    res.set('Cache-Control', 'public, max-age=3600').json(hasil[minta.bahaya]);
+    res.set('Cache-Control', 'public, no-cache').json(hasil[minta.bahaya]);
   });
 
   return router;
