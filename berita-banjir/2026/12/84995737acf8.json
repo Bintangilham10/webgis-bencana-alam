@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiaEFVX3lxTE95aXFVQVhsdEMyNEZvejlwUnBUbFN5NHBucTNGSTc1MWN2Sk1LMVYtc3FXSERwOHJIT0VaekM5bnJIQ1RrMmtUcGF1R2Z5UzdXYmtOQm5WQlZNM1JFd3FCX0tWRDRhUHpN",
+  "title": "Hujan Deras Terjang Bandung, Banjir dan Pohon Tumbang - BeritaJejaring.co.id",
+  "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE95aXFVQVhsdEMyNEZvejlwUnBUbFN5NHBucTNGSTc1MWN2Sk1LMVYtc3FXSERwOHJIT0VaekM5bnJIQ1RrMmtUcGF1R2Z5UzdXYmtOQm5WQlZNM1JFd3FCX0tWRDRhUHpN?oc=5",
+  "source": "BeritaJejaring.co.id",
+  "source_url": "https://beritajejaring.co.id",
+  "published_at": "2026-12-21T08:05:38.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-21T09:01:04.176Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

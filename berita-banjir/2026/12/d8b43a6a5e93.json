@@ -1,0 +1,26 @@
+{
+  "guid": "CBMipgFBVV95cUxPWjhqYklqNlVHMEliQ1o5Vnp6UlJaMkJ5TlZrSDNlNTRnWFBYQVNlcFZIRWpfcEVBZHVCUlNiUTNERXBhNE9hOWg5R0hOVGtsQmhrVkEyLS14Y2RjMks4VmpNTmlRRUN2bHdpMjJzX3lUZERrX0VHcWMwc19OTHN5VXJsNHhPekRzdmRCZ3pwUHJ5SVg3UDQzMjYzenBDRzBHeC1mTm9R0gGrAUFVX3lxTFBNaWpOeWdsVkhsMTF4cGEtSk82TXVqZ3RyMVppejc3NjNqTndMMXRvOTdFRW1TY3UxMGI1ZnR1UjVSWnJSSlpJcy1iakZkMURKYWNYSDhvU2xhT0VqYWlGRXRvRzl5SlpqNUVMc25QeVJ2UFpFRF85Q2dGMllYTjVMRlg2YWxvZUZXSHlfM3N5QXpPRUhiazdyNi1mVjZGck1ONlB4bHJFRl9oUQ",
+  "title": "Total 13 Titik di Bandung Direndam Banjir, Belasan Pohon Tumbang - detikNews",
+  "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPWjhqYklqNlVHMEliQ1o5Vnp6UlJaMkJ5TlZrSDNlNTRnWFBYQVNlcFZIRWpfcEVBZHVCUlNiUTNERXBhNE9hOWg5R0hOVGtsQmhrVkEyLS14Y2RjMks4VmpNTmlRRUN2bHdpMjJzX3lUZERrX0VHcWMwc19OTHN5VXJsNHhPekRzdmRCZ3pwUHJ5SVg3UDQzMjYzenBDRzBHeC1mTm9R0gGrAUFVX3lxTFBNaWpOeWdsVkhsMTF4cGEtSk82TXVqZ3RyMVppejc3NjNqTndMMXRvOTdFRW1TY3UxMGI1ZnR1UjVSWnJSSlpJcy1iakZkMURKYWNYSDhvU2xhT0VqYWlGRXRvRzl5SlpqNUVMc25QeVJ2UFpFRF85Q2dGMllYTjVMRlg2YWxvZUZXSHlfM3N5QXpPRUhiazdyNi1mVjZGck1ONlB4bHJFRl9oUQ?oc=5",
+  "source": "detikNews",
+  "source_url": "https://news.detik.com",
+  "published_at": "2026-12-21T06:29:54.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-21T09:01:04.176Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
