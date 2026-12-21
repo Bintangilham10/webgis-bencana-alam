@@ -65,6 +65,16 @@ export function createTracking({ map, chip, onPosition, onStop, progress, viewPa
     if (first) flyToPoint(map, latlng, Math.max(map.getZoom(), FOLLOW_ZOOM), viewPadding());
     else if (follow) map.panInside(latlng, viewPadding());
 
+    refresh();
+    onPosition({ latlng, accuracy, first });
+  }
+
+  // Mengikuti lagi atau mengganti rute cukup memperbarui teks dari posisi terakhir.
+  // Peringatan tetap terlihat sampai ada perubahan rute atau pembacaan GPS baru.
+  function refresh() {
+    if (!last) return;
+    if (last.failure) return render({ status: 'Sinyal lokasi hilang', detail: last.failure, tone: 'warn' });
+    const { latlng, accuracy } = last;
     if (!inRegion(latlng)) {
       render({ status: 'Posisi di luar wilayah Indonesia', detail: 'SIGAP hanya menilai risiko dan rute di Indonesia.', tone: 'warn' });
     } else {
@@ -79,7 +89,6 @@ export function createTracking({ map, chip, onPosition, onStop, progress, viewPa
         render({ status: `Sisa ${formatDistance(route.remainingM)} ke tujuan`, detail: accuracyText, tone: 'ok' });
       }
     }
-    onPosition({ latlng, accuracy, first });
   }
 
   function fail(error) {
@@ -88,7 +97,10 @@ export function createTracking({ map, chip, onPosition, onStop, progress, viewPa
       stop({ keepChip: true });
       return;
     }
-    render({ status: last ? 'Sinyal lokasi hilang' : 'Mencari posisi…', detail: error.code === error.TIMEOUT ? MESSAGES.timeout : MESSAGES.unavailable, tone: 'warn' });
+    const detail = error.code === error.TIMEOUT ? MESSAGES.timeout : MESSAGES.unavailable;
+    if (!last) return render({ status: 'Mencari posisi…', detail, tone: 'warn' });
+    last.failure = detail;
+    refresh();
   }
 
   function start() {
@@ -116,7 +128,7 @@ export function createTracking({ map, chip, onPosition, onStop, progress, viewPa
   map.on('dragstart', () => {
     if (watchId !== null && follow) {
       follow = false;
-      if (last) update({ coords: { latitude: last.latlng.lat, longitude: last.latlng.lng, accuracy: last.accuracy, heading: null } });
+      refresh();
     }
   });
   chip.addEventListener('click', (event) => {
@@ -127,7 +139,7 @@ export function createTracking({ map, chip, onPosition, onStop, progress, viewPa
     } else if (action === 'follow' && last) {
       follow = true;
       flyToPoint(map, last.latlng, Math.max(map.getZoom(), FOLLOW_ZOOM), viewPadding());
-      render({ status: 'Posisi dipantau', detail: `akurasi ±${formatNumber(Math.round(last.accuracy))} m` });
+      refresh();
     }
   });
 
@@ -145,9 +157,6 @@ export function createTracking({ map, chip, onPosition, onStop, progress, viewPa
     },
     start,
     stop,
-    // Perbarui teks kemajuan setelah rute berubah.
-    refresh() {
-      if (last) update({ coords: { latitude: last.latlng.lat, longitude: last.latlng.lng, accuracy: last.accuracy, heading: null } });
-    },
+    refresh,
   };
 }

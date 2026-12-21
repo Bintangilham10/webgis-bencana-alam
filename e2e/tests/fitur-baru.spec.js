@@ -79,11 +79,26 @@ test.describe('fitur peringatan, notifikasi, evakuasi, dan rute', () => {
     await route.locator('[data-action="track"]').click();
     const chip = page.locator('#track-chip');
     await expect(chip).toContainText(/Sisa .* ke tujuan|zona bahaya tinggi/, { timeout: 15_000 });
+    // Geser lalu ikuti lagi tanpa pembacaan GPS baru. Peringatan dan jarak tetap berlaku.
+    const followAgain = async () => {
+      const tone = await chip.getAttribute('data-tone');
+      const status = await chip.locator('strong').textContent();
+      await page.mouse.move(viewport.width * 0.7, viewport.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(viewport.width * 0.6, viewport.height / 2, { steps: 6 });
+      await page.mouse.up();
+      await chip.locator('[data-action="follow"]').click();
+      await expect(chip).toHaveAttribute('data-tone', tone);
+      await expect(chip.locator('strong')).toHaveText(status);
+    };
+    await followAgain();
     const onRoute = (await chip.textContent()).trim();
     await context.setGeolocation({ latitude: -6.2205, longitude: 106.8625, accuracy: 15 });
     await expect(chip).toContainText('Di luar rute aman', { timeout: 15_000 });
     const offRoute = (await chip.textContent()).trim();
     await expect(page.locator('[data-tool="track"]')).toHaveAttribute('aria-pressed', 'true');
+
+    await followAgain();
 
     saveResult('fitur-evakuasi-rute', { titik_evakuasi: list, tujuan: target.nama, rute: summary, chip_di_rute: onRoute, chip_keluar_rute: offRoute, galat: errors });
     expect(errors).toEqual([]);
