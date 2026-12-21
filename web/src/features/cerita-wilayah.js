@@ -127,7 +127,7 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
 
   function stopAudio() {
     if (!audio) return;
-    audio.onended = audio.onerror = audio.onplaying = null;
+    audio.onended = audio.onerror = audio.onplaying = audio.onprogress = null;
     audio.pause();
     audio.removeAttribute('src');
     audio.load();
@@ -343,14 +343,23 @@ export function createStoryPlayer({ container, onScene, onBeat, onAction, onExit
       clearTimeout(speechTimer);
       speechTimer = setTimeout(() => finish(true), ms);
     };
+    // Saat peta ikut dimuat, unduhan yang masih berjalan dapat melampaui
+    // batas awal. Tunggu paling lama dua kali batas itu per klip.
+    const startLimit = heard ? 4_000 : START_TIMEOUT_MS;
+    audio.onprogress = () => {
+      if (!alive() || settled) return;
+      const left = 2 * startLimit - (performance.now() - begun);
+      timeout(Math.max(0, Math.min(startLimit, left)));
+    };
     audio.onplaying = () => {
       if (!alive() || settled) return;
+      audio.onprogress = null;
       heard = true;
       timeout(clip.duration / pace + START_TIMEOUT_MS);
     };
     audio.onended = () => finish(false);
     audio.onerror = () => finish(true);
-    timeout(heard ? 4_000 : START_TIMEOUT_MS);
+    timeout(startLimit);
     try {
       audio.defaultPlaybackRate = pace;
       audio.src = clip.url;
