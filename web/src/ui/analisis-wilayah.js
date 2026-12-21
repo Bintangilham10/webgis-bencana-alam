@@ -643,6 +643,7 @@ export function terrainParts(summary, terrain) {
 
 // ---------- Banjir × longsor ----------
 function overlapHtml(overlap, state) {
+  if (state === 'belum_dimuat') return section('Kelas tinggi banjir dan longsor', '', '<p class="aw-empty">Luas gabungan belum tersedia karena peta kelas banjir dan longsor belum lengkap.</p>', { id: 'gabungan' });
   if (state === 'gagal') return section('Kelas tinggi banjir dan longsor', '', '<p class="aw-empty">Luas gabungan gagal dimuat. Bagian lain tetap berlaku.</p>', { id: 'gabungan' });
   if (!overlap) return section('Kelas tinggi banjir dan longsor', '', '<p class="aw-empty">Menghitung luas gabungan…</p>', { id: 'gabungan' });
   const floodOnly = Math.max(0, overlap.banjir_tinggi.luas_km2 - overlap.irisan.luas_km2);

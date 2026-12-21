@@ -303,7 +303,9 @@ function historyBlock(summary) {
 
 // Luas gabungan dihitung terpisah dari ringkasan. Bila belum ada di potret, lembar
 // menuliskan sebabnya (belum selesai atau gagal), bukan sekadar "tidak tersedia".
+const OVERLAP_MISSING = 'Luas gabungan belum tersedia karena peta kelas banjir dan longsor belum lengkap.';
 function overlapBlock({ overlap, overlapState }) {
+  if (overlapState === 'belum_dimuat') return `<p class="aw-sheet__muted" data-part="gabungan" data-state="belum_dimuat">${OVERLAP_MISSING}</p>`;
   if (!overlap) {
     const text = overlapState === 'gagal' ? 'Luas gabungan gagal dimuat, jadi tidak ada di lembar ini.' : 'Luas gabungan belum selesai dihitung saat lembar ini dibuat.';
     return `<p class="aw-sheet__muted" data-part="gabungan" data-state="${overlapState === 'gagal' ? 'gagal' : 'memuat'}">${text}</p>`;
@@ -834,7 +836,9 @@ function absentItems(snap, keys) {
         : 'arsip PVMBG yang tersedia tidak memuat catatan di dalam wilayah ini; itu tidak berarti tidak pernah terjadi longsor.';
     items.push({ id: 'catatan', text: `Halaman catatan kejadian: ${why}` });
   }
-  if (!snap.overlap) {
+  if (snap.overlapState === 'belum_dimuat') {
+    items.push({ id: 'gabungan', state: 'belum_dimuat', text: OVERLAP_MISSING });
+  } else if (!snap.overlap) {
     items.push({ id: 'gabungan', state: snap.overlapState === 'gagal' ? 'gagal' : 'memuat', text: `Luas gabungan kelas tinggi banjir dan longsor: ${snap.overlapState === 'gagal' ? 'gagal dimuat.' : 'belum selesai dihitung saat seri ini dibuat.'}` });
   }
   return items;
@@ -1190,7 +1194,8 @@ export function openInfographic(state, { onRetryTerrain } = {}) {
       if (now?.overlap) {
         refresh ??= 'Perbarui lembar';
         items.push({ id: 'gabungan', kind: 'tiba', text: 'Luas gabungan kelas tinggi banjir dan longsor selesai dihitung sesudah pratinjau ini dibuka.' });
-      } else if (overlapState === 'gagal') items.push({ id: 'gabungan', kind: 'gagal', text: 'Luas gabungan kelas tinggi banjir dan longsor gagal dimuat, jadi lembar ini tanpa angka itu.' });
+      } else if (overlapState === 'belum_dimuat') items.push({ id: 'gabungan', kind: 'tidak_ada', text: OVERLAP_MISSING });
+      else if (overlapState === 'gagal') items.push({ id: 'gabungan', kind: 'gagal', text: 'Luas gabungan kelas tinggi banjir dan longsor gagal dimuat, jadi lembar ini tanpa angka itu.' });
       else items.push({ id: 'gabungan', kind: 'memuat', text: 'Luas gabungan kelas tinggi banjir dan longsor masih dihitung, jadi lembar ini belum memuatnya.' });
     }
     // Berkas faktor (berkas statis) biasanya sudah ada saat pratinjau dibuka; bila baru

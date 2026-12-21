@@ -457,8 +457,14 @@ export function createRegionAnalysis({ map, view, sidebar, viewPadding, terrain,
       .then((overlap) => {
         if (!current()) return;
         if (overlap.kode !== kode) throw new Error('Luas gabungan bukan untuk wilayah yang diminta.');
-        state.overlap = overlap;
-        state.overlapState = 'siap';
+        if (overlap.status === 'belum_dimuat') {
+          state.overlap = null;
+          state.overlapState = 'belum_dimuat';
+        } else {
+          if (!overlap.gabungan || !overlap.irisan || !overlap.banjir_tinggi || !overlap.longsor_tinggi) throw new Error('Data luas gabungan tidak lengkap.');
+          state.overlap = overlap;
+          state.overlapState = 'siap';
+        }
         refreshPanel();
         notifySheet();
       })
