@@ -35,10 +35,10 @@ export function createRiskLoader({
 } = {}) {
   // Kunci cache = koordinat dibulatkan 3 desimal (±100 m, seukuran piksel InaRISK),
   // jadi klik berulang di sekitar titik yang sama tidak membebani server BNPB.
-  const loadProfile = memoize(
+  const loadInputs = memoize(
     async (key) => {
       const [lat, lon] = key.split(',').map(Number);
-      const [hazardIndices, weather, place, fault, volcanoes, quakes, pvmbg, cews, members, terrain, history, capAlerts] = await Promise.all([
+      const [hazardIndices, weather, place, fault, volcanoes, quakes, pvmbg, cews, members, terrain, history] = await Promise.all([
         identify(lat, lon),
         forecast(lat, lon).catch((err) => ({ error: err.message, days: [] })),
         placeAt(lat, lon),
@@ -51,19 +51,23 @@ export function createRiskLoader({
         ensemble(lat, lon).catch(failed),
         slope(lat, lon).catch(failed),
         nearbyLandslides(lat, lon),
-        // Peringatan dini cuaca BMKG yang berlaku di titik ini (tabel dari jobs/sync-cap.js).
-        activeCapAlerts(lat, lon).catch(() => []),
       ]);
       // Peringatan CEWS berlaku per kab/kota: hanya untuk titik di dalam atau di pesisirnya.
       const regionCode = place && place.distance_km <= COAST_TOLERANCE_KM ? place.kode : null;
       const rainWarning = cews.error ? cews : { ...cews, level: levelFor(cews, regionCode) };
       const landslide = { potential: pvmbg, rainWarning, ensemble: members, slope: terrain, history };
-      return buildRiskProfile({ lat, lon, place, hazardIndices, forecast: weather, fault, volcanoes, quakes, landslide, capAlerts });
+      return { lat, lon, place, hazardIndices, forecast: weather, fault, volcanoes, quakes, landslide };
     },
     CACHE_TTL_MS,
     { maxEntries: 1000 },
   );
-  return (lat, lon) => loadProfile(`${lat.toFixed(3)},${lon.toFixed(3)}`);
+  return async (lat, lon) => {
+    const inputs = await loadInputs(`${lat.toFixed(3)},${lon.toFixed(3)}`);
+    // CAP bisa terbit, diganti, atau berakhir selama 10 menit itu. Baca sesudah
+    // sumber lambat selesai agar daftar peringatan dan sarannya selalu sejalan.
+    const capAlerts = await activeCapAlerts(inputs.lat, inputs.lon).catch(() => []);
+    return buildRiskProfile({ ...inputs, capAlerts });
+  };
 }
 
 // `load` = pemuat yang sudah dibuat (app.js membaginya dengan asisten); tanpa itu
@@ -78,7 +82,7 @@ export function createRiskRouter({ load, ...services } = {}) {
     if (!inRegion(lat, lon)) {
       return res.status(400).json({ error: 'Koordinat harus berupa angka di kawasan Indonesia (lat -12..7, lon 94..142)' });
     }
-    res.json(await loadProfile(lat, lon));
+    res.set('Cache-Control', 'no-store').json(await loadProfile(lat, lon));
   });
 
   return router;
