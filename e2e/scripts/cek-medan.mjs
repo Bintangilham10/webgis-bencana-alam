@@ -20,6 +20,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describeLiveBuild } from './build-tayang.mjs';
+import { statusElevasi } from './status-medan.mjs';
 
 const args = process.argv.slice(2);
 const option = (name, fallback) => {
@@ -131,8 +132,11 @@ async function region({ kode, sifat }) {
   check(again.ms < cachedBelow, `${kode}: permintaan kedua ${again.ms} ms (hasil tidak tersimpan?)`);
   check(second.status === 200 && second.ms < cachedBelow, `${kode}: bahaya kedua ${second.ms} ms, HTTP ${second.status} (elevasi diambil ulang?)`);
   // Menurut servernya sendiri: yang kedua dan bahaya kedua tidak dihitung lagi.
-  check(again.server?.asal !== 'hitung', `${kode}: permintaan kedua dihitung lagi oleh server`);
-  check(second.server?.asal !== 'hitung', `${kode}: bahaya kedua dihitung lagi oleh server`);
+  for (const [response, nama] of [[again, 'permintaan kedua'], [second, 'bahaya kedua']]) {
+    if (first.server || response.server) {
+      check(['memori', 'simpanan'].includes(response.server?.asal), `${kode}: ${nama} tidak terbukti memakai hasil tersimpan`);
+    }
+  }
   const flood = inspect(kode, 'banjir', second);
   if (row.status === 'ada' && flood?.status === 'ada') check(flood.sel === row.sel, `${kode}: jumlah sel banjir ${flood.sel} ≠ longsor ${row.sel}`);
   return row;
@@ -227,13 +231,14 @@ const report = {
   server: API,
   permintaan_ringan_ms: roundTrip,
   batas_tersimpan_ms: cachedBelow,
-  elevasi_terjangkau: !elevationDown && rows.some((row) => row.status === 'ada'),
+  elevasi_terjangkau: statusElevasi([...rows, ...(together?.wilayah ?? [])]),
   wilayah: rows,
   hitungan_pertama_ms: cold.length ? { n: cold.length, tercepat: Math.min(...cold.map((r) => r.pertama_ms)), terlama: Math.max(...cold.map((r) => r.pertama_ms)) } : null,
   serentak: together,
   rute_lain: { sebelum: before, sesudah: after },
   masalah: problems,
 };
+if (report.elevasi_terjangkau === null) console.log('Koneksi ke sumber elevasi belum teruji. Tidak ada unduhan ubin baru yang terkonfirmasi.');
 await mkdir(RESULTS, { recursive: true });
 const file = join(RESULTS, `cek-medan-${new URL(API).hostname.replace(/[^a-z0-9.-]/gi, '_')}.json`);
 await writeFile(file, `${JSON.stringify(report, null, 2)}\n`);
