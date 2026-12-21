@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.21.00.35.011</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-21T06:00:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-21T06:30:00+07:00</effective>
+    <expires>2026-12-21T08:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 21 December 2026, 06:30 WIB di sebagian wilayah Jawa Timur, khususnya di BESUKI, SEMAMPIR, SIMOKERTO.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 21 December 2026, 08:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/21/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-8.203,111.808 -8.210,111.806 -8.215,111.826 -8.224,111.831 -8.246,111.832 -8.258,111.829 -8.265,111.835 -8.265,111.839 -8.273,111.842 -8.282,111.842 -8.281,111.834 -8.275,111.829 -8.268,111.806 -8.256,111.797 -8.257,111.777 -8.268,111.770 -8.276,111.779 -8.286,111.769 -8.289,111.774 -8.290,111.759 -8.285,111.752 -8.262,111.746 -8.242,111.727 -8.239,111.732 -8.215,111.734 -8.207,111.729 -8.205,111.733 -8.198,111.734 -8.193,111.745 -8.188,111.741 -8.174,111.755 -8.179,111.788 -8.186,111.786 -8.196,111.791 -8.203,111.808</polygon>
+      <polygon>-7.235,112.758 -7.236,112.764 -7.248,112.760 -7.249,112.753 -7.244,112.747 -7.234,112.743 -7.230,112.746 -7.235,112.758</polygon>
+      <polygon>-7.198,112.757 -7.210,112.762 -7.235,112.758 -7.230,112.746 -7.234,112.743 -7.196,112.735 -7.194,112.748 -7.200,112.752 -7.198,112.757</polygon>
+    </area>
+  </info>
+</alert>
