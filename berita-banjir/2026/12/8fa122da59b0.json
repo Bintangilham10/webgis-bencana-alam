@@ -1,0 +1,33 @@
+{
+  "guid": "CBMiygFBVV95cUxNNEk0ZjRXYW9FdVR0eWxGUWw0d3BsZ18yOF9FRkNCWmZrVE83TEplbUROVGRoa0piR0hlYXFBSzFvaG1XUk10ekpWQjg2V1dEY0lKNlI0TnZYTGtvbmJIaXVXbWVMTm1QM2VsNDhwazQ0bEdXcEJNTzBNeHR6cTV5WU1URTdFd08tcmRGbVJpRklxcExQMHVibXRxanNHMDVUSGNzdGF5V0tpUjQ2Z1FuNHFrLXV4MDJfZ25qR2hQd002bzB5ZzdsV0dR",
+  "title": "Banjir di Jabar: Bandung Raya Terendam, Ketinggian Air di Purwakarta Capai 1,5 Meter - Halaman 2 - Tribunnews.com",
+  "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNNEk0ZjRXYW9FdVR0eWxGUWw0d3BsZ18yOF9FRkNCWmZrVE83TEplbUROVGRoa0piR0hlYXFBSzFvaG1XUk10ekpWQjg2V1dEY0lKNlI0TnZYTGtvbmJIaXVXbWVMTm1QM2VsNDhwazQ0bEdXcEJNTzBNeHR6cTV5WU1URTdFd08tcmRGbVJpRklxcExQMHVibXRxanNHMDVUSGNzdGF5V0tpUjQ2Z1FuNHFrLXV4MDJfZ25qR2hQd002bzB5ZzdsV0dR?oc=5",
+  "source": "Tribunnews.com",
+  "source_url": "https://m.tribunnews.com",
+  "published_at": "2026-12-21T08:59:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-21T12:15:44.720Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.14",
+      "nama": "Kabupaten Purwakarta",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Barat"
+  ]
+}

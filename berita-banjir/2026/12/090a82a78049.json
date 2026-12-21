@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwgFBVV95cUxNcXVYN0tteHJuS291cS15dkpiclhFUVFmWWpkZ3B1b0w2Unl5eDV4ZkNJT3F4RVJDLU9ac0RCSXRleUo2UUJkUk9zbUd4QlVRdGVTenVkUmVtZVlFdzRTZWl1cms5U2dRazBNNHJuZFBHdkktRERRRmE1OXF2alBhOGlYeEhXbklXelJNUlpyNWoxcWFRQ1Z6T183UTJ1MFV1WXRKT1NiTE9rc3VaejRpdHEwZzZHU2VCWFNWQzhnekZSdw",
+  "title": "BWS Sumatera VI Bantu Evakuasi Warga Terdampak Banjir di Bungo dan Sarolangun - Ditjen SDA",
+  "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNcXVYN0tteHJuS291cS15dkpiclhFUVFmWWpkZ3B1b0w2Unl5eDV4ZkNJT3F4RVJDLU9ac0RCSXRleUo2UUJkUk9zbUd4QlVRdGVTenVkUmVtZVlFdzRTZWl1cms5U2dRazBNNHJuZFBHdkktRERRRmE1OXF2alBhOGlYeEhXbklXelJNUlpyNWoxcWFRQ1Z6T183UTJ1MFV1WXRKT1NiTE9rc3VaejRpdHEwZzZHU2VCWFNWQzhnekZSdw?oc=5",
+  "source": "Ditjen SDA",
+  "source_url": "https://sda.pu.go.id",
+  "published_at": "2026-12-21T07:38:10.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-21T12:15:44.720Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "15.03",
+      "nama": "Kabupaten Sarolangun",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.08",
+      "nama": "Kabupaten Bungo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

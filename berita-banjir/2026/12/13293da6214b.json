@@ -1,0 +1,26 @@
+{
+  "guid": "CBMirgFBVV95cUxOOThqZWVRM1lieU9KWU5PQUNKMHFoeEpvQTRZbmxSWDJGa0stRTBsV3lwaTZNcUlkMUFJNUJqU3JucF9kMHJiaTd0R0dUMXhlNVVNeWViN2Y0ZUVmRV9sU2lqaVlBWGRhNFRBVDBSUGZhVExSS1NSVmlrSjdHa2Z4RnAtTVNsckhaUUU1cGY4Vi10Zi12T2o2RVpZbWZneEtJRGJ2VTFXMzdjZjB6b2c",
+  "title": "Polresta Bandung siapkan pengaturan lalin di jalur terdampak banjir - ANTARA News",
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOOThqZWVRM1lieU9KWU5PQUNKMHFoeEpvQTRZbmxSWDJGa0stRTBsV3lwaTZNcUlkMUFJNUJqU3JucF9kMHJiaTd0R0dUMXhlNVVNeWViN2Y0ZUVmRV9sU2lqaVlBWGRhNFRBVDBSUGZhVExSS1NSVmlrSjdHa2Z4RnAtTVNsckhaUUU1cGY4Vi10Zi12T2o2RVpZbWZneEtJRGJ2VTFXMzdjZjB6b2c?oc=5",
+  "source": "ANTARA News",
+  "source_url": "https://www.antaranews.com",
+  "published_at": "2026-12-21T11:34:22.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-21T12:15:44.720Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

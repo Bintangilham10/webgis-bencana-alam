@@ -1,0 +1,26 @@
+{
+  "guid": "CBMirwFBVV95cUxOVnZZdExWVEM3bUNsLVZfMElzT3VKQUx1NU5UZWo4RUhfcDF3TmlTa1VWWF9zVlZiUk9mXzRRNjYzUXB2VFQta1ZFSHRjME9Na3A5Q0VPZmNVMGtEeEhJR0xwSzQyQ0dqa21EbVE5VTZNUG04UzhXX29SUDA5Rm9KRFJVRnM5QU1YZ2JJWUtZRzlUa29NNkxXZVJVQ2J1UzNxOWM3TXVzRHA5MGp6TUFv",
+  "title": "Jalur Alternatif Agam-Pasaman Barat Terendam Banjir, Sejumlah Kendaraan Dilaporkan Mogok - Sumbarkita.id",
+  "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOVnZZdExWVEM3bUNsLVZfMElzT3VKQUx1NU5UZWo4RUhfcDF3TmlTa1VWWF9zVlZiUk9mXzRRNjYzUXB2VFQta1ZFSHRjME9Na3A5Q0VPZmNVMGtEeEhJR0xwSzQyQ0dqa21EbVE5VTZNUG04UzhXX29SUDA5Rm9KRFJVRnM5QU1YZ2JJWUtZRzlUa29NNkxXZVJVQ2J1UzNxOWM3TXVzRHA5MGp6TUFv?oc=5",
+  "source": "Sumbarkita.id",
+  "source_url": "https://sumbarkita.id",
+  "published_at": "2026-12-21T12:02:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-21T12:15:44.720Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.12",
+      "nama": "Kabupaten Pasaman Barat",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.06",
+      "nama": "Kabupaten Agam",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

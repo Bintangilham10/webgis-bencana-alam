@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiZkFVX3lxTE1PVmwtR0xYLXJqakRoVHhwMHlnUExER2lwQk1pYzV5X2hIbVY1NDVZQXE3MF9RRENzVHZ1T0V3RnoxSnB6ZVBfdkhvWW5MOXpzZFBBV21tYU1KV1dYS0hMY0ttN1BMdw",
+  "title": "Basarnas Evakuasi 47 Warga Banjir Agam - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1PVmwtR0xYLXJqakRoVHhwMHlnUExER2lwQk1pYzV5X2hIbVY1NDVZQXE3MF9RRENzVHZ1T0V3RnoxSnB6ZVBfdkhvWW5MOXpzZFBBV21tYU1KV1dYS0hMY0ttN1BMdw?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-21T09:57:58.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-21T12:15:44.720Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.06",
+      "nama": "Kabupaten Agam",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

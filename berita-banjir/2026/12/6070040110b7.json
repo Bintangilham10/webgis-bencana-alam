@@ -1,0 +1,26 @@
+{
+  "guid": "CBMixwFBVV95cUxNU2pWbU9oYVRjczNNUUtxYm5zQ0p6ZDNESHl4eVppb0ltRV9OSWJRY3dWSkhYaW4xM3VBcnZoWG5NOWRHLUN5QUFVQjdKLVBETUxabFdkWDlBQ2NXcGtpRGRsb3BJTkxCVF81NmdjTHg5T3pQcjJZWlkzOUk2OUM4NDFoMDlVbk4yRmFvUzFvamk0aVdELXVzWnM1NTBCVmx5RmJxYVJaZVZoUjFrd3NlR1gyVUJjekdKaWxHVjdLMkNGTHVYWUhN",
+  "title": "Peduli Korban Banjir Ujung Tanjung, Kodim 0416/Bungo Tebo Salurkan Bantuan Sembako untuk Warga - fakta bungo",
+  "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNU2pWbU9oYVRjczNNUUtxYm5zQ0p6ZDNESHl4eVppb0ltRV9OSWJRY3dWSkhYaW4xM3VBcnZoWG5NOWRHLUN5QUFVQjdKLVBETUxabFdkWDlBQ2NXcGtpRGRsb3BJTkxCVF81NmdjTHg5T3pQcjJZWlkzOUk2OUM4NDFoMDlVbk4yRmFvUzFvamk0aVdELXVzWnM1NTBCVmx5RmJxYVJaZVZoUjFrd3NlR1gyVUJjekdKaWxHVjdLMkNGTHVYWUhN?oc=5",
+  "source": "fakta bungo",
+  "source_url": "https://faktabungo.com",
+  "published_at": "2026-12-21T11:38:55.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-21T12:15:44.720Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "15.08",
+      "nama": "Kabupaten Bungo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.09",
+      "nama": "Kabupaten Tebo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

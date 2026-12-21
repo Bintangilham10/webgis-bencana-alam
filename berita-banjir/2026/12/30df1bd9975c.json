@@ -1,0 +1,26 @@
+{
+  "guid": "CBMia0FVX3lxTFBJSVlBRk5PYllDa25LQVY1dVlya2hkUXFpMkZRVFk4MFJ6dm45aWdCdjhOMUwwZWpaZnV6NjdXWGkyUVVLUUpPcHI1ZHJMNllHZXJNcUJzN3h5SzFBXzlKbTVSLVNYdTU2YzEw",
+  "title": "Banjir Bandung, 5.083 Warga Masih Terdampak - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBJSVlBRk5PYllDa25LQVY1dVlya2hkUXFpMkZRVFk4MFJ6dm45aWdCdjhOMUwwZWpaZnV6NjdXWGkyUVVLUUpPcHI1ZHJMNllHZXJNcUJzN3h5SzFBXzlKbTVSLVNYdTU2YzEw?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-21T07:07:05.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-21T12:15:44.720Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
