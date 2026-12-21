@@ -235,6 +235,26 @@ export function luasPerKode(grid, sel, topeng, luas = luasBaris(grid)) {
   return { hasil, dalam, dalamKm2 };
 }
 
+// Pusat sel dekat batas dapat menghasilkan selisih luas yang berarti pada
+// wilayah kecil. Ukur dulu sebelum mengunduh parameter. Satu langkah lebih
+// halus hanya dipakai jika lebih dekat ke luas geodesik dan muat di memori.
+export function gridWilayah({ kotak, geometri, luas_km2 }, langkah) {
+  const ukur = (grid) => {
+    const luas = luasBaris(grid);
+    const topeng = new Uint8Array(grid.lebar * grid.tinggi);
+    isiPoligon(grid, topeng, geometri, 1);
+    const { dalam, dalamKm2 } = luasPerKode(grid, topeng, topeng, luas);
+    return { grid, luas, topeng, dalam, dalamKm2 };
+  };
+  const awal = ukur(buatGrid(kotak, langkah));
+  const selisih = (hasil) => Math.abs(hasil.dalamKm2 - luas_km2);
+  if (langkah != null || selisih(awal) < luas_km2 * 0.001) return awal;
+  const halus = buatGrid(kotak, awal.grid.langkah / 2);
+  if (halus.lebar * halus.tinggi > MAKS_SEL_KOTAK) return awal;
+  const calon = ukur(halus);
+  return selisih(calon) < selisih(awal) ? calon : awal;
+}
+
 // Tabulasi silang dua lapisan di dalam topeng: Map "a|b" → km². Kode 0 ikut dihitung
 // sebagai golongannya sendiri (tanpa data / tanpa kelas), tidak pernah sebagai skor nol.
 export function silang(grid, a, b, topeng, luas = luasBaris(grid)) {

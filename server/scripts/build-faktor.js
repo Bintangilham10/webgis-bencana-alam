@@ -30,7 +30,7 @@ import { fetchBuffer, fetchJson } from '../src/lib/http.js';
 import { elevasiUbin } from '../src/risk/medan-kelas.js';
 import { buatPengambilUbin } from '../src/risk/medan-ubin.js';
 import {
-  KELAS_LERENG, bacaTiff16, buatGrid, bulatkan, isiPoligon, kelasLereng, kuartil, latSel, lerengHorn, lonSel, luasBaris,
+  KELAS_LERENG, bacaTiff16, bulatkan, gridWilayah, isiPoligon, kelasLereng, kuartil, latSel, lerengHorn, lonSel,
   luasPerKode, meterPerPiksel, pikselX, pikselY, silang,
 } from '../src/risk/faktor-grid.js';
 
@@ -411,12 +411,8 @@ function susunFaktor(id, hasil, grid, topeng, luas, bahaya) {
 async function olah(kode, langkah, { poligon = null, keluaran = KELUARAN_BAWAAN } = {}) {
   const mulai = Date.now();
   const w = poligon ? await muatPoligon(poligon) : await muatWilayah(kode);
-  const grid = buatGrid(w.kotak, langkah);
+  const { grid, luas, topeng, dalam, dalamKm2 } = gridWilayah(w, langkah);
   tulis(`${kode} ${w.nama}: grid ${grid.lebar} × ${grid.tinggi}, sel ${grid.langkah}°`);
-  const luas = luasBaris(grid);
-  const topeng = new Uint8Array(grid.lebar * grid.tinggi);
-  isiPoligon(grid, topeng, w.geometri, 1);
-  const { dalam, dalamKm2 } = luasPerKode(grid, topeng, topeng, luas);
   if (!dalam) throw new Error(`${kode}: tidak ada sel analisis di dalam batas`);
   const bahaya = await muatKelasBahaya(grid);
   for (const sel of Object.values(bahaya)) for (let p = 0; p < sel.length; p++) if (!topeng[p]) sel[p] = 0;
