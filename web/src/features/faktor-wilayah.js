@@ -52,6 +52,7 @@ export function createFactorSection({ map, onLayerChange, onData, onCompare }) {
   let listening = false;
   // Tautan langsung ke satu parameter: bagian ini digulir ke pandangan sekali, begitu
   // lapisannya tergambar dan elemennya sudah terpasang di panel.
+  let linkedLayer = null;
   let reveal = false;
   const revealNow = () => {
     if (!reveal || !active || !element.isConnected) return;
@@ -82,10 +83,15 @@ export function createFactorSection({ map, onLayerChange, onData, onCompare }) {
       const url = URL.createObjectURL(blob);
       const { barat, selatan, timur, utara } = data.grid;
       const bounds = L.latLngBounds([selatan, barat], [utara, timur]);
+      // Medan 3D memakai piksel yang sama, termasuk sorotan dan garis kelas tinggi.
+      // Simpan kanvasnya karena URL gambar 2D dicabut tiap kali parameter berganti.
+      const terrain3d = { canvas };
       if (overlay) {
+        overlay.options.terrain3d = terrain3d;
         overlay.setUrl(url).setBounds(bounds).setOpacity(opacity);
+        map.fire('rasterchange');
       } else {
-        overlay = L.imageOverlay(url, bounds, { pane: PANE, opacity, interactive: false, className: 'fk-raster' }).addTo(map);
+        overlay = L.imageOverlay(url, bounds, { pane: PANE, opacity, terrain3d, interactive: false, className: 'fk-raster' }).addTo(map);
       }
       if (overlayUrl) URL.revokeObjectURL(overlayUrl);
       overlayUrl = url;
@@ -116,7 +122,9 @@ export function createFactorSection({ map, onLayerChange, onData, onCompare }) {
   }
 
   function setLayer(id, { outline: withOutline } = {}) {
-    const next = id && data && factorOf(data, id)?.status === 'ok' ? id : null;
+    // Pilihan baru dari panel atau cerita menggantikan tautan yang masih menunggu.
+    linkedLayer = null;
+    const next = hazardId === 'longsor' && id && data && factorOf(data, id)?.status === 'ok' ? id : null;
     // Tidak ada yang berubah (mis. adegan cerita berikutnya juga tanpa lapisan faktor):
     // peta dan panel dibiarkan, supaya panggung yang diatur pemanggil tidak tertimpa.
     if (next === active && (withOutline == null || withOutline === outline) && !selected) return;
@@ -375,6 +383,7 @@ export function createFactorSection({ map, onLayerChange, onData, onCompare }) {
     if (event.target.dataset.fk !== 'opacity') return;
     opacity = Number(event.target.value) / 100;
     overlay?.setOpacity(opacity);
+    map.fire('rasterchange');
   });
   element.addEventListener('change', (event) => {
     if (event.target.dataset.fk !== 'outline') return;
@@ -391,10 +400,10 @@ export function createFactorSection({ map, onLayerChange, onData, onCompare }) {
     status = 'memuat';
     data = null;
     render();
-    const current = () => mine <= seq && wanted === kode;
+    const current = () => mine === seq && wanted === kode && hazardId === 'longsor';
     return loadFactorIndex()
       .then((list) => {
-        if (wanted !== kode) return null;
+        if (!current()) return null;
         index = list;
         if (!list.some((w) => w.kode === wanted)) {
           status = 'tidak_ada';
@@ -403,12 +412,17 @@ export function createFactorSection({ map, onLayerChange, onData, onCompare }) {
           return null;
         }
         return loadFactors(wanted).then((loaded) => {
-          if (wanted !== kode) return null;
+          if (!current()) return null;
           data = loaded;
           status = 'siap';
           render();
           onData?.({ status, data });
           if (otherKode) loadOther(otherKode);
+          if (linkedLayer) {
+            reveal = true;
+            setLayer(linkedLayer);
+            revealNow();
+          }
           return data;
         });
       })
@@ -422,6 +436,7 @@ export function createFactorSection({ map, onLayerChange, onData, onCompare }) {
   }
 
   function loadOther(next) {
+    if (hazardId !== 'longsor') return;
     otherKode = next;
     other = null;
     if (!next || !index.some((w) => w.kode === next) || next === kode) {
@@ -444,6 +459,7 @@ export function createFactorSection({ map, onLayerChange, onData, onCompare }) {
 
   function reset() {
     seq++;
+    if (active) map.closePopup();
     removeOverlay();
     listen(false);
     active = null;
@@ -452,32 +468,28 @@ export function createFactorSection({ map, onLayerChange, onData, onCompare }) {
     data = null;
     other = null;
     otherKode = null;
+    linkedLayer = null;
     reveal = false;
     status = 'kosong';
   }
 
   return {
     element,
-    // Wilayah (dan bahaya) yang dianalisis berganti. Wilayah yang sama dengan bahaya
-    // lain tidak memuat ulang berkasnya.
+    // Pindah ke banjir membatalkan pemasangan lapisan dari tautan longsor yang
+    // masih dimuat. Saat kembali, loadFactors memakai berkas dari cache.
     // layer = parameter yang langsung digambar begitu berkasnya tiba (tautan langsung).
     setRegion(nextKode, { hazard = 'longsor', layer = null } = {}) {
       const sameRegion = nextKode === kode && status !== 'gagal' && status !== 'kosong';
       hazardId = hazard;
-      if (sameRegion) {
-        if (hazard !== 'longsor' && active) setLayer(null);
-        else render();
+      if (sameRegion && hazard === 'longsor') {
+        render();
         return;
       }
       reset();
       kode = nextKode;
       if (hazard === 'longsor') {
-        load().then((loaded) => {
-          if (!loaded || !layer || nextKode !== kode) return;
-          reveal = true;
-          setLayer(layer);
-          revealNow();
-        });
+        linkedLayer = layer;
+        load();
       } else render();
     },
     // Bahaya berganti ke longsor sesudah wilayahnya dibuka pada banjir.
