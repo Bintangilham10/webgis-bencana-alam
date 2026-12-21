@@ -302,8 +302,10 @@ export function buatPemuatMedan({ ambilUbin = buatPengambilUbin(), sekarang = Da
     return hasil;
   };
 
-  return async function muat(kode) {
+  // tandai menutup satu tahap pengukuran per permintaan (medan-layanan.js).
+  return async function muat(kode, tandai = () => {}) {
     const { rows: profil } = await query(PROFIL, [kode, ID_BAHAYA]);
+    tandai('profil');
     if (!profil.length) return null;
     const dasar = {
       kode,
@@ -321,10 +323,19 @@ export function buatPemuatMedan({ ambilUbin = buatPengambilUbin(), sekarang = Da
     if (sekarang() < jedaSampai) throw galatElevasi();
 
     const langkah = Math.max(1, Math.ceil(Math.sqrt(profil[0].luas_km2 / LUAS_SEL_KM2 / MAKS_SEL)));
-    const sel = await denganKoneksi(async (tanya) => (await tanya(SEL, [kode, langkah])).rows);
+    const sel = await denganKoneksi(async (tanya) => {
+      tandai('koneksi');
+      // Dua generate_series ditaksir menghasilkan sejuta calon sel. PostgreSQL
+      // mengompilasi kueri tiap kali, bahkan untuk kota dengan ratusan calon.
+      // Pengaturan ini hanya berlaku pada koneksi tersendiri yang akan ditutup.
+      await tanya('SET jit = off');
+      return (await tanya(SEL, [kode, langkah])).rows;
+    });
+    tandai('sel');
     if (!sel.length) return perBahaya(() => ({ status: 'tanpa_sel', langkah_contoh: langkah, kelas: [], seluruh: null }));
 
     return bergiliran(async () => {
+      tandai('antre');
       if (sekarang() < jedaSampai) throw galatElevasi();
       const kunci = [...ubinDibutuhkan(sel)];
       // Bukan gangguan sumber, jadi tidak memulai jeda untuk wilayah lain.

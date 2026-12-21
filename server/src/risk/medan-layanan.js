@@ -65,7 +65,7 @@ const bulat = (ms) => Math.max(0, Math.round(ms));
 // Isi header Server-Timing untuk sebuah jawaban, supaya lama tiap tahap bisa dilihat
 // dari luar server (mis. `curl -sD - -o NUL <alamat>/api/analisis-wilayah/13.71/medan`):
 //   medan;desc="hitung";dur=…   dihitung saat itu; ubin = mengambil elevasi, lain =
-//                               basis data, hitungan, dan antre di belakang wilayah lain
+//                               profil + koneksi + sel + antre + olah (lihat di bawah)
 //   medan;desc="simpanan";dur=… dibaca dari tabel medan_kelas
 //   medan;desc="memori"         sudah ada di memori proses ini
 // Rincian diberikan sekali, kepada permintaan pertama yang menerimanya. Keterangannya
@@ -79,7 +79,8 @@ export function waktuMedan(hasil) {
   if (catatan.asal === 'simpanan') return `medan;desc="simpanan";dur=${catatan.total}`;
   const batal = catatan.batal ? ` ${catatan.batal} dibatalkan` : '';
   const gagal = catatan.gagal ? ` ${catatan.gagal} gagal` : '';
-  return `medan;desc="hitung";dur=${catatan.total}, ubin;desc="${catatan.ubin} ubin ${catatan.percobaan} percobaan${gagal}${batal}";dur=${catatan.ubinMs}, lain;dur=${catatan.total - catatan.ubinMs}`;
+  const tahap = Object.entries(catatan.tahap).map(([nama, ms]) => `${nama};dur=${ms}`).join(', ');
+  return `medan;desc="hitung";dur=${catatan.total}, ubin;desc="${catatan.ubin} ubin ${catatan.percobaan} percobaan${gagal}${batal}";dur=${catatan.ubinMs}, lain;dur=${catatan.total - catatan.ubinMs}, ${tahap}`;
 }
 
 // muat(kode) → { longsor, banjir } seperti buatPemuatMedan, atau null bila kab/kotanya
@@ -129,17 +130,30 @@ export function buatLayananMedan({ ambilUbin, sekarang, simpanan = simpananBasis
     }
 
     const catatan = { mulaiUbin: null, selesaiUbin: null, ubin: 0, percobaan: [] };
-    const hasil = await hitungan.run(catatan, () => hitung(kode));
+    // profil mencakup baca simpanan, koneksi mencakup antrean geometri dan
+    // membuka koneksi, sel termasuk menutup koneksi, antre menunggu giliran
+    // mengambil ubin. Tahap yang dilewati (mis. tanpa sel) tetap nol.
+    const tahap = { profil: 0, koneksi: 0, sel: 0, antre: 0 };
+    let akhir = 0;
+    const tandai = (nama) => {
+      const kini = bulat(performance.now() - awal);
+      tahap[nama] = kini - akhir;
+      akhir = kini;
+    };
+    const hasil = await hitungan.run(catatan, () => hitung(kode, tandai));
     if (!hasil) return null;
     const total = bulat(performance.now() - awal);
-    const ubinMs = catatan.mulaiUbin === null ? 0 : bulat(catatan.selesaiUbin - catatan.mulaiUbin);
+    // Selisih waktu kumulatif yang dibulatkan agar semua tahap berjumlah total.
+    const ubinMs = catatan.mulaiUbin === null ? 0 : bulat(catatan.selesaiUbin - awal) - bulat(catatan.mulaiUbin - awal);
+    tahap.olah = total - akhir - ubinMs;
     // Tanpa catatan per percobaan (pengambil ubin dari luar), satu ubin = satu percobaan.
     const batal = catatan.percobaan.filter((p) => p.dibatalkan).length;
     const gagal = catatan.percobaan.filter((p) => !p.ok && !p.dibatalkan);
     const percobaan = catatan.percobaan.length || catatan.ubin;
-    rincian.set(hasil, { asal: 'hitung', total, ubinMs, ubin: catatan.ubin, percobaan, batal, gagal: gagal.length });
+    rincian.set(hasil, { asal: 'hitung', total, ubinMs, ubin: catatan.ubin, percobaan, batal, gagal: gagal.length, tahap });
     const sebab = gagal.length ? `, ${gagal.length} gagal (${[...new Set(gagal.map((p) => p.sebab))].join(', ')})` : '';
-    tulis(`Medan ${kode} dihitung ${total} ms: ubin ${ubinMs} ms (${catatan.ubin} ubin, ${percobaan} percobaan${sebab}${batal ? `, ${batal} dibatalkan` : ''}), lain ${total - ubinMs} ms`);
+    const rincianLain = Object.entries(tahap).map(([nama, ms]) => `${nama} ${ms}`).join(', ');
+    tulis(`Medan ${kode} dihitung ${total} ms: ubin ${ubinMs} ms (${catatan.ubin} ubin, ${percobaan} percobaan${sebab}${batal ? `, ${batal} dibatalkan` : ''}), lain ${total - ubinMs} ms (${rincianLain})`);
     if (tersimpan) {
       try {
         await simpanan.simpan(kode, tersimpan.versi, hasil, total);

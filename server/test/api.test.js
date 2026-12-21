@@ -2914,6 +2914,18 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
         const baris = async (kode) => (await pool.query('SELECT versi, hasil, lama_ms FROM medan_kelas WHERE kode = $1', [kode])).rows[0];
         const persegi = (w, s, e, n) => `ST_Multi(ST_MakeEnvelope(${w}, ${s}, ${e}, ${n}, 4326))`;
         const LERENG = '/analisis-wilayah/96.07/medan?bahaya=longsor';
+        function periksaWaktuHitung(waktu) {
+          const nilai = waktu.split(', ').map((bagian) => {
+            const cocok = bagian.match(/^(\w+)(?:;desc="[^"]*")?;dur=(\d+)$/);
+            assert.ok(cocok, bagian);
+            return [cocok[1], Number(cocok[2])];
+          });
+          const tahap = Object.fromEntries(nilai);
+          assert.equal(tahap.medan, tahap.ubin + tahap.lain);
+          assert.equal(tahap.lain, tahap.profil + tahap.koneksi + tahap.sel + tahap.antre + tahap.olah);
+          assert.match(waktu, /^medan;desc="hitung"/);
+          return tahap;
+        }
         // Teks jawaban yang dihitung, untuk dibandingkan dengan jawaban dari simpanan.
         let teksDihitung;
 
@@ -2936,14 +2948,13 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
             const body = JSON.parse(pertama.teks);
             assert.deepEqual([body.status, body.seluruh.sel, body.ubin], ['ada', 100, api.hitung.ubin]);
             // Lama seluruhnya = mengambil ubin + sisanya (basis data, hitung, antre).
-            const waktu = pertama.waktu.match(/^medan;desc="hitung";dur=(\d+), ubin;desc="(\d+) ubin (\d+) percobaan";dur=(\d+), lain;dur=(\d+)$/);
-            assert.ok(waktu, pertama.waktu);
-            const [total, ubin, percobaan, ubinMs, lainMs] = waktu.slice(1).map(Number);
-            assert.deepEqual([ubin, percobaan, ubinMs + lainMs], [body.ubin, body.ubin, total]);
+            const { medan: total, ubin: ubinMs, lain: lainMs, profil, koneksi, sel, antre, olah } = periksaWaktuHitung(pertama.waktu);
+            const ubin = body.ubin;
+            assert.ok(pertama.waktu.includes('ubin;desc="' + ubin + ' ubin ' + ubin + ' percobaan";'));
             // Ubin diambil serentak: paling cepat satu kali 80 ms, dan tidak lebih lama dari seluruhnya.
             assert.ok(ubinMs >= 70 && ubinMs <= total, `ubin ${ubinMs} ms dari ${total} ms`);
             assert.equal(api.catatan.length, 1);
-            assert.match(api.catatan[0], new RegExp(`^Medan 96\\.07 dihitung ${total} ms: ubin ${ubinMs} ms \\(${ubin} ubin, ${ubin} percobaan\\), lain ${lainMs} ms$`));
+            assert.equal(api.catatan[0], `Medan 96.07 dihitung ${total} ms: ubin ${ubinMs} ms (${ubin} ubin, ${ubin} percobaan), lain ${lainMs} ms (profil ${profil}, koneksi ${koneksi}, sel ${sel}, antre ${antre}, olah ${olah})`);
             // Baris tersimpan memuat kedua bahaya, persis seperti yang dikirim.
             const tersimpan = await baris('96.07');
             assert.deepEqual(tersimpan.hasil.longsor, body);
@@ -2954,6 +2965,21 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
             const sebelum = api.hitung.ubin;
             for (const path of [LERENG, '/analisis-wilayah/96.07/medan?bahaya=banjir']) assert.equal((await api.minta(path)).waktu, 'medan;desc="memori"', path);
             assert.deepEqual([api.hitung.ubin, api.catatan.length], [sebelum, 1]);
+          } finally {
+            await api.tutup();
+          }
+        });
+
+        test('rincian waktu tetap terpisah saat satu wilayah memuat ubin dan wilayah lain tanpa sel', async () => {
+          const api = await apiBaru({ simpananMedan: null, tundaMs: 100 });
+          try {
+            const [ada, kosong] = await Promise.all([api.minta(LERENG), api.minta('/analisis-wilayah/96.05/medan')]);
+            assert.equal(JSON.parse(ada.teks).status, 'ada');
+            assert.equal(JSON.parse(kosong.teks).status, 'tanpa_sel');
+            assert.match(kosong.waktu, /ubin;desc="0 ubin 0 percobaan";dur=0, /);
+            assert.match(kosong.waktu, /, antre;dur=0, /);
+            assert.ok(periksaWaktuHitung(ada.waktu).ubin >= 90);
+            periksaWaktuHitung(kosong.waktu);
           } finally {
             await api.tutup();
           }
