@@ -134,9 +134,6 @@ describe('indeks faktor', () => {
 // Wilayah lain yang sudah ada di indeks diperiksa dengan cara yang sama; yang hanya
 // diwajibkan bagi tiga wilayah prioritas ditandai di ujinya.
 const LAIN = indeks.wilayah.map((w) => w.kode).filter((kode) => !PRIORITAS.includes(kode));
-// Selisih luas grid yang sudah diketahui melewati 0,1%. Batasnya tidak dilonggarkan:
-// ujinya tetap dijalankan dan ditandai todo beserta angkanya, sampai diputuskan.
-const SELISIH_DIKETAHUI = { '32.77': 'Kota Cimahi: selisih_persen 0,114 pada langkah 0,0005° (berkas 15 Desember 2026)' };
 
 for (const kode of [...PRIORITAS, ...LAIN]) {
   const prioritas = PRIORITAS.includes(kode);
@@ -209,7 +206,7 @@ for (const kode of [...PRIORITAS, ...LAIN]) {
       assert.equal(bagian, doc.batas.bagian);
     });
 
-    test('selisih luas grid terhadap luas geodesik di bawah 0,1%', { todo: SELISIH_DIKETAHUI[kode] ?? false }, () => {
+    test('selisih luas grid terhadap luas geodesik di bawah 0,1%', () => {
       assert.ok(Math.abs(grid.selisih_persen) < 0.1, `selisih ${grid.selisih_persen}%`);
     });
 
