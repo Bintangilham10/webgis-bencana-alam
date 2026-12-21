@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.21.07.35.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-21T13:50:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-21T14:00:00+07:00</effective>
+    <expires>2026-12-21T17:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 21 December 2026, 14:00 WIB di sebagian wilayah Jawa Timur, khususnya di BALONGBENDO, SEDATI, SUMOBITO.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 21 December 2026, 17:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/21/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-7.431,112.570 -7.438,112.558 -7.436,112.551 -7.432,112.549 -7.425,112.518 -7.426,112.511 -7.439,112.509 -7.434,112.499 -7.430,112.472 -7.413,112.483 -7.409,112.494 -7.405,112.543 -7.398,112.566 -7.403,112.566 -7.405,112.562 -7.410,112.564 -7.409,112.574 -7.418,112.576 -7.431,112.570</polygon>
+      <polygon>-7.473,112.819 -7.455,112.816 -7.438,112.804 -7.439,112.790 -7.421,112.787 -7.420,112.777 -7.406,112.754 -7.393,112.758 -7.372,112.745 -7.365,112.746 -7.367,112.795 -7.361,112.823 -7.343,112.828 -7.332,112.836 -7.332,112.842 -7.418,112.833 -7.471,112.838 -7.477,112.834 -7.473,112.819</polygon>
+      <polygon>-7.487,112.374 -7.511,112.376 -7.518,112.372 -7.522,112.361 -7.518,112.355 -7.529,112.345 -7.541,112.347 -7.559,112.331 -7.563,112.326 -7.561,112.310 -7.544,112.285 -7.540,112.285 -7.538,112.281 -7.530,112.284 -7.531,112.290 -7.525,112.294 -7.505,112.305 -7.488,112.307 -7.492,112.312 -7.504,112.349 -7.488,112.349 -7.483,112.356 -7.483,112.362 -7.491,112.368 -7.487,112.374</polygon>
+    </area>
+  </info>
+</alert>

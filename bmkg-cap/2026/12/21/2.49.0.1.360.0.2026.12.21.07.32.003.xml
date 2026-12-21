@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.21.07.32.003</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-21T13:15:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-21T13:25:00+07:00</effective>
+    <expires>2026-12-21T16:45:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 21 December 2026, 13:25 WIB di sebagian wilayah Jawa Barat, khususnya di BANDUNG KIDUL, BATUNUNGGAL, BUAHBATU, CISALAK, KIARACONDONG, LENGKONG, REGOL, TANJUNGMEDAR, TANJUNGSIANG.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 21 December 2026, 16:45 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJB/2026/12/21/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Barat</areaDesc>
+      <polygon>-6.709,107.905 -6.713,107.904 -6.736,107.890 -6.751,107.890 -6.756,107.887 -6.755,107.867 -6.759,107.866 -6.780,107.879 -6.792,107.878 -6.787,107.869 -6.792,107.831 -6.798,107.817 -6.783,107.825 -6.776,107.837 -6.760,107.840 -6.728,107.838 -6.717,107.834 -6.694,107.841 -6.684,107.828 -6.688,107.875 -6.709,107.905</polygon>
+      <polygon>-6.699,107.788 -6.704,107.794 -6.710,107.794 -6.711,107.788 -6.719,107.784 -6.728,107.799 -6.740,107.801 -6.775,107.786 -6.802,107.782 -6.803,107.775 -6.813,107.753 -6.813,107.750 -6.811,107.727 -6.800,107.721 -6.794,107.709 -6.798,107.688 -6.779,107.672 -6.766,107.685 -6.765,107.695 -6.739,107.714 -6.746,107.721 -6.739,107.729 -6.705,107.748 -6.699,107.764 -6.702,107.776 -6.698,107.783 -6.699,107.788</polygon>
+      <polygon>-6.684,107.828 -6.694,107.841 -6.717,107.834 -6.728,107.838 -6.760,107.840 -6.776,107.837 -6.783,107.825 -6.798,107.817 -6.809,107.804 -6.802,107.798 -6.804,107.785 -6.802,107.782 -6.775,107.786 -6.740,107.801 -6.728,107.799 -6.719,107.784 -6.711,107.788 -6.710,107.794 -6.704,107.794 -6.699,107.788 -6.688,107.802 -6.684,107.816 -6.684,107.828</polygon>
+      <polygon>-6.921,107.609 -6.938,107.620 -6.949,107.622 -6.957,107.612 -6.937,107.603 -6.921,107.604 -6.921,107.609</polygon>
+      <polygon>-6.945,107.642 -6.946,107.640 -6.947,107.636 -6.931,107.636 -6.919,107.624 -6.916,107.630 -6.913,107.634 -6.909,107.643 -6.945,107.642</polygon>
+      <polygon>-6.947,107.636 -6.949,107.622 -6.938,107.620 -6.921,107.609 -6.922,107.618 -6.919,107.624 -6.931,107.636 -6.947,107.636</polygon>
+      <polygon>-6.902,107.658 -6.903,107.661 -6.908,107.652 -6.917,107.652 -6.930,107.659 -6.942,107.654 -6.945,107.642 -6.909,107.643 -6.902,107.658</polygon>
+      <polygon>-6.965,107.651 -6.966,107.637 -6.961,107.609 -6.957,107.610 -6.957,107.612 -6.949,107.622 -6.947,107.636 -6.946,107.640 -6.955,107.640 -6.960,107.650 -6.965,107.651</polygon>
+      <polygon>-6.932,107.667 -6.939,107.670 -6.939,107.664 -6.950,107.662 -6.955,107.672 -6.962,107.672 -6.959,107.660 -6.966,107.661 -6.965,107.651 -6.960,107.650 -6.955,107.640 -6.946,107.640 -6.945,107.642 -6.942,107.654 -6.930,107.659 -6.932,107.667</polygon>
+    </area>
+  </info>
+</alert>
