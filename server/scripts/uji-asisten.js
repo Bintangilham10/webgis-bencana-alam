@@ -151,7 +151,7 @@ function lockState(bankFile) {
     const rel = repoPath(file);
     const commit = existsSync(file) ? git('log', '-1', '--format=%H', '--', rel) : '';
     if (!commit || git('status', '--porcelain', '--', rel)) problems.push(`${rel} berubah atau belum dikomit`);
-    else if (!git('branch', '-r', '--contains', commit).includes('origin/main')) problems.push(`commit terakhir ${rel} belum ada di origin/main`);
+    else if (!git('branch', '-r', '--format=%(refname:short)', '--contains', commit).split('\n').includes('origin/main')) problems.push(`commit terakhir ${rel} belum ada di origin/main`);
     else commits[name] = commit;
   }
   if (problems.length) throw new Error(`Kumpulan uji belum dikunci: ${problems.join('; ')}.`);
@@ -163,6 +163,15 @@ function lockState(bankFile) {
 // Untuk kumpulan uji, kode di folder kerja harus sama dengan yang dikomit; commit
 // terakhir yang menyentuhnya dicatat di tiap jawaban.
 const CODE_PATHS = ['server/src', 'server/scripts/uji-asisten.js', 'server/scripts/uji-asisten'];
+const WINDOW_MS = 12 * 3_600_000;
+
+function checkWindow(reference, at) {
+  const age = at - reference.getTime();
+  if (!Number.isFinite(age) || age < 0 || age > WINDOW_MS) {
+    throw new Error('Di luar jendela 12 jam sesudah T. Pisahkan susulan K2 sesuai research/README.md.');
+  }
+}
+
 function codeState() {
   return {
     commit: git('log', '-1', '--format=%H', '--', ...CODE_PATHS),
@@ -202,11 +211,14 @@ function recordedServices(file, { record }) {
 
 // ---------- siapkan ----------
 async function prepare({ kumpulan, waktu, cadangan, bank: bankFile, coba }) {
+  const locked = kumpulan === 'uji' && !coba;
+  if (locked && existsSync(join(RESEARCH, 'results', 'rq_a_jawaban_uji.jsonl.gz'))) {
+    throw new Error('Arsip jawaban uji sudah ada. Pertanyaan uji tidak boleh disiapkan ulang. Gunakan --coba untuk latihan.');
+  }
   const database = evaluationDatabase();
   const now = new Date(waktu);
   if (Number.isNaN(now.getTime())) throw new Error('--waktu harus berupa waktu ISO, mis. 2026-11-26T12:55:10Z.');
   const p = paths(kumpulan, { coba });
-  const locked = kumpulan === 'uji' && !coba;
   if (locked && bankFile) throw new Error('Kumpulan uji selalu memakai research/asisten_bank_uji.json; --bank tidak dipakai.');
   const bankPath = bankFile ?? p.bank;
   const bank = JSON.parse(readFileSync(bankPath, 'utf8'));
@@ -460,10 +472,11 @@ async function run({ kumpulan, kondisi, ulangan, batas, putar, id, paksa, failin
   if (failingTools && !condition.tools) throw new Error('--alat-gagal hanya untuk kondisi yang memakai alat (K1, K2).');
   const p = paths(kumpulan);
   const test = kumpulan === 'uji';
+  let lock;
   if (test) {
     // Urutan, ulangan, dan pilihan pertanyaan kumpulan uji tidak bisa diatur dari sini.
     if (id || paksa || ulangan !== null) throw new Error('Kumpulan uji tidak menerima --id, --paksa, atau --ulangan: ulangannya ditetapkan protokol.');
-    lockState(p.bank);
+    lock = lockState(p.bank);
   }
   if (!existsSync(p.questions)) throw new Error(`Pertanyaan kumpulan ${kumpulan} belum disiapkan (${repoPath(p.questions)} tidak ada). Jalankan \`siapkan\` dulu.`);
   const set = JSON.parse(readFileSync(p.questions, 'utf8'));
@@ -474,8 +487,30 @@ async function run({ kumpulan, kondisi, ulangan, batas, putar, id, paksa, failin
   const now = new Date(set.waktu_T);
   const questionsHash = sha256(p.questions).slice(0, 12);
   const code = codeState();
-  if (test && code.changed.length) {
-    throw new Error(`Kode asisten atau pelari berbeda dari yang dikomit (${code.changed.join('; ')}). Kumpulan uji hanya dijalankan pada kode yang dikomit.`);
+  if (test) {
+    checkWindow(now, Date.now());
+    // HEAD bersih belum tentu sama dengan kode saat bank dikunci.
+    const frozen = git('log', '-1', '--format=%H', lock.bank, '--', ...CODE_PATHS);
+    if (set.kunci_protokol?.bank !== lock.bank || set.kunci_protokol?.protokol !== lock.protokol ||
+        code.changed.length || !frozen || code.commit !== frozen) {
+      throw new Error('Gunakan kode asisten, pelari, dan bank pada commit pengunci uji tanpa perubahan.');
+    }
+    for (const key of Object.keys(CONDITIONS)) {
+      for (const mode of [false, true]) {
+        const file = p.answers(key, { failingTools: mode });
+        if (!existsSync(file)) continue;
+        for (const line of readFileSync(file, 'utf8').split('\n').filter((s) => s.trim())) {
+          const row = JSON.parse(line);
+          if (!Number.isInteger(row.ms_total) || row.ms_total < 0 ||
+              row.commit_kode !== frozen.slice(0, 12) || row.pertanyaan_sha !== questionsHash || row.waktu_T !== set.waktu_T ||
+              row.kumpulan !== 'uji' || row.kondisi !== key || Boolean(row.alat_gagal) !== mode) {
+            throw new Error(`Jawaban ${basename(file)} tidak sesuai dengan versi uji yang terkunci.`);
+          }
+          checkWindow(now, Date.parse(row.dijalankan));
+          checkWindow(now, Date.parse(row.dijalankan) + row.ms_total);
+        }
+      }
+    }
   }
 
   const spec = MODELS[condition.model];
@@ -528,6 +563,7 @@ async function run({ kumpulan, kondisi, ulangan, batas, putar, id, paksa, failin
     let waits = 0;
     let outcome;
     for (;;) {
+      if (test) checkWindow(now, Date.now());
       try {
         outcome = condition.tools
           ? await askWithTools({ model, tools, question: question.teks, now, failing: failingTools })
@@ -566,6 +602,7 @@ async function run({ kumpulan, kondisi, ulangan, batas, putar, id, paksa, failin
       permintaan_model: attempts.length,
       tunggu_batas: waits,
     };
+    if (test) checkWindow(now, started + row.ms_total);
     appendFileSync(out, `${JSON.stringify(row)}\n`);
     made++;
     console.log(`[${index + 1}/${todo.length}] ${question.id} #${repeat}: ${row.status}, ${row.putaran} putaran, ${(row.ms_total / 1000).toFixed(1)} s${row.alat.length ? ` · ${row.alat.map((c) => c.nama).join(', ')}` : ''}`);
