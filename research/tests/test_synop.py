@@ -98,6 +98,18 @@ class ArsipTest(unittest.TestCase):
         self.assertEqual(set(table['tanggal_amat']), {date(2026, 11, 20)})
         self.assertEqual(set(table['hari']), {date(2026, 11, 19)})
 
+    def test_unduhan_ulang_berkas_lama_tidak_membatalkan_koreksi(self):
+        def laporan(menit: int, mm: int):
+            return {'wmo': '96145', 'observed_at': '2026-11-20T00:00:00.000Z',
+                    'file_modified_at': f'2026-11-20T00:{menit:02d}:00.000Z',
+                    'raw': MEULABOH.replace('60044', f'6{mm:03d}4')}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            self.tulis(folder, '2026-11-20', [laporan(12, 50), laporan(12, 60), laporan(5, 1)])
+            table = synop.muat_hujan_harian(folder, self.STASIUN)
+        self.assertEqual(table['mm'].tolist(), [60.0])
+
     def test_registri_stasiun(self):
         stasiun = synop.muat_stasiun()
         self.assertGreaterEqual(len(stasiun), 100)

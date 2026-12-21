@@ -105,8 +105,9 @@ def muat_stasiun(file: Path = STASIUN) -> dict[str, dict]:
 def muat_hujan_harian(folder: Path, stasiun: dict[str, dict] | None = None) -> pd.DataFrame:
     """Satu baris per stasiun per hari hujan, dari semua laporan jam 00 UTC di folder arsip.
 
-    Laporan koreksi untuk stasiun dan jam yang sama ditambahkan perekam sebagai baris
-    baru, jadi yang dipakai baris terakhir. Stasiun yang tidak ada di registri, dan
+    Laporan lama bisa menyusul koreksi bila berkas sempat gagal diunduh. Pakai waktu
+    berkas NOAA terbaru, lalu baris terakhir bila waktunya sama atau keduanya tidak
+    tercatat. Stasiun yang tidak ada di registri, dan
     laporan tanpa hujan 24 jam, tidak ikut. Kolom: wmo, kode (kab/kota stasiun), stasiun,
     lat, lon, tanggal_amat (tanggal laporan 00 UTC), hari (hari hujan = sehari
     sebelumnya), mm."""
@@ -116,7 +117,10 @@ def muat_hujan_harian(folder: Path, stasiun: dict[str, dict] | None = None) -> p
         for line in file.read_text(encoding='utf-8').splitlines():
             if line.strip():
                 row = json.loads(line)
-                last[(row['wmo'], row['observed_at'])] = row
+                key = (row['wmo'], row['observed_at'])
+                # Perekam menulis waktu UTC berformat ISO tetap (toISOString).
+                if (row.get('file_modified_at') or '') >= (last.get(key, {}).get('file_modified_at') or ''):
+                    last[key] = row
     rows = []
     for (wmo, observed_at), row in last.items():
         seen = datetime.fromisoformat(observed_at.replace('Z', '+00:00')).astimezone(timezone.utc)
