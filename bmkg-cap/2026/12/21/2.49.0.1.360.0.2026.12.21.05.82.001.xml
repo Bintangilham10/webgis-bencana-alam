@@ -1,0 +1,50 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.21.05.82.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-21T14:15:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-21T14:40:00+09:00</effective>
+    <expires>2026-12-21T16:40:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Maluku Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 21 December 2026, 14:40 WIT di sebagian wilayah Maluku Utara, khususnya di MABA TENGAH, MOROTAI SELATAN, SAHU TIMUR, WEDA UTARA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 21 December 2026, 16:40 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CMU/2026/12/21/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Maluku Utara</areaDesc>
+      <polygon>1.300,127.639 1.275,127.635 1.271,127.649 1.254,127.647 1.249,127.630 1.237,127.625 1.222,127.635 1.209,127.636 1.202,127.639 1.183,127.638 1.177,127.644 1.172,127.644 1.166,127.633 1.138,127.621 1.129,127.592 1.129,127.495 1.133,127.483 1.120,127.472 1.132,127.453 1.140,127.456 1.143,127.466 1.163,127.475 1.164,127.491 1.229,127.493 1.260,127.504 1.251,127.522 1.246,127.558 1.288,127.561 1.295,127.568 1.295,127.579 1.303,127.608 1.300,127.639</polygon>
+      <polygon>0.551,128.271 0.525,128.264 0.443,128.225 0.427,128.203 0.432,128.198 0.429,128.179 0.440,128.184 0.441,128.176 0.454,128.174 0.457,128.169 0.455,128.157 0.464,128.141 0.454,128.120 0.461,128.095 0.477,128.079 0.469,128.065 0.479,128.040 0.473,128.027 0.476,128.024 0.488,128.027 0.509,128.017 0.521,128.004 0.542,128.001 0.551,127.991 0.586,127.998 0.599,127.994 0.628,127.995 0.651,127.985 0.655,127.995 0.655,128.005 0.644,128.024 0.645,128.038 0.639,128.044 0.643,128.057 0.640,128.063 0.616,128.068 0.615,128.084 0.593,128.118 0.593,128.155 0.589,128.167 0.601,128.205 0.598,128.216 0.586,128.237 0.571,128.251 0.570,128.264 0.551,128.271</polygon>
+      <polygon>0.402,128.280 0.418,128.284 0.402,128.280 0.402,128.280</polygon>
+      <polygon>0.443,128.172 0.440,128.173 0.441,128.167 0.445,128.165 0.443,128.172</polygon>
+      <polygon>0.512,128.371 0.512,128.371 0.512,128.371 0.502,128.370 0.512,128.371</polygon>
+      <polygon>1.062,128.670 1.043,128.631 1.047,128.621 1.043,128.612 1.008,128.573 0.996,128.552 0.971,128.533 0.972,128.506 0.946,128.458 0.966,128.438 1.046,128.337 1.059,128.308 1.202,128.435 1.174,128.474 1.111,128.541 1.094,128.566 1.086,128.639 1.062,128.670</polygon>
+      <polygon>2.059,128.503 2.058,128.495 2.063,128.487 2.055,128.470 2.056,128.454 2.061,128.445 2.057,128.401 2.035,128.327 2.036,128.300 2.030,128.293 2.014,128.294 2.008,128.291 1.982,128.261 2.008,128.279 2.057,128.293 2.088,128.279 2.082,128.271 2.091,128.257 2.110,128.250 2.156,128.294 2.161,128.397 2.196,128.398 2.220,128.478 2.186,128.478 2.171,128.492 2.125,128.510 2.081,128.500 2.059,128.503</polygon>
+      <polygon>2.140,128.227 2.133,128.232 2.127,128.225 2.139,128.222 2.140,128.227</polygon>
+      <polygon>2.126,128.196 2.122,128.192 2.125,128.188 2.126,128.196</polygon>
+      <polygon>2.116,128.226 2.121,128.223 2.125,128.226 2.116,128.226</polygon>
+      <polygon>2.094,128.184 2.091,128.193 2.076,128.196 2.094,128.184</polygon>
+      <polygon>2.067,128.270 2.064,128.273 2.062,128.271 2.065,128.267 2.067,128.270</polygon>
+      <polygon>2.060,128.253 2.056,128.257 2.053,128.254 2.059,128.244 2.063,128.248 2.060,128.253</polygon>
+      <polygon>2.058,128.280 2.054,128.279 2.058,128.274 2.061,128.277 2.058,128.280</polygon>
+      <polygon>1.963,128.230 1.965,128.227 1.969,128.233 1.966,128.235 1.963,128.230</polygon>
+    </area>
+  </info>
+</alert>
