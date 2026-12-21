@@ -5,7 +5,7 @@
   "description": "Perekam arsip data bencana terbuka (BMKG CAP, gempa & CEWS, MAGMA, PVMBG gerakan tanah, ensemble hujan, BNPB, berita longsor dan banjir, PetaBencana, laporan stasiun cuaca SYNOP) untuk riset SIGAP Bencana",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12.0"
   },
   "scripts": {
     "record": "node src/record.js",
@@ -14,5 +14,10 @@
   },
   "dependencies": {
     "cheerio": "^1.2.0"
+  },
+  "overrides": {
+    "cheerio-select@2.1.0": {
+      "css-what": "8.1.0"
+    }
   }
 }
