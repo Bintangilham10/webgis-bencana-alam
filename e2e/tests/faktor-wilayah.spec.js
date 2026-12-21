@@ -135,6 +135,77 @@ test.describe('Faktor kerawanan longsor', () => {
     await expect(section(page)).not.toContainText('Bandung Barat');
   });
 
+  test('tautan faktor yang terlambat tidak menimpa peta banjir untuk wilayah yang sama', async ({ page }) => {
+    const pending = Promise.withResolvers();
+    const url = `**/data/faktor/${KAB_BANDUNG}.json`;
+    await page.route(url, (route) => pending.resolve(route));
+    await page.goto(`/?analisis=${KAB_BANDUNG}&faktor=lereng`);
+    const request = await pending.promise;
+    await page.locator('#analysis-view [data-hazard="banjir"]').click();
+    await expect(page.locator('#analysis-view .aw-finding')).toBeVisible();
+    await expect.poll(() => visibleClassPaths(page)).toBeGreaterThan(0);
+
+    // Respons datang sewaktu tab Banjir terbuka. Kembali ke Longsor juga
+    // menunggu dekompresi berkas yang sama, tanpa mengaktifkan tautan awal.
+    const response = page.waitForResponse(url);
+    await request.continue();
+    await (await response).finished();
+    await expect(page.locator('#map')).not.toHaveClass(/is-factor/);
+    await page.locator('#analysis-view [data-hazard="longsor"]').click();
+    await ready(page);
+    await expect(tab(page, '')).toHaveAttribute('aria-pressed', 'true');
+    await expect(raster(page)).toHaveCount(0);
+    await expect.poll(() => visibleClassPaths(page)).toBeGreaterThan(0);
+  });
+
+  test('tautan faktor yang terlambat mengikuti pilihan cerita yang sudah diputar', async ({ page }) => {
+    const pending = Promise.withResolvers();
+    await page.route(`**/data/faktor/${KAB_BANDUNG}.json`, (route) => pending.resolve(route));
+    await page.goto(`/?analisis=${KAB_BANDUNG}&faktor=lereng`);
+    const request = await pending.promise;
+    await expect.poll(() => visibleClassPaths(page)).toBeGreaterThan(0);
+    await page.locator('[data-action="aw-story"]').click();
+    await page.locator('.aw-story__steps button[title="Sebaran kelas"]').click();
+    await request.continue();
+    // Panel berada di balik pemutar. Adanya tab menandai grid selesai diurai.
+    await expect(tab(page, '')).toBeAttached();
+    await expect(page.locator('#map')).not.toHaveClass(/is-factor/);
+    await expect(raster(page)).toHaveCount(0);
+  });
+
+  test('medan 3D memakai grid faktor, termasuk garis kelas tinggi dan adegan cerita', async ({ page }) => {
+    const errors = watchErrors(page);
+    const { lebar, tinggi } = (await factors(page, KOTA_BANDUNG)).grid;
+    // Periksa unggahan kanvas ke tekstur WebGL. Gambar Leaflet juga ada di
+    // DOM saat tersembunyi, jadi menghitung elemennya saja bisa lolos keliru.
+    await page.addInitScript(({ lebar, tinggi }) => {
+      window.unggahanFaktor = [];
+      const gl = WebGL2RenderingContext.prototype;
+      const upload = gl.texSubImage2D;
+      gl.texSubImage2D = function (...args) {
+        const src = args.at(-1);
+        if (src instanceof HTMLCanvasElement && this.canvas.closest('.map3d') && src.width / lebar === src.height / tinggi) {
+          window.unggahanFaktor.push(src.width / lebar);
+        }
+        return upload.apply(this, args);
+      };
+    }, { lebar, tinggi });
+    const lastScale = () => page.evaluate(() => window.unggahanFaktor.at(-1));
+    await open(page, KOTA_BANDUNG);
+    await ready(page);
+    await tab(page, 'lereng').click();
+    await page.locator('[data-tool="terrain"]').click();
+    await expect(page.locator('#map')).toHaveClass(/is-3d/);
+    await expect.poll(lastScale).toBe(1);
+    await section(page).locator('[data-fk="outline"]').check();
+    await expect.poll(lastScale).toBe(3);
+    await page.locator('[data-action="aw-story"]').click();
+    await page.locator('.aw-story__steps button[title="Curah hujan"]').click();
+    await expect.poll(lastScale).toBe(1);
+    await expect(page.locator('#map')).toHaveClass(/is-3d/);
+    noErrors(errors);
+  });
+
   test('ganti bahaya dan tutup analisis tidak meninggalkan lapisan faktor', async ({ page }) => {
     const errors = watchErrors(page);
     await open(page, PADANG);
