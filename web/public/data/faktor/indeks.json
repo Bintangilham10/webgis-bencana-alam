@@ -121,8 +121,9 @@
    "kode": "32.77",
    "nama": "Kota Cimahi",
    "provinsi": "Jawa Barat",
-   "dibuat": "2026-12-15T04:17:44.657Z",
-   "kB": 20,
+   "jenis": "administrasi",
+   "dibuat": "2026-12-21T04:23:37.692Z",
+   "kB": 34,
    "faktor": [
     {
      "id": "hujan",
