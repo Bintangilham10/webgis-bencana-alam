@@ -53,8 +53,7 @@ describe('ubin elevasi: percobaan cadangan', () => {
     assert.equal(percobaan.length, 2);
     assert.ok(percobaan[1].mulai - percobaan[0].mulai >= 35, 'cadangan baru dimulai setelah jedanya');
     assert.equal(percobaan[0].dibatalkan, true, 'percobaan yang kalah dibatalkan');
-    // Yang dicatat hanya percobaan yang selesai sebelum hasil diputuskan.
-    assert.deepEqual(tercatat.map((p) => [p.nomor, p.ok]), [[2, true]]);
+    assert.deepEqual(tercatat.map((p) => [p.nomor, p.ok, Boolean(p.dibatalkan)]), [[2, true, false], [1, false, true]]);
   });
 
   test('percobaan pertama yang lambat tetap dipakai bila selesai lebih dulu daripada cadangannya', async () => {

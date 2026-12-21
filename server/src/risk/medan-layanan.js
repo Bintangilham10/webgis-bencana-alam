@@ -34,7 +34,7 @@ export const SIDIK_METODE = sidik(
 // Raster dikenali dari jumlah petak dan nomor petak terakhir tiap bahaya: seed ulang
 // menghapus lalu mengisi lagi, jadi nomornya selalu naik (scripts/seed-bahaya.js).
 const BACA = `
-  SELECT md5(ST_AsEWKB(w.geom)) AS batas,
+  SELECT md5(ST_AsEWKB(w.geom)) AS batas, (SELECT raster FROM versi_peta) AS revisi_raster,
          (SELECT COALESCE(string_agg(r.hazard || ':' || r.petak || ':' || r.akhir, ',' ORDER BY r.hazard), '-')
           FROM (SELECT hazard, count(*) AS petak, max(rid) AS akhir FROM bahaya_raster GROUP BY hazard) r) AS raster,
          m.versi, m.hasil
@@ -51,7 +51,7 @@ export const simpananBasisData = {
   async baca(kode) {
     const { rows } = await query(BACA, [kode]);
     if (!rows.length) return null;
-    const versi = sidik(`${SIDIK_METODE}|${rows[0].raster}|${rows[0].batas}`);
+    const versi = sidik(`${SIDIK_METODE}|${rows[0].raster}|${rows[0].batas}|${rows[0].revisi_raster}`);
     return { versi, hasil: rows[0].versi === versi ? rows[0].hasil : null };
   },
   simpan: (kode, versi, hasil, lamaMs) => query(SIMPAN, [kode, versi, JSON.stringify(hasil), Math.round(lamaMs)]),
@@ -77,8 +77,9 @@ export function waktuMedan(hasil) {
   if (catatan.terkirim) return 'medan;desc="memori"';
   catatan.terkirim = true;
   if (catatan.asal === 'simpanan') return `medan;desc="simpanan";dur=${catatan.total}`;
+  const batal = catatan.batal ? ` ${catatan.batal} dibatalkan` : '';
   const gagal = catatan.gagal ? ` ${catatan.gagal} gagal` : '';
-  return `medan;desc="hitung";dur=${catatan.total}, ubin;desc="${catatan.ubin} ubin ${catatan.percobaan} percobaan${gagal}";dur=${catatan.ubinMs}, lain;dur=${catatan.total - catatan.ubinMs}`;
+  return `medan;desc="hitung";dur=${catatan.total}, ubin;desc="${catatan.ubin} ubin ${catatan.percobaan} percobaan${gagal}${batal}";dur=${catatan.ubinMs}, lain;dur=${catatan.total - catatan.ubinMs}`;
 }
 
 // muat(kode) → { longsor, banjir } seperti buatPemuatMedan, atau null bila kab/kotanya
@@ -133,11 +134,12 @@ export function buatLayananMedan({ ambilUbin, sekarang, simpanan = simpananBasis
     const total = bulat(performance.now() - awal);
     const ubinMs = catatan.mulaiUbin === null ? 0 : bulat(catatan.selesaiUbin - catatan.mulaiUbin);
     // Tanpa catatan per percobaan (pengambil ubin dari luar), satu ubin = satu percobaan.
-    const gagal = catatan.percobaan.filter((p) => !p.ok);
+    const batal = catatan.percobaan.filter((p) => p.dibatalkan).length;
+    const gagal = catatan.percobaan.filter((p) => !p.ok && !p.dibatalkan);
     const percobaan = catatan.percobaan.length || catatan.ubin;
-    rincian.set(hasil, { asal: 'hitung', total, ubinMs, ubin: catatan.ubin, percobaan, gagal: gagal.length });
+    rincian.set(hasil, { asal: 'hitung', total, ubinMs, ubin: catatan.ubin, percobaan, batal, gagal: gagal.length });
     const sebab = gagal.length ? `, ${gagal.length} gagal (${[...new Set(gagal.map((p) => p.sebab))].join(', ')})` : '';
-    tulis(`Medan ${kode} dihitung ${total} ms: ubin ${ubinMs} ms (${catatan.ubin} ubin, ${percobaan} percobaan${sebab}), lain ${total - ubinMs} ms`);
+    tulis(`Medan ${kode} dihitung ${total} ms: ubin ${ubinMs} ms (${catatan.ubin} ubin, ${percobaan} percobaan${sebab}${batal ? `, ${batal} dibatalkan` : ''}), lain ${total - ubinMs} ms`);
     if (tersimpan) {
       try {
         await simpanan.simpan(kode, tersimpan.versi, hasil, total);

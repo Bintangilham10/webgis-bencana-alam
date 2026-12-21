@@ -40,10 +40,10 @@ export function sebabGalat(err) {
 //   - galat yang menurut bisaDiulang tidak layak diulang (mis. HTTP 404) langsung
 //     menggagalkan semuanya.
 // Percobaan yang kalah dibatalkan lewat signal-nya. catat({ nomor, ms, ok, sebab })
-// dipanggil untuk tiap percobaan yang selesai sebelum hasilnya diputuskan.
+// dipanggil sekali per percobaan, termasuk yang dibatalkan saat hasil diputuskan.
 export function ambilDenganCadangan(sekali, { jedaCadanganMs = JEDA_CADANGAN_MS, jedaUlangMs = JEDA_ULANG_MS, batasTotalMs = BATAS_TOTAL_MS, maksPercobaan = MAKS_PERCOBAAN, bisaDiulang = isRetryable, catat = () => {} } = {}) {
   return new Promise((resolve, reject) => {
-    const berjalan = new Set();
+    const berjalan = new Map();
     let dimulai = 0;
     let putus = false;
     let galatTerakhir = null;
@@ -56,7 +56,10 @@ export function ambilDenganCadangan(sekali, { jedaCadanganMs = JEDA_CADANGAN_MS,
       clearTimeout(cadangan);
       clearTimeout(ulang);
       clearTimeout(batas);
-      for (const kendali of berjalan) kendali.abort();
+      for (const [kendali, { nomor, awal }] of berjalan) {
+        catat({ nomor, ms: Math.round(performance.now() - awal), ok: false, dibatalkan: true });
+        kendali.abort();
+      }
       if (galat) reject(galat);
       else resolve(hasil);
     };
@@ -67,7 +70,7 @@ export function ambilDenganCadangan(sekali, { jedaCadanganMs = JEDA_CADANGAN_MS,
       const nomor = ++dimulai;
       const kendali = new AbortController();
       const awal = performance.now();
-      berjalan.add(kendali);
+      berjalan.set(kendali, { nomor, awal });
       clearTimeout(cadangan);
       if (dimulai < maksPercobaan) cadangan = setTimeout(mulai, jedaCadanganMs);
       const selesai = (ok, sebab) => {
