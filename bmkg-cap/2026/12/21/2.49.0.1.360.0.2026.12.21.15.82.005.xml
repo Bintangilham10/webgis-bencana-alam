@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.21.15.82.005</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-22T00:15:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-22T00:40:00+09:00</effective>
+    <expires>2026-12-22T03:40:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Maluku Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 22 December 2026, 00:40 WIT di sebagian wilayah Maluku Utara, khususnya di KAO UTARA, MALIFUT.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 22 December 2026, 03:40 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CMU/2026/12/22/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Maluku Utara</areaDesc>
+      <polygon>1.189,127.841 1.180,127.867 1.173,127.877 1.151,127.876 1.153,127.856 1.144,127.824 1.111,127.805 1.105,127.790 1.085,127.769 1.069,127.757 1.088,127.737 1.111,127.693 1.133,127.623 1.138,127.621 1.166,127.633 1.172,127.644 1.177,127.644 1.183,127.638 1.202,127.639 1.209,127.636 1.206,127.744 1.189,127.841</polygon>
+      <polygon>1.486,127.993 1.483,128.006 1.475,128.013 1.481,128.023 1.469,128.024 1.426,128.010 1.417,128.015 1.414,128.023 1.404,128.024 1.392,127.995 1.379,127.989 1.363,127.988 1.335,127.993 1.314,128.010 1.309,128.003 1.310,127.985 1.307,127.978 1.292,127.971 1.274,127.971 1.263,127.962 1.260,127.952 1.265,127.936 1.276,127.937 1.283,127.919 1.320,127.941 1.353,127.940 1.371,127.936 1.445,127.954 1.484,127.956 1.486,127.993</polygon>
+      <polygon>1.300,128.025 1.295,128.028 1.283,128.019 1.281,128.006 1.288,128.008 1.300,128.025</polygon>
+    </area>
+  </info>
+</alert>
