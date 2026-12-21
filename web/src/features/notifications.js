@@ -394,7 +394,9 @@ export function createNotifications({ button, panel, toasts, onShow, onLive }) {
   async function loadRecent() {
     try {
       const { notifications } = await getJson(`/api/notifications?limit=${LIST_SIZE}`);
+      const newest = notifications[0]?.id ?? 0;
       for (const n of notifications.reverse()) receive(n, { live: false });
+      return newest;
     } catch (err) {
       console.warn('Daftar notifikasi gagal dimuat', err);
     }
@@ -402,12 +404,13 @@ export function createNotifications({ button, panel, toasts, onShow, onLive }) {
 
   // EventSource menyambung ulang sendiri (jeda 10 detik dari server) dan
   // mengirim Last-Event-ID, jadi notifikasi selama putus tetap diterima.
-  function connect() {
+  function connect(after) {
     if (!('EventSource' in window)) {
       status = 'unsupported';
       return;
     }
-    const source = new EventSource('/api/stream');
+    // Tutup celah antara potret daftar dan pembukaan aliran pertama.
+    const source = new EventSource(after == null ? '/api/stream' : `/api/stream?after=${after}`);
     source.addEventListener('open', () => {
       status = 'connected';
       renderPanel();
