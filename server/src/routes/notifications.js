@@ -31,23 +31,39 @@ export function createNotificationsRouter({ bus = notificationBus, maxClients = 
     const send = (n) => res.write(`id: ${n.id}\nevent: notification\ndata: ${JSON.stringify(n)}\n\n`);
     // Jeda sambung ulang 10 detik; dikirim duluan supaya berlaku sejak awal.
     res.write('retry: 10000\n\n');
-    bus.on('notification', send);
+    // EventSource mempertahankan ID terakhir yang diterima. Tunda pesan
+    // langsung agar ID itu tidak melompati (atau mundur ke) halaman lama.
+    const cursor = req.get('Last-Event-ID') ?? req.query.after;
+    let afterId = typeof cursor === 'string' && /^\d+$/.test(cursor) ? Number(cursor) : NaN;
+    let replaying = Number.isSafeInteger(afterId);
+    const pending = [];
+    const live = (n) => replaying ? pending.push(n) : send(n);
+    bus.on('notification', live);
     const ping = setInterval(() => res.write(': ping\n\n'), heartbeatMs);
     req.on('close', () => {
       clearInterval(ping);
-      bus.off('notification', send);
+      bus.off('notification', live);
       clients.delete(res);
     });
 
-    // Yang terlewat selama putus. Bisa beririsan dengan notifikasi langsung di atas;
-    // browser membuang id yang sudah diterima.
-    const lastId = Number.parseInt(req.get('Last-Event-ID') ?? '', 10);
-    if (Number.isSafeInteger(lastId) && lastId > 0) {
-      try {
-        for (const n of await recentNotifications({ afterId: lastId, limit: 50 })) send(n);
-      } catch (err) {
-        console.error('Notifikasi terlewat gagal dimuat', err);
+    if (!replaying) return;
+    try {
+      const limit = 50;
+      do {
+        const page = await recentNotifications({ afterId, limit });
+        if (res.destroyed) return;
+        for (const n of page) send(n);
+        afterId = page.at(-1)?.id ?? afterId;
+        if (page.length < limit) break;
+      } while (!res.destroyed);
+      for (const n of pending.sort((a, b) => a.id - b.id)) {
+        if (n.id > afterId) send(n);
       }
+      pending.length = 0;
+      replaying = false;
+    } catch (err) {
+      console.error('Notifikasi terlewat gagal dimuat', err);
+      res.end(); // EventSource mencoba lagi dari ID terakhir yang berhasil dibaca.
     }
   });
 
