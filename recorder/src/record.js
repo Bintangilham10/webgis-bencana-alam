@@ -107,6 +107,12 @@ async function main() {
     else detail = `items=${r.items} baru=${r.new}${r.errors?.length ? ` error=${r.errors.length}` : ''}`;
     console.log(`${name.padEnd(16)} ${detail} (${r.ms} ms)`);
     for (const e of r.errors ?? []) console.log(`  - ${e}`);
+    // Tetap simpan sumber yang berhasil. Tampilkan kegagalan parsial langsung
+    // di halaman Actions tanpa menyalin URL atau pesan dari layanan luar.
+    if (process.env.GITHUB_ACTIONS === 'true' && (!r.ok || r.errors?.length)) {
+      const masalah = r.ok ? `${r.errors.length} kesalahan saat merekam` : 'perekaman gagal';
+      console.warn(`::warning title=Perekam ${name}::${masalah}. Periksa log _runs untuk sumber ini.`);
+    }
   }
   console.log(`Arsip: ${archive.rootDir}`);
 
