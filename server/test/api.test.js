@@ -179,7 +179,7 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
     const { migrate } = await import('../db/migrate.js');
     await migrate();
     await pool.query(
-      'TRUNCATE events, volcanoes, sync_logs, faults, wilayah, wilayah_bahaya, titik_pantau, bahaya_raster, medan_kelas, indikasi_run, indikasi_wilayah, indikasi_hari, glofas_thresholds, cap_alerts, cap_alert_wilayah, notifications, facilities, synop_reports, api_keys, api_usage, push_subscriptions, push_deliveries, asisten_log',
+      'TRUNCATE events, volcanoes, sync_logs, faults, wilayah, wilayah_bahaya, titik_pantau, bahaya_raster, medan_kelas, indikasi_run, indikasi_wilayah, indikasi_hari, glofas_thresholds, cap_alerts, cap_alert_wilayah, cap_revisions, notifications, facilities, synop_reports, api_keys, api_usage, push_subscriptions, push_deliveries, asisten_log',
     );
     ({ syncEarthquakes } = await import('../src/jobs/sync-earthquakes.js'));
     ({ syncVolcanoes } = await import('../src/jobs/sync-volcanoes.js'));
@@ -688,6 +688,84 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
       assert.equal(calls.identify, before);
     });
 
+    // Pesan CAP untuk satu titik di Kabupaten Uji. Bersihkan juga riwayatnya
+    // supaya pengujian notifikasi di bawah dimulai dengan keadaan yang sama.
+    async function capAtRiskPoint(t) {
+      const { syncCapAlerts } = await import('../src/jobs/sync-cap.js');
+      const ids = [];
+      t.after(async () => {
+        await pool.query("DELETE FROM notifications WHERE kind = 'cuaca' AND ref = ANY($1)", [ids]);
+        await pool.query('DELETE FROM cap_alerts WHERE identifier = ANY($1)', [ids]);
+        await pool.query('DELETE FROM cap_revisions WHERE identifier = ANY($1)', [ids]);
+      });
+      const send = async (...messages) => {
+        const feed = messages.map(({ identifier }) => ({ identifier, url: `https://contoh.invalid/${identifier}.xml` }));
+        ids.push(...messages.map((m) => m.identifier));
+        const result = await syncCapAlerts({
+          fetchFeed: async () => feed,
+          fetchAlert: async (url) => ({
+            status: 'Actual', msg_type: 'Alert', severity: 'Moderate', event: 'Hujan Uji', references: [],
+            sent: new Date(Date.now() - 60_000), expires: new Date(Date.now() + 60_000),
+            polygons: [[[106.9, -7.1], [107.1, -7.1], [107.1, -6.9], [106.9, -6.9], [106.9, -7.1]]],
+            ...messages[feed.findIndex((item) => item.url === url)],
+          }),
+        });
+        assert.equal(result.message, null);
+        return result.saved;
+      };
+      const check = async (...expected) => {
+        const { status, body } = await getJson('/risk?lat=-7&lon=107');
+        assert.equal(status, 200);
+        assert.deepEqual(body.cap_alerts.map((a) => a.identifier).sort(), expected);
+        assert.equal(body.recommendations.filter((tip) => tip.startsWith('BMKG: peringatan dini hujan uji')).length, expected.length);
+      };
+      const notified = async () => (await pool.query("SELECT ref FROM notifications WHERE kind = 'cuaca' AND ref = ANY($1) ORDER BY ref", [ids])).rows.map((r) => r.ref);
+      return { send, check, notified };
+    }
+
+    test('profil tersimpan tetap mengikuti CAP baru dan kedaluwarsa, pesan latihan tidak terbit atau membatalkan', async (t) => {
+      const { send, check, notified } = await capAtRiskPoint(t);
+      await check();
+      const before = calls.identify;
+      await send({ identifier: 'risk-actual' });
+      await check('risk-actual');
+      assert.deepEqual(await send(
+        { identifier: 'risk-test', status: 'Test' },
+        { identifier: 'risk-draft', status: null },
+        { identifier: 'risk-exercise', status: 'Exercise', msg_type: 'Cancel', references: ['risk-actual'] },
+      ), []);
+      await check('risk-actual');
+      assert.deepEqual(await notified(), ['risk-actual']);
+      await pool.query("UPDATE cap_alerts SET expires = now() - interval '1 second' WHERE identifier = 'risk-actual'");
+      await check();
+      assert.equal(calls.identify, before);
+    });
+
+    test('Update mendahului Alert, Cancel tanpa area mematikan penggantinya dan mencegah pesan terlambat terbit', async (t) => {
+      const { send, check, notified } = await capAtRiskPoint(t);
+      await send(
+        { identifier: 'risk-update', msg_type: 'Update', references: ['risk-old'] },
+        { identifier: 'risk-old' },
+      );
+      await check('risk-update');
+      const cancel = { identifier: 'risk-cancel', msg_type: 'Cancel', references: ['risk-update', 'risk-late'], polygons: [], expires: null };
+      await send(cancel);
+      await check();
+      assert.deepEqual(await send(cancel, { identifier: 'risk-late' }), ['risk-late']);
+      await check();
+      assert.deepEqual(await notified(), ['risk-update']);
+    });
+
+    test('Update yang hanya membawa rujukan menghentikan CAP lama tanpa notifikasi pengganti', async (t) => {
+      const { send, check, notified } = await capAtRiskPoint(t);
+      await send(
+        { identifier: 'risk-original' },
+        { identifier: 'risk-partial', msg_type: 'Update', references: ['risk-original'], polygons: [], expires: null },
+      );
+      await check();
+      assert.deepEqual(await notified(), []);
+    });
+
     test('titik di luar wilayah administrasi tetap dilayani, dengan kab/kota terdekat dan statusnya', async () => {
       // Elevasi palsu 120 m: daratan ±222 km dari Kabupaten Uji = di luar Indonesia.
       const { status, body } = await getJson('/risk?lat=-9.5&lon=107');
@@ -1157,6 +1235,25 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
         until: (text) => text.includes(`id: ${published.id}\n`),
       });
       assert.match(resumed.text, /"ref":"uji-sse"/);
+    });
+
+    test('SSE memulihkan celah sejak daftar awal dan melewati batas 50 pesan, tanpa mendahului Last-Event-ID', async () => {
+      const { body } = await getJson('/notifications?limit=1');
+      const after = body.notifications[0]?.id ?? 0;
+      const batch = await notifications.publishNotifications(Array.from({ length: 52 }, (_, i) => ({
+        kind: 'gempa', ref: `batch-sse-${i}`, level: 1, title: 'Uji', body: 'SSE',
+      })));
+      const url = `${baseUrl}/stream?after=${after}`;
+      const until = (text) => text.includes('"ref":"batch-sse-51"');
+      const ids = (text) => [...text.matchAll(/^id: (\d+)$/gm)].map((m) => Number(m[1]));
+      try {
+        const first = await readStream(url, { until });
+        assert.deepEqual(ids(first.text), batch.map((n) => n.id));
+        const resume = await readStream(url, { until, headers: { 'Last-Event-ID': String(batch[0].id) } });
+        assert.deepEqual(ids(resume.text), batch.slice(1).map((n) => n.id));
+      } finally {
+        await pool.query('DELETE FROM notifications WHERE id = ANY($1)', [batch.map((n) => n.id)]);
+      }
     });
 
     test('aliran SSE menolak koneksi di atas batas', async () => {
@@ -2433,6 +2530,24 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
       assert.equal(rows[0].tinggi_km2, 100);
     });
 
+    test('ringkasan dan titik pantau hasil seed terpisah memperbarui cache tanpa mengubah versi raster', async () => {
+      const baca = async () => (await getJson('/analisis-wilayah/96.01?bahaya=longsor')).body;
+      const versi = async () => (await pool.query('SELECT revisi, raster FROM versi_peta')).rows[0];
+      const awal = await versi();
+      assert.equal((await baca()).bahaya.ringkasan_tersimpan.tinggi_km2, 100);
+      try {
+        await pool.query("UPDATE wilayah_bahaya SET tinggi_km2 = 101 WHERE kode = '96.01' AND hazard = 'longsor'");
+        assert.equal((await baca()).bahaya.ringkasan_tersimpan.tinggi_km2, 101);
+        const zona = await versi();
+        await pool.query("UPDATE titik_pantau SET kelas = kelas WHERE kode = '96.01'");
+        const pantau = await versi();
+        assert.notEqual(pantau.revisi, zona.revisi);
+        assert.equal(pantau.raster, awal.raster);
+      } finally {
+        await pool.query("UPDATE wilayah_bahaya SET tinggi_km2 = 100 WHERE kode = '96.01' AND hazard = 'longsor'");
+      }
+    });
+
     test('catatan longsor: titik di garis batas ikut, titik di luar tidak, kelas dari raster yang sama', async () => {
       const { body } = await getJson('/analisis-wilayah/96.01?bahaya=longsor');
       const { riwayat } = body;
@@ -2472,6 +2587,12 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
       assert.deepEqual(peta.body.catatan.features.map((f) => f.properties.id).sort(), ['uji:aw-1', 'uji:aw-2', 'uji:aw-3']);
       assert.equal(peta.body.titik_pantau.features.length, 2);
       assert.deepEqual([peta.body.batas.properties.kode, peta.body.provinsi.properties.nama], ['96.01', 'Provinsi Tiga']);
+    });
+
+    test('raster lengkap tanpa sel kelas tinggi tetap menghasilkan luas nol yang sah', async () => {
+      const { body } = await getJson('/analisis-wilayah/96.02/tumpang-tindih');
+      assert.equal(body.status, 'ada');
+      for (const k of ['banjir_tinggi', 'longsor_tinggi', 'irisan', 'gabungan']) assert.equal(body[k].luas_km2, 0);
     });
 
     test('gabungan kelas tinggi banjir dan longsor dihitung sebagai luas unik, bukan jumlah dua persen', async () => {
@@ -2871,8 +2992,7 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
 
             // Batas wilayah berubah: separuh barat saja, jadi 5 × 10 sel.
             await pool.query(`UPDATE wilayah SET geom = ${persegi(122, -3.05, 122.025, -3)} WHERE kode = '96.07'`);
-            await api.tutup();
-            api = await apiBaru();
+            // Tanpa memulai ulang API, cache memori harus mengikuti revisi batas.
             const sempit = await api.minta(LERENG);
             assert.match(sempit.waktu, /^medan;desc="hitung"/);
             assert.equal(JSON.parse(sempit.teks).seluruh.sel, 50);
@@ -2959,7 +3079,13 @@ describe('API (integrasi database)', { skip: !TEST_DATABASE_URL && 'TEST_DATABAS
       // Test terakhir di berkas ini: raster banjir dihapus dan tidak dipasang lagi.
       test('raster satu bahaya belum dimuat: bahaya itu dilaporkan begitu, yang lain tetap dihitung', async () => {
         ubinPalsu = async (_z, x, y) => ubinTerrarium(x, y, () => 40);
+        const path = '/analisis-wilayah/96.01/tumpang-tindih';
+        assert.equal((await getJson(path)).body.status, 'ada');
         await pool.query("DELETE FROM bahaya_raster WHERE hazard = 'banjir'");
+        const gabungan = (await getJson(path)).body;
+        assert.equal(gabungan.status, 'belum_dimuat');
+        assert.deepEqual(gabungan.belum_dimuat, ['banjir']);
+        for (const k of ['banjir_tinggi', 'longsor_tinggi', 'irisan', 'gabungan']) assert.equal(gabungan[k], null);
         const banjir = await getJson('/analisis-wilayah/96.03/medan?bahaya=banjir');
         assert.deepEqual([banjir.status, banjir.body.status, banjir.body.bahaya, banjir.body.kelas, banjir.body.seluruh], [200, 'belum_dimuat', 'banjir', [], null]);
         // Kota Tiga Bidang: 18 × 20 pusat sel di dalam wilayahnya.
