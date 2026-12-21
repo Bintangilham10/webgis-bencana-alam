@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-21T13:00:53.738Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        100.0583787055,
+        -0.3240793678
+      ]
+    },
+    "properties": {
+      "pkey": "400282",
+      "created_at": "2026-12-21T12:47:17.293Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "042eeb34-425c-4428-aae0-6d30c981bc15",
+      "image_url": "https://images.petabencana.id/042eeb34-425c-4428-aae0-6d30c981bc15.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 199
+      },
+      "tags": {
+        "city": "AGAM",
+        "district_id": null,
+        "region_code": "1306",
+        "local_area_id": null,
+        "instance_region_code": "ID-SB"
+      },
+      "title": null,
+      "text": "Banjir setinggi sekitar 2 meter melanda kawasan depan hingga bagian belakang SMK Negeri 2 Lubuk Basung (Sungai Jariang)",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
