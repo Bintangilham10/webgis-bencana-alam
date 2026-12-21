@@ -1,5 +1,7 @@
 # Riset SIGAP-L — peringatan dini longsor berbasis data terbuka
 
+**21 Desember 2026.** [Draf artikel, hasil reproduksi dan pekerjaan sebelum pengiriman](publikasi/README.md). Tersedia [audit kejadian tanpa skor](audit_kejadian/README.md), [evaluasi Tanya SIGAP](validasi_asisten/README.md), [pemeriksaan arsip BMKG](cews_bmkg/README.md) dan [jadwal analisis Desember](publikasi/DESEMBER.md).
+
 Folder ini berisi skrip analisis untuk paper. Rancangan lengkapnya ada di rencana proyek (SIGAP-L v2). Protokol yang dikunci sebelum hasil dihitung ada di [`PROTOKOL.md`](PROTOKOL.md) (RQ-L1), [`PROTOKOL_LONGSOR.md`](PROTOKOL_LONGSOR.md) (RQ-L2 dan RQ-L3), [`PROTOKOL_LONGSOR_PROSPEKTIF.md`](PROTOKOL_LONGSOR_PROSPEKTIF.md) (RQ-L4), [`PROTOKOL_BANJIR.md`](PROTOKOL_BANJIR.md) (RQ-F), [`PROTOKOL_HUJAN.md`](PROTOKOL_HUJAN.md) (RQ-H), dan [`PROTOKOL_GEMPA.md`](PROTOKOL_GEMPA.md) (RQ-G).
 
 | Pertanyaan | Isi | Status |
