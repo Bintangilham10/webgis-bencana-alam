@@ -352,7 +352,7 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
     L.Popup.prototype.options.autoPan = false;
     setInstantMoves(true);
     map.attributionControl?.addAttribution(TERRAIN_ATTRIBUTION);
-    map.on('layeradd layerremove', scheduleSync);
+    map.on('layeradd layerremove rasterchange', scheduleSync);
     map.on('basemapchange', onTone);
     map.on('moveend', followLeaflet);
     map.on('popupopen', onPopupOpen);
@@ -397,7 +397,7 @@ export function createTerrain({ map, viewPadding, onChange = () => {} }) {
     clearInterval(resyncTimer);
     clearTimeout(hintTimer);
     hint.hidden = true;
-    map.off('layeradd layerremove', scheduleSync);
+    map.off('layeradd layerremove rasterchange', scheduleSync);
     map.off('basemapchange', onTone);
     map.off('moveend', followLeaflet);
     map.off('popupopen', onPopupOpen);

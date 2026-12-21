@@ -26,7 +26,9 @@ const DEM_SOURCE = {
 // lalu bayangan relief, dan label peta dasar di atasnya.
 const BASE_MAX_Z = 200;
 const SHADED_MAX_Z = 400;
-const groupOf = (z) => (z <= BASE_MAX_Z ? 0 : z <= SHADED_MAX_Z ? 1 : 2);
+// Kanvas faktor di pane 405 termasuk raster tematik agar ikut berbayang
+// dan tidak pudar seperti label.
+const groupOf = ({ z, canvas }) => (z <= BASE_MAX_Z ? 0 : canvas || z <= SHADED_MAX_Z ? 1 : 2);
 const MAX_PITCH = 75;
 const ORBIT_DEG_PER_MS = 0.006;
 const HIT_TOLERANCE_PX = 4;
@@ -288,9 +290,10 @@ export function createScene({ container, view, tone: toneName, exaggeration, eve
   const rasters = new Map();
   // Jangkar tiap kelompok raster: lapisan yang tepat di atas kelompok itu.
   const RASTER_ANCHORS = ['warna-elevasi', THEMATIC_FILL.id, MIRROR_LAYERS[0].id];
-  const rasterOpacity = (record) => (groupOf(record.z) === 2 ? labelOpacity(record.opacity) : record.opacity);
+  const rasterOpacity = (record) => (groupOf(record) === 2 ? labelOpacity(record.opacity) : record.opacity);
   let tintShown = false;
-  const rasterKey = (r) => `${r.tiles.join(' ')}|${r.tileSize}|${r.minzoom}|${r.maxzoom}|${r.resampling}|${r.z}`;
+  // Setiap gambar baru (termasuk sorotan dalam cerita) punya kanvas sendiri.
+  const rasterKey = (r) => r.canvas ?? `${r.tiles.join(' ')}|${r.tileSize}|${r.minzoom}|${r.maxzoom}|${r.resampling}|${r.z}`;
   const dropRaster = (id) => {
     if (map.getLayer(id)) map.removeLayer(id);
     if (map.getSource(id)) map.removeSource(id);
@@ -311,11 +314,16 @@ export function createScene({ container, view, tone: toneName, exaggeration, eve
         }
         return;
       }
-      const group = groupOf(record.z);
+      const group = groupOf(record);
       // Disisipkan di bawah raster berikutnya (urutan pane) yang sudah terpasang
       // dalam kelompok yang sama; kalau tidak ada, di bawah jangkar kelompoknya.
-      const above = records.slice(index + 1).find((next) => rasters.has(next.id) && groupOf(next.z) === group);
-      map.addSource(record.id, {
+      const above = records.slice(index + 1).find((next) => rasters.has(next.id) && groupOf(next) === group);
+      map.addSource(record.id, record.canvas ? {
+        type: 'canvas',
+        canvas: record.canvas,
+        coordinates: record.coordinates,
+        animate: false,
+      } : {
         type: 'raster',
         tiles: record.tiles,
         tileSize: record.tileSize,

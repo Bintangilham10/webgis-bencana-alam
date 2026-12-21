@@ -7,7 +7,7 @@ import L from 'leaflet';
 // punya daftar lapisan sendiri; modul ini membaca apa pun yang sedang ada di peta
 // Leaflet dan menerjemahkannya menjadi bahan yang bisa digambar MapLibre:
 //   - lapisan ubin XYZ biasa (peta dasar, label, hujan satelit) -> sumber raster;
-//   - raster lain yang membawa options.terrain3d (peta rawan InaRISK, ZKGT);
+//   - raster lain yang membawa options.terrain3d (InaRISK, ZKGT, kanvas faktor);
 //   - garis, bidang, dan titik (L.Path) -> satu kumpulan GeoJSON bergaya;
 //   - penanda (L.Marker) dan label tetap (tooltip permanen) -> elemen HTML.
 // Lapisan baru yang didaftarkan di main.js dengan jenis di atas ikut tampil di 3D
@@ -80,6 +80,19 @@ function tileRecord(layer) {
 
 function hintedRecord(layer) {
   const hint = layer.options.terrain3d;
+  if (hint.canvas) {
+    const bounds = layer.getBounds();
+    // MapLibre membaca sudut mulai dari kiri atas, searah jarum jam.
+    const coordinates = [bounds.getNorthWest(), bounds.getNorthEast(), bounds.getSouthEast(), bounds.getSouthWest()].map(({ lng, lat }) => [lng, lat]);
+    return {
+      id: `kanvas-${stamp(layer)}`,
+      canvas: hint.canvas,
+      coordinates,
+      opacity: layer.options.opacity ?? 1,
+      resampling: 'nearest',
+      z: paneZ(layer),
+    };
+  }
   return {
     id: `raster-${stamp(layer)}`,
     tiles: hint.tiles,
