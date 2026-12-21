@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.21.23.81.007</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-22T05:35:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-22T05:36:00+09:00</effective>
+    <expires>2026-12-22T08:30:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Maluku</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 22 December 2026, 05:36 WIT di sebagian wilayah Maluku, khususnya di DAMER, WETAR UTARA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 22 December 2026, 08:30 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CML/2026/12/22/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Maluku</areaDesc>
+      <polygon>-7.071,128.617 -7.084,128.641 -7.099,128.652 -7.096,128.666 -7.105,128.692 -7.117,128.699 -7.129,128.694 -7.141,128.682 -7.145,128.670 -7.141,128.654 -7.150,128.654 -7.164,128.666 -7.169,128.674 -7.164,128.685 -7.166,128.688 -7.195,128.662 -7.221,128.650 -7.222,128.645 -7.220,128.630 -7.212,128.612 -7.183,128.578 -7.177,128.564 -7.164,128.553 -7.169,128.541 -7.168,128.535 -7.144,128.517 -7.127,128.526 -7.070,128.589 -7.066,128.605 -7.071,128.617</polygon>
+      <polygon>-7.309,128.565 -7.323,128.562 -7.325,128.559 -7.313,128.554 -7.296,128.562 -7.304,128.569 -7.309,128.565</polygon>
+      <polygon>-7.369,128.560 -7.372,128.559 -7.372,128.565 -7.376,128.567 -7.389,128.563 -7.391,128.559 -7.379,128.553 -7.369,128.560</polygon>
+      <polygon>-7.584,126.637 -7.579,126.631 -7.581,126.621 -7.607,126.599 -7.630,126.593 -7.661,126.551 -7.675,126.550 -7.676,126.536 -7.685,126.526 -7.692,126.491 -7.699,126.481 -7.708,126.450 -7.720,126.430 -7.734,126.381 -7.733,126.371 -7.740,126.338 -7.756,126.323 -7.765,126.300 -7.786,126.268 -7.787,126.252 -7.798,126.234 -7.797,126.191 -7.777,126.120 -7.770,126.103 -7.735,126.062 -7.727,126.041 -7.731,126.020 -7.742,126.001 -7.745,125.985 -7.768,125.967 -7.782,125.948 -7.795,125.947 -7.767,125.923 -7.765,125.913 -7.771,125.910 -7.765,125.887 -7.759,125.881 -7.743,125.915 -7.729,125.915 -7.700,125.931 -7.678,125.936 -7.663,125.948 -7.664,125.958 -7.656,125.973 -7.659,125.988 -7.676,125.997 -7.682,126.003 -7.675,126.018 -7.698,126.035 -7.694,126.051 -7.698,126.062 -7.706,126.071 -7.708,126.083 -7.703,126.093 -7.721,126.142 -7.721,126.160 -7.727,126.188 -7.687,126.243 -7.695,126.329 -7.676,126.349 -7.675,126.362 -7.668,126.372 -7.655,126.381 -7.637,126.382 -7.636,126.400 -7.624,126.414 -7.634,126.423 -7.624,126.454 -7.614,126.465 -7.594,126.473 -7.588,126.480 -7.589,126.512 -7.573,126.543 -7.572,126.597 -7.559,126.617 -7.557,126.628 -7.559,126.638 -7.565,126.642 -7.584,126.637</polygon>
+      <polygon>-7.660,125.929 -7.672,125.932 -7.678,125.920 -7.678,125.911 -7.668,125.911 -7.660,125.929</polygon>
+    </area>
+  </info>
+</alert>
