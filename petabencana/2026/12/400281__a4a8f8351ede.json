@@ -1,0 +1,43 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-21T11:45:48.442Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        110.4467136274,
+        -7.5393898271
+      ]
+    },
+    "properties": {
+      "pkey": "400281",
+      "created_at": "2026-12-21T11:45:46.413Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "e8b17688-31f2-4b2e-9c24-3002acec3e4c",
+      "image_url": "https://images.petabencana.id/e8b17688-31f2-4b2e-9c24-3002acec3e4c.jpg",
+      "disaster_type": "volcano",
+      "is_training": false,
+      "report_data": {
+        "report_type": "volcano",
+        "volcanicSigns": [
+          0
+        ],
+        "evacuationNumber": 1,
+        "evacuationArea": true
+      },
+      "tags": {
+        "city": "BOYOLALI",
+        "district_id": null,
+        "region_code": "3309",
+        "local_area_id": null,
+        "instance_region_code": "ID-JT"
+      },
+      "title": null,
+      "text": "Gunung Merapi kembali erupsi pada Senin (21/12), guguran awan panas mencapai jark luncur 2.000m ",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}

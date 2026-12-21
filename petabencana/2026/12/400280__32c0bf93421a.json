@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-21T11:45:48.442Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        114.5910061909,
+        -3.3244742764
+      ]
+    },
+    "properties": {
+      "pkey": "400280",
+      "created_at": "2026-12-21T11:45:45.710Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "df650443-84c5-4769-855c-4aef862e0176",
+      "image_url": "https://images.petabencana.id/df650443-84c5-4769-855c-4aef862e0176.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 59
+      },
+      "tags": {
+        "city": "KOTA BANJARMASIN",
+        "district_id": null,
+        "region_code": "6371",
+        "local_area_id": null,
+        "instance_region_code": "ID-KS"
+      },
+      "title": null,
+      "text": "Banjir terjadi di kawasan Jalan Lambung Mangkurat, Kota Banjarmasin, Kalimantan Selatan, pada Senin (21/12/2026).",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
