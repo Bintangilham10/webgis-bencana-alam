@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiuwFBVV95cUxNZlU4VHpXZkZJNk1XZTY4UFJ4X3pYS3poNVB0SldnZFZ0ZUZOQmttUF9NNUpSMTlnRFRCN3hjWDd6czJvZXpTVWNFSmtCenhGeWc5bzk0ZEc3T2wtWU1TSVF3YkNTYndHYkswektxdXB6LU1UbnR2WWFhZWR5VncycWhUaVVDeXppQi1tWFBfZVQtcVo5UzMxYW0yUGdaMjdPMWYtVDZqTDlQSFRMa2JxTk9lMzcwZUVUMWxr",
+  "title": "Banjir Rendam Jalan Bojongsoang, Kapolresta Bandung Turun Langsung Pantau Arus Lalu Lintas - MIN.CO.ID",
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNZlU4VHpXZkZJNk1XZTY4UFJ4X3pYS3poNVB0SldnZFZ0ZUZOQmttUF9NNUpSMTlnRFRCN3hjWDd6czJvZXpTVWNFSmtCenhGeWc5bzk0ZEc3T2wtWU1TSVF3YkNTYndHYkswektxdXB6LU1UbnR2WWFhZWR5VncycWhUaVVDeXppQi1tWFBfZVQtcVo5UzMxYW0yUGdaMjdPMWYtVDZqTDlQSFRMa2JxTk9lMzcwZUVUMWxr?oc=5",
+  "source": "MIN.CO.ID",
+  "source_url": "https://min.co.id",
+  "published_at": "2026-12-21T17:11:26.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-21T18:30:53.090Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
