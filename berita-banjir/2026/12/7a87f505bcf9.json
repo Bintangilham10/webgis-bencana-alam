@@ -1,0 +1,23 @@
+{
+  "guid": "CBMiqAFBVV95cUxPM2M3dXVVZDBNMXczSG5yc3o4eHZ5WUtRZzlucU1PeDYzajVqZUNkNWg4aDAxR3FiSDNWRUVXQW9BS0NrRmg2X1ZKYkRZVVVNWlhYLTY0MHpCYXBrOUhUaWhaZURlZlJLaGJhQml1ekFVX3JMYi1KVmVhM1NIOHd1dURUQnRldTE1MEVPMllnUlNPREtBVWs3b1lPUm9hNU4yRmdMWHFHYWo",
+  "title": "Banjir Mulai Terjadi, BPBD Provinsi Jambi Ingatkan Potensi Banjir - RRI.co.id",
+  "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPM2M3dXVVZDBNMXczSG5yc3o4eHZ5WUtRZzlucU1PeDYzajVqZUNkNWg4aDAxR3FiSDNWRUVXQW9BS0NrRmg2X1ZKYkRZVVVNWlhYLTY0MHpCYXBrOUhUaWhaZURlZlJLaGJhQml1ekFVX3JMYi1KVmVhM1NIOHd1dURUQnRldTE1MEVPMllnUlNPREtBVWs3b1lPUm9hNU4yRmdMWHFHYWo?oc=5",
+  "source": "RRI.co.id",
+  "source_url": "https://rri.co.id",
+  "published_at": "2026-12-21T12:40:00.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-21T15:30:45.778Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMikAFBVV95cUxPRkNVcTI4RnF5S2xGU1g0M1BSRE9uSFhrT01EOGZXOUJuVWNDWDM5VTZtNjA2QW5rb01FUlh2azZ3WnBDb25CanNmSjNWcFNYQnA0RXhiVzdMSkI2d3VqYXQ2MHV6b3czZ0xHa0pEQVg0Ykx4WGxOcmJBNkJSYjBZbV82Q2FiQjFwMDE0aDB1SFQ",
+  "title": "Banjir rendam kawasan Bandung Timur - Elshinta",
+  "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPRkNVcTI4RnF5S2xGU1g0M1BSRE9uSFhrT01EOGZXOUJuVWNDWDM5VTZtNjA2QW5rb01FUlh2azZ3WnBDb25CanNmSjNWcFNYQnA0RXhiVzdMSkI2d3VqYXQ2MHV6b3czZ0xHa0pEQVg0Ykx4WGxOcmJBNkJSYjBZbV82Q2FiQjFwMDE0aDB1SFQ?oc=5",
+  "source": "Elshinta",
+  "source_url": "https://elshinta.com",
+  "published_at": "2026-12-21T10:30:18.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-21T15:30:45.778Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

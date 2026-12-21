@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiqgFBVV95cUxOcG1UXzdmVVFxOVlYcXhKSWlXd3h3Q2EzclJfcjNWRmlmczIwU1Axb1JwaGNGc2FkWHFNbVltNWt1LWJOS21ZOXdvOEZsQXRJZDhZajhTV1BBMmlNSGtFcEtyOHU0Rml0cmRzMjZlOUlPdU9RVml0NWQ2Sks0RlA5R29fTG9QT3lKQThicmVRQmpMUENCb05RdE5LTmJ2bW1KS1ZMcTFlcnpQdw",
+  "title": "Kodim 0416/Bungo Tebo Salurkan Bantuan untuk Warga Terdampak Banjir di Ujung Tanjung - Sidakpost.id",
+  "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOcG1UXzdmVVFxOVlYcXhKSWlXd3h3Q2EzclJfcjNWRmlmczIwU1Axb1JwaGNGc2FkWHFNbVltNWt1LWJOS21ZOXdvOEZsQXRJZDhZajhTV1BBMmlNSGtFcEtyOHU0Rml0cmRzMjZlOUlPdU9RVml0NWQ2Sks0RlA5R29fTG9QT3lKQThicmVRQmpMUENCb05RdE5LTmJ2bW1KS1ZMcTFlcnpQdw?oc=5",
+  "source": "Sidakpost.id",
+  "source_url": "https://sidakpost.id",
+  "published_at": "2026-12-21T13:23:19.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-21T15:30:45.778Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "15.08",
+      "nama": "Kabupaten Bungo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.09",
+      "nama": "Kabupaten Tebo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

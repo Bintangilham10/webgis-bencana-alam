@@ -1,0 +1,26 @@
+{
+  "guid": "CBMioAFBVV95cUxOc1NUMEZWbFEySlFkYVdXN250QW93ZE13eTdScU9LSEQ4emlhVkZjTEMtdWIxaXNrTVp0MUU4aE1qZzBiOUpfN3pKZ3Q4eXFXUXFic1dCZ0IycXRkRmtWVTRweFVIdFFKRDlJWnFFcDZLY2pyZnpMcUxLWUpmc3doWVZRSWFPQ2JseDN6S1ZJQnJyVWRTNWFwUlZlMVZyekRq",
+  "title": "Pemkot Semarang Perkuat Mitigasi Banjir Jelang Natal dan Tahun Baru - SuaraBaru.id",
+  "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOc1NUMEZWbFEySlFkYVdXN250QW93ZE13eTdScU9LSEQ4emlhVkZjTEMtdWIxaXNrTVp0MUU4aE1qZzBiOUpfN3pKZ3Q4eXFXUXFic1dCZ0IycXRkRmtWVTRweFVIdFFKRDlJWnFFcDZLY2pyZnpMcUxLWUpmc3doWVZRSWFPQ2JseDN6S1ZJQnJyVWRTNWFwUlZlMVZyekRq?oc=5",
+  "source": "SuaraBaru.id",
+  "source_url": "https://suarabaru.id",
+  "published_at": "2026-12-21T13:11:28.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-21T15:30:45.778Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
