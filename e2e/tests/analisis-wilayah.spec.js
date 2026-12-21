@@ -332,6 +332,19 @@ test.describe('analisis wilayah', () => {
     await expect(page.locator('.aw-cmp__row')).toHaveCount(2);
   });
 
+  test('raster belum lengkap tidak menghasilkan angka gabungan di panel atau infografis', async ({ page }) => {
+    await page.route(`**/api/analisis-wilayah/${PADANG}/tumpang-tindih**`, (route) =>
+      fulfillJson(route, { kode: PADANG, status: 'belum_dimuat', belum_dimuat: ['banjir'], gabungan: null, irisan: null, banjir_tinggi: null, longsor_tinggi: null }));
+    await openLinked(page, PADANG);
+    const section = page.locator('[data-section="gabungan"]');
+    await expect(section).toContainText('peta kelas banjir dan longsor belum lengkap');
+    await expect(section).not.toContainText('km²');
+    await page.locator('[data-action="aw-print"]').click();
+    const part = sheetDialog(page).locator('.aw-dialog__scaler [data-part="gabungan"]');
+    await expect(part).toHaveAttribute('data-state', 'belum_dimuat');
+    await expect(part).toContainText('peta kelas banjir dan longsor belum lengkap');
+  });
+
   test('gabungan kelas tinggi banjir dan longsor adalah luas unik', async ({ page }) => {
     await openLinked(page, BANDUNG_BARAT);
     const overlap = await api(page, `${BANDUNG_BARAT}/tumpang-tindih`);

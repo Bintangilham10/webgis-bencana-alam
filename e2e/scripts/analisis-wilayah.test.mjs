@@ -821,6 +821,13 @@ describe('potret infografis: wilayah, bahaya, dan run tidak pernah tercampur', (
     }
   });
 
+  test('peta belum lengkap: tanpa angka gabungan dan tanpa simpulan bahwa kelas tinggi tidak ada', () => {
+    const potret = snapshotOf(keadaan({ overlap: null, overlapState: 'belum_dimuat' }));
+    assert.equal(potret.overlap, null);
+    assert.equal(potret.overlapState, 'belum_dimuat');
+    assert.ok(!temuan(potret).some((t) => t.id === 'gabungan'));
+  });
+
   test('luas gabungan dan data peta wilayah lain tidak ikut', () => {
     const potret = snapshotOf(keadaan({ overlap: { ...GABUNGAN, kode: '98.02' }, mapData: peta('98.02') }));
     assert.deepEqual([potret.overlap, potret.overlapState, potret.mapData], [null, 'gagal', null]);
