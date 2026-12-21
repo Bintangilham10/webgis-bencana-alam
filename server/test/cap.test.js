@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
-import { parseCap, parsePolygon, parseRss } from '../src/sources/bmkg-cap.js';
+import { isOperationalCap, parseCap, parsePolygon, parseRss } from '../src/sources/bmkg-cap.js';
 
 const fixture = (name) => readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8');
 
@@ -48,6 +48,30 @@ describe('peringatan dini cuaca BMKG (CAP)', () => {
     assert.equal(cap.expires, '2026-10-01T03:00:00.000Z');
     assert.equal(cap.polygons.length, 1);
     assert.equal(cap.area_desc, 'Sulawesi Tengah');
+  });
+
+  test('hanya Alert, Update, dan Cancel berstatus Actual yang memengaruhi peringatan', () => {
+    const cap = parseCap(fixture('bmkg-cap-jabar.xml'));
+    for (const msg_type of ['Alert', 'Update', 'Cancel']) {
+      assert.ok(isOperationalCap({ ...cap, msg_type }));
+      for (const status of ['Test', 'Exercise', 'System', 'Draft', null]) {
+        assert.equal(isOperationalCap({ ...cap, msg_type, status }), false);
+      }
+    }
+    for (const msg_type of ['Ack', 'Error', null]) assert.equal(isOperationalCap({ ...cap, msg_type }), false);
+  });
+
+  test('Cancel dan Update dapat merujuk pesan lama tanpa menyertakan info, Alert tetap perlu waktu kedaluwarsa', () => {
+    const message = (kind) => `<alert><identifier>baru</identifier><status>Actual</status><msgType>${kind}</msgType>
+      <sent>2026-12-21T09:10:00+07:00</sent><references>bmkg,asal,2026-12-21T09:00:00+07:00</references></alert>`;
+    for (const kind of ['Cancel', 'Update']) {
+      const cap = parseCap(message(kind));
+      assert.equal(cap.expires, null);
+      assert.deepEqual(cap.polygons, []);
+      assert.deepEqual(cap.references, ['asal']);
+    }
+    assert.throws(() => parseCap(message('Alert')), /kedaluwarsa/);
+    assert.throws(() => parseCap(message('Cancel').replace(/<sent>.*?<\/sent>/, '')), /waktu kirim/);
   });
 
   test('poligon: ditutup bila belum, ditolak bila di luar kawasan atau kurang dari tiga titik', () => {
