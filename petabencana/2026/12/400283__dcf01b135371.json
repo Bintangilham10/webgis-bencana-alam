@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-21T14:45:42.162Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        100.4779975825,
+        -1.2435045739
+      ]
+    },
+    "properties": {
+      "pkey": "400283",
+      "created_at": "2026-12-21T14:43:08.698Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "29c7ce9e-41fb-483c-98f8-0b22f5b94bda",
+      "image_url": "https://images.petabencana.id/29c7ce9e-41fb-483c-98f8-0b22f5b94bda.jpg",
+      "disaster_type": "flood",
+      "is_training": false,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 47
+      },
+      "tags": {
+        "city": "PESISIR SELATAN",
+        "district_id": null,
+        "region_code": "1301",
+        "local_area_id": null,
+        "instance_region_code": "ID-SB"
+      },
+      "title": null,
+      "text": "Tanah longsor dan batu berukuran sangat besar menutup akses jalan menuju kawasan wisata Mandeh di Kec. Koto XI Tarusan, Sumbar pada 21 Des",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
