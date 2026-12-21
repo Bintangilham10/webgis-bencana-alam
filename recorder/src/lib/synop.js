@@ -184,13 +184,13 @@ const MAX_LATE_MS = 48 * 3_600_000;
 const MAX_AHEAD_MS = 3_600_000;
 
 // Laporan hanya memuat tanggal (1–31) dan jam. Bulan dan tahunnya diambil dari
-// waktu berkas (`now`): bulan itu atau bulan sebelumnya, selama masih di dalam
-// batas di atas. Di luar itu (tanggal salah ketik) hasilnya null.
+// waktu berkas (`now`). Pada akhir bulan, jam yang dibulatkan ke atas bisa
+// sudah masuk bulan berikutnya. Kandidat tetap harus memenuhi batas di atas.
 export function observationTime(day, hour, now) {
   const reference = new Date(now);
   if (Number.isNaN(reference.getTime()) || !(day >= 1 && day <= 31) || !(hour >= 0 && hour <= 23)) return null;
-  for (let back = 0; back < 2; back++) {
-    const candidate = new Date(Date.UTC(reference.getUTCFullYear(), reference.getUTCMonth() - back, day, hour));
+  for (const offset of [0, -1, 1]) {
+    const candidate = new Date(Date.UTC(reference.getUTCFullYear(), reference.getUTCMonth() + offset, day, hour));
     // Tanggal 31 di bulan 30 hari melompat ke bulan berikutnya; lewati.
     if (candidate.getUTCDate() !== day) continue;
     const age = reference.getTime() - candidate.getTime();

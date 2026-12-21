@@ -116,6 +116,11 @@ describe('sandi SYNOP', () => {
     assert.equal(observationTime(11, 0, '2026-11-11T00:20:00Z'), '2026-11-11T00:00:00.000Z');
     // Laporan 31 Oktober yang baru masuk 1 November.
     assert.equal(observationTime(31, 18, '2026-11-01T00:10:00Z'), '2026-10-31T18:00:00.000Z');
+    // Buletin jam 00 sudah masuk pada akhir bulan lama, termasuk pergantian tahun.
+    assert.equal(observationTime(1, 0, '2026-11-30T23:59:00Z'), '2026-12-01T00:00:00.000Z');
+    assert.equal(observationTime(1, 0, '2026-12-31T23:00:00Z'), '2027-01-01T00:00:00.000Z');
+    assert.equal(observationTime(1, 0, '2026-12-31T22:59:59Z'), null);
+    assert.equal(observationTime(31, 0, '2026-11-30T23:59:00Z'), null);
     // Tanggal yang terlalu lama atau di depan waktu berkas = salah ketik.
     assert.equal(observationTime(20, 0, '2026-11-11T00:20:00Z'), null);
     assert.equal(observationTime(12, 6, '2026-11-11T00:20:00Z'), null);
