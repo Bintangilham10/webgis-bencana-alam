@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-22T05:15:41.690Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        108.2787967288,
+        -6.807575764
+      ]
+    },
+    "properties": {
+      "pkey": "400285",
+      "created_at": "2026-12-22T05:13:02.440Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "f7cf6c35-98e5-4f32-9d72-a1eb69ab9c06",
+      "image_url": "https://images.petabencana.id/f7cf6c35-98e5-4f32-9d72-a1eb69ab9c06.jpg",
+      "disaster_type": "earthquake",
+      "is_training": false,
+      "report_data": {
+        "report_type": "structure",
+        "structureFailure": 0
+      },
+      "tags": {
+        "city": "MAJALENGKA",
+        "district_id": null,
+        "region_code": "3210",
+        "local_area_id": null,
+        "instance_region_code": "ID-JB"
+      },
+      "title": null,
+      "text": "Gempa bumi bermagnitudo 3,8 mengguncang wilayah Kabupaten Majalengka, Jawa Barat (6,98 LS – 108,29 BT; 18 km tenggara Majalengka",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
