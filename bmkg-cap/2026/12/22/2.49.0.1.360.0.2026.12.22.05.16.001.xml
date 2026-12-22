@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.22.05.16.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-22T12:30:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-22T13:00:00+07:00</effective>
+    <expires>2026-12-22T15:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sumatera Selatan</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 22 December 2026, 13:00 WIB di sebagian wilayah Sumatera Selatan, khususnya di KISAM TINGGI, LENGKITI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 22 December 2026, 15:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSS/2026/12/22/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sumatera Selatan</areaDesc>
+      <polygon>-4.214,103.968 -4.214,103.975 -4.223,104.013 -4.212,104.057 -4.232,104.076 -4.276,104.094 -4.276,104.098 -4.264,104.110 -4.262,104.118 -4.262,104.125 -4.270,104.138 -4.269,104.173 -4.261,104.187 -4.244,104.196 -4.250,104.227 -4.271,104.231 -4.277,104.232 -4.281,104.228 -4.302,104.224 -4.353,104.219 -4.403,104.159 -4.426,104.109 -4.437,104.099 -4.446,104.063 -4.458,104.045 -4.455,104.027 -4.446,104.012 -4.450,103.996 -4.465,103.980 -4.465,103.970 -4.444,103.952 -4.422,103.926 -4.398,103.908 -4.383,103.903 -4.377,103.851 -4.361,103.854 -4.291,103.846 -4.262,103.836 -4.239,103.820 -4.231,103.842 -4.219,103.841 -4.206,103.849 -4.184,103.882 -4.187,103.896 -4.203,103.897 -4.208,103.904 -4.215,103.936 -4.214,103.968</polygon>
+      <polygon>-4.239,103.820 -4.262,103.836 -4.291,103.846 -4.361,103.854 -4.377,103.851 -4.394,103.827 -4.409,103.819 -4.405,103.796 -4.386,103.777 -4.377,103.776 -4.371,103.765 -4.388,103.752 -4.388,103.747 -4.383,103.735 -4.372,103.725 -4.375,103.709 -4.365,103.684 -4.355,103.680 -4.352,103.672 -4.342,103.666 -4.312,103.662 -4.307,103.680 -4.264,103.717 -4.241,103.744 -4.224,103.773 -4.210,103.799 -4.239,103.820</polygon>
+    </area>
+  </info>
+</alert>
