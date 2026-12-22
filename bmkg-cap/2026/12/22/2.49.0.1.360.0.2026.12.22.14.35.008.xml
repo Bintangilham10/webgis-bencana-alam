@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.22.13.35.008</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-22T19:40:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-22T20:00:00+07:00</effective>
+    <expires>2026-12-22T22:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 22 December 2026, 20:00 WIB di sebagian wilayah Jawa Timur, khususnya di DASUK, RUBARU.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 22 December 2026, 22:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/22/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-6.926,113.871 -6.935,113.865 -6.937,113.853 -6.927,113.846 -6.926,113.836 -6.939,113.833 -6.954,113.842 -6.955,113.833 -6.943,113.826 -6.939,113.817 -6.940,113.814 -6.951,113.820 -6.956,113.818 -6.958,113.812 -6.954,113.799 -6.935,113.781 -6.925,113.779 -6.922,113.784 -6.911,113.789 -6.898,113.785 -6.884,113.787 -6.885,113.799 -6.872,113.869 -6.902,113.854 -6.926,113.871</polygon>
+      <polygon>-6.925,113.779 -6.935,113.781 -6.954,113.799 -6.958,113.812 -6.956,113.818 -6.951,113.820 -6.940,113.814 -6.939,113.817 -6.943,113.826 -6.955,113.833 -6.980,113.827 -6.992,113.830 -6.996,113.831 -6.996,113.823 -7.002,113.814 -7.002,113.799 -7.002,113.751 -6.997,113.735 -6.994,113.726 -6.996,113.700 -6.994,113.694 -6.979,113.692 -6.950,113.709 -6.924,113.715 -6.939,113.741 -6.942,113.755 -6.934,113.771 -6.925,113.779</polygon>
+    </area>
+  </info>
+</alert>
