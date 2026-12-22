@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiyAFBVV95cUxPaUVDM1M2R2RiTV83UmdqN25CNTVIdlJfSFpDT2Z5aTE5dUowSGV2eDRhN1hVc2ZJYXYwMkRkSGxKcGQwN0JJcVlra0ZOeHpsbUk2RWVzWHBJMGIxZU9XZUxRVUNESG9HUDFXMlFkNUt3WUlBT28wcW16MVdBSWJCTi1MekpJSENfdlFnNHlDZTE5c3JXdGZuNGpBeVlERTZLcV9wZU9NbmNMeUZIbm0xWVhISWFlQnEwNnVZVHg0NkVONmQxdURWTw",
+  "title": "600 Personel Gabungan Disiagakan, Pemkot Tangerang Antisipasi Banjir dan Cuaca Ekstrem - Banten Ekspres",
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPaUVDM1M2R2RiTV83UmdqN25CNTVIdlJfSFpDT2Z5aTE5dUowSGV2eDRhN1hVc2ZJYXYwMkRkSGxKcGQwN0JJcVlra0ZOeHpsbUk2RWVzWHBJMGIxZU9XZUxRVUNESG9HUDFXMlFkNUt3WUlBT28wcW16MVdBSWJCTi1MekpJSENfdlFnNHlDZTE5c3JXdGZuNGpBeVlERTZLcV9wZU9NbmNMeUZIbm0xWVhISWFlQnEwNnVZVHg0NkVONmQxdURWTw?oc=5",
+  "source": "Banten Ekspres",
+  "source_url": "https://www.bantenekspres.co.id",
+  "published_at": "2026-12-22T03:39:43.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-22T04:00:59.268Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

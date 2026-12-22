@@ -1,0 +1,28 @@
+{
+  "guid": "CBMijwFBVV95cUxOcENUYllUYVcyQnJ1bjBQMGgtZVZGX0sxV0xraWVIaUh5UUZjNXlqczJPcTBkXzJRVmhlYVUtc0RoR25yckNJdlRmd3p5RG1SQ0pCZEc5SGxoM3FpN2h4cE50cWg2RG82enZDQTFNYTJkQkQ5cVlIRjZINHhnR3dZNVhaMjBSYjExOWZfMU1wY9IBlAFBVV95cUxOME44V2w0MFBVUV9EcVZVV2w1M1poWHVTbG9ZLUFkeVlROUhnUkpIR01nRXlKNHFDVVFzUjZOckN4Qm1oMEJkV2ZLcEVCMVJSeUtQYUs0RmJsei1VVWRJZlUwaUw1b0NUdTR3QTlqTlVLSm9uOTQtd2VBRTh4OW96TjNGMjNPQlFaXzhlTGN5dFYxZFFM",
+  "title": "Lumpuh Akibat Banjir, Jalan Padang-Bengkulu di Sutera Tersendat - Kata Sumbar",
+  "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOcENUYllUYVcyQnJ1bjBQMGgtZVZGX0sxV0xraWVIaUh5UUZjNXlqczJPcTBkXzJRVmhlYVUtc0RoR25yckNJdlRmd3p5RG1SQ0pCZEc5SGxoM3FpN2h4cE50cWg2RG82enZDQTFNYTJkQkQ5cVlIRjZINHhnR3dZNVhaMjBSYjExOWZfMU1wY9IBlAFBVV95cUxOME44V2w0MFBVUV9EcVZVV2w1M1poWHVTbG9ZLUFkeVlROUhnUkpIR01nRXlKNHFDVVFzUjZOckN4Qm1oMEJkV2ZLcEVCMVJSeUtQYUs0RmJsei1VVWRJZlUwaUw1b0NUdTR3QTlqTlVLSm9uOTQtd2VBRTh4OW96TjNGMjNPQlFaXzhlTGN5dFYxZFFM?oc=5",
+  "source": "Kata Sumbar",
+  "source_url": "https://katasumbar.com",
+  "published_at": "2026-12-22T01:29:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-22T04:00:59.268Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "17.71",
+      "nama": "Kota Bengkulu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu"
+  ]
+}
