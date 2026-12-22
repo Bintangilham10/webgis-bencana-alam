@@ -1,0 +1,26 @@
+{
+  "guid": "CBMitwFBVV95cUxQSzRjZ19YeVlSeV91bEtIWnpFNlJmUW0xRWFPTmRvUTZOZW1jY3NfUkFnNFBydDRRTmhCM0gzMHVmYkNnTUtnb2UzR1VMdmZUaXNjWEtRRFlkeXhDajdDUUNPdkhHSENzMkRxenhzYmFSekRqSHdCWVVBcEp1M2tuTVdpOFlfWl9QMmRYUlcxempDaC1lY2hfODBPLW9pS1ktRkpqc2pPbXR6TDQwNXgtQ053WVUzLUE",
+  "title": "Atasi Banjir Tegalluar, Pemkab Bandung Perluas Tiga Saluran Air Menuju Sungai Cipamokolan - digo.id",
+  "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQSzRjZ19YeVlSeV91bEtIWnpFNlJmUW0xRWFPTmRvUTZOZW1jY3NfUkFnNFBydDRRTmhCM0gzMHVmYkNnTUtnb2UzR1VMdmZUaXNjWEtRRFlkeXhDajdDUUNPdkhHSENzMkRxenhzYmFSekRqSHdCWVVBcEp1M2tuTVdpOFlfWl9QMmRYUlcxempDaC1lY2hfODBPLW9pS1ktRkpqc2pPbXR6TDQwNXgtQ053WVUzLUE?oc=5",
+  "source": "digo.id",
+  "source_url": "https://digo.id",
+  "published_at": "2026-12-22T10:07:56.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-22T10:15:53.428Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

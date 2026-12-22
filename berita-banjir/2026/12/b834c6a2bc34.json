@@ -1,0 +1,21 @@
+{
+  "guid": "CBMibEFVX3lxTE9aLXNIZWZrMjc0bEtGYk5wWVBzZ0hwZlBmR0FZWVhmRjFwc2tZUGtQNHRWYTk2OHo0c1phWHRzUXF6a254S1hfdXJ3QnBxM2VDNklNdjNTMjVEUUdKMnJNTUVYY2FtNDJIOEVjdQ",
+  "title": "Banjir Sidoarjo, 1.344 Warga Masih Terdampak - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9aLXNIZWZrMjc0bEtGYk5wWVBzZ0hwZlBmR0FZWVhmRjFwc2tZUGtQNHRWYTk2OHo0c1phWHRzUXF6a254S1hfdXJ3QnBxM2VDNklNdjNTMjVEUUdKMnJNTUVYY2FtNDJIOEVjdQ?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-22T09:21:07.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-22T10:15:53.428Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.15",
+      "nama": "Kabupaten Sidoarjo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

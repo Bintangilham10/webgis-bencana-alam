@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwAFBVV95cUxQcThJVVpjSHVaT085Q2RRWU5oNjhPaW9BZS15NldDaDNUei1MbDR0dDRmV2NIbk5McnZqRUp4ZV9IVnRjRkFWNHlOY2Ztd25ocmlRS3VvaUNJSGx6ekdfVi15eWlaU0QtWWpQbVRsd2pMYUNtZHVia1JEVnpVcF81b3JwSkh2Q25qNDZCcjZvMjFWYzFmRUpDLWIxd21hY0xFOVNwZVo5NFJDZWRTdU9NV2hQcmtiOFpGZXJoZ2RBVFg",
+  "title": "Jalur Alternatif Puncak Bogor Rawan Longsor, Wisatawan Diminta Waspada - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQcThJVVpjSHVaT085Q2RRWU5oNjhPaW9BZS15NldDaDNUei1MbDR0dDRmV2NIbk5McnZqRUp4ZV9IVnRjRkFWNHlOY2Ztd25ocmlRS3VvaUNJSGx6ekdfVi15eWlaU0QtWWpQbVRsd2pMYUNtZHVia1JEVnpVcF81b3JwSkh2Q25qNDZCcjZvMjFWYzFmRUpDLWIxd21hY0xFOVNwZVo5NFJDZWRTdU9NV2hQcmtiOFpGZXJoZ2RBVFg?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://surabaya.kompas.com",
+  "published_at": "2026-12-22T09:28:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-22T10:15:53.428Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

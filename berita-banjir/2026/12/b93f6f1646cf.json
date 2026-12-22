@@ -1,0 +1,23 @@
+{
+  "guid": "CBMikwFBVV95cUxOTGM5RGh1RFZGcE9NUWNnQ0MzZWZuMTZLbTRZNTF0N1pEeE83azd5c3RJbjVzb3lRM1B0UUE0NXhTNy12X1pyZ3ZsSW43TW04a05IUVV3Zzc4ZUtUVkNDeUtfSE1WVTluMVlOeDJzT1dFMnlkVWNKdF90M2NnNkZMSFF5TVdDUEJmdUUwckIxUldLOUU",
+  "title": "Banjir Rob Mengintai Pesisir Sumbar, Padang dan Pessel Masuk Rawan - Kata Sumbar",
+  "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOTGM5RGh1RFZGcE9NUWNnQ0MzZWZuMTZLbTRZNTF0N1pEeE83azd5c3RJbjVzb3lRM1B0UUE0NXhTNy12X1pyZ3ZsSW43TW04a05IUVV3Zzc4ZUtUVkNDeUtfSE1WVTluMVlOeDJzT1dFMnlkVWNKdF90M2NnNkZMSFF5TVdDUEJmdUUwckIxUldLOUU?oc=5",
+  "source": "Kata Sumbar",
+  "source_url": "https://katasumbar.com",
+  "published_at": "2026-12-22T07:00:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-22T10:15:53.428Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Sumatera Barat"
+  ]
+}
