@@ -1,0 +1,17 @@
+{
+  "feed": "gempadirasakan",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json",
+  "first_seen_at": "2026-12-22T23:16:05.049Z",
+  "data": {
+    "Tanggal": "23 Des 2026",
+    "Jam": "05:52:10 WIB",
+    "DateTime": "2026-12-22T22:52:10+00:00",
+    "Coordinates": "-6.83,107.09",
+    "Lintang": "6.83 LS",
+    "Bujur": "107.09 BT",
+    "Magnitude": "3.0",
+    "Kedalaman": "9 km",
+    "Wilayah": "Pusat gempa berada di darat 5 km Barat Daya Kab. Cianjur",
+    "Dirasakan": "II - III Warungkondang, II Cilaku, II Cipanas, III Cianjur"
+  }
+}
