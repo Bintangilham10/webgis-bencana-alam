@@ -1,0 +1,26 @@
+{
+  "guid": "CBMixAFBVV95cUxPajR4aTJZWjlfTHV0Z0RzRFdJTlk0TGRKcHZsZWhSQTdNWXF5NDVnZHRlOG5BdWQ2SG5Pd29lTFdKRXJfd21VY2kzazhkN1lTNVRVRlFBVkZWRGNMYVBiaU9UQjVIVllwdDAwV2F1U1ZHNTlTUmJSV2EwQTljZGN4V1otM01VbTB6Z2JSeG94eDhJSG1ucWRKZmk5S0NoLVFpaVVqXy13SGtubmJDY0VWNGc2aHRSUk1CV3NBcFdSMEhnMjJs",
+  "title": "Gerakan Tanah di Sukabumi Kian Mengkhawatirkan, 4 Rumah Rusak dan Terancam Longsor - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPajR4aTJZWjlfTHV0Z0RzRFdJTlk0TGRKcHZsZWhSQTdNWXF5NDVnZHRlOG5BdWQ2SG5Pd29lTFdKRXJfd21VY2kzazhkN1lTNVRVRlFBVkZWRGNMYVBiaU9UQjVIVllwdDAwV2F1U1ZHNTlTUmJSV2EwQTljZGN4V1otM01VbTB6Z2JSeG94eDhJSG1ucWRKZmk5S0NoLVFpaVVqXy13SGtubmJDY0VWNGc2aHRSUk1CV3NBcFdSMEhnMjJs?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://bandung.kompas.com",
+  "published_at": "2026-12-22T11:30:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-22T13:30:49.249Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

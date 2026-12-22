@@ -1,0 +1,21 @@
+{
+  "guid": "CBMicEFVX3lxTE9ZdkZ3bHJYSGVfUnk4U3gwbEwzU05DZUdXTTBrSzN1MFh0Z1pZS3RwQlJrRWRmWHplcUpiYWNpQi1pTjRaV0xsYVItRGVRNF9oS0haTDRfU0loYXEzQmJuMG15Zk5lck9jdXBLQTl1Ym4",
+  "title": "Banjir Dharmasraya, 3.416 Warga Masih Terdampak - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9ZdkZ3bHJYSGVfUnk4U3gwbEwzU05DZUdXTTBrSzN1MFh0Z1pZS3RwQlJrRWRmWHplcUpiYWNpQi1pTjRaV0xsYVItRGVRNF9oS0haTDRfU0loYXEzQmJuMG15Zk5lck9jdXBLQTl1Ym4?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-22T11:22:08.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-22T13:30:49.249Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.10",
+      "nama": "Kabupaten Dharmasraya",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

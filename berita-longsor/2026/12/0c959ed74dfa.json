@@ -1,0 +1,28 @@
+{
+  "guid": "CBMixwFBVV95cUxNNS1nMHVSbXJ0OUwwVVREOXE5LVhDd2dlN01PR3VBbFlja3ZHb25EczN2anRNbXFvd1p2TmROZmUxTmJwUEVTYTJfc3J3MGFUMlk1c2I5ZTVtVldVOGhTQWRZeGVuem51X3c4b0VNdUNFN0M4Mnk0dng1VHhSWk1zX2xJenJyemJ5OXZJSEdWVzM0WGs0ajI3SXRpZ2s4Z2Ywc3BuWTA1VHpNVkMzeU5ZdFFjbDFOSFNpZ2ZFUXJwM01Ob3BsYW1F",
+  "title": "Foto : Banjir dan Longsor Terjang 14 Daerah di Sumbar, 9.765 KK Terdampak, Pesisir Selatan dan Lima Puluh Kota Terparah - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNNS1nMHVSbXJ0OUwwVVREOXE5LVhDd2dlN01PR3VBbFlja3ZHb25EczN2anRNbXFvd1p2TmROZmUxTmJwUEVTYTJfc3J3MGFUMlk1c2I5ZTVtVldVOGhTQWRZeGVuem51X3c4b0VNdUNFN0M4Mnk0dng1VHhSWk1zX2xJenJyemJ5OXZJSEdWVzM0WGs0ajI3SXRpZ2s4Z2Ywc3BuWTA1VHpNVkMzeU5ZdFFjbDFOSFNpZ2ZFUXJwM01Ob3BsYW1F?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://regional.kompas.com",
+  "published_at": "2026-12-22T10:46:40.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-22T13:30:49.249Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.01",
+      "nama": "Kabupaten Pesisir Selatan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.07",
+      "nama": "Kabupaten Lima Puluh Kota",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Sumatera Barat"
+  ]
+}
