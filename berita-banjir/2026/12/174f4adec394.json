@@ -1,0 +1,28 @@
+{
+  "guid": "CBMi0gFBVV95cUxNeThQdlRSZDZJY05YellBRUg3VmNDQ0xoMHNWT3lES0RwRmN1VHJVOUNlSU5NMnFzRXg2VmlHdFMzZFdXRXVkNUJXeFZISUgyVVNjOWdVZXJlWDZNVk5CRVYyNmhVMW5MVUVvdE9XSkg1UzVvQTNhTjZOODNtSTdydDVyVUVmYk04ZGNUZ3FySE5PenFlWFNqVDR4bGE5OUNLSllMNjl6TUs4ckJXRkhVTzJzQ3l3MkdPS0hFWUhibGtQY2NRRThaWlRab1JjeXVMYkE",
+  "title": "Banjir di Alang Rambah Pesisir Selatan Rendam 30 Rumah, Jalur Tapan-Bengkulu Tergenang hingga 60 Cm - Kongkrit.com",
+  "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNeThQdlRSZDZJY05YellBRUg3VmNDQ0xoMHNWT3lES0RwRmN1VHJVOUNlSU5NMnFzRXg2VmlHdFMzZFdXRXVkNUJXeFZISUgyVVNjOWdVZXJlWDZNVk5CRVYyNmhVMW5MVUVvdE9XSkg1UzVvQTNhTjZOODNtSTdydDVyVUVmYk04ZGNUZ3FySE5PenFlWFNqVDR4bGE5OUNLSllMNjl6TUs4ckJXRkhVTzJzQ3l3MkdPS0hFWUhibGtQY2NRRThaWlRab1JjeXVMYkE?oc=5",
+  "source": "Kongkrit.com",
+  "source_url": "https://www.kongkrit.com",
+  "published_at": "2026-12-22T04:45:45.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-22T07:15:39.071Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.01",
+      "nama": "Kabupaten Pesisir Selatan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "17.71",
+      "nama": "Kota Bengkulu",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu"
+  ]
+}

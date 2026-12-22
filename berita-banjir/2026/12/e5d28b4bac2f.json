@@ -1,0 +1,33 @@
+{
+  "guid": "CBMieEFVX3lxTE1haXhXN0Y2ZHk2eWEyR2hORmhvWVdNU2tBNjZHbTFVNDc4eG9ZWDBFMTZzVTJxM2o0TTV0QlJySUgwd2ZjS2ZKa0c5Y3lfQkw1UE0yZXRLSU9PaDMtcUxFQTkySnRZSHVDV2NWUG9DWmF6R3NLa2VBMg",
+  "title": "Curah Hujan NTB Puncak Februari, Bima-Dompu Siaga Banjir - insidelombok",
+  "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1haXhXN0Y2ZHk2eWEyR2hORmhvWVdNU2tBNjZHbTFVNDc4eG9ZWDBFMTZzVTJxM2o0TTV0QlJySUgwd2ZjS2ZKa0c5Y3lfQkw1UE0yZXRLSU9PaDMtcUxFQTkySnRZSHVDV2NWUG9DWmF6R3NLa2VBMg?oc=5",
+  "source": "insidelombok",
+  "source_url": "https://insidelombok.id",
+  "published_at": "2026-12-22T06:26:01.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-22T07:15:39.071Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "52.05",
+      "nama": "Kabupaten Dompu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Nusa Tenggara Barat"
+  ]
+}

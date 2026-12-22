@@ -1,0 +1,28 @@
+{
+  "guid": "CBMiwwFBVV95cUxQZGE3MExpdk5vRE5reWtuUDAtaE9qM1QzQW9RTXpkZTFqb3l5WktvdW5JYVlLVk82WUtVWndSVlEwVXAxSDFVazBWZHhGQ1lSUVVNTVg5MXp2MnhSZnRYNV9CMzlUbnIweV8yRHowNF91Y3JOXzZsdDNRT01OSjdsemxmSmY1RGxuTUdUSVZ3VmgxamJoanMyWEg0QWF6S3Ayd0RZdnhtWnJxdTJhUVB1TkloQWwtTnJlemprWE4xU0t0ejQ",
+  "title": "Sejumlah Kecamatan di Lebong Bengkulu Terendam Banjir, Air Setinggi Mata Kaki hingga Dada - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQZGE3MExpdk5vRE5reWtuUDAtaE9qM1QzQW9RTXpkZTFqb3l5WktvdW5JYVlLVk82WUtVWndSVlEwVXAxSDFVazBWZHhGQ1lSUVVNTVg5MXp2MnhSZnRYNV9CMzlUbnIweV8yRHowNF91Y3JOXzZsdDNRT01OSjdsemxmSmY1RGxuTUdUSVZ3VmgxamJoanMyWEg0QWF6S3Ayd0RZdnhtWnJxdTJhUVB1TkloQWwtTnJlemprWE4xU0t0ejQ?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://regional.kompas.com",
+  "published_at": "2026-12-22T04:07:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-22T07:15:39.071Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "17.71",
+      "nama": "Kota Bengkulu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "17.07",
+      "nama": "Kabupaten Lebong",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiuwFBVV95cUxPbE9lWldIMTlfVzNWS0dWdURydUk3a0g2LXd2Tkx3VkYxaFl3Q0NlWmkzdXF2aHFady13ZlkxbDRzbk8yNVdLLUdIYlI3aVYzNHBRZ0tkRm9MUks0X0NDS2VKQkxyU2VjaDMzb05ZaDN0b1ZXZDlDM0NLVmJNX2pxUHRaLWlzQUg3bDd1Ym9OR2QycUthYkhaSmxWcC15T2YyNnBIdGlHUmd4QmtsVjJWdm5xYThyQUExeFFr",
+  "title": "Jelang Nataru, Pemkot Semarang Petakan Wilayah Rawan Banjir, Rob, dan Longsor - JPNN.com",
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbE9lWldIMTlfVzNWS0dWdURydUk3a0g2LXd2Tkx3VkYxaFl3Q0NlWmkzdXF2aHFady13ZlkxbDRzbk8yNVdLLUdIYlI3aVYzNHBRZ0tkRm9MUks0X0NDS2VKQkxyU2VjaDMzb05ZaDN0b1ZXZDlDM0NLVmJNX2pxUHRaLWlzQUg3bDd1Ym9OR2QycUthYkhaSmxWcC15T2YyNnBIdGlHUmd4QmtsVjJWdm5xYThyQUExeFFr?oc=5",
+  "source": "JPNN.com",
+  "source_url": "https://jateng.jpnn.com",
+  "published_at": "2026-12-22T07:05:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-22T07:15:39.071Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
