@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-22T15:00:55.644Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        99.8775162247,
+        -0.3205226975
+      ]
+    },
+    "properties": {
+      "pkey": "400293",
+      "created_at": "2026-12-22T14:54:51.315Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "2cc27f61-074a-4469-8dff-8b934b51ec41",
+      "image_url": "https://images.petabencana.id/2cc27f61-074a-4469-8dff-8b934b51ec41.jpg",
+      "disaster_type": "flood",
+      "is_training": true,
+      "report_data": {
+        "report_type": "flood",
+        "flood_depth": 53
+      },
+      "tags": {
+        "city": null,
+        "district_id": null,
+        "region_code": null,
+        "local_area_id": null,
+        "instance_region_code": "ID-SB"
+      },
+      "title": null,
+      "text": "Banjir makin naik karna juga cuaca sedang hujan",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
