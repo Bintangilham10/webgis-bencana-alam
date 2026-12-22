@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.22.16.62.013</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-22T22:10:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-22T22:20:00+07:00</effective>
+    <expires>2026-12-23T00:20:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Tengah</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 22 December 2026, 22:20 WIB di sebagian wilayah Kalimantan Tengah, khususnya di KURUN, TEWAH.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 23 December 2026, 00:20 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKG/2026/12/22/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Tengah</areaDesc>
+      <polygon>-1.064,113.977 -1.112,113.970 -1.228,113.997 -1.259,113.996 -1.270,113.951 -1.269,113.931 -1.311,113.894 -1.313,113.877 -1.319,113.867 -1.319,113.851 -1.332,113.818 -1.330,113.790 -1.323,113.763 -1.306,113.745 -1.271,113.727 -1.240,113.717 -1.225,113.737 -1.204,113.752 -1.164,113.766 -1.119,113.770 -1.104,113.779 -1.086,113.786 -1.054,113.810 -1.031,113.847 -1.003,113.845 -0.984,113.855 -0.978,113.853 -1.003,113.934 -1.045,113.973 -1.064,113.977</polygon>
+      <polygon>-0.870,113.716 -0.888,113.723 -0.938,113.763 -0.978,113.853 -0.984,113.855 -1.003,113.845 -1.031,113.847 -1.054,113.810 -1.086,113.786 -1.104,113.779 -1.119,113.770 -1.164,113.766 -1.204,113.752 -1.225,113.737 -1.240,113.717 -1.224,113.712 -1.202,113.701 -1.181,113.686 -1.176,113.670 -1.160,113.643 -1.132,113.613 -1.115,113.602 -1.098,113.595 -1.077,113.602 -1.058,113.614 -1.039,113.619 -1.024,113.595 -1.022,113.581 -0.965,113.582 -0.940,113.579 -0.913,113.583 -0.877,113.605 -0.873,113.610 -0.870,113.716</polygon>
+    </area>
+  </info>
+</alert>
