@@ -1,0 +1,31 @@
+{
+  "guid": "CBMijAFBVV95cUxPUFd0ZE5iZkU4TnZjeU1rM2cweGZmaE9FRUdvRThoNExGbUlwZ0NfY3J3cVYwYlljRlNqNGE5MWNHQ2J4Z09wTFQ5OURoTHQ5cUdSbGJrQW4yTXJJMjllWlVIRTk3N1g2bTM1cEVDUGR0b3M0d2xXaWkyYzM3YnRrSEFWLUVGWE9zMUJYWA",
+  "title": "Terjadi Longsor Tembok Jalur Penyelamat Purworejo-Magelang - Lingkar",
+  "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPUFd0ZE5iZkU4TnZjeU1rM2cweGZmaE9FRUdvRThoNExGbUlwZ0NfY3J3cVYwYlljRlNqNGE5MWNHQ2J4Z09wTFQ5OURoTHQ5cUdSbGJrQW4yTXJJMjllWlVIRTk3N1g2bTM1cEVDUGR0b3M0d2xXaWkyYzM3YnRrSEFWLUVGWE9zMUJYWA?oc=5",
+  "source": "Lingkar",
+  "source_url": "https://lingkar.co",
+  "published_at": "2026-12-23T10:08:22.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-23T20:56:31.991Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.06",
+      "nama": "Kabupaten Purworejo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.08",
+      "nama": "Kabupaten Magelang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.71",
+      "nama": "Kota Magelang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMitgFBVV95cUxPWlpzTi15STQ0VEVYNXdnVHdLWGNsNFpTYjZaYXVvQVI2OUE3SFgydzV3NGFvYzI5eEpxYWVIelZYUmZHS09RLXVOaTNpeW9PeWYwbnoxY1NRNnZKQzByWUxVblllbWdOY0VpLTVtb0l3aGZ5dm5BZG1fbk9MaF84cV85ZnBpczhoY1VUY180SWdRUlpMR2xTVHNOdjhjaThaYkxhYU5GbGpTbl8wbG1EZldmV0lhUdIBuwFBVV95cUxQeXVkeVFCeFVYTmktTjl6SXI0M1AxVENsdUZwdEZQeU43SlJIWlBHQ1ZNUEVuRGpCWHMzS0prcmhlOFVwWFZWRks5OXZuZUtrNy02T2QwS3BXQVZXdDBDTjVjNDVXVHN3VzR0ckx4MFFURHl6WUJSd09BUDdNWHRWRkhjajBkYnZIbl9haVNTQmU0ODlENU1Cd0JEYmd6TzllamNmRFRxeFFkSE8tNTBPS3U3VmVFNnp4LUFn",
+  "title": "Pemkot Tangerang Perkuat Pemantauan Tiga Aliran Sungai untuk Antisipasi Banjir - Koran Jakarta",
+  "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWlpzTi15STQ0VEVYNXdnVHdLWGNsNFpTYjZaYXVvQVI2OUE3SFgydzV3NGFvYzI5eEpxYWVIelZYUmZHS09RLXVOaTNpeW9PeWYwbnoxY1NRNnZKQzByWUxVblllbWdOY0VpLTVtb0l3aGZ5dm5BZG1fbk9MaF84cV85ZnBpczhoY1VUY180SWdRUlpMR2xTVHNOdjhjaThaYkxhYU5GbGpTbl8wbG1EZldmV0lhUdIBuwFBVV95cUxQeXVkeVFCeFVYTmktTjl6SXI0M1AxVENsdUZwdEZQeU43SlJIWlBHQ1ZNUEVuRGpCWHMzS0prcmhlOFVwWFZWRks5OXZuZUtrNy02T2QwS3BXQVZXdDBDTjVjNDVXVHN3VzR0ckx4MFFURHl6WUJSd09BUDdNWHRWRkhjajBkYnZIbl9haVNTQmU0ODlENU1Cd0JEYmd6TzllamNmRFRxeFFkSE8tNTBPS3U3VmVFNnp4LUFn?oc=5",
+  "source": "Koran Jakarta",
+  "source_url": "https://koran-jakarta.com",
+  "published_at": "2026-12-23T17:11:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-23T20:56:31.991Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
