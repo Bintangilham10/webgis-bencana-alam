@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.23.20.13.008</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-24T02:15:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-24T02:35:00+07:00</effective>
+    <expires>2026-12-24T04:35:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sumatera Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 24 December 2026, 02:35 WIB di sebagian wilayah Sumatera Barat, khususnya di PARIAMAN TIMUR, ULAKAN TAPAKIH.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 24 December 2026, 04:35 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSB/2026/12/24/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sumatera Barat</areaDesc>
+      <polygon>-0.694,100.251 -0.708,100.259 -0.738,100.233 -0.735,100.228 -0.737,100.225 -0.686,100.169 -0.677,100.182 -0.671,100.200 -0.672,100.217 -0.662,100.226 -0.687,100.223 -0.694,100.251</polygon>
+      <polygon>-0.584,100.148 -0.589,100.147 -0.603,100.174 -0.625,100.162 -0.627,100.150 -0.612,100.139 -0.616,100.129 -0.606,100.125 -0.606,100.119 -0.599,100.117 -0.581,100.133 -0.584,100.148</polygon>
+    </area>
+  </info>
+</alert>
