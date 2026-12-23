@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.23.23.81.008</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-24T07:30:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-24T07:50:00+09:00</effective>
+    <expires>2026-12-24T09:50:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Maluku</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 24 December 2026, 07:50 WIT di sebagian wilayah Maluku, khususnya di SIR-SIR.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 24 December 2026, 09:50 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CML/2026/12/24/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Maluku</areaDesc>
+      <polygon>-5.672,134.574 -5.673,134.570 -5.694,134.559 -5.702,134.528 -5.702,134.498 -5.725,134.504 -5.725,134.504 -5.712,134.364 -5.704,134.362 -5.699,134.352 -5.688,134.354 -5.644,134.412 -5.597,134.432 -5.595,134.424 -5.579,134.442 -5.552,134.451 -5.543,134.447 -5.536,134.449 -5.529,134.457 -5.532,134.460 -5.545,134.457 -5.560,134.464 -5.564,134.470 -5.563,134.481 -5.536,134.492 -5.532,134.505 -5.556,134.505 -5.565,134.512 -5.565,134.516 -5.557,134.522 -5.566,134.528 -5.582,134.527 -5.604,134.535 -5.629,134.534 -5.651,134.551 -5.656,134.573 -5.672,134.574</polygon>
+      <polygon>-5.614,134.710 -5.659,134.675 -5.693,134.670 -5.722,134.655 -5.726,134.651 -5.712,134.640 -5.711,134.631 -5.713,134.624 -5.723,134.616 -5.719,134.610 -5.685,134.589 -5.671,134.575 -5.653,134.573 -5.644,134.547 -5.627,134.536 -5.600,134.536 -5.582,134.529 -5.572,134.531 -5.569,134.547 -5.563,134.551 -5.573,134.588 -5.569,134.607 -5.584,134.624 -5.583,134.639 -5.578,134.642 -5.576,134.652 -5.588,134.663 -5.598,134.663 -5.586,134.671 -5.582,134.687 -5.615,134.690 -5.586,134.690 -5.589,134.698 -5.599,134.694 -5.598,134.713 -5.602,134.719 -5.614,134.710</polygon>
+      <polygon>-5.492,134.505 -5.488,134.518 -5.490,134.530 -5.479,134.536 -5.481,134.543 -5.487,134.544 -5.508,134.539 -5.532,134.544 -5.523,134.556 -5.526,134.592 -5.517,134.613 -5.525,134.633 -5.526,134.665 -5.535,134.700 -5.535,134.678 -5.538,134.674 -5.556,134.688 -5.563,134.698 -5.568,134.698 -5.572,134.693 -5.569,134.687 -5.564,134.689 -5.561,134.684 -5.572,134.679 -5.572,134.672 -5.566,134.665 -5.571,134.659 -5.555,134.651 -5.556,134.648 -5.573,134.649 -5.573,134.643 -5.581,134.635 -5.581,134.622 -5.577,134.615 -5.569,134.612 -5.565,134.599 -5.570,134.585 -5.558,134.553 -5.565,134.546 -5.568,134.536 -5.555,134.523 -5.562,134.514 -5.554,134.506 -5.516,134.518 -5.506,134.501 -5.492,134.505</polygon>
+      <polygon>-5.549,134.713 -5.554,134.715 -5.570,134.710 -5.572,134.699 -5.552,134.702 -5.549,134.713</polygon>
+      <polygon>-5.492,134.505 -5.505,134.499 -5.505,134.491 -5.496,134.486 -5.488,134.489 -5.492,134.505</polygon>
+      <polygon>-5.509,134.500 -5.516,134.513 -5.522,134.509 -5.521,134.497 -5.514,134.496 -5.509,134.500</polygon>
+      <polygon>-5.527,134.486 -5.532,134.482 -5.528,134.475 -5.519,134.478 -5.517,134.485 -5.527,134.486</polygon>
+      <polygon>-5.536,134.697 -5.542,134.702 -5.547,134.695 -5.544,134.690 -5.537,134.690 -5.536,134.697</polygon>
+      <polygon>-5.694,134.334 -5.694,134.345 -5.698,134.346 -5.703,134.336 -5.698,134.331 -5.693,134.331 -5.694,134.334</polygon>
+      <polygon>-5.574,134.699 -5.574,134.708 -5.577,134.710 -5.580,134.703 -5.574,134.699</polygon>
+    </area>
+  </info>
+</alert>
