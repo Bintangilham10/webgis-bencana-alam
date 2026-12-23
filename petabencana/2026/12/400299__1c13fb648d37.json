@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-23T07:56:39.040Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        119.5324912563,
+        -4.9192724592
+      ]
+    },
+    "properties": {
+      "pkey": "400299",
+      "created_at": "2026-12-23T07:47:23.781Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "3497e77e-583b-4f4d-9841-821170aa2e44",
+      "image_url": "https://images.petabencana.id/3497e77e-583b-4f4d-9841-821170aa2e44.jpg",
+      "disaster_type": "wind",
+      "is_training": false,
+      "report_data": {
+        "report_type": "wind",
+        "impact": 2
+      },
+      "tags": {
+        "city": "MAROS",
+        "district_id": null,
+        "region_code": "7309",
+        "local_area_id": null,
+        "instance_region_code": "ID-SN"
+      },
+      "title": null,
+      "text": "Angin kencang mengakibatkan terbangnya atap rumah warga di Dusun Mangarabombang Desa Ampekale maros ",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
