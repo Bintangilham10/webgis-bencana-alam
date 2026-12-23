@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiyAFBVV95cUxOaGVCOE1tMktCdHRabzU4YVI3Q2ZxYU84Z0hOaDhjd0djX0ZGTmhsVDlmS0F1bkFVN0x5MERMUlViMTVGbUVVOEhUQW14OTYxWUJEaGZrWjlsM3ktMDQ1bktqRmVfZ0RvdnVmdFJWa0xrcEUyTHpjZHF1aDcwYXBoNXEzTm1wbUZab0ctVWJ2SDM0ZFVHMUoyd0lySFlqekUyQU1kYmdabWJQSjcyYW1JM1VvTlZmc1dsYWxHUjAtUkVqalVabUpocQ",
+  "title": "Pemkot Cilegon Mulai Bangun Sarana dan Infrastruktur Yang Rusak Akibat Banjir - Berita Cilegon",
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOaGVCOE1tMktCdHRabzU4YVI3Q2ZxYU84Z0hOaDhjd0djX0ZGTmhsVDlmS0F1bkFVN0x5MERMUlViMTVGbUVVOEhUQW14OTYxWUJEaGZrWjlsM3ktMDQ1bktqRmVfZ0RvdnVmdFJWa0xrcEUyTHpjZHF1aDcwYXBoNXEzTm1wbUZab0ctVWJ2SDM0ZFVHMUoyd0lySFlqekUyQU1kYmdabWJQSjcyYW1JM1VvTlZmc1dsYWxHUjAtUkVqalVabUpocQ?oc=5",
+  "source": "Berita Cilegon",
+  "source_url": "https://berita.cilegon.go.id",
+  "published_at": "2026-12-23T17:06:59.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-23T17:45:47.401Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "36.72",
+      "nama": "Kota Cilegon",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

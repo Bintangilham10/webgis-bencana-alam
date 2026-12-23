@@ -1,0 +1,28 @@
+{
+  "guid": "CBMiogFBVV95cUxPZWxuaEItWVRtbHZHTXJYUEU0Slpmb0pkX0VaVFdyc2xDZVdBWDZKRmxIeTl4cEdCREZDMmN3WjgyMkxxdy1SLUE1UmxEUkpKRkFkd2FoUEphd2d5Z25iYTFKeUJ3bnRyV3J1OFhvTkR6dlhHQ3lmdUZ3X19XVFNYdkZGVXV6SnVCSDdaTy1HdXNHOGpzYzZuQkpFXzdVWDQyUXc",
+  "title": "Tinjau Banjir Dayeuhkolot Bandung, Kapolda Jabar Temui Warga Terdampak Banjir - TemaNews",
+  "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZWxuaEItWVRtbHZHTXJYUEU0Slpmb0pkX0VaVFdyc2xDZVdBWDZKRmxIeTl4cEdCREZDMmN3WjgyMkxxdy1SLUE1UmxEUkpKRkFkd2FoUEphd2d5Z25iYTFKeUJ3bnRyV3J1OFhvTkR6dlhHQ3lmdUZ3X19XVFNYdkZGVXV6SnVCSDdaTy1HdXNHOGpzYzZuQkpFXzdVWDQyUXc?oc=5",
+  "source": "TemaNews",
+  "source_url": "https://www.temanews.id",
+  "published_at": "2026-12-23T16:04:12.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-23T17:45:47.401Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Barat"
+  ]
+}

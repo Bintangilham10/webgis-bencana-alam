@@ -1,0 +1,21 @@
+{
+  "guid": "CBMikAFBVV95cUxPc1NQSDFMdjRzaVJ6elFiTjNDNWdEV0RQQVZvUGU3VTRiMlk0UjROR3JXeEFGN2pfVlE0S0E1bF9icXUtLVZOUWRpTkFEWTJOUnJDdUNwTEFDSXlFdHFGUm5IVTFlR3ZjLV9UeWRvUDlVNHk4QjF3MGRic2xwaGVoMXljaTFkUnVpY0xOVnZHeFg",
+  "title": "BPBD Medan Pasang Sensor EWS di 3 Sungai, Warga Siap Siaga Banjir - RADARMEDAN.COM",
+  "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPc1NQSDFMdjRzaVJ6elFiTjNDNWdEV0RQQVZvUGU3VTRiMlk0UjROR3JXeEFGN2pfVlE0S0E1bF9icXUtLVZOUWRpTkFEWTJOUnJDdUNwTEFDSXlFdHFGUm5IVTFlR3ZjLV9UeWRvUDlVNHk4QjF3MGRic2xwaGVoMXljaTFkUnVpY0xOVnZHeFg?oc=5",
+  "source": "RADARMEDAN.COM",
+  "source_url": "https://radarmedan.com",
+  "published_at": "2026-12-23T16:28:33.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-23T17:45:47.401Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "12.71",
+      "nama": "Kota Medan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
