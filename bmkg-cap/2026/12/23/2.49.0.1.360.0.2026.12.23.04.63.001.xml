@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.23.04.63.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-23T09:50:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-23T10:00:00+08:00</effective>
+    <expires>2026-12-23T12:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Selatan</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 23 December 2026, 10:00 WITA di sebagian wilayah Kalimantan Selatan, khususnya di BAJUIN, KURAU, PELAIHARI, TAMBANG ULANG.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 23 December 2026, 12:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKS/2026/12/23/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Selatan</areaDesc>
+      <polygon>-3.818,114.819 -3.830,114.814 -3.836,114.807 -3.836,114.804 -3.828,114.799 -3.830,114.794 -3.856,114.799 -3.874,114.811 -3.884,114.799 -3.922,114.785 -3.900,114.752 -3.887,114.702 -3.888,114.687 -3.854,114.696 -3.822,114.696 -3.799,114.676 -3.741,114.660 -3.728,114.651 -3.723,114.642 -3.707,114.654 -3.701,114.669 -3.703,114.725 -3.706,114.736 -3.705,114.766 -3.700,114.777 -3.684,114.797 -3.677,114.825 -3.665,114.834 -3.658,114.852 -3.708,114.835 -3.725,114.814 -3.730,114.838 -3.756,114.826 -3.772,114.812 -3.784,114.808 -3.789,114.788 -3.797,114.790 -3.798,114.804 -3.803,114.802 -3.806,114.792 -3.810,114.793 -3.818,114.819</polygon>
+      <polygon>-3.619,114.691 -3.701,114.669 -3.707,114.654 -3.723,114.642 -3.724,114.620 -3.692,114.622 -3.653,114.616 -3.619,114.602 -3.590,114.583 -3.579,114.612 -3.575,114.674 -3.569,114.674 -3.561,114.708 -3.577,114.709 -3.619,114.691</polygon>
+      <polygon>-3.625,114.881 -3.641,114.872 -3.658,114.852 -3.665,114.834 -3.677,114.825 -3.684,114.797 -3.700,114.777 -3.705,114.766 -3.706,114.736 -3.703,114.725 -3.701,114.669 -3.619,114.691 -3.615,114.711 -3.618,114.737 -3.632,114.752 -3.598,114.776 -3.608,114.793 -3.615,114.828 -3.610,114.863 -3.625,114.881</polygon>
+      <polygon>-3.634,114.969 -3.639,114.968 -3.668,114.945 -3.688,114.935 -3.711,114.935 -3.723,114.937 -3.727,114.941 -3.749,114.939 -3.769,114.923 -3.785,114.878 -3.811,114.854 -3.832,114.846 -3.826,114.834 -3.815,114.825 -3.818,114.819 -3.810,114.793 -3.806,114.792 -3.803,114.802 -3.798,114.804 -3.797,114.790 -3.789,114.788 -3.784,114.808 -3.772,114.812 -3.756,114.826 -3.730,114.838 -3.725,114.814 -3.708,114.835 -3.658,114.852 -3.641,114.872 -3.625,114.881 -3.593,114.903 -3.585,114.920 -3.610,114.919 -3.614,114.957 -3.634,114.969</polygon>
+    </area>
+  </info>
+</alert>
