@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.23.03.71.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-23T09:23:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-23T09:25:00+08:00</effective>
+    <expires>2026-12-23T11:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sulawesi Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 23 December 2026, 09:25 WITA di sebagian wilayah Sulawesi Utara, khususnya di MANGANITU SELATAN, TABUKAN SELATAN TENGAH, TABUKAN SELATAN TENGGARA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 23 December 2026, 11:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSR/2026/12/23/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sulawesi Utara</areaDesc>
+      <polygon>3.466,125.593 3.450,125.623 3.426,125.631 3.420,125.641 3.418,125.653 3.403,125.662 3.389,125.654 3.379,125.638 3.390,125.633 3.385,125.631 3.383,125.623 3.373,125.622 3.371,125.610 3.379,125.596 3.378,125.589 3.389,125.592 3.403,125.586 3.417,125.571 3.436,125.575 3.456,125.588 3.468,125.585 3.466,125.593</polygon>
+      <polygon>3.380,125.644 3.371,125.641 3.373,125.636 3.380,125.644</polygon>
+      <polygon>3.366,125.616 3.363,125.622 3.342,125.618 3.341,125.606 3.364,125.608 3.370,125.613 3.366,125.616</polygon>
+      <polygon>3.342,125.579 3.332,125.571 3.333,125.568 3.337,125.566 3.342,125.579</polygon>
+      <polygon>3.415,125.664 3.439,125.659 3.462,125.660 3.458,125.637 3.467,125.638 3.484,125.636 3.490,125.656 3.484,125.660 3.489,125.662 3.495,125.657 3.498,125.643 3.503,125.656 3.503,125.667 3.495,125.671 3.472,125.664 3.429,125.676 3.415,125.664</polygon>
+      <polygon>3.483,125.735 3.480,125.736 3.477,125.729 3.481,125.728 3.483,125.735</polygon>
+      <polygon>3.475,125.711 3.462,125.709 3.452,125.703 3.464,125.692 3.474,125.705 3.475,125.711</polygon>
+      <polygon>3.467,125.638 3.458,125.637 3.462,125.660 3.439,125.659 3.415,125.664 3.406,125.665 3.403,125.662 3.418,125.653 3.420,125.641 3.426,125.631 3.450,125.623 3.466,125.593 3.477,125.605 3.469,125.619 3.467,125.638</polygon>
+    </area>
+  </info>
+</alert>
