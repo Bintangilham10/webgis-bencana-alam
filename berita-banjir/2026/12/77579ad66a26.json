@@ -1,0 +1,26 @@
+{
+  "guid": "CBMirAFBVV95cUxNcHlMeFJBeTA4NFJ3N3RVMkpZcjUzLU5sdEEwdjVLUzdRUEhUVWQxc2Rjbmp2eUE2QmdqTThqYzFacHQ3dng2b1htbFczZnJxSEtONFlxMkNpc2RzQTVUUmRBWV9rVkp0RXc4a1p0dmJFdVVZLWUzaHJyNC1sS3M1YWZLZkh3WVVKcHVyRmFCVmxvQTJxcVRZZ2tDUGljWVNBRHF5Qlc5SXdsTGtN",
+  "title": "Warga Korban Banjir Rancaekek Bandung Dorong Pemerintah Pusat Percepat Bangun Polder - TemaNews",
+  "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNcHlMeFJBeTA4NFJ3N3RVMkpZcjUzLU5sdEEwdjVLUzdRUEhUVWQxc2Rjbmp2eUE2QmdqTThqYzFacHQ3dng2b1htbFczZnJxSEtONFlxMkNpc2RzQTVUUmRBWV9rVkp0RXc4a1p0dmJFdVVZLWUzaHJyNC1sS3M1YWZLZkh3WVVKcHVyRmFCVmxvQTJxcVRZZ2tDUGljWVNBRHF5Qlc5SXdsTGtN?oc=5",
+  "source": "TemaNews",
+  "source_url": "https://www.temanews.id",
+  "published_at": "2026-12-23T07:44:50.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-23T08:31:04.601Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

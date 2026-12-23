@@ -1,0 +1,33 @@
+{
+  "guid": "CBMipAFBVV95cUxQbTVwbEU4U1FJOFREVG1QN1BtLW9mRk1SaFZWazFRMzdyYWM3OUJJblJZRzZwUkVLeThKVUV1MkRiSEdld2piQ3RHcjlvQjktTXJFWWxYYk9udU5jR04yS2VYXzRqS2lSR0xMY3JmUHJGazFJcDYyZVBqRndmYmcxVTRpLTl1NGUzSlZwQ3Q0ekZlelZ4aU11em95TnY1eFJwU3M3Wg",
+  "title": "Longsor Purworejo – Magelang, Pemprov Jateng Kebut Perbaikan - jatengpos.co.id",
+  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQbTVwbEU4U1FJOFREVG1QN1BtLW9mRk1SaFZWazFRMzdyYWM3OUJJblJZRzZwUkVLeThKVUV1MkRiSEdld2piQ3RHcjlvQjktTXJFWWxYYk9udU5jR04yS2VYXzRqS2lSR0xMY3JmUHJGazFJcDYyZVBqRndmYmcxVTRpLTl1NGUzSlZwQ3Q0ekZlelZ4aU11em95TnY1eFJwU3M3Wg?oc=5",
+  "source": "jatengpos.co.id",
+  "source_url": "https://jatengpos.co.id",
+  "published_at": "2026-12-23T07:16:35.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-23T08:31:04.601Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "33.06",
+      "nama": "Kabupaten Purworejo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.08",
+      "nama": "Kabupaten Magelang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.71",
+      "nama": "Kota Magelang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Tengah"
+  ]
+}

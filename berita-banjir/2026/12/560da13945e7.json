@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiwgFBVV95cUxPWG5JN18xMGtEYUZOOU5xNURLR2FPby04eGZOc0ZoellDZDhYbksyMUxsbFlDOWZtNkRzOVIyUWNFWHpXcjd2ZWFhSzhBUzB1YTlySnJFQXhfX0N2OFo0YTlZb05LM2pCSjdTMnc4eEJRUmZldmlQS3c1Zk44dzd1ajh6LXE3YkdZc2Ryd2NSZ09vVUc0LWVQSTAxb3lqdjlFVWlCNy14WUtpYlE0ZXV4WEhxOGVjdWN0YkJCZWo4VUUzdw",
+  "title": "BERITA | BPBD Medan Perkuat Peringatan Dini Banjir melalui EWS di Tiga Aliran Sungai - .:: Pemko Medan ::.",
+  "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPWG5JN18xMGtEYUZOOU5xNURLR2FPby04eGZOc0ZoellDZDhYbksyMUxsbFlDOWZtNkRzOVIyUWNFWHpXcjd2ZWFhSzhBUzB1YTlySnJFQXhfX0N2OFo0YTlZb05LM2pCSjdTMnc4eEJRUmZldmlQS3c1Zk44dzd1ajh6LXE3YkdZc2Ryd2NSZ09vVUc0LWVQSTAxb3lqdjlFVWlCNy14WUtpYlE0ZXV4WEhxOGVjdWN0YkJCZWo4VUUzdw?oc=5",
+  "source": ".:: Pemko Medan ::.",
+  "source_url": "https://portal.medan.go.id",
+  "published_at": "2026-12-23T07:45:32.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-23T08:31:04.601Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "12.71",
+      "nama": "Kota Medan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

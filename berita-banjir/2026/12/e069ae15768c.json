@@ -1,0 +1,28 @@
+{
+  "guid": "CBMi2gFBVV95cUxOckx0ZnFvVVNTVElGLVlrbVlpVWJWX3VJc25hMzRkUUdEenlwbnc5MFJHN2Q1TjBrbm9oV0xDTm03SzZyV3k0cnBWeHp3SmVqeGlmMlh2UlBfWEh1ZU42QnFTX1ZBSjltbHpWR2x5N01kRTFORTdwSkltMGdUOHZYeXdyN1hyM0ZsV2JGMHhaSzZ2eWZ1ZC0yNkpwTEl4ZVBYcWdQS0FMMlIwVVdETTBqd2F5VE9xUlhVQ3RURElXMmdlcm5NZGVrZkRkMEMxOFlCZXVDT1RueEhfdw",
+  "title": "BBWS Mesuji Sekampung Tindaklanjuti Banjir di Way Haru dan Way Semaka, Lampung Barat - Ditjen SDA",
+  "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOckx0ZnFvVVNTVElGLVlrbVlpVWJWX3VJc25hMzRkUUdEenlwbnc5MFJHN2Q1TjBrbm9oV0xDTm03SzZyV3k0cnBWeHp3SmVqeGlmMlh2UlBfWEh1ZU42QnFTX1ZBSjltbHpWR2x5N01kRTFORTdwSkltMGdUOHZYeXdyN1hyM0ZsV2JGMHhaSzZ2eWZ1ZC0yNkpwTEl4ZVBYcWdQS0FMMlIwVVdETTBqd2F5VE9xUlhVQ3RURElXMmdlcm5NZGVrZkRkMEMxOFlCZXVDT1RueEhfdw?oc=5",
+  "source": "Ditjen SDA",
+  "source_url": "https://sda.pu.go.id",
+  "published_at": "2026-12-23T06:32:18.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-23T08:31:04.601Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "18.04",
+      "nama": "Kabupaten Lampung Barat",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "18.11",
+      "nama": "Kabupaten Mesuji",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Lampung"
+  ]
+}

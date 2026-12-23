@@ -1,0 +1,23 @@
+{
+  "guid": "CBMib0FVX3lxTE4wc1BIZU0yLXBETXdTeldiSDZuYzd6MHVsWVJFYjhUMjhoOG52R2tsUXJOTmNrRUJaU1ZRUlFLTFZOYU9ORzFCNDV4OXotMFpfR25ocTcwamJxWU5HR1B4RE05ZlFQTG0tdkVhVmhKWQ",
+  "title": "Pemprov Jateng Percepat Penanganan Longsor Jalur Penyelamat Purworejo - Pemerintah Provinsi Jawa Tengah",
+  "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4wc1BIZU0yLXBETXdTeldiSDZuYzd6MHVsWVJFYjhUMjhoOG52R2tsUXJOTmNrRUJaU1ZRUlFLTFZOYU9ORzFCNDV4OXotMFpfR25ocTcwamJxWU5HR1B4RE05ZlFQTG0tdkVhVmhKWQ?oc=5",
+  "source": "Pemerintah Provinsi Jawa Tengah",
+  "source_url": "https://humas.jatengprov.go.id",
+  "published_at": "2026-12-23T01:30:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-23T08:31:04.601Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.06",
+      "nama": "Kabupaten Purworejo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Tengah"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiiAFBVV95cUxNV3ppRzlCUWpXR0ZTMW1yYjlkN29xcDZkQkYtYjVHNmhGeS12Z1UxU1lJV3Z0emtzbm8zZWYxUndnWngtQUxsZUc2Z2d6c0hRcjU5eHhTOGF5SG04aUpvTmp1Z09Ma3d3dnV1ZFZkZXFKLTNpMHk5VGZtQWI3Q3loSWhKeVVFaENl",
+  "title": "Masyarakat Tapanuli Tengah Jenuh Akibat Banjir yang Berulangkali Terjadi, Pemkab Dianggap Abai - Lensa Medan",
+  "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNV3ppRzlCUWpXR0ZTMW1yYjlkN29xcDZkQkYtYjVHNmhGeS12Z1UxU1lJV3Z0emtzbm8zZWYxUndnWngtQUxsZUc2Z2d6c0hRcjU5eHhTOGF5SG04aUpvTmp1Z09Ma3d3dnV1ZFZkZXFKLTNpMHk5VGZtQWI3Q3loSWhKeVVFaENl?oc=5",
+  "source": "Lensa Medan",
+  "source_url": "https://www.lensamedan.co.id",
+  "published_at": "2026-12-23T06:36:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-23T08:31:04.601Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "12.01",
+      "nama": "Kabupaten Tapanuli Tengah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
