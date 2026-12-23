@@ -1,0 +1,23 @@
+{
+  "guid": "CBMigwFBVV95cUxOdUZ3aTRkZGltaGJMaVhkd1NKd0JUS1piV3N3TmtnVmpyVjlzeGNXWV9tNERrVVVxckZYNVJzWnlfQUFVSnB6Nk80ZUdhZjJGOURpU3JhTmZybW5ocDlKYi1UVUZnY0J1WWJMQ3d3d0Q3Nk1FSEFWRzNfWHRTSXNmVWRUMA",
+  "title": "BPBD Sulawesi Tengah Laporkan 147 Rumah Terendam Banjir Parigi Moutong - Ujaran",
+  "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOdUZ3aTRkZGltaGJMaVhkd1NKd0JUS1piV3N3TmtnVmpyVjlzeGNXWV9tNERrVVVxckZYNVJzWnlfQUFVSnB6Nk80ZUdhZjJGOURpU3JhTmZybW5ocDlKYi1UVUZnY0J1WWJMQ3d3d0Q3Nk1FSEFWRzNfWHRTSXNmVWRUMA?oc=5",
+  "source": "Ujaran",
+  "source_url": "https://www.ujaran.co.id",
+  "published_at": "2026-12-22T23:44:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-23T02:30:44.628Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "72.08",
+      "nama": "Kabupaten Parigi Moutong",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Sulawesi Tengah"
+  ]
+}

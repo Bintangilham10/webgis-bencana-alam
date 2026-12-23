@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivwFBVV95cUxPQWZYRksyME8xVnFRVkZZZ0Q4Qi1EVjZMd3RROUwzMGF6RjF3N0lpaElVVkVxbzBMQ0QxMVhfd2hNTGpXeDJQZ1JnRFZyMHVkT2txQkdlWkN1TXVtV2U1UFVRZmNkdXVfdkxiS09ia2dYQ3pUazlLbTFOdl9ja0l1NHV4bi1RaUpRd1lyVzUzeDZZdWJVSTY1RTJLNGhTYWExZlhwdkpRSE9hMFp1N3hTSi04ZE1Sa3Q0eHBUQTVQZw",
+  "title": "BRI Cabang Payakumbuh Salurkan Bantuan bagi Korban Banjir dan Longsor di Kabupaten Lima Puluh Kota - Padangkita.com",
+  "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPQWZYRksyME8xVnFRVkZZZ0Q4Qi1EVjZMd3RROUwzMGF6RjF3N0lpaElVVkVxbzBMQ0QxMVhfd2hNTGpXeDJQZ1JnRFZyMHVkT2txQkdlWkN1TXVtV2U1UFVRZmNkdXVfdkxiS09ia2dYQ3pUazlLbTFOdl9ja0l1NHV4bi1RaUpRd1lyVzUzeDZZdWJVSTY1RTJLNGhTYWExZlhwdkpRSE9hMFp1N3hTSi04ZE1Sa3Q0eHBUQTVQZw?oc=5",
+  "source": "Padangkita.com",
+  "source_url": "https://padangkita.com",
+  "published_at": "2026-12-23T02:23:38.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-23T02:30:44.628Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.07",
+      "nama": "Kabupaten Lima Puluh Kota",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "13.76",
+      "nama": "Kota Payakumbuh",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

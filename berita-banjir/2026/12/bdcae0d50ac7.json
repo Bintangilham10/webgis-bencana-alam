@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiO0FVX3lxTE9EYWZoQzg4eHYwLWhpU2JnaWFNeXRuTjV5bnlacTVyekpEMmdHSUw0TUNGaXN2NlpHQmM0",
+  "title": "Banjir Pamekasan Rendam Ratusan Rumah, 686 Kepala Keluarga Terdampak - Howl.link",
+  "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9EYWZoQzg4eHYwLWhpU2JnaWFNeXRuTjV5bnlacTVyekpEMmdHSUw0TUNGaXN2NlpHQmM0?oc=5",
+  "source": "Howl.link",
+  "source_url": "https://t.co",
+  "published_at": "2026-12-23T00:59:26.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-23T02:30:44.628Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.28",
+      "nama": "Kabupaten Pamekasan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
