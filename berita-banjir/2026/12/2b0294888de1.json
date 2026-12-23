@@ -1,0 +1,33 @@
+{
+  "guid": "CBMitgFBVV95cUxNcUlCWk1Qa21zU0VyUlZVVWdWYWRwMXBTcmJjYWJlUnBlcjJ0OFRpZTh6dDlVWVVQcnZsUEdtZGR6WjVnTTNtVWFGR2pMZmxvSTRaR1Q5VmdPT3J4VS1xZllkVFlZWmxYa0UzT2ZZNm9FUFhBaFdDMXFETU94NXhWVFh5N2ZMTC0xcHFSa2JucjI4V0dvNzdkZ2FwTEVyMEduLVRHQ2g5N1FuWmIyVFRWeV9zaGMtUdIBuwFBVV95cUxNQ3RCYVFOc0s2ZkJUTFhtZkJrcEh3dnNBVFl1OHk4Nm12N0NEdnl6VG1oOWE4M1ZtSWdnSi1BdzB2QThDazhKVzR5Q3YxV2dSYWhSUnJ2QTdBV3dxNldoSHNha2dqWHgyZUhEWmlDS2h0N2xWeFB0T0Z2X1J2RDhXd1ExMEF6ejhGRG4zTE9rNUlzWXJKbDNCQzhXSmVZbFJGd1FRaG50MktwdmFVYTlzQUV0VVFsalJ4dEpN",
+  "title": "Sidoarjo-Pasuruan Banjir, BPBD Jatim Gencarkan Operasi Modifikasi Cuaca - detikcom",
+  "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNcUlCWk1Qa21zU0VyUlZVVWdWYWRwMXBTcmJjYWJlUnBlcjJ0OFRpZTh6dDlVWVVQcnZsUEdtZGR6WjVnTTNtVWFGR2pMZmxvSTRaR1Q5VmdPT3J4VS1xZllkVFlZWmxYa0UzT2ZZNm9FUFhBaFdDMXFETU94NXhWVFh5N2ZMTC0xcHFSa2JucjI4V0dvNzdkZ2FwTEVyMEduLVRHQ2g5N1FuWmIyVFRWeV9zaGMtUdIBuwFBVV95cUxNQ3RCYVFOc0s2ZkJUTFhtZkJrcEh3dnNBVFl1OHk4Nm12N0NEdnl6VG1oOWE4M1ZtSWdnSi1BdzB2QThDazhKVzR5Q3YxV2dSYWhSUnJ2QTdBV3dxNldoSHNha2dqWHgyZUhEWmlDS2h0N2xWeFB0T0Z2X1J2RDhXd1ExMEF6ejhGRG4zTE9rNUlzWXJKbDNCQzhXSmVZbFJGd1FRaG50MktwdmFVYTlzQUV0VVFsalJ4dEpN?oc=5",
+  "source": "detikcom",
+  "source_url": "https://www.detik.com",
+  "published_at": "2026-12-23T11:00:55.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-23T11:45:35.698Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.15",
+      "nama": "Kabupaten Sidoarjo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Timur"
+  ]
+}
