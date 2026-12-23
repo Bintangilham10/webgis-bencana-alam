@@ -1,0 +1,31 @@
+{
+  "guid": "CBMixgFBVV95cUxQc0FFOHhFWTZWQTlmUkNFczYwZVRLX1g4MUpQUW5Rc1Q0X085T2QzMDhtMXNBSEhCbkNnbV92OEVwTTlRRG9icWdHM0pBLVRaa2FVVEtKLWVzTFRaMG5lcEJSNGNNVHZHQWJhNldlckJGc0t0VGJOT3c4Zk1PVWIzdE9NX3VVQ2tDM1FWSVdqLTcweUE1c3d6bklxWkdYcVZPTkVQTW03U2haUXR0aWRzUjZLdTA3Mlg2NzVBSjdMdlZveUphMXc",
+  "title": "Longsor Putus Akses Jalan Alternatif Raya Bogor di Tapos, Depok akibat Hujan Deras | Liputan 6 - SCTV - Vidio",
+  "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQc0FFOHhFWTZWQTlmUkNFczYwZVRLX1g4MUpQUW5Rc1Q0X085T2QzMDhtMXNBSEhCbkNnbV92OEVwTTlRRG9icWdHM0pBLVRaa2FVVEtKLWVzTFRaMG5lcEJSNGNNVHZHQWJhNldlckJGc0t0VGJOT3c4Zk1PVWIzdE9NX3VVQ2tDM1FWSVdqLTcweUE1c3d6bklxWkdYcVZPTkVQTW03U2haUXR0aWRzUjZLdTA3Mlg2NzVBSjdMdlZveUphMXc?oc=5",
+  "source": "Vidio",
+  "source_url": "https://www.vidio.com",
+  "published_at": "2026-12-23T01:59:09.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-23T05:30:45.289Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.01",
+      "nama": "Kabupaten Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.71",
+      "nama": "Kota Bogor",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.76",
+      "nama": "Kota Depok",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

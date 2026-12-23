@@ -1,0 +1,26 @@
+{
+  "guid": "CBMixgFBVV95cUxNMnBscElNN3gybDY5bXU0YlBhelFWMDE1OGJySUl3VWhVVDkyZk9hV3owUjktOE81VTFyUlJFZVJEVVJfV1g3cWFkTnRDR3FOYWZrLTFSN3JNYWMzRlJ4b3oyU3FNLWhxLU1qd2czLVpISVhXWGhmSW1Sdm02MlYwZ1Vybmh5M1BseWpMdndGZ0d3X0hKNi1hN241R2dfZElzZ1NfQ051d3VqLUZZVkNGQVJEVnZUY3hCRjF0ZER3VWpaVGtVWkE",
+  "title": "Antisipasi Banjir, Pemkot Tangerang Perkuat Pemantauan di Tiga Aliran Sungai - Pemerintah Kota Tangerang",
+  "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNMnBscElNN3gybDY5bXU0YlBhelFWMDE1OGJySUl3VWhVVDkyZk9hV3owUjktOE81VTFyUlJFZVJEVVJfV1g3cWFkTnRDR3FOYWZrLTFSN3JNYWMzRlJ4b3oyU3FNLWhxLU1qd2czLVpISVhXWGhmSW1Sdm02MlYwZ1Vybmh5M1BseWpMdndGZ0d3X0hKNi1hN241R2dfZElzZ1NfQ051d3VqLUZZVkNGQVJEVnZUY3hCRjF0ZER3VWpaVGtVWkE?oc=5",
+  "source": "Pemerintah Kota Tangerang",
+  "source_url": "https://www.tangerangkota.go.id",
+  "published_at": "2026-12-23T03:07:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-23T05:30:45.289Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "36.03",
+      "nama": "Kabupaten Tangerang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.71",
+      "nama": "Kota Tangerang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,28 @@
+{
+  "guid": "CBMi5wFBVV95cUxONkdhM3ZDbnVQRzdMQ0V1SmZKQTAwc0JPMHoxZjA0TFZUNHRoSGY0RGhLVWJOeEx0MGdZUzBoR3Y1NjJLYlM0NHAyTGkxb2lleU5WOU02N3NIUk04aHpFY29vdnFuVVFIR3BHbWJCRV8yZTY5OW1BeDBIbWdYaDVkR2dSOWR0TUJ4dVQwMkI0emVrYnBTTEF5dkJzZ2xmdTdRbUZPcl9WLThWOUttM3RTOGZxZEFfRHpDLUpVSnFOZjdhOEdBOHotdTFsYkNBX251QlBkYjIxRjhwVjhoeXdreFM3TkhzQXc",
+  "title": "Pemprov Banten dan Pemkot Serang Percepat Penanganan Banjir, Drainase Jalan Ki Samaun Bakri Segera Dinormalisasi - PPID Kota Serang",
+  "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxONkdhM3ZDbnVQRzdMQ0V1SmZKQTAwc0JPMHoxZjA0TFZUNHRoSGY0RGhLVWJOeEx0MGdZUzBoR3Y1NjJLYlM0NHAyTGkxb2lleU5WOU02N3NIUk04aHpFY29vdnFuVVFIR3BHbWJCRV8yZTY5OW1BeDBIbWdYaDVkR2dSOWR0TUJ4dVQwMkI0emVrYnBTTEF5dkJzZ2xmdTdRbUZPcl9WLThWOUttM3RTOGZxZEFfRHpDLUpVSnFOZjdhOEdBOHotdTFsYkNBX251QlBkYjIxRjhwVjhoeXdreFM3TkhzQXc?oc=5",
+  "source": "PPID Kota Serang",
+  "source_url": "https://ppid.serangkota.go.id",
+  "published_at": "2026-12-23T02:36:11.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-23T05:30:45.289Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "36.04",
+      "nama": "Kabupaten Serang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.73",
+      "nama": "Kota Serang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Banten"
+  ]
+}

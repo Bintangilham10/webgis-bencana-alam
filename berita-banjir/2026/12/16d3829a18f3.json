@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiiAJBVV95cUxPNW92bUpVZnFLZG0xWDFEdWFGb1ozN1I0WUowRTlQUEdhNS1MeWFkOGlmZzM2T0FwTnlybHZHWGpBNDNkSkE1cndFdzZ1M01SYTRHNjJ2T2gzQThtcHZDWFc3RElFU2ltWmJBOVVYXzJhNU55aE1MYVY2VTdLcUNDZzRiOVE0TkZzQ3F0NU8wRHhLaFh2RkJQVTduV2hKd1liQ3ZxVnFDX3BZZVlwT2hQYndKX0V2V0wxR19HRXpxbjlqMEFFYXVabXZXOGxZUVVRVlk5VVozbUZEZHFVVUp0N29xal9NcnlsdVVZNHowSm9sWEcwVHBvN1ZTMWNBaWhjUXpueUFmZEo",
+  "title": "Pembangunan sabo dam AN-05 di kawasan Jembatan Kembar, Silaing Bawah, Kota Padang Panjang, sebagai upaya pengendalian sedimen dan pengurangan risiko dampak banjir bandang di kawasan Batang Anai dan Lembah Anai. - infoSumbar",
+  "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPNW92bUpVZnFLZG0xWDFEdWFGb1ozN1I0WUowRTlQUEdhNS1MeWFkOGlmZzM2T0FwTnlybHZHWGpBNDNkSkE1cndFdzZ1M01SYTRHNjJ2T2gzQThtcHZDWFc3RElFU2ltWmJBOVVYXzJhNU55aE1MYVY2VTdLcUNDZzRiOVE0TkZzQ3F0NU8wRHhLaFh2RkJQVTduV2hKd1liQ3ZxVnFDX3BZZVlwT2hQYndKX0V2V0wxR19HRXpxbjlqMEFFYXVabXZXOGxZUVVRVlk5VVozbUZEZHFVVUp0N29xal9NcnlsdVVZNHowSm9sWEcwVHBvN1ZTMWNBaWhjUXpueUFmZEo?oc=5",
+  "source": "infoSumbar",
+  "source_url": "https://infosumbar.net",
+  "published_at": "2026-12-23T00:18:33.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-23T05:30:45.289Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "13.74",
+      "nama": "Kota Padang Panjang",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "33.25",
+      "nama": "Kabupaten Batang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
