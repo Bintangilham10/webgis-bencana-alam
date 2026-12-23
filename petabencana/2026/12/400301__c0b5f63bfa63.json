@@ -1,0 +1,39 @@
+{
+  "source_url": "https://api.petabencana.id/reports?geoformat=geojson&timeperiod=604800",
+  "first_seen_at": "2026-12-23T08:00:50.015Z",
+  "report": {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        119.5978313932,
+        -5.0096250312
+      ]
+    },
+    "properties": {
+      "pkey": "400301",
+      "created_at": "2026-12-23T07:57:54.527Z",
+      "source": "grasp",
+      "status": "confirmed",
+      "url": "086c9fc2-a6cb-4e5f-a393-cefe962cf5cf",
+      "image_url": "https://images.petabencana.id/086c9fc2-a6cb-4e5f-a393-cefe962cf5cf.jpg",
+      "disaster_type": "wind",
+      "is_training": false,
+      "report_data": {
+        "report_type": "wind",
+        "impact": 2
+      },
+      "tags": {
+        "city": "MAROS",
+        "district_id": null,
+        "region_code": "7309",
+        "local_area_id": null,
+        "instance_region_code": "ID-SN"
+      },
+      "title": null,
+      "text": "Angin kencang mengakibatkan atap rumah warga terbang di Rt 3 dusun tanatakko desa Alatengae kecamatan Bantimurung.",
+      "partner_code": null,
+      "partner_icon": null
+    }
+  }
+}
