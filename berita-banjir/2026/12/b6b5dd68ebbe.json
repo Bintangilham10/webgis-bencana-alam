@@ -1,0 +1,21 @@
+{
+  "guid": "CBMib0FVX3lxTE9paTJYNTJwbDdWZ2twYWZ3N1g5d2NJZGx3b09PcEVaVEJKek8ySDFYVFl1S2V5a29LTjVidnVDTThxTGpSQS1FNVowWTJENmlycmNPMEtmdmd2NW9jUjdoSVdVaEo3WlYzUnI1bTlWVQ",
+  "title": "Banjir Pamekasan Rendam Tiga Kecamatan Sekaligus - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9paTJYNTJwbDdWZ2twYWZ3N1g5d2NJZGx3b09PcEVaVEJKek8ySDFYVFl1S2V5a29LTjVidnVDTThxTGpSQS1FNVowWTJENmlycmNPMEtmdmd2NW9jUjdoSVdVaEo3WlYzUnI1bTlWVQ?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-23T12:07:20.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-23T14:45:42.726Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.28",
+      "nama": "Kabupaten Pamekasan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

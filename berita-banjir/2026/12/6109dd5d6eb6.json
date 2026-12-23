@@ -1,0 +1,23 @@
+{
+  "guid": "CBMic0FVX3lxTE1rNnE5NjdRbzBoUU00d1VJbFhBRHZ4WlN6cEozTWQ0ZTFuRkZpZXRnUWZLcXkzeUpJcGNQckhLemkxRElXVHFNMWtxelF3VlduLV9hZ2NYT1hlSGd2ZmRlaG15NUpfYkdyTXo3RE9DZnllMzQ",
+  "title": "Banjir Aceh Singkil, 15.512 Warga Terdampak - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1rNnE5NjdRbzBoUU00d1VJbFhBRHZ4WlN6cEozTWQ0ZTFuRkZpZXRnUWZLcXkzeUpJcGNQckhLemkxRElXVHFNMWtxelF3VlduLV9hZ2NYT1hlSGd2ZmRlaG15NUpfYkdyTXo3RE9DZnllMzQ?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-23T12:54:15.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-23T14:45:42.726Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.10",
+      "nama": "Kabupaten Aceh Singkil",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

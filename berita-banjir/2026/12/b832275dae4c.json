@@ -1,0 +1,21 @@
+{
+  "guid": "CBMijgFBVV95cUxOcjRSMnBHZjNhQ1lYSHpHRVNXS01kRGlFVEFXTzFRNDJCajBJell2NjVyUno1T0MweHdpbzBicG1GVVAzcmZwQ0dqNVZ2aXFzRmNDdWtHREpNbEdEV2dYU2lHd3hmREJqd3kzY0FrdmhFNnNnb3lFTGpFcHV4UEVHUDYtNzJJWF8zU1labWlB",
+  "title": "Banjir dan Longsor Landa Lima Kabupaten, Bungo Terparah - Lintas Lampung",
+  "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOcjRSMnBHZjNhQ1lYSHpHRVNXS01kRGlFVEFXTzFRNDJCajBJell2NjVyUno1T0MweHdpbzBicG1GVVAzcmZwQ0dqNVZ2aXFzRmNDdWtHREpNbEdEV2dYU2lHd3hmREJqd3kzY0FrdmhFNnNnb3lFTGpFcHV4UEVHUDYtNzJJWF8zU1labWlB?oc=5",
+  "source": "Lintas Lampung",
+  "source_url": "https://web.lintaslampung.com",
+  "published_at": "2026-12-23T14:00:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-23T14:45:42.726Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "15.08",
+      "nama": "Kabupaten Bungo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
