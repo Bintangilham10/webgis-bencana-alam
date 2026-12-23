@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.23.06.31.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-23T11:40:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-23T11:50:00+07:00</effective>
+    <expires>2026-12-23T14:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jakarta</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 23 December 2026, 11:50 WIB di sebagian wilayah Jakarta, khususnya di GUNUNG KALER, KEMIRI, KRESEK, KRONJO, MAUK, PAKUHAJI, RAJEG, SUKADIRI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 23 December 2026, 14:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJK/2026/12/23/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jakarta</areaDesc>
+      <polygon>-6.116,106.413 -6.118,106.426 -6.113,106.430 -6.120,106.437 -6.125,106.438 -6.128,106.435 -6.138,106.431 -6.144,106.420 -6.154,106.414 -6.176,106.410 -6.182,106.412 -6.187,106.408 -6.186,106.386 -6.170,106.392 -6.149,106.390 -6.129,106.375 -6.125,106.366 -6.110,106.375 -6.133,106.389 -6.116,106.413</polygon>
+      <polygon>-6.037,106.459 -6.080,106.444 -6.094,106.449 -6.129,106.444 -6.128,106.435 -6.125,106.438 -6.120,106.437 -6.113,106.430 -6.118,106.426 -6.116,106.413 -6.105,106.411 -6.092,106.420 -6.090,106.404 -6.083,106.404 -6.081,106.409 -6.067,106.410 -6.064,106.401 -6.051,106.400 -6.031,106.408 -6.024,106.412 -6.031,106.428 -6.037,106.459</polygon>
+      <polygon>-6.023,106.550 -6.073,106.542 -6.077,106.546 -6.086,106.546 -6.091,106.541 -6.096,106.542 -6.087,106.533 -6.091,106.508 -6.077,106.489 -6.056,106.481 -6.046,106.482 -6.030,106.520 -6.011,106.535 -6.023,106.550</polygon>
+      <polygon>-6.046,106.482 -6.056,106.481 -6.077,106.489 -6.086,106.481 -6.109,106.479 -6.129,106.468 -6.135,106.460 -6.141,106.465 -6.142,106.463 -6.143,106.457 -6.129,106.444 -6.094,106.449 -6.080,106.444 -6.037,106.459 -6.046,106.482</polygon>
+      <polygon>-6.031,106.570 -6.048,106.568 -6.059,106.576 -6.059,106.570 -6.071,106.569 -6.073,106.578 -6.085,106.579 -6.103,106.568 -6.113,106.555 -6.110,106.555 -6.113,106.543 -6.096,106.542 -6.091,106.541 -6.086,106.546 -6.077,106.546 -6.073,106.542 -6.023,106.550 -6.031,106.570</polygon>
+      <polygon>-6.096,106.542 -6.113,106.543 -6.110,106.555 -6.113,106.555 -6.121,106.567 -6.129,106.566 -6.133,106.535 -6.137,106.528 -6.145,106.527 -6.136,106.495 -6.146,106.495 -6.154,106.489 -6.154,106.485 -6.141,106.482 -6.141,106.465 -6.135,106.460 -6.129,106.468 -6.109,106.479 -6.086,106.481 -6.077,106.489 -6.091,106.508 -6.087,106.533 -6.096,106.542</polygon>
+      <polygon>-6.011,106.636 -6.017,106.632 -6.025,106.636 -6.037,106.630 -6.076,106.636 -6.099,106.634 -6.098,106.615 -6.094,106.612 -6.104,106.597 -6.100,106.593 -6.089,106.593 -6.085,106.579 -6.073,106.578 -6.071,106.569 -6.059,106.570 -6.059,106.576 -6.048,106.568 -6.031,106.570 -6.023,106.613 -6.005,106.633 -6.005,106.644 -6.011,106.636</polygon>
+      <polygon>-6.105,106.411 -6.116,106.413 -6.133,106.389 -6.110,106.375 -6.125,106.366 -6.116,106.362 -6.107,106.350 -6.092,106.354 -6.075,106.340 -6.063,106.339 -6.059,106.350 -6.068,106.364 -6.067,106.381 -6.093,106.391 -6.105,106.411</polygon>
+    </area>
+  </info>
+</alert>
