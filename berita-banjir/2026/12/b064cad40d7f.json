@@ -1,0 +1,28 @@
+{
+  "guid": "CBMitAFBVV95cUxOQ1d3MnZWeVZpMlFTaGdUeWRlLU95S1NvSFdmei15T2tCc3QtenRvc0xBRHVwQjZXQmt3TVowZm04M0hHaVRIa0xOVXpnRmp0dlBqSUJWRXhBV1VEWWFMdXdRdWhQUjRVbTZ6TmtjNFNyVnZaSmQxQlR2c3NCajVLNmVYOVFPWVlBeFJDVk80Zl9sVEhqd2dEa3ZlT3JOd3NxbjRoWEdzYjBWbktmZXBGa3ZYYVE",
+  "title": "Banjir bandang melanda ribuan rumah di tujuh kecamatan di Sarolangun Jambi - ANTARA News",
+  "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQ1d3MnZWeVZpMlFTaGdUeWRlLU95S1NvSFdmei15T2tCc3QtenRvc0xBRHVwQjZXQmt3TVowZm04M0hHaVRIa0xOVXpnRmp0dlBqSUJWRXhBV1VEWWFMdXdRdWhQUjRVbTZ6TmtjNFNyVnZaSmQxQlR2c3NCajVLNmVYOVFPWVlBeFJDVk80Zl9sVEhqd2dEa3ZlT3JOd3NxbjRoWEdzYjBWbktmZXBGa3ZYYVE?oc=5",
+  "source": "ANTARA News",
+  "source_url": "https://www.antaranews.com",
+  "published_at": "2026-12-24T12:31:00.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-24T15:30:52.306Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "15.03",
+      "nama": "Kabupaten Sarolangun",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}

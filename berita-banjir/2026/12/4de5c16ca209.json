@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiqgFBVV95cUxNYTJLRDNROHRnSTlOaGxDVDlCZTZtMFR4dmVTd1NtQ2s3T2JlZEU5RE5tNUJCS3ZxMGxscjN3YlVjU05EWEVXMmJTZ292bHJITFNaOVVQQ2o5dDhaOWJWUzdaSnN4Qi1QSWJmNUFtQjQ4bldqMWJsU21xam5kaThtaW1uY3ZTWkxLQnFaVXBpUkVNYjZnS3RNQ0wwMTVfZHVWRll4RkNUbktFZ9IBnAFBVV95cUxPOTY0ZDE1YktoX19zS3c1Z1dTUl9weHJPSGFPSzU1QjV3SmtqZHUzZVhMamFhcTJ4Si1iVnVGcm5UWHdQbE10dktvbXUwbDNEVlVSbWxPX1VTY3NEYk5UdGxCZUdubTRvZC1vMUZ3ZFZHSXdGaU43d0NSNGQxM0NLeVBoclQxTGhRSHdGeFFuR21VYWdvSkZaSmljdnY",
+  "title": "Jalur Mojokerto-Surabaya Terendam Banjir, Kemacetan Mengular - Liputan6.com",
+  "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNYTJLRDNROHRnSTlOaGxDVDlCZTZtMFR4dmVTd1NtQ2s3T2JlZEU5RE5tNUJCS3ZxMGxscjN3YlVjU05EWEVXMmJTZ292bHJITFNaOVVQQ2o5dDhaOWJWUzdaSnN4Qi1QSWJmNUFtQjQ4bldqMWJsU21xam5kaThtaW1uY3ZTWkxLQnFaVXBpUkVNYjZnS3RNQ0wwMTVfZHVWRll4RkNUbktFZ9IBnAFBVV95cUxPOTY0ZDE1YktoX19zS3c1Z1dTUl9weHJPSGFPSzU1QjV3SmtqZHUzZVhMamFhcTJ4Si1iVnVGcm5UWHdQbE10dktvbXUwbDNEVlVSbWxPX1VTY3NEYk5UdGxCZUdubTRvZC1vMUZ3ZFZHSXdGaU43d0NSNGQxM0NLeVBoclQxTGhRSHdGeFFuR21VYWdvSkZaSmljdnY?oc=5",
+  "source": "Liputan6.com",
+  "source_url": "https://www.liputan6.com",
+  "published_at": "2026-12-24T12:06:29.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-24T15:30:52.306Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.16",
+      "nama": "Kabupaten Mojokerto",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.76",
+      "nama": "Kota Mojokerto",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.78",
+      "nama": "Kota Surabaya",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

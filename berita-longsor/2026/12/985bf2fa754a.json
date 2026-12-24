@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwAFBVV95cUxPVlB3bEY5bHZuT3AzcFpnaGlIbjNLNjlnZDdUQkN0QVBZQUJQMTZxeTlvbXBvdVBBWFJLQjE4eTZVTHlhTWdPNmJURXRLN0thSWtka2I1bExkZzRZck5NZlNZOHNwZ0VGTlhhR19qMlR3NE9RQW1CaU9MNWUyWTBBMmZuWlNKN1QxUFNFbWhFWjFWX0VyM0I3OEpWZ1o5R0loQzdSM2NlZDlwWHJoUHk4SXktSDdndHhzdks5NDNyQUg",
+  "title": "Presiden Prabowo Perintahkan BNPB Gerak Cepat Tangani Banjir-Longsor di Pekalongan - Tribratanews",
+  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVlB3bEY5bHZuT3AzcFpnaGlIbjNLNjlnZDdUQkN0QVBZQUJQMTZxeTlvbXBvdVBBWFJLQjE4eTZVTHlhTWdPNmJURXRLN0thSWtka2I1bExkZzRZck5NZlNZOHNwZ0VGTlhhR19qMlR3NE9RQW1CaU9MNWUyWTBBMmZuWlNKN1QxUFNFbWhFWjFWX0VyM0I3OEpWZ1o5R0loQzdSM2NlZDlwWHJoUHk4SXktSDdndHhzdks5NDNyQUg?oc=5",
+  "source": "Tribratanews",
+  "source_url": "https://tribratanews.polri.go.id",
+  "published_at": "2026-12-24T11:05:35.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-24T15:30:52.306Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.26",
+      "nama": "Kabupaten Pekalongan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.75",
+      "nama": "Kota Pekalongan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
