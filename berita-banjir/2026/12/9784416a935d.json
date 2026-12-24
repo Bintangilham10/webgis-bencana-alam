@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiqAFBVV95cUxOS0txMHdwekQwZWJsUG9rWjd1SFBEWGg5WXRvQXBvc3ZZUkF6c0Nsc1Bub2hyWTlYa2F6UjJjRnRKZlZBa3NiZUt4djdrS3BTWnU0VXllTWtkYXU0NFRnZGxGUXdodDMxSDhYV18yUDRLcWVCaW95RjNyTkp0MjJnbG4xSzB0YnpSbFlNY29MS1dibEdSUVRqUm1SYlh2ZGtETFZGMzlVcU4",
+  "title": "BPBD Sanggau Siaga Banjir, Stok Makanan Pengungsi Kosong - Harian Berkat",
+  "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOS0txMHdwekQwZWJsUG9rWjd1SFBEWGg5WXRvQXBvc3ZZUkF6c0Nsc1Bub2hyWTlYa2F6UjJjRnRKZlZBa3NiZUt4djdrS3BTWnU0VXllTWtkYXU0NFRnZGxGUXdodDMxSDhYV18yUDRLcWVCaW95RjNyTkp0MjJnbG4xSzB0YnpSbFlNY29MS1dibEdSUVRqUm1SYlh2ZGtETFZGMzlVcU4?oc=5",
+  "source": "Harian Berkat",
+  "source_url": "https://kabarsanggau.harianberkat.com",
+  "published_at": "2026-12-24T04:09:17.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-24T06:15:40.975Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "61.03",
+      "nama": "Kabupaten Sanggau",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

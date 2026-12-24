@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiuwFBVV95cUxQaTFzekFNWC1vS3dIcXo5Nng2bnltY1hwanlnLThLa1p4UTZ1UUItRFM2ak1wbE1wXzBJX1gxTTBtNVhOMnppQjhyOVRwUWo3ZzJVLUJ6ZEVBU25rYXhvTVJBS3M1NFVuclJYdUY0eXNBY0tETlIyQVFqZU4tUnFkY2NhZlVzSV9GdTJTdlQ1NXBFOTdXbG1hRTAtR2k5UktULUNUejVlVUZSWU5lbWE2VXdtWWs5LUZLcDRZ",
+  "title": "Empat Titik Longsor Terjadi di Blitar, Akses Jalan Sumbermas Krisik Tertutup Material Tanah - TagarJatim.id",
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQaTFzekFNWC1vS3dIcXo5Nng2bnltY1hwanlnLThLa1p4UTZ1UUItRFM2ak1wbE1wXzBJX1gxTTBtNVhOMnppQjhyOVRwUWo3ZzJVLUJ6ZEVBU25rYXhvTVJBS3M1NFVuclJYdUY0eXNBY0tETlIyQVFqZU4tUnFkY2NhZlVzSV9GdTJTdlQ1NXBFOTdXbG1hRTAtR2k5UktULUNUejVlVUZSWU5lbWE2VXdtWWs5LUZLcDRZ?oc=5",
+  "source": "TagarJatim.id",
+  "source_url": "https://tagarjatim.id",
+  "published_at": "2026-12-24T05:27:46.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-24T06:15:40.975Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.05",
+      "nama": "Kabupaten Blitar",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.72",
+      "nama": "Kota Blitar",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

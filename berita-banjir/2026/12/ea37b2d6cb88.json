@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwAFBVV95cUxOcFBrM24tRWtSYTNOYnlCdVJUSkJiamx2b081Z1JQeXJ3aTh2djNKWTlrREswNERRaXVucGNqUy02alMyYXNUU1RISGVLZWZ3VERlZXVnMThGcUYtVXVTU0xmbmNZLTFvTUVIRmRqQzZyVDFEdkhsMGRrRDhUWDNkTnloMDNiME9HNFBpcTJmTnI5MGZ4Uy1jSW5FeDlBRjBtMlZoM29RcURlUFdTMWNvQTZRb1Q5NU1tY0xGSldPNlk",
+  "title": "Percepat Banjir Surut, Pemkab Bandung Perluas Parit di Tegalluar Menuju Sungai Cipamokolan - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOcFBrM24tRWtSYTNOYnlCdVJUSkJiamx2b081Z1JQeXJ3aTh2djNKWTlrREswNERRaXVucGNqUy02alMyYXNUU1RISGVLZWZ3VERlZXVnMThGcUYtVXVTU0xmbmNZLTFvTUVIRmRqQzZyVDFEdkhsMGRrRDhUWDNkTnloMDNiME9HNFBpcTJmTnI5MGZ4Uy1jSW5FeDlBRjBtMlZoM29RcURlUFdTMWNvQTZRb1Q5NU1tY0xGSldPNlk?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://bandung.kompas.com",
+  "published_at": "2026-12-24T04:31:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-24T06:15:40.975Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

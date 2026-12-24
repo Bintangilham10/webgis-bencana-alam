@@ -1,0 +1,28 @@
+{
+  "guid": "CBMivgFBVV95cUxNVWttam0walF1U3JUNDdNbFF2SjhXYXJZeElhX3ZfY2dXb2VOaFVEOGw4aVN2VG45ZkV4TmdCeHVrYW9ZS2dzcGN3WjNrQXhOLTFCY1ZMdUxja1RNX3BTZVNkMXJmSUJnUXpzVHEzbm9XSDgtZ2p5d3htMHBsX1hpMWx2aHVnbl80RndPZzZEcm9PbkdLTk1nckFseVJkQTl5ajRpVkhoRFJjaXJWQzZhc3RMWDNNOXRsQXFFVzBB",
+  "title": "BNPB Minta Warga Bungo Jambi Jauhi Bantaran Sungai, Banjir Berdampak pada 8.300 Jiwa - pantau.com",
+  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNVWttam0walF1U3JUNDdNbFF2SjhXYXJZeElhX3ZfY2dXb2VOaFVEOGw4aVN2VG45ZkV4TmdCeHVrYW9ZS2dzcGN3WjNrQXhOLTFCY1ZMdUxja1RNX3BTZVNkMXJmSUJnUXpzVHEzbm9XSDgtZ2p5d3htMHBsX1hpMWx2aHVnbl80RndPZzZEcm9PbkdLTk1nckFseVJkQTl5ajRpVkhoRFJjaXJWQzZhc3RMWDNNOXRsQXFFVzBB?oc=5",
+  "source": "pantau.com",
+  "source_url": "https://www.pantau.com",
+  "published_at": "2026-12-23T16:22:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-24T06:15:40.975Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "15.08",
+      "nama": "Kabupaten Bungo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}
