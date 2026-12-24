@@ -1,0 +1,21 @@
+{
+  "guid": "CBMi6gFBVV95cUxNQmkzRm9aYllLTjZQREZRcmNSanliQndsX2dJLVZmYzJwanFWQ0dSVHR4dWtBM2Z4dm4wMTB0T0FSUE9ZRnV6VmpLWEhQREdPU3MxSUNSS3BSZVFOTDYxakptRG5LS09meGs2WURESk9LbmdrRUEtcHpFT0ZaM0xaWllDdV9KR3pPVEZOcnppc3NqSVVqREcyR3JLa3VKNVJTX1ZGY2NRaVp1bTlyMWE4am1NOGJ6dlBCZXEwN2lLaDkyZnl3bUhUQm1waE5zRlF3THVxTkVNT3Y0Q1U0ektYdE1UaFRVQVhvcWc",
+  "title": "Setiap Tahun Wilayah Terdampak Banjir Semakin Luas, Fraksi PDI Perjuangan DPRD Sidoarjo Minta Penanganan Banjir Secara Berkelanjutan - Radar Jatim",
+  "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNQmkzRm9aYllLTjZQREZRcmNSanliQndsX2dJLVZmYzJwanFWQ0dSVHR4dWtBM2Z4dm4wMTB0T0FSUE9ZRnV6VmpLWEhQREdPU3MxSUNSS3BSZVFOTDYxakptRG5LS09meGs2WURESk9LbmdrRUEtcHpFT0ZaM0xaWllDdV9KR3pPVEZOcnppc3NqSVVqREcyR3JLa3VKNVJTX1ZGY2NRaVp1bTlyMWE4am1NOGJ6dlBCZXEwN2lLaDkyZnl3bUhUQm1waE5zRlF3THVxTkVNT3Y0Q1U0ektYdE1UaFRVQVhvcWc?oc=5",
+  "source": "Radar Jatim",
+  "source_url": "https://radarjatim.id",
+  "published_at": "2026-12-24T00:22:40.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-24T03:01:17.137Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.15",
+      "nama": "Kabupaten Sidoarjo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
