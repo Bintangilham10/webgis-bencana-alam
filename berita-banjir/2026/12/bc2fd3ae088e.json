@@ -1,0 +1,23 @@
+{
+  "guid": "CBMioAFBVV95cUxOUEY5bWFRRW9nTmRvTFZkTmhheVgyTHVEYU5WTVZZMVE2REhNNld4WFpCa1dXWXFFRnFKNUM0LUF3cmVxVjFkUjRocmk1MnpiTTE3VTJWc21kM2NCUnhGWkxPdmo4UFNsS1dqM3UybzQ4X2o0ZjVyRDV3VEtHSS11OWdDczNPdUhyb3hRWm1OWEhZRUZORDFXUGNkMnBPYUY2",
+  "title": "Jelang Nataru, Jambi Direndam Banjir - CNN Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOUEY5bWFRRW9nTmRvTFZkTmhheVgyTHVEYU5WTVZZMVE2REhNNld4WFpCa1dXWXFFRnFKNUM0LUF3cmVxVjFkUjRocmk1MnpiTTE3VTJWc21kM2NCUnhGWkxPdmo4UFNsS1dqM3UybzQ4X2o0ZjVyRDV3VEtHSS11OWdDczNPdUhyb3hRWm1OWEhZRUZORDFXUGNkMnBPYUY2?oc=5",
+  "source": "CNN Indonesia",
+  "source_url": "https://www.cnnindonesia.com",
+  "published_at": "2026-12-24T12:26:54.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-24T12:30:43.610Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiwgFBVV95cUxONjFmbFZLdlE3VnlnYmd5LTE4RmZnOW1ueThobnRCMWI0M1laanJGRjh0UW1vM0N5dE93YzlObGlBV2czVkFNR3ZudFlwLTA4aDI0Zk5yTGJyZ2F2ZWoxcnRRaDI3NXNxUENjVGtwX21GVS1rMEhmT1h0OVN4VEl5MGh2S1BneTRlV0ZEMXk4NER1MmF4UUpRajRwWndIY1Z4c3gyWmMxVTlSVWluUnU0Zm1QZXlkTXVyMlNWUklmR1h3QQ",
+  "title": "BNPB Perkuat Kesiapsiagaan Bencana di Kabupaten Grobogan melalui Sistem Peringatan Dini Banjir - Badan Nasional Penanggulangan Bencana",
+  "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxONjFmbFZLdlE3VnlnYmd5LTE4RmZnOW1ueThobnRCMWI0M1laanJGRjh0UW1vM0N5dE93YzlObGlBV2czVkFNR3ZudFlwLTA4aDI0Zk5yTGJyZ2F2ZWoxcnRRaDI3NXNxUENjVGtwX21GVS1rMEhmT1h0OVN4VEl5MGh2S1BneTRlV0ZEMXk4NER1MmF4UUpRajRwWndIY1Z4c3gyWmMxVTlSVWluUnU0Zm1QZXlkTXVyMlNWUklmR1h3QQ?oc=5",
+  "source": "Badan Nasional Penanggulangan Bencana",
+  "source_url": "https://www.bnpb.go.id",
+  "published_at": "2026-12-24T04:45:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-24T12:30:43.610Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "33.15",
+      "nama": "Kabupaten Grobogan",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

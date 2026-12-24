@@ -1,0 +1,29 @@
+{
+  "guid": "CBMiywFBVV95cUxOT3lfbnJJMTlhMWl5T29oY0F0Z194WXhhZWMzZHFlMm9JSVB3b0JVckUyWHF3d0VRRVREMGg2NFdMY2ZiaEZIUWpzMFU3a2NxajJjNHZhQjQ1bEk3VWNCb1Y1emNlOHVfOFZqWHZEdk5ncERIbVhMR21obllQVGpUcmd4WEttRDY5eGQ4b29PVFJHNjV4MS1NNkp0ZXNuZFpnZTZlLW05c0JGVTVwZkF5OXdsOWM2ZXozLUZZS0ZPaXVTVm1nYlVFRWJNTQ",
+  "title": "Banjir Rendam Sumatera Barat dan Jambi, Empat Meninggal dan 411 Rumah di Sarolangun Terdampak - TribunWow.com",
+  "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOT3lfbnJJMTlhMWl5T29oY0F0Z194WXhhZWMzZHFlMm9JSVB3b0JVckUyWHF3d0VRRVREMGg2NFdMY2ZiaEZIUWpzMFU3a2NxajJjNHZhQjQ1bEk3VWNCb1Y1emNlOHVfOFZqWHZEdk5ncERIbVhMR21obllQVGpUcmd4WEttRDY5eGQ4b29PVFJHNjV4MS1NNkp0ZXNuZFpnZTZlLW05c0JGVTVwZkF5OXdsOWM2ZXozLUZZS0ZPaXVTVm1nYlVFRWJNTQ?oc=5",
+  "source": "TribunWow.com",
+  "source_url": "https://wow.tribunnews.com",
+  "published_at": "2026-12-24T10:13:29.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-24T12:30:43.610Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "15.03",
+      "nama": "Kabupaten Sarolangun",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Sumatera Barat",
+    "Jambi"
+  ]
+}

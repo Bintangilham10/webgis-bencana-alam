@@ -1,0 +1,21 @@
+{
+  "guid": "CBMivAFBVV95cUxQTkhrS0JwVWRVZVoxSnFSV19VT0FCUXRBSWNDYS1TaFBsNUlZUG8yRV9FLWZSVVUybjdxUDgyR01ZUHdXcVV0dlRkckpEc0N4VmRWOHFrQ2Z5Y0RGU2cxZmRVQTZndU1jSFpBV0ZtYWVMd1RyVE80a19mZ1ZLZTJFOGJ3NlBmVXI1MFdwWW02eGY0RllhTVdvNmhFY080cmR4UWlzSVhaNjg2S2NwbEFMTi1HT1NUUEF3UWhSb9IBwgFBVV95cUxNbGI0ZThVakRxcEpUU0FXT090emEza21CSXJMMWpVdTBvMVd3dVJhS0dGVEZ6WTRwdXlvSHh4SDZhOTlfOUZZMXM0dUJWWEVDNGEybV93dzRrLW5zamRWVUdJRnVIV2piZzdlNE5NeGJMdXVQcEZFWDA2QnB5clV0U0stWkxrZlI1VzJzU2N0RWFIaFBFTE5ES2NiRTNNUW1hVHVMZmhPRmlRVUhwY3hiZ3diY0s0WmsycEVUdnhONzZKQQ",
+  "title": "Perkuat Mitigasi, Pemkot Pekanbaru Petakan Daerah Rawan Banjir - CNBC Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTkhrS0JwVWRVZVoxSnFSV19VT0FCUXRBSWNDYS1TaFBsNUlZUG8yRV9FLWZSVVUybjdxUDgyR01ZUHdXcVV0dlRkckpEc0N4VmRWOHFrQ2Z5Y0RGU2cxZmRVQTZndU1jSFpBV0ZtYWVMd1RyVE80a19mZ1ZLZTJFOGJ3NlBmVXI1MFdwWW02eGY0RllhTVdvNmhFY080cmR4UWlzSVhaNjg2S2NwbEFMTi1HT1NUUEF3UWhSb9IBwgFBVV95cUxNbGI0ZThVakRxcEpUU0FXT090emEza21CSXJMMWpVdTBvMVd3dVJhS0dGVEZ6WTRwdXlvSHh4SDZhOTlfOUZZMXM0dUJWWEVDNGEybV93dzRrLW5zamRWVUdJRnVIV2piZzdlNE5NeGJMdXVQcEZFWDA2QnB5clV0U0stWkxrZlI1VzJzU2N0RWFIaFBFTE5ES2NiRTNNUW1hVHVMZmhPRmlRVUhwY3hiZ3diY0s0WmsycEVUdnhONzZKQQ?oc=5",
+  "source": "CNBC Indonesia",
+  "source_url": "https://www.cnbcindonesia.com",
+  "published_at": "2026-12-24T12:06:27.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-24T12:30:43.610Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "14.71",
+      "nama": "Kota Pekanbaru",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

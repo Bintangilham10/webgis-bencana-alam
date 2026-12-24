@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiywFBVV95cUxNa0tGVWp5QXBmUGVOSGxRLTBfdVd2S2oxcTRGbWtrNjNSRDZkd2hpYU9FVnRhTXBWNnctSTBHVXd3NVRtdnhNaGdRcWF5eDFCMXM0c1FKam5VNkZQMG1tOVRsbnVEQ2xMM3BWVUxadlBxZERINXRqbTNHMHdFTmJNQ3hrZHVuRVd4X0tCYldFY2RxSGc3eC14TDJuQXlhZFBRaXRhbmhoWnQ1NUprWHh3dzJQS1pYbFdLcE9KZ2VuWTZiN0lZQ3JfMXRmaw",
+  "title": "Kapolres Probolinggo Tinjau Wilayah Terdampak Banjir Bandang, Distribusikan Puluhan Sembako - Tribratanews",
+  "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNa0tGVWp5QXBmUGVOSGxRLTBfdVd2S2oxcTRGbWtrNjNSRDZkd2hpYU9FVnRhTXBWNnctSTBHVXd3NVRtdnhNaGdRcWF5eDFCMXM0c1FKam5VNkZQMG1tOVRsbnVEQ2xMM3BWVUxadlBxZERINXRqbTNHMHdFTmJNQ3hrZHVuRVd4X0tCYldFY2RxSGc3eC14TDJuQXlhZFBRaXRhbmhoWnQ1NUprWHh3dzJQS1pYbFdLcE9KZ2VuWTZiN0lZQ3JfMXRmaw?oc=5",
+  "source": "Tribratanews",
+  "source_url": "https://tribratanews.polri.go.id",
+  "published_at": "2026-12-24T10:08:45.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-24T12:30:43.610Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.13",
+      "nama": "Kabupaten Probolinggo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.74",
+      "nama": "Kota Probolinggo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

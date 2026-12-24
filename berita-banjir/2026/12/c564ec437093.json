@@ -1,0 +1,31 @@
+{
+  "guid": "CBMioAFBVV95cUxNWWR0MzJYX2JvY1hKVE83Z2sxc2Qta2Q4cE5kR1JXV2FiRld3dXJyS2lta0NVbmxBYjE5VVVFY0xxSFBiU0J3M1VMcC1PblNtVVIzUDhnbE9sWktkVmF4RDh6UHpZVzJFeGRmUWRhbGd2Yl9MSVBqbVJLMXJZd1Z3ektMTzYyNDhGeHE0b2tBZU43V041Y3otY2otUkh5NGJm",
+  "title": "Jalur Mojokerto-Surabaya Terendam Banjir, Kemacetan Mengular - Head Topics",
+  "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWWR0MzJYX2JvY1hKVE83Z2sxc2Qta2Q4cE5kR1JXV2FiRld3dXJyS2lta0NVbmxBYjE5VVVFY0xxSFBiU0J3M1VMcC1PblNtVVIzUDhnbE9sWktkVmF4RDh6UHpZVzJFeGRmUWRhbGd2Yl9MSVBqbVJLMXJZd1Z3ektMTzYyNDhGeHE0b2tBZU43V041Y3otY2otUkh5NGJm?oc=5",
+  "source": "Head Topics",
+  "source_url": "https://id.headtopics.com",
+  "published_at": "2026-12-24T12:18:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-24T12:30:43.610Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.16",
+      "nama": "Kabupaten Mojokerto",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.76",
+      "nama": "Kota Mojokerto",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.78",
+      "nama": "Kota Surabaya",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
