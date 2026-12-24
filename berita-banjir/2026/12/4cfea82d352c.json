@@ -1,0 +1,21 @@
+{
+  "guid": "CBMicEFVX3lxTE5JdW9RWmN1NThHemcySUN6X3ZEbmZkblpyMjFYSUlaZHNEbTh4eEZJaFRCNy1Od1ZFcG1MU2FXT25YY2VKZHJjcmNkanhTNHZNaTdlOWJPQWlCRXRiMmJJRnJ4eGRIRk93ZzdUa1lUeHg",
+  "title": "790 Warga Subulussalam Mengungsi Akibat Banjir - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5JdW9RWmN1NThHemcySUN6X3ZEbmZkblpyMjFYSUlaZHNEbTh4eEZJaFRCNy1Od1ZFcG1MU2FXT25YY2VKZHJjcmNkanhTNHZNaTdlOWJPQWlCRXRiMmJJRnJ4eGRIRk93ZzdUa1lUeHg?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-24T07:07:24.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-24T09:15:41.822Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.75",
+      "nama": "Kota Subulussalam",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

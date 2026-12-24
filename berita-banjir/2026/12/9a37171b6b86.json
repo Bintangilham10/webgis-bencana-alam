@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiY0FVX3lxTFBWaC0xcnRUVHEyN2d4cFlMZGtWRjJNWmphV1ZaMlFKRmkydFJyLTRDQ0VVSHpFOVRMOHhnczFMRDBBbkRaMVR4RUlJU0Ztc0VxYmZFSHg4UWhPeWJpNWpfOVZNcw",
+  "title": "Banjir Bungo Berdampak bagi 8.322 Jiwa - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBWaC0xcnRUVHEyN2d4cFlMZGtWRjJNWmphV1ZaMlFKRmkydFJyLTRDQ0VVSHpFOVRMOHhnczFMRDBBbkRaMVR4RUlJU0Ztc0VxYmZFSHg4UWhPeWJpNWpfOVZNcw?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-24T08:00:44.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-24T09:15:41.822Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "15.08",
+      "nama": "Kabupaten Bungo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

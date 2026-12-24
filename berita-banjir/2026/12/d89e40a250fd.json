@@ -1,0 +1,23 @@
+{
+  "guid": "CBMiekFVX3lxTFBua0JzNW16R0N3UHN2eGgtODlhZGRJcGJTbldUM2dhaGdCbDE2LVU1N3h2UEFLZ3ppMUdOVXZVREJkcEFHTk5BWUgxWE9XclFWNU4tVFVUdTRIMlVvZlNTVGQ5RnFhaFc3NlJYZFd5dTJ2VExOUkZaWEJ3",
+  "title": "Banjir Melanda Aceh Singkil, Keberadaan PMI Dipertanyakan - deteksi.co",
+  "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBua0JzNW16R0N3UHN2eGgtODlhZGRJcGJTbldUM2dhaGdCbDE2LVU1N3h2UEFLZ3ppMUdOVXZVREJkcEFHTk5BWUgxWE9XclFWNU4tVFVUdTRIMlVvZlNTVGQ5RnFhaFc3NlJYZFd5dTJ2VExOUkZaWEJ3?oc=5",
+  "source": "deteksi.co",
+  "source_url": "https://deteksi.co",
+  "published_at": "2026-12-24T07:35:56.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-24T09:15:41.822Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.10",
+      "nama": "Kabupaten Aceh Singkil",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
