@@ -1,0 +1,28 @@
+{
+  "guid": "CBMivgFBVV95cUxOVk8wVHlFSTc4aEFiUUF5U1Y0ZjVlSlZadVZld2ZXZkF5ckZJUUw2MFYxZ0FmWkhTUVRfNzBRbFgtREF6OUVXTzkxUHNhSkFvZDhEekJrOUZfUUh6WmZvOWlsYW5QeUxYNWl6TTViN0pfcm1CX2d4aDQ3eFh1endkcGYyYjhIYXNkeW1idm94YVdhVzZEYi1PWU9Uby1xOEd0WHQxRURpMWY4MEZldWlRWU5IazdVdGV1THNEWThB0gHDAUFVX3lxTE1HaFhJLTlHdzVYRjJqTkVYekl6MERINTFnNkx4U1NYdGhaV1ZOSFF1UVhJblJLSG4xZnp3OEhodV96bmtSQlNlekJiSElldU51NzZFUDA5TDd1MkhVWUx4OW5fWWtxWS14cGcyTVRmaHI3MGdVb2lDZzY4YkJyV3ZMMXczVk5GUjMtSnpiNEk3WW5BZVdrTWFHVXdfQlg1WnpubnBHeTl5NFpDaVMwWGE3Tl94LWcwZmtKV25xcUN6WXFMRQ",
+  "title": "BPBD Kepulauan Bangka Belitung Pantau Titik Rawan Banjir Selama Natal dan Tahun Baru - Koran Jakarta",
+  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVk8wVHlFSTc4aEFiUUF5U1Y0ZjVlSlZadVZld2ZXZkF5ckZJUUw2MFYxZ0FmWkhTUVRfNzBRbFgtREF6OUVXTzkxUHNhSkFvZDhEekJrOUZfUUh6WmZvOWlsYW5QeUxYNWl6TTViN0pfcm1CX2d4aDQ3eFh1endkcGYyYjhIYXNkeW1idm94YVdhVzZEYi1PWU9Uby1xOEd0WHQxRURpMWY4MEZldWlRWU5IazdVdGV1THNEWThB0gHDAUFVX3lxTE1HaFhJLTlHdzVYRjJqTkVYekl6MERINTFnNkx4U1NYdGhaV1ZOSFF1UVhJblJLSG4xZnp3OEhodV96bmtSQlNlekJiSElldU51NzZFUDA5TDd1MkhVWUx4OW5fWWtxWS14cGcyTVRmaHI3MGdVb2lDZzY4YkJyV3ZMMXczVk5GUjMtSnpiNEk3WW5BZVdrTWFHVXdfQlg1WnpubnBHeTl5NFpDaVMwWGE3Tl94LWcwZmtKV25xcUN6WXFMRQ?oc=5",
+  "source": "Koran Jakarta",
+  "source_url": "https://koran-jakarta.com",
+  "published_at": "2026-12-25T02:27:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-25T04:15:36.966Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "19.02",
+      "nama": "Kabupaten Belitung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "19.01",
+      "nama": "Kabupaten Bangka",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Kepulauan Bangka Belitung"
+  ]
+}
