@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiugFBVV95cUxQVzlOcTNfcHdnUHYwdE5KSWlUTkczNHVtczlJamtLVmNmd3VPQ3h3ZkdVM0MxOE9aaGFIMWdLVk5ETHJQeDI4VThPc3NsdVEwUGVVTTNQcXA1R1dnZzZRR0U4N2JJbUdhZjl2QW1CVW1jd2p3M3k5YWlOci1JRF9NcHRDN2dGZ3YwV3dadFluX1B6ZnRhdHdKeGtTT1FEeldCSTE2RzlvUk92c2JkZ0J4NkFwRHVEVDQycEHSAb8BQVVfeXFMTnZfR0xTOGc3MWhGV3lQS1JjbEROU2FLd0U0amlPazFQQUhmME0xZDVMaDNhMlpzNnpSd0l3VUhSSlBSMVBPSnZEWm8xV25sTXJkbk9RQ18xSGswc21nU1lVMTZzendPb1VOaFJRZjZseHdNc3poc21tajBMVXQ2OF8tdFBGcTZFRlBEMFZnc2p1VEtDMDMxZ25JV1hLUkFjenAtdTlHSXhhcWhaS19LOFRFYkUtOXpsZUVmUnFjclE",
+  "title": "Kaligarang Meluap, Semarang Dikepung Banjir, Bendan Duwur Terendam - Radar Semarang",
+  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQVzlOcTNfcHdnUHYwdE5KSWlUTkczNHVtczlJamtLVmNmd3VPQ3h3ZkdVM0MxOE9aaGFIMWdLVk5ETHJQeDI4VThPc3NsdVEwUGVVTTNQcXA1R1dnZzZRR0U4N2JJbUdhZjl2QW1CVW1jd2p3M3k5YWlOci1JRF9NcHRDN2dGZ3YwV3dadFluX1B6ZnRhdHdKeGtTT1FEeldCSTE2RzlvUk92c2JkZ0J4NkFwRHVEVDQycEHSAb8BQVVfeXFMTnZfR0xTOGc3MWhGV3lQS1JjbEROU2FLd0U0amlPazFQQUhmME0xZDVMaDNhMlpzNnpSd0l3VUhSSlBSMVBPSnZEWm8xV25sTXJkbk9RQ18xSGswc21nU1lVMTZzendPb1VOaFJRZjZseHdNc3poc21tajBMVXQ2OF8tdFBGcTZFRlBEMFZnc2p1VEtDMDMxZ25JV1hLUkFjenAtdTlHSXhhcWhaS19LOFRFYkUtOXpsZUVmUnFjclE?oc=5",
+  "source": "Radar Semarang",
+  "source_url": "https://radarsemarang.jawapos.com",
+  "published_at": "2026-12-25T11:02:19.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-25T13:16:06.353Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

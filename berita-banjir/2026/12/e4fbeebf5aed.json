@@ -1,0 +1,26 @@
+{
+  "guid": "CBMitgFBVV95cUxQX2RHTXdFWWRCTmRfTXY5M05sYWtXVnJ4YXVMbHMyT3pEWDdBN0ZxTmliOE5QdmVic01pN1Z3ZzJrVFpQcjVta1dMUmpLQTVhQy02T1o2VjM2Ul93VDRXVExVOFdRR3gyRmowR0g0NzZZT1NCMjRZUEZPQ21qbUU1aXNEYlRXdDZuWWp4czdqLXZ0N0xjak1OeE11LTZNTXFKeUZyYzZrYlhsWlFQWUYwbkl5aEpRUdIBnAFBVV95cUxPS3RGLUdDZDNoNnhnVXBxcXduLV9rMlRQX0dHcS1rZ3VsYTRSSWNMTzdpdElMZF82LUtSV1hkU1NHa0IwVUlCMGk1bjlWc3dxUElZbHVHVU1kNFNwYjYyaDB2MUo4RTlDYmRmR1JDTVF1akdmZnlJRUE3ZjZuTmFCLTRNNHEtWGtucExsdzMxTjJVSkFIS1VwWDFPZlM",
+  "title": "Hujan Deras, Sejumlah Lokasi di Cirebon Terendam Banjir - radarcirebon.disway.id - Radar Cirebon",
+  "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQX2RHTXdFWWRCTmRfTXY5M05sYWtXVnJ4YXVMbHMyT3pEWDdBN0ZxTmliOE5QdmVic01pN1Z3ZzJrVFpQcjVta1dMUmpLQTVhQy02T1o2VjM2Ul93VDRXVExVOFdRR3gyRmowR0g0NzZZT1NCMjRZUEZPQ21qbUU1aXNEYlRXdDZuWWp4czdqLXZ0N0xjak1OeE11LTZNTXFKeUZyYzZrYlhsWlFQWUYwbkl5aEpRUdIBnAFBVV95cUxPS3RGLUdDZDNoNnhnVXBxcXduLV9rMlRQX0dHcS1rZ3VsYTRSSWNMTzdpdElMZF82LUtSV1hkU1NHa0IwVUlCMGk1bjlWc3dxUElZbHVHVU1kNFNwYjYyaDB2MUo4RTlDYmRmR1JDTVF1akdmZnlJRUE3ZjZuTmFCLTRNNHEtWGtucExsdzMxTjJVSkFIS1VwWDFPZlM?oc=5",
+  "source": "Radar Cirebon",
+  "source_url": "https://radarcirebon.disway.id",
+  "published_at": "2026-12-25T12:07:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-25T13:16:06.353Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.09",
+      "nama": "Kabupaten Cirebon",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.74",
+      "nama": "Kota Cirebon",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

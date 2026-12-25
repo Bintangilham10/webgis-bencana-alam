@@ -1,0 +1,26 @@
+{
+  "guid": "CBMitAFBVV95cUxOQlIzemdMb0lEMmlLOFVsYkRfWmE2YWlwVVhQX1h0TEdtM3VjVVlyQlZZZnlOZDc4LUZfUG5WNEFZdy1WU0NYb3NYc0JxOXBIQk8tRVg1SEpfS0lzeEFsZ3h6VlJnM1ZJRGtJdlJlTUE3bGxFWnJPa2tvUUlCaC1fbldNZXAtRTRlbWFsTUhYeENxdG5VVVlMSjVwN09yTUV3b3J1T1ZqRWZyR3Fzb2ZiVDBfYXU",
+  "title": "Daftar Wilayah Rawan Banjir, Rob, dan Longsor di Semarang, Ini Kecamatan yang Perlu Diwaspadai - Indoraya News",
+  "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQlIzemdMb0lEMmlLOFVsYkRfWmE2YWlwVVhQX1h0TEdtM3VjVVlyQlZZZnlOZDc4LUZfUG5WNEFZdy1WU0NYb3NYc0JxOXBIQk8tRVg1SEpfS0lzeEFsZ3h6VlJnM1ZJRGtJdlJlTUE3bGxFWnJPa2tvUUlCaC1fbldNZXAtRTRlbWFsTUhYeENxdG5VVVlMSjVwN09yTUV3b3J1T1ZqRWZyR3Fzb2ZiVDBfYXU?oc=5",
+  "source": "Indoraya News",
+  "source_url": "https://indoraya.news",
+  "published_at": "2026-12-25T11:37:15.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-25T13:16:06.353Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
