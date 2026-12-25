@@ -1,0 +1,21 @@
+{
+  "guid": "CBMigwFBVV95cUxPdjg2d1NwV2dkbVFka05uN3RJZndGVEJ1NGVfd082WXlsczYzSnFMTmlhWFpNQW5aZXQ4ZjR4ZkVDMzlSOEpieURiRlFnQmJydDNWdU82Uk5ZZ3M5ajFISGZFMGtZVmV3VVhJTTE5OFR3dWVTTV9lUFJMM3pObUVJb01QYw",
+  "title": "BNPB Uji Sirene Peringatan Dini Banjir di Grobogan - SinPo.id",
+  "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPdjg2d1NwV2dkbVFka05uN3RJZndGVEJ1NGVfd082WXlsczYzSnFMTmlhWFpNQW5aZXQ4ZjR4ZkVDMzlSOEpieURiRlFnQmJydDNWdU82Uk5ZZ3M5ajFISGZFMGtZVmV3VVhJTTE5OFR3dWVTTV9lUFJMM3pObUVJb01QYw?oc=5",
+  "source": "SinPo.id",
+  "source_url": "https://tv.sinpo.id",
+  "published_at": "2026-12-25T12:10:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-25T16:30:51.132Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "33.15",
+      "nama": "Kabupaten Grobogan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
