@@ -1,0 +1,31 @@
+{
+  "guid": "CBMipwFBVV95cUxQUHFWNklwYVJTRG85NXlaZEsyT1RxMUVMVTBBXzJzMjI2WFVtay0wR0hrTDVxU0NpcF91WFg0ejdGcnVxNmVfZEF4RW9kS3VXYm5MLWI5bWNDa2tiaFFYaldRQ012SjBGMkE2TldKUmo3OGZFNmJkWE9kTDZBQjV0RllXQmpNVnpWSG5yMjVSaG9BRFpjSmlBVzl2MVNBVmI3NkkyU0FYZ9IBrAFBVV95cUxQRWk2S3V2WW9BNTJScWt0aFZCeEFBbEJlSU5kbWhzOTdVX0pnTHE4c2ptdTNLX2RyQkpYSTVjMVgzNGQwdUs3eGNQN3ptTm1GRC10S0JWM1ZNdlBlRVhOc2p0bmQwcWFjQTNWckFDLTd4SC1HMElCa2gxM0pSckR3bGRxOFI2VFV0LXNiZjd4RFZaaHZLcld6NUpWZ0ZVRTIyUlo2ckxGRjdOM19h",
+  "title": "Jelang Natal, Longsor Hantam Blitar dan Jember - IDN Times Jatim",
+  "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUHFWNklwYVJTRG85NXlaZEsyT1RxMUVMVTBBXzJzMjI2WFVtay0wR0hrTDVxU0NpcF91WFg0ejdGcnVxNmVfZEF4RW9kS3VXYm5MLWI5bWNDa2tiaFFYaldRQ012SjBGMkE2TldKUmo3OGZFNmJkWE9kTDZBQjV0RllXQmpNVnpWSG5yMjVSaG9BRFpjSmlBVzl2MVNBVmI3NkkyU0FYZ9IBrAFBVV95cUxQRWk2S3V2WW9BNTJScWt0aFZCeEFBbEJlSU5kbWhzOTdVX0pnTHE4c2ptdTNLX2RyQkpYSTVjMVgzNGQwdUs3eGNQN3ptTm1GRC10S0JWM1ZNdlBlRVhOc2p0bmQwcWFjQTNWckFDLTd4SC1HMElCa2gxM0pSckR3bGRxOFI2VFV0LXNiZjd4RFZaaHZLcld6NUpWZ0ZVRTIyUlo2ckxGRjdOM19h?oc=5",
+  "source": "IDN Times Jatim",
+  "source_url": "https://jatim.idntimes.com",
+  "published_at": "2026-12-24T10:24:42.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-25T01:15:36.927Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.05",
+      "nama": "Kabupaten Blitar",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.09",
+      "nama": "Kabupaten Jember",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.72",
+      "nama": "Kota Blitar",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

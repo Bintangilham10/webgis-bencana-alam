@@ -1,0 +1,28 @@
+{
+  "guid": "CBMiygFBVV95cUxOeksyRkZpc0QyQ3l3M1AzMS1iVFllSGNlTk94UnNYUDBmcTYwczFqSlZ1ejVlcUhLeDd0eUhubWptYzZxdEtYcHNaekxjem56UHFIVmljSEp3R0Y4NDRTUUREQ01GS1ZLeXZZNFFnTEotSVRkZDJWcS16c2d6MEFpa19ZOUhMZU5vZ2VMMml2Uk1fVThLaE43dWkxX3BuYTNXb0VybDIza1hBYndoUHNjbkdMcWtwVXhSV2lIdDF4bGI1aGVXczRJTk5R",
+  "title": "Banjir Rendam 5.976 Rumah di Tujuh Kecamatan Sarolangun Jambi, Sebanyak 14.022 Warga Terdampak - pantau.com",
+  "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOeksyRkZpc0QyQ3l3M1AzMS1iVFllSGNlTk94UnNYUDBmcTYwczFqSlZ1ejVlcUhLeDd0eUhubWptYzZxdEtYcHNaekxjem56UHFIVmljSEp3R0Y4NDRTUUREQ01GS1ZLeXZZNFFnTEotSVRkZDJWcS16c2d6MEFpa19ZOUhMZU5vZ2VMMml2Uk1fVThLaE43dWkxX3BuYTNXb0VybDIza1hBYndoUHNjbkdMcWtwVXhSV2lIdDF4bGI1aGVXczRJTk5R?oc=5",
+  "source": "pantau.com",
+  "source_url": "https://www.pantau.com",
+  "published_at": "2026-12-24T20:48:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-25T01:15:36.927Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "15.03",
+      "nama": "Kabupaten Sarolangun",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}
