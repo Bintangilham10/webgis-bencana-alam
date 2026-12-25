@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.25.17.17.007</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-25T23:56:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-26T00:06:00+07:00</effective>
+    <expires>2026-12-26T04:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Bengkulu</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 26 December 2026, 00:06 WIB di sebagian wilayah Bengkulu, khususnya di LEBONG SELATAN, PUTRI HIJAU.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 26 December 2026, 04:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CBK/2026/12/25/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Bengkulu</areaDesc>
+      <polygon>-3.106,101.602 -3.106,101.610 -3.137,101.636 -3.128,101.653 -3.126,101.669 -3.138,101.661 -3.179,101.620 -3.201,101.680 -3.213,101.678 -3.172,101.733 -3.164,101.752 -3.172,101.748 -3.178,101.750 -3.187,101.775 -3.196,101.783 -3.197,101.768 -3.208,101.766 -3.239,101.785 -3.247,101.778 -3.249,101.761 -3.262,101.740 -3.275,101.728 -3.294,101.717 -3.302,101.716 -3.308,101.709 -3.240,101.616 -3.219,101.597 -3.142,101.545 -3.129,101.532 -3.127,101.534 -3.125,101.537 -3.122,101.539 -3.121,101.543 -3.118,101.547 -3.115,101.553 -3.115,101.556 -3.113,101.559 -3.114,101.561 -3.116,101.592 -3.108,101.592 -3.108,101.599 -3.106,101.602</polygon>
+      <polygon>-3.240,102.384 -3.262,102.370 -3.278,102.383 -3.290,102.402 -3.351,102.356 -3.373,102.353 -3.370,102.306 -3.359,102.274 -3.337,102.280 -3.322,102.298 -3.280,102.289 -3.214,102.273 -3.180,102.318 -3.206,102.334 -3.236,102.372 -3.240,102.384</polygon>
+    </area>
+  </info>
+</alert>
