@@ -1,0 +1,21 @@
+{
+  "guid": "CBMigAFBVV95cUxOT0RpQ0xzRGg1SlBGLTJXSmhTeDlVeFhHbkJWUmltUUEwcXIweW1aVUdDXzJlV2Y2dGcyNVBjYmgxbEt0aW9jTTRvbFNzdnVHUnNIVHJBQUF5SllBUjQ4RzlhR2hSWmZqbllEamtPTEFKLXBaUl9FeXNQWmdQZE5Rcw",
+  "title": "Banjir Bandang Polewali Mandar Rendam Ratusan Rumah - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOT0RpQ0xzRGg1SlBGLTJXSmhTeDlVeFhHbkJWUmltUUEwcXIweW1aVUdDXzJlV2Y2dGcyNVBjYmgxbEt0aW9jTTRvbFNzdnVHUnNIVHJBQUF5SllBUjQ4RzlhR2hSWmZqbllEamtPTEFKLXBaUl9FeXNQWmdQZE5Rcw?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-25T08:41:28.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-25T10:15:38.255Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "76.04",
+      "nama": "Kabupaten Polewali Mandar",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

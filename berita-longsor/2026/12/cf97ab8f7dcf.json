@@ -1,0 +1,26 @@
+{
+  "guid": "CBMibkFVX3lxTE9yQTNoOFpuREhZTm1sUkJnVS1fLTY2cFc2eWprWTludFd3bHRKcXRoWl9iNW9XdHVIQ0VQRXltYURHVXEzWG90bEptNFFjTUllYVRYRjI4NnVsbDlwTk04UUgxYTVUcnZyRk13R1lB",
+  "title": "Longsor Blitar Tutup Akses Jalan Desa - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9yQTNoOFpuREhZTm1sUkJnVS1fLTY2cFc2eWprWTludFd3bHRKcXRoWl9iNW9XdHVIQ0VQRXltYURHVXEzWG90bEptNFFjTUllYVRYRjI4NnVsbDlwTk04UUgxYTVUcnZyRk13R1lB?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-25T07:48:13.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-25T10:15:38.255Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "35.05",
+      "nama": "Kabupaten Blitar",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.72",
+      "nama": "Kota Blitar",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

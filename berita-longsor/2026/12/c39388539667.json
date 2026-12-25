@@ -1,0 +1,26 @@
+{
+  "guid": "CBMisgFBVV95cUxONHJFUE5QUlFvZ1MxNHpNclpSQkk2eFlUMTlGdUR3STBNTllVLWJtdThfa0FmNjRkelZRU09vWDZDRFVtNGdva1E2X2lkN0JDTWhfZUlDRnNMVFJSN1JES200OGloQVU5dm54UzQ4WHNoUVN6c2ZNN0R0U1k5d2h2TUEwMXU3V3RtcklIdmR3ZzBmd1c0VWN4LXJmSVd4c0l6M1BaZmR5TV9CcnVWbG9xN0ZR",
+  "title": "Tanah Longsor Terjadi di Kabupaten Blitar dan Jember, Puluhan Rumah Terdampak - Lentera.co",
+  "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONHJFUE5QUlFvZ1MxNHpNclpSQkk2eFlUMTlGdUR3STBNTllVLWJtdThfa0FmNjRkelZRU09vWDZDRFVtNGdva1E2X2lkN0JDTWhfZUlDRnNMVFJSN1JES200OGloQVU5dm54UzQ4WHNoUVN6c2ZNN0R0U1k5d2h2TUEwMXU3V3RtcklIdmR3ZzBmd1c0VWN4LXJmSVd4c0l6M1BaZmR5TV9CcnVWbG9xN0ZR?oc=5",
+  "source": "Lentera.co",
+  "source_url": "https://lentera.co",
+  "published_at": "2026-12-25T07:48:24.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-25T10:15:38.255Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.05",
+      "nama": "Kabupaten Blitar",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "35.09",
+      "nama": "Kabupaten Jember",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

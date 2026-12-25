@@ -1,0 +1,21 @@
+{
+  "guid": "CBMizwFBVV95cUxPYTNaMU1GYjNOSHRTVmg4eVRsZDhaU1RwZmF6ZDRoYk1BYnlkSmlnVHZDZjNxVTF5YTFRaFVHX0o3Tk5SYm9DT25DazF0Ql9QMUI1RmxreTc4UXdhVHVHUFA0dk1vUWZ4emwwLU9sNS1OSmtrSkJmZ0FNUzg2NFV5c3NtcWttSFVaV0JWQU9DclZTMEN4UFYxVjdIQmc1TmF3RnNOa0RydlJWMmpQMC1fV1BUa3A1czZtTDhKUFVWdUpTT1gzbTZieGt6c1hKTUU",
+  "title": "Anggota DPRD Sidoarjo Dorong Mitigasi Banjir Lewat Perawatan Sungai Berkelanjutan - TIMES Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPYTNaMU1GYjNOSHRTVmg4eVRsZDhaU1RwZmF6ZDRoYk1BYnlkSmlnVHZDZjNxVTF5YTFRaFVHX0o3Tk5SYm9DT25DazF0Ql9QMUI1RmxreTc4UXdhVHVHUFA0dk1vUWZ4emwwLU9sNS1OSmtrSkJmZ0FNUzg2NFV5c3NtcWttSFVaV0JWQU9DclZTMEN4UFYxVjdIQmc1TmF3RnNOa0RydlJWMmpQMC1fV1BUa3A1czZtTDhKUFVWdUpTT1gzbTZieGt6c1hKTUU?oc=5",
+  "source": "TIMES Indonesia",
+  "source_url": "https://timesindonesia.co.id",
+  "published_at": "2026-12-25T08:59:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-25T10:15:38.255Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "35.15",
+      "nama": "Kabupaten Sidoarjo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

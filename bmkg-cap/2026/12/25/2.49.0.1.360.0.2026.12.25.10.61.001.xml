@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.25.10.61.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-25T16:05:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-25T16:15:00+07:00</effective>
+    <expires>2026-12-25T18:15:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 25 December 2026, 16:15 WIB di sebagian wilayah Kalimantan Barat, khususnya di CAPKALA, SINGKAWANG UTARA, TELUK PAKEDAI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 25 December 2026, 18:15 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKB/2026/12/25/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Barat</areaDesc>
+      <polygon>0.635,109.104 0.599,109.072 0.596,109.043 0.588,109.034 0.585,109.033 0.601,109.030 0.603,109.024 0.591,108.993 0.615,108.983 0.646,108.957 0.656,108.952 0.679,108.969 0.686,108.992 0.706,109.017 0.708,109.036 0.715,109.051 0.635,109.104</polygon>
+      <polygon>-0.283,109.289 -0.299,109.293 -0.328,109.293 -0.361,109.278 -0.372,109.262 -0.373,109.241 -0.361,109.188 -0.370,109.165 -0.368,109.159 -0.358,109.150 -0.344,109.118 -0.306,109.105 -0.284,109.087 -0.273,109.092 -0.257,109.122 -0.238,109.133 -0.221,109.199 -0.228,109.211 -0.248,109.224 -0.280,109.279 -0.283,109.289</polygon>
+      <polygon>-0.372,109.163 -0.386,109.157 -0.402,109.165 -0.444,109.175 -0.469,109.169 -0.487,109.185 -0.500,109.185 -0.515,109.173 -0.523,109.179 -0.546,109.181 -0.553,109.187 -0.563,109.194 -0.568,109.190 -0.573,109.159 -0.563,109.143 -0.529,109.122 -0.510,109.115 -0.487,109.112 -0.435,109.116 -0.361,109.098 -0.349,109.099 -0.344,109.103 -0.359,109.119 -0.363,109.142 -0.372,109.163</polygon>
+      <polygon>0.990,109.063 0.982,109.058 0.966,109.059 0.934,109.032 0.929,109.024 0.934,109.020 0.940,109.003 0.931,108.992 0.932,108.967 0.970,108.977 0.989,108.979 0.990,109.063</polygon>
+    </area>
+  </info>
+</alert>
