@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.25.18.35.007</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-25T22:30:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-25T23:00:00+07:00</effective>
+    <expires>2026-12-26T02:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 25 December 2026, 23:00 WIB di sebagian wilayah Jawa Timur, khususnya di PACIRAN, PASEAN, RA&quot;AS, SOKOBANAH.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 26 December 2026, 02:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/25/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-6.875,112.441 -6.884,112.446 -6.893,112.443 -6.901,112.439 -6.904,112.428 -6.897,112.427 -6.896,112.403 -6.905,112.380 -6.904,112.358 -6.918,112.349 -6.915,112.341 -6.904,112.337 -6.899,112.301 -6.893,112.301 -6.887,112.295 -6.873,112.296 -6.871,112.314 -6.863,112.328 -6.870,112.343 -6.869,112.353 -6.864,112.358 -6.874,112.373 -6.876,112.388 -6.872,112.404 -6.864,112.414 -6.869,112.436 -6.875,112.441</polygon>
+      <polygon>-6.883,112.454 -6.879,112.449 -6.874,112.446 -6.879,112.454 -6.883,112.454</polygon>
+      <polygon>-6.897,113.483 -6.909,113.476 -6.926,113.477 -6.931,113.473 -6.935,113.462 -6.946,113.459 -6.960,113.437 -6.974,113.430 -6.983,113.424 -6.971,113.401 -6.975,113.378 -6.978,113.372 -6.991,113.364 -6.994,113.356 -6.986,113.325 -6.982,113.318 -6.966,113.325 -6.969,113.335 -6.966,113.349 -6.954,113.366 -6.952,113.383 -6.943,113.381 -6.937,113.373 -6.930,113.371 -6.891,113.379 -6.889,113.438 -6.897,113.483</polygon>
+      <polygon>-6.988,113.611 -6.969,113.598 -6.959,113.579 -6.951,113.585 -6.943,113.573 -6.924,113.575 -6.933,113.555 -6.921,113.563 -6.929,113.545 -6.930,113.531 -6.912,113.533 -6.895,113.524 -6.888,113.639 -6.914,113.636 -6.915,113.650 -6.920,113.649 -6.951,113.628 -6.960,113.627 -6.976,113.609 -6.988,113.611</polygon>
+      <polygon>-7.131,114.577 -7.141,114.612 -7.157,114.615 -7.163,114.610 -7.167,114.574 -7.153,114.564 -7.145,114.549 -7.146,114.518 -7.142,114.515 -7.133,114.531 -7.135,114.565 -7.131,114.577</polygon>
+      <polygon>-7.077,114.577 -7.078,114.570 -7.072,114.577 -7.077,114.577</polygon>
+      <polygon>-7.088,114.648 -7.083,114.644 -7.075,114.646 -7.081,114.651 -7.088,114.648</polygon>
+      <polygon>-7.082,115.198 -7.088,115.201 -7.092,115.194 -7.086,115.193 -7.082,115.198</polygon>
+      <polygon>-7.094,114.686 -7.100,114.686 -7.100,114.676 -7.094,114.686</polygon>
+      <polygon>-7.119,114.781 -7.127,114.782 -7.135,114.775 -7.126,114.773 -7.116,114.779 -7.119,114.781</polygon>
+      <polygon>-7.131,114.588 -7.132,114.581 -7.129,114.586 -7.131,114.588</polygon>
+      <polygon>-7.142,114.501 -7.146,114.501 -7.149,114.508 -7.156,114.510 -7.158,114.507 -7.162,114.487 -7.151,114.476 -7.144,114.477 -7.141,114.482 -7.142,114.501</polygon>
+      <polygon>-7.160,114.676 -7.165,114.685 -7.171,114.657 -7.164,114.658 -7.160,114.676</polygon>
+      <polygon>-7.163,114.612 -7.167,114.616 -7.171,114.616 -7.172,114.604 -7.163,114.612</polygon>
+    </area>
+  </info>
+</alert>

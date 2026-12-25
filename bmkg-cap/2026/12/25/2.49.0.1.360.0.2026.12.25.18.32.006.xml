@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.25.18.32.006</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-25T23:25:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-25T23:35:00+07:00</effective>
+    <expires>2026-12-26T01:25:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 25 December 2026, 23:35 WIB di sebagian wilayah Jawa Barat, khususnya di PELABUHANRATU.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 26 December 2026, 01:25 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJB/2026/12/25/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Barat</areaDesc>
+      <polygon>-6.939,106.592 -6.945,106.593 -6.943,106.605 -6.946,106.611 -6.962,106.608 -6.955,106.620 -6.959,106.627 -6.978,106.625 -6.992,106.635 -7.013,106.627 -7.017,106.622 -7.014,106.608 -7.020,106.601 -7.012,106.563 -7.015,106.557 -7.030,106.544 -7.019,106.540 -6.990,106.542 -6.981,106.537 -6.966,106.513 -6.938,106.531 -6.927,106.549 -6.932,106.581 -6.939,106.592</polygon>
+    </area>
+  </info>
+</alert>
