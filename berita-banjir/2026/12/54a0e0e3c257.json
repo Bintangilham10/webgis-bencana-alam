@@ -1,0 +1,31 @@
+{
+  "guid": "CBMixwFBVV95cUxOUUpNUVJ6Qk03b1FHeVI2cXlwZVJ4UlFnX014SXpDZmFrRGZvZnM5ZGpMbHQ5ZzYtbTl6VHI3VzY2bERBaXNTQWl3SDBLc3ZLcWFSWTkxS0JkbHdmV2lRZ2g4a0dmUlg3bFQwV1AyenhIUUFid0RLbzhGVkNUTUpuODFZVU9NbjJ0WjAwendCUi14YlZSQnVRYnhoTFdnTmpJUmI1cnlncUtTcndqV1NHSENHM28xZVh1UlA1bEpRYk10eXhCbFNn",
+  "title": "Sungai Batanghari dan Batang Tebo Meluap, Pasar Tanjung Bungur Mulai Terendam Banjir - jambiprima.com",
+  "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOUUpNUVJ6Qk03b1FHeVI2cXlwZVJ4UlFnX014SXpDZmFrRGZvZnM5ZGpMbHQ5ZzYtbTl6VHI3VzY2bERBaXNTQWl3SDBLc3ZLcWFSWTkxS0JkbHdmV2lRZ2g4a0dmUlg3bFQwV1AyenhIUUFid0RLbzhGVkNUTUpuODFZVU9NbjJ0WjAwendCUi14YlZSQnVRYnhoTFdnTmpJUmI1cnlncUtTcndqV1NHSENHM28xZVh1UlA1bEpRYk10eXhCbFNn?oc=5",
+  "source": "jambiprima.com",
+  "source_url": "https://jambiprima.com",
+  "published_at": "2026-12-25T04:29:01.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-25T07:15:37.163Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "15.04",
+      "nama": "Kabupaten Batanghari",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.25",
+      "nama": "Kabupaten Batang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.09",
+      "nama": "Kabupaten Tebo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

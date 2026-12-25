@@ -1,0 +1,31 @@
+{
+  "guid": "CBMivwFBVV95cUxQSEN3SXgzR2g2b1ZwbzcwS0NUNzRRSTJhRlppZVdUNnI1dDdSZ1JmMU9FajRzS0xnV1ZUMHhsd1ZYaEJ2X2R4QklCbkdHdWdKejVuYkk1SGJrZ2htd3NaMjdMUXp5Qkhlam5aVnlvMDJrdGNfRG81XzA2TEE5YWk3dTNNSjVvQ2JFT3lTVjMzM2NmMWgyeDJhUmgtMWRidU5RejlOdDRVcUg0TWZaejNiUThEcHprbGNsdGJONTVMQQ",
+  "title": "Longsor Blitar-Jember, 73 Warga Mengungsi, Retakan Ancam Susulan Halaman 1 - Kompasiana.com",
+  "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSEN3SXgzR2g2b1ZwbzcwS0NUNzRRSTJhRlppZVdUNnI1dDdSZ1JmMU9FajRzS0xnV1ZUMHhsd1ZYaEJ2X2R4QklCbkdHdWdKejVuYkk1SGJrZ2htd3NaMjdMUXp5Qkhlam5aVnlvMDJrdGNfRG81XzA2TEE5YWk3dTNNSjVvQ2JFT3lTVjMzM2NmMWgyeDJhUmgtMWRidU5RejlOdDRVcUg0TWZaejNiUThEcHprbGNsdGJONTVMQQ?oc=5",
+  "source": "Kompasiana.com",
+  "source_url": "https://www.kompasiana.com",
+  "published_at": "2026-12-25T04:11:19.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-25T07:15:37.163Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "35.05",
+      "nama": "Kabupaten Blitar",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.09",
+      "nama": "Kabupaten Jember",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.72",
+      "nama": "Kota Blitar",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

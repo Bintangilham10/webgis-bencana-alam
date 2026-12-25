@@ -1,0 +1,23 @@
+{
+  "guid": "CBMipAFBVV95cUxPN3BFZjZBVWRtb201V1VqUTJxbklkanZERHNLZGNlOHJVOERQSExOOVhnajNObnBBVlByV2U5QXl6RFRBNjc4VmlUeFRqM2ZlejlfX1QtQVQ1dHpjN0tBby1rZEJRdV9RcE1MYnBmUW1ZZFFvZEJ2QXdoQVE0WE9YZ2lTSDFKTlFfNVltNFU1RXRta1JBNHJ0YXJ4eEwwR0Fob0ZjQg",
+  "title": "Sungai Lae Soraya Meluap, PU Tangani Darurat Banjir di Subulussalam Aceh - Majalah Lintas",
+  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPN3BFZjZBVWRtb201V1VqUTJxbklkanZERHNLZGNlOHJVOERQSExOOVhnajNObnBBVlByV2U5QXl6RFRBNjc4VmlUeFRqM2ZlejlfX1QtQVQ1dHpjN0tBby1rZEJRdV9RcE1MYnBmUW1ZZFFvZEJ2QXdoQVE0WE9YZ2lTSDFKTlFfNVltNFU1RXRta1JBNHJ0YXJ4eEwwR0Fob0ZjQg?oc=5",
+  "source": "Majalah Lintas",
+  "source_url": "https://www.majalahlintas.com",
+  "published_at": "2026-12-25T04:32:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-25T07:15:37.163Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.75",
+      "nama": "Kota Subulussalam",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
