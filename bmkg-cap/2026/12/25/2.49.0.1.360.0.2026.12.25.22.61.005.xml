@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.25.22.61.005</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-26T04:00:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-26T04:10:00+07:00</effective>
+    <expires>2026-12-26T06:10:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 26 December 2026, 04:10 WIB di sebagian wilayah Kalimantan Barat, khususnya di TELUK PAKEDAI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 26 December 2026, 06:10 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKB/2026/12/26/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Barat</areaDesc>
+      <polygon>-0.283,109.289 -0.299,109.293 -0.328,109.293 -0.361,109.278 -0.372,109.262 -0.373,109.241 -0.361,109.188 -0.370,109.165 -0.368,109.159 -0.358,109.150 -0.344,109.118 -0.306,109.105 -0.284,109.087 -0.273,109.092 -0.257,109.122 -0.238,109.133 -0.221,109.199 -0.228,109.211 -0.248,109.224 -0.280,109.279 -0.283,109.289</polygon>
+      <polygon>-0.372,109.163 -0.386,109.157 -0.402,109.165 -0.444,109.175 -0.469,109.169 -0.487,109.185 -0.500,109.185 -0.515,109.173 -0.523,109.179 -0.546,109.181 -0.553,109.187 -0.563,109.194 -0.568,109.190 -0.573,109.159 -0.563,109.143 -0.529,109.122 -0.510,109.115 -0.487,109.112 -0.435,109.116 -0.361,109.098 -0.349,109.099 -0.344,109.103 -0.359,109.119 -0.363,109.142 -0.372,109.163</polygon>
+    </area>
+  </info>
+</alert>
