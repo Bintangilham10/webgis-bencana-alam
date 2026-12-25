@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-25T23:30:46.448Z",
-  "hash": "71940c7b446f",
+  "updated_at": "2026-12-25T23:46:53.668Z",
+  "hash": "be8b7e434eae",
   "volcanoes": [
     {
       "name": "Awu",
@@ -49,6 +49,11 @@
     },
     {
       "name": "Gamalama",
+      "region": "Maluku Utara",
+      "level": 2
+    },
+    {
+      "name": "Gamkonora",
       "region": "Maluku Utara",
       "level": 2
     },
@@ -190,11 +195,6 @@
     {
       "name": "Galunggung",
       "region": "Jawa Barat",
-      "level": 1
-    },
-    {
-      "name": "Gamkonora",
-      "region": "Maluku Utara",
       "level": 1
     },
     {
