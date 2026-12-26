@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.26.16.93.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-27T00:52:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-27T01:05:00+09:00</effective>
+    <expires>2026-12-27T06:00:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Papua Selatan</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 27 December 2026, 01:05 WIT di sebagian wilayah Papua Selatan, khususnya di MERAUKE.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 27 December 2026, 06:00 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CPS/2026/12/27/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Papua Selatan</areaDesc>
+      <polygon>-8.408,140.539 -8.447,140.729 -8.544,140.704 -8.601,140.652 -8.649,140.515 -8.613,140.500 -8.588,140.461 -8.523,140.390 -8.508,140.375 -8.480,140.360 -8.473,140.351 -8.464,140.361 -8.469,140.373 -8.477,140.381 -8.475,140.393 -8.466,140.391 -8.456,140.377 -8.444,140.379 -8.442,140.385 -8.461,140.416 -8.481,140.425 -8.478,140.458 -8.471,140.460 -8.454,140.454 -8.448,140.458 -8.448,140.469 -8.463,140.486 -8.458,140.492 -8.444,140.491 -8.427,140.504 -8.423,140.500 -8.424,140.485 -8.408,140.488 -8.433,140.529 -8.427,140.549 -8.421,140.543 -8.421,140.534 -8.413,140.534 -8.408,140.539</polygon>
+    </area>
+  </info>
+</alert>
