@@ -1,0 +1,17 @@
+{
+  "feed": "gempaterkini",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json",
+  "first_seen_at": "2026-12-26T21:15:40.310Z",
+  "data": {
+    "Tanggal": "27 Des 2026",
+    "Jam": "04:08:33 WIB",
+    "DateTime": "2026-12-26T21:08:33+00:00",
+    "Coordinates": "-7.19,123.47",
+    "Lintang": "7.19 LS",
+    "Bujur": "123.47 BT",
+    "Magnitude": "5.6",
+    "Kedalaman": "679 km",
+    "Wilayah": "136 km TimurLaut LARANTUKA-NTT",
+    "Potensi": "Tidak berpotensi tsunami"
+  }
+}
