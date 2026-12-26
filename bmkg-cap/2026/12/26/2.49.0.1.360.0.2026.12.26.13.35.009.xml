@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.26.13.35.009</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-26T19:15:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-26T19:25:00+07:00</effective>
+    <expires>2026-12-26T21:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 26 December 2026, 19:25 WIB di sebagian wilayah Jawa Timur, khususnya di GRESIK, KAMAL, LABANG, PESANGGARAN, SOCAH.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 26 December 2026, 21:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/26/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-8.430,113.999 -8.452,113.999 -8.459,114.007 -8.477,114.008 -8.494,114.014 -8.495,114.051 -8.508,114.062 -8.510,114.081 -8.530,114.103 -8.540,114.107 -8.574,114.106 -8.587,114.116 -8.597,114.119 -8.615,114.111 -8.618,114.112 -8.616,114.090 -8.628,114.081 -8.625,114.074 -8.627,114.061 -8.638,114.050 -8.644,114.053 -8.647,114.050 -8.637,114.046 -8.633,114.033 -8.600,114.029 -8.590,114.015 -8.590,114.005 -8.594,113.996 -8.610,113.996 -8.599,113.990 -8.607,113.987 -8.617,113.961 -8.600,113.947 -8.596,113.952 -8.599,113.958 -8.597,113.966 -8.582,113.968 -8.567,113.958 -8.559,113.946 -8.559,113.937 -8.567,113.925 -8.574,113.923 -8.579,113.910 -8.575,113.900 -8.565,113.894 -8.559,113.879 -8.562,113.863 -8.553,113.848 -8.554,113.837 -8.516,113.855 -8.505,113.844 -8.496,113.842 -8.430,113.855 -8.410,113.890 -8.424,113.900 -8.434,113.899 -8.442,113.910 -8.425,113.932 -8.402,113.947 -8.408,113.979 -8.413,113.988 -8.430,113.999</polygon>
+      <polygon>-8.615,113.993 -8.615,113.990 -8.612,113.995 -8.615,113.993</polygon>
+      <polygon>-8.616,113.995 -8.619,113.995 -8.616,113.992 -8.616,113.995</polygon>
+      <polygon>-8.633,114.084 -8.635,114.083 -8.631,114.083 -8.633,114.084</polygon>
+      <polygon>-7.192,112.663 -7.177,112.645 -7.174,112.634 -7.150,112.628 -7.145,112.640 -7.139,112.637 -7.153,112.659 -7.180,112.667 -7.192,112.663</polygon>
+      <polygon>-7.053,112.756 -7.070,112.773 -7.083,112.765 -7.089,112.781 -7.086,112.787 -7.101,112.790 -7.107,112.791 -7.112,112.767 -7.109,112.763 -7.097,112.737 -7.111,112.730 -7.109,112.705 -7.096,112.706 -7.093,112.702 -7.096,112.686 -7.069,112.674 -7.055,112.676 -7.068,112.696 -7.061,112.708 -7.055,112.705 -7.046,112.712 -7.051,112.725 -7.052,112.745 -7.056,112.748 -7.053,112.756</polygon>
+      <polygon>-7.109,112.763 -7.127,112.768 -7.127,112.759 -7.133,112.752 -7.145,112.747 -7.151,112.750 -7.154,112.752 -7.165,112.740 -7.168,112.745 -7.173,112.721 -7.156,112.692 -7.146,112.692 -7.109,112.705 -7.111,112.730 -7.097,112.737 -7.109,112.763</polygon>
+      <polygon>-7.136,112.825 -7.143,112.828 -7.160,112.821 -7.158,112.799 -7.162,112.771 -7.152,112.763 -7.151,112.750 -7.145,112.747 -7.133,112.752 -7.127,112.759 -7.127,112.768 -7.109,112.763 -7.112,112.767 -7.107,112.791 -7.101,112.790 -7.101,112.798 -7.105,112.804 -7.115,112.804 -7.123,112.799 -7.127,112.806 -7.126,112.815 -7.136,112.825</polygon>
+    </area>
+  </info>
+</alert>
