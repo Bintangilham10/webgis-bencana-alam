@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.26.20.91.011</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-27T04:00:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-27T04:02:00+09:00</effective>
+    <expires>2026-12-27T06:02:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Papua</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 27 December 2026, 04:02 WIT di sebagian wilayah Papua, khususnya di ABEPURA, MUARA TAMI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 27 December 2026, 06:02 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CPU/2026/12/27/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Papua</areaDesc>
+      <polygon>-2.595,140.690 -2.605,140.692 -2.613,140.687 -2.619,140.699 -2.625,140.700 -2.634,140.727 -2.633,140.734 -2.627,140.737 -2.608,140.721 -2.603,140.712 -2.596,140.711 -2.618,140.735 -2.628,140.761 -2.650,140.761 -2.650,140.771 -2.655,140.778 -2.679,140.776 -2.695,140.787 -2.708,140.788 -2.724,140.782 -2.714,140.745 -2.714,140.745 -2.707,140.730 -2.707,140.707 -2.721,140.690 -2.725,140.658 -2.685,140.658 -2.661,140.651 -2.650,140.654 -2.611,140.655 -2.601,140.668 -2.583,140.665 -2.581,140.668 -2.595,140.690</polygon>
+      <polygon>-2.598,140.710 -2.601,140.709 -2.597,140.706 -2.598,140.710</polygon>
+      <polygon>-2.829,141.000 -2.808,140.968 -2.791,140.938 -2.767,140.881 -2.734,140.825 -2.724,140.786 -2.724,140.785 -2.724,140.782 -2.708,140.788 -2.695,140.787 -2.679,140.776 -2.655,140.778 -2.650,140.771 -2.650,140.761 -2.628,140.761 -2.628,140.774 -2.621,140.787 -2.611,140.788 -2.604,140.782 -2.595,140.789 -2.606,140.809 -2.615,140.887 -2.624,140.916 -2.622,140.922 -2.616,140.922 -2.611,140.926 -2.615,140.938 -2.607,140.966 -2.605,141.000 -2.829,141.000</polygon>
+    </area>
+  </info>
+</alert>
