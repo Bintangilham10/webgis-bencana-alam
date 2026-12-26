@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.26.04.12.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-26T09:00:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-26T09:30:00+07:00</effective>
+    <expires>2026-12-26T12:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sumatera Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 26 December 2026, 09:30 WIB di sebagian wilayah Sumatera Utara, khususnya di IDANOGAWO.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 26 December 2026, 12:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSU/2026/12/26/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sumatera Utara</areaDesc>
+      <polygon>1.070,97.852 1.045,97.833 1.037,97.837 1.040,97.844 1.036,97.845 1.022,97.843 1.006,97.833 1.009,97.826 0.985,97.812 0.989,97.793 0.985,97.792 0.979,97.776 0.988,97.767 0.996,97.770 0.997,97.767 0.992,97.734 1.000,97.732 1.020,97.711 1.026,97.709 1.035,97.717 1.073,97.765 1.102,97.787 1.126,97.820 1.094,97.833 1.092,97.844 1.079,97.844 1.070,97.852</polygon>
+    </area>
+  </info>
+</alert>
