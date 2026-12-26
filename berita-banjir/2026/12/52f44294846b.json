@@ -1,0 +1,26 @@
+{
+  "guid": "CBMirwFBVV95cUxNSXdkMkpIVnJGMVpId0xLSVFkZkdDMjMwODE4bFcxSjIzME00WTlpOGhQVFZIWUJFRVVVZWduOU1uMXBDMHdDRTJzWU1CM0x0YmhWeFJmT0cwY1g3ZXhTdWcwY3Q0dnEySi1GUUx4eU1oUXlCUzU2N2JuVHIzS3ZiYjZtMEZXaDlYcEdYTFBrWERlYkdkNDRSclp3UzZjWC1qeWpUMzdwYW8wZ20wbWdv0gG0AUFVX3lxTE5leno2ZHpWUGtxV3lpR3M0WkVlNDVFaHdKZzhFNnliN0lWeGpqNzJUdzdMejdZd3ppY2Q4TktWNVZLMTE3NEQ1OS03aUtjdFZaU0d0bWNxSkRRcE5uWExiS05yUEo4M09IRUtsOHdFVlNjR0l0S1FaQ19wdzVrbzVfWkJoREIzX202OTBqQ1ZwczVwUkpKQ0ZTTm15dGd1VXBCX2hLZXlSTHlrbVpRUm5mbmV5Nw",
+  "title": "Banjir Lagi, Hujan Deras Rendam Sejumlah Wilayah di Pasuruan - Radar Bromo",
+  "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNSXdkMkpIVnJGMVpId0xLSVFkZkdDMjMwODE4bFcxSjIzME00WTlpOGhQVFZIWUJFRVVVZWduOU1uMXBDMHdDRTJzWU1CM0x0YmhWeFJmT0cwY1g3ZXhTdWcwY3Q0dnEySi1GUUx4eU1oUXlCUzU2N2JuVHIzS3ZiYjZtMEZXaDlYcEdYTFBrWERlYkdkNDRSclp3UzZjWC1qeWpUMzdwYW8wZ20wbWdv0gG0AUFVX3lxTE5leno2ZHpWUGtxV3lpR3M0WkVlNDVFaHdKZzhFNnliN0lWeGpqNzJUdzdMejdZd3ppY2Q4TktWNVZLMTE3NEQ1OS03aUtjdFZaU0d0bWNxSkRRcE5uWExiS05yUEo4M09IRUtsOHdFVlNjR0l0S1FaQ19wdzVrbzVfWkJoREIzX202OTBqQ1ZwczVwUkpKQ0ZTTm15dGd1VXBCX2hLZXlSTHlrbVpRUm5mbmV5Nw?oc=5",
+  "source": "Radar Bromo",
+  "source_url": "https://radarbromo.jawapos.com",
+  "published_at": "2026-12-26T11:30:28.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-26T15:00:50.816Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
