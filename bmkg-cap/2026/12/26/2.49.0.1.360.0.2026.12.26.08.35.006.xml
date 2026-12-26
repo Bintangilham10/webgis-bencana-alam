@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.26.08.35.006</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-26T15:00:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-26T15:10:00+07:00</effective>
+    <expires>2026-12-26T17:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 26 December 2026, 15:10 WIB di sebagian wilayah Jawa Timur, khususnya di BANGIL, GUCIALIT, PACET, PANDAAN, SEDATI, SUKOREJO.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 26 December 2026, 17:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/26/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-7.973,113.164 -7.977,113.170 -7.983,113.170 -8.008,113.188 -8.040,113.185 -8.046,113.187 -8.048,113.193 -8.054,113.198 -8.057,113.188 -8.067,113.169 -8.068,113.153 -8.074,113.146 -8.078,113.149 -8.083,113.145 -8.089,113.126 -8.037,113.114 -8.008,113.083 -7.982,113.071 -7.981,113.102 -7.992,113.116 -7.977,113.136 -7.980,113.150 -7.970,113.158 -7.973,113.164</polygon>
+      <polygon>-7.689,112.772 -7.689,112.769 -7.711,112.752 -7.715,112.754 -7.740,112.720 -7.732,112.707 -7.735,112.700 -7.728,112.698 -7.725,112.689 -7.717,112.685 -7.695,112.699 -7.685,112.687 -7.682,112.688 -7.678,112.709 -7.672,112.716 -7.675,112.727 -7.669,112.731 -7.655,112.732 -7.642,112.757 -7.643,112.762 -7.656,112.768 -7.681,112.764 -7.689,112.772</polygon>
+      <polygon>-7.621,112.763 -7.621,112.763 -7.642,112.757 -7.655,112.732 -7.669,112.731 -7.675,112.727 -7.672,112.716 -7.678,112.709 -7.682,112.688 -7.684,112.683 -7.679,112.674 -7.667,112.670 -7.646,112.670 -7.644,112.654 -7.640,112.663 -7.643,112.673 -7.629,112.683 -7.622,112.696 -7.628,112.709 -7.611,112.719 -7.612,112.728 -7.623,112.729 -7.629,112.720 -7.642,112.726 -7.621,112.763</polygon>
+      <polygon>-7.566,112.837 -7.578,112.845 -7.584,112.855 -7.602,112.837 -7.608,112.838 -7.605,112.843 -7.615,112.841 -7.613,112.830 -7.603,112.812 -7.617,112.792 -7.612,112.792 -7.607,112.785 -7.603,112.785 -7.605,112.770 -7.584,112.773 -7.592,112.781 -7.591,112.786 -7.585,112.788 -7.576,112.777 -7.572,112.777 -7.563,112.785 -7.553,112.830 -7.554,112.834 -7.566,112.837</polygon>
+      <polygon>-7.621,112.766 -7.621,112.763 -7.621,112.763 -7.615,112.764 -7.614,112.759 -7.609,112.758 -7.603,112.766 -7.611,112.773 -7.621,112.766</polygon>
+      <polygon>-7.473,112.819 -7.455,112.816 -7.438,112.804 -7.439,112.790 -7.421,112.787 -7.420,112.777 -7.406,112.754 -7.393,112.758 -7.372,112.745 -7.365,112.746 -7.367,112.795 -7.361,112.823 -7.343,112.828 -7.332,112.836 -7.332,112.842 -7.418,112.833 -7.471,112.838 -7.477,112.834 -7.473,112.819</polygon>
+      <polygon>-7.597,112.558 -7.614,112.560 -7.630,112.573 -7.651,112.570 -7.654,112.578 -7.665,112.583 -7.700,112.574 -7.719,112.579 -7.733,112.575 -7.734,112.575 -7.725,112.534 -7.737,112.525 -7.742,112.515 -7.711,112.509 -7.669,112.512 -7.635,112.503 -7.630,112.506 -7.632,112.510 -7.623,112.524 -7.612,112.528 -7.605,112.525 -7.600,112.536 -7.596,112.536 -7.594,112.557 -7.597,112.558</polygon>
+    </area>
+  </info>
+</alert>

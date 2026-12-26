@@ -1,0 +1,28 @@
+{
+  "guid": "CBMiugFBVV95cUxQMnNNMXdFcmFfSHZRb2xFQy1NZkpLZFVLdk9SZ1BlajNrSDh1NDVrcnUxSlpkSjBFVE9XS3d5REhTd1NTcGpuY1F5VlQ5V05Sb0JyZmZZcElTd1hDNC12MUJ3UEVRYm1OSXV0cWFxbDJmT1pSWndicXFmRFI4QnVIeWtzdlJ4c3VFOXhuSExMNm1RenBPR0paV3FJMTJnYnRvYlk1bUlFN0RsTC1zRVg5TUNsWXFTTU5GOGfSAb8BQVVfeXFMUFNPb1VPM0ZTVUJlekZZVlYxeEh1SXJXcVlJWXVwam43dUZTdlFxTjJjdHF1QlJJaDhpbk5mX2dpcklabjZwMzNDYjY3UnA5TnBHSHVuTUNmRFJkOW5KcWJHTDZISU0xNDVydDRReDFNTkpFMWlLQXRGdEtEWmdYeGZwem43UHhGby1Hb3VwTENCT1BDblQyc2lkaVZpQk5uZU1Lak9pZ25CUXo5Y0xOekNaWTN5UXgxMkpUcWF6THM",
+  "title": "BNPB Pasang 5 Sirene Peringatan Dini Banjir di Kota Sungai Penuh, Jambi - Sindikat Post - Sindikat Post",
+  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQMnNNMXdFcmFfSHZRb2xFQy1NZkpLZFVLdk9SZ1BlajNrSDh1NDVrcnUxSlpkSjBFVE9XS3d5REhTd1NTcGpuY1F5VlQ5V05Sb0JyZmZZcElTd1hDNC12MUJ3UEVRYm1OSXV0cWFxbDJmT1pSWndicXFmRFI4QnVIeWtzdlJ4c3VFOXhuSExMNm1RenBPR0paV3FJMTJnYnRvYlk1bUlFN0RsTC1zRVg5TUNsWXFTTU5GOGfSAb8BQVVfeXFMUFNPb1VPM0ZTVUJlekZZVlYxeEh1SXJXcVlJWXVwam43dUZTdlFxTjJjdHF1QlJJaDhpbk5mX2dpcklabjZwMzNDYjY3UnA5TnBHSHVuTUNmRFJkOW5KcWJHTDZISU0xNDVydDRReDFNTkpFMWlLQXRGdEtEWmdYeGZwem43UHhGby1Hb3VwTENCT1BDblQyc2lkaVZpQk5uZU1Lak9pZ25CUXo5Y0xOekNaWTN5UXgxMkpUcWF6THM?oc=5",
+  "source": "Sindikat Post",
+  "source_url": "https://www.sindikatpost.com",
+  "published_at": "2026-12-26T05:13:53.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-26T08:30:50.714Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "15.72",
+      "nama": "Kota Sungai Penuh",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}
