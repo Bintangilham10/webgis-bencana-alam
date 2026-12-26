@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi2wFBVV95cUxPTnJkZ1Z1TVI3VWNhcUppaDRIbU5ZNmNjZmw4bjhoZXB4dWctYmJhYUFDRTVMSEhEcm84RjE3cU16VEZaaEhyZFZMLXBPMTByWi1hNURNcWpqWWRTdkE3YUhNWTQyXzRTbXpBLUNZZ3BFVk83YnN6VjJQbHhCZG1vYWxPRjU3UHE1aVJPcWFmeTdBQmJWXzgwNFhnVWFldDgzVnQxa0k3YlJuUHR4NnFqWGlEVVRtRW9OallhSlowOXNYSzZrN1dUdERDcEhWRmlGTEoyRmJaTTFicmc",
+  "title": "Banjir Lahar Mengancam, Polresta Magelang Imbau Penambang Pasir Sungai Senowo Untuk Waspada - TIMES Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPTnJkZ1Z1TVI3VWNhcUppaDRIbU5ZNmNjZmw4bjhoZXB4dWctYmJhYUFDRTVMSEhEcm84RjE3cU16VEZaaEhyZFZMLXBPMTByWi1hNURNcWpqWWRTdkE3YUhNWTQyXzRTbXpBLUNZZ3BFVk83YnN6VjJQbHhCZG1vYWxPRjU3UHE1aVJPcWFmeTdBQmJWXzgwNFhnVWFldDgzVnQxa0k3YlJuUHR4NnFqWGlEVVRtRW9OallhSlowOXNYSzZrN1dUdERDcEhWRmlGTEoyRmJaTTFicmc?oc=5",
+  "source": "TIMES Indonesia",
+  "source_url": "https://timesindonesia.co.id",
+  "published_at": "2026-12-26T03:40:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-26T05:30:49.280Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "33.08",
+      "nama": "Kabupaten Magelang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.71",
+      "nama": "Kota Magelang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

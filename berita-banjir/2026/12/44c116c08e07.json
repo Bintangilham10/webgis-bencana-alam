@@ -1,0 +1,21 @@
+{
+  "guid": "CBMibEFVX3lxTFBNcDN3bFlBUG41R2JQTkNYVndOb294TjFIUlBOdXpuUS1TYW92Mk1VVTVOemhOUFViNjZ0c2ZOTkpfYlJfU2tZZ1R1aFh6anEtS0llRThQMTl0Y1Rha0RCVXBqQXNsdVgzWUJBeg",
+  "title": "Banjir Sidoarjo dan Nasib Petambak - Siaga Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBNcDN3bFlBUG41R2JQTkNYVndOb294TjFIUlBOdXpuUS1TYW92Mk1VVTVOemhOUFViNjZ0c2ZOTkpfYlJfU2tZZ1R1aFh6anEtS0llRThQMTl0Y1Rha0RCVXBqQXNsdVgzWUJBeg?oc=5",
+  "source": "Siaga Indonesia",
+  "source_url": "https://siagaindonesia.id",
+  "published_at": "2026-12-26T03:01:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-26T05:30:49.280Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "35.15",
+      "nama": "Kabupaten Sidoarjo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

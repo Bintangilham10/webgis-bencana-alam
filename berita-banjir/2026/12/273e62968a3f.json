@@ -1,0 +1,28 @@
+{
+  "guid": "CBMixgFBVV95cUxNbDlaS2FIbkpaZTRfZVdEX1VXQlBlcktyUnlwMlNlOU5OZ1d0RGNacGxmY2p5RG9BZDhjX05tWHhKeEZjdnpNNFp1aTBrRlRmZ2JhUFFYcmh3TEpOOThHakJuOV9qVXU3U181cUxNamE3b2JCcEw0QWtUbW5pMTZDaXBmeHNJX1daMnhUUXBHM2FnenNpb0pHQ21tM19KMVBUal9fREk4Q0V6VDFReFFyWmVJazZCOWFIbW9TR21UOVdDbG5ESWfSAcsBQVVfeXFMTXozOVpmczRVMXlna0hKSl8yVURxVlZuS1lkVWVibF91ODV2T3NHTVFhTjl6ZG81cW4yQkZQU1UyQVpISHdQWlNLOGNRZ1dhMEpXSExEQTRRR0hHRUl1VzF5WW1vMENiYzI2MTJjQjhBek1xSE1CcWFHOXhtSmU1cHVDbjhPRXIyd0lVTHlyeWxxVE4wZnROcjhMV0x2cHpSbGg3SU5Mbm1ZUHhVR3FjUHFBZ0wtOUpsVEtPNVpOUS10TDMxZkVqeFJ2ZDQ",
+  "title": "BMKG Peringatkan Banjir Rob di Kepri 26-28 Desember, Batam hingga Natuna Terdampak - Jawa Pos",
+  "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNbDlaS2FIbkpaZTRfZVdEX1VXQlBlcktyUnlwMlNlOU5OZ1d0RGNacGxmY2p5RG9BZDhjX05tWHhKeEZjdnpNNFp1aTBrRlRmZ2JhUFFYcmh3TEpOOThHakJuOV9qVXU3U181cUxNamE3b2JCcEw0QWtUbW5pMTZDaXBmeHNJX1daMnhUUXBHM2FnenNpb0pHQ21tM19KMVBUal9fREk4Q0V6VDFReFFyWmVJazZCOWFIbW9TR21UOVdDbG5ESWfSAcsBQVVfeXFMTXozOVpmczRVMXlna0hKSl8yVURxVlZuS1lkVWVibF91ODV2T3NHTVFhTjl6ZG81cW4yQkZQU1UyQVpISHdQWlNLOGNRZ1dhMEpXSExEQTRRR0hHRUl1VzF5WW1vMENiYzI2MTJjQjhBek1xSE1CcWFHOXhtSmU1cHVDbjhPRXIyd0lVTHlyeWxxVE4wZnROcjhMV0x2cHpSbGg3SU5Mbm1ZUHhVR3FjUHFBZ0wtOUpsVEtPNVpOUS10TDMxZkVqeFJ2ZDQ?oc=5",
+  "source": "Jawa Pos",
+  "source_url": "https://batampos.jawapos.com",
+  "published_at": "2026-12-26T02:54:24.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-26T05:30:49.280Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "21.03",
+      "nama": "Kabupaten Natuna",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "21.71",
+      "nama": "Kota Batam",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Kepulauan Riau"
+  ]
+}
