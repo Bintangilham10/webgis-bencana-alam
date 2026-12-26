@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.26.20.96.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-27T05:20:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-27T05:50:00+09:00</effective>
+    <expires>2026-12-27T08:20:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Papua Barat Daya</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 27 December 2026, 05:50 WIT di sebagian wilayah Papua Barat Daya, khususnya di MATEMANI, WAIGEO TIMUR.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 27 December 2026, 08:20 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CPD/2026/12/27/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Papua Barat Daya</areaDesc>
+      <polygon>-1.861,132.296 -1.876,132.308 -1.920,132.331 -2.001,132.312 -2.048,132.212 -2.024,132.163 -2.076,132.139 -2.084,132.155 -2.134,132.127 -2.090,132.065 -2.075,132.049 -2.068,132.047 -2.074,132.042 -2.070,132.039 -2.056,132.042 -2.047,132.067 -2.029,132.085 -2.027,132.093 -2.020,132.096 -2.014,132.079 -2.016,132.061 -2.023,132.042 -2.013,132.028 -2.000,132.022 -1.988,132.011 -1.988,132.001 -1.977,131.979 -1.968,131.971 -1.961,131.970 -1.953,131.984 -1.933,132.036 -1.895,132.239 -1.861,132.286 -1.861,132.287 -1.861,132.296</polygon>
+      <polygon>-0.346,131.035 -0.281,131.042 -0.235,131.028 -0.238,131.044 -0.286,131.149 -0.265,131.157 -0.213,131.189 -0.143,131.245 -0.140,131.253 -0.155,131.263 -0.169,131.295 -0.188,131.307 -0.194,131.303 -0.201,131.311 -0.213,131.311 -0.229,131.290 -0.247,131.293 -0.260,131.299 -0.269,131.308 -0.281,131.328 -0.291,131.338 -0.301,131.334 -0.303,131.311 -0.307,131.305 -0.324,131.300 -0.325,131.291 -0.333,131.281 -0.343,131.281 -0.350,131.276 -0.352,131.265 -0.346,131.244 -0.353,131.243 -0.370,131.252 -0.382,131.253 -0.387,131.241 -0.374,131.221 -0.369,131.205 -0.373,131.199 -0.353,131.193 -0.342,131.176 -0.335,131.153 -0.335,131.124 -0.329,131.114 -0.329,131.103 -0.316,131.095 -0.331,131.067 -0.350,131.053 -0.354,131.042 -0.346,131.035</polygon>
+    </area>
+  </info>
+</alert>
