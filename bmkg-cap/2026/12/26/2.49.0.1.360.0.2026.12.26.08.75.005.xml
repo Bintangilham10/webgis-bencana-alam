@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.26.08.75.005</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-26T15:11:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-26T15:25:00+08:00</effective>
+    <expires>2026-12-26T17:25:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Gorontalo</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 26 December 2026, 15:25 WITA di sebagian wilayah Gorontalo, khususnya di BULAWA, DENGILO, SUWAWA TIMUR, TILAMUTA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 26 December 2026, 17:25 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CGT/2026/12/26/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Gorontalo</areaDesc>
+      <polygon>0.700,122.251 0.691,122.259 0.676,122.284 0.669,122.300 0.661,122.342 0.637,122.343 0.583,122.368 0.556,122.387 0.521,122.390 0.513,122.387 0.517,122.379 0.503,122.366 0.510,122.354 0.503,122.348 0.493,122.352 0.497,122.344 0.494,122.339 0.497,122.336 0.504,122.338 0.509,122.332 0.496,122.328 0.501,122.317 0.495,122.318 0.496,122.314 0.526,122.308 0.542,122.296 0.554,122.278 0.700,122.251</polygon>
+      <polygon>0.467,122.350 0.464,122.350 0.464,122.347 0.467,122.350</polygon>
+      <polygon>0.460,122.333 0.454,122.331 0.460,122.328 0.463,122.331 0.460,122.333</polygon>
+      <polygon>0.652,123.364 0.649,123.370 0.540,123.356 0.536,123.363 0.529,123.364 0.518,123.348 0.487,123.329 0.476,123.316 0.433,123.311 0.431,123.314 0.434,123.292 0.444,123.270 0.460,123.273 0.464,123.267 0.465,123.263 0.448,123.252 0.459,123.227 0.455,123.219 0.468,123.216 0.504,123.218 0.515,123.209 0.559,123.209 0.617,123.237 0.629,123.258 0.648,123.279 0.698,123.312 0.695,123.324 0.678,123.343 0.653,123.358 0.652,123.364</polygon>
+      <polygon>0.431,123.314 0.415,123.325 0.414,123.331 0.420,123.337 0.420,123.343 0.381,123.340 0.315,123.308 0.320,123.279 0.348,123.236 0.360,123.243 0.401,123.279 0.420,123.289 0.434,123.292 0.431,123.314</polygon>
+      <polygon>0.900,122.079 0.892,122.088 0.844,122.082 0.823,122.090 0.819,122.115 0.683,122.125 0.635,122.133 0.557,122.130 0.543,122.119 0.523,122.121 0.521,122.035 0.541,122.031 0.549,122.033 0.556,122.042 0.574,122.041 0.620,122.027 0.632,122.032 0.643,122.045 0.662,122.032 0.677,122.037 0.700,122.035 0.711,122.045 0.732,122.040 0.750,122.043 0.755,122.049 0.787,122.051 0.808,122.032 0.822,122.032 0.829,122.038 0.843,122.034 0.852,122.038 0.870,122.021 0.887,122.021 0.887,122.038 0.900,122.054 0.900,122.079</polygon>
+    </area>
+  </info>
+</alert>
