@@ -1,0 +1,21 @@
+{
+  "guid": "CBMigwFBVV95cUxOeVp5NzN4WWtNemtQbUhmTHZiOG5GOWVhRkRPVjRmSW9OYnItUXduZE9pZHdSSDRXVTNWYU1tRlNvLTEzX3JaVmJoaTM2SGNBNG1WSkNEaDdDREtiT1FwV05BZUlxUVAwaHBIMGpsWjhlQ0JMbEVDa08zUGxJRjh6YzE2UQ",
+  "title": "Banjir Tak Terbendung, Pemkab Sidoarjo Wacanakan Embung - Radar Jatim",
+  "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOeVp5NzN4WWtNemtQbUhmTHZiOG5GOWVhRkRPVjRmSW9OYnItUXduZE9pZHdSSDRXVTNWYU1tRlNvLTEzX3JaVmJoaTM2SGNBNG1WSkNEaDdDREtiT1FwV05BZUlxUVAwaHBIMGpsWjhlQ0JMbEVDa08zUGxJRjh6YzE2UQ?oc=5",
+  "source": "Radar Jatim",
+  "source_url": "https://radarjatim.id",
+  "published_at": "2026-12-26T01:30:32.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-26T02:15:43.916Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "35.15",
+      "nama": "Kabupaten Sidoarjo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
