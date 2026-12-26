@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiowFBVV95cUxPa1kzMkFQckE4RFowWVlUakh6VW1PUk5ZUTdGSzh4NkMtQ051N3I3TmZuRmxyWEdkOUVvM3JIY0ZyMXBIX3prVTQwNGN1NXNoeFZlQzNhVWp4RERkeEJlLWx6ZEI2cGs0UTNEaU44SlFoSHhJSmR3dHRzSGEwSTRmUTVNUi1ILWhVd1R1cmpXVS1Kck9QUlVabXhyTmMtNm80WnRN0gGoAUFVX3lxTFBZdEh3ZUk3X2hMNDhMczR2NGtPQ1BCdjZ4Y3JWTmNzNWR0T3ZDZFRwcXhKNEZGVDUwUHB1TWZzMVhPc1czWFRSclBMUlRzcjNnR21UZHVwU2ZXbWRldFRkRzFDUW41VlhlT2N5RTB1VlJDVGhaX0NTTTVPV2tyVF8zeWFFQVN6dVBSX0Vva2NoRUQyQUY1YmVSTmFvcFdpazB4UkkycUhrSA",
+  "title": "Banjir Merendam 15 Rumah dan Jalan Lintas Sumbawa-Bima Tergenang - Koran Jakarta",
+  "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPa1kzMkFQckE4RFowWVlUakh6VW1PUk5ZUTdGSzh4NkMtQ051N3I3TmZuRmxyWEdkOUVvM3JIY0ZyMXBIX3prVTQwNGN1NXNoeFZlQzNhVWp4RERkeEJlLWx6ZEI2cGs0UTNEaU44SlFoSHhJSmR3dHRzSGEwSTRmUTVNUi1ILWhVd1R1cmpXVS1Kck9QUlVabXhyTmMtNm80WnRN0gGoAUFVX3lxTFBZdEh3ZUk3X2hMNDhMczR2NGtPQ1BCdjZ4Y3JWTmNzNWR0T3ZDZFRwcXhKNEZGVDUwUHB1TWZzMVhPc1czWFRSclBMUlRzcjNnR21UZHVwU2ZXbWRldFRkRzFDUW41VlhlT2N5RTB1VlJDVGhaX0NTTTVPV2tyVF8zeWFFQVN6dVBSX0Vva2NoRUQyQUY1YmVSTmFvcFdpazB4UkkycUhrSA?oc=5",
+  "source": "Koran Jakarta",
+  "source_url": "https://koran-jakarta.com",
+  "published_at": "2026-12-26T15:50:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-26T18:00:51.633Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "52.04",
+      "nama": "Kabupaten Sumbawa",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

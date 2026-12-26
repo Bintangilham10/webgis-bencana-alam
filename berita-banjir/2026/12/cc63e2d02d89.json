@@ -1,0 +1,36 @@
+{
+  "guid": "CBMinAFBVV95cUxPSS1zcThwQVlicjhxdmdYLVo1cURzeVNoOWpTcW1Qbm9ta0lNdUpONHhNVm5qcVlreF9wMjRkVlVKc0FMX2NwOGdyck9zcUw1cVpHNnJhOW1qeFpKS2hHWllKUFZpTExuZzFlWGtqU05aWGJIdGNzM3dHcmNNNHRsMFU4V1B6bWFRcnBCYm1RQ0tlNGh0YzFpYklwNHc",
+  "title": "Banjir Rendam 15 Rumah di Dompu, Jalan Lintas Sumbawa-Bima Tergenang - VOI.ID",
+  "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPSS1zcThwQVlicjhxdmdYLVo1cURzeVNoOWpTcW1Qbm9ta0lNdUpONHhNVm5qcVlreF9wMjRkVlVKc0FMX2NwOGdyck9zcUw1cVpHNnJhOW1qeFpKS2hHWllKUFZpTExuZzFlWGtqU05aWGJIdGNzM3dHcmNNNHRsMFU4V1B6bWFRcnBCYm1RQ0tlNGh0YzFpYklwNHc?oc=5",
+  "source": "VOI.ID",
+  "source_url": "https://voi.id",
+  "published_at": "2026-12-26T15:31:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-26T18:00:51.633Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "52.04",
+      "nama": "Kabupaten Sumbawa",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.05",
+      "nama": "Kabupaten Dompu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
