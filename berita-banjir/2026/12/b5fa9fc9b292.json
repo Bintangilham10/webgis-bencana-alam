@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiwwFBVV95cUxQT1lsUlFEak9jZkFJZHloWTU1bTB5UThpbXBHLXViUmluYTA5R0hXMEQtRUNaTXJGeGhTZWY0a2s2ZFU4TndnWlp0TE4xczM1Ulo3VUYycWRaMnJNT2VQa3VQM1pMemd4bnpndXlvUVc3RmY5MzRBMEdJM2YtS1I3NjU0endHOGxobllNRXhhZXhhYlowblpHU215VWFteGR4RzBSNncyV1ozbE9ISmRLM0ViX1VXclZsejRKWUJRbnlqdFU",
+  "title": "Banjir Rendam Empat Kecamatan di Tapanuli Tengah, Lalu Lintas Semarang Tersendat - Enamplus",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQT1lsUlFEak9jZkFJZHloWTU1bTB5UThpbXBHLXViUmluYTA5R0hXMEQtRUNaTXJGeGhTZWY0a2s2ZFU4TndnWlp0TE4xczM1Ulo3VUYycWRaMnJNT2VQa3VQM1pMemd4bnpndXlvUVc3RmY5MzRBMEdJM2YtS1I3NjU0endHOGxobllNRXhhZXhhYlowblpHU215VWFteGR4RzBSNncyV1ozbE9ISmRLM0ViX1VXclZsejRKWUJRbnlqdFU?oc=5",
+  "source": "Enamplus",
+  "source_url": "https://enamplus.liputan6.com",
+  "published_at": "2026-12-26T15:01:59.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-27T00:15:40.910Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "12.01",
+      "nama": "Kabupaten Tapanuli Tengah",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,31 @@
+{
+  "guid": "CBMingFBVV95cUxNQjFZR0JlcjRUTGJrWDU0XzlrS25ZRWVrQUxua0NGVFlRWGJOZHEyNWRFeXFQMWp4bGF5eXNBYTlKLXlBcHhPSGw3VDNhbU9ULUJBZnBnV095R3hPX0JKMHVXLUtWMlRLMEcwaDB5Smhrb3lNbGZEOTM3c1BpY3R2THJBWGNsYTZ3UzdVUEVHOXJiZF85d2FVOHZiTC1rZw",
+  "title": "Banjir rendam 15 rumah dan jalan Lintas Sumbawa-Bima - ANTARA News Mataram",
+  "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNQjFZR0JlcjRUTGJrWDU0XzlrS25ZRWVrQUxua0NGVFlRWGJOZHEyNWRFeXFQMWp4bGF5eXNBYTlKLXlBcHhPSGw3VDNhbU9ULUJBZnBnV095R3hPX0JKMHVXLUtWMlRLMEcwaDB5Smhrb3lNbGZEOTM3c1BpY3R2THJBWGNsYTZ3UzdVUEVHOXJiZF85d2FVOHZiTC1rZw?oc=5",
+  "source": "ANTARA News Mataram",
+  "source_url": "https://mataram.antaranews.com",
+  "published_at": "2026-12-26T22:54:02.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-27T00:15:40.910Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "52.04",
+      "nama": "Kabupaten Sumbawa",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
