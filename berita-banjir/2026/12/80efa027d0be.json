@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivAFBVV95cUxNdWkxeTZybUFYMWJ6YXdpUTd4bTJfVTVxaU4wX0o0MXpZZDgzVVVqeHhmaDdhWktNbG0zbU1MZ1pzUFd4M1pnMm1GaEtZeFZmMEk4M2RXQlBvV24zUzNUNVE0X1NwNWk0eURGeVNvQTdyZG5ra1RWUF9wemtCRDdad1dOUElfck5IbGpLTl9XVlZKZ2RvUkRqSmpVZWVucjRiV2pZN2JkUTR1cTY3QTNyRFh4ZHNOMl82WDlQdA",
+  "title": "BWS Sumatera VI Kerahkan Pompa Tangani Banjir di Kerinci dan Sungai Penuh - Ditjen SDA",
+  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNdWkxeTZybUFYMWJ6YXdpUTd4bTJfVTVxaU4wX0o0MXpZZDgzVVVqeHhmaDdhWktNbG0zbU1MZ1pzUFd4M1pnMm1GaEtZeFZmMEk4M2RXQlBvV24zUzNUNVE0X1NwNWk0eURGeVNvQTdyZG5ra1RWUF9wemtCRDdad1dOUElfck5IbGpLTl9XVlZKZ2RvUkRqSmpVZWVucjRiV2pZN2JkUTR1cTY3QTNyRFh4ZHNOMl82WDlQdA?oc=5",
+  "source": "Ditjen SDA",
+  "source_url": "https://sda.pu.go.id",
+  "published_at": "2026-12-27T15:24:04.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-27T19:00:53.698Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "15.72",
+      "nama": "Kota Sungai Penuh",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.01",
+      "nama": "Kabupaten Kerinci",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

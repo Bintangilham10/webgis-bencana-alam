@@ -1,0 +1,21 @@
+{
+  "guid": "CBMikgFBVV95cUxQbGlrRWV1MFRaN2dZMzVuUFB2a1c0T3hsc0d6SnFwYmJSWkVwMnpaMjJoLWxpZDVGalFEaGNNWEMtSW1VNXlUUF9iN3dZQW5yMkRBSmNtRXJMM1RrblJ4dWNjNmw3aVdMRlV0aEp1Snc5VE92T1RNZ01pOVJRMmVMalN6NV9TZjI2dktSV2Zvc1ZPd9IBlwFBVV95cUxNVVo1NmhieDZBQ0ZsR25YZndISnZqN0t0bVZzTGJXQ0Y4aFFhMndZOHpIRzhmc3c5bEk1SkdaXzFQQ0VkNUtLdVE1SkwzcEdpS09CMkZJd3BjcmJDbG1CZ21BdHNoMy13QlBwdVpMSXFIdTNxbS1TWVI4Q2lhWWpzc0hNZDhldW5rUjBVaDlPX3g0OEt1TjVz",
+  "title": "Sejumlah Wilayah di Surabaya Tergenang Banjir - detikcom",
+  "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQbGlrRWV1MFRaN2dZMzVuUFB2a1c0T3hsc0d6SnFwYmJSWkVwMnpaMjJoLWxpZDVGalFEaGNNWEMtSW1VNXlUUF9iN3dZQW5yMkRBSmNtRXJMM1RrblJ4dWNjNmw3aVdMRlV0aEp1Snc5VE92T1RNZ01pOVJRMmVMalN6NV9TZjI2dktSV2Zvc1ZPd9IBlwFBVV95cUxNVVo1NmhieDZBQ0ZsR25YZndISnZqN0t0bVZzTGJXQ0Y4aFFhMndZOHpIRzhmc3c5bEk1SkdaXzFQQ0VkNUtLdVE1SkwzcEdpS09CMkZJd3BjcmJDbG1CZ21BdHNoMy13QlBwdVpMSXFIdTNxbS1TWVI4Q2lhWWpzc0hNZDhldW5rUjBVaDlPX3g0OEt1TjVz?oc=5",
+  "source": "detikcom",
+  "source_url": "https://www.detik.com",
+  "published_at": "2026-12-27T15:50:15.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-27T19:00:53.698Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.78",
+      "nama": "Kota Surabaya",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
