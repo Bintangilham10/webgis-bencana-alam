@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.27.05.35.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-27T11:40:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-27T11:50:00+07:00</effective>
+    <expires>2026-12-27T13:50:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 27 December 2026, 11:50 WIB di sebagian wilayah Jawa Timur, khususnya di REMBANG, SUKOREJO.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 27 December 2026, 13:50 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/27/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-7.689,112.772 -7.689,112.769 -7.711,112.752 -7.715,112.754 -7.740,112.720 -7.732,112.707 -7.735,112.700 -7.728,112.698 -7.725,112.689 -7.717,112.685 -7.695,112.699 -7.685,112.687 -7.682,112.688 -7.678,112.709 -7.672,112.716 -7.675,112.727 -7.669,112.731 -7.655,112.732 -7.642,112.757 -7.643,112.762 -7.656,112.768 -7.681,112.764 -7.689,112.772</polygon>
+      <polygon>-7.615,112.841 -7.630,112.838 -7.637,112.819 -7.648,112.820 -7.650,112.828 -7.662,112.828 -7.682,112.811 -7.689,112.794 -7.689,112.772 -7.681,112.764 -7.656,112.768 -7.643,112.762 -7.642,112.757 -7.621,112.763 -7.621,112.766 -7.620,112.773 -7.607,112.785 -7.612,112.792 -7.617,112.792 -7.603,112.812 -7.613,112.830 -7.615,112.841</polygon>
+    </area>
+  </info>
+</alert>
