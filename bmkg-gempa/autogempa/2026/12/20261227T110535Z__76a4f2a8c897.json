@@ -1,0 +1,19 @@
+{
+  "feed": "autogempa",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+  "first_seen_at": "2026-12-27T11:30:41.093Z",
+  "data": {
+    "Tanggal": "27 Des 2026",
+    "Jam": "18:05:35 WIB",
+    "DateTime": "2026-12-27T11:05:35+00:00",
+    "Coordinates": "-9.69,114.80",
+    "Lintang": "9.69 LS",
+    "Bujur": "114.80 BT",
+    "Magnitude": "4.4",
+    "Kedalaman": "10 km",
+    "Wilayah": "Pusat gempa berada di laut 110 km Barat Daya Kuta Selatan",
+    "Potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "Dirasakan": "II Kuta Selatan",
+    "Shakemap": "20261227180535.mmi.jpg"
+  }
+}
