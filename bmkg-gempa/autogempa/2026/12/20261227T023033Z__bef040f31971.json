@@ -1,0 +1,19 @@
+{
+  "feed": "autogempa",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+  "first_seen_at": "2026-12-27T02:45:37.635Z",
+  "data": {
+    "Tanggal": "27 Des 2026",
+    "Jam": "09:30:33 WIB",
+    "DateTime": "2026-12-27T02:30:33+00:00",
+    "Coordinates": "5.17,126.48",
+    "Lintang": "5.17 LU",
+    "Bujur": "126.48 BT",
+    "Magnitude": "5.4",
+    "Kedalaman": "10 km",
+    "Wilayah": "80 km BaratLaut PULAUKARATUNG-SULUT",
+    "Potensi": "Tidak berpotensi tsunami",
+    "Dirasakan": "",
+    "Shakemap": "20261227093317.mmi.jpg"
+  }
+}
