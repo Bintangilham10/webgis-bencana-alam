@@ -1,0 +1,21 @@
+{
+  "guid": "CBMia0FVX3lxTE9ZSFpXcU5BSlYwaVVzZnd0UmwzamlOUFhMNldEeFUwUzBZVjBhbmZndzNVbTY0NlNLUVZteUZEZW5zVnRQYnZhOTE3U082aVIycU50aVVRVm01c2RnRERFVW9qWm1HQnUyOTBR",
+  "title": "Banjir Landak Paksa 75 Keluarga Mengungsi - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9ZSFpXcU5BSlYwaVVzZnd0UmwzamlOUFhMNldEeFUwUzBZVjBhbmZndzNVbTY0NlNLUVZteUZEZW5zVnRQYnZhOTE3U082aVIycU50aVVRVm01c2RnRERFVW9qWm1HQnUyOTBR?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-27T09:04:44.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-27T09:45:39.052Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "61.08",
+      "nama": "Kabupaten Landak",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
