@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi0AFBVV95cUxONEpoY18wNjFmZnl5V1Q2ajdHNlBpMUJEdWx1QkdvUk9SdTc4SWl6dlZXV2xSY1RwcXhPYUFYM1MzTzFHc3FLenp0WjRHb1QtUTdDWmZvdmtNczRIc1RlMF82ay1NQkZGc0NDMUlFTENqMHJtcEZOMEpMLTlNX0tCM0lyeXdJQUQxRzdMMTFqaVJiT0RMYUdJZnJHbjBpdkFDWnZnMGhrWHJxODU2QUFVNDZ2OVozVnlGeXpOa3o0ZXVnUnNMaldKeWFOQ2UyeWNE",
+  "title": "Bandung Raya Masih Dirundung Masalah Klasik, Sampah, Macet, dan Banjir Terus Berulang - Pikiran Rakyat Koran",
+  "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxONEpoY18wNjFmZnl5V1Q2ajdHNlBpMUJEdWx1QkdvUk9SdTc4SWl6dlZXV2xSY1RwcXhPYUFYM1MzTzFHc3FLenp0WjRHb1QtUTdDWmZvdmtNczRIc1RlMF82ay1NQkZGc0NDMUlFTENqMHJtcEZOMEpMLTlNX0tCM0lyeXdJQUQxRzdMMTFqaVJiT0RMYUdJZnJHbjBpdkFDWnZnMGhrWHJxODU2QUFVNDZ2OVozVnlGeXpOa3o0ZXVnUnNMaldKeWFOQ2UyeWNE?oc=5",
+  "source": "Pikiran Rakyat Koran",
+  "source_url": "https://koran.pikiran-rakyat.com",
+  "published_at": "2026-12-27T22:00:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-27T22:15:55.300Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
