@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.27.14.64.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-27T21:07:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-27T21:10:00+08:00</effective>
+    <expires>2026-12-27T23:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 27 December 2026, 21:10 WITA di sebagian wilayah Kalimantan Timur, khususnya di KOTA BANGUN, MUARA KAMAN.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 27 December 2026, 23:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKT/2026/12/27/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Timur</areaDesc>
+      <polygon>-0.384,116.757 -0.401,116.762 -0.428,116.750 -0.447,116.735 -0.470,116.737 -0.483,116.731 -0.518,116.711 -0.529,116.699 -0.559,116.685 -0.571,116.674 -0.571,116.656 -0.542,116.643 -0.531,116.628 -0.493,116.618 -0.488,116.609 -0.493,116.584 -0.490,116.579 -0.467,116.578 -0.444,116.583 -0.431,116.578 -0.432,116.570 -0.420,116.549 -0.423,116.534 -0.416,116.531 -0.425,116.523 -0.417,116.516 -0.394,116.519 -0.386,116.532 -0.377,116.533 -0.364,116.541 -0.364,116.549 -0.353,116.563 -0.312,116.537 -0.274,116.535 -0.271,116.473 -0.210,116.461 -0.141,116.531 -0.121,116.556 -0.203,116.662 -0.282,116.750 -0.288,116.764 -0.290,116.779 -0.334,116.772 -0.352,116.740 -0.365,116.731 -0.373,116.731 -0.381,116.737 -0.384,116.757</polygon>
+      <polygon>0.614,116.987 0.614,116.992 0.501,117.041 0.343,117.170 0.323,117.180 0.310,117.181 0.284,117.184 0.197,117.162 0.188,117.155 0.144,117.148 0.135,117.150 0.107,117.151 0.075,117.145 -0.002,117.090 -0.011,117.088 -0.029,117.076 -0.044,117.074 -0.105,117.053 -0.139,117.015 -0.144,117.002 -0.138,116.954 -0.145,116.936 -0.155,116.932 -0.200,116.941 -0.207,116.939 -0.250,116.894 -0.269,116.865 -0.296,116.839 -0.296,116.815 -0.331,116.794 -0.361,116.784 -0.384,116.757 -0.381,116.737 -0.373,116.731 -0.365,116.731 -0.352,116.740 -0.334,116.772 -0.290,116.779 -0.288,116.764 -0.282,116.750 -0.203,116.662 -0.121,116.556 -0.094,116.528 -0.056,116.495 -0.027,116.488 -0.011,116.489 0.007,116.500 0.020,116.496 0.024,116.496 0.024,116.563 0.016,116.719 0.023,116.732 0.034,116.740 0.095,116.740 0.222,116.849 0.331,116.922 0.356,116.936 0.375,116.944 0.405,116.947 0.442,116.943 0.488,116.930 0.519,116.946 0.560,116.935 0.597,116.951 0.615,116.978 0.614,116.987</polygon>
+    </area>
+  </info>
+</alert>
