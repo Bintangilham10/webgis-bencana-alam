@@ -1,0 +1,38 @@
+{
+  "guid": "CBMiuwFBVV95cUxOYkxnaVVJSzR0aUxNNzhCZTZtOTVoM2E2TWROS2RpX3JoRVlSOXRFOUZnV3RNUVNTVjRCc3pjZXRJSXlwUFY4WERjMG0wN3lBaTl3blBXUi1pMnFFbFYzRUFKcS1ULThCV2dmM2ZNQjdPNlhBX1JQUmR2cjNMSV9OSHNIOXd5VkZoZE5QZE9obENDTmxVVlA5Y3FwUVItUVdjWkpEVFJ6TUR3NzA3VXpCekpEWDNLemJxWXdZ0gHAAUFVX3lxTFBDR2k4Y0JKVmpCY0JZNzZGNWRkelJsWFJfZTI1bWhnRjRodUMxSTVENjdkMmUtaG5panhDaHdzTl9mRUNwVExoZjl2dWpUVnRhS3E3VnBxT05kNTZHQVNkcTRES2RhV1h4Yks0a3RFVXFWN0kycTZ1UTlCcEhfa0gtcUdzSEcyV1QwMVp5aU8yYWV2eUllOVVJQ3lJTk9xTjhaMTJ3OER4QUptdFZ1QVUyUmNBWU95OTl3WWZMVlRsZA",
+  "title": "Banjir Terjang Dompu NTB, 15 Rumah Terendam dan Jalan Lintas Sumbawa-Bima Tergenang. - Koran Jakarta",
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOYkxnaVVJSzR0aUxNNzhCZTZtOTVoM2E2TWROS2RpX3JoRVlSOXRFOUZnV3RNUVNTVjRCc3pjZXRJSXlwUFY4WERjMG0wN3lBaTl3blBXUi1pMnFFbFYzRUFKcS1ULThCV2dmM2ZNQjdPNlhBX1JQUmR2cjNMSV9OSHNIOXd5VkZoZE5QZE9obENDTmxVVlA5Y3FwUVItUVdjWkpEVFJ6TUR3NzA3VXpCekpEWDNLemJxWXdZ0gHAAUFVX3lxTFBDR2k4Y0JKVmpCY0JZNzZGNWRkelJsWFJfZTI1bWhnRjRodUMxSTVENjdkMmUtaG5panhDaHdzTl9mRUNwVExoZjl2dWpUVnRhS3E3VnBxT05kNTZHQVNkcTRES2RhV1h4Yks0a3RFVXFWN0kycTZ1UTlCcEhfa0gtcUdzSEcyV1QwMVp5aU8yYWV2eUllOVVJQ3lJTk9xTjhaMTJ3OER4QUptdFZ1QVUyUmNBWU95OTl3WWZMVlRsZA?oc=5",
+  "source": "Koran Jakarta",
+  "source_url": "https://koran-jakarta.com",
+  "published_at": "2026-12-27T00:14:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-27T03:15:43.253Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "52.04",
+      "nama": "Kabupaten Sumbawa",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.05",
+      "nama": "Kabupaten Dompu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Nusa Tenggara Barat"
+  ]
+}
