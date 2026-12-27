@@ -1,0 +1,19 @@
+{
+  "feed": "autogempa",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+  "first_seen_at": "2026-12-27T04:15:57.731Z",
+  "data": {
+    "Tanggal": "27 Des 2026",
+    "Jam": "11:03:09 WIB",
+    "DateTime": "2026-12-27T04:03:09+00:00",
+    "Coordinates": "-3.12,127.17",
+    "Lintang": "3.12 LS",
+    "Bujur": "127.17 BT",
+    "Magnitude": "5.2",
+    "Kedalaman": "10 km",
+    "Wilayah": "17 km TimurLaut BURU-MALUKU",
+    "Potensi": "Tidak berpotensi tsunami",
+    "Dirasakan": "",
+    "Shakemap": "20261227110557.mmi.jpg"
+  }
+}
