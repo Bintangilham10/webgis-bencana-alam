@@ -1,0 +1,40 @@
+{
+  "guid": "CBMizwFBVV95cUxOYmtISW1aYmF2a0RhNUtrRXlITDFsOXlWa2RNWk1oeENqdmF4YXZJYUc0eXpiR0NDLUlGaDNGYnF3MGpTZURsMWQ2b3Vzc2w4T2dPN1k1ZTI5dzRjeGNTT2dUUFp1eW5NdkNCZjFGUlBrN1BRLTVScjNQcHFVMmUyczhzMzR3anJZMG1VTnRZYXh2N1VodFN2X20zNzh4bGQxcTZLS0VUeHVETVloZ21mMTBxYWRMazdpMzczYnZqYlBkVEdLT3QtQ3o5TmpNbzQ",
+  "title": "Jalan Sungai Penuh-Pesisir Selatan KM 34 penghubung Jambi-Sumbar-Bengkulu putus akibat longsor - ANTARA News",
+  "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOYmtISW1aYmF2a0RhNUtrRXlITDFsOXlWa2RNWk1oeENqdmF4YXZJYUc0eXpiR0NDLUlGaDNGYnF3MGpTZURsMWQ2b3Vzc2w4T2dPN1k1ZTI5dzRjeGNTT2dUUFp1eW5NdkNCZjFGUlBrN1BRLTVScjNQcHFVMmUyczhzMzR3anJZMG1VTnRZYXh2N1VodFN2X20zNzh4bGQxcTZLS0VUeHVETVloZ21mMTBxYWRMazdpMzczYnZqYlBkVEdLT3QtQ3o5TmpNbzQ?oc=5",
+  "source": "ANTARA News",
+  "source_url": "https://www.antaranews.com",
+  "published_at": "2026-12-27T09:41:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-27T13:00:48.333Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.01",
+      "nama": "Kabupaten Pesisir Selatan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.72",
+      "nama": "Kota Sungai Penuh",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "17.71",
+      "nama": "Kota Bengkulu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi",
+    "Bengkulu",
+    "Sumatera Barat"
+  ]
+}

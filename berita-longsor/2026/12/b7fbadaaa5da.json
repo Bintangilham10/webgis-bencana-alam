@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiuAFBVV95cUxNWGhnY2NpOVZHZzRLVnNBZ1MyTzh4M0tfQkUwRjRSandEdVNSV2FPQ25kMWxXLThaT3ZITXBZeDNpTEVGRFplR1dIeTdRQTlBUVFIVkFSbkc3eHNmYzREbGJYRS01ejJkN3gxSmJvZUhodDF6NndweUppNUlpTHlvY2l2MGpadEtyQno3eEN1MTVXcXBZZVhXNFZFYWRDT1RJdkJ4NFBCMTdFdExwMVQxWkxYUWg4Xzl4",
+  "title": "Jalan Sungai Penuh-Pesisir Selatan putus akibat terimbun materian longsor - ANTARA News Sumbar",
+  "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWGhnY2NpOVZHZzRLVnNBZ1MyTzh4M0tfQkUwRjRSandEdVNSV2FPQ25kMWxXLThaT3ZITXBZeDNpTEVGRFplR1dIeTdRQTlBUVFIVkFSbkc3eHNmYzREbGJYRS01ejJkN3gxSmJvZUhodDF6NndweUppNUlpTHlvY2l2MGpadEtyQno3eEN1MTVXcXBZZVhXNFZFYWRDT1RJdkJ4NFBCMTdFdExwMVQxWkxYUWg4Xzl4?oc=5",
+  "source": "ANTARA News Sumbar",
+  "source_url": "https://sumbar.antaranews.com",
+  "published_at": "2026-12-27T11:20:30.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-27T13:00:48.333Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.01",
+      "nama": "Kabupaten Pesisir Selatan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.72",
+      "nama": "Kota Sungai Penuh",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

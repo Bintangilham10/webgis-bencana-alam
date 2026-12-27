@@ -1,0 +1,26 @@
+{
+  "guid": "CBMigwFBVV95cUxQbzdLbEp0dFBrRTUtVDkzcHRhSXJJVlhOclZfODBEMEJkcUk0NTNrMEtiQjJ0NDMwNTZDRzJQSkR2Tm9adHMxaVNacnQ2ZzgtYkhOdDZBSTZlNTBkSmNKclYxaXlSNWRCOTVwcnFNMzNQVU54TkRQSkNVUEtqMGJtVlV4RdIBiAFBVV95cUxPVm1NekRoenM3WlF6dVBhd0JEZzJib1JNR21UWUtVU2wzaHlNV1ByQzdIQXJ5VU5qb1ZXcmhsYlVFUXgxN0hiXzFBT0xlTlVoMGxla3FLclpHcW56UzRXdEFENVFBM0s1ejhzWmtlMEhKSU13RVgxbWp6UGZ2b2JpdEFOUDg0Q0tj",
+  "title": "Banjir di Kerinci dan Sungai Penuh - ANTARA Foto",
+  "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQbzdLbEp0dFBrRTUtVDkzcHRhSXJJVlhOclZfODBEMEJkcUk0NTNrMEtiQjJ0NDMwNTZDRzJQSkR2Tm9adHMxaVNacnQ2ZzgtYkhOdDZBSTZlNTBkSmNKclYxaXlSNWRCOTVwcnFNMzNQVU54TkRQSkNVUEtqMGJtVlV4RdIBiAFBVV95cUxPVm1NekRoenM3WlF6dVBhd0JEZzJib1JNR21UWUtVU2wzaHlNV1ByQzdIQXJ5VU5qb1ZXcmhsYlVFUXgxN0hiXzFBT0xlTlVoMGxla3FLclpHcW56UzRXdEFENVFBM0s1ejhzWmtlMEhKSU13RVgxbWp6UGZ2b2JpdEFOUDg0Q0tj?oc=5",
+  "source": "ANTARA Foto",
+  "source_url": "https://www.antarafoto.com",
+  "published_at": "2026-12-27T08:43:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-27T13:00:48.333Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "15.72",
+      "nama": "Kota Sungai Penuh",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.01",
+      "nama": "Kabupaten Kerinci",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
