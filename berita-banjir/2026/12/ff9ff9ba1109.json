@@ -1,0 +1,26 @@
+{
+  "guid": "CBMihwFBVV95cUxORzBkRDlwUF96NjZzMW1nQjdLeW1uVzE3RTFlOVk5RUQ0dlJrWURnRUpLMHlyNDg1TGdZSUMzUmp5amp4WGFzd2o2NTVITWFaeUFxQzZCbTNVOWVqamQ0czNoLXA4SEYwclJuTzVxdExLWDZPdEJBeEhWbnpFVXJ2RmFRa0gzd00",
+  "title": "24 Kecamatan di Cirebon Rawan Banjir dan Angin Kencang - Fajar Cirebon",
+  "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxORzBkRDlwUF96NjZzMW1nQjdLeW1uVzE3RTFlOVk5RUQ0dlJrWURnRUpLMHlyNDg1TGdZSUMzUmp5amp4WGFzd2o2NTVITWFaeUFxQzZCbTNVOWVqamQ0czNoLXA4SEYwclJuTzVxdExLWDZPdEJBeEhWbnpFVXJ2RmFRa0gzd00?oc=5",
+  "source": "Fajar Cirebon",
+  "source_url": "https://fajarcirebon.com",
+  "published_at": "2026-12-27T03:49:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-27T06:30:49.815Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.09",
+      "nama": "Kabupaten Cirebon",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.74",
+      "nama": "Kota Cirebon",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
