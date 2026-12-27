@@ -1,0 +1,26 @@
+{
+  "guid": "CBMickFVX3lxTFBtYUFCOVEwMUh0aVQwVEdtSGVYazIxbFNBbHFvbzlHT1FmNFJPZWRNMHBQem1wX3pZcnZhRHlSZlZ1VERiVUNBLUt0ekRnNldGVFk0bDF5Y2RscEU0S0J6UGdmNmR3SXhTbkNIZlZyQ3MwZw",
+  "title": "Enam Ruas Jalan Pasuruan Berisiko Terendam saat Libur Tahun Baru - MediaKompeten",
+  "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBtYUFCOVEwMUh0aVQwVEdtSGVYazIxbFNBbHFvbzlHT1FmNFJPZWRNMHBQem1wX3pZcnZhRHlSZlZ1VERiVUNBLUt0ekRnNldGVFk0bDF5Y2RscEU0S0J6UGdmNmR3SXhTbkNIZlZyQ3MwZw?oc=5",
+  "source": "MediaKompeten",
+  "source_url": "https://www.mediakompeten.co.id",
+  "published_at": "2026-12-27T14:18:07.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-27T16:00:50.395Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

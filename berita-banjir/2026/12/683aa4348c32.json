@@ -1,0 +1,26 @@
+{
+  "guid": "CBMimwFBVV95cUxNOWc5Uy1CS0pQZVc1dXZKRDdWVmIyaGtSQUxheWJPRzh2dlVLMWNuMEJpRFR6b3pxbngxWEg2MjlwMHZuOXhPX2l1LWpfc1ZFVXZ5Ny05cWxyWm81SW4ydjJpV09fQlRUWjh2MVpXQndtMzR5aS1tT3RydTc5QlRCU2RwVWp3R3RMV0pMQ1FuUWhqdHBJX2JDSXlZYw",
+  "title": "Banjir Masih Rendam Lima Kecamatan di Pasuruan, 2.000 Rumah Terdampak - Radar Bangsa",
+  "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNOWc5Uy1CS0pQZVc1dXZKRDdWVmIyaGtSQUxheWJPRzh2dlVLMWNuMEJpRFR6b3pxbngxWEg2MjlwMHZuOXhPX2l1LWpfc1ZFVXZ5Ny05cWxyWm81SW4ydjJpV09fQlRUWjh2MVpXQndtMzR5aS1tT3RydTc5QlRCU2RwVWp3R3RMV0pMQ1FuUWhqdHBJX2JDSXlZYw?oc=5",
+  "source": "Radar Bangsa",
+  "source_url": "https://radarbangsa.co.id",
+  "published_at": "2026-12-27T13:07:48.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-27T16:00:50.395Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

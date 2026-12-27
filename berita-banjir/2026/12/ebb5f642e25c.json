@@ -1,0 +1,26 @@
+{
+  "guid": "CBMickFVX3lxTE9UV0hrVjRiOWxOT3hHT3RhSG9GWUlXTnZNb1FOdHdKTWJYWE85eExCNllHYi1ieEVtWi1YdUVQbEQ0ODREMlNVQlVSZXVPRXlGUmhuQjhiMEsycGoyTm80YldrLS16U2tnZ0NuVXJpMDhYQQ",
+  "title": "Banjir di Kerinci dan Sungai Penuh - Akurat.co",
+  "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9UV0hrVjRiOWxOT3hHT3RhSG9GWUlXTnZNb1FOdHdKTWJYWE85eExCNllHYi1ieEVtWi1YdUVQbEQ0ODREMlNVQlVSZXVPRXlGUmhuQjhiMEsycGoyTm80YldrLS16U2tnZ0NuVXJpMDhYQQ?oc=5",
+  "source": "Akurat.co",
+  "source_url": "https://akurat.co",
+  "published_at": "2026-12-27T13:42:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-27T16:00:50.395Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "15.72",
+      "nama": "Kota Sungai Penuh",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.01",
+      "nama": "Kabupaten Kerinci",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

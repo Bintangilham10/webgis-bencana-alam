@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiowFBVV95cUxQMHBHbTlod2pfM2VYTG9sNzhVQ2R3ckM1SjVDcWxvYUZVQmJjemQ5WEFfRURUUGV2ei1JRkdrSmY1QWFZVTlFVm9sVjVnZ2xPcWVtMnlWM29iVHExRlRsWWtYb0JHYmFOOWd3TWJISHFpVDh5SWxFbnJqX3dXbjZ1WTNsckZ3QjhIZFFlWUJQY2dpTTNNR2hjcWRSc1A0dGVvMDY0",
+  "title": "Waspada Jalan Raya Rawan Banjir di Pasuruan Saat Libur Tahun Baru - Akurat Jatim",
+  "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQMHBHbTlod2pfM2VYTG9sNzhVQ2R3ckM1SjVDcWxvYUZVQmJjemQ5WEFfRURUUGV2ei1JRkdrSmY1QWFZVTlFVm9sVjVnZ2xPcWVtMnlWM29iVHExRlRsWWtYb0JHYmFOOWd3TWJISHFpVDh5SWxFbnJqX3dXbjZ1WTNsckZ3QjhIZFFlWUJQY2dpTTNNR2hjcWRSc1A0dGVvMDY0?oc=5",
+  "source": "Akurat Jatim",
+  "source_url": "https://jatim.akurat.co",
+  "published_at": "2026-12-27T14:27:33.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-27T16:00:50.395Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

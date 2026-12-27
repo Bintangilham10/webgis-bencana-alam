@@ -1,0 +1,26 @@
+{
+  "guid": "CBMimgFBVV95cUxQenNfWmdoVkgtWmhTNzJNai1rVlAwNmNSWWZLbFk1TS14aExjRXlqYjJJV292U2VBdk9JWC1IS3NDdFJtTGRrSl9SNnFTOGFralozMXNJQ0xQVjVNcHBBQ1R3MHNpRlEyVGh1MDIzNUctbWJTcTRTek1za3FfcGJqd3FUQkpiTlNDSWpnUnZnbURFX21qUjZOMWpR0gGfAUFVX3lxTE8xT0ItS2VJN1JyRzBGd18zdU1XdjBubENLaml6MXh1TG1CTE9kbFAyUXpXdTBVZGJURkF0MXVUWUt0eVZzZXZzSm1aNWJ6YTgxNVl5UFU1RlhRckE4OXNtUklVWk8xQW5OTmlHdFZUUEN5NzBNS0pueE50TVplLUYwUjhHNmlpWDQxelVXZDVkNDNoYlJQdjcyeE0zSWpJWQ",
+  "title": "Lebih dari 2 Ribu Rumah di Pasuruan Masih Terendam Banjir - VIVA Jatim",
+  "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQenNfWmdoVkgtWmhTNzJNai1rVlAwNmNSWWZLbFk1TS14aExjRXlqYjJJV292U2VBdk9JWC1IS3NDdFJtTGRrSl9SNnFTOGFralozMXNJQ0xQVjVNcHBBQ1R3MHNpRlEyVGh1MDIzNUctbWJTcTRTek1za3FfcGJqd3FUQkpiTlNDSWpnUnZnbURFX21qUjZOMWpR0gGfAUFVX3lxTE8xT0ItS2VJN1JyRzBGd18zdU1XdjBubENLaml6MXh1TG1CTE9kbFAyUXpXdTBVZGJURkF0MXVUWUt0eVZzZXZzSm1aNWJ6YTgxNVl5UFU1RlhRckE4OXNtUklVWk8xQW5OTmlHdFZUUEN5NzBNS0pueE50TVplLUYwUjhHNmlpWDQxelVXZDVkNDNoYlJQdjcyeE0zSWpJWQ?oc=5",
+  "source": "VIVA Jatim",
+  "source_url": "https://jatim.viva.co.id",
+  "published_at": "2026-12-27T14:05:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-27T16:00:50.395Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
