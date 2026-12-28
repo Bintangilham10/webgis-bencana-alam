@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.28.22.62.013</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-29T04:00:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-29T04:10:00+07:00</effective>
+    <expires>2026-12-29T06:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Tengah</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 29 December 2026, 04:10 WIB di sebagian wilayah Kalimantan Tengah, khususnya di MANDAU TALAWANG, SUNGAI BABUAT.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 29 December 2026, 06:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKG/2026/12/29/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Tengah</areaDesc>
+      <polygon>-0.695,114.110 -0.758,114.124 -0.783,114.134 -0.799,114.156 -0.812,114.184 -0.814,114.184 -0.815,114.072 -0.854,114.074 -0.857,113.958 -0.833,113.831 -0.806,113.838 -0.753,113.831 -0.753,113.844 -0.454,113.842 -0.458,113.885 -0.469,113.902 -0.465,113.907 -0.466,113.921 -0.458,113.929 -0.405,113.928 -0.386,113.943 -0.375,113.973 -0.381,113.991 -0.416,114.012 -0.484,114.029 -0.541,114.061 -0.610,114.075 -0.695,114.110</polygon>
+      <polygon>-0.404,114.437 -0.450,114.452 -0.473,114.450 -0.515,114.426 -0.594,114.391 -0.620,114.383 -0.652,114.385 -0.666,114.369 -0.668,114.334 -0.662,114.315 -0.651,114.313 -0.647,114.297 -0.634,114.292 -0.610,114.296 -0.599,114.285 -0.588,114.287 -0.554,114.266 -0.540,114.262 -0.496,114.296 -0.454,114.323 -0.423,114.334 -0.395,114.357 -0.404,114.437</polygon>
+    </area>
+  </info>
+</alert>
