@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.28.12.82.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-28T20:30:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-28T21:00:00+09:00</effective>
+    <expires>2026-12-28T23:00:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Maluku Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 28 December 2026, 21:00 WIT di sebagian wilayah Maluku Utara, khususnya di OBA UTARA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 28 December 2026, 23:00 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CMU/2026/12/28/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Maluku Utara</areaDesc>
+      <polygon>0.759,127.731 0.756,127.736 0.758,127.751 0.752,127.757 0.742,127.757 0.734,127.765 0.707,127.768 0.690,127.782 0.672,127.782 0.643,127.792 0.636,127.791 0.619,127.778 0.620,127.768 0.636,127.761 0.637,127.756 0.632,127.750 0.634,127.742 0.642,127.740 0.649,127.743 0.655,127.735 0.655,127.726 0.642,127.724 0.634,127.710 0.640,127.696 0.663,127.671 0.657,127.653 0.648,127.645 0.647,127.633 0.638,127.631 0.630,127.616 0.619,127.615 0.618,127.612 0.627,127.605 0.638,127.613 0.644,127.609 0.645,127.568 0.649,127.559 0.655,127.556 0.651,127.545 0.654,127.540 0.685,127.551 0.731,127.548 0.754,127.576 0.758,127.594 0.751,127.600 0.763,127.603 0.773,127.599 0.779,127.603 0.783,127.615 0.790,127.618 0.784,127.623 0.778,127.622 0.768,127.639 0.769,127.647 0.776,127.653 0.776,127.658 0.770,127.671 0.759,127.684 0.756,127.700 0.763,127.705 0.764,127.715 0.759,127.731</polygon>
+    </area>
+  </info>
+</alert>
