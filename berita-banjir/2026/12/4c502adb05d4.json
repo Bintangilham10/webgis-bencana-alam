@@ -1,0 +1,26 @@
+{
+  "guid": "CBMipwFBVV95cUxQZEh1TXpqMnBaWWl5VVZyVzZFaDkwRFhjNmNMYlRQVHBJYVVubTVCeVVOOTgxU2R2a1BzNTltZTRjZWNVR3VqaGt2RkNfVnprOW9BYVliRlFWSUtRMHNuZVlZdktXNXlXdlFLcTlLUEhTRmN3bTdPLVhXU21RTWZmNk9wTnNKR0pXRmZCbVFyN2ZESXFYZ29ZQ3RjNkRlb1VTVzZmbGFROA",
+  "title": "Pemkot Semarang Tangani Banjir, Longsor, Pohon Tumbang di Beberapa Wilayah - SuaraBaru.id",
+  "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZEh1TXpqMnBaWWl5VVZyVzZFaDkwRFhjNmNMYlRQVHBJYVVubTVCeVVOOTgxU2R2a1BzNTltZTRjZWNVR3VqaGt2RkNfVnprOW9BYVliRlFWSUtRMHNuZVlZdktXNXlXdlFLcTlLUEhTRmN3bTdPLVhXU21RTWZmNk9wTnNKR0pXRmZCbVFyN2ZESXFYZ29ZQ3RjNkRlb1VTVzZmbGFROA?oc=5",
+  "source": "SuaraBaru.id",
+  "source_url": "https://suarabaru.id",
+  "published_at": "2026-12-28T15:10:01.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-28T17:15:45.964Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

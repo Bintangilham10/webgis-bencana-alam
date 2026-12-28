@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiwAFBVV95cUxNWWdTaUh5NXB6bERzcUJ5VTEzd1F3Sk10N3B1eGxnQ0ZoQVJfWkdRX0tfbS1Ya3JqbUxkU3I4dDUxbV9reFJmVDhJVTBlYVpUMGJqb2Nvb0JXdnlKUy1BRmFrWlFudS0zcGNKd0Ztc0xNWlFJbFJPSTFXZWlCa3ROVXFmeDB1N3JDMTZESW1pckFyMlBHZUtPaktCTEhxYThFTG1iLUhxTV9mb1VhZzlTbXB6VjlCSUhjX2lmZlFfblM",
+  "title": "Cuaca Ekstrem, BPBD Sebut Surabaya Selatan jadi Wilayah dengan Potensi Banjir Tertinggi - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWWdTaUh5NXB6bERzcUJ5VTEzd1F3Sk10N3B1eGxnQ0ZoQVJfWkdRX0tfbS1Ya3JqbUxkU3I4dDUxbV9reFJmVDhJVTBlYVpUMGJqb2Nvb0JXdnlKUy1BRmFrWlFudS0zcGNKd0Ztc0xNWlFJbFJPSTFXZWlCa3ROVXFmeDB1N3JDMTZESW1pckFyMlBHZUtPaktCTEhxYThFTG1iLUhxTV9mb1VhZzlTbXB6VjlCSUhjX2lmZlFfblM?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://regional.kompas.com",
+  "published_at": "2026-12-28T12:21:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-28T17:15:45.964Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "35.78",
+      "nama": "Kota Surabaya",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
