@@ -1,0 +1,26 @@
+{
+  "guid": "CBMirAFBVV95cUxQb1FuSHJWODVncjdmd2pDeUpfak4tbXRFWFg2cUZTS01mNUwtbGVNck5hV0JEWUhFNzhKRjhUMVMxQkNsNDZLY1B3UzZxeHdYcWV5LTNPelVtOGVRTzJNTGkzOXcyZ2JUS19BZmNYSXkwVkR5Y1Y3LWUxX0ViZ0pIMHA1X2VxakZsNU5yeDlQeWlTLTAteVFsaWhHSFhDYU0zaWZGTGlwMHc3b2o00gGyAUFVX3lxTE1TQjhyRG1JS2Q1cnkwQkdDWEZ1SlhjbTh5TnktT3plV3hUVzRmWkFVc2FxVlFBSnBWN2JEV0ZpX0dlVGhaMVl3ZGJCZF9HQmlMOFU4cUV3b0thcjdsczlfcV9mVmI3RGRTY09acXRjUlJ5WmJIbkszQ0V5em5FbUxmc2NfUGJqYXlqNXlvZFNsREstSWozbDFGbndYYVVKVm5WdE1lNi10ZlptZng1RHBIWVE",
+  "title": "Jalan Raya Modongan Mojokerto Terendam Banjir Luapan - Radar Mojokerto",
+  "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQb1FuSHJWODVncjdmd2pDeUpfak4tbXRFWFg2cUZTS01mNUwtbGVNck5hV0JEWUhFNzhKRjhUMVMxQkNsNDZLY1B3UzZxeHdYcWV5LTNPelVtOGVRTzJNTGkzOXcyZ2JUS19BZmNYSXkwVkR5Y1Y3LWUxX0ViZ0pIMHA1X2VxakZsNU5yeDlQeWlTLTAteVFsaWhHSFhDYU0zaWZGTGlwMHc3b2o00gGyAUFVX3lxTE1TQjhyRG1JS2Q1cnkwQkdDWEZ1SlhjbTh5TnktT3plV3hUVzRmWkFVc2FxVlFBSnBWN2JEV0ZpX0dlVGhaMVl3ZGJCZF9HQmlMOFU4cUV3b0thcjdsczlfcV9mVmI3RGRTY09acXRjUlJ5WmJIbkszQ0V5em5FbUxmc2NfUGJqYXlqNXlvZFNsREstSWozbDFGbndYYVVKVm5WdE1lNi10ZlptZng1RHBIWVE?oc=5",
+  "source": "Radar Mojokerto",
+  "source_url": "https://radarmojokerto.jawapos.com",
+  "published_at": "2026-12-28T23:07:08.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-28T23:45:47.648Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.16",
+      "nama": "Kabupaten Mojokerto",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.76",
+      "nama": "Kota Mojokerto",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
