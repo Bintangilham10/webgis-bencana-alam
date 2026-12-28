@@ -1,0 +1,28 @@
+{
+  "guid": "CBMizwFBVV95cUxPMXp3U2dULUdDTF9XeHFtM2h3MVhiaGx2TURBdTMzSVVDRDB4bFl1c2ZiaHNHVG9jZFBhMXZPUG93bWsybUMxbjRKLXE3dHBJbWFrbGgxOGJZaDQ1ZTRMLXROX2s2V2dBUWVIWmVabzFLWkdPVlgwQVVES0dnY3ItdjZXY21sSU12ZEJXUWlnemdRblVUdXJQNmdDSDE5dXNURjFiVmQtcFpiNmc2b25LMWhzUnRnYXdWVVJmVF9nTVNONUVjQzhiUHNxUHpnQjA",
+  "title": "Brimob Polda Sumut Buka Akses Jalan Kota Sibolga-Padangsidimpuan yang Terputus Akibat Longsor - Tribratanews",
+  "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPMXp3U2dULUdDTF9XeHFtM2h3MVhiaGx2TURBdTMzSVVDRDB4bFl1c2ZiaHNHVG9jZFBhMXZPUG93bWsybUMxbjRKLXE3dHBJbWFrbGgxOGJZaDQ1ZTRMLXROX2s2V2dBUWVIWmVabzFLWkdPVlgwQVVES0dnY3ItdjZXY21sSU12ZEJXUWlnemdRblVUdXJQNmdDSDE5dXNURjFiVmQtcFpiNmc2b25LMWhzUnRnYXdWVVJmVF9nTVNONUVjQzhiUHNxUHpnQjA?oc=5",
+  "source": "Tribratanews",
+  "source_url": "https://tribratanews.polri.go.id",
+  "published_at": "2026-12-27T23:06:30.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-28T07:45:47.756Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "12.73",
+      "nama": "Kota Sibolga",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "12.77",
+      "nama": "Kota Padangsidimpuan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Sumatera Utara"
+  ]
+}

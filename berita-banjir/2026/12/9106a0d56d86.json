@@ -1,0 +1,26 @@
+{
+  "guid": "CBMib0FVX3lxTE1qekVveWZRNmdVZ3M1cjZNNFFoNjJZa3dLdTNhY2c3bVdhTmhkU29xd2c1Mng3aXlXaDVubWZkckE1LUJPMXZubVlvTkxrSmNRazdjcTZYNHZ3cWM2cURHWUxLZk5mVGVPZi13dC1XVQ",
+  "title": "126 Keluarga Terdampak Banjir di Solok - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1qekVveWZRNmdVZ3M1cjZNNFFoNjJZa3dLdTNhY2c3bVdhTmhkU29xd2c1Mng3aXlXaDVubWZkckE1LUJPMXZubVlvTkxrSmNRazdjcTZYNHZ3cWM2cURHWUxLZk5mVGVPZi13dC1XVQ?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-28T07:31:10.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-28T07:45:47.756Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.02",
+      "nama": "Kabupaten Solok",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.72",
+      "nama": "Kota Solok",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

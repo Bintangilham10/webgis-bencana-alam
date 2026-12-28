@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiwwFBVV95cUxNU2drdHd2RGZ3Tzd4Sm92ZFFhcjRxb0FfU05iYm9NWWN6cGt2a3c2YVJkbmxZRFRrRHRCbFlXQ2w2QXE0R3UyNWd2bm1KakllRERhajJTS3U2OTBTb3JKOXJaSV9OTG94YXZCcmxGakNfMERvdFVXUUlPSkVORVZzLXo2VFFucWotTW9WNmJYLWJaYVQ5YVN6SEU5R0VFYnM0LU5mLU9YaVNYTnFCekU0eF9vVV81cXlHZDF5Zy1jT2FIRmc",
+  "title": "Banjir Beruntun Bima-Dompu Sepanjang Desember, Ribuan Rumah dan Jalan Terdampak - NTBSatu",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNU2drdHd2RGZ3Tzd4Sm92ZFFhcjRxb0FfU05iYm9NWWN6cGt2a3c2YVJkbmxZRFRrRHRCbFlXQ2w2QXE0R3UyNWd2bm1KakllRERhajJTS3U2OTBTb3JKOXJaSV9OTG94YXZCcmxGakNfMERvdFVXUUlPSkVORVZzLXo2VFFucWotTW9WNmJYLWJaYVQ5YVN6SEU5R0VFYnM0LU5mLU9YaVNYTnFCekU0eF9vVV81cXlHZDF5Zy1jT2FIRmc?oc=5",
+  "source": "NTBSatu",
+  "source_url": "https://ntbsatu.com",
+  "published_at": "2026-12-28T03:10:06.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-28T07:45:47.756Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "52.05",
+      "nama": "Kabupaten Dompu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

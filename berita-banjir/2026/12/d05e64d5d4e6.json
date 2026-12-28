@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi6AFBVV95cUxOd2xTN0tOMWNWYmZPa0tRVE00ZU1VR2VjRk1kSklfOGt6cGJWal9DdEJJR0lwZWUxVFFITE1fTFpjN0tYaG8wWmZvYndrMllULUlEc1B4OWpFM0YxRk1qUEF5LXRTOVktY1ZtaHRGQjBTMFVJZkhXd1NPd1RMTG9PU0p0LXZNbTZFWkItXzdNSDEzQ25ORWxmVmZMdGZLdHlHRXc2WWhuM3BBME1Nb1l4NGV0cmF4SXhYaFJTTzNqNDV5dWg2RmtEWXZONjk4OGhPYTI0NEdLMy1IUktlQ0g4YkVmaUFic2lt",
+  "title": "Percepat Penanganan Banjir, Pemkot Serang Sosialisasikan Pembongkaran Lima Bangunan Liar di Atas Saluran Drainase - PPID Kota Serang",
+  "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOd2xTN0tOMWNWYmZPa0tRVE00ZU1VR2VjRk1kSklfOGt6cGJWal9DdEJJR0lwZWUxVFFITE1fTFpjN0tYaG8wWmZvYndrMllULUlEc1B4OWpFM0YxRk1qUEF5LXRTOVktY1ZtaHRGQjBTMFVJZkhXd1NPd1RMTG9PU0p0LXZNbTZFWkItXzdNSDEzQ25ORWxmVmZMdGZLdHlHRXc2WWhuM3BBME1Nb1l4NGV0cmF4SXhYaFJTTzNqNDV5dWg2RmtEWXZONjk4OGhPYTI0NEdLMy1IUktlQ0g4YkVmaUFic2lt?oc=5",
+  "source": "PPID Kota Serang",
+  "source_url": "https://ppid.serangkota.go.id",
+  "published_at": "2026-12-28T06:00:50.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-28T07:45:47.756Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "36.04",
+      "nama": "Kabupaten Serang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "36.73",
+      "nama": "Kota Serang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
