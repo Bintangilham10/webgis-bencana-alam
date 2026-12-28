@@ -1,0 +1,17 @@
+{
+  "feed": "gempadirasakan",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json",
+  "first_seen_at": "2026-12-28T19:00:56.441Z",
+  "data": {
+    "Tanggal": "29 Des 2026",
+    "Jam": "01:45:30 WIB",
+    "DateTime": "2026-12-28T18:45:30+00:00",
+    "Coordinates": "0.57,126.82",
+    "Lintang": "0.57 LU",
+    "Bujur": "126.82 BT",
+    "Magnitude": "4.7",
+    "Kedalaman": "14 km",
+    "Wilayah": "Pusat gempa berada di laut 65 km barat Ternate",
+    "Dirasakan": "III Ternate, III Tidore"
+  }
+}
