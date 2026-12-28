@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.28.06.13.003</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-28T13:20:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-28T13:30:00+07:00</effective>
+    <expires>2026-12-28T15:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sumatera Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 28 December 2026, 13:30 WIB di sebagian wilayah Sumatera Barat, khususnya di BATANG KAPAS, IV JURAI, SUTERA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 28 December 2026, 15:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSB/2026/12/28/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sumatera Barat</areaDesc>
+      <polygon>-1.274,100.798 -1.302,100.756 -1.332,100.730 -1.386,100.703 -1.423,100.700 -1.456,100.690 -1.478,100.675 -1.507,100.669 -1.523,100.652 -1.517,100.644 -1.519,100.621 -1.507,100.624 -1.500,100.622 -1.494,100.617 -1.488,100.598 -1.442,100.562 -1.423,100.584 -1.416,100.582 -1.414,100.562 -1.410,100.559 -1.398,100.566 -1.394,100.577 -1.396,100.586 -1.392,100.592 -1.382,100.586 -1.382,100.580 -1.360,100.598 -1.368,100.606 -1.368,100.626 -1.372,100.634 -1.371,100.650 -1.364,100.665 -1.306,100.688 -1.276,100.716 -1.235,100.807 -1.248,100.809 -1.261,100.801 -1.274,100.798</polygon>
+      <polygon>-1.200,100.799 -1.205,100.801 -1.221,100.796 -1.235,100.807 -1.276,100.716 -1.306,100.688 -1.364,100.665 -1.371,100.650 -1.372,100.634 -1.368,100.626 -1.368,100.606 -1.360,100.598 -1.382,100.580 -1.374,100.580 -1.372,100.571 -1.375,100.563 -1.372,100.561 -1.365,100.563 -1.368,100.569 -1.358,100.575 -1.344,100.566 -1.337,100.568 -1.313,100.548 -1.309,100.536 -1.292,100.555 -1.264,100.548 -1.256,100.552 -1.234,100.576 -1.229,100.594 -1.218,100.614 -1.197,100.639 -1.196,100.693 -1.184,100.702 -1.171,100.740 -1.154,100.737 -1.163,100.756 -1.158,100.764 -1.160,100.774 -1.174,100.778 -1.200,100.799</polygon>
+      <polygon>-1.389,100.491 -1.399,100.491 -1.387,100.483 -1.389,100.491</polygon>
+      <polygon>-1.320,100.876 -1.329,100.885 -1.330,100.896 -1.341,100.892 -1.360,100.906 -1.374,100.910 -1.378,100.909 -1.380,100.898 -1.386,100.894 -1.399,100.888 -1.413,100.841 -1.436,100.825 -1.439,100.818 -1.452,100.813 -1.458,100.805 -1.463,100.788 -1.470,100.781 -1.501,100.760 -1.522,100.755 -1.531,100.745 -1.540,100.740 -1.551,100.741 -1.571,100.754 -1.624,100.753 -1.633,100.750 -1.646,100.738 -1.661,100.696 -1.661,100.686 -1.622,100.645 -1.609,100.639 -1.560,100.636 -1.529,100.620 -1.519,100.621 -1.517,100.644 -1.523,100.652 -1.507,100.669 -1.478,100.675 -1.456,100.690 -1.423,100.700 -1.386,100.703 -1.332,100.730 -1.302,100.756 -1.274,100.798 -1.283,100.801 -1.289,100.814 -1.282,100.820 -1.287,100.828 -1.297,100.829 -1.306,100.837 -1.305,100.846 -1.297,100.854 -1.298,100.859 -1.320,100.876</polygon>
+      <polygon>-1.749,100.517 -1.744,100.513 -1.739,100.515 -1.743,100.519 -1.749,100.517</polygon>
+    </area>
+  </info>
+</alert>
