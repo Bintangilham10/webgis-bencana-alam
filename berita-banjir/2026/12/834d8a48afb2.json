@@ -1,0 +1,23 @@
+{
+  "guid": "CBMixAFBVV95cUxORVNwX09CRjNwRjVBRU1wamg2STV3dXYwS1RXMUpkb21LeWFMOV82Tmh3RS14a0ZGUFM0Uk9wUkRMeWFDOW1KNzVSa2pHZ2tGekdBNmdMTHU4N3dHZmMxd3dab0tMUDlOekdrZldRcGlkc3A5bzFwYThzaEZ5MGxPbHQxVlE1MTNjaHBhbU9ORHE5VzBza01RQ2NuS3F0S004VXlzbmNuTUNXdWJlbGMtbXB5VEF4UnhSeVQ5ZWM3bU53Nnc5",
+  "title": "Berita Banjir Luapan Rendam Tujuh Gampong di Dua Kecamatan Kabupaten Aceh Selatan - BADAN PENANGGULANGAN BENCANA ACEH",
+  "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxORVNwX09CRjNwRjVBRU1wamg2STV3dXYwS1RXMUpkb21LeWFMOV82Tmh3RS14a0ZGUFM0Uk9wUkRMeWFDOW1KNzVSa2pHZ2tGekdBNmdMTHU4N3dHZmMxd3dab0tMUDlOekdrZldRcGlkc3A5bzFwYThzaEZ5MGxPbHQxVlE1MTNjaHBhbU9ORHE5VzBza01RQ2NuS3F0S004VXlzbmNuTUNXdWJlbGMtbXB5VEF4UnhSeVQ5ZWM3bU53Nnc5?oc=5",
+  "source": "BADAN PENANGGULANGAN BENCANA ACEH",
+  "source_url": "https://bpba.acehprov.go.id",
+  "published_at": "2026-12-28T02:18:15.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-28T04:31:05.919Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.01",
+      "nama": "Kabupaten Aceh Selatan",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}

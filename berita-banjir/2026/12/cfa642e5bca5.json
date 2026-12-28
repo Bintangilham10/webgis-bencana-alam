@@ -1,0 +1,21 @@
+{
+  "guid": "CBMirAFBVV95cUxQLWptdjdBdDc5NmVta3lCcVVuT21ZZE9TWnpGR3ZCTmo3cG9fcWV3b294ckExaWNkZjZkWjJhNDFlOV9hSjNkUDBfc05XNTNyNFhIX3ZqZmdQb0VlcGJkd0ZNalVWdDdiV3dpSEZOODY2NHEtWldWRUY4Z0daQmJ6U0JrSEkzQkVBZFphYU1UY2t3QWI3LWJqS0FXYTByRGRzOHdxTU43LVFaVzZD",
+  "title": "Senin Pagi, Sejumlah Wilayah di Sidoarjo Masih Terendam Banjir - Suara Surabaya",
+  "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQLWptdjdBdDc5NmVta3lCcVVuT21ZZE9TWnpGR3ZCTmo3cG9fcWV3b294ckExaWNkZjZkWjJhNDFlOV9hSjNkUDBfc05XNTNyNFhIX3ZqZmdQb0VlcGJkd0ZNalVWdDdiV3dpSEZOODY2NHEtWldWRUY4Z0daQmJ6U0JrSEkzQkVBZFphYU1UY2t3QWI3LWJqS0FXYTByRGRzOHdxTU43LVFaVzZD?oc=5",
+  "source": "Suara Surabaya",
+  "source_url": "https://www.suarasurabaya.net",
+  "published_at": "2026-12-28T01:50:05.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-28T04:31:05.919Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.15",
+      "nama": "Kabupaten Sidoarjo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,36 @@
+{
+  "guid": "CBMisAFBVV95cUxOeElZdFY0VFowTHlrY2t6d3RZQVJzdGxWMVIxQ2xLWGU4QlVUM1VsYS1qUU0xX1VtbTl5MkRSbkgxcExGU1MtTjZGUW1sSmVHbTNqT1loT2xBN3cyVzFna0tlU2ppemFpZ0diSjVWazZhcmp0MkxyVFpRdUhGalVDcFNfdHJnTWozbGZ6S0RLNE9rM2lMWlNqWDgtVXdORFZzV3VOQVpFam1fdWEycXpDMg",
+  "title": "Banjir Kembali Terjadi di Dompu, 15 KK Terdampak dan Jalan Lintas Sumbawa–Bima Sempat Terendam - Berita11.com",
+  "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOeElZdFY0VFowTHlrY2t6d3RZQVJzdGxWMVIxQ2xLWGU4QlVUM1VsYS1qUU0xX1VtbTl5MkRSbkgxcExGU1MtTjZGUW1sSmVHbTNqT1loT2xBN3cyVzFna0tlU2ppemFpZ0diSjVWazZhcmp0MkxyVFpRdUhGalVDcFNfdHJnTWozbGZ6S0RLNE9rM2lMWlNqWDgtVXdORFZzV3VOQVpFam1fdWEycXpDMg?oc=5",
+  "source": "Berita11.com",
+  "source_url": "https://berita11.com",
+  "published_at": "2026-12-28T01:27:36.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-28T04:31:05.919Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "52.04",
+      "nama": "Kabupaten Sumbawa",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.05",
+      "nama": "Kabupaten Dompu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
