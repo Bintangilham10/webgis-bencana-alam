@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiqwFBVV95cUxOYkl0Zml4Uy0xRXFDSU9yOF9jYjlVbUdaT2pNYlpUbkI1b1JwX3ZmYkE2cklEWmE0NUdEa05oRjk1RnhZZUdiS1hveGFZdFN1UFN0WGVSalp1eEdKYmthZkpIWU1uZnRiUF9kNkpRbThxUUhFMWozbFBpZk1Cd3BMVnlTa254Tnd0V2E3SjVENnduWGZNbEhfYUs3M2Q3ZXlxdGd1TXZvbExyYk0",
+  "title": "Pemkot Solok tinjau lokasi banjir di sejumlah kawasan terdampak - ANTARA News Sumbar",
+  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOYkl0Zml4Uy0xRXFDSU9yOF9jYjlVbUdaT2pNYlpUbkI1b1JwX3ZmYkE2cklEWmE0NUdEa05oRjk1RnhZZUdiS1hveGFZdFN1UFN0WGVSalp1eEdKYmthZkpIWU1uZnRiUF9kNkpRbThxUUhFMWozbFBpZk1Cd3BMVnlTa254Tnd0V2E3SjVENnduWGZNbEhfYUs3M2Q3ZXlxdGd1TXZvbExyYk0?oc=5",
+  "source": "ANTARA News Sumbar",
+  "source_url": "https://sumbar.antaranews.com",
+  "published_at": "2026-12-28T07:46:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-28T20:30:56.125Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.02",
+      "nama": "Kabupaten Solok",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.72",
+      "nama": "Kota Solok",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
