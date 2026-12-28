@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiqAFBVV95cUxNejBRdS1GTHB3VHZESDUtai1OZXRGVG5JQzcyTGVhdkN6ZXZlc0djMjJYWGlkOHJFaUtHcTAxS0g3c2tzZXVyYVRpeFZFcnBDYkN1Yk1fNjRJQWxMSTVUTURCcjR1czRFX2tRby1mdm13d2xMSDJqa3JPX3dOYi1jR1NFR0JGNnNrbUxmQXN6eGs5OHhjOVZmQ2R6QjFRaHVaTkVKbDhTRHXSAa4BQVVfeXFMUFhIbkZDc3REU0ZUWjVuNl9XNmNNbFVXV29fUFZmODNoM0VvZWxYZkJzYXh5WHR5V3ByNEIwWkhzYzlxVE9ISGNaWEhDSUhKRzRxZTZFcEFhZHVkWmt6dkNXQm9MY1NYdjlaSW5yU19BSWJNMW4ydHZJeFdsUFF2SW5rdVEwYWNWbzBmUHRXWWtkMkFoLU9lVjR6MTU4OFNfZFBqcF9nWlpJdEFZcGlB",
+  "title": "Longsor Masih Mengancam Wilayah Bumiaji Kota Batu - Radar Batu",
+  "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNejBRdS1GTHB3VHZESDUtai1OZXRGVG5JQzcyTGVhdkN6ZXZlc0djMjJYWGlkOHJFaUtHcTAxS0g3c2tzZXVyYVRpeFZFcnBDYkN1Yk1fNjRJQWxMSTVUTURCcjR1czRFX2tRby1mdm13d2xMSDJqa3JPX3dOYi1jR1NFR0JGNnNrbUxmQXN6eGs5OHhjOVZmQ2R6QjFRaHVaTkVKbDhTRHXSAa4BQVVfeXFMUFhIbkZDc3REU0ZUWjVuNl9XNmNNbFVXV29fUFZmODNoM0VvZWxYZkJzYXh5WHR5V3ByNEIwWkhzYzlxVE9ISGNaWEhDSUhKRzRxZTZFcEFhZHVkWmt6dkNXQm9MY1NYdjlaSW5yU19BSWJNMW4ydHZJeFdsUFF2SW5rdVEwYWNWbzBmUHRXWWtkMkFoLU9lVjR6MTU4OFNfZFBqcF9nWlpJdEFZcGlB?oc=5",
+  "source": "Radar Batu",
+  "source_url": "https://radarbatu.jawapos.com",
+  "published_at": "2026-12-28T08:30:20.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-28T11:00:54.255Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "35.79",
+      "nama": "Kota Batu",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

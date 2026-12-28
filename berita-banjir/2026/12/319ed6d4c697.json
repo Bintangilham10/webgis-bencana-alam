@@ -1,0 +1,31 @@
+{
+  "guid": "CBMiggFBVV95cUxQYnh3RjI4bGcxb0lfOFRBbDhQRHBxU2dKQmcyWmZ2Vy01WUV2QmtMcXAwb29ybS11b3JPODdUb19SZkl1RFR2VnVpSkdNRnpWUGtGb3lwWnhSeW95SXBWRVJqZ1UwcE9wMVozX1FDMFlDTWtrRUdqem45X05fenJnb3dR",
+  "title": "Banjir Rendam Sidoarjo dan Pasuruan, 2.123 KK Terdampak - MediaKompeten",
+  "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQYnh3RjI4bGcxb0lfOFRBbDhQRHBxU2dKQmcyWmZ2Vy01WUV2QmtMcXAwb29ybS11b3JPODdUb19SZkl1RFR2VnVpSkdNRnpWUGtGb3lwWnhSeW95SXBWRVJqZ1UwcE9wMVozX1FDMFlDTWtrRUdqem45X05fenJnb3dR?oc=5",
+  "source": "MediaKompeten",
+  "source_url": "https://www.mediakompeten.co.id",
+  "published_at": "2026-12-28T09:18:07.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-28T11:00:54.255Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.15",
+      "nama": "Kabupaten Sidoarjo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

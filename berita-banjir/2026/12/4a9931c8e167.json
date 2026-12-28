@@ -1,0 +1,21 @@
+{
+  "guid": "CBMikgFBVV95cUxNYVdieW9DTC1iUzRlQ2tmZ2RJbEc0LWdVQ3RiOW5ZbDVNbkh2M2FDS3JEclFVY0hWXzd5d05sSXduemlkd21yTnZSTWdYNDU3MnVtak9EelRPeHpoeXN0VmhwN2E5d25DaDdVd1JUdDhWVEZCQ0ZMdTJQMVZPYXVlcVVsQzlDcHZXYVhxQWREU1VCZw",
+  "title": "Musim Hujan, Kabupaten Cirebon Waspada Banjir dan Puting Beliung - Media Cirebon",
+  "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNYVdieW9DTC1iUzRlQ2tmZ2RJbEc0LWdVQ3RiOW5ZbDVNbkh2M2FDS3JEclFVY0hWXzd5d05sSXduemlkd21yTnZSTWdYNDU3MnVtak9EelRPeHpoeXN0VmhwN2E5d25DaDdVd1JUdDhWVEZCQ0ZMdTJQMVZPYXVlcVVsQzlDcHZXYVhxQWREU1VCZw?oc=5",
+  "source": "Media Cirebon",
+  "source_url": "https://mediacirebon.id",
+  "published_at": "2026-12-28T08:00:32.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-28T11:00:54.255Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.09",
+      "nama": "Kabupaten Cirebon",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

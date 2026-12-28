@@ -1,0 +1,43 @@
+{
+  "guid": "CBMisgFBVV95cUxPQ24zcmxodHBkcVhvTTVkUkpBOVRIQlFBOUxMcnBUUWNKMEhrOEtuUVI3ZzdER19Ka0E4U1R6SVpWMlV3WjN6aV9nRmRlM1NwZzdNNzNxNy1KbnR0T3BHbmFTSW1VWENHSWZHcWJEcW5tTGtWbXJhZG9jMzJaZUpldWVJTTBUb0ZYT2xkLVBrZEdRR3B5R2U4X2lENVZqd3RJVExxS3RrRWwyX0YxLXJicEV30gG3AUFVX3lxTFBOTzRVUkR1U3ZpV1pSZjVFX2ZfTkJMUmZCUk9TZm1SVlFzWHNmYTdkQmI5V0dBQUc5Wndvd2FmdjNvaE1tNGtSVF9HS2Y4Yk9aMTltRUdzOHlqN25NVTUtUGVjU19WTXZRY180NXJWZC00Z2ZPZXB3QXlEdWUzZ21GaWhyTHBMWUZyU2NBWFZBTWRRYzVMUmpoVml4MUdIc01pMFNOV0hkY0xZRkIxbkV4MW43UmQ4Yw",
+  "title": "BPBD Jatim Ungkap Banjir Terkini di Sidoarjo Pasuruan dan Mojokerto - detikcom",
+  "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPQ24zcmxodHBkcVhvTTVkUkpBOVRIQlFBOUxMcnBUUWNKMEhrOEtuUVI3ZzdER19Ka0E4U1R6SVpWMlV3WjN6aV9nRmRlM1NwZzdNNzNxNy1KbnR0T3BHbmFTSW1VWENHSWZHcWJEcW5tTGtWbXJhZG9jMzJaZUpldWVJTTBUb0ZYT2xkLVBrZEdRR3B5R2U4X2lENVZqd3RJVExxS3RrRWwyX0YxLXJicEV30gG3AUFVX3lxTFBOTzRVUkR1U3ZpV1pSZjVFX2ZfTkJMUmZCUk9TZm1SVlFzWHNmYTdkQmI5V0dBQUc5Wndvd2FmdjNvaE1tNGtSVF9HS2Y4Yk9aMTltRUdzOHlqN25NVTUtUGVjU19WTXZRY180NXJWZC00Z2ZPZXB3QXlEdWUzZ21GaWhyTHBMWUZyU2NBWFZBTWRRYzVMUmpoVml4MUdIc01pMFNOV0hkY0xZRkIxbkV4MW43UmQ4Yw?oc=5",
+  "source": "detikcom",
+  "source_url": "https://www.detik.com",
+  "published_at": "2026-12-28T09:15:10.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-28T11:00:54.255Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "35.16",
+      "nama": "Kabupaten Mojokerto",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.76",
+      "nama": "Kota Mojokerto",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.15",
+      "nama": "Kabupaten Sidoarjo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Timur"
+  ]
+}

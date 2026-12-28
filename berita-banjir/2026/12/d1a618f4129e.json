@@ -1,0 +1,21 @@
+{
+  "guid": "CBMinwFBVV95cUxOR0RnQnhRSkJUU1QtaVRzWlZXZFdwS2ZnLWQ2UVlNUk5ZVUxXbFNGU3ZzdDZQTmQyZ3JQLTJnLUNjYzhiUG1Tdlh6NVltTVhWYTdaZ1prOVloZGNDZ0Rjem12N0kyQmpqYWpNaHJCUTJmcDl5VGFGRUZXY3JEaEUyMGVWdHpINTlpQTY0X2d3OXEwNDk3M3pBNWdmZEIzcTg",
+  "title": "Intensitas Hujan Tinggi, Lima Kecamatan di Kabupaten Pasuruan Terdampak Banjir - Memontum",
+  "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOR0RnQnhRSkJUU1QtaVRzWlZXZFdwS2ZnLWQ2UVlNUk5ZVUxXbFNGU3ZzdDZQTmQyZ3JQLTJnLUNjYzhiUG1Tdlh6NVltTVhWYTdaZ1prOVloZGNDZ0Rjem12N0kyQmpqYWpNaHJCUTJmcDl5VGFGRUZXY3JEaEUyMGVWdHpINTlpQTY0X2d3OXEwNDk3M3pBNWdmZEIzcTg?oc=5",
+  "source": "Memontum",
+  "source_url": "https://memontum.com",
+  "published_at": "2026-12-28T10:37:55.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-28T11:00:54.255Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

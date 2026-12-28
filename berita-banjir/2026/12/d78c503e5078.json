@@ -1,0 +1,26 @@
+{
+  "guid": "CBMilgFBVV95cUxPX090a19wOUJ1YVRqN0V2Yll0MGpfd0NSQy1JX2hna1lKUmJjYVZMaVhScUNCTjZnWDJNVW9HaGtySy1fNi04ZjVXaFpaNHVDbzBGS3hYV0o1YTVxRXBmbUl6QkdONmVXTi13UGxCRzNQbU1SeFU4eFoyZjdmcEtieXlHclFZdWx1enIzZFdTelJTLUlEdGc",
+  "title": "Diterjang Banjir, Jembatan di Sanggar Bima Putus - RRI.co.id",
+  "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPX090a19wOUJ1YVRqN0V2Yll0MGpfd0NSQy1JX2hna1lKUmJjYVZMaVhScUNCTjZnWDJNVW9HaGtySy1fNi04ZjVXaFpaNHVDbzBGS3hYV0o1YTVxRXBmbUl6QkdONmVXTi13UGxCRzNQbU1SeFU4eFoyZjdmcEtieXlHclFZdWx1enIzZFdTelJTLUlEdGc?oc=5",
+  "source": "RRI.co.id",
+  "source_url": "https://rri.co.id",
+  "published_at": "2026-12-28T05:13:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-28T11:00:54.255Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
