@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.28.02.13.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-28T07:55:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-28T08:05:00+07:00</effective>
+    <expires>2026-12-28T10:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sumatera Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 28 December 2026, 08:05 WIB di sebagian wilayah Sumatera Barat, khususnya di LENGAYANG, SUTERA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 28 December 2026, 10:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSB/2026/12/28/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sumatera Barat</areaDesc>
+      <polygon>-1.474,100.951 -1.491,100.938 -1.515,100.940 -1.536,100.929 -1.548,100.927 -1.592,100.933 -1.600,100.929 -1.594,100.917 -1.596,100.910 -1.606,100.911 -1.625,100.898 -1.633,100.877 -1.651,100.863 -1.667,100.858 -1.693,100.863 -1.718,100.862 -1.727,100.852 -1.749,100.847 -1.748,100.833 -1.741,100.822 -1.728,100.817 -1.725,100.804 -1.738,100.778 -1.755,100.765 -1.762,100.754 -1.697,100.705 -1.661,100.686 -1.661,100.696 -1.646,100.738 -1.633,100.750 -1.624,100.753 -1.571,100.754 -1.551,100.741 -1.540,100.740 -1.531,100.745 -1.522,100.755 -1.501,100.760 -1.470,100.781 -1.463,100.788 -1.458,100.805 -1.452,100.813 -1.439,100.818 -1.436,100.825 -1.413,100.841 -1.399,100.888 -1.386,100.894 -1.394,100.900 -1.414,100.934 -1.423,100.942 -1.449,100.940 -1.463,100.934 -1.474,100.951</polygon>
+      <polygon>-1.320,100.876 -1.329,100.885 -1.330,100.896 -1.341,100.892 -1.360,100.906 -1.374,100.910 -1.378,100.909 -1.380,100.898 -1.386,100.894 -1.399,100.888 -1.413,100.841 -1.436,100.825 -1.439,100.818 -1.452,100.813 -1.458,100.805 -1.463,100.788 -1.470,100.781 -1.501,100.760 -1.522,100.755 -1.531,100.745 -1.540,100.740 -1.551,100.741 -1.571,100.754 -1.624,100.753 -1.633,100.750 -1.646,100.738 -1.661,100.696 -1.661,100.686 -1.622,100.645 -1.609,100.639 -1.560,100.636 -1.529,100.620 -1.519,100.621 -1.517,100.644 -1.523,100.652 -1.507,100.669 -1.478,100.675 -1.456,100.690 -1.423,100.700 -1.386,100.703 -1.332,100.730 -1.302,100.756 -1.274,100.798 -1.283,100.801 -1.289,100.814 -1.282,100.820 -1.287,100.828 -1.297,100.829 -1.306,100.837 -1.305,100.846 -1.297,100.854 -1.298,100.859 -1.320,100.876</polygon>
+      <polygon>-1.749,100.517 -1.744,100.513 -1.739,100.515 -1.743,100.519 -1.749,100.517</polygon>
+    </area>
+  </info>
+</alert>
