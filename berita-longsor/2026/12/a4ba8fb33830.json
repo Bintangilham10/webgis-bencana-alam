@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiywFBVV95cUxON2F1eGtKUldReU1obThJN3dFa0JiT3ViOEQ2ejRKYXZBYWlMaV9CazZsY0tKVmVsdV9tdmdWVjYtM3BVOHRmVUNFaFBnQUo1bWxURmJRLTdPaklTcWdRVGRTRXN2Q3M5REtWOVlNWUYwLXNMc1RjZ0kwQzJUaXRsNENnLUFmMU5Oc1daajVkc25fVkF0VVFVMmhhRm5BXzViRmJLOWpnQ3NrRmEybWhDYi1UYWNWN3FHN1JRMUdnSlB0VUp5cENvcWNyRQ",
+  "title": "Pemkot Semarang Tangani Longsor, Genangan, dan Pohon Tumbang di Sejumlah Wilayah - Tribunjateng.com",
+  "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxON2F1eGtKUldReU1obThJN3dFa0JiT3ViOEQ2ejRKYXZBYWlMaV9CazZsY0tKVmVsdV9tdmdWVjYtM3BVOHRmVUNFaFBnQUo1bWxURmJRLTdPaklTcWdRVGRTRXN2Q3M5REtWOVlNWUYwLXNMc1RjZ0kwQzJUaXRsNENnLUFmMU5Oc1daajVkc25fVkF0VVFVMmhhRm5BXzViRmJLOWpnQ3NrRmEybWhDYi1UYWNWN3FHN1JRMUdnSlB0VUp5cENvcWNyRQ?oc=5",
+  "source": "Tribunjateng.com",
+  "source_url": "https://jateng.tribunnews.com",
+  "published_at": "2026-12-28T13:18:20.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-28T14:01:01.638Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

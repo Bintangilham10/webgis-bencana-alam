@@ -1,0 +1,26 @@
+{
+  "guid": "CBMitgFBVV95cUxPcDNEYjlsVWNTRDlFTVpnTkpjZlVVZFRZTk54bC0zYzVuV0poQ3JwQU5XdGxCcnY3REhmMEU1cXlEc29zbHJOc29lX0h5OU81ODhKNWZmT0x4N3Q2bm1XRWoxbHVBUm5yZ3VuTkVVNGQyZC1fa1BxSkFPQlJfUldoNFI1ZHJnMS1BeTVZVDNQTWl3d2tmb1l3Yk1jV3RjWDFGY0s0TGZTcDhVX05zLVpIZ0M5bThVdw",
+  "title": "Pemkot Semarang Tangani Dampak Hujan, Genangan, Longsor, dan Pohon Tumbang - RRI.co.id",
+  "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPcDNEYjlsVWNTRDlFTVpnTkpjZlVVZFRZTk54bC0zYzVuV0poQ3JwQU5XdGxCcnY3REhmMEU1cXlEc29zbHJOc29lX0h5OU81ODhKNWZmT0x4N3Q2bm1XRWoxbHVBUm5yZ3VuTkVVNGQyZC1fa1BxSkFPQlJfUldoNFI1ZHJnMS1BeTVZVDNQTWl3d2tmb1l3Yk1jV3RjWDFGY0s0TGZTcDhVX05zLVpIZ0M5bThVdw?oc=5",
+  "source": "RRI.co.id",
+  "source_url": "https://rri.co.id",
+  "published_at": "2026-12-28T13:21:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-28T14:01:01.638Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

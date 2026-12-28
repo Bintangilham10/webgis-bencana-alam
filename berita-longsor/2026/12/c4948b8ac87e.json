@@ -1,0 +1,26 @@
+{
+  "guid": "CBMieEFVX3lxTE1SQkxwQkY1LWtMNDYyUjFpaTMwLVU5N09aemJGQ2liN3RodDVvNUJhU1UybUtBYzg4TVlITVE4R3A2LU4zSUkyY2NTR3RYUGxnWUdjMXd3VWh3VUJCUGxHekNnVTZKWURRQUNzQl9QREpyZUZYOHozWA",
+  "title": "Berita Terkini Harian Bencana Tanah Longsor Di Ngaliyan Semarang Terbaru Hari Ini - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1SQkxwQkY1LWtMNDYyUjFpaTMwLVU5N09aemJGQ2liN3RodDVvNUJhU1UybUtBYzg4TVlITVE4R3A2LU4zSUkyY2NTR3RYUGxnWUdjMXd3VWh3VUJCUGxHekNnVTZKWURRQUNzQl9QREpyZUZYOHozWA?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://www.kompas.com",
+  "published_at": "2026-12-28T05:44:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-28T14:01:01.638Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

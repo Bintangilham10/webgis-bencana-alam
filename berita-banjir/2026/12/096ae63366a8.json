@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiowFBVV95cUxPamN6VXZETkc3V2J2azNyZFlWeEJUUjh2ZkEtOVBwN0sxcllEUFpSb3g5TXJEaW5aUjMyR19XQVBOazN4VFQwZEdSNnBaR2U2SktyeHdJTXZRRTZfbTBhTmJ1elBHU1kxM1dFemJEMWxMTnAzeDJBeDY5MERkMm42VmlMcnZRME5GamtFMmJRZEYxcW85V2puSU5RZUFPWTZ4a1Q0",
+  "title": "Satu Jembatan Putus Akibat Diterjang Banjir di Bima - NTBSatu",
+  "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPamN6VXZETkc3V2J2azNyZFlWeEJUUjh2ZkEtOVBwN0sxcllEUFpSb3g5TXJEaW5aUjMyR19XQVBOazN4VFQwZEdSNnBaR2U2SktyeHdJTXZRRTZfbTBhTmJ1elBHU1kxM1dFemJEMWxMTnAzeDJBeDY5MERkMm42VmlMcnZRME5GamtFMmJRZEYxcW85V2puSU5RZUFPWTZ4a1Q0?oc=5",
+  "source": "NTBSatu",
+  "source_url": "https://ntbsatu.com",
+  "published_at": "2026-12-28T11:54:35.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-28T14:01:01.638Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
