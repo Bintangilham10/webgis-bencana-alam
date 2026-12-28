@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.28.10.75.005</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-28T17:23:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-28T17:33:00+08:00</effective>
+    <expires>2026-12-28T19:33:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Gorontalo</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 28 December 2026, 17:33 WITA di sebagian wilayah Gorontalo, khususnya di KOTA SELATAN, KOTA TENGAH, KOTA TIMUR, KOTA UTARA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 28 December 2026, 19:33 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CGT/2026/12/28/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Gorontalo</areaDesc>
+      <polygon>0.552,123.064 0.531,123.060 0.538,123.050 0.544,123.051 0.552,123.050 0.554,123.049 0.552,123.064</polygon>
+      <polygon>0.502,123.049 0.502,123.049 0.502,123.043 0.502,123.049</polygon>
+      <polygon>0.580,123.091 0.566,123.090 0.542,123.084 0.544,123.078 0.548,123.081 0.551,123.078 0.556,123.065 0.567,123.069 0.585,123.073 0.580,123.091</polygon>
+      <polygon>0.542,123.084 0.535,123.081 0.530,123.061 0.530,123.061 0.531,123.060 0.531,123.060 0.552,123.064 0.556,123.065 0.551,123.078 0.548,123.081 0.544,123.078 0.542,123.084</polygon>
+      <polygon>0.567,123.069 0.556,123.065 0.552,123.064 0.554,123.049 0.552,123.050 0.559,123.042 0.570,123.047 0.577,123.047 0.567,123.069</polygon>
+    </area>
+  </info>
+</alert>
