@@ -1,0 +1,21 @@
+{
+  "guid": "CBMif0FVX3lxTE9QclRuUko2dFpHMGR0V29XRkR5TGRJckJocjFuczA4TWlreWJuRDR4elpqa2pTdGJldTZmd2ROM0VrNHQ1bEg4TGF0MlB2Z3hlN2c5YjBuRmo4dzNTRHJpTFFwTnVUaUVBUlhuMGpmR2lqeVE1SHhNcHBsaUlHcmc",
+  "title": "Banjir Rendam Sejumlah Kawasan di Batam - Batam Pos",
+  "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9QclRuUko2dFpHMGR0V29XRkR5TGRJckJocjFuczA4TWlreWJuRDR4elpqa2pTdGJldTZmd2ROM0VrNHQ1bEg4TGF0MlB2Z3hlN2c5YjBuRmo4dzNTRHJpTFFwTnVUaUVBUlhuMGpmR2lqeVE1SHhNcHBsaUlHcmc?oc=5",
+  "source": "Batam Pos",
+  "source_url": "https://metropolis.batampos.co.id",
+  "published_at": "2026-12-28T00:00:14.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-28T01:30:47.916Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "21.71",
+      "nama": "Kota Batam",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

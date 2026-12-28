@@ -1,0 +1,21 @@
+{
+  "guid": "CBMitgFBVV95cUxQdGNZMFBxRGhIZVR3cl8xVzgzdnlFLUFpWVg1RmRTVUg5WWZITS10bGNkcUJwYndaejlqQ2I4RU5zcGVNSUJtaUR1TVdfUHlpOUVYOWRTS3BIOXF1ZnkxZUJ0aWFHTlpQZlMyZVp0OTNMcXJhZTRPRVNkQW1LRDUzTnd6dUlnZjZ1VmU4WTRLSVloYU5jVE5GNk1wUWR5RXRqY25CUi1CZXdxQ2lpYVE3a3RXYVU5UdIBuwFBVV95cUxOclloWW5vbUwxS1RlRE9sd0k2MzVicXpUa2p3TVdmQmVUYjZ6cVowWVhRQkNFQW8zMFVzRi0xM1pYaDBaNERXUXNlRC1sakxZaFNybWpiRGMxSHYzclJ4S0cwYkU4N2F5X0E2QVlYMkZKV1U2amFBblB0d0N5X2ZoU0huX2pqUDBsdDhSMHpxTlF5cVdvVW04a29rRmNzSG1FaHdWekJRbzVvWk9XQVRSeXlQSmdOLXNYS1p3",
+  "title": "Penampakan Beberapa Kawasan di Surabaya yang Tergenang Banjir - Radar Surabaya",
+  "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdGNZMFBxRGhIZVR3cl8xVzgzdnlFLUFpWVg1RmRTVUg5WWZITS10bGNkcUJwYndaejlqQ2I4RU5zcGVNSUJtaUR1TVdfUHlpOUVYOWRTS3BIOXF1ZnkxZUJ0aWFHTlpQZlMyZVp0OTNMcXJhZTRPRVNkQW1LRDUzTnd6dUlnZjZ1VmU4WTRLSVloYU5jVE5GNk1wUWR5RXRqY25CUi1CZXdxQ2lpYVE3a3RXYVU5UdIBuwFBVV95cUxOclloWW5vbUwxS1RlRE9sd0k2MzVicXpUa2p3TVdmQmVUYjZ6cVowWVhRQkNFQW8zMFVzRi0xM1pYaDBaNERXUXNlRC1sakxZaFNybWpiRGMxSHYzclJ4S0cwYkU4N2F5X0E2QVlYMkZKV1U2amFBblB0d0N5X2ZoU0huX2pqUDBsdDhSMHpxTlF5cVdvVW04a29rRmNzSG1FaHdWekJRbzVvWk9XQVRSeXlQSmdOLXNYS1p3?oc=5",
+  "source": "Radar Surabaya",
+  "source_url": "https://radarsurabaya.jawapos.com",
+  "published_at": "2026-12-27T15:11:06.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-28T01:30:47.916Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.78",
+      "nama": "Kota Surabaya",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

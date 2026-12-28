@@ -1,0 +1,21 @@
+{
+  "guid": "CBMikwFBVV95cUxPRi1JZExlTm1fcDhDMG5lQjRCc1RMZ3g5T2tWVC1IbHRDWG5xd01qUng2RDZWNWhscFpERWpNR1FWN25RUWpadWZoWUxEd3FuOS04Z1dmV0VsV05Sb3AtcnhoV21kcTFEMmVRWGwtM2UtMFVBOW5ERWg2elFTRFFhZzliY0xsZjU1OUE4cG5kSmlOV0U",
+  "title": "Khofifah Doakan Warga Terdampak Banjir Sidoarjo Segera Bangkit - Radar Bangsa",
+  "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPRi1JZExlTm1fcDhDMG5lQjRCc1RMZ3g5T2tWVC1IbHRDWG5xd01qUng2RDZWNWhscFpERWpNR1FWN25RUWpadWZoWUxEd3FuOS04Z1dmV0VsV05Sb3AtcnhoV21kcTFEMmVRWGwtM2UtMFVBOW5ERWg2elFTRFFhZzliY0xsZjU1OUE4cG5kSmlOV0U?oc=5",
+  "source": "Radar Bangsa",
+  "source_url": "https://radarbangsa.co.id",
+  "published_at": "2026-12-28T00:31:40.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-28T01:30:47.916Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.15",
+      "nama": "Kabupaten Sidoarjo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

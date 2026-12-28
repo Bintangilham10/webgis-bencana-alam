@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi1wFBVV95cUxNcHk3Mm95MjYzZFFoMWJ2eUJCNlprWmFvR184YjlzOGdIUlhuaUNtRTBES1loVzRJNkJKb3BWOGhBZDRNR29sUlkxazJ0Qm5tbmgzRDNWOEhqZnJiWDExVFlWWWFza2ptcl9oTTFPVDZDNG1UU3h1Vl9FTFd0NEVfWkN6eDROY2pBaXFETmJwdzZ1V09hWkFSUXZuUzdaWGdNTHpLcmdSNi1iNXJZdU1FVk1BZUZkV0ZTNGhxMlB1UVhvWENja05xZldSdm84TDF3R202TEJ0MA",
+  "title": "Banjir Terjang Nias Utara dan Asahan, Jalan Provinsi Ikut Terdampak - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNcHk3Mm95MjYzZFFoMWJ2eUJCNlprWmFvR184YjlzOGdIUlhuaUNtRTBES1loVzRJNkJKb3BWOGhBZDRNR29sUlkxazJ0Qm5tbmgzRDNWOEhqZnJiWDExVFlWWWFza2ptcl9oTTFPVDZDNG1UU3h1Vl9FTFd0NEVfWkN6eDROY2pBaXFETmJwdzZ1V09hWkFSUXZuUzdaWGdNTHpLcmdSNi1iNXJZdU1FVk1BZUZkV0ZTNGhxMlB1UVhvWENja05xZldSdm84TDF3R202TEJ0MA?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://medan.kompas.com",
+  "published_at": "2026-12-27T23:46:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-28T01:30:47.916Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "12.24",
+      "nama": "Kabupaten Nias Utara",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "12.09",
+      "nama": "Kabupaten Asahan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
