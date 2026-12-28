@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.28.09.61.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-28T14:40:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-28T14:50:00+07:00</effective>
+    <expires>2026-12-28T16:50:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 28 December 2026, 14:50 WIB di sebagian wilayah Kalimantan Barat, khususnya di MENTEBAH, SELUAS.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 28 December 2026, 16:50 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKB/2026/12/28/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Barat</areaDesc>
+      <polygon>0.633,112.766 0.629,112.782 0.619,112.824 0.610,112.842 0.599,112.855 0.585,112.859 0.576,112.885 0.549,112.909 0.547,112.923 0.551,112.932 0.538,112.941 0.532,112.952 0.509,112.960 0.495,112.980 0.483,112.984 0.481,112.995 0.490,113.004 0.491,113.014 0.472,113.041 0.441,113.060 0.426,113.059 0.420,113.061 0.410,113.082 0.397,113.089 0.384,113.091 0.375,113.098 0.373,113.118 0.368,113.123 0.352,113.126 0.344,113.133 0.328,113.176 0.318,113.174 0.292,113.149 0.261,113.162 0.242,113.133 0.249,113.111 0.260,113.101 0.283,113.103 0.294,113.079 0.315,113.066 0.327,113.067 0.339,113.060 0.342,113.040 0.349,113.024 0.341,112.991 0.342,112.983 0.357,112.954 0.380,112.944 0.394,112.921 0.426,112.910 0.427,112.867 0.442,112.819 0.431,112.795 0.434,112.786 0.455,112.771 0.482,112.760 0.502,112.740 0.516,112.731 0.538,112.741 0.549,112.741 0.591,112.724 0.624,112.703 0.634,112.725 0.633,112.766</polygon>
+      <polygon>1.257,109.871 1.195,109.855 1.177,109.862 1.171,109.875 1.172,109.915 1.169,109.921 1.155,109.918 1.133,109.903 1.129,109.895 1.140,109.871 1.132,109.864 1.114,109.863 1.095,109.857 1.060,109.828 1.074,109.806 1.089,109.791 1.119,109.774 1.108,109.746 1.112,109.732 1.100,109.710 1.099,109.697 1.112,109.679 1.123,109.684 1.135,109.671 1.145,109.672 1.151,109.683 1.162,109.695 1.172,109.691 1.189,109.700 1.200,109.699 1.207,109.693 1.218,109.674 1.197,109.650 1.183,109.606 1.202,109.585 1.202,109.589 1.213,109.598 1.250,109.605 1.260,109.610 1.275,109.611 1.286,109.607 1.326,109.626 1.306,109.656 1.353,109.697 1.352,109.707 1.316,109.735 1.312,109.743 1.293,109.756 1.286,109.765 1.286,109.773 1.312,109.788 1.312,109.793 1.292,109.833 1.264,109.847 1.257,109.871</polygon>
+    </area>
+  </info>
+</alert>
