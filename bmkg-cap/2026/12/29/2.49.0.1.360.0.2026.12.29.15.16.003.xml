@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.29.15.16.003</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-29T22:00:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-29T22:30:00+07:00</effective>
+    <expires>2026-12-30T00:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sumatera Selatan</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 29 December 2026, 22:30 WIB di sebagian wilayah Sumatera Selatan, khususnya di GUNUNG MEGANG, SELANGIT, UJAN MAS.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 30 December 2026, 00:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSS/2026/12/29/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sumatera Selatan</areaDesc>
+      <polygon>-3.351,103.905 -3.398,103.919 -3.435,103.945 -3.439,103.942 -3.445,103.947 -3.453,103.963 -3.483,103.983 -3.497,103.968 -3.515,103.967 -3.531,103.962 -3.605,103.962 -3.699,103.926 -3.705,103.919 -3.733,103.916 -3.734,103.894 -3.711,103.878 -3.714,103.857 -3.692,103.859 -3.676,103.867 -3.653,103.862 -3.644,103.873 -3.636,103.871 -3.629,103.864 -3.623,103.866 -3.615,103.864 -3.610,103.857 -3.574,103.837 -3.533,103.826 -3.483,103.747 -3.446,103.765 -3.463,103.812 -3.442,103.827 -3.436,103.846 -3.420,103.844 -3.403,103.850 -3.343,103.893 -3.351,103.905</polygon>
+      <polygon>-3.458,103.586 -3.458,103.595 -3.477,103.609 -3.480,103.616 -3.475,103.635 -3.479,103.653 -3.493,103.670 -3.490,103.696 -3.483,103.707 -3.478,103.730 -3.483,103.747 -3.533,103.826 -3.574,103.837 -3.610,103.857 -3.608,103.768 -3.603,103.762 -3.590,103.769 -3.583,103.767 -3.582,103.759 -3.576,103.754 -3.575,103.729 -3.539,103.665 -3.512,103.628 -3.550,103.574 -3.552,103.555 -3.548,103.539 -3.536,103.539 -3.529,103.549 -3.493,103.541 -3.481,103.561 -3.455,103.572 -3.455,103.577 -3.461,103.586 -3.458,103.586</polygon>
+      <polygon>-3.131,102.861 -3.151,102.836 -3.175,102.828 -3.177,102.810 -3.198,102.808 -3.221,102.812 -3.232,102.808 -3.236,102.816 -3.254,102.798 -3.257,102.784 -3.270,102.773 -3.272,102.765 -3.283,102.753 -3.284,102.760 -3.316,102.741 -3.322,102.675 -3.329,102.670 -3.339,102.650 -3.352,102.636 -3.346,102.634 -3.335,102.612 -3.331,102.591 -3.315,102.570 -3.303,102.561 -3.298,102.560 -3.294,102.543 -3.281,102.526 -3.273,102.524 -3.267,102.507 -3.260,102.501 -3.242,102.491 -3.237,102.491 -3.217,102.502 -3.209,102.498 -3.205,102.488 -3.183,102.494 -3.186,102.525 -3.177,102.535 -3.176,102.543 -3.156,102.562 -3.147,102.581 -3.138,102.592 -3.131,102.648 -3.132,102.668 -3.139,102.684 -3.142,102.701 -3.135,102.725 -3.130,102.734 -3.089,102.752 -3.088,102.770 -3.094,102.776 -3.094,102.781 -3.085,102.825 -3.104,102.864 -3.126,102.867 -3.131,102.861</polygon>
+    </area>
+  </info>
+</alert>
