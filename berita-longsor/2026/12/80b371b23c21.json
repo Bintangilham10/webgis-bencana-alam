@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivwFBVV95cUxOdEJEWFZzZkRmSWgySEdUb000d2N6Q002Q2VwcGVKdWRkV1h3YWQ0a1phcGpCdlFMUUlsZFZIN2hyTmVFX2pabXRweHVPWFgwWHdmRGtvSzQ2NHJ4VjAtVzEtbGtsS2lBeUNuUU1fdnpyZ0h4TW5KU2pWWVBhMmNVZ3l2VzlaNnctVTg1S2tSQmVSWV9YOVowblU3clRMenZmUDY4Qmd3RmQyZjl1M3QyREpQcmljbkhudEdJMi1JVQ",
+  "title": "Pemkot Semarang Bergerak Cepat Tangani Genangan, Longsor, hingga Pohon Tumbang - Helo Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdEJEWFZzZkRmSWgySEdUb000d2N6Q002Q2VwcGVKdWRkV1h3YWQ0a1phcGpCdlFMUUlsZFZIN2hyTmVFX2pabXRweHVPWFgwWHdmRGtvSzQ2NHJ4VjAtVzEtbGtsS2lBeUNuUU1fdnpyZ0h4TW5KU2pWWVBhMmNVZ3l2VzlaNnctVTg1S2tSQmVSWV9YOVowblU3clRMenZmUDY4Qmd3RmQyZjl1M3QyREpQcmljbkhudEdJMi1JVQ?oc=5",
+  "source": "Helo Indonesia",
+  "source_url": "https://www.heloindonesia.com",
+  "published_at": "2026-12-29T00:41:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-29T15:15:43.576Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
