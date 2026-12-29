@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.29.05.35.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-29T11:10:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-29T11:15:00+07:00</effective>
+    <expires>2026-12-29T14:15:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Timur</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 29 December 2026, 11:15 WIB di sebagian wilayah Jawa Timur, khususnya di BENJENG, GANDING, KEDAMEAN, PRAGAAN.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 29 December 2026, 14:15 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJT/2026/12/29/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Timur</areaDesc>
+      <polygon>-7.211,112.521 -7.215,112.523 -7.223,112.520 -7.227,112.507 -7.232,112.506 -7.241,112.517 -7.266,112.504 -7.283,112.499 -7.287,112.487 -7.307,112.486 -7.312,112.479 -7.305,112.474 -7.312,112.462 -7.297,112.464 -7.277,112.475 -7.246,112.463 -7.217,112.473 -7.204,112.473 -7.197,112.484 -7.192,112.502 -7.178,112.505 -7.211,112.521</polygon>
+      <polygon>-7.268,112.519 -7.294,112.533 -7.302,112.552 -7.312,112.563 -7.317,112.586 -7.336,112.583 -7.341,112.562 -7.362,112.557 -7.355,112.532 -7.338,112.522 -7.337,112.493 -7.327,112.492 -7.333,112.482 -7.312,112.479 -7.307,112.486 -7.287,112.487 -7.283,112.499 -7.266,112.504 -7.268,112.519</polygon>
+      <polygon>-6.997,113.735 -6.999,113.730 -7.008,113.733 -7.018,113.730 -7.024,113.717 -7.030,113.716 -7.040,113.723 -7.043,113.739 -7.074,113.734 -7.081,113.730 -7.081,113.727 -7.078,113.725 -7.079,113.682 -7.050,113.691 -7.044,113.689 -7.032,113.668 -7.017,113.666 -6.997,113.675 -6.994,113.694 -6.996,113.700 -6.994,113.726 -6.997,113.735</polygon>
+      <polygon>-7.079,113.682 -7.078,113.725 -7.081,113.727 -7.091,113.719 -7.112,113.714 -7.109,113.678 -7.116,113.666 -7.128,113.654 -7.125,113.630 -7.128,113.602 -7.105,113.612 -7.104,113.621 -7.089,113.621 -7.064,113.601 -7.064,113.619 -7.074,113.650 -7.079,113.682</polygon>
+    </area>
+  </info>
+</alert>
