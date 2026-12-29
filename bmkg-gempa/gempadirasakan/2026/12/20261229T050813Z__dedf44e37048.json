@@ -1,0 +1,17 @@
+{
+  "feed": "gempadirasakan",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempadirasakan.json",
+  "first_seen_at": "2026-12-29T05:45:45.495Z",
+  "data": {
+    "Tanggal": "29 Des 2026",
+    "Jam": "12:08:13 WIB",
+    "DateTime": "2026-12-29T05:08:13+00:00",
+    "Coordinates": "0.91,117.96",
+    "Lintang": "0.91 LU",
+    "Bujur": "117.96 BT",
+    "Magnitude": "3.4",
+    "Kedalaman": "11 km",
+    "Wilayah": "Pusat gempa berada di darat 102 km Timur Laut Bontang",
+    "Dirasakan": "II - III Sangkulirang, Kutai Timur"
+  }
+}
