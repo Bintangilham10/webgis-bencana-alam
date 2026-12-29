@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivwFBVV95cUxQYjNVMWRnMWc0a05haWJtU2V4VUhxQzItMGd6NzJpYU0zTGRPVV85NUtEVnhzcHk0ZEk4b1lYTmdLOV9oRXctRDVlNFBkbGx6Mk1vVTEzSXE0aGU3YU84NDIxQWlJcHVnTmFUTW9MN0g2ZURjY2pRbzZNLW9qVXdTLTBBMllkNGVBZ0UtZkZIOUU1NlpuRnRULTdqcHk0RG1WTzZORU44WWdTaklwRzBwelNJVDZHTHZSNElyNV9sNA",
+  "title": "Banjir Rendam 2 Kecamatan di Semarang, 147 KK dan 415 Warga Terdampak - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQYjNVMWRnMWc0a05haWJtU2V4VUhxQzItMGd6NzJpYU0zTGRPVV85NUtEVnhzcHk0ZEk4b1lYTmdLOV9oRXctRDVlNFBkbGx6Mk1vVTEzSXE0aGU3YU84NDIxQWlJcHVnTmFUTW9MN0g2ZURjY2pRbzZNLW9qVXdTLTBBMllkNGVBZ0UtZkZIOUU1NlpuRnRULTdqcHk0RG1WTzZORU44WWdTaklwRzBwelNJVDZHTHZSNElyNV9sNA?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://regional.kompas.com",
+  "published_at": "2026-12-29T01:57:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-29T03:00:52.077Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
