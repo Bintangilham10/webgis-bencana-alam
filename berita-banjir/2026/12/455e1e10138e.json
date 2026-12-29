@@ -1,0 +1,28 @@
+{
+  "guid": "CBMie0FVX3lxTE9WYUxQanEyNmlMX1Z2eDZFc1lkTER1MllZZmhkSTBJM3EtWkREVTVEY1kxYnM4YVlieEhOVXZRci0wMHdYWmYtVDhwOHp1NGdMZVVaWWVtQXVtZS1ZOFgxakJONUNtMExxc0NhUS16XzlmR1hUMzlEOUFqVdIBe0FVX3lxTE9WYUxQanEyNmlMX1Z2eDZFc1lkTER1MllZZmhkSTBJM3EtWkREVTVEY1kxYnM4YVlieEhOVXZRci0wMHdYWmYtVDhwOHp1NGdMZVVaWWVtQXVtZS1ZOFgxakJONUNtMExxc0NhUS16XzlmR1hUMzlEOUFqVQ",
+  "title": "Banjir di Batang Hari Jambi - ANTARA Foto",
+  "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9WYUxQanEyNmlMX1Z2eDZFc1lkTER1MllZZmhkSTBJM3EtWkREVTVEY1kxYnM4YVlieEhOVXZRci0wMHdYWmYtVDhwOHp1NGdMZVVaWWVtQXVtZS1ZOFgxakJONUNtMExxc0NhUS16XzlmR1hUMzlEOUFqVdIBe0FVX3lxTE9WYUxQanEyNmlMX1Z2eDZFc1lkTER1MllZZmhkSTBJM3EtWkREVTVEY1kxYnM4YVlieEhOVXZRci0wMHdYWmYtVDhwOHp1NGdMZVVaWWVtQXVtZS1ZOFgxakJONUNtMExxc0NhUS16XzlmR1hUMzlEOUFqVQ?oc=5",
+  "source": "ANTARA Foto",
+  "source_url": "https://www.antarafoto.com",
+  "published_at": "2026-12-29T12:28:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-29T21:45:41.438Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "33.25",
+      "nama": "Kabupaten Batang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}
