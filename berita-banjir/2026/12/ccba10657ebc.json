@@ -1,0 +1,28 @@
+{
+  "guid": "CBMisgFBVV95cUxPTDlXMWJzNk5XdVhfVGwtQnBKVnlya2Q4QWprU242S3NJTEZoMmdfY3JhOHQwTzZxX25OQUZCSGhjTkltanp0ZWUwdC00VFNtZkxsMll3ZzNJQTZlbHpqMExLZEMyYml4Mk1XZHZCTS1IS1hQNWk0MlhjaVRkN1g0cGVKSzdsMXktUmc3R0k4RDVxZ0dOMUw5aXBPeTRDekxDNDFpWGpiQm1SRUZja1NMdUt3",
+  "title": "Restorasi serta Konservasi ODCB Terdampak Banjir Bandang di Aceh Tamiang dan Kota Langsa - satupena.co.id -",
+  "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPTDlXMWJzNk5XdVhfVGwtQnBKVnlya2Q4QWprU242S3NJTEZoMmdfY3JhOHQwTzZxX25OQUZCSGhjTkltanp0ZWUwdC00VFNtZkxsMll3ZzNJQTZlbHpqMExLZEMyYml4Mk1XZHZCTS1IS1hQNWk0MlhjaVRkN1g0cGVKSzdsMXktUmc3R0k4RDVxZ0dOMUw5aXBPeTRDekxDNDFpWGpiQm1SRUZja1NMdUt3?oc=5",
+  "source": "satupena.co.id -",
+  "source_url": "https://satupena.co.id",
+  "published_at": "2026-12-29T05:15:23.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-29T12:15:40.028Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.74",
+      "nama": "Kota Langsa",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "11.16",
+      "nama": "Kabupaten Aceh Tamiang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Aceh"
+  ]
+}
