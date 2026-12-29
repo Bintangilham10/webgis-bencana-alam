@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiugFBVV95cUxNYnBKSi1oOWgwY05LdVlLSzV0TC02bEpfWEJXemp1aWVDXzIwLS1WcE9ZVUVCY0p6U3duR0hlSXVIdUc2bVRiblpoM2F5SjBwbzM5a2M5YWtTZ3FIVWtad3dveGl0YTJVM0lzWHZNNlZ0Q0RHTGtCZk9NR2ItMTZqc1NTelVHRjRRMDg3QldFNnFfZVYzaElwcTFickpzcDFkaDZCcnF0WkxaSTVsclNnRk5CX1FNQVdYRUE",
+  "title": "Pemkab Bima Gelar Simulasi Penanganan Banjir untuk Perkuat Respons Darurat - RRI.co.id",
+  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNYnBKSi1oOWgwY05LdVlLSzV0TC02bEpfWEJXemp1aWVDXzIwLS1WcE9ZVUVCY0p6U3duR0hlSXVIdUc2bVRiblpoM2F5SjBwbzM5a2M5YWtTZ3FIVWtad3dveGl0YTJVM0lzWHZNNlZ0Q0RHTGtCZk9NR2ItMTZqc1NTelVHRjRRMDg3QldFNnFfZVYzaElwcTFickpzcDFkaDZCcnF0WkxaSTVsclNnRk5CX1FNQVdYRUE?oc=5",
+  "source": "RRI.co.id",
+  "source_url": "https://rri.co.id",
+  "published_at": "2026-12-29T07:12:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-29T09:01:00.645Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
