@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.29.04.14.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-29T09:00:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-29T09:10:00+07:00</effective>
+    <expires>2026-12-29T12:31:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Riau</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 29 December 2026, 09:10 WIB di sebagian wilayah Riau, khususnya di TELUK MERANTI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 29 December 2026, 12:31 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CRU/2026/12/29/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Riau</areaDesc>
+      <polygon>0.434,103.055 0.402,103.007 0.381,102.955 0.343,102.913 0.320,102.865 0.314,102.839 0.293,102.794 0.262,102.807 0.244,102.842 0.245,102.850 0.288,102.923 0.315,102.986 0.328,103.005 0.354,103.033 0.377,103.071 0.392,103.122 0.393,103.144 0.406,103.166 0.432,103.189 0.407,103.207 0.345,103.149 0.325,103.116 0.308,103.053 0.297,103.015 0.269,102.975 0.219,102.918 0.162,102.870 0.138,102.835 0.120,102.795 0.114,102.745 0.105,102.717 0.103,102.602 0.093,102.566 0.075,102.538 0.057,102.522 0.070,102.504 0.102,102.490 0.131,102.484 0.200,102.462 0.186,102.437 0.163,102.375 0.159,102.343 0.160,102.292 0.152,102.244 0.211,102.233 0.237,102.277 0.259,102.304 0.265,102.321 0.276,102.326 0.475,102.357 0.617,102.392 0.667,102.848 0.673,102.860 0.686,102.868 0.705,102.874 0.719,102.892 0.618,102.935 0.434,103.055</polygon>
+      <polygon>0.329,102.944 0.327,102.940 0.332,102.936 0.348,102.942 0.360,102.964 0.361,102.973 0.357,102.978 0.329,102.944</polygon>
+      <polygon>0.320,102.965 0.317,102.949 0.327,102.945 0.356,102.979 0.356,102.986 0.342,102.996 0.337,102.994 0.320,102.965</polygon>
+      <polygon>0.259,102.856 0.259,102.832 0.264,102.826 0.278,102.829 0.325,102.935 0.323,102.943 0.307,102.945 0.297,102.917 0.270,102.882 0.259,102.856</polygon>
+    </area>
+  </info>
+</alert>
