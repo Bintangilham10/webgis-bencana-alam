@@ -1,0 +1,33 @@
+{
+  "guid": "CBMiyAFBVV95cUxOV0JkYkVDdUlYM0NTclZfNW9LRDNRQjlJNHZ3OVZkaXRXaUZza2Zka2R0Q05yN29iWDk2NXNkYzE3OHZZSWstSjhLem9vY1ljS05vQnh3WG9oQ0NKMV9mSXhTMDE3Q2hsQi0yMGdIaHZDQ01DLWtGV2dzOFdRSXFGSHRIVUdndG1KVVNMYl9LTVpUTlRVdFRrdjZXS2VjbE1FVkhCMmE0NXU1aXlOdGVUSDJidHh0MFR3cGFCQ3BqY1d3MkY0bFRUQQ",
+  "title": "BPBD Jatim Lakukan OMC Sasar Sidoarjo dan Mojokerto untuk Kendalikan Banjir - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV0JkYkVDdUlYM0NTclZfNW9LRDNRQjlJNHZ3OVZkaXRXaUZza2Zka2R0Q05yN29iWDk2NXNkYzE3OHZZSWstSjhLem9vY1ljS05vQnh3WG9oQ0NKMV9mSXhTMDE3Q2hsQi0yMGdIaHZDQ01DLWtGV2dzOFdRSXFGSHRIVUdndG1KVVNMYl9LTVpUTlRVdFRrdjZXS2VjbE1FVkhCMmE0NXU1aXlOdGVUSDJidHh0MFR3cGFCQ3BqY1d3MkY0bFRUQQ?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://surabaya.kompas.com",
+  "published_at": "2026-12-29T05:19:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-29T06:00:55.640Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "35.16",
+      "nama": "Kabupaten Mojokerto",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.76",
+      "nama": "Kota Mojokerto",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.15",
+      "nama": "Kabupaten Sidoarjo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Timur"
+  ]
+}

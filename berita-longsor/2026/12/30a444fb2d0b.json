@@ -1,0 +1,23 @@
+{
+  "guid": "CBMif0FVX3lxTFBsRTcxU3RnYWRQNDl6R3BZQXg5WWQyYWpwdlZLb2NkT1lMb3VLVm1CUTFSMWJTTjQ0cF9rUWc0NHlpNkRETUJpV0RESEN3dEV5TGJhbUpwNkJFTkNMS1RERkNfckJCNGphRk1DTnJGZ1pxUDdHblpfdzc2NnpfVEk",
+  "title": "Penanganan Longsor di Pesisir Selatan, Sumbar - Kompas.id",
+  "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBsRTcxU3RnYWRQNDl6R3BZQXg5WWQyYWpwdlZLb2NkT1lMb3VLVm1CUTFSMWJTTjQ0cF9rUWc0NHlpNkRETUJpV0RESEN3dEV5TGJhbUpwNkJFTkNMS1RERkNfckJCNGphRk1DTnJGZ1pxUDdHblpfdzc2NnpfVEk?oc=5",
+  "source": "Kompas.id",
+  "source_url": "https://www.kompas.id",
+  "published_at": "2026-12-29T03:42:15.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-29T06:00:55.640Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.01",
+      "nama": "Kabupaten Pesisir Selatan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Sumatera Barat"
+  ]
+}

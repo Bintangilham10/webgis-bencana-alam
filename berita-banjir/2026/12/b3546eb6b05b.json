@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi2wFBVV95cUxOMURoUlZuY0Z2cU12Y1dFRjYwOGRTYmV1SjAyb2gyYThGWXV2TVJ4MjhLY3E2NHBPQUt2cEY5dWpkQzZJN0xOSUNaMUZ6OFhCR0JKS1N2REVQQldPaHVDbnJpQVlKdjR6M1JIRUVvUllrZVJ0QUJ4UVhuSkRLcVRFT05Pd1E0a0ZUQ09RZThGQ0NEb2pXeXd3S2txaUVlRFRaaUl5UzlVQlN3bi1ET2owaURyVFA0YXdlNzhiZFRVT3dfZ0UyTDRQMmVQcG1OVkppYjdpUHpwODdXWGPSAeABQVVfeXFMUHY0R3FjWlgzTFdqWmNzTFBaNFJYenFycWNiTXRDSGdQb3VBSXZDbWJ4V3ZOdmpyVTNFYzU4Z0RwSy1hOGFOYzQ2RmREZU1vdlZTM1FwVWJud0t2YXJ1NXBrSkF2TTlWb3oyb1FoM3hod3F4QjhsSS1SQm5jMnBIQkQzWlFTU1JYM2RyT2g3SFJFZ2lWR2ZXemhIeHYwVExnZklVRE12WXdQMnNkVkRrNDRPQnhKNlI2QTAzdGU5TWpvQWhVRU9NdnpJQ19oTDYzVENlRVJiQUNIUXB1cFJMc0g",
+  "title": "Antisipasi Banjir Susulan di Tongas-Probolinggo, Plengsengan Jebol Ditutup Tanggul Darurat - Radar Bromo",
+  "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOMURoUlZuY0Z2cU12Y1dFRjYwOGRTYmV1SjAyb2gyYThGWXV2TVJ4MjhLY3E2NHBPQUt2cEY5dWpkQzZJN0xOSUNaMUZ6OFhCR0JKS1N2REVQQldPaHVDbnJpQVlKdjR6M1JIRUVvUllrZVJ0QUJ4UVhuSkRLcVRFT05Pd1E0a0ZUQ09RZThGQ0NEb2pXeXd3S2txaUVlRFRaaUl5UzlVQlN3bi1ET2owaURyVFA0YXdlNzhiZFRVT3dfZ0UyTDRQMmVQcG1OVkppYjdpUHpwODdXWGPSAeABQVVfeXFMUHY0R3FjWlgzTFdqWmNzTFBaNFJYenFycWNiTXRDSGdQb3VBSXZDbWJ4V3ZOdmpyVTNFYzU4Z0RwSy1hOGFOYzQ2RmREZU1vdlZTM1FwVWJud0t2YXJ1NXBrSkF2TTlWb3oyb1FoM3hod3F4QjhsSS1SQm5jMnBIQkQzWlFTU1JYM2RyT2g3SFJFZ2lWR2ZXemhIeHYwVExnZklVRE12WXdQMnNkVkRrNDRPQnhKNlI2QTAzdGU5TWpvQWhVRU9NdnpJQ19oTDYzVENlRVJiQUNIUXB1cFJMc0g?oc=5",
+  "source": "Radar Bromo",
+  "source_url": "https://radarbromo.jawapos.com",
+  "published_at": "2026-12-29T05:08:45.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-29T06:00:55.640Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.13",
+      "nama": "Kabupaten Probolinggo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.74",
+      "nama": "Kota Probolinggo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

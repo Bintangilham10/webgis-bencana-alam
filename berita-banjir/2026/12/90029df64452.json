@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiswFBVV95cUxPSnpRZ2dobEhMV0EtVVpSRGNtVlpiMFpid2NoTnQ4X0JIa1hTbmhyT0ZoNWdPVVUwTnc3Uk5uWVRTRE5aZVlPTjhhTFY2OWNUbi1TR3NULUVxdjNTQXpoUWFZOWtIU1k2NlREczFheVpTM2M0b084VjZLX3hmTTRKc0VUbndJbDFMNnpZLVE1RG1CVWtIdGQ1cWV1WmNhSUVoQWJJOU92TUViWTU1LWFQdVZJSdIBuAFBVV95cUxNSC1Kd3Z5UWp6R2tHS1NSMnpTTm5Ba0FETllyQVhyT2ZpdHJVRjY0aHY3NTB6ODk1YS1FeUtuZkpxLWFZVXIwYUp1dGIzN2pXdGNMdTlFSEQ2NkM2RUQ0NmQ4WnduQm53Zm5kdzVoemVLQ1NObDZLSEtkSWkxTnlqdk5QY3ItRGhOSkszclhmV1RYWDR1T3ptaldWSEEtRXNsQWZNYi1UM1QtcG1tckFnaTM0MGR2OTlK",
+  "title": "Bukan Sekadar Hujan: Mengapa Batang Kuranji Terus Meluap di Kota Padang? - Padang Ekspres",
+  "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPSnpRZ2dobEhMV0EtVVpSRGNtVlpiMFpid2NoTnQ4X0JIa1hTbmhyT0ZoNWdPVVUwTnc3Uk5uWVRTRE5aZVlPTjhhTFY2OWNUbi1TR3NULUVxdjNTQXpoUWFZOWtIU1k2NlREczFheVpTM2M0b084VjZLX3hmTTRKc0VUbndJbDFMNnpZLVE1RG1CVWtIdGQ1cWV1WmNhSUVoQWJJOU92TUViWTU1LWFQdVZJSdIBuAFBVV95cUxNSC1Kd3Z5UWp6R2tHS1NSMnpTTm5Ba0FETllyQVhyT2ZpdHJVRjY0aHY3NTB6ODk1YS1FeUtuZkpxLWFZVXIwYUp1dGIzN2pXdGNMdTlFSEQ2NkM2RUQ0NmQ4WnduQm53Zm5kdzVoemVLQ1NObDZLSEtkSWkxTnlqdk5QY3ItRGhOSkszclhmV1RYWDR1T3ptaldWSEEtRXNsQWZNYi1UM1QtcG1tckFnaTM0MGR2OTlK?oc=5",
+  "source": "Padang Ekspres",
+  "source_url": "https://padek.jawapos.com",
+  "published_at": "2026-12-29T04:20:00.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-29T06:00:55.640Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "33.25",
+      "nama": "Kabupaten Batang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

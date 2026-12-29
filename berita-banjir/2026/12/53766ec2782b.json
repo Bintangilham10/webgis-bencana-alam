@@ -1,0 +1,21 @@
+{
+  "guid": "CBMirwFBVV95cUxORUZwS0hvcHhyQVZ5VU12R2xYUnhvcmlNYl9YVFVfMmt1bDZqQmlYZmZGTzROZk0yWWdMcVZlYmpWTHFxSlRaWG9HdWZtQWRHZl9IaEdfMGFFZU1UQ2dha0R2aHF6WkQwNVpLU3dEQ19zN2VDdjVYVmVUcWlYNVpWb3hTbDBJLThkNlB6WFlMbkREZGZyQ0NqaGlYdzBMNHhRUk05T1VOVWtOSDRWU0ZF",
+  "title": "Cuaca Ekstrem dan Ancaman Banjir Rob, Polres Kubu Raya Pantau Kawasan Pesisir - Radar Indonesia Online",
+  "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxORUZwS0hvcHhyQVZ5VU12R2xYUnhvcmlNYl9YVFVfMmt1bDZqQmlYZmZGTzROZk0yWWdMcVZlYmpWTHFxSlRaWG9HdWZtQWRHZl9IaEdfMGFFZU1UQ2dha0R2aHF6WkQwNVpLU3dEQ19zN2VDdjVYVmVUcWlYNVpWb3hTbDBJLThkNlB6WFlMbkREZGZyQ0NqaGlYdzBMNHhRUk05T1VOVWtOSDRWU0ZF?oc=5",
+  "source": "Radar Indonesia Online",
+  "source_url": "https://radarindonesiaonline.com",
+  "published_at": "2026-12-29T05:56:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-29T06:00:55.640Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "61.12",
+      "nama": "Kabupaten Kubu Raya",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

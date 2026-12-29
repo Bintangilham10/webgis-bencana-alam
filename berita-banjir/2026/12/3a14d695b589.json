@@ -1,0 +1,21 @@
+{
+  "guid": "CBMi5AFBVV95cUxPYnZndUtzS1lnU096TWJxMnVyX1Z0NUlYSTRaR2pzWklCT3hyc0tNQm5CQmRRd3RYc1FiYmVQVk5FdFJVb25TckVGZUo2M3dfWHh4UzdqbkZkRlNJbUdLOTNJWHR1Qlpsa1lJMHVBUndZR2hLT05taXNHSXl2emdIeDJFZktFa1p4T1F5SWVlSmNqZk4zeUdNWDVXMWRuMTd2V29LTGtIS3RNc1NTSmNleHQwX1lQUU1LdWFyNVhTSXJhWkhKLUlSaURqekRsX09HQlVpYU1MLXhLZ2NXd0xHTVFPZHU",
+  "title": "Hujan Lebat Picu Banjir di Empat Kecamatan di Pidie Jaya, BPBD Lakukan Pendataan dan Evakuasi Warga - BADAN PENANGGULANGAN BENCANA ACEH",
+  "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPYnZndUtzS1lnU096TWJxMnVyX1Z0NUlYSTRaR2pzWklCT3hyc0tNQm5CQmRRd3RYc1FiYmVQVk5FdFJVb25TckVGZUo2M3dfWHh4UzdqbkZkRlNJbUdLOTNJWHR1Qlpsa1lJMHVBUndZR2hLT05taXNHSXl2emdIeDJFZktFa1p4T1F5SWVlSmNqZk4zeUdNWDVXMWRuMTd2V29LTGtIS3RNc1NTSmNleHQwX1lQUU1LdWFyNVhTSXJhWkhKLUlSaURqekRsX09HQlVpYU1MLXhLZ2NXd0xHTVFPZHU?oc=5",
+  "source": "BADAN PENANGGULANGAN BENCANA ACEH",
+  "source_url": "https://bpba.acehprov.go.id",
+  "published_at": "2026-12-29T03:09:40.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-29T06:00:55.640Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "11.18",
+      "nama": "Kabupaten Pidie Jaya",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
