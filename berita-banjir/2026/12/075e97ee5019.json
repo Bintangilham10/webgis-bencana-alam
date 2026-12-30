@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivwFBVV95cUxNSXFJaTVURVdySXhyTDVRcnJCY0c4d0VpYjBRQndpOU5lRElxc1VjSHA4UUJONk9EUFJ0anI5LU51aUxUX1hhQTFUTTFYV051SVJlbzlVWmZwdVVmd1hzVlBXM1JhWFU3aXZNWkZmM1NnNktqNDhMTVppQUhTdHk1WEF3YnAxS3ppTDRWd2ZWdE9UM1JuSVhNOTl5UVZkZER1Zjc1LXFtVDJycTRPck9UQjA1Q252d0ZwSXIteXVsRQ",
+  "title": "Ratusan Rumah di Desa Slangit Cirebon Terendam Banjir, Ketinggian Air Capai Satu Meter - Suara Cirebon",
+  "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNSXFJaTVURVdySXhyTDVRcnJCY0c4d0VpYjBRQndpOU5lRElxc1VjSHA4UUJONk9EUFJ0anI5LU51aUxUX1hhQTFUTTFYV051SVJlbzlVWmZwdVVmd1hzVlBXM1JhWFU3aXZNWkZmM1NnNktqNDhMTVppQUhTdHk1WEF3YnAxS3ppTDRWd2ZWdE9UM1JuSVhNOTl5UVZkZER1Zjc1LXFtVDJycTRPck9UQjA1Q252d0ZwSXIteXVsRQ?oc=5",
+  "source": "Suara Cirebon",
+  "source_url": "https://suaracirebon.com",
+  "published_at": "2026-12-30T08:50:43.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-30T10:36:01.086Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.09",
+      "nama": "Kabupaten Cirebon",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.74",
+      "nama": "Kota Cirebon",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

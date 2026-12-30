@@ -1,0 +1,21 @@
+{
+  "guid": "CBMibEFVX3lxTE5VYTd4NU5KVnR5c3Uta01scThKbUZhUjhhYUNYVDdJRTBaOW9jd1BjQjN3dGQ5WWRacW9vQWhJSlBiUFNRRjZ3SkhsWjVGRHdDSlFiLWlrQUZpOFM3cDVVTHNIbXVWbkFTZ3VIZw",
+  "title": "Banjir Landak Rendam 7.388 Jiwa Warga - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5VYTd4NU5KVnR5c3Uta01scThKbUZhUjhhYUNYVDdJRTBaOW9jd1BjQjN3dGQ5WWRacW9vQWhJSlBiUFNRRjZ3SkhsWjVGRHdDSlFiLWlrQUZpOFM3cDVVTHNIbXVWbkFTZ3VIZw?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-30T07:50:57.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-30T10:36:01.086Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "61.08",
+      "nama": "Kabupaten Landak",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

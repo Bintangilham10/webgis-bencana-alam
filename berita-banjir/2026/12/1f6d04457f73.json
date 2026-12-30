@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiqgFBVV95cUxNR0l0b0h0c2FMREN1eXg4aXUwRjFSYnlScjVEMFJtcnJmekxGbWZ3NUhHeDFJR2l4dllBS3JhUGxiTF9FSG8weHhFNnRXeTZnbnZWNlFURWxBa29MYTNycUZPbHl4SXVxTzFGcThTMmpnd3JxTGdob3AzeXNHbEF0SHNRT2RPVG5NNHFjOUVsOWRmNjBqbDY2U3F2NjhBdjFDNGQ5S09iSUZmQQ",
+  "title": "Hujan Deras, Puluhan Warga di Pekalongan Sempat Mengungsi Akibat Banjir - BeritaJateng.id",
+  "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNR0l0b0h0c2FMREN1eXg4aXUwRjFSYnlScjVEMFJtcnJmekxGbWZ3NUhHeDFJR2l4dllBS3JhUGxiTF9FSG8weHhFNnRXeTZnbnZWNlFURWxBa29MYTNycUZPbHl4SXVxTzFGcThTMmpnd3JxTGdob3AzeXNHbEF0SHNRT2RPVG5NNHFjOUVsOWRmNjBqbDY2U3F2NjhBdjFDNGQ5S09iSUZmQQ?oc=5",
+  "source": "BeritaJateng.id",
+  "source_url": "https://beritajateng.id",
+  "published_at": "2026-12-30T04:34:27.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-30T10:36:01.086Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.26",
+      "nama": "Kabupaten Pekalongan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.75",
+      "nama": "Kota Pekalongan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
