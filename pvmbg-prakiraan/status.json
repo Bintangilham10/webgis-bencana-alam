@@ -27,9 +27,13 @@
       "done": 514,
       "pembaca": 2,
       "completed_at": "2026-12-01T05:30:36.710Z"
+    },
+    "2027-01": {
+      "layer": "pmbgi:prakiraan_2027_1",
+      "total": 514,
+      "done": 100,
+      "pembaca": 2
     }
   },
-  "unpublished": {
-    "2027-01": "2026-12-30T12:00:56.193Z"
-  }
+  "unpublished": {}
 }
