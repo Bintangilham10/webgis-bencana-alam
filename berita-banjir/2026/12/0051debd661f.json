@@ -1,0 +1,28 @@
+{
+  "guid": "CBMikAFBVV95cUxOaHdja1VzY2FUWlduRWpSeTBfNjN2aVg0Y3NCS2JZLVJ0OGRrcWY3Nmk0aE1nNFRoLVQtclV5V1RBbGlIMTlQalBqVjlTdEx1czZTVnZwZk1rZFNGbnZMR19fc19FVXl2VDBvUFY0U2RqRnUxS1lSZzJ3YVpweEE5RkxsbVJlWHphM09laF9SSkPSAZABQVVfeXFMT0pCTmhrd1VjcEJjV0JPcl90QnhUVkRnSlhSbjdFaG9xZTh4bmJSSmxDWkpoTVJlc191cC1OMW9ROWR0WGllRk5TYjFVY0VJZGdIbWRPYkVRTXhlcU5aVnJsLTFTQld2VXI4dVUydnNMU2FfOG0tb3NDSU4tOTBKRjNKaGx3dTcyNHRPUDhic0Fa",
+  "title": "Banjir Rendam 29 Desa di Batang Hari Jambi - Suara.com",
+  "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOaHdja1VzY2FUWlduRWpSeTBfNjN2aVg0Y3NCS2JZLVJ0OGRrcWY3Nmk0aE1nNFRoLVQtclV5V1RBbGlIMTlQalBqVjlTdEx1czZTVnZwZk1rZFNGbnZMR19fc19FVXl2VDBvUFY0U2RqRnUxS1lSZzJ3YVpweEE5RkxsbVJlWHphM09laF9SSkPSAZABQVVfeXFMT0pCTmhrd1VjcEJjV0JPcl90QnhUVkRnSlhSbjdFaG9xZTh4bmJSSmxDWkpoTVJlc191cC1OMW9ROWR0WGllRk5TYjFVY0VJZGdIbWRPYkVRTXhlcU5aVnJsLTFTQld2VXI4dVUydnNMU2FfOG0tb3NDSU4tOTBKRjNKaGx3dTcyNHRPUDhic0Fa?oc=5",
+  "source": "Suara.com",
+  "source_url": "https://www.suara.com",
+  "published_at": "2026-12-29T23:00:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-30T04:15:40.244Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.25",
+      "nama": "Kabupaten Batang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}

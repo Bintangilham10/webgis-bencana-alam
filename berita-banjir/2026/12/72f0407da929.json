@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiuwFBVV95cUxOSHVtZXFXMU5idklSY0NZS2NuY0gzcmYxYTh0SFFQa2NLa04zSzlHLUprbkVWZDJ5cmkxQU14ZENTVlpSWERUQ3dKR3ZyYXgzMG1QY2hxYlZoVU5sbkpsYnFUa1hlWGtNVDduTnhRdGJNM0dqZEZ5M19LM2VCZW1QX3FUMzhCNlZ1Nzg5dlF2RjY5eUkzOVAyb1pwN2lGZktxb19tMzg0OFg2djRqT2o1X1UtN2JEUVVvblZR",
+  "title": "Bencana Alam Kepung RI di 2026: Banjir Bekasi - Karhutla - CNBC Indonesia",
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSHVtZXFXMU5idklSY0NZS2NuY0gzcmYxYTh0SFFQa2NLa04zSzlHLUprbkVWZDJ5cmkxQU14ZENTVlpSWERUQ3dKR3ZyYXgzMG1QY2hxYlZoVU5sbkpsYnFUa1hlWGtNVDduTnhRdGJNM0dqZEZ5M19LM2VCZW1QX3FUMzhCNlZ1Nzg5dlF2RjY5eUkzOVAyb1pwN2lGZktxb19tMzg0OFg2djRqT2o1X1UtN2JEUVVvblZR?oc=5",
+  "source": "CNBC Indonesia",
+  "source_url": "https://www.cnbcindonesia.com",
+  "published_at": "2026-12-30T03:00:38.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-30T04:15:40.244Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

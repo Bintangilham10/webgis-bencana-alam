@@ -1,0 +1,28 @@
+{
+  "guid": "CBMiwwFBVV95cUxPZnVxNWtLOGNVeHBFbGlBREZkSEtqZzIwZllMM2NHRVNxa2NYZl9CVzBsb1NqeHZfOWtqaDNjYWh3QVBVMnZpb0VSYlRldG1leE1xYVZfb2NEcVhPSHVCbl9TWUlHaWNqbVRJN1hmZVA1SXBIalVHNmpCQ2ZjdkU4eDBnZ2dkM2xGckVOZFRaRmpteHdBUHczWnh3WVVydVNDOE9BSTduNjR1NEg3Z3hUZmQyR3RleWdrYUluMTBJVG9QM1k",
+  "title": "Banjir Rendam 29 Desa dan Kelurahan di Batang Hari Jambi, Genangan 30 hingga 50 Sentimeter - Indonews",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZnVxNWtLOGNVeHBFbGlBREZkSEtqZzIwZllMM2NHRVNxa2NYZl9CVzBsb1NqeHZfOWtqaDNjYWh3QVBVMnZpb0VSYlRldG1leE1xYVZfb2NEcVhPSHVCbl9TWUlHaWNqbVRJN1hmZVA1SXBIalVHNmpCQ2ZjdkU4eDBnZ2dkM2xGckVOZFRaRmpteHdBUHczWnh3WVVydVNDOE9BSTduNjR1NEg3Z3hUZmQyR3RleWdrYUluMTBJVG9QM1k?oc=5",
+  "source": "Indonews",
+  "source_url": "https://indonews.id",
+  "published_at": "2026-12-30T01:40:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-30T04:15:40.244Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.25",
+      "nama": "Kabupaten Batang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}

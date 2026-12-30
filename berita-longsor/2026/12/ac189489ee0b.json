@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivgFBVV95cUxNRUNlemV0ZGdSdHcxY0RCbGJfN3ZIQTZOOTc5WUUzNmJNd1NZWXZUaDRyRUt0dmM4bHQxY1pXa3hucURNZ056ZzM3WHdTSjhaaUlPcFllWmFHdlZ6UnVfUDBrVzlkbk1zRS1QWWxhTVA0Q3VadzNMZkFsNVNEeW5sX0w1cnFYbG1DN1p1MjZhVWJldlJsdUNhWXc2dHV4ZXg4bFZENGIzemtpNWw0YlFaYVZfZXVyQ2tBcmVxUWpB",
+  "title": "Pemkot Semarang Gerak Cepat Tangani Longsor, Genangan Pasar Johar, hingga Pohon Tumbang - Joglo Jateng",
+  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRUNlemV0ZGdSdHcxY0RCbGJfN3ZIQTZOOTc5WUUzNmJNd1NZWXZUaDRyRUt0dmM4bHQxY1pXa3hucURNZ056ZzM3WHdTSjhaaUlPcFllWmFHdlZ6UnVfUDBrVzlkbk1zRS1QWWxhTVA0Q3VadzNMZkFsNVNEeW5sX0w1cnFYbG1DN1p1MjZhVWJldlJsdUNhWXc2dHV4ZXg4bFZENGIzemtpNWw0YlFaYVZfZXVyQ2tBcmVxUWpB?oc=5",
+  "source": "Joglo Jateng",
+  "source_url": "https://joglojateng.com",
+  "published_at": "2026-12-30T01:47:38.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-30T04:15:40.244Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
