@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.30.06.12.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-30T11:11:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-30T11:21:00+07:00</effective>
+    <expires>2026-12-30T14:42:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sumatera Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 30 December 2026, 11:21 WIB di sebagian wilayah Sumatera Utara, khususnya di HINAI, STABAT.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 30 December 2026, 14:42 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSU/2026/12/30/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sumatera Utara</areaDesc>
+      <polygon>3.772,98.524 3.738,98.507 3.724,98.509 3.688,98.503 3.689,98.488 3.684,98.483 3.681,98.486 3.673,98.478 3.707,98.451 3.691,98.424 3.697,98.411 3.696,98.394 3.707,98.390 3.709,98.397 3.723,98.407 3.741,98.398 3.754,98.411 3.763,98.415 3.761,98.434 3.765,98.453 3.785,98.470 3.791,98.471 3.785,98.479 3.786,98.488 3.772,98.524</polygon>
+      <polygon>3.892,98.467 3.846,98.468 3.821,98.474 3.804,98.472 3.795,98.475 3.791,98.471 3.785,98.470 3.786,98.377 3.802,98.379 3.806,98.377 3.810,98.380 3.844,98.380 3.856,98.389 3.876,98.416 3.886,98.412 3.891,98.419 3.892,98.467</polygon>
+    </area>
+  </info>
+</alert>
