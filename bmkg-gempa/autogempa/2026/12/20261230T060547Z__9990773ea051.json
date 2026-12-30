@@ -1,0 +1,19 @@
+{
+  "feed": "autogempa",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+  "first_seen_at": "2026-12-30T06:30:44.839Z",
+  "data": {
+    "Tanggal": "30 Des 2026",
+    "Jam": "13:05:47 WIB",
+    "DateTime": "2026-12-30T06:05:47+00:00",
+    "Coordinates": "-7.63,114.10",
+    "Lintang": "7.63 LS",
+    "Bujur": "114.10 BT",
+    "Magnitude": "4.6",
+    "Kedalaman": "20 km",
+    "Wilayah": "Pusat gempa berada di laut 15 km timur laut Situbondo",
+    "Potensi": "Gempa ini dirasakan untuk diteruskan pada masyarakat",
+    "Dirasakan": "IV Situbondo, III Probolinggo, III Sumenep, III Denpasar",
+    "Shakemap": "20261230130547.mmi.jpg"
+  }
+}
