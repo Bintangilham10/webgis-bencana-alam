@@ -1,0 +1,26 @@
+{
+  "guid": "CBMijgFBVV95cUxNTEdYVElFaktGem5NRzYxeE4waDVfRDBDSERXLXZoeTdWOWZkOVFJUFkxUVBlNmlqQUdWcTJHZmRCTkJpeWJYcVBIWDlhQkI5Q2dpVWdQdEVUMGc5R2RFajNiMzFKZHRFY1N3Y2xBVzRtM0twSFpiNVlRT3pTTy04UlJURXVyN04wT3VWUFhn",
+  "title": "32 Rumah di Bima Terdampak Banjir, Satu Rumah Tertimpa Pohon - Bimakini",
+  "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNTEdYVElFaktGem5NRzYxeE4waDVfRDBDSERXLXZoeTdWOWZkOVFJUFkxUVBlNmlqQUdWcTJHZmRCTkJpeWJYcVBIWDlhQkI5Q2dpVWdQdEVUMGc5R2RFajNiMzFKZHRFY1N3Y2xBVzRtM0twSFpiNVlRT3pTTy04UlJURXVyN04wT3VWUFhn?oc=5",
+  "source": "Bimakini",
+  "source_url": "https://www.bimakini.com",
+  "published_at": "2026-12-29T23:37:27.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-30T01:00:57.690Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

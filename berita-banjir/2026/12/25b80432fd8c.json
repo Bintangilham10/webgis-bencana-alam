@@ -1,0 +1,23 @@
+{
+  "guid": "CBMikgFBVV95cUxPWVczOUZuTEh1Q1VLTDdrQkt2Q05VRjRLNUZvUndHWUJwSHZpLVV5cnk4MXJhYnFXcEMwdGpCMFctVTBNWURKR0NGNFhYcnlfNDk3ZTJTVXB3NUd5Rk8xLVlSbGpmWng4UDV4SWRfdW03dDNYM2Rvcy1xeUhIRFN2RXhPcE1acXNYQWZwWUJEMjl6UQ",
+  "title": "Banmus DPRD Jatim Beri Rekomendasi Penanganan Banjir di Sidoarjo - Maklumat ID",
+  "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPWVczOUZuTEh1Q1VLTDdrQkt2Q05VRjRLNUZvUndHWUJwSHZpLVV5cnk4MXJhYnFXcEMwdGpCMFctVTBNWURKR0NGNFhYcnlfNDk3ZTJTVXB3NUd5Rk8xLVlSbGpmWng4UDV4SWRfdW03dDNYM2Rvcy1xeUhIRFN2RXhPcE1acXNYQWZwWUJEMjl6UQ?oc=5",
+  "source": "Maklumat ID",
+  "source_url": "https://www.maklumat.id",
+  "published_at": "2026-12-30T00:47:29.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-30T01:00:57.690Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "35.15",
+      "nama": "Kabupaten Sidoarjo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Timur"
+  ]
+}
