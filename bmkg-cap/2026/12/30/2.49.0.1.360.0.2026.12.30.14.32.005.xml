@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.30.14.32.005</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-30T20:25:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-30T20:35:00+07:00</effective>
+    <expires>2026-12-30T23:53:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 30 December 2026, 20:35 WIB di sebagian wilayah Jawa Barat, khususnya di GUNUNG JATI, PLERED, SURANENGGALA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 30 December 2026, 23:53 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJB/2026/12/30/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Barat</areaDesc>
+      <polygon>-6.645,108.558 -6.692,108.561 -6.700,108.551 -6.698,108.547 -6.685,108.543 -6.686,108.527 -6.674,108.539 -6.670,108.527 -6.676,108.523 -6.673,108.517 -6.662,108.514 -6.664,108.499 -6.656,108.504 -6.650,108.503 -6.646,108.511 -6.639,108.513 -6.636,108.521 -6.650,108.528 -6.652,108.534 -6.645,108.558</polygon>
+      <polygon>-6.676,108.523 -6.681,108.524 -6.697,108.513 -6.700,108.517 -6.709,108.516 -6.701,108.511 -6.702,108.486 -6.683,108.497 -6.664,108.493 -6.658,108.493 -6.655,108.499 -6.650,108.503 -6.656,108.504 -6.664,108.499 -6.662,108.514 -6.673,108.517 -6.676,108.523</polygon>
+      <polygon>-6.616,108.550 -6.645,108.558 -6.652,108.534 -6.650,108.528 -6.636,108.521 -6.639,108.513 -6.646,108.511 -6.650,108.503 -6.655,108.499 -6.641,108.497 -6.635,108.491 -6.635,108.484 -6.619,108.488 -6.619,108.502 -6.610,108.531 -6.617,108.531 -6.616,108.550</polygon>
+    </area>
+  </info>
+</alert>
