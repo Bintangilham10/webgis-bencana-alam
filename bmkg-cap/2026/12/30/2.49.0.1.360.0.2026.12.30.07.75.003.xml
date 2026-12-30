@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.30.07.75.003</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-30T14:56:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-30T15:10:00+08:00</effective>
+    <expires>2026-12-30T17:10:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Gorontalo</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 30 December 2026, 15:10 WITA di sebagian wilayah Gorontalo, khususnya di BATUDAA PANTAI, PINOGU, TABONGO, TALUDITI, WONOSARI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 30 December 2026, 17:10 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CGT/2026/12/30/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Gorontalo</areaDesc>
+      <polygon>0.518,123.033 0.517,123.035 0.514,123.038 0.514,123.038 0.514,123.038 0.513,123.039 0.512,123.040 0.510,123.040 0.505,123.041 0.502,123.043 0.502,123.043 0.502,123.043 0.500,123.044 0.497,123.043 0.496,123.021 0.489,123.010 0.493,123.003 0.485,122.989 0.493,122.962 0.486,122.930 0.493,122.905 0.487,122.886 0.491,122.869 0.514,122.875 0.524,122.895 0.529,122.907 0.524,122.927 0.520,122.937 0.518,122.985 0.524,122.995 0.528,123.015 0.530,123.018 0.518,123.033</polygon>
+      <polygon>0.606,122.937 0.596,122.956 0.598,122.968 0.589,122.972 0.585,122.963 0.573,122.954 0.524,122.927 0.529,122.907 0.524,122.895 0.554,122.893 0.566,122.887 0.612,122.906 0.619,122.901 0.606,122.937</polygon>
+      <polygon>0.737,122.498 0.734,122.503 0.729,122.495 0.719,122.499 0.709,122.514 0.701,122.505 0.683,122.504 0.660,122.508 0.654,122.517 0.641,122.515 0.637,122.493 0.628,122.483 0.626,122.462 0.650,122.442 0.647,122.434 0.640,122.431 0.650,122.421 0.643,122.416 0.642,122.408 0.652,122.404 0.662,122.392 0.709,122.371 0.725,122.369 0.729,122.359 0.737,122.350 0.746,122.344 0.760,122.343 0.763,122.331 0.758,122.329 0.756,122.317 0.763,122.285 0.769,122.275 0.773,122.269 0.778,122.268 0.783,122.268 0.783,122.275 0.787,122.303 0.790,122.303 0.796,122.316 0.794,122.341 0.783,122.361 0.779,122.381 0.762,122.399 0.762,122.416 0.755,122.429 0.763,122.440 0.756,122.456 0.758,122.464 0.756,122.471 0.750,122.470 0.737,122.485 0.737,122.498</polygon>
+      <polygon>0.623,123.491 0.600,123.490 0.588,123.506 0.577,123.533 0.541,123.528 0.534,123.531 0.523,123.547 0.512,123.551 0.497,123.545 0.490,123.523 0.457,123.525 0.451,123.529 0.443,123.547 0.434,123.550 0.427,123.520 0.428,123.508 0.441,123.484 0.441,123.476 0.431,123.469 0.425,123.458 0.407,123.388 0.402,123.382 0.402,123.377 0.415,123.365 0.420,123.343 0.420,123.337 0.414,123.331 0.415,123.325 0.431,123.314 0.433,123.311 0.476,123.316 0.487,123.329 0.518,123.348 0.529,123.364 0.536,123.363 0.540,123.356 0.649,123.370 0.640,123.391 0.639,123.439 0.623,123.491</polygon>
+      <polygon>0.977,121.888 0.729,121.889 0.690,121.891 0.645,121.909 0.632,121.897 0.590,121.840 0.586,121.810 0.590,121.803 0.590,121.780 0.596,121.768 0.609,121.768 0.609,121.772 0.621,121.773 0.636,121.761 0.648,121.757 0.648,121.752 0.679,121.729 0.923,121.724 0.931,121.739 0.932,121.761 0.950,121.808 0.951,121.813 0.961,121.823 0.961,121.831 0.993,121.851 0.977,121.888</polygon>
+    </area>
+  </info>
+</alert>
