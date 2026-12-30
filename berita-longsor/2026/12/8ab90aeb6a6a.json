@@ -1,0 +1,31 @@
+{
+  "guid": "CBMi3gFBVV95cUxOdTY5QUpDdklIV1BMd2dnXzBmd3FicGJDWjh1SmkwNVV0ZGVVbk4xd0pCUWpKcFBjdmE5X1Npb25nTEptS0dGWDdPUnJHS0wtLVR3bTlnUXFkZVNpX05kbjhCaDBOSnpucnhzVTBCUENrX1JQVzZvclZIWV9JdnROMkFNV25BWXpBV011b1JIX1dCSU5DNjJTQmU3UnBpOVpzb3ZSUEhCd1p1V05sY2lVY1FoZldQOGcyOW1XZ0phZVlQNkZRUDVkdV9hNFhURldtQkYzYjZrUVlfSzEyWnc",
+  "title": "Sejumlah Wilayah di Kabupaten Malang Terdampak Longsor, Hambat Akses Jalan Malang-Lumajang - MalangTIMES",
+  "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOdTY5QUpDdklIV1BMd2dnXzBmd3FicGJDWjh1SmkwNVV0ZGVVbk4xd0pCUWpKcFBjdmE5X1Npb25nTEptS0dGWDdPUnJHS0wtLVR3bTlnUXFkZVNpX05kbjhCaDBOSnpucnhzVTBCUENrX1JQVzZvclZIWV9JdnROMkFNV25BWXpBV011b1JIX1dCSU5DNjJTQmU3UnBpOVpzb3ZSUEhCd1p1V05sY2lVY1FoZldQOGcyOW1XZ0phZVlQNkZRUDVkdV9hNFhURldtQkYzYjZrUVlfSzEyWnc?oc=5",
+  "source": "MalangTIMES",
+  "source_url": "https://malangtimes.com",
+  "published_at": "2026-12-30T13:13:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-30T13:45:47.357Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.07",
+      "nama": "Kabupaten Malang",
+      "keyakinan": "tinggi"
+    },
+    {
+      "kode": "35.08",
+      "nama": "Kabupaten Lumajang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.73",
+      "nama": "Kota Malang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

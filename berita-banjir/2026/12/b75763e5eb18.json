@@ -1,0 +1,28 @@
+{
+  "guid": "CBMi3AFBVV95cUxNUGVTc2lmeGpWQUVwYzFLTWZEOG9QU05VMjNfekdOUnMxREtQLWttRGZYdGM3MWc1Y3VudXFBRzU2aDdQcXA2QThubUcycjZTckU2OFEwZGxSVXpQS2ZoaFRGUFRJNF9icEtPQ3FvaDU4Y0RPNXNRQ0VsdHZPeVJLM1A1a1FpWHZFbmVsLXdpcnFiS3FFa3ZiNFBQZG5UV2FOcjJoc19WMFR4TmNTeS1pd0luTmY4UWVmUHRpaFhqc2JQRERONE1rdlZsY3Vld2pidHA5V1hoblNBeGtr",
+  "title": "Cegah Banjir, BPBD Jatim Modifikasi Cuaca Sasar Sidoarjo dan Surabaya - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNUGVTc2lmeGpWQUVwYzFLTWZEOG9QU05VMjNfekdOUnMxREtQLWttRGZYdGM3MWc1Y3VudXFBRzU2aDdQcXA2QThubUcycjZTckU2OFEwZGxSVXpQS2ZoaFRGUFRJNF9icEtPQ3FvaDU4Y0RPNXNRQ0VsdHZPeVJLM1A1a1FpWHZFbmVsLXdpcnFiS3FFa3ZiNFBQZG5UV2FOcjJoc19WMFR4TmNTeS1pd0luTmY4UWVmUHRpaFhqc2JQRERONE1rdlZsY3Vld2pidHA5V1hoblNBeGtr?oc=5",
+  "source": "Kompas.com",
+  "source_url": "http://surabaya.kompas.com",
+  "published_at": "2026-12-30T10:33:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-30T13:45:47.357Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "35.15",
+      "nama": "Kabupaten Sidoarjo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.78",
+      "nama": "Kota Surabaya",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Timur"
+  ]
+}

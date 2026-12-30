@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiwAFBVV95cUxNcnpnNlBfaVB1ekJDMFFVaVdxLWMxbDNkUk1abllyamxTc2pxVFpzNnFEbHkybndyMGhjRDRZcVIzZnNtSUczTXFkRnVJQTk4ZUkwNVRWUnRwY3Q3eWJZTnM3QURlUkZkUHNvRm9jU0RISGlZMjk2aGZSQ0JxWW1HaTBNX3hEbWtRLWRTUDhXUS0zWW1HX2tuLWUzM1JnVzg5dC1GUERMSXRYMS1sdlg5UkZPYUxUQm5XVDJDM05IVDM",
+  "title": "Kementerian PU Percepat Penanganan Banjir dan Tanggul Jebol di Pati-Kudus - RM.ID",
+  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNcnpnNlBfaVB1ekJDMFFVaVdxLWMxbDNkUk1abllyamxTc2pxVFpzNnFEbHkybndyMGhjRDRZcVIzZnNtSUczTXFkRnVJQTk4ZUkwNVRWUnRwY3Q3eWJZTnM3QURlUkZkUHNvRm9jU0RISGlZMjk2aGZSQ0JxWW1HaTBNX3hEbWtRLWRTUDhXUS0zWW1HX2tuLWUzM1JnVzg5dC1GUERMSXRYMS1sdlg5UkZPYUxUQm5XVDJDM05IVDM?oc=5",
+  "source": "RM.ID",
+  "source_url": "https://rm.id",
+  "published_at": "2026-12-30T10:20:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-30T13:45:47.357Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.19",
+      "nama": "Kabupaten Kudus",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

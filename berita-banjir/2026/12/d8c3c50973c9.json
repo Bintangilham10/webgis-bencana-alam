@@ -1,0 +1,21 @@
+{
+  "guid": "CBMib0FVX3lxTFBkRUp4UkptaWFrcmFOX2lCdzZOZzFqVVNjVHJXTGxtQzl3bkNEdjE5eGZVNlhNSHdoVkl6cTV0Y1hBU0dwdGg2WkNTNVJLQnZRTlNHNDMxV055Y0Y2QkVqXzhtV08zaXJIQVN0dFVzMA",
+  "title": "Banjir Rendam Pasar Darit Landak - faktakalbar",
+  "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBkRUp4UkptaWFrcmFOX2lCdzZOZzFqVVNjVHJXTGxtQzl3bkNEdjE5eGZVNlhNSHdoVkl6cTV0Y1hBU0dwdGg2WkNTNVJLQnZRTlNHNDMxV055Y0Y2QkVqXzhtV08zaXJIQVN0dFVzMA?oc=5",
+  "source": "faktakalbar",
+  "source_url": "https://faktakalbar.id",
+  "published_at": "2026-12-30T10:38:39.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-30T13:45:47.357Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "61.08",
+      "nama": "Kabupaten Landak",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
