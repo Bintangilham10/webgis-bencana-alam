@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiqAFBVV95cUxNYWVlQld0V0ZsSDJFbEo1WlZZTGdJak13LUdZdW1JcXBYUGF6aXBpWnZ1SXFITFR4ZTRrMV9JeU5ONEJiQ0Nod0hRVHdxRkdNeUF1VkZvbGRVYkQ5WWlJMFdMWFY5NDBEYnZPN21CVFR2a1UyX0syQzlSZXdxSnJvXzczcDlaelpCQmxCLUZhc19Xc1I2NjluaUYzRTJnZlktWlpTRW1FelY",
+  "title": "BPBD Bima mempercepat pemulihan akses jalan terdampak banjir - ANTARA News Mataram",
+  "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNYWVlQld0V0ZsSDJFbEo1WlZZTGdJak13LUdZdW1JcXBYUGF6aXBpWnZ1SXFITFR4ZTRrMV9JeU5ONEJiQ0Nod0hRVHdxRkdNeUF1VkZvbGRVYkQ5WWlJMFdMWFY5NDBEYnZPN21CVFR2a1UyX0syQzlSZXdxSnJvXzczcDlaelpCQmxCLUZhc19Xc1I2NjluaUYzRTJnZlktWlpTRW1FelY?oc=5",
+  "source": "ANTARA News Mataram",
+  "source_url": "https://mataram.antaranews.com",
+  "published_at": "2026-12-30T22:15:19.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-30T23:15:57.925Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

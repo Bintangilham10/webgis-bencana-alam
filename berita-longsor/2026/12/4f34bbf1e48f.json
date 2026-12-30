@@ -1,0 +1,26 @@
+{
+  "guid": "CBMi1wFBVV95cUxOUmY5dGIzS29MTDUzV25yV2MxbFZaWGozaFZWeGRjSS13cGlKNXJyeUt0bzA5ZXExN3dzdHB4SlZfZ2IyX1ZXMUxoQXRGZWFYdVhib1FDTFdBekJzd2MxeWU1MFV2eFRPcHRqRXp3Q2RROTVJbldzT3dwTk9vTWJsQ0pmSkg0bEJrUjRYUzEzbXdNT3RKSkNldDExTS03RkwxYlF0b0VOQU9uRW1nZnRQcnBCb2xFSVI2LUF6aHlGcUU5WkM5WDdybkJUMXR0TUFZTlhfZU9BVQ",
+  "title": "Longsor Gunung Cigondok Majalengka Kembali Terjadi, Jalur Alternatif ke Ciamis Terhambat - Pikiran Rakyat Koran",
+  "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOUmY5dGIzS29MTDUzV25yV2MxbFZaWGozaFZWeGRjSS13cGlKNXJyeUt0bzA5ZXExN3dzdHB4SlZfZ2IyX1ZXMUxoQXRGZWFYdVhib1FDTFdBekJzd2MxeWU1MFV2eFRPcHRqRXp3Q2RROTVJbldzT3dwTk9vTWJsQ0pmSkg0bEJrUjRYUzEzbXdNT3RKSkNldDExTS03RkwxYlF0b0VOQU9uRW1nZnRQcnBCb2xFSVI2LUF6aHlGcUU5WkM5WDdybkJUMXR0TUFZTlhfZU9BVQ?oc=5",
+  "source": "Pikiran Rakyat Koran",
+  "source_url": "https://koran.pikiran-rakyat.com",
+  "published_at": "2026-12-30T22:00:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-30T23:15:57.925Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.10",
+      "nama": "Kabupaten Majalengka",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.07",
+      "nama": "Kabupaten Ciamis",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
