@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiekFVX3lxTE83ak8tRTZrbnFzWXlGTmh1amdwaGs2SkV0Wk9xaW5tRC1fVDFTNl9BYnllSUNmcl9URTRCR2NNbW84QVNRYm50YTVHVzk4TDZnTVNyQ1dTZGV0NnF1dllpQlpUNFJuYnNuZmtQWFlCMHBuQXc1Zk9yUkNR",
+  "title": "Banjir Bandang Terjang Pekalongan dan Rendam Rumah 1,5 Meter - MediaKompeten",
+  "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE83ak8tRTZrbnFzWXlGTmh1amdwaGs2SkV0Wk9xaW5tRC1fVDFTNl9BYnllSUNmcl9URTRCR2NNbW84QVNRYm50YTVHVzk4TDZnTVNyQ1dTZGV0NnF1dllpQlpUNFJuYnNuZmtQWFlCMHBuQXc1Zk9yUkNR?oc=5",
+  "source": "MediaKompeten",
+  "source_url": "https://www.mediakompeten.co.id",
+  "published_at": "2026-12-30T05:07:12.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2026-12-30T07:30:45.820Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.26",
+      "nama": "Kabupaten Pekalongan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.75",
+      "nama": "Kota Pekalongan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
