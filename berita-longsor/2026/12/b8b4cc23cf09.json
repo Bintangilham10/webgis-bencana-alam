@@ -1,0 +1,33 @@
+{
+  "guid": "CBMiwwFBVV95cUxNRFhYelNDVU4yX0JoYmVSVHYzaEVRRU9uVWpyX3RZMkJtTEtjbnJXZ2EzaFF2bUpsTVBURWpvSWN4VVN3X1J4czJLQVJ1ZVZ2UFc5d00wU2wwNklKbXdDWU1QV2I2VXNpVldYNF9zbDlfVmNXdjg5akVWd1hhUzVQTnlRN3hmcjZxdk1od1g2aF9tR0dGem9HVXJRSlRTWnZZd3M0Q0h3ZWw2UEpITkwwT1g1YmJzeTFVbFlibmhZRW1RYknSAcgBQVVfeXFMTlMwS3c5b3NpLTNiZlpicThTbmh4SW91N0RVbksyN1hQaDFIaXRZY241a0ZzdEVxSUZoby13OTNwRGNOcUZOdWhKRHJpRHM0V0F5d0tSbFFRVXlvSDBOUEdVSjhpZlhTYXV4cG8xeGNfenU4RllJVzc4STMyV2NXT3VJRTFJT2tKdUpnMWh6QVdMcnNrWVlHOERzZUp0UXVIbDE3QTVySFgtU3RQcDBEMF85OGczYVFhWmd0TU05ck5mTWtzOUh4RzI",
+  "title": "Ancaman Banjir dan Longsor Meningkat, Pemkab Kerinci Perkuat Kesiapsiagaan Bencana - Metro Jambi - Metro Jambi",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRFhYelNDVU4yX0JoYmVSVHYzaEVRRU9uVWpyX3RZMkJtTEtjbnJXZ2EzaFF2bUpsTVBURWpvSWN4VVN3X1J4czJLQVJ1ZVZ2UFc5d00wU2wwNklKbXdDWU1QV2I2VXNpVldYNF9zbDlfVmNXdjg5akVWd1hhUzVQTnlRN3hmcjZxdk1od1g2aF9tR0dGem9HVXJRSlRTWnZZd3M0Q0h3ZWw2UEpITkwwT1g1YmJzeTFVbFlibmhZRW1RYknSAcgBQVVfeXFMTlMwS3c5b3NpLTNiZlpicThTbmh4SW91N0RVbksyN1hQaDFIaXRZY241a0ZzdEVxSUZoby13OTNwRGNOcUZOdWhKRHJpRHM0V0F5d0tSbFFRVXlvSDBOUEdVSjhpZlhTYXV4cG8xeGNfenU4RllJVzc4STMyV2NXT3VJRTFJT2tKdUpnMWh6QVdMcnNrWVlHOERzZUp0UXVIbDE3QTVySFgtU3RQcDBEMF85OGczYVFhWmd0TU05ck5mTWtzOUh4RzI?oc=5",
+  "source": "Metro Jambi",
+  "source_url": "https://www.metrojambi.com",
+  "published_at": "2026-12-30T14:37:49.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-30T17:00:53.794Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "15.01",
+      "nama": "Kabupaten Kerinci",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "18.72",
+      "nama": "Kota Metro",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}

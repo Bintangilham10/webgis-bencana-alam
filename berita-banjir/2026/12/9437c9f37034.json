@@ -1,0 +1,26 @@
+{
+  "guid": "CBMimwFBVV95cUxPT3JzR1JxSHJEOUhtUXBGOVNDTHZGSFVfWmxPdXZQSFdNc3R5V3BZbW1RR0M1VEJ3WXFkaVY3ZlczQnQtcjhQZUk1SEVfYUxzV0swdGJzalZWRXFzSEZRRTRtZmh1cnE3a3EzcWdfaFNwS1hYdmZrTFpuUU1JZ0xrcFhVSEd4VWNLdXFNRW5DQ1dxTk80V285czMwaw",
+  "title": "Potensi Banjir Mengintai, BPBD Banjar Siagakan 50 Personel Gabungan - Radio Suara Banjar",
+  "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPT3JzR1JxSHJEOUhtUXBGOVNDTHZGSFVfWmxPdXZQSFdNc3R5V3BZbW1RR0M1VEJ3WXFkaVY3ZlczQnQtcjhQZUk1SEVfYUxzV0swdGJzalZWRXFzSEZRRTRtZmh1cnE3a3EzcWdfaFNwS1hYdmZrTFpuUU1JZ0xrcFhVSEd4VWNLdXFNRW5DQ1dxTk80V285czMwaw?oc=5",
+  "source": "Radio Suara Banjar",
+  "source_url": "https://rsb.banjarkab.go.id",
+  "published_at": "2026-12-30T14:16:17.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-30T17:00:53.794Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "32.79",
+      "nama": "Kota Banjar",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "63.03",
+      "nama": "Kabupaten Banjar",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
