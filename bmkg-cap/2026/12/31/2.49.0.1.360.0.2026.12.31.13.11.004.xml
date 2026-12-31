@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.31.13.11.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-31T19:17:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-31T19:27:00+07:00</effective>
+    <expires>2026-12-31T22:48:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Aceh</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 31 December 2026, 19:27 WIB di sebagian wilayah Aceh, khususnya di DARUL HASANAH, KLUET TENGAH, PENANGGALAN, SURO MAKMUR.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 31 December 2026, 22:48 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CAH/2026/12/31/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Aceh</areaDesc>
+      <polygon>3.395,97.441 3.219,97.415 3.218,97.404 3.191,97.400 3.174,97.388 3.166,97.387 3.171,97.374 3.187,97.368 3.177,97.364 3.202,97.317 3.213,97.333 3.201,97.343 3.230,97.332 3.247,97.314 3.332,97.278 3.343,97.271 3.377,97.249 3.421,97.234 3.483,97.266 3.501,97.264 3.517,97.268 3.539,97.280 3.580,97.281 3.599,97.295 3.626,97.358 3.641,97.373 3.638,97.383 3.619,97.404 3.624,97.419 3.639,97.433 3.634,97.450 3.627,97.458 3.576,97.469 3.562,97.483 3.552,97.484 3.545,97.480 3.540,97.452 3.453,97.398 3.422,97.424 3.395,97.441</polygon>
+      <polygon>3.565,97.764 3.547,97.766 3.543,97.771 3.535,97.774 3.520,97.774 3.510,97.788 3.484,97.795 3.459,97.800 3.448,97.790 3.439,97.788 3.425,97.773 3.418,97.760 3.420,97.750 3.275,97.497 3.269,97.483 3.268,97.469 3.285,97.467 3.331,97.473 3.395,97.441 3.422,97.424 3.453,97.398 3.540,97.452 3.545,97.480 3.552,97.484 3.562,97.483 3.576,97.469 3.627,97.458 3.634,97.450 3.639,97.433 3.624,97.419 3.619,97.404 3.638,97.383 3.641,97.373 3.626,97.358 3.599,97.295 3.612,97.293 3.649,97.279 3.652,97.264 3.694,97.206 3.695,97.255 3.685,97.264 3.681,97.288 3.677,97.312 3.702,97.477 3.700,97.511 3.714,97.550 3.714,97.572 3.722,97.623 3.695,97.647 3.685,97.648 3.677,97.656 3.667,97.655 3.626,97.715 3.593,97.742 3.573,97.746 3.565,97.764</polygon>
+      <polygon>2.583,98.079 2.572,98.077 2.557,98.083 2.549,98.082 2.514,98.082 2.485,98.095 2.485,98.065 2.478,98.048 2.476,98.045 2.465,98.050 2.461,98.048 2.451,98.034 2.465,98.029 2.471,98.022 2.465,98.014 2.466,97.997 2.473,97.987 2.475,97.973 2.487,97.967 2.488,97.960 2.493,97.964 2.533,97.994 2.558,97.971 2.566,97.956 2.577,97.954 2.580,97.957 2.572,97.962 2.538,98.006 2.545,98.008 2.558,98.005 2.560,97.995 2.590,97.966 2.610,97.988 2.599,98.004 2.587,98.036 2.583,98.079</polygon>
+      <polygon>2.802,98.105 2.792,98.107 2.785,98.117 2.776,98.108 2.775,98.095 2.764,98.069 2.757,98.073 2.736,98.072 2.726,98.075 2.682,98.104 2.630,98.106 2.611,98.111 2.604,98.107 2.601,98.084 2.583,98.079 2.587,98.036 2.599,98.004 2.610,97.988 2.620,97.977 2.622,98.000 2.647,98.025 2.679,98.041 2.711,98.041 2.721,98.040 2.730,98.044 2.771,98.042 2.799,98.030 2.823,98.028 2.833,98.034 2.838,98.044 2.825,98.052 2.819,98.063 2.822,98.102 2.802,98.105</polygon>
+    </area>
+  </info>
+</alert>
