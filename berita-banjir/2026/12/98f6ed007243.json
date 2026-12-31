@@ -1,0 +1,23 @@
+{
+  "guid": "CBMiugFBVV95cUxPYkRMVHY1cTJkOWRlT3FzWHZFWW9kMnRnQ1VQd0kzdnE4T1lMbDNQLWJSRGxtZmJEVTdNNG5ESmk0dVNIX2hUY3FYV0FrdGlPanVzY0hRdHdLcExodG5RRUJPMVBTaGR1bnhkclJfNjMteGJmakY3aHFGS3l4WFc2VTh5dmZwUUpWOU1GQmxuc1I1VFBVeEdMU0toeldoOFhhSXBvYmZ0Y0dvUVpORG5NMjBIR09vejdFMkE",
+  "title": "Bupati Zukri Apresiasi Bantuan Pemprov Riau untuk Warga Terdampak Banjir Pelalawan - Media Center Riau",
+  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPYkRMVHY1cTJkOWRlT3FzWHZFWW9kMnRnQ1VQd0kzdnE4T1lMbDNQLWJSRGxtZmJEVTdNNG5ESmk0dVNIX2hUY3FYV0FrdGlPanVzY0hRdHdLcExodG5RRUJPMVBTaGR1bnhkclJfNjMteGJmakY3aHFGS3l4WFc2VTh5dmZwUUpWOU1GQmxuc1I1VFBVeEdMU0toeldoOFhhSXBvYmZ0Y0dvUVpORG5NMjBIR09vejdFMkE?oc=5",
+  "source": "Media Center Riau",
+  "source_url": "https://mediacenter.riau.go.id",
+  "published_at": "2026-12-31T05:58:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-31T08:45:46.145Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "14.05",
+      "nama": "Kabupaten Pelalawan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Riau"
+  ]
+}

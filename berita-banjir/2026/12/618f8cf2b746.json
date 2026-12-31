@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiO0FVX3lxTE5tZTF5dUxKRWNNc1lXTmg0S3Yzc0ZCYmxpM2R3eFJiMGpXajU1aGpzWWJfWVNrcTl6Ul9n",
+  "title": "Banjir Cirebon Rendam 10 Desa, Lebih dari 2.200 Warga Terdampak - Howl.Link",
+  "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5tZTF5dUxKRWNNc1lXTmg0S3Yzc0ZCYmxpM2R3eFJiMGpXajU1aGpzWWJfWVNrcTl6Ul9n?oc=5",
+  "source": "Howl.Link",
+  "source_url": "https://t.co",
+  "published_at": "2026-12-31T07:34:47.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-31T08:45:46.145Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.09",
+      "nama": "Kabupaten Cirebon",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.74",
+      "nama": "Kota Cirebon",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

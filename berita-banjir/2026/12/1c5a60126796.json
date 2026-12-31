@@ -1,0 +1,23 @@
+{
+  "guid": "CBMiwwFBVV95cUxNc0NWV0ZmRS0yVXdzWGNZWEluR1FhM3I5X3lmZ3V5aXlUUzhHMElZOTZJb3dzc3JSUnZNU2J1UWJmeTFaRU91Ym9MZk5YMEhjcWFOZTkxWHpHdDhIaHNLZFhiVnBETEY3ZW40R0xaekNEUDFqSkhrMGFBZ29MVnNmTVJEWl9VZDJ5Yk1Dc0NGNkZqRjI4NklySDNDZzRzV05uVEc2MkQ1akJfXzl0cUUwdUFReUM1QW4tVk9CVmlDSWFsa3M",
+  "title": "Banjir Pelalawan Rendam 3.380 KK, Pemprov Riau Turunkan Bantuan Beras dan Sembako - Media Center Riau",
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNc0NWV0ZmRS0yVXdzWGNZWEluR1FhM3I5X3lmZ3V5aXlUUzhHMElZOTZJb3dzc3JSUnZNU2J1UWJmeTFaRU91Ym9MZk5YMEhjcWFOZTkxWHpHdDhIaHNLZFhiVnBETEY3ZW40R0xaekNEUDFqSkhrMGFBZ29MVnNmTVJEWl9VZDJ5Yk1Dc0NGNkZqRjI4NklySDNDZzRzV05uVEc2MkQ1akJfXzl0cUUwdUFReUM1QW4tVk9CVmlDSWFsa3M?oc=5",
+  "source": "Media Center Riau",
+  "source_url": "https://mediacenter.riau.go.id",
+  "published_at": "2026-12-31T05:53:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-31T08:45:46.145Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "14.05",
+      "nama": "Kabupaten Pelalawan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Riau"
+  ]
+}

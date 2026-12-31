@@ -1,0 +1,21 @@
+{
+  "guid": "CBMicEFVX3lxTE5IeTU2SHFwMU1hLVdtbERVQVlIOUpScVdIa2ltbHYzUW54eTBmb1VsZ0hET28wOTFUdUZ2ejN6LVlBT3N2V0NPZ2tjRFdUNHEwcFdkRHVRVnYxbk9pYzhhRHpqWFBYRnZjdFV0ck1GRlk",
+  "title": "Banjir Mempawah Rendam 11.604 Jiwa Warga - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5IeTU2SHFwMU1hLVdtbERVQVlIOUpScVdIa2ltbHYzUW54eTBmb1VsZ0hET28wOTFUdUZ2ejN6LVlBT3N2V0NPZ2tjRFdUNHEwcFdkRHVRVnYxbk9pYzhhRHpqWFBYRnZjdFV0ck1GRlk?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2026-12-31T06:53:03.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-31T08:45:46.145Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "61.02",
+      "nama": "Kabupaten Mempawah",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
