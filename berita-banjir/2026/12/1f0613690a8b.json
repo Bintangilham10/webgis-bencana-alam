@@ -1,0 +1,26 @@
+{
+  "guid": "CBMitgFBVV95cUxPS3NyeEZyamwtemtlZkNSQkRsaVBaY3pRb1Q5WkxkY1B2WGdpZDUzNVNQUTAyNFdiWUM3ZDBLcVdmRkw5NnlaT0hGXzZlM3J0Z1U1MjZfYTJDQWh2WjNUTFJUUDdOd0dQYUhjczRwMmd0UGdzbm16UzVCcHJ0T3NFVGJCbksyS18zUnJiTW1yTGo5Q0VPUHNQc0JWZmZ2M1JEc1h4N0x6a3JSWWNYTEtXRl9TOU8tQQ",
+  "title": "Sungai Kenongo Meluap, 6 Rumah Warga di Malang Terendam Banjir - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPS3NyeEZyamwtemtlZkNSQkRsaVBaY3pRb1Q5WkxkY1B2WGdpZDUzNVNQUTAyNFdiWUM3ZDBLcVdmRkw5NnlaT0hGXzZlM3J0Z1U1MjZfYTJDQWh2WjNUTFJUUDdOd0dQYUhjczRwMmd0UGdzbm16UzVCcHJ0T3NFVGJCbksyS18zUnJiTW1yTGo5Q0VPUHNQc0JWZmZ2M1JEc1h4N0x6a3JSWWNYTEtXRl9TOU8tQQ?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://surabaya.kompas.com",
+  "published_at": "2026-12-31T16:25:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-31T18:00:55.672Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.07",
+      "nama": "Kabupaten Malang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.73",
+      "nama": "Kota Malang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,26 @@
+{
+  "guid": "CBMingFBVV95cUxPNHdIT0preWRzQXNyaGtXX1JZUkl1Z0ZzNGtySFNLQ0RKZGRNZlZxLUtLM0prM2tKcGtYeTJ3TFlBMDRISGR1b2w3Xy1rZGctMUVmaEdZdlg2UVRTZUxxSExxOUNSM3FaWnprdHF4VUoyMjN1UHVzekVmc3dXUzl1WUo5al96WFZsZU9LRV9nR21wOUE0SFdvenRFdGxfZw",
+  "title": "Selain Terdampak Gempa Trenggalek, Wilayah Lumajang Juga Diterjang Longsor - beritajatim.com",
+  "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPNHdIT0preWRzQXNyaGtXX1JZUkl1Z0ZzNGtySFNLQ0RKZGRNZlZxLUtLM0prM2tKcGtYeTJ3TFlBMDRISGR1b2w3Xy1rZGctMUVmaEdZdlg2UVRTZUxxSExxOUNSM3FaWnprdHF4VUoyMjN1UHVzekVmc3dXUzl1WUo5al96WFZsZU9LRV9nR21wOUE0SFdvenRFdGxfZw?oc=5",
+  "source": "beritajatim.com",
+  "source_url": "https://beritajatim.com",
+  "published_at": "2026-12-31T17:46:59.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-31T18:00:55.672Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.03",
+      "nama": "Kabupaten Trenggalek",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.08",
+      "nama": "Kabupaten Lumajang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

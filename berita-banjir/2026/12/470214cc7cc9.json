@@ -1,0 +1,36 @@
+{
+  "guid": "CBMixAFBVV95cUxNRDVLZTFxUHFGVjg1d3VzazRYS2RZQjNzUVhGWjJGeVlmVzNBQ2hLVFZXUHRKa0VxZjM2Z3lwdWM4RkhtTWJqdXVRc01Cc2Y3Q2tUQktmZktlT2MweEVrbWVjb1haZzlKWUVCejJVblVuVmg3VThveUlTT25nMnp4MTIwemtGV092dEFkQ1V5MDJuUHZPOERGaDE5TC03VFhJdGhvNGhxYjFnTmxOLUlyc29rTldfYlFtTkRnTWE0Ml9od0Ut",
+  "title": "Titik Banjir di Pantura Pasuruan-Probolinggo Makin Meluas. Polisi Arahkan Masuk Tol - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNRDVLZTFxUHFGVjg1d3VzazRYS2RZQjNzUVhGWjJGeVlmVzNBQ2hLVFZXUHRKa0VxZjM2Z3lwdWM4RkhtTWJqdXVRc01Cc2Y3Q2tUQktmZktlT2MweEVrbWVjb1haZzlKWUVCejJVblVuVmg3VThveUlTT25nMnp4MTIwemtGV092dEFkQ1V5MDJuUHZPOERGaDE5TC03VFhJdGhvNGhxYjFnTmxOLUlyc29rTldfYlFtTkRnTWE0Ml9od0Ut?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://surabaya.kompas.com",
+  "published_at": "2026-12-31T16:33:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-31T18:00:55.672Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "35.13",
+      "nama": "Kabupaten Probolinggo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.74",
+      "nama": "Kota Probolinggo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

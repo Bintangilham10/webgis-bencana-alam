@@ -1,0 +1,26 @@
+{
+  "guid": "CBMitgFBVV95cUxPcWhKZG5IZ2R2aW4wSnRCa1hQbzQzS0hxeHhjWXdJTnYwbmtGWDdhU0tjaWF4S0Zqclpwel8wZ0lLWEVrTGVfMDFxbEdQX3BIeGJuNGpFOFNjSC1XaGF2MktFX1lLUFhMZXBNemZ2bzBTMzBtZXpkTDdnbXBoRWI1UnJHT3lOekdGQVJrek1YeUt3Zm8wSnFCY1B3RnJaSmVSX2NsdTJQTVRXOWxmWEZfd3JTSzBXdw",
+  "title": "Jalan Raya dan Permukiman di Pasuruan Terendam Banjir di Malam Pergantian Tahun - Akurat Jatim",
+  "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPcWhKZG5IZ2R2aW4wSnRCa1hQbzQzS0hxeHhjWXdJTnYwbmtGWDdhU0tjaWF4S0Zqclpwel8wZ0lLWEVrTGVfMDFxbEdQX3BIeGJuNGpFOFNjSC1XaGF2MktFX1lLUFhMZXBNemZ2bzBTMzBtZXpkTDdnbXBoRWI1UnJHT3lOekdGQVJrek1YeUt3Zm8wSnFCY1B3RnJaSmVSX2NsdTJQTVRXOWxmWEZfd3JTSzBXdw?oc=5",
+  "source": "Akurat Jatim",
+  "source_url": "https://jatim.akurat.co",
+  "published_at": "2026-12-31T15:03:04.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-31T18:00:55.672Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

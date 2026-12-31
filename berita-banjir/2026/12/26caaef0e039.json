@@ -1,0 +1,26 @@
+{
+  "guid": "CBMisgFBVV95cUxQNlh6OFlQcmtialpPUFU1WTA0NFE1eGlBT1FGVGxDVEtjRm5hOUxUVUlfVjZoME1KOWlvaTRva1lHYUhiRFhVTDZSRjU5TnZuOTNQdXp6QzlCYUUwZmtkWlpWXzRrODBTb2JWTHhCOW1OTWdoWTA1b01pVFdfemowSEtiZ1hnZU05R2pqV25HbEhVSGxxTHhXVWtEZTAxZWpGb0dOZ1Y5cFYzX2ZNNkhFeS13",
+  "title": "Hujan \"Awet\" Sambut Malam Tahun Baru, Banjir Rendam Sejumlah Wilayah di Bekasi - Info Bekasi",
+  "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNlh6OFlQcmtialpPUFU1WTA0NFE1eGlBT1FGVGxDVEtjRm5hOUxUVUlfVjZoME1KOWlvaTRva1lHYUhiRFhVTDZSRjU5TnZuOTNQdXp6QzlCYUUwZmtkWlpWXzRrODBTb2JWTHhCOW1OTWdoWTA1b01pVFdfemowSEtiZ1hnZU05R2pqV25HbEhVSGxxTHhXVWtEZTAxZWpGb0dOZ1Y5cFYzX2ZNNkhFeS13?oc=5",
+  "source": "Info Bekasi",
+  "source_url": "https://infobekasi.co.id",
+  "published_at": "2026-12-31T08:48:15.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-31T18:00:55.672Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
