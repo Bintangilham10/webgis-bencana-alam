@@ -1,0 +1,26 @@
+{
+  "guid": "CBMilgFBVV95cUxQZDdpMFp3WWRKQ094VXdIVm1oTy05aHZtVTJ5NGRwZUxVSGpLVjVKaFkyaHJ6T3FkXzBHUll6T28yWUxoNzFFbkZzSVJCdzdaVERtcXdYRFBhTGRPSUpXS2liQ21MbnphNkpsUnJrV0JUOWZVRjFGMlpfSzlENkNUQml6cFoybk85cWdfY3Nud2xMZThwMEE",
+  "title": "Pemkab Tegal Salurkan Nasi Ponggol untuk 1.567 Warga Terdampak Banjir - Sekretariat Daerah Kabupaten Tegal",
+  "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQZDdpMFp3WWRKQ094VXdIVm1oTy05aHZtVTJ5NGRwZUxVSGpLVjVKaFkyaHJ6T3FkXzBHUll6T28yWUxoNzFFbkZzSVJCdzdaVERtcXdYRFBhTGRPSUpXS2liQ21MbnphNkpsUnJrV0JUOWZVRjFGMlpfSzlENkNUQml6cFoybk85cWdfY3Nud2xMZThwMEE?oc=5",
+  "source": "Sekretariat Daerah Kabupaten Tegal",
+  "source_url": "https://setda.tegalkab.go.id",
+  "published_at": "2026-12-31T12:23:09.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-31T15:00:52.440Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.28",
+      "nama": "Kabupaten Tegal",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.76",
+      "nama": "Kota Tegal",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

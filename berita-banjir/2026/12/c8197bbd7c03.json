@@ -1,0 +1,36 @@
+{
+  "guid": "CBMiygFBVV95cUxOYmxmZUhwMy1qOFhrWFRJclRPRUd4dzYtSk1OSHVCUFI2M3pPOU5NOEYxbnhlZHNjT3VuMDhPU2MwLUlhZE9SXy1NckRwR3N2V012YkE0YnRjSVJvLWhSWDc5WVphU28zbHhUeERDWHdVYmNTamdHcVFOQ2dNbjJpYkVrXzA5eEJ6cTNmQnZ0bUZ6Ri1ZR1g2RnFhYnBkTWJ3YmdjXzRySE9nZjNvOWt3c0tSSkFTcW1iUXdRc2hwcWh4UEJFdHo2THhR0gHPAUFVX3lxTE50SjN1UEZtb2k5SHFSbG9YMGZreVNyOW9CcTE3Qm9YQXJSQ1FqLWRwTmFoUFV0cWZndk1nVldMYUMzQXBHZ0VBY0FZbWYwQmFrWndnNElpMG12YmNGT01FeENCVFIxUWlLRkwxdldjNWRnYVg0RkV6c05hdjJqS2xWVlhfdklhS1BNT0F1cGU0S00tdURFaVNBeVp2QVhYU0FtNFE5eEY4b2xPX2MwSkpkM19oNm0yRmc1OVlkZkROdVFDcHZWbzgtZ1A2elhfVQ",
+  "title": "Jalur Pantura Pasuruan-Probolinggo Bokwedi Terendam Banjir, Arus Lalin Dialihkan - Radar Bromo",
+  "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOYmxmZUhwMy1qOFhrWFRJclRPRUd4dzYtSk1OSHVCUFI2M3pPOU5NOEYxbnhlZHNjT3VuMDhPU2MwLUlhZE9SXy1NckRwR3N2V012YkE0YnRjSVJvLWhSWDc5WVphU28zbHhUeERDWHdVYmNTamdHcVFOQ2dNbjJpYkVrXzA5eEJ6cTNmQnZ0bUZ6Ri1ZR1g2RnFhYnBkTWJ3YmdjXzRySE9nZjNvOWt3c0tSSkFTcW1iUXdRc2hwcWh4UEJFdHo2THhR0gHPAUFVX3lxTE50SjN1UEZtb2k5SHFSbG9YMGZreVNyOW9CcTE3Qm9YQXJSQ1FqLWRwTmFoUFV0cWZndk1nVldMYUMzQXBHZ0VBY0FZbWYwQmFrWndnNElpMG12YmNGT01FeENCVFIxUWlLRkwxdldjNWRnYVg0RkV6c05hdjJqS2xWVlhfdklhS1BNT0F1cGU0S00tdURFaVNBeVp2QVhYU0FtNFE5eEY4b2xPX2MwSkpkM19oNm0yRmc1OVlkZkROdVFDcHZWbzgtZ1A2elhfVQ?oc=5",
+  "source": "Radar Bromo",
+  "source_url": "https://radarbromo.jawapos.com",
+  "published_at": "2026-12-31T13:10:53.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-31T15:00:52.440Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.13",
+      "nama": "Kabupaten Probolinggo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.74",
+      "nama": "Kota Probolinggo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

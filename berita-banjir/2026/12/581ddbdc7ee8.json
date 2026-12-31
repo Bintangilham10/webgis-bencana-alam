@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiakFVX3lxTE02Z2kxc01YSWRqaVhhVzhqM2FYb2pFYk9PYjZWdHVPbGJLdmNUUkNBcDY3NkRqWXFUMlFRM1pZcnUwNTNjV01xcW9uZW5zQzlCczkweXlsX2s2ZUt3ZXA1V2c2dmc5SmtpYXc",
+  "title": "Banjir Rendam 10 Desa di Cirebon dan Berdampak pada 2217 Warga - MediaKompeten",
+  "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE02Z2kxc01YSWRqaVhhVzhqM2FYb2pFYk9PYjZWdHVPbGJLdmNUUkNBcDY3NkRqWXFUMlFRM1pZcnUwNTNjV01xcW9uZW5zQzlCczkweXlsX2s2ZUt3ZXA1V2c2dmc5SmtpYXc?oc=5",
+  "source": "MediaKompeten",
+  "source_url": "https://www.mediakompeten.co.id",
+  "published_at": "2026-12-31T07:07:55.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-31T15:00:52.440Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.09",
+      "nama": "Kabupaten Cirebon",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.74",
+      "nama": "Kota Cirebon",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

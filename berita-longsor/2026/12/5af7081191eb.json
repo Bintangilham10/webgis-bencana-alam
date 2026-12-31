@@ -1,0 +1,28 @@
+{
+  "guid": "CBMivgFBVV95cUxNMUlPY2R6MjBYTVhFdWR0T2t1enp1R1EwbHNKaHY0a2d4bEstcDlsZHRxNVFhcUR0RE5zT2g0U3o4MXlfTFpvNkRMdG9OMGZwUXFKUm1VdEc1aHpYeHdFTlRINVlRdHJkaXRES1JvYzZtaXpBTjV3Sng4Tmk0cEFRSnJOYlpSY05TcW1renFGMW1UZ2c2YUUwZDNrTHZPSk9qbDdUd0tPUXJ2ZHVnVTdaT3hYc1dxU0xOY1NzdmdR",
+  "title": "Hujan Lebat Berpotensi Picu Banjir dan Longsor, BPBD Gorontalo Ingatkan Warga - RRI.co.id",
+  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNMUlPY2R6MjBYTVhFdWR0T2t1enp1R1EwbHNKaHY0a2d4bEstcDlsZHRxNVFhcUR0RE5zT2g0U3o4MXlfTFpvNkRMdG9OMGZwUXFKUm1VdEc1aHpYeHdFTlRINVlRdHJkaXRES1JvYzZtaXpBTjV3Sng4Tmk0cEFRSnJOYlpSY05TcW1renFGMW1UZ2c2YUUwZDNrTHZPSk9qbDdUd0tPUXJ2ZHVnVTdaT3hYc1dxU0xOY1NzdmdR?oc=5",
+  "source": "RRI.co.id",
+  "source_url": "https://rri.co.id",
+  "published_at": "2026-12-31T12:29:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-31T15:00:52.440Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "75.01",
+      "nama": "Kabupaten Gorontalo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "75.71",
+      "nama": "Kota Gorontalo",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Gorontalo"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "guid": "CBMikwFBVV95cUxOUVUyUVkwUDFYbUlMbmQzUjhpNDJPMVRkOUcwbjFBVkZJX0NpRzhhTlU1djFoS0l4UmJuMkRWbGdyM3pwcVk3d3pqNHZ6VXRfZEpIMVZKeG1tck5RSFhvUXlHRjZlejBua2JYanVXY1VmQXBOdWNKYThja2NLZ2wxaW5ucnJ2cWVfRFZxaGN2WjZEdFk",
+  "title": "Polda Jambi Pantau Potensi Banjir dan Longsor - RRI.co.id",
+  "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOUVUyUVkwUDFYbUlMbmQzUjhpNDJPMVRkOUcwbjFBVkZJX0NpRzhhTlU1djFoS0l4UmJuMkRWbGdyM3pwcVk3d3pqNHZ6VXRfZEpIMVZKeG1tck5RSFhvUXlHRjZlejBua2JYanVXY1VmQXBOdWNKYThja2NLZ2wxaW5ucnJ2cWVfRFZxaGN2WjZEdFk?oc=5",
+  "source": "RRI.co.id",
+  "source_url": "https://rri.co.id",
+  "published_at": "2026-12-31T13:02:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2026-12-31T15:00:52.440Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}

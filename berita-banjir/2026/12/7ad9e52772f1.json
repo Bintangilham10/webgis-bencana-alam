@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwAFBVV95cUxOeGhQREF6c1N3c1VObHg3ckw3Q1lPcXhDZk80aWdkVjlUaGlUdUpLeUZGR3hIMGU0V1RrMFZ6dkh6X2JNSGhMblNnNlctZWlfZXlwZGZ0UGpfaTBEWnJqQm1ybTUya0c4VmJ5NUc5M2YyOWhoU0M2X3RlWVJYSnhuUHBCSEZaRUdSX3ptSnRlSnpCXzZRUGk1R0FnYmZYQ3JMSlBoMzA5bDNGRi1lMUg5Mk1ROGJFYnJycUpQX0ZyTGI",
+  "title": "Video: Hujan Deras di Penghujung Tahun, Perumahan Rawalumbu Bekasi Banjir - 20detik",
+  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOeGhQREF6c1N3c1VObHg3ckw3Q1lPcXhDZk80aWdkVjlUaGlUdUpLeUZGR3hIMGU0V1RrMFZ6dkh6X2JNSGhMblNnNlctZWlfZXlwZGZ0UGpfaTBEWnJqQm1ybTUya0c4VmJ5NUc5M2YyOWhoU0M2X3RlWVJYSnhuUHBCSEZaRUdSX3ptSnRlSnpCXzZRUGk1R0FnYmZYQ3JMSlBoMzA5bDNGRi1lMUg5Mk1ROGJFYnJycUpQX0ZyTGI?oc=5",
+  "source": "20detik",
+  "source_url": "https://20.detik.com",
+  "published_at": "2026-12-31T12:04:37.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-31T15:00:52.440Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.16",
+      "nama": "Kabupaten Bekasi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.75",
+      "nama": "Kota Bekasi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

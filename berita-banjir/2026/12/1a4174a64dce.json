@@ -1,0 +1,26 @@
+{
+  "guid": "CBMib0FVX3lxTE1xaW9WMlMxNVQ5a2dVUzd6SE9laC1FUk1YUmJPeFB3LUd2U3pDZUlOMlpFbW95SVNFN011Rl9TY1NSeDEzc0diSVJHSkludDZqWlpETGRFUThqZWkzVXJ0UlBEQlFrT1RrY2ptTWZRTQ",
+  "title": "Banjir Rendam Dua Titik Jalur Pantura Pasuruan - MediaKompeten",
+  "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1xaW9WMlMxNVQ5a2dVUzd6SE9laC1FUk1YUmJPeFB3LUd2U3pDZUlOMlpFbW95SVNFN011Rl9TY1NSeDEzc0diSVJHSkludDZqWlpETGRFUThqZWkzVXJ0UlBEQlFrT1RrY2ptTWZRTQ?oc=5",
+  "source": "MediaKompeten",
+  "source_url": "https://www.mediakompeten.co.id",
+  "published_at": "2026-12-31T14:40:59.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2026-12-31T15:00:52.440Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
