@@ -1,0 +1,19 @@
+{
+  "feed": "autogempa",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+  "first_seen_at": "2026-12-31T11:45:35.731Z",
+  "data": {
+    "Tanggal": "31 Des 2026",
+    "Jam": "18:37:02 WIB",
+    "DateTime": "2026-12-31T11:37:02+00:00",
+    "Coordinates": "-1.90,138.18",
+    "Lintang": "1.90 LS",
+    "Bujur": "138.18 BT",
+    "Magnitude": "5.4",
+    "Kedalaman": "10 km",
+    "Wilayah": "47 km TimurLaut KASONAWEJA-PAPUA",
+    "Potensi": "Tidak berpotensi tsunami",
+    "Dirasakan": "",
+    "Shakemap": "20261231183947.mmi.jpg"
+  }
+}
