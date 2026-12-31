@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.31.06.95.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-31T14:58:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-31T15:00:00+09:00</effective>
+    <expires>2026-12-31T16:30:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Papua Pegunungan</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 31 December 2026, 15:00 WIT di sebagian wilayah Papua Pegunungan, khususnya di GESELMA, MAPENDUMA, MEBAROK, SEREDELA, YENGGELO.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 31 December 2026, 16:30 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CPP/2026/12/31/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Papua Pegunungan</areaDesc>
+      <polygon>-4.285,137.987 -4.286,137.987 -4.325,137.999 -4.347,137.995 -4.371,138.013 -4.404,138.020 -4.428,138.011 -4.474,138.018 -4.518,138.018 -4.553,138.013 -4.606,138.012 -4.636,138.167 -4.638,138.167 -4.634,138.153 -4.622,138.083 -4.608,138.013 -4.598,137.966 -4.606,137.913 -4.606,137.913 -4.605,137.870 -4.619,137.792 -4.604,137.785 -4.581,137.783 -4.531,137.759 -4.487,137.744 -4.444,137.750 -4.391,137.739 -4.353,137.706 -4.344,137.672 -4.273,137.674 -4.274,137.767 -4.279,137.808 -4.276,137.862 -4.282,137.895 -4.280,137.929 -4.285,137.987</polygon>
+      <polygon>-4.453,138.291 -4.481,138.283 -4.483,138.284 -4.516,138.292 -4.525,138.291 -4.603,138.285 -4.642,138.262 -4.659,138.259 -4.638,138.167 -4.636,138.167 -4.571,138.159 -4.527,138.159 -4.473,138.163 -4.443,138.175 -4.453,138.291</polygon>
+      <polygon>-4.636,138.167 -4.606,138.012 -4.553,138.013 -4.518,138.018 -4.474,138.018 -4.428,138.011 -4.404,138.020 -4.371,138.013 -4.347,137.995 -4.325,137.999 -4.286,137.987 -4.285,137.987 -4.238,138.005 -4.216,138.005 -4.198,138.008 -4.178,138.019 -4.153,138.017 -4.136,138.018 -4.136,138.018 -4.133,138.125 -4.137,138.161 -4.183,138.154 -4.212,138.154 -4.274,138.166 -4.326,138.177 -4.405,138.189 -4.436,138.178 -4.443,138.175 -4.473,138.163 -4.527,138.159 -4.571,138.159 -4.636,138.167</polygon>
+      <polygon>-4.606,137.913 -4.608,137.862 -4.624,137.771 -4.633,137.717 -4.648,137.605 -4.652,137.577 -4.615,137.569 -4.584,137.579 -4.572,137.597 -4.507,137.638 -4.474,137.665 -4.363,137.671 -4.344,137.672 -4.353,137.706 -4.391,137.739 -4.444,137.750 -4.487,137.744 -4.531,137.759 -4.581,137.783 -4.604,137.785 -4.619,137.792 -4.605,137.870 -4.606,137.913</polygon>
+      <polygon>-4.859,140.005 -4.879,140.062 -4.902,140.072 -4.902,140.120 -4.914,140.130 -4.974,140.130 -4.999,140.136 -5.024,140.116 -5.036,140.101 -5.042,140.086 -5.055,140.075 -5.059,140.086 -5.061,140.108 -5.055,140.112 -5.052,140.132 -5.066,140.153 -5.106,140.154 -5.169,140.147 -5.167,140.136 -5.160,140.098 -5.110,139.906 -5.080,139.793 -5.050,139.820 -5.008,139.845 -4.964,139.850 -4.936,139.864 -4.872,139.880 -4.825,139.919 -4.810,139.934 -4.859,140.005</polygon>
+    </area>
+  </info>
+</alert>
