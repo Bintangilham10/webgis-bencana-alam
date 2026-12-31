@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.31.07.36.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-31T14:30:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-31T14:40:00+07:00</effective>
+    <expires>2026-12-31T16:40:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Banten</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 31 December 2026, 14:40 WIB di sebagian wilayah Banten, khususnya di BINUANG, KIBIN, KRAGILAN.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 31 December 2026, 16:40 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CBT/2026/12/31/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Banten</areaDesc>
+      <polygon>-6.116,106.301 -6.128,106.298 -6.141,106.301 -6.149,106.308 -6.157,106.304 -6.162,106.306 -6.172,106.298 -6.176,106.285 -6.172,106.271 -6.195,106.227 -6.180,106.226 -6.174,106.231 -6.169,106.244 -6.152,106.255 -6.140,106.246 -6.141,106.255 -6.138,106.261 -6.124,106.270 -6.115,106.269 -6.107,106.278 -6.116,106.301</polygon>
+      <polygon>-6.119,106.316 -6.132,106.317 -6.133,106.329 -6.160,106.333 -6.160,106.343 -6.173,106.336 -6.192,106.342 -6.197,106.332 -6.192,106.322 -6.195,106.313 -6.191,106.308 -6.183,106.309 -6.179,106.302 -6.191,106.293 -6.196,106.284 -6.176,106.285 -6.172,106.298 -6.162,106.306 -6.157,106.304 -6.149,106.308 -6.141,106.301 -6.128,106.298 -6.116,106.301 -6.114,106.301 -6.119,106.316</polygon>
+      <polygon>-6.107,106.350 -6.116,106.362 -6.125,106.366 -6.129,106.375 -6.149,106.390 -6.158,106.383 -6.150,106.361 -6.157,106.342 -6.160,106.343 -6.160,106.333 -6.133,106.329 -6.132,106.317 -6.119,106.316 -6.113,106.323 -6.099,106.330 -6.103,106.338 -6.106,106.337 -6.107,106.350</polygon>
+    </area>
+  </info>
+</alert>
