@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.31.23.17.009</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2027-01-01T05:15:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2027-01-01T05:20:00+07:00</effective>
+    <expires>2027-01-01T07:00:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Bengkulu</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 01 January 2027, 05:20 WIB di sebagian wilayah Bengkulu, khususnya di AIR PERIUKAN, KAMPUNG MELAYU, PUTRI HIJAU.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 01 January 2027, 07:00 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CBK/2027/01/01/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Bengkulu</areaDesc>
+      <polygon>-3.106,101.602 -3.106,101.610 -3.137,101.636 -3.128,101.653 -3.126,101.669 -3.138,101.661 -3.179,101.620 -3.201,101.680 -3.213,101.678 -3.172,101.733 -3.164,101.752 -3.172,101.748 -3.178,101.750 -3.187,101.775 -3.196,101.783 -3.197,101.768 -3.208,101.766 -3.239,101.785 -3.247,101.778 -3.249,101.761 -3.262,101.740 -3.275,101.728 -3.294,101.717 -3.302,101.716 -3.308,101.709 -3.240,101.616 -3.219,101.597 -3.142,101.545 -3.129,101.532 -3.127,101.534 -3.125,101.537 -3.122,101.539 -3.121,101.543 -3.118,101.547 -3.115,101.553 -3.115,101.556 -3.113,101.559 -3.114,101.561 -3.116,101.592 -3.108,101.592 -3.108,101.599 -3.106,101.602</polygon>
+      <polygon>-3.907,102.507 -3.951,102.494 -3.955,102.491 -3.959,102.480 -3.986,102.475 -4.003,102.464 -4.015,102.477 -4.025,102.478 -4.031,102.469 -4.023,102.459 -4.024,102.452 -4.037,102.446 -4.060,102.455 -4.072,102.447 -4.075,102.438 -4.085,102.435 -3.994,102.313 -3.989,102.322 -3.982,102.326 -3.984,102.360 -3.968,102.399 -3.960,102.405 -3.963,102.414 -3.975,102.422 -3.952,102.451 -3.920,102.473 -3.907,102.507</polygon>
+      <polygon>-3.850,102.308 -3.882,102.336 -3.891,102.339 -3.887,102.347 -3.891,102.344 -3.901,102.348 -3.910,102.333 -3.912,102.316 -3.929,102.315 -3.942,102.304 -3.940,102.288 -3.924,102.269 -3.912,102.266 -3.900,102.274 -3.902,102.288 -3.893,102.299 -3.883,102.303 -3.861,102.300 -3.837,102.284 -3.832,102.290 -3.839,102.292 -3.850,102.308</polygon>
+    </area>
+  </info>
+</alert>
