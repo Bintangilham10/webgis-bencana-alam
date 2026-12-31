@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2026.12.31.00.36.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2026-12-31T05:40:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2026-12-31T05:50:00+07:00</effective>
+    <expires>2026-12-31T07:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Banten</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 31 December 2026, 05:50 WIB di sebagian wilayah Banten, khususnya di BOJONEGARA, KASEMEN, PONTANG, PULO AMPEL, PULOMERAK.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 31 December 2026, 07:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CBT/2026/12/31/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Banten</areaDesc>
+      <polygon>-5.951,106.101 -5.954,106.110 -5.959,106.104 -5.974,106.106 -5.981,106.098 -5.987,106.101 -5.993,106.089 -6.003,106.088 -5.990,106.063 -5.987,106.065 -5.980,106.060 -5.972,106.059 -5.957,106.062 -5.945,106.046 -5.938,106.037 -5.936,106.034 -5.919,106.040 -5.928,106.057 -5.918,106.065 -5.925,106.071 -5.941,106.072 -5.950,106.077 -5.951,106.101</polygon>
+      <polygon>-5.951,106.101 -5.950,106.077 -5.941,106.072 -5.925,106.071 -5.918,106.065 -5.928,106.057 -5.919,106.040 -5.911,106.044 -5.898,106.040 -5.878,106.041 -5.884,106.055 -5.881,106.069 -5.895,106.085 -5.923,106.104 -5.931,106.114 -5.939,106.112 -5.951,106.101</polygon>
+      <polygon>-5.932,106.168 -5.937,106.168 -5.945,106.153 -5.939,106.142 -5.922,106.139 -5.919,106.150 -5.922,106.161 -5.932,106.168</polygon>
+      <polygon>-6.036,106.317 -6.052,106.288 -6.050,106.270 -6.073,106.260 -6.073,106.254 -6.074,106.249 -6.064,106.238 -6.043,106.227 -6.016,106.216 -6.015,106.222 -6.007,106.226 -6.002,106.224 -5.989,106.241 -5.967,106.243 -5.965,106.257 -5.967,106.263 -5.985,106.265 -6.009,106.285 -6.024,106.286 -6.029,106.298 -6.030,106.309 -6.036,106.317</polygon>
+      <polygon>-5.941,106.219 -5.943,106.221 -5.943,106.216 -5.941,106.219</polygon>
+      <polygon>-5.878,106.041 -5.898,106.040 -5.911,106.044 -5.919,106.040 -5.936,106.034 -5.938,106.037 -5.947,106.032 -5.951,106.023 -5.949,106.002 -5.938,106.001 -5.922,105.992 -5.922,105.999 -5.891,106.022 -5.887,106.035 -5.878,106.041</polygon>
+      <polygon>-5.932,105.993 -5.937,105.991 -5.937,105.987 -5.932,105.986 -5.932,105.993</polygon>
+      <polygon>-6.016,106.216 -6.043,106.227 -6.045,106.222 -6.065,106.218 -6.090,106.222 -6.104,106.212 -6.102,106.199 -6.096,106.198 -6.098,106.184 -6.090,106.185 -6.090,106.169 -6.083,106.164 -6.083,106.153 -6.093,106.152 -6.094,106.148 -6.080,106.142 -6.074,106.135 -6.068,106.140 -6.067,106.148 -6.058,106.143 -6.047,106.149 -6.019,106.148 -6.025,106.159 -6.027,106.174 -6.024,106.189 -6.017,106.195 -6.020,106.205 -6.016,106.216</polygon>
+    </area>
+  </info>
+</alert>
