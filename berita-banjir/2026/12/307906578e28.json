@@ -1,0 +1,31 @@
+{
+  "guid": "CBMi1AFBVV95cUxQN0Y0SmZOR2ppVTJGeVhaSTBUZUZxZHZWQnpNMDB4a3R5MVNZdzhPamREeHFTVU4yV1lFc2JpbTdXZFJvZUNpYzNYdHlNVklOQVFuWDAza1I5VkhVWnpPSTlSWFJEczBPT1Jxc3BCeFhuNnp2OXpjbDBiVE5Mdm02em9reVVoYlhEakVKa2tGb3k2WkNESmZZcWNvd1BaZWVoNnpNbmt0QzFScldwblgycXVVVHYxcHJlYzJuSEwxNEZJbi01UXRoUTlFNlp1MWZvbzJUQQ",
+  "title": "Banjir Sidoarjo Surut Total, Giliran Pasuruan Terendam Luapan Sungai Tanggulangin - Jawa Pos",
+  "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQN0Y0SmZOR2ppVTJGeVhaSTBUZUZxZHZWQnpNMDB4a3R5MVNZdzhPamREeHFTVU4yV1lFc2JpbTdXZFJvZUNpYzNYdHlNVklOQVFuWDAza1I5VkhVWnpPSTlSWFJEczBPT1Jxc3BCeFhuNnp2OXpjbDBiVE5Mdm02em9reVVoYlhEakVKa2tGb3k2WkNESmZZcWNvd1BaZWVoNnpNbmt0QzFScldwblgycXVVVHYxcHJlYzJuSEwxNEZJbi01UXRoUTlFNlp1MWZvbzJUQQ?oc=5",
+  "source": "Jawa Pos",
+  "source_url": "https://www.jawapos.com",
+  "published_at": "2026-12-31T10:32:55.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-31T21:15:37.745Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.15",
+      "nama": "Kabupaten Sidoarjo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

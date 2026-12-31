@@ -1,0 +1,41 @@
+{
+  "guid": "CBMisgFBVV95cUxQakVDd3pwbXlXVHZzMXY3eGZzVm1YQzgtN05uM1A0Z3k0cGhFN2pwOEZ3VzBzb2ZROTVraU5tX2NmSkYzdEJ6MlFHYjllOHBMS0haNUxnbkhVaWp3ejhXMy1Sa3psc05kdF9NT3ZCWWNZM044U1AtZ0ZjeHpLZ0dLaDRRNXk0VjNyN1o2ZFFkU0N0d25rS2RuRjlzemlvV2xTZWxBdUpXYkNwb1V4ZlUxd0530gG3AUFVX3lxTE9jYkdnUXh4UWRoejFkTXNqMmZmNzRUN3FFQlI5dlZtSzBVUG5GazlvNUdFZlpOMnZ1bHJObXJMTzFQZlM2dzhMY1hmSEQzNU4zdFlDckozLUpYN2xJLWFDYzVwVERCTk9KTjR5SWdsOHgyWWRfcFJzQkotcjhLb0hhbWtudzNacUlWd0VGX0txR2paUGx3eTFMR0dVMFc4U25QQ25ONnZKZFBGNWMzd2NwVVFuRUhoZw",
+  "title": "Longsor di Cigendel Sumedang, Lalin Bandung-Cirebon Sempat Tersendat - detikcom",
+  "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQakVDd3pwbXlXVHZzMXY3eGZzVm1YQzgtN05uM1A0Z3k0cGhFN2pwOEZ3VzBzb2ZROTVraU5tX2NmSkYzdEJ6MlFHYjllOHBMS0haNUxnbkhVaWp3ejhXMy1Sa3psc05kdF9NT3ZCWWNZM044U1AtZ0ZjeHpLZ0dLaDRRNXk0VjNyN1o2ZFFkU0N0d25rS2RuRjlzemlvV2xTZWxBdUpXYkNwb1V4ZlUxd0530gG3AUFVX3lxTE9jYkdnUXh4UWRoejFkTXNqMmZmNzRUN3FFQlI5dlZtSzBVUG5GazlvNUdFZlpOMnZ1bHJObXJMTzFQZlM2dzhMY1hmSEQzNU4zdFlDckozLUpYN2xJLWFDYzVwVERCTk9KTjR5SWdsOHgyWWRfcFJzQkotcjhLb0hhbWtudzNacUlWd0VGX0txR2paUGx3eTFMR0dVMFc4U25QQ25ONnZKZFBGNWMzd2NwVVFuRUhoZw?oc=5",
+  "source": "detikcom",
+  "source_url": "https://www.detik.com",
+  "published_at": "2026-12-31T16:34:20.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-31T21:15:37.745Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.11",
+      "nama": "Kabupaten Sumedang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.09",
+      "nama": "Kabupaten Cirebon",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.74",
+      "nama": "Kota Cirebon",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
