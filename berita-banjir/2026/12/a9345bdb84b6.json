@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiiwFBVV95cUxPZHdHSm52MXVJQmMtSFE5aWc5ZUZqVlNkOFpxclJUYzNIUkZRdTZRZDlfVGZ6UkJlU0Z5aW9WYzBlY2syczg2ZHktLU9WWUZyY0tOajBkaXNUemlWeGJVcy1PUHRXa28zdk5tcW1sMkVPWS03aHJOem5Zc0FHc2sxeW12TFJuQmE1Z0Rz",
+  "title": "Jalur Pantura Cirebon Banjir, Macet Mengular Hingga 5 KM - Bingkai Warta",
+  "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPZHdHSm52MXVJQmMtSFE5aWc5ZUZqVlNkOFpxclJUYzNIUkZRdTZRZDlfVGZ6UkJlU0Z5aW9WYzBlY2syczg2ZHktLU9WWUZyY0tOajBkaXNUemlWeGJVcy1PUHRXa28zdk5tcW1sMkVPWS03aHJOem5Zc0FHc2sxeW12TFJuQmE1Z0Rz?oc=5",
+  "source": "Bingkai Warta",
+  "source_url": "https://bingkaiwarta.co.id",
+  "published_at": "2026-12-31T03:28:51.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-31T05:31:04.380Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.09",
+      "nama": "Kabupaten Cirebon",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.74",
+      "nama": "Kota Cirebon",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

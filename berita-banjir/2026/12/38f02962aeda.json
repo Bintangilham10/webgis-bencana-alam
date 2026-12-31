@@ -1,0 +1,28 @@
+{
+  "guid": "CBMixwFBVV95cUxPdGh1a2M3Wlk3djFLbGFCX20xM1RzTHlpd2hYaE8xU0lxMFRqb1JrbUhzWFZVUTdLdzY0RDU5WVhDcnE5d2NMQ3ByeW9jdGZ6bU5BcWtPVFE2ZjMwZkMwdnNMenAtV3NnaldBcWxiUzY4alItUTlad0kweDFaRl94VHE3Q3dNWEJGUjRCeTY1RmxsTDlNalBmUTVPaF9QV25SR0tqcUtTTzVnTTA0Yld3U2lQRU1qWV9hd0ljS0dXZjE4LWNGN25z",
+  "title": "TMA Sungai Batanghari di Muaro Jambi Tembus Siaga II, BPBD Belum Terima Laporan Banjir - Tribunjambi.com",
+  "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPdGh1a2M3Wlk3djFLbGFCX20xM1RzTHlpd2hYaE8xU0lxMFRqb1JrbUhzWFZVUTdLdzY0RDU5WVhDcnE5d2NMQ3ByeW9jdGZ6bU5BcWtPVFE2ZjMwZkMwdnNMenAtV3NnaldBcWxiUzY4alItUTlad0kweDFaRl94VHE3Q3dNWEJGUjRCeTY1RmxsTDlNalBmUTVPaF9QV25SR0tqcUtTTzVnTTA0Yld3U2lQRU1qWV9hd0ljS0dXZjE4LWNGN25z?oc=5",
+  "source": "Tribunjambi.com",
+  "source_url": "https://jambi.tribunnews.com",
+  "published_at": "2026-12-30T10:36:57.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2026-12-31T05:31:04.380Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "15.05",
+      "nama": "Kabupaten Muaro Jambi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.04",
+      "nama": "Kabupaten Batanghari",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}

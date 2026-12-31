@@ -1,0 +1,26 @@
+{
+  "guid": "CBMijwFBVV95cUxQV1VCaVNUUEQ0WjRwSWhLV241c2NlR2dGUU9Kbl83RW81dENJT1FXcU9fU1cxaXJqdjc5T1BwMVo1bkVDMjhfc0xXTmlpRTVTcm1weUFfUEh4cW9JdF9IX0tLS0ViVlFQZW9NR0ZQZTQ1TWU4dFAwd09DUmU1b0c5YnB5VTRESVU4Y0hhM2I0RQ",
+  "title": "Banjir Terjang Enam Desa di Bima, Satu Warga Meninggal - SUARANTB.com",
+  "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQV1VCaVNUUEQ0WjRwSWhLV241c2NlR2dGUU9Kbl83RW81dENJT1FXcU9fU1cxaXJqdjc5T1BwMVo1bkVDMjhfc0xXTmlpRTVTcm1weUFfUEh4cW9JdF9IX0tLS0ViVlFQZW9NR0ZQZTQ1TWU4dFAwd09DUmU1b0c5YnB5VTRESVU4Y0hhM2I0RQ?oc=5",
+  "source": "SUARANTB.com",
+  "source_url": "https://suarantb.com",
+  "published_at": "2026-12-31T02:37:30.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-31T05:31:04.380Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

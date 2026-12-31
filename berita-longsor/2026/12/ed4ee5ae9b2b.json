@@ -1,0 +1,31 @@
+{
+  "guid": "CBMitAFBVV95cUxQUlg2T1hmbVJrNndLa0l1RkU5X05DNmZ0cTFwMjhpVnFxQ25LQnpIbHJVV1hxRjI1R0dJR3I2VW1CRmh3MDRDZDFrRFR2S2plQWNwM3lZd3NwM291SDBTVDFZUFlPV2dGWHVNbXZkdDd3VWVxdng2cUJ2bGVLUkJSNUpjeEV0Nks3TXZEVHBZWkI0dm1TZ3RVNlBxemZRdmQtcUcwVVBEVXJRaE5jQ0pxb21sbnbSAboBQVVfeXFMTXg1YUdPUEM0ci1nOVlSeGNXR2M2U2xFNVBSeXNQQ3NjWEhIcDdTWDNQa1NVd2hVb3g2Q1Nkc3EyQ2xWcnJ3YU1Sb3JEWXMwRHlJNUhtNVdwYlJqUUl6am5qczVYdFJmazhMNXNSOVRtQ191ZDVKSEJidFIxX21Zelp3Zkc3RTFzd1dtTWczazhuQ3gzYkNQcW9FbzlpU0xZR3FwN2k0d0RZMk1Sek05em5yakdIZHNGMWlB",
+  "title": "Lagi, Jalur Malang-Lumajang Terganggu akibat Longsor - Radar Malang",
+  "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUlg2T1hmbVJrNndLa0l1RkU5X05DNmZ0cTFwMjhpVnFxQ25LQnpIbHJVV1hxRjI1R0dJR3I2VW1CRmh3MDRDZDFrRFR2S2plQWNwM3lZd3NwM291SDBTVDFZUFlPV2dGWHVNbXZkdDd3VWVxdng2cUJ2bGVLUkJSNUpjeEV0Nks3TXZEVHBZWkI0dm1TZ3RVNlBxemZRdmQtcUcwVVBEVXJRaE5jQ0pxb21sbnbSAboBQVVfeXFMTXg1YUdPUEM0ci1nOVlSeGNXR2M2U2xFNVBSeXNQQ3NjWEhIcDdTWDNQa1NVd2hVb3g2Q1Nkc3EyQ2xWcnJ3YU1Sb3JEWXMwRHlJNUhtNVdwYlJqUUl6am5qczVYdFJmazhMNXNSOVRtQ191ZDVKSEJidFIxX21Zelp3Zkc3RTFzd1dtTWczazhuQ3gzYkNQcW9FbzlpU0xZR3FwN2k0d0RZMk1Sek05em5yakdIZHNGMWlB?oc=5",
+  "source": "Radar Malang",
+  "source_url": "https://radarmalang.jawapos.com",
+  "published_at": "2026-12-31T04:26:22.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-31T05:31:04.380Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.08",
+      "nama": "Kabupaten Lumajang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.07",
+      "nama": "Kabupaten Malang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.73",
+      "nama": "Kota Malang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
