@@ -1,0 +1,26 @@
+{
+  "guid": "CBMivwFBVV95cUxQZWx4cFlrSWIxUEVlOFBtaGJONlRFbkI1NC05cHFLWDNha3FDd3pIck1pdDlPel8tc3Fkel8weUpPcUxYanlsalV5YkdsZEhSd0ZzQ2pRaFFFWXRvU2lqNnZ6TVR3cEhIOHBOUmk3SzJaRkhMRUR4b1hjQ1pOeUl5TEVXY0ZpUkFpNUZGWDJpMFlvajI4R1M0Rl9MYk5lMlB0RUVnQVB0Y2cweUp3TWFXX0tGQjFBeGNFNDVjdWJfWQ",
+  "title": "Video Debit Air Sungai Naik Kampung Warna-Waning Malang Waspada Banjir - 20detik",
+  "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZWx4cFlrSWIxUEVlOFBtaGJONlRFbkI1NC05cHFLWDNha3FDd3pIck1pdDlPel8tc3Fkel8weUpPcUxYanlsalV5YkdsZEhSd0ZzQ2pRaFFFWXRvU2lqNnZ6TVR3cEhIOHBOUmk3SzJaRkhMRUR4b1hjQ1pOeUl5TEVXY0ZpUkFpNUZGWDJpMFlvajI4R1M0Rl9MYk5lMlB0RUVnQVB0Y2cweUp3TWFXX0tGQjFBeGNFNDVjdWJfWQ?oc=5",
+  "source": "20detik",
+  "source_url": "https://20.detik.com",
+  "published_at": "2026-12-31T10:44:33.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-31T11:51:07.678Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "35.07",
+      "nama": "Kabupaten Malang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.73",
+      "nama": "Kota Malang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

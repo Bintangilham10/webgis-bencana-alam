@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiiwFBVV95cUxNNGQyMlU2bDdCX1JoYjlPamVzOWtmSlMtc29jOXNCSndXWHdnUFhfMkx2bURfS2QwWEw0dHdmMDY1dExNOG1KbFRnek1YQTItdmhtUm41TzJZMFZIUTIxeERlTG1iMHVsUm92b2lwMnRDTklsMENSUGVKU1VoYTRicFhkdDdrY3EzNjJJ",
+  "title": "Sebanyak 10 desa terendam banjir di Cirebon - ANTARA News",
+  "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNNGQyMlU2bDdCX1JoYjlPamVzOWtmSlMtc29jOXNCSndXWHdnUFhfMkx2bURfS2QwWEw0dHdmMDY1dExNOG1KbFRnek1YQTItdmhtUm41TzJZMFZIUTIxeERlTG1iMHVsUm92b2lwMnRDTklsMENSUGVKU1VoYTRicFhkdDdrY3EzNjJJ?oc=5",
+  "source": "ANTARA News",
+  "source_url": "https://www.antaranews.com",
+  "published_at": "2026-12-31T10:09:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2026-12-31T11:51:07.678Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.09",
+      "nama": "Kabupaten Cirebon",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.74",
+      "nama": "Kota Cirebon",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
