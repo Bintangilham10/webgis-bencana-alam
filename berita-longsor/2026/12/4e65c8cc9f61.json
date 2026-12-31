@@ -1,0 +1,26 @@
+{
+  "guid": "CBMixwFBVV95cUxPUGVpdm1zNG9vckpYNHBMMHFTemE3eEtCYlFKblcwLTdJY0VkQ0czbHJfS2dNZVJYMkpnWE9lNXdyYm4yTzZiT1ZNTDBaTmt3S0V1eEFRWHJBUnZXWjJ2Si1ab1lySWhMcVFFN01pZzBKUHlidXhXUTc1dFkwaGRON0U5X0Z4MXVFSUo1LXJMOG1Rd3lHRXlpOXdtX1VVbi1welZEaGVYRlpKcjloOC16U1prMjI4cnk1WVdCTmRZdkUtWWpySWVB",
+  "title": "Hujan Ekstrem Landa Pekalongan, Longsor hingga Banjir Terjadi dalam Semalam - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPUGVpdm1zNG9vckpYNHBMMHFTemE3eEtCYlFKblcwLTdJY0VkQ0czbHJfS2dNZVJYMkpnWE9lNXdyYm4yTzZiT1ZNTDBaTmt3S0V1eEFRWHJBUnZXWjJ2Si1ab1lySWhMcVFFN01pZzBKUHlidXhXUTc1dFkwaGRON0U5X0Z4MXVFSUo1LXJMOG1Rd3lHRXlpOXdtX1VVbi1welZEaGVYRlpKcjloOC16U1prMjI4cnk1WVdCTmRZdkUtWWpySWVB?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://regional.kompas.com",
+  "published_at": "2026-12-31T02:08:00.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2026-12-31T02:30:43.229Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.26",
+      "nama": "Kabupaten Pekalongan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.75",
+      "nama": "Kota Pekalongan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

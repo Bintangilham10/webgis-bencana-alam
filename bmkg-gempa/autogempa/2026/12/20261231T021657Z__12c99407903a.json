@@ -1,0 +1,19 @@
+{
+  "feed": "autogempa",
+  "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/autogempa.json",
+  "first_seen_at": "2026-12-31T02:30:43.229Z",
+  "data": {
+    "Tanggal": "31 Des 2026",
+    "Jam": "09:16:57 WIB",
+    "DateTime": "2026-12-31T02:16:57+00:00",
+    "Coordinates": "-9.69,111.77",
+    "Lintang": "9.69 LS",
+    "Bujur": "111.77 BT",
+    "Magnitude": "6.8",
+    "Kedalaman": "10 km",
+    "Wilayah": "178 km Tenggara TRENGGALEK-JATIM",
+    "Potensi": "Tidak berpotensi tsunami",
+    "Dirasakan": "",
+    "Shakemap": "20261231091931.mmi.jpg"
+  }
+}
