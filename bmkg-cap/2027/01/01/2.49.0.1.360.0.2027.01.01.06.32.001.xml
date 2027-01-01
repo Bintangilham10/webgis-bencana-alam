@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2027.01.01.06.32.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2027-01-01T12:27:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2027-01-01T12:37:00+07:00</effective>
+    <expires>2027-01-01T14:27:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 01 January 2027, 12:37 WIB di sebagian wilayah Jawa Barat, khususnya di BL. LIMBANGAN, CIBUGEL, CICALENGKA, NAGREG, SAGALAHERANG, SELAAWI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 01 January 2027, 14:27 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJB/2027/01/01/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Barat</areaDesc>
+      <polygon>-6.953,107.915 -6.954,107.918 -6.965,107.917 -6.970,107.901 -6.983,107.890 -6.995,107.890 -7.017,107.856 -7.042,107.855 -7.046,107.848 -7.030,107.846 -7.018,107.839 -7.003,107.842 -6.989,107.825 -6.988,107.811 -6.979,107.808 -6.971,107.814 -6.971,107.827 -6.967,107.835 -6.970,107.847 -6.964,107.868 -6.964,107.889 -6.953,107.900 -6.953,107.915</polygon>
+      <polygon>-7.039,107.932 -7.052,107.926 -7.054,107.894 -7.049,107.887 -7.060,107.862 -7.059,107.853 -7.046,107.848 -7.042,107.855 -7.017,107.856 -6.995,107.890 -6.983,107.890 -6.987,107.904 -6.992,107.907 -7.011,107.906 -7.035,107.910 -7.033,107.930 -7.039,107.932</polygon>
+      <polygon>-6.949,107.926 -6.955,107.930 -6.955,107.941 -6.960,107.958 -6.976,107.964 -6.981,107.974 -6.998,107.983 -7.015,107.983 -7.028,107.989 -7.022,107.999 -7.022,108.008 -7.017,108.018 -7.027,108.030 -7.032,108.031 -7.039,108.028 -7.043,108.019 -7.046,107.999 -7.043,107.979 -7.048,107.961 -7.039,107.932 -7.033,107.930 -7.035,107.910 -7.011,107.906 -6.992,107.907 -6.987,107.904 -6.983,107.890 -6.970,107.901 -6.965,107.917 -6.954,107.918 -6.953,107.915 -6.946,107.916 -6.949,107.926</polygon>
+      <polygon>-6.995,108.060 -7.011,108.055 -7.015,108.044 -7.035,108.039 -7.034,108.036 -7.032,108.031 -7.027,108.030 -7.017,108.018 -7.022,108.008 -7.022,107.999 -7.028,107.989 -7.015,107.983 -6.998,107.983 -6.981,107.974 -6.976,107.964 -6.960,107.958 -6.959,107.967 -6.981,107.991 -6.980,108.016 -6.995,108.038 -6.995,108.060</polygon>
+      <polygon>-6.959,108.050 -6.966,108.062 -6.959,108.067 -6.957,108.080 -6.980,108.087 -6.986,108.071 -6.995,108.060 -6.995,108.038 -6.980,108.016 -6.981,107.991 -6.959,107.967 -6.947,107.971 -6.941,107.978 -6.939,107.983 -6.946,108.000 -6.949,108.017 -6.944,108.023 -6.939,108.047 -6.946,108.051 -6.959,108.050</polygon>
+      <polygon>-6.607,107.704 -6.613,107.709 -6.626,107.703 -6.626,107.696 -6.634,107.689 -6.636,107.677 -6.659,107.675 -6.683,107.656 -6.693,107.651 -6.723,107.647 -6.743,107.625 -6.761,107.621 -6.761,107.618 -6.761,107.601 -6.749,107.604 -6.734,107.601 -6.670,107.636 -6.656,107.649 -6.623,107.653 -6.618,107.664 -6.621,107.677 -6.624,107.678 -6.621,107.684 -6.614,107.687 -6.607,107.704</polygon>
+    </area>
+  </info>
+</alert>
