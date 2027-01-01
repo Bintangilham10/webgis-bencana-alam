@@ -1,0 +1,28 @@
+{
+  "guid": "CBMilwFBVV95cUxONy1MMjZhbVJ0MkF6LThRUnRuSmFkYjgwZTJWS0VqQVkzNHcwamtrVk9EY1lfX2ktYThWRGdXelFQcE5CMS1VQ3BlNWx4NVNvb3NLOVd0dDVzUHVWSXRWZ003V3FPUTF2eEpYVzFuUnItTXVIYmVVZVdUMjhMNm5hMUpra0t3VExsRk5qdmNJaTh0dTBkckdB",
+  "title": "Jalur Padang-Bengkulu di Tapan Kembali Normal Usai Diterjang Banjir - KlikPositif.com",
+  "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxONy1MMjZhbVJ0MkF6LThRUnRuSmFkYjgwZTJWS0VqQVkzNHcwamtrVk9EY1lfX2ktYThWRGdXelFQcE5CMS1VQ3BlNWx4NVNvb3NLOVd0dDVzUHVWSXRWZ003V3FPUTF2eEpYVzFuUnItTXVIYmVVZVdUMjhMNm5hMUpra0t3VExsRk5qdmNJaTh0dTBkckdB?oc=5",
+  "source": "KlikPositif.com",
+  "source_url": "https://klikpositif.com",
+  "published_at": "2027-01-01T08:00:58.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2027-01-01T10:00:42.452Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "17.71",
+      "nama": "Kota Bengkulu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu"
+  ]
+}

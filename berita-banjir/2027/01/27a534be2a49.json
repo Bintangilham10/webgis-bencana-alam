@@ -1,0 +1,21 @@
+{
+  "guid": "CBMicEFVX3lxTE9BUWY5LWx6S0JxaU5seFRNbzJyaHI1cGJWQ1Y5Y2w1alYwSXB0VWhKX20xNEhtRm9rUV9mQzV4a2VyZmJQSjRvNmtKMUNXbzhVNTB2aVJqWGplWmhiaHhjbGhvTk8ycHdkbHRJc2tJRnc",
+  "title": "Banjir Sambas Berdampak 8.255 Jiwa Warga - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9BUWY5LWx6S0JxaU5seFRNbzJyaHI1cGJWQ1Y5Y2w1alYwSXB0VWhKX20xNEhtRm9rUV9mQzV4a2VyZmJQSjRvNmtKMUNXbzhVNTB2aVJqWGplWmhiaHhjbGhvTk8ycHdkbHRJc2tJRnc?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2027-01-01T08:50:56.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2027-01-01T10:00:42.452Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "61.01",
+      "nama": "Kabupaten Sambas",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

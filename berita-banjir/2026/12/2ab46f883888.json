@@ -1,0 +1,26 @@
+{
+  "guid": "CBMihAFBVV95cUxQOVd5Vy1XY3dWQWIzQmRPN3JFbmdDMHhjbnd4MVBUSXhDWEUtNmFzQkt1eVlYSUF1eE5Rb2o3bS05bTQ5dkZjTDc4MG9BbVU4S1BoZkh2MFRrRWl5ZUtVdDhuZDluWDMtU2hBbDhkbG9LMklzeTBIMlZjMjhZN0FiMllCcTg",
+  "title": "Banjir Rendam Jalur Pantura Cirebon hingga Macet 3KM - Lingkar",
+  "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQOVd5Vy1XY3dWQWIzQmRPN3JFbmdDMHhjbnd4MVBUSXhDWEUtNmFzQkt1eVlYSUF1eE5Rb2o3bS05bTQ5dkZjTDc4MG9BbVU4S1BoZkh2MFRrRWl5ZUtVdDhuZDluWDMtU2hBbDhkbG9LMklzeTBIMlZjMjhZN0FiMllCcTg?oc=5",
+  "source": "Lingkar",
+  "source_url": "https://lingkar.co",
+  "published_at": "2026-12-31T11:20:24.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2027-01-01T10:00:42.452Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.09",
+      "nama": "Kabupaten Cirebon",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.74",
+      "nama": "Kota Cirebon",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

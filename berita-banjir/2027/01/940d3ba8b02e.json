@@ -1,0 +1,28 @@
+{
+  "guid": "CBMitAFBVV95cUxQZ3RTMVJObExjekFFQzcwQWdmQ2V4UWdEVVgtalo5TVVzLThwdWg0ZWdTLTQ5WnJUbXJmcE1DNlYwYkpZeHlHaGNudi1mWl9URnVHYVlRYWJQT2VkTTl6TE8wWkprbnRvTVNVa1V4VF9ubUtyTS0ySHhTelA4VFRxUlZWTVRtRkpYdUplcTRDTkpHUUwtdWlrS3NGRDlia1pLeDRHMXJ0aXJKS1gzbGhyOWUyVlk",
+  "title": "Pasteur Bandung Kerap Banjir, Pemprov Jabar Ungkap Penyebabnya - Kompas.com",
+  "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZ3RTMVJObExjekFFQzcwQWdmQ2V4UWdEVVgtalo5TVVzLThwdWg0ZWdTLTQ5WnJUbXJmcE1DNlYwYkpZeHlHaGNudi1mWl9URnVHYVlRYWJQT2VkTTl6TE8wWkprbnRvTVNVa1V4VF9ubUtyTS0ySHhTelA4VFRxUlZWTVRtRkpYdUplcTRDTkpHUUwtdWlrS3NGRDlia1pLeDRHMXJ0aXJKS1gzbGhyOWUyVlk?oc=5",
+  "source": "Kompas.com",
+  "source_url": "https://bandung.kompas.com",
+  "published_at": "2027-01-01T07:08:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2027-01-01T10:00:42.452Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.04",
+      "nama": "Kabupaten Bandung",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.73",
+      "nama": "Kota Bandung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jawa Barat"
+  ]
+}
