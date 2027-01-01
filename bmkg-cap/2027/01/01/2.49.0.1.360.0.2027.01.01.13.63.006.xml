@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2027.01.01.13.63.006</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2027-01-01T20:20:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2027-01-01T20:30:00+08:00</effective>
+    <expires>2027-01-01T22:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Selatan</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 01 January 2027, 20:30 WITA di sebagian wilayah Kalimantan Selatan, khususnya di AMUNTAI SELATAN, ASTAMBUL, BABIRIK, CANDI LARAS UTARA, DANAU PANGGANG, KURIPAN, PAMINGGIR, SUNGAI PANDAN.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 01 January 2027, 22:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKS/2027/01/01/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Selatan</areaDesc>
+      <polygon>-3.387,114.987 -3.388,114.951 -3.400,114.922 -3.382,114.918 -3.361,114.903 -3.351,114.881 -3.327,114.861 -3.311,114.858 -3.250,114.865 -3.244,114.955 -3.268,114.956 -3.283,114.965 -3.287,114.964 -3.289,114.956 -3.314,114.959 -3.318,114.968 -3.316,114.979 -3.326,114.998 -3.356,115.010 -3.362,115.009 -3.381,114.988 -3.387,114.987</polygon>
+      <polygon>-2.522,114.860 -2.743,114.804 -2.807,114.735 -2.795,114.699 -2.785,114.708 -2.742,114.733 -2.730,114.750 -2.728,114.759 -2.721,114.760 -2.697,114.771 -2.681,114.787 -2.651,114.793 -2.624,114.792 -2.598,114.795 -2.583,114.802 -2.560,114.836 -2.530,114.852 -2.522,114.860 -2.522,114.860</polygon>
+      <polygon>-2.532,114.867 -2.582,114.896 -2.735,114.980 -2.771,115.013 -2.772,115.015 -2.789,114.974 -2.819,114.929 -2.820,114.915 -2.853,114.891 -2.859,114.888 -2.879,114.935 -2.884,114.931 -2.975,114.921 -3.015,114.827 -3.007,114.815 -2.990,114.815 -2.970,114.805 -2.941,114.802 -2.930,114.815 -2.871,114.840 -2.807,114.812 -2.743,114.804 -2.522,114.860 -2.532,114.867</polygon>
+      <polygon>-2.435,115.146 -2.443,115.154 -2.452,115.152 -2.462,115.164 -2.474,115.162 -2.480,115.154 -2.482,115.087 -2.496,115.055 -2.508,115.049 -2.517,115.048 -2.517,115.048 -2.515,115.043 -2.508,115.024 -2.507,115.020 -2.506,115.016 -2.467,115.026 -2.431,115.052 -2.435,115.060 -2.411,115.084 -2.350,115.083 -2.386,115.129 -2.416,115.137 -2.435,115.146</polygon>
+      <polygon>-2.480,115.154 -2.489,115.161 -2.501,115.163 -2.508,115.178 -2.512,115.179 -2.528,115.183 -2.553,115.180 -2.558,115.175 -2.517,115.048 -2.508,115.049 -2.496,115.055 -2.482,115.087 -2.480,115.154</polygon>
+      <polygon>-2.459,115.223 -2.474,115.225 -2.478,115.232 -2.485,115.235 -2.517,115.225 -2.540,115.229 -2.556,115.181 -2.553,115.180 -2.528,115.183 -2.512,115.179 -2.508,115.178 -2.501,115.163 -2.489,115.161 -2.480,115.154 -2.474,115.162 -2.463,115.172 -2.462,115.201 -2.446,115.214 -2.459,115.223</polygon>
+      <polygon>-2.333,115.201 -2.353,115.202 -2.378,115.208 -2.397,115.223 -2.403,115.216 -2.400,115.213 -2.402,115.211 -2.411,115.217 -2.411,115.226 -2.416,115.235 -2.432,115.244 -2.443,115.242 -2.459,115.223 -2.446,115.214 -2.429,115.196 -2.425,115.185 -2.426,115.169 -2.435,115.146 -2.416,115.137 -2.386,115.129 -2.350,115.083 -2.338,115.063 -2.292,115.132 -2.333,115.201</polygon>
+      <polygon>-2.350,115.083 -2.411,115.084 -2.435,115.060 -2.431,115.052 -2.467,115.026 -2.506,115.016 -2.500,114.996 -2.520,114.915 -2.518,114.903 -2.515,114.889 -2.532,114.867 -2.522,114.860 -2.522,114.860 -2.504,114.886 -2.473,114.901 -2.460,114.913 -2.420,114.979 -2.400,115.003 -2.359,115.033 -2.338,115.063 -2.350,115.083</polygon>
+    </area>
+  </info>
+</alert>
