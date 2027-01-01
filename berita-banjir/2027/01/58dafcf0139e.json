@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiuAFBVV95cUxOdE5JS1Rwb1I5TWRuZWRsb3J2Yl9aRlBGS0c5SXBJMkVHOWlhYnp1VmRtWDNBZkYxU0xUZEZJN3FLd25vNmdwOVZmX1FYSDJLYUdJVmJWZmZINl9EQ3FmTElLN0pOQUpWUUl4RF9BTHBxMmVYZk1SN3Jmb2pUdzgwNWprODlMZjFxM3VVYzllZjlZbXFKTkt3bkpNbEt1RXl2R3I2YUh5X2l0SEFkUUtLR2JVcmg3Y1hn0gG-AUFVX3lxTE1NSVd6U0o5T0Q1enRfcGlSSlMtbV80a1V6SWdLRnlDRXo2N08yQUhHeVVMUjd2LXhrTklCb1B6MFR6N3hWbzZObmdkV1NrMW82elRCOVVacFoxT19BQUN4REM3SjJsTkR6TGs5M2xMQTFEWEcxM0F4OEtta1RIamtkOE55YUpnWXhWSWFSMGJHdXh2VElmSTY0Yl8yZ2J3S3VRbmFDU0xTVHZNcWpJeUpDTDEzVi1mLXY5WjJQQ2c",
+  "title": "Luapan Sungai Brantas Picu Banjir di Delapan Titik Kota Malang - Radar Malang",
+  "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdE5JS1Rwb1I5TWRuZWRsb3J2Yl9aRlBGS0c5SXBJMkVHOWlhYnp1VmRtWDNBZkYxU0xUZEZJN3FLd25vNmdwOVZmX1FYSDJLYUdJVmJWZmZINl9EQ3FmTElLN0pOQUpWUUl4RF9BTHBxMmVYZk1SN3Jmb2pUdzgwNWprODlMZjFxM3VVYzllZjlZbXFKTkt3bkpNbEt1RXl2R3I2YUh5X2l0SEFkUUtLR2JVcmg3Y1hn0gG-AUFVX3lxTE1NSVd6U0o5T0Q1enRfcGlSSlMtbV80a1V6SWdLRnlDRXo2N08yQUhHeVVMUjd2LXhrTklCb1B6MFR6N3hWbzZObmdkV1NrMW82elRCOVVacFoxT19BQUN4REM3SjJsTkR6TGs5M2xMQTFEWEcxM0F4OEtta1RIamtkOE55YUpnWXhWSWFSMGJHdXh2VElmSTY0Yl8yZ2J3S3VRbmFDU0xTVHZNcWpJeUpDTDEzVi1mLXY5WjJQQ2c?oc=5",
+  "source": "Radar Malang",
+  "source_url": "https://radarmalang.jawapos.com",
+  "published_at": "2027-01-01T11:26:16.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2027-01-01T13:01:05.610Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.73",
+      "nama": "Kota Malang",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

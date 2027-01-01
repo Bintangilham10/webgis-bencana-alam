@@ -1,0 +1,26 @@
+{
+  "guid": "CBMikgFBVV95cUxPMkc5LUFEdl9WVUdRbHk5cjd3aXRMNXlEVVRCU0VVS0VwUHJTYjRURFp0YXhtdl9scjRKNUpFd182eWp2WWFOamRGX2lHckZ4d2x3cy16cGVxajRVbWlOWVFMdmVyVFZxdk9JWUVjb2pHYVg0UDdLY25YVmFvV3dHMGY4VU41QWFmVEluR0Z0bDFEZw",
+  "title": "Tol Semarang-Solo Pantau Titik Rawan Longsor, KM 44 Jadi Perhatian - Indoraya News",
+  "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMkc5LUFEdl9WVUdRbHk5cjd3aXRMNXlEVVRCU0VVS0VwUHJTYjRURFp0YXhtdl9scjRKNUpFd182eWp2WWFOamRGX2lHckZ4d2x3cy16cGVxajRVbWlOWVFMdmVyVFZxdk9JWUVjb2pHYVg0UDdLY25YVmFvV3dHMGY4VU41QWFmVEluR0Z0bDFEZw?oc=5",
+  "source": "Indoraya News",
+  "source_url": "https://indoraya.news",
+  "published_at": "2027-01-01T06:28:49.000Z",
+  "query": "longsor when:1d",
+  "first_seen_at": "2027-01-01T13:01:05.610Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "33.22",
+      "nama": "Kabupaten Semarang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.74",
+      "nama": "Kota Semarang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

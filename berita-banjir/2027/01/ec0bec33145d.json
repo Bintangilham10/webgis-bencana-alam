@@ -1,0 +1,26 @@
+{
+  "guid": "CBMijgFBVV95cUxNcjVIZl9iamw3dXZ1TTNRNFJjMVViVERJbGgyb0E5dHR5WURzS09RVmpqM0gzeTd4WF8wSmFDVS1zZmphY3pvTUpEcmNWa3BEaHBfazNfNlRNcHZzQzVFbGNlQU5LWDloNUhQbVRZTGdrR3p4X1BaUHdwa25BVnpHendKZjkyWjNZRGxBZDBn",
+  "title": "Sungai Brantas Malang Meluap, 8 Titik Lokasi Terendam Banjir - Lingkar",
+  "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNcjVIZl9iamw3dXZ1TTNRNFJjMVViVERJbGgyb0E5dHR5WURzS09RVmpqM0gzeTd4WF8wSmFDVS1zZmphY3pvTUpEcmNWa3BEaHBfazNfNlRNcHZzQzVFbGNlQU5LWDloNUhQbVRZTGdrR3p4X1BaUHdwa25BVnpHendKZjkyWjNZRGxBZDBn?oc=5",
+  "source": "Lingkar",
+  "source_url": "https://lingkar.co",
+  "published_at": "2027-01-01T11:57:32.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2027-01-01T13:01:05.610Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.07",
+      "nama": "Kabupaten Malang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.73",
+      "nama": "Kota Malang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

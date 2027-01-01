@@ -1,0 +1,28 @@
+{
+  "guid": "CBMipgFBVV95cUxPMVlMeW9RTXhXZE9SM1FGMnVyUENzZXRkRXo3OXdvb2I5cWlkak9pdkpLbENjWVVXaERkQk5jX2lSYUNnZFNqeE9BaGdXaV9ydG14ZlF6WmxJQ1FHajBqWHJXaHNUS3o1NzRMTnI4Rkh2ckxvOXE1ZDNTTXRSSk5WUFhGU3l6QUpxMmk5S0N4bVVzSWJ2Y1hET3pkQkxLa3hhNDZOaXBB",
+  "title": "Banjir luapan Sungai Batang Merao rendam ratusan rumah di Jambi - ANTARA News",
+  "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMVlMeW9RTXhXZE9SM1FGMnVyUENzZXRkRXo3OXdvb2I5cWlkak9pdkpLbENjWVVXaERkQk5jX2lSYUNnZFNqeE9BaGdXaV9ydG14ZlF6WmxJQ1FHajBqWHJXaHNUS3o1NzRMTnI4Rkh2ckxvOXE1ZDNTTXRSSk5WUFhGU3l6QUpxMmk5S0N4bVVzSWJ2Y1hET3pkQkxLa3hhNDZOaXBB?oc=5",
+  "source": "ANTARA News",
+  "source_url": "https://www.antaranews.com",
+  "published_at": "2027-01-01T12:33:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2027-01-01T13:01:05.610Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.25",
+      "nama": "Kabupaten Batang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}

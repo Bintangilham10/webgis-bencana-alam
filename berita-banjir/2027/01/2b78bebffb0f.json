@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwAFBVV95cUxNN1d1bnlPaFZiWkw0WWQ0WTQ0cnlhZ3NxWHJJOGk1cHRCS2Z1alZRU1h1ODU0TEJ0SnNBN29FRGZ3c1Y0SHhTR3VwMC03QWtqZFlRb05JUDlqSWlUMmZwVUFzdmRpbjNBVXk4ZWtzakIzaGE5cFdoNTRPb0NVSkxHU3N6YnhpMERJRGVOcWRFbV93SFdJNGFvanhuZFREVjBPd1ltMGR2S2l4dWhTSllNbXZFeWlwdzdJRFJYT1lMUno",
+  "title": "Banjir Rendam 10 Desa di Cirebon, Ruas Pantura di Pangenan Tergenang - Media Kampung",
+  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNN1d1bnlPaFZiWkw0WWQ0WTQ0cnlhZ3NxWHJJOGk1cHRCS2Z1alZRU1h1ODU0TEJ0SnNBN29FRGZ3c1Y0SHhTR3VwMC03QWtqZFlRb05JUDlqSWlUMmZwVUFzdmRpbjNBVXk4ZWtzakIzaGE5cFdoNTRPb0NVSkxHU3N6YnhpMERJRGVOcWRFbV93SFdJNGFvanhuZFREVjBPd1ltMGR2S2l4dWhTSllNbXZFeWlwdzdJRFJYT1lMUno?oc=5",
+  "source": "Media Kampung",
+  "source_url": "https://mediakampung.com",
+  "published_at": "2027-01-01T11:56:15.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2027-01-01T13:01:05.610Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.09",
+      "nama": "Kabupaten Cirebon",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.74",
+      "nama": "Kota Cirebon",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
