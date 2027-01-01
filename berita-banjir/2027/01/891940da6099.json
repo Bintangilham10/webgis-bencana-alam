@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiuwFBVV95cUxNRjBCbmQ0NURlNWV6eERqQjRIT01qdXZrbTJTVFpoWVJVNDJ1VWw3ajB3MWtuUFBRTk9nQ0ZtLWZRZFhteVRySG13TnJqYWZ2SHFTaTJCblJ4MzdEaEtWbTVpa193MHNnNmpXQWNuOG52ZlBfLWJ0dkNsQnBsdGk5eDFJeU95d3VhOWExWVhtRER4akpVS2hnSFdoM2JBQUVVSkFrNTRmOXZIQnZ5WlgwaTB0d3oyczNyc3l3",
+  "title": "Alarm Peringatan Dini Banjir Pasar Badung dan Kumbasari Berbunyi Level 2 - Beritabali.com",
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRjBCbmQ0NURlNWV6eERqQjRIT01qdXZrbTJTVFpoWVJVNDJ1VWw3ajB3MWtuUFBRTk9nQ0ZtLWZRZFhteVRySG13TnJqYWZ2SHFTaTJCblJ4MzdEaEtWbTVpa193MHNnNmpXQWNuOG52ZlBfLWJ0dkNsQnBsdGk5eDFJeU95d3VhOWExWVhtRER4akpVS2hnSFdoM2JBQUVVSkFrNTRmOXZIQnZ5WlgwaTB0d3oyczNyc3l3?oc=5",
+  "source": "Beritabali.com",
+  "source_url": "https://www.beritabali.com",
+  "published_at": "2027-01-01T12:42:37.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2027-01-01T16:13:35.097Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "imbauan",
+  "kab_kota": [
+    {
+      "kode": "51.03",
+      "nama": "Kabupaten Badung",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

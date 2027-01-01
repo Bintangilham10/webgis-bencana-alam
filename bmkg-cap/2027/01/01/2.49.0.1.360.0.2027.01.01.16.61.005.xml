@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2027.01.01.16.61.005</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2027-01-01T21:05:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2027-01-01T21:15:00+07:00</effective>
+    <expires>2027-01-02T00:35:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 01 January 2027, 21:15 WIB di sebagian wilayah Kalimantan Barat, khususnya di BUNUT HULU, MENTEBAH.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 02 January 2027, 00:35 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKB/2027/01/01/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Barat</areaDesc>
+      <polygon>0.315,113.066 0.317,113.057 0.309,113.036 0.308,113.012 0.293,112.986 0.257,112.962 0.247,112.962 0.225,112.970 0.206,112.966 0.200,112.958 0.207,112.918 0.210,112.858 0.233,112.819 0.241,112.794 0.237,112.779 0.219,112.755 0.216,112.742 0.220,112.729 0.238,112.702 0.241,112.683 0.209,112.631 0.199,112.628 0.181,112.645 0.172,112.649 0.161,112.640 0.147,112.617 0.156,112.603 0.201,112.575 0.219,112.571 0.232,112.556 0.241,112.556 0.259,112.563 0.268,112.561 0.272,112.562 0.274,112.578 0.283,112.589 0.291,112.595 0.302,112.594 0.330,112.567 0.346,112.564 0.340,112.535 0.345,112.522 0.376,112.486 0.393,112.483 0.395,112.503 0.408,112.526 0.409,112.542 0.427,112.551 0.433,112.563 0.448,112.568 0.445,112.577 0.447,112.582 0.460,112.585 0.482,112.579 0.494,112.611 0.499,112.615 0.545,112.622 0.589,112.641 0.615,112.668 0.624,112.703 0.591,112.724 0.549,112.741 0.538,112.741 0.516,112.731 0.502,112.740 0.482,112.760 0.455,112.771 0.434,112.786 0.431,112.795 0.442,112.819 0.427,112.867 0.426,112.910 0.394,112.921 0.380,112.944 0.357,112.954 0.342,112.983 0.341,112.991 0.349,113.024 0.342,113.040 0.339,113.060 0.327,113.067 0.315,113.066</polygon>
+      <polygon>0.633,112.766 0.629,112.782 0.619,112.824 0.610,112.842 0.599,112.855 0.585,112.859 0.576,112.885 0.549,112.909 0.547,112.923 0.551,112.932 0.538,112.941 0.532,112.952 0.509,112.960 0.495,112.980 0.483,112.984 0.481,112.995 0.490,113.004 0.491,113.014 0.472,113.041 0.441,113.060 0.426,113.059 0.420,113.061 0.410,113.082 0.397,113.089 0.384,113.091 0.375,113.098 0.373,113.118 0.368,113.123 0.352,113.126 0.344,113.133 0.328,113.176 0.318,113.174 0.292,113.149 0.261,113.162 0.242,113.133 0.249,113.111 0.260,113.101 0.283,113.103 0.294,113.079 0.315,113.066 0.327,113.067 0.339,113.060 0.342,113.040 0.349,113.024 0.341,112.991 0.342,112.983 0.357,112.954 0.380,112.944 0.394,112.921 0.426,112.910 0.427,112.867 0.442,112.819 0.431,112.795 0.434,112.786 0.455,112.771 0.482,112.760 0.502,112.740 0.516,112.731 0.538,112.741 0.549,112.741 0.591,112.724 0.624,112.703 0.634,112.725 0.633,112.766</polygon>
+    </area>
+  </info>
+</alert>
