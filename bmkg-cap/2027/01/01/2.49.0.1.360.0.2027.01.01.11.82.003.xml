@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2027.01.01.11.82.003</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2027-01-01T17:50:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2027-01-01T18:10:00+09:00</effective>
+    <expires>2027-01-01T20:10:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Maluku Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 01 January 2027, 18:10 WIT di sebagian wilayah Maluku Utara, khususnya di GANE BARAT UTARA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 01 January 2027, 20:10 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CMU/2027/01/01/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Maluku Utara</areaDesc>
+      <polygon>0.015,127.797 -0.063,127.803 -0.066,127.770 -0.098,127.769 -0.135,127.775 -0.130,127.821 -0.186,127.840 -0.215,127.855 -0.308,127.746 -0.300,127.726 -0.279,127.706 -0.269,127.687 -0.248,127.689 -0.218,127.662 -0.208,127.661 -0.156,127.681 -0.119,127.689 -0.107,127.693 -0.100,127.700 -0.030,127.695 -0.018,127.701 -0.010,127.700 -0.008,127.708 -0.000,127.711 0.005,127.733 0.019,127.738 0.023,127.748 0.021,127.755 0.025,127.767 0.004,127.772 0.006,127.786 0.015,127.797</polygon>
+    </area>
+  </info>
+</alert>
