@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2027.01.01.22.32.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2027-01-02T04:10:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2027-01-02T04:20:00+07:00</effective>
+    <expires>2027-01-02T06:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jawa Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 02 January 2027, 04:20 WIB di sebagian wilayah Jawa Barat, khususnya di CIBEUREUM, KARANG KANCANA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 02 January 2027, 06:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJB/2027/01/02/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jawa Barat</areaDesc>
+      <polygon>-7.031,108.735 -7.049,108.744 -7.070,108.738 -7.106,108.718 -7.113,108.717 -7.118,108.724 -7.124,108.723 -7.140,108.708 -7.123,108.694 -7.102,108.700 -7.082,108.689 -7.068,108.694 -7.068,108.703 -7.059,108.708 -7.051,108.703 -7.033,108.714 -7.031,108.735</polygon>
+      <polygon>-7.051,108.703 -7.059,108.708 -7.068,108.703 -7.068,108.694 -7.082,108.689 -7.102,108.700 -7.123,108.694 -7.140,108.708 -7.151,108.700 -7.152,108.693 -7.156,108.661 -7.148,108.647 -7.144,108.647 -7.107,108.641 -7.106,108.646 -7.093,108.650 -7.080,108.638 -7.062,108.632 -7.058,108.634 -7.074,108.661 -7.037,108.677 -7.051,108.703</polygon>
+    </area>
+  </info>
+</alert>

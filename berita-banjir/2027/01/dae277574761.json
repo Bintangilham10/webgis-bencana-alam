@@ -1,0 +1,23 @@
+{
+  "guid": "CBMiU0FVX3lxTE5FclZnZmtkU29jUW5EU3RRUjdxbFJkaVM4VTdSWVcxaXBjcGVrTVBGQXdRZzFzQW1GeWltUnhxaW5sVU5JMHNMRDBYWWJHNmJKQVpV",
+  "title": "BREAKING NEWS! Banjir Bandang Menerjang Dua Kecamatan di Parigi Moutong Sulawesi Tengah - Kontan TV",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5FclZnZmtkU29jUW5EU3RRUjdxbFJkaVM4VTdSWVcxaXBjcGVrTVBGQXdRZzFzQW1GeWltUnhxaW5sVU5JMHNMRDBYWWJHNmJKQVpV?oc=5",
+  "source": "Kontan TV",
+  "source_url": "https://tv.kontan.co.id",
+  "published_at": "2027-01-01T10:04:11.000Z",
+  "query": "\"banjir bandang\" when:1d",
+  "first_seen_at": "2027-01-01T22:15:44.180Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "72.08",
+      "nama": "Kabupaten Parigi Moutong",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Sulawesi Tengah"
+  ]
+}
