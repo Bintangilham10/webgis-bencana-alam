@@ -1,0 +1,31 @@
+{
+  "guid": "CBMikgFBVV95cUxOUTlCb2QzaVdaUUxQMWdleE8zblZOLUhtQkhrWXNUTVNLaFZwYmUzdHN6Sl80eldONHBPaEJXaXFLQnFReHhNZmQwVC0wcmtvMGVPbjhQOUpoTkVxa1lVYjdYVjhaZENfZ1FzMUZrZDh3eHVuMUhFYjBqcWNZSGpRRlR4MmZtUTViY2tHTDVvYU93UQ",
+  "title": "PLN UP3 Bima Salurkan 100 Paket Sembako untuk Bencana Banjir di Dompu - Kahaba.net",
+  "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUTlCb2QzaVdaUUxQMWdleE8zblZOLUhtQkhrWXNUTVNLaFZwYmUzdHN6Sl80eldONHBPaEJXaXFLQnFReHhNZmQwVC0wcmtvMGVPbjhQOUpoTkVxa1lVYjdYVjhaZENfZ1FzMUZrZDh3eHVuMUhFYjBqcWNZSGpRRlR4MmZtUTViY2tHTDVvYU93UQ?oc=5",
+  "source": "Kahaba.net",
+  "source_url": "https://kahaba.net",
+  "published_at": "2027-01-01T01:42:09.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2027-01-01T03:31:02.118Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "52.05",
+      "nama": "Kabupaten Dompu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

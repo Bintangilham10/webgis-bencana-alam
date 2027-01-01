@@ -1,0 +1,28 @@
+{
+  "guid": "CBMilwFBVV95cUxNbGNocWU1VC1HMTh1bUdPalR2ODFYTjZnY00yb3Z5MXBnbjVUMnpqRkFkWlVEWUVKc2tTYW05cW4xblFoMlJpd0owV1ZRa0Jtem1HWktFbDNDSl9zWWhwbS1KZE5OdmhJYUVVRGlZbW40WkZlMnRzSVFyRUZORDRBNW9CNUs0aFhMcnNUeVo1U0dxRUVCd1dV0gGcAUFVX3lxTFBQS1hnNjE4MlRhMlRwSmI2ZnpCbVJKeU9sbUpzenVubEVrYXgzbl9JSFpoY0hZVGhNZC1UVHdWMnBZLVAwQjJ4QWk4NFdoX1pMcHVub0g5cnN2LXJJdkg3bThlR0lvX01FV0JNelA4T0pWZF9kMlJWZ2hVYUo0WmN0Z0VsUm84aTRIajBYc2tCS2M3TlEtNjlsWFZtNA",
+  "title": "Hujan Deras Picu Banjir di Tapan Pessel, Jalan Padang-Bengkulu Lumpuh - Kata Sumbar",
+  "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNbGNocWU1VC1HMTh1bUdPalR2ODFYTjZnY00yb3Z5MXBnbjVUMnpqRkFkWlVEWUVKc2tTYW05cW4xblFoMlJpd0owV1ZRa0Jtem1HWktFbDNDSl9zWWhwbS1KZE5OdmhJYUVVRGlZbW40WkZlMnRzSVFyRUZORDRBNW9CNUs0aFhMcnNUeVo1U0dxRUVCd1dV0gGcAUFVX3lxTFBQS1hnNjE4MlRhMlRwSmI2ZnpCbVJKeU9sbUpzenVubEVrYXgzbl9JSFpoY0hZVGhNZC1UVHdWMnBZLVAwQjJ4QWk4NFdoX1pMcHVub0g5cnN2LXJJdkg3bThlR0lvX01FV0JNelA4T0pWZF9kMlJWZ2hVYUo0WmN0Z0VsUm84aTRIajBYc2tCS2M3TlEtNjlsWFZtNA?oc=5",
+  "source": "Kata Sumbar",
+  "source_url": "https://katasumbar.com",
+  "published_at": "2027-01-01T02:20:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2027-01-01T03:31:02.118Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "17.71",
+      "nama": "Kota Bengkulu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu"
+  ]
+}

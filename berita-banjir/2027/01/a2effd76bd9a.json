@@ -1,0 +1,28 @@
+{
+  "guid": "CBMi3AFBVV95cUxNNk5tUEtreVpnaW81S2gzQlRDb0JGanZMemVvZnlYekhxU3ZMQ2s3Tm9ZNDlwb2hTOVpGOG9INU9UckZrZHRFaWRkS0dlcHR0MzlHWmRyTTNnMFQyQ3M1aUhHT3l2TTB2YlBUUXFuRE1OdVh4dmZvXzRvdGZpSWxuYk9WTmtITFBfbk9PQlcwR2wyVHRtanRZdU1wb1EwcWpSMXNSVlpENW1MV3VTWWI5ckJyeGw4NzhVOF9JNDFkY25fUFBwaGhydGUxaEc3QVJsU0RGNC1GRlVrNWN5",
+  "title": "Jalan Nasional Tapan-Bengkulu Terputus Banjir, 232 Rumah Warga Pesisir Selatan Ikut Terdampak - Tribunpadang.com",
+  "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNNk5tUEtreVpnaW81S2gzQlRDb0JGanZMemVvZnlYekhxU3ZMQ2s3Tm9ZNDlwb2hTOVpGOG9INU9UckZrZHRFaWRkS0dlcHR0MzlHWmRyTTNnMFQyQ3M1aUhHT3l2TTB2YlBUUXFuRE1OdVh4dmZvXzRvdGZpSWxuYk9WTmtITFBfbk9PQlcwR2wyVHRtanRZdU1wb1EwcWpSMXNSVlpENW1MV3VTWWI5ckJyeGw4NzhVOF9JNDFkY25fUFBwaGhydGUxaEc3QVJsU0RGNC1GRlVrNWN5?oc=5",
+  "source": "Tribunpadang.com",
+  "source_url": "https://padang.tribunnews.com",
+  "published_at": "2027-01-01T03:01:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2027-01-01T03:31:02.118Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.01",
+      "nama": "Kabupaten Pesisir Selatan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "17.71",
+      "nama": "Kota Bengkulu",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu"
+  ]
+}

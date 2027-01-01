@@ -1,0 +1,31 @@
+{
+  "guid": "CBMi0AFBVV95cUxNZ1RGd2VEVmVCWV9kdG85ODlDdEEtdjItWFd3cTRsUGNub3JlNk9wQzdndEh0dEFjamZ1SnBBTWtWSkk4al84QWdvaDBWNVRna2U5ZURHWVFvOUdZRjVaWkxWWHpLN0M5aUdlSjVKaG1CekNkTWlUb1BYam1kZ0wzTDNmWXRMQlIycndFZ0E5RTJiaFF2d0NPdmprc0pmUzNyZ01yZ0pHRVlKd2NrSWp5bjJqXzBfbm9JTTl0VWNFUnE4OW1PVjVpQU1DWHUzRmtK",
+  "title": "TPT Jalan Nasional di Panawangan Ciamis Longsor Usai Hujan 3 Jam, Jalur Kawali–Cirebon Buka Tutup - Harapan Rakyat",
+  "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNZ1RGd2VEVmVCWV9kdG85ODlDdEEtdjItWFd3cTRsUGNub3JlNk9wQzdndEh0dEFjamZ1SnBBTWtWSkk4al84QWdvaDBWNVRna2U5ZURHWVFvOUdZRjVaWkxWWHpLN0M5aUdlSjVKaG1CekNkTWlUb1BYam1kZ0wzTDNmWXRMQlIycndFZ0E5RTJiaFF2d0NPdmprc0pmUzNyZ01yZ0pHRVlKd2NrSWp5bjJqXzBfbm9JTTl0VWNFUnE4OW1PVjVpQU1DWHUzRmtK?oc=5",
+  "source": "Harapan Rakyat",
+  "source_url": "https://www.harapanrakyat.com",
+  "published_at": "2027-01-01T00:46:41.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2027-01-01T03:31:02.118Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "32.09",
+      "nama": "Kabupaten Cirebon",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.74",
+      "nama": "Kota Cirebon",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.07",
+      "nama": "Kabupaten Ciamis",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

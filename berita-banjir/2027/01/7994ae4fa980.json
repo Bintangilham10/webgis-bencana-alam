@@ -1,0 +1,28 @@
+{
+  "guid": "CBMimgFBVV95cUxONUIxdW5fSTZ5dFliMUItQlNrYzFabnhBODBPaV9VdGQ3N0VLWlhuVEVWWERjVThxZE5OYmVHc2R6Umd4dUFVOGgyS01OZGd5cWFwMmoxdjk3dlIxNU0yQWlQemdzYWpKc0lVZ3ZMU2FtMlRmQkhhQjFuYzBiOU52bUtDdlFmYU1JMU9RZjRzWXdEOHdwQVpYNURn",
+  "title": "Banjir Rendam Jalan Padang-Bengkulu di Tapan, 30 Rumah Warga Terdampak - KlikPositif.com",
+  "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONUIxdW5fSTZ5dFliMUItQlNrYzFabnhBODBPaV9VdGQ3N0VLWlhuVEVWWERjVThxZE5OYmVHc2R6Umd4dUFVOGgyS01OZGd5cWFwMmoxdjk3dlIxNU0yQWlQemdzYWpKc0lVZ3ZMU2FtMlRmQkhhQjFuYzBiOU52bUtDdlFmYU1JMU9RZjRzWXdEOHdwQVpYNURn?oc=5",
+  "source": "KlikPositif.com",
+  "source_url": "https://klikpositif.com",
+  "published_at": "2027-01-01T02:24:48.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2027-01-01T03:31:02.118Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "17.71",
+      "nama": "Kota Bengkulu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu"
+  ]
+}

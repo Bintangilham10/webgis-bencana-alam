@@ -1,0 +1,36 @@
+{
+  "guid": "CBMilwFBVV95cUxQLVZkYW5lX2JEc0IteV9HTnhWUkN5bnJheEIxdkhqWFNMbEs0RTgzQXdSZHJzaWdibWNzMVlIQmJXOUdCSHd2Ni1rVXZNSHRIeW1VVXZKR1dwTWdxWGxBYTRsLXo3MWVwVEhfNTRMclFoeFk0aUZmM2pJM0NRaWpRUzRubmJJcHJSQ0Q2SUVSSEo1Um5Ub1dr",
+  "title": "Jalur Pantura Pasuruan-Probolinggo Terendam Banjir - RRI.co.id",
+  "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQLVZkYW5lX2JEc0IteV9HTnhWUkN5bnJheEIxdkhqWFNMbEs0RTgzQXdSZHJzaWdibWNzMVlIQmJXOUdCSHd2Ni1rVXZNSHRIeW1VVXZKR1dwTWdxWGxBYTRsLXo3MWVwVEhfNTRMclFoeFk0aUZmM2pJM0NRaWpRUzRubmJJcHJSQ0Q2SUVSSEo1Um5Ub1dr?oc=5",
+  "source": "RRI.co.id",
+  "source_url": "https://rri.co.id",
+  "published_at": "2027-01-01T02:04:48.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2027-01-01T03:31:02.118Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.13",
+      "nama": "Kabupaten Probolinggo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.74",
+      "nama": "Kota Probolinggo",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

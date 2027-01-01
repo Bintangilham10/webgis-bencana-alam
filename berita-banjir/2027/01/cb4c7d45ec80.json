@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiugFBVV95cUxQLVZRSnRjdXlqTl82OXEyOXFTYnJGV1V3Wk5iV0VJSnZuUDR5ZkJReURCQ2kzMC1jdmtJaXNKNG92YWZJdEFIYURESjZCR0labWNQcFp4dDJmN0JETkFPM2FuczY3c2JVcDJPX3kyTHlteDVlSWZVYjFMcVVtYVczcFpicEZUcXowZDREUTdHQkxIMEdvaFJ5S2NGVk5ETGVWQldOTEhNbkpjMEVBZER4TGFrSHh2VVg4Z1E",
+  "title": "Banjir di Jalan Raya Ir Juanda dan Tambakrejo Pasuruan Surut, Arus Kendaraan Normal - Akurat Jatim",
+  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQLVZRSnRjdXlqTl82OXEyOXFTYnJGV1V3Wk5iV0VJSnZuUDR5ZkJReURCQ2kzMC1jdmtJaXNKNG92YWZJdEFIYURESjZCR0labWNQcFp4dDJmN0JETkFPM2FuczY3c2JVcDJPX3kyTHlteDVlSWZVYjFMcVVtYVczcFpicEZUcXowZDREUTdHQkxIMEdvaFJ5S2NGVk5ETGVWQldOTEhNbkpjMEVBZER4TGFrSHh2VVg4Z1E?oc=5",
+  "source": "Akurat Jatim",
+  "source_url": "https://jatim.akurat.co",
+  "published_at": "2027-01-01T00:50:35.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2027-01-01T03:31:02.118Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

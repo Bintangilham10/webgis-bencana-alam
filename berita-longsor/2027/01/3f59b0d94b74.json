@@ -1,0 +1,23 @@
+{
+  "guid": "CBMizAFBVV95cUxNSmJJd19TZlBQMVQ2R0tuVFFIRk1sM04zcDdhTURQU2R3Mm5RNGZsTFdoQlJUMTkxSHJDa1FOUndLQmxtNlg4ZFkzZjAyeVpmR0V1a21zdEdHSjY3cDNqUTdBSU9SOXRrb2FEc011bVROY3BJLUVmN2V3aV9ESFB6SHBySkhvajFJUnhibDNnS2swdDd4ZnNhczVSNXFrR1dBbTVVS2dXUklNakVsazQwdzBxZE43eVB0SnI2MTI0d0tIWkNnUldvRnFybzY",
+  "title": "Banjir dan Longsor Terjang Kota Batu, 16 Titik Terdampak Termasuk Jatim Park 3 dan BNS - Merdeka",
+  "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNSmJJd19TZlBQMVQ2R0tuVFFIRk1sM04zcDdhTURQU2R3Mm5RNGZsTFdoQlJUMTkxSHJDa1FOUndLQmxtNlg4ZFkzZjAyeVpmR0V1a21zdEdHSjY3cDNqUTdBSU9SOXRrb2FEc011bVROY3BJLUVmN2V3aV9ESFB6SHBySkhvajFJUnhibDNnS2swdDd4ZnNhczVSNXFrR1dBbTVVS2dXUklNakVsazQwdzBxZE43eVB0SnI2MTI0d0tIWkNnUldvRnFybzY?oc=5",
+  "source": "Merdeka",
+  "source_url": "https://www.merdeka.com",
+  "published_at": "2027-01-01T02:39:51.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2027-01-01T03:31:02.118Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.79",
+      "nama": "Kota Batu",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": [
+    "Jawa Timur"
+  ]
+}

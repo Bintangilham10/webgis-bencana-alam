@@ -1,0 +1,26 @@
+{
+  "guid": "CBMibkFVX3lxTE1lVGx0WkhTelpxWFRRamJEMG5RQWpJVHBwRnZMWkN3Y2s3c3REUUI4dWpJVmZSNHBRYmJ2NkI5NlV5ZlVoZzhla0pHeTBQT1J6ei1mYURuRTZ2b1BhMW1Pd1lDdGpjeldEalNSeF93",
+  "title": "Banjir Rendam 10 Desa di Cirebon dan Ganggu Aktivitas Warga - MediaKompeten",
+  "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1lVGx0WkhTelpxWFRRamJEMG5RQWpJVHBwRnZMWkN3Y2s3c3REUUI4dWpJVmZSNHBRYmJ2NkI5NlV5ZlVoZzhla0pHeTBQT1J6ei1mYURuRTZ2b1BhMW1Pd1lDdGpjeldEalNSeF93?oc=5",
+  "source": "MediaKompeten",
+  "source_url": "https://www.mediakompeten.co.id",
+  "published_at": "2027-01-01T02:37:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2027-01-01T03:31:02.118Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.09",
+      "nama": "Kabupaten Cirebon",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.74",
+      "nama": "Kota Cirebon",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
