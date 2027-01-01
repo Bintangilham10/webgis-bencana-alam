@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiwgFBVV95cUxNRHk3U3pOQ1Fwa3h4b1V6TE03OU0wanR3cWZQSlhicXBSdGV3dG1OVWFBLVd3bjVVNmo4M0RSclZFcHk5cUlwUHdZY3VQLXlwSkliRmNHOThIdDA2akswNndmMnp2S2dXS1RRMjhRU3RUamhXNUpMTm9udEhVQmQtZldqdTBFaWJRUVByTFNkdk1BUnhaSFlxUEhyQnQ2SXZvVzlwU0JDbnlFMC1IVmRXRnV0ODRjNllTd2FaS2tlV1ZhZw",
+  "title": "Banjir Rendam Jalur Pantura Pasuruan, Kemacetan Panjang Terjadi dari Kedua Arah - Enamplus",
+  "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNRHk3U3pOQ1Fwa3h4b1V6TE03OU0wanR3cWZQSlhicXBSdGV3dG1OVWFBLVd3bjVVNmo4M0RSclZFcHk5cUlwUHdZY3VQLXlwSkliRmNHOThIdDA2akswNndmMnp2S2dXS1RRMjhRU3RUamhXNUpMTm9udEhVQmQtZldqdTBFaWJRUVByTFNkdk1BUnhaSFlxUEhyQnQ2SXZvVzlwU0JDbnlFMC1IVmRXRnV0ODRjNllTd2FaS2tlV1ZhZw?oc=5",
+  "source": "Enamplus",
+  "source_url": "https://enamplus.liputan6.com",
+  "published_at": "2027-01-01T16:05:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2027-01-01T19:15:35.479Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
