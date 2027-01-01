@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2027.01.01.02.75.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2027-01-01T10:20:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2027-01-01T10:30:00+08:00</effective>
+    <expires>2027-01-01T12:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Gorontalo</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 01 January 2027, 10:30 WITA di sebagian wilayah Gorontalo, khususnya di TELAGA.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 01 January 2027, 12:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CGT/2027/01/01/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Gorontalo</areaDesc>
+      <polygon>0.677,123.018 0.683,123.021 0.705,123.018 0.719,123.039 0.706,123.061 0.701,123.061 0.687,123.058 0.683,123.051 0.686,123.039 0.660,123.031 0.664,123.027 0.678,123.026 0.677,123.018</polygon>
+      <polygon>0.608,123.070 0.604,123.067 0.590,123.062 0.588,123.065 0.587,123.055 0.577,123.046 0.572,123.039 0.583,123.030 0.591,123.030 0.591,123.038 0.596,123.038 0.617,123.053 0.608,123.070</polygon>
+    </area>
+  </info>
+</alert>
