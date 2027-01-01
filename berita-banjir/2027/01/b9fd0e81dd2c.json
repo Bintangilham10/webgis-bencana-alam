@@ -1,0 +1,28 @@
+{
+  "guid": "CBMipwFBVV95cUxNYUdrQ1lJckJ6SEFkeFFTV3BpNG5YZzVlbnNHenhBeWJQLTdmZENidFNFRkF6bWdnbzlXZlRkcWZ5Nk81blFYeXItTTV3Sm5iUEVCdERqRXpMZXl1YVhXQm5HX3RicUtPQ3pDR1pVRlRISWdHMGhHemQzQWdwd0Uzel9kUG80cWVGWHNYX0V2NUxTbDVRYUIwbFR2dzk1VFctRW9XX1V3Yw",
+  "title": "Banjir Rendam 35 Rumah di Pesisir Selatan, Akses Jalan ke Bengkulu Sempat Terputus - Sumbarkita.id",
+  "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNYUdrQ1lJckJ6SEFkeFFTV3BpNG5YZzVlbnNHenhBeWJQLTdmZENidFNFRkF6bWdnbzlXZlRkcWZ5Nk81blFYeXItTTV3Sm5iUEVCdERqRXpMZXl1YVhXQm5HX3RicUtPQ3pDR1pVRlRISWdHMGhHemQzQWdwd0Uzel9kUG80cWVGWHNYX0V2NUxTbDVRYUIwbFR2dzk1VFctRW9XX1V3Yw?oc=5",
+  "source": "Sumbarkita.id",
+  "source_url": "https://sumbarkita.id",
+  "published_at": "2027-01-01T05:28:00.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2027-01-01T06:45:34.488Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.01",
+      "nama": "Kabupaten Pesisir Selatan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "17.71",
+      "nama": "Kota Bengkulu",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu"
+  ]
+}

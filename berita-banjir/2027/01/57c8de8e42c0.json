@@ -1,0 +1,28 @@
+{
+  "guid": "CBMilAFBVV95cUxOWlBRaW9yVHYwdG9UWWI4MVowZnlPVzZ5TkE0emFTNk9KRHJOTjRmOTRqZ21SUVo3cGVVU2NhWWhKQW1PNUtfSFMzTGFhQ19aS3BURTFjNm91Rjg5RHR4dDh1ZGh5VkFPNVNUbW0tR0RSWHN6Z1AzTDI5UVRtVXRxV2ZGQ1h6T2E1N2R5N0V3LTBUay1V",
+  "title": "Jalan Nasional Padang-Bengkulu Lumpuh akibat Banjir di Tapan - Kompas.id",
+  "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOWlBRaW9yVHYwdG9UWWI4MVowZnlPVzZ5TkE0emFTNk9KRHJOTjRmOTRqZ21SUVo3cGVVU2NhWWhKQW1PNUtfSFMzTGFhQ19aS3BURTFjNm91Rjg5RHR4dDh1ZGh5VkFPNVNUbW0tR0RSWHN6Z1AzTDI5UVRtVXRxV2ZGQ1h6T2E1N2R5N0V3LTBUay1V?oc=5",
+  "source": "Kompas.id",
+  "source_url": "https://www.kompas.id",
+  "published_at": "2027-01-01T03:54:05.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2027-01-01T06:45:34.488Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "17.71",
+      "nama": "Kota Bengkulu",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.71",
+      "nama": "Kota Padang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Bengkulu"
+  ]
+}

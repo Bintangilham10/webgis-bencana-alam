@@ -1,0 +1,28 @@
+{
+  "guid": "CBMixAFBVV95cUxPSU9aZ3JaNW5kN3A1aWZfZmFELXRXcUZEMUQwejZsY1NTZGhsdnltQnVoREoyNkt0Q1lIeEZGWDN3eExHRjdISkJNY0lhM0ZwaHh1YU9aa0g4am1LbGJqSGc2VENfREppSUdCSFlsdGU3RFk2d19NdFc5YmFCMjFxSU1aRXY5cjhOaThVVGdyZHo3bmhQWlVoeDVLYklmUEJxS1c0alNmOVdlQzFJalg5Umkxd3JkMnNoakVqdVRVMU9ERTky",
+  "title": "Banjir Bima NTB Terjang Enam Desa, Satu Warga Meninggal Dunia - Harian Aceh",
+  "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPSU9aZ3JaNW5kN3A1aWZfZmFELXRXcUZEMUQwejZsY1NTZGhsdnltQnVoREoyNkt0Q1lIeEZGWDN3eExHRjdISkJNY0lhM0ZwaHh1YU9aa0g4am1LbGJqSGc2VENfREppSUdCSFlsdGU3RFk2d19NdFc5YmFCMjFxSU1aRXY5cjhOaThVVGdyZHo3bmhQWlVoeDVLYklmUEJxS1c0alNmOVdlQzFJalg5Umkxd3JkMnNoakVqdVRVMU9ERTky?oc=5",
+  "source": "Harian Aceh",
+  "source_url": "https://www.harianaceh.co.id",
+  "published_at": "2027-01-01T04:29:39.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2027-01-01T06:45:34.488Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "52.06",
+      "nama": "Kabupaten Bima",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "52.72",
+      "nama": "Kota Bima",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Nusa Tenggara Barat"
+  ]
+}

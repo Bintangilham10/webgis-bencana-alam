@@ -1,0 +1,23 @@
+{
+  "guid": "CBMi7gFBVV95cUxNY2tXTEdHdGtnYldaNFR3cWtvRzBsWDB4cDRteVBZUDh6cjF2MDZkV2ZMdXdic0FWeFZhVE9KN0pHRVNwRUpVUGR0QmExTnNzNTAtZDBTQ3pJZkkyWGdLYllkNmVsZHI2X2ttdDR3Q1lKa2VTRFZXdjdzRnIyWmphdFl2YU82YWhTaUJRa2cyREktYW1UUzVTb29QOTdud014SWRkeU4zTVM4TEhCXzhiVEVMRTJmZnZqVzlfcndpOWdGNjNlR29MUjU5dU1VbHdSQ0JKOVVLUW96NUtzSXBiTU13US1NTGxPVGo0dUVn",
+  "title": "Brimob Polda Kalbar Bantu Evakuasi Warga dan Pasien Rumah Sakit Terdampak Banjir di Singkawang - Media Hub | POLRI",
+  "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNY2tXTEdHdGtnYldaNFR3cWtvRzBsWDB4cDRteVBZUDh6cjF2MDZkV2ZMdXdic0FWeFZhVE9KN0pHRVNwRUpVUGR0QmExTnNzNTAtZDBTQ3pJZkkyWGdLYllkNmVsZHI2X2ttdDR3Q1lKa2VTRFZXdjdzRnIyWmphdFl2YU82YWhTaUJRa2cyREktYW1UUzVTb29QOTdud014SWRkeU4zTVM4TEhCXzhiVEVMRTJmZnZqVzlfcndpOWdGNjNlR29MUjU5dU1VbHdSQ0JKOVVLUW96NUtzSXBiTU13US1NTGxPVGo0dUVn?oc=5",
+  "source": "Media Hub | POLRI",
+  "source_url": "https://mediahub.polri.go.id",
+  "published_at": "2027-01-01T03:03:11.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2027-01-01T06:45:34.488Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "61.72",
+      "nama": "Kota Singkawang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Kalimantan Barat"
+  ]
+}

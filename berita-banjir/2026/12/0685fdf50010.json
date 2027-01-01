@@ -1,0 +1,26 @@
+{
+  "guid": "CBMic0FVX3lxTFBnY2RiZEtWeDFLMHRtaENNUERibzBQdVBURWs3TG9pMUZuWlBxN01XX180bUtkVTBhZndSaklrNzQ3NXVlLUJtbzg4TzRaRk5MV2lPQ0RVVlVkWUppdi1vQTBFZUdhbW1BY21fRzRDUWFEdzg",
+  "title": "Banjir Cirebon Rendam 10 Desa, Lebih dari 2.200 Warga Terdampak - Radio DMS Ambon",
+  "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBnY2RiZEtWeDFLMHRtaENNUERibzBQdVBURWs3TG9pMUZuWlBxN01XX180bUtkVTBhZndSaklrNzQ3NXVlLUJtbzg4TzRaRk5MV2lPQ0RVVlVkWUppdi1vQTBFZUdhbW1BY21fRzRDUWFEdzg?oc=5",
+  "source": "Radio DMS Ambon",
+  "source_url": "https://radiodms.com",
+  "published_at": "2026-12-31T07:34:47.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2027-01-01T06:45:34.488Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.09",
+      "nama": "Kabupaten Cirebon",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.74",
+      "nama": "Kota Cirebon",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

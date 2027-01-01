@@ -1,0 +1,26 @@
+{
+  "guid": "CBMid0FVX3lxTE1RdS1Ndk9IZ0s0bGZsajNZeDJKSFI5N09ZNnB5WEZsa3FUaUd0NzZ5bWVjZWVPY1pTZG0zM2prTHNkd3RUZWhyM2MwcGxjSmFYTG9BVHdWT0hsWjdIMHVYMXVFRFpYc2llazVrTUJUUUtLRF9RVlNJ",
+  "title": "Banjir Luapan Sungai Welang Rendam Permukiman Pasuruan - MediaKompeten",
+  "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1RdS1Ndk9IZ0s0bGZsajNZeDJKSFI5N09ZNnB5WEZsa3FUaUd0NzZ5bWVjZWVPY1pTZG0zM2prTHNkd3RUZWhyM2MwcGxjSmFYTG9BVHdWT0hsWjdIMHVYMXVFRFpYc2llazVrTUJUUUtLRF9RVlNJ?oc=5",
+  "source": "MediaKompeten",
+  "source_url": "https://www.mediakompeten.co.id",
+  "published_at": "2027-01-01T03:39:57.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2027-01-01T06:45:34.488Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
