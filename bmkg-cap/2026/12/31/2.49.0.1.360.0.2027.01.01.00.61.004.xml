@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2027.01.01.00.61.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2027-01-01T05:05:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2027-01-01T05:15:00+07:00</effective>
+    <expires>2027-01-01T07:15:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Barat</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 01 January 2027, 05:15 WIB di sebagian wilayah Kalimantan Barat, khususnya di SANDAI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 01 January 2027, 07:15 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKB/2027/01/01/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Barat</areaDesc>
+      <polygon>-1.366,110.804 -1.355,110.791 -1.336,110.744 -1.324,110.703 -1.316,110.652 -1.321,110.523 -1.315,110.495 -1.322,110.477 -1.303,110.456 -1.294,110.451 -1.281,110.452 -1.279,110.457 -1.274,110.455 -1.277,110.440 -1.270,110.431 -1.266,110.430 -1.257,110.438 -1.238,110.436 -1.234,110.441 -1.228,110.447 -1.209,110.445 -1.201,110.454 -1.190,110.455 -1.182,110.485 -1.165,110.510 -1.141,110.526 -1.101,110.535 -1.001,110.536 -0.972,110.548 -0.957,110.565 -0.976,110.642 -1.006,110.675 -1.045,110.692 -1.105,110.691 -1.138,110.704 -1.143,110.716 -1.159,110.713 -1.170,110.723 -1.180,110.724 -1.189,110.748 -1.195,110.754 -1.245,110.770 -1.297,110.781 -1.331,110.796 -1.366,110.804</polygon>
+    </area>
+  </info>
+</alert>
