@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2027.01.01.10.71.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2027-01-01T18:30:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2027-01-01T18:35:00+08:00</effective>
+    <expires>2027-01-01T21:00:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sulawesi Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 01 January 2027, 18:35 WITA di sebagian wilayah Sulawesi Utara, khususnya di POSIGADAN, WORI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 01 January 2027, 21:00 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSR/2027/01/01/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sulawesi Utara</areaDesc>
+      <polygon>1.678,124.960 1.665,124.961 1.660,124.957 1.663,124.953 1.658,124.948 1.636,124.946 1.631,124.942 1.634,124.925 1.615,124.907 1.600,124.901 1.572,124.907 1.569,124.893 1.574,124.878 1.566,124.845 1.582,124.823 1.592,124.830 1.605,124.868 1.614,124.868 1.631,124.881 1.659,124.915 1.658,124.919 1.652,124.919 1.661,124.927 1.673,124.924 1.693,124.940 1.685,124.943 1.683,124.956 1.678,124.960</polygon>
+      <polygon>1.794,124.796 1.792,124.798 1.776,124.795 1.778,124.790 1.784,124.788 1.795,124.792 1.794,124.796</polygon>
+      <polygon>1.742,124.762 1.741,124.758 1.745,124.755 1.753,124.758 1.745,124.766 1.742,124.762</polygon>
+      <polygon>1.742,124.746 1.737,124.749 1.729,124.745 1.743,124.734 1.752,124.738 1.750,124.744 1.742,124.746</polygon>
+      <polygon>1.718,124.774 1.698,124.781 1.692,124.768 1.706,124.742 1.715,124.733 1.728,124.731 1.733,124.739 1.718,124.752 1.724,124.748 1.732,124.750 1.745,124.766 1.718,124.774</polygon>
+      <polygon>0.573,123.644 0.567,123.660 0.564,123.679 0.568,123.711 0.526,123.721 0.504,123.711 0.482,123.691 0.458,123.698 0.439,123.691 0.370,123.697 0.351,123.702 0.329,123.697 0.313,123.698 0.307,123.692 0.300,123.672 0.304,123.662 0.304,123.637 0.293,123.634 0.292,123.629 0.298,123.614 0.308,123.610 0.308,123.589 0.320,123.569 0.322,123.548 0.307,123.494 0.309,123.486 0.315,123.479 0.319,123.479 0.325,123.483 0.354,123.480 0.356,123.490 0.382,123.498 0.412,123.532 0.426,123.540 0.434,123.550 0.443,123.547 0.451,123.529 0.457,123.525 0.490,123.523 0.497,123.545 0.512,123.551 0.523,123.547 0.534,123.531 0.541,123.528 0.577,123.533 0.579,123.537 0.576,123.554 0.585,123.589 0.562,123.611 0.563,123.627 0.573,123.644</polygon>
+    </area>
+  </info>
+</alert>
