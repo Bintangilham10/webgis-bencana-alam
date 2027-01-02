@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2027.01.02.11.95.001</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2027-01-02T19:55:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2027-01-02T19:57:00+09:00</effective>
+    <expires>2027-01-02T22:00:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Papua Pegunungan</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 02 January 2027, 19:57 WIT di sebagian wilayah Papua Pegunungan, khususnya di BOMELA, ELELIM, HEREAPINI, SUNTAMON, WELAREK.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 02 January 2027, 22:00 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CPP/2027/01/02/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Papua Pegunungan</areaDesc>
+      <polygon>-3.856,139.764 -4.000,139.685 -4.019,139.658 -4.037,139.632 -4.063,139.565 -4.069,139.534 -4.086,139.484 -4.114,139.362 -4.089,139.349 -4.077,139.334 -4.069,139.322 -4.050,139.337 -3.964,139.354 -3.935,139.374 -3.907,139.381 -3.877,139.380 -3.871,139.407 -3.871,139.444 -3.877,139.459 -3.833,139.488 -3.789,139.524 -3.779,139.537 -3.769,139.539 -3.784,139.572 -3.811,139.604 -3.816,139.617 -3.830,139.653 -3.831,139.672 -3.825,139.684 -3.826,139.711 -3.856,139.764</polygon>
+      <polygon>-3.904,139.871 -3.929,139.859 -3.947,139.860 -3.966,139.856 -3.983,139.827 -3.988,139.794 -4.002,139.758 -4.020,139.749 -4.026,139.728 -4.061,139.673 -4.042,139.670 -4.019,139.658 -4.000,139.685 -3.856,139.764 -3.820,139.784 -3.835,139.806 -3.861,139.823 -3.882,139.851 -3.904,139.871</polygon>
+      <polygon>-3.769,139.539 -3.779,139.537 -3.789,139.524 -3.833,139.488 -3.877,139.459 -3.871,139.444 -3.871,139.407 -3.877,139.380 -3.833,139.329 -3.813,139.311 -3.794,139.330 -3.774,139.341 -3.702,139.363 -3.710,139.433 -3.730,139.453 -3.757,139.505 -3.769,139.539</polygon>
+      <polygon>-4.563,140.041 -4.629,140.104 -4.639,140.119 -4.647,140.110 -4.672,140.102 -4.706,140.083 -4.770,140.030 -4.822,140.008 -4.859,140.005 -4.810,139.934 -4.825,139.919 -4.872,139.880 -4.936,139.864 -4.964,139.850 -5.008,139.845 -5.050,139.820 -5.080,139.793 -5.041,139.644 -5.027,139.590 -4.994,139.608 -4.946,139.654 -4.934,139.674 -4.904,139.691 -4.890,139.713 -4.869,139.718 -4.836,139.713 -4.824,139.718 -4.785,139.719 -4.779,139.729 -4.739,139.759 -4.710,139.762 -4.695,139.778 -4.682,139.777 -4.667,139.784 -4.664,139.807 -4.655,139.819 -4.634,139.836 -4.518,139.993 -4.563,140.041</polygon>
+      <polygon>-4.672,140.201 -4.687,140.211 -4.706,140.213 -4.745,140.227 -4.798,140.227 -4.830,140.239 -4.842,140.234 -4.864,140.235 -4.886,140.242 -4.898,140.250 -4.952,140.251 -4.971,140.211 -4.979,140.166 -4.999,140.136 -4.974,140.130 -4.914,140.130 -4.902,140.120 -4.902,140.072 -4.879,140.062 -4.859,140.005 -4.822,140.008 -4.770,140.030 -4.706,140.083 -4.672,140.102 -4.647,140.110 -4.639,140.119 -4.661,140.163 -4.672,140.201</polygon>
+    </area>
+  </info>
+</alert>
