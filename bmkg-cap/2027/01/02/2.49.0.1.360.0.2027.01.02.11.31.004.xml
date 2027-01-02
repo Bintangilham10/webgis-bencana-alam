@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2027.01.02.11.31.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2027-01-02T18:39:00+07:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2027-01-02T18:49:00+07:00</effective>
+    <expires>2027-01-02T20:30:00+07:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Jakarta</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 02 January 2027, 18:49 WIB di sebagian wilayah Jakarta, khususnya di CIKARANG TIMUR, KELAPA GADING, PULOGADUNG, TANJUNG PRIOK.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 02 January 2027, 20:30 WIB.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CJK/2027/01/02/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Jakarta</areaDesc>
+      <polygon>-6.107,106.891 -6.136,106.892 -6.163,106.881 -6.163,106.877 -6.150,106.856 -6.126,106.851 -6.121,106.862 -6.104,106.879 -6.094,106.880 -6.097,106.891 -6.107,106.891</polygon>
+      <polygon>-6.138,106.917 -6.144,106.916 -6.162,106.922 -6.183,106.921 -6.182,106.910 -6.166,106.879 -6.166,106.879 -6.163,106.881 -6.136,106.892 -6.141,106.905 -6.138,106.917</polygon>
+      <polygon>-6.182,106.910 -6.187,106.906 -6.214,106.900 -6.213,106.896 -6.215,106.874 -6.192,106.875 -6.166,106.879 -6.182,106.910</polygon>
+      <polygon>-6.244,107.221 -6.266,107.214 -6.267,107.246 -6.275,107.236 -6.279,107.235 -6.274,107.267 -6.276,107.266 -6.286,107.264 -6.302,107.238 -6.303,107.229 -6.321,107.222 -6.321,107.219 -6.322,107.212 -6.328,107.209 -6.328,107.196 -6.313,107.168 -6.307,107.170 -6.290,107.172 -6.287,107.179 -6.270,107.185 -6.260,107.197 -6.249,107.198 -6.232,107.202 -6.235,107.212 -6.242,107.215 -6.244,107.221</polygon>
+    </area>
+  </info>
+</alert>
