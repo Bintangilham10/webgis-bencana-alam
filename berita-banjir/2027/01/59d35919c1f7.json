@@ -1,0 +1,28 @@
+{
+  "guid": "CBMiqAFBVV95cUxOVGJtT2xNdjVud2FfYWlTZUg4V0pzdFIzVjkweGRUSTlULVcwWHZWQjdGUTl0cXFBVGxCZWNIX19kMWx5RWJCcm5SVmZxTmJBMFJmaDNTaUR4azE3X3V5aW5aY25uM2ZtNm5rLVNZNTJXRnZIMWl5OEhieXR4a2ZTRTV5ZU85VWkzRXFmTExnN1htTHRsc3Q2SGtkYlM3b3gyMEh5eklvNXE",
+  "title": "BPBD Sumbar Catat Banjir di Bukittinggi dan Dharmasraya, 37 Rumah Terendam - Metrokini.com",
+  "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVGJtT2xNdjVud2FfYWlTZUg4V0pzdFIzVjkweGRUSTlULVcwWHZWQjdGUTl0cXFBVGxCZWNIX19kMWx5RWJCcm5SVmZxTmJBMFJmaDNTaUR4azE3X3V5aW5aY25uM2ZtNm5rLVNZNTJXRnZIMWl5OEhieXR4a2ZTRTV5ZU85VWkzRXFmTExnN1htTHRsc3Q2SGtkYlM3b3gyMEh5eklvNXE?oc=5",
+  "source": "Metrokini.com",
+  "source_url": "https://www.metrokini.com",
+  "published_at": "2027-01-02T13:01:40.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2027-01-02T14:00:50.632Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "13.10",
+      "nama": "Kabupaten Dharmasraya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "13.75",
+      "nama": "Kota Bukittinggi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Sumatera Barat"
+  ]
+}

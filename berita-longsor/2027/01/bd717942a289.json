@@ -1,0 +1,21 @@
+{
+  "guid": "CBMiowFBVV95cUxPQmVuSkZxSVRON1lFb2w2eGJaQWRLUnJMOGRWX0tleGJIQ3Fxenl4QjZpbTJFZjFZREREQkRCSFRRTE5ISlJJcWZkR0tDbVpNeFBuRmlGQjVCRnBvVjR2Uy03YjNJNlFKVGFKQ1JIYmFtZXFqdnJPNE1sRnp3MG12RnlXYWJOY0FGSzc5b2tPNV9nOWphRHNXY1pzTkJOaG1LbFZv0gGoAUFVX3lxTE5Ka056Z21wdmNrckZCbXJWRHVFalBzU0hUSnlPWFkyRHRGejY2WTZuSXk4RkxRUEpoVVBoZjIzR2pxbnU4elhJTHI5amlVN2RPOG1td2FseDVYbHBzUHJSS3pibGFiQjJnamt1R1RQaGZkV0hRbk8wOGloWWRMeE5xVzdwc01rN2d1MV8zZU5IaGhOdnIza3BWUU11VUNHb0xwZ2Ffc24yUg",
+  "title": "16 Titik Banjir dan Longsor Terjang Kota Batu - Radar Batu",
+  "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPQmVuSkZxSVRON1lFb2w2eGJaQWRLUnJMOGRWX0tleGJIQ3Fxenl4QjZpbTJFZjFZREREQkRCSFRRTE5ISlJJcWZkR0tDbVpNeFBuRmlGQjVCRnBvVjR2Uy03YjNJNlFKVGFKQ1JIYmFtZXFqdnJPNE1sRnp3MG12RnlXYWJOY0FGSzc5b2tPNV9nOWphRHNXY1pzTkJOaG1LbFZv0gGoAUFVX3lxTE5Ka056Z21wdmNrckZCbXJWRHVFalBzU0hUSnlPWFkyRHRGejY2WTZuSXk4RkxRUEpoVVBoZjIzR2pxbnU4elhJTHI5amlVN2RPOG1td2FseDVYbHBzUHJSS3pibGFiQjJnamt1R1RQaGZkV0hRbk8wOGloWWRMeE5xVzdwc01rN2d1MV8zZU5IaGhOdnIza3BWUU11VUNHb0xwZ2Ffc24yUg?oc=5",
+  "source": "Radar Batu",
+  "source_url": "https://radarbatu.jawapos.com",
+  "published_at": "2027-01-02T11:00:53.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2027-01-02T14:00:50.632Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.79",
+      "nama": "Kota Batu",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}

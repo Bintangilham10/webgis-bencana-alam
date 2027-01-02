@@ -1,0 +1,21 @@
+{
+  "guid": "CBMipwFBVV95cUxNeXpWSWJQckhRX0tyclVwbHNxSVJsaWlfcERCMFpxWlpNZ3ZiYWRwQkhPV0VyZUxRaVQ5SXN1RVF6TVlYcGV4a3RFMkgzdXlhOWItRXRzUjlvemFLMjRUOGlzTVFYNWlyLW9rcXBITEhCQlFKd3RzQ3N5RGFCZ0o2ZE9DclBscl83aGxIV2N4bGN4NmM4dkpoQkNZaTM0ZWZoRUtRODBtb9IBrAFBVV95cUxOWmdMN3R2WlI2QktlcXM0X0RtRmYxOUt1czF3aGJYc196RjBSVWRIQXMwaFRfZFZ2RHB6Z0VETXlvUERCQnNCTEhvOGNFRENEYktmUWU0eWJDVUNNeVlhQ05JZnhYNUhJY3Jra3Q2bDJCYzVwQ2VIbU1aeldqcjhXVGxtSWZBZVFadFhrVnYzY1lRcmxkaHJYcFVyQjNGUnRMZ3VOY2xTRUN3aGZK",
+  "title": "Hujan Deras Picu Banjir dan Longsor di Kota Batu - Radar Batu",
+  "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNeXpWSWJQckhRX0tyclVwbHNxSVJsaWlfcERCMFpxWlpNZ3ZiYWRwQkhPV0VyZUxRaVQ5SXN1RVF6TVlYcGV4a3RFMkgzdXlhOWItRXRzUjlvemFLMjRUOGlzTVFYNWlyLW9rcXBITEhCQlFKd3RzQ3N5RGFCZ0o2ZE9DclBscl83aGxIV2N4bGN4NmM4dkpoQkNZaTM0ZWZoRUtRODBtb9IBrAFBVV95cUxOWmdMN3R2WlI2QktlcXM0X0RtRmYxOUt1czF3aGJYc196RjBSVWRIQXMwaFRfZFZ2RHB6Z0VETXlvUERCQnNCTEhvOGNFRENEYktmUWU0eWJDVUNNeVlhQ05JZnhYNUhJY3Jra3Q2bDJCYzVwQ2VIbU1aeldqcjhXVGxtSWZBZVFadFhrVnYzY1lRcmxkaHJYcFVyQjNGUnRMZ3VOY2xTRUN3aGZK?oc=5",
+  "source": "Radar Batu",
+  "source_url": "https://radarbatu.jawapos.com",
+  "published_at": "2027-01-02T11:30:04.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2027-01-02T14:00:50.632Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "35.79",
+      "nama": "Kota Batu",
+      "keyakinan": "tinggi"
+    }
+  ],
+  "provinsi": []
+}
