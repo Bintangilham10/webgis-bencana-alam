@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2027.01.02.13.63.004</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2027-01-02T21:15:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2027-01-02T21:30:00+08:00</effective>
+    <expires>2027-01-02T23:30:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Kalimantan Selatan</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 02 January 2027, 21:30 WITA di sebagian wilayah Kalimantan Selatan, khususnya di PULAULAUT BARAT, PULAULAUT TANJUNG SELAYAR.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 02 January 2027, 23:30 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CKS/2027/01/02/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Kalimantan Selatan</areaDesc>
+      <polygon>-3.765,116.163 -3.847,116.164 -3.884,116.155 -3.990,116.131 -3.969,116.136 -3.958,116.097 -3.974,116.081 -3.983,116.084 -3.995,116.078 -3.996,116.058 -4.004,116.057 -3.988,116.053 -3.969,116.063 -3.938,116.069 -3.936,116.098 -3.946,116.104 -3.943,116.105 -3.936,116.096 -3.935,116.076 -3.918,116.078 -3.909,116.073 -3.901,116.061 -3.881,116.066 -3.868,116.062 -3.853,116.064 -3.845,116.077 -3.832,116.082 -3.813,116.078 -3.777,116.062 -3.742,116.103 -3.765,116.163</polygon>
+      <polygon>-3.990,116.131 -3.992,116.131 -4.000,116.129 -4.022,116.124 -4.028,116.123 -4.028,116.123 -4.041,116.108 -4.052,116.102 -4.076,116.099 -4.086,116.091 -4.081,116.088 -4.071,116.093 -4.071,116.084 -4.057,116.097 -4.046,116.073 -4.036,116.070 -4.044,116.056 -4.054,116.055 -4.062,116.049 -4.037,116.050 -4.023,116.039 -4.011,116.044 -4.018,116.050 -4.004,116.057 -3.996,116.058 -3.995,116.078 -3.983,116.084 -3.974,116.081 -3.958,116.097 -3.969,116.136 -3.990,116.131</polygon>
+      <polygon>-4.076,116.047 -4.071,116.045 -4.064,116.049 -4.076,116.047</polygon>
+      <polygon>-4.077,116.048 -4.091,116.049 -4.099,116.044 -4.079,116.042 -4.077,116.048</polygon>
+    </area>
+  </info>
+</alert>
