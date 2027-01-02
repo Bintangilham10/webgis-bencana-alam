@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiiwFBVV95cUxNOFdKNUxTaGxjSm5KZVBUa0t5UFJuV1ZPS2ZISE1INEtFYmF0ejBTNzlqTEVaWjVubGFGZjBVd3M2STNKY1FFelY2TUxMTEJFc1Z4TE96VlN6UTRXeDVPT1NhS2x3UG1vT2FZSzRSVC1GazNpYkh3Wm1iR1Y0LWF6SHNwbnRnTWJiR0VV",
+  "title": "Longsor Terjang Singaparna Tasikmalaya, Tiga Rumah Warga Rusak - VISI.NEWS",
+  "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOFdKNUxTaGxjSm5KZVBUa0t5UFJuV1ZPS2ZISE1INEtFYmF0ejBTNzlqTEVaWjVubGFGZjBVd3M2STNKY1FFelY2TUxMTEJFc1Z4TE96VlN6UTRXeDVPT1NhS2x3UG1vT2FZSzRSVC1GazNpYkh3Wm1iR1Y0LWF6SHNwbnRnTWJiR0VV?oc=5",
+  "source": "VISI.NEWS",
+  "source_url": "https://www.visi.news",
+  "published_at": "2027-01-02T03:51:00.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2027-01-02T04:30:42.803Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.06",
+      "nama": "Kabupaten Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.78",
+      "nama": "Kota Tasikmalaya",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

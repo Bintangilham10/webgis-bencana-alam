@@ -1,0 +1,26 @@
+{
+  "guid": "CBMic0FVX3lxTE5Xb1dhRExmV2VQaFB3R0plbUprMERYOVpIQjhWOGFUeV9pdUhqczZEc1Y1VjM5VXh1cnlBcTRiXzZVZmJRQmExTEw2NUJyTF9GXzc0RmtpNlBjOXBRRXhUcGZlUWVfTTlfc2IzbXotclJRNVE",
+  "title": "Banjir Lumpur Rendam Rumah Warga di Parungkuda Sukabumi - MediaKompeten",
+  "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5Xb1dhRExmV2VQaFB3R0plbUprMERYOVpIQjhWOGFUeV9pdUhqczZEc1Y1VjM5VXh1cnlBcTRiXzZVZmJRQmExTEw2NUJyTF9GXzc0RmtpNlBjOXBRRXhUcGZlUWVfTTlfc2IzbXotclJRNVE?oc=5",
+  "source": "MediaKompeten",
+  "source_url": "https://www.mediakompeten.co.id",
+  "published_at": "2027-01-02T04:09:15.000Z",
+  "query": "banjir rendam when:1d",
+  "first_seen_at": "2027-01-02T04:30:42.803Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.02",
+      "nama": "Kabupaten Sukabumi",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.72",
+      "nama": "Kota Sukabumi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

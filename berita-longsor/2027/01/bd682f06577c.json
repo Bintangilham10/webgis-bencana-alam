@@ -1,0 +1,26 @@
+{
+  "guid": "CBMicEFVX3lxTE1BamxaRlIzcEl4UGpUc3FQWWJiZzhic01fZGJUMlB3T0kzYlpkY2xPcG9icnhHNmJzT2U3MFQwcGZuOUNyOHdQZ2hCRGFQcktVc0RVZnRZOG80TkR6Tmp6MHJQVGt1V2padXcwTklyRFE",
+  "title": "Longsor Terjang Kampung Kebon Salak Tasikmalaya, Tiga Rumah Rusak - MediaKompeten",
+  "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1BamxaRlIzcEl4UGpUc3FQWWJiZzhic01fZGJUMlB3T0kzYlpkY2xPcG9icnhHNmJzT2U3MFQwcGZuOUNyOHdQZ2hCRGFQcktVc0RVZnRZOG80TkR6Tmp6MHJQVGt1V2padXcwTklyRFE?oc=5",
+  "source": "MediaKompeten",
+  "source_url": "https://www.mediakompeten.co.id",
+  "published_at": "2027-01-02T02:15:58.000Z",
+  "query": "\"tanah longsor\" when:1d",
+  "first_seen_at": "2027-01-02T04:30:42.803Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "32.06",
+      "nama": "Kabupaten Tasikmalaya",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "32.78",
+      "nama": "Kota Tasikmalaya",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
