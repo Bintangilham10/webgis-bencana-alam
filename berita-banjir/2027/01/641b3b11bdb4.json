@@ -1,0 +1,31 @@
+{
+  "guid": "CBMirAFBVV95cUxOd2JRZkl4X0NxanpPc3BHMHZNZHJEd1JBVXYtMnpCMDIxdVNrMEpBcnNMMGF3dDFfb1VhaC1WQ3NXU0xQZTlaQVplRzVXczd6YTlQSFNDMDdRRjBtd0JqMHJNUTVVWHNaUDZwanE4dFAydGx1UlFIR0JzcHhfd1Y0bTFQRWE5QVJlQmZEUWF5TVQ1MzFiZF9DeGQyeEtoaXdRV0ozbjFIREJRX1dY",
+  "title": "Bencana di Tanah Air hingga 1 Januari 2027, Banjir di Parigi Moutong hingga Pasuruan - Halo Semarang",
+  "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOd2JRZkl4X0NxanpPc3BHMHZNZHJEd1JBVXYtMnpCMDIxdVNrMEpBcnNMMGF3dDFfb1VhaC1WQ3NXU0xQZTlaQVplRzVXczd6YTlQSFNDMDdRRjBtd0JqMHJNUTVVWHNaUDZwanE4dFAydGx1UlFIR0JzcHhfd1Y0bTFQRWE5QVJlQmZEUWF5TVQ1MzFiZF9DeGQyeEtoaXdRV0ozbjFIREJRX1dY?oc=5",
+  "source": "Halo Semarang",
+  "source_url": "https://halosemarang.id",
+  "published_at": "2027-01-02T04:30:00.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2027-01-02T07:45:36.602Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "lainnya",
+  "kab_kota": [
+    {
+      "kode": "72.08",
+      "nama": "Kabupaten Parigi Moutong",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.14",
+      "nama": "Kabupaten Pasuruan",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.75",
+      "nama": "Kota Pasuruan",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

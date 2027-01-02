@@ -1,0 +1,33 @@
+{
+  "guid": "CBMi0gFBVV95cUxOMWlWZUZUWHF0VkdUOVplTFMwdVYyekZtMm1JVHI3UUlDc1VoUXM4V2RHMXBMMlo3QzhSTXh3ME5hTE5wanFOYnZ0UURIZXhNR1V5NFRPQWxvbnlkZVJKZDVBeDlPNWxWR2tJN015ZnlWNHBCUHZSTXNJeWhuZW41Y1dJUmNyMDJSMW1QaWY1cy1mR1dtQVN1bGFPZTUybEk1V1h0X3VQSEtFZXU2a3Fja0xDb210RHBBQjMzeGVQZ21pWFF2dUZWLUJOWjd3cVdrdHc",
+  "title": "Sungai Batang Merao Meluap, Ratusan Rumah di Sungai Penuh Jambi Terendam Banjir hingga 100 Sentimeter - Indonews",
+  "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOMWlWZUZUWHF0VkdUOVplTFMwdVYyekZtMm1JVHI3UUlDc1VoUXM4V2RHMXBMMlo3QzhSTXh3ME5hTE5wanFOYnZ0UURIZXhNR1V5NFRPQWxvbnlkZVJKZDVBeDlPNWxWR2tJN015ZnlWNHBCUHZSTXNJeWhuZW41Y1dJUmNyMDJSMW1QaWY1cy1mR1dtQVN1bGFPZTUybEk1V1h0X3VQSEtFZXU2a3Fja0xDb210RHBBQjMzeGVQZ21pWFF2dUZWLUJOWjd3cVdrdHc?oc=5",
+  "source": "Indonews",
+  "source_url": "https://indonews.id",
+  "published_at": "2027-01-02T04:30:00.000Z",
+  "query": "banjir terendam when:1d",
+  "first_seen_at": "2027-01-02T07:45:36.602Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "15.72",
+      "nama": "Kota Sungai Penuh",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "33.25",
+      "nama": "Kabupaten Batang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}

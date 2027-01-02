@@ -1,0 +1,21 @@
+{
+  "guid": "CBMib0FVX3lxTFB6Zlh3QkxtNGNJR21LcE93R2NPSXBDN21uYmt0UENEU2hhRVphUDlDX25lWjZlcVRLcHhSMU9pdHpRcWZfWUNvUWFMVzNJMkdwbkZ2aklEZFRUSFVORi02bWNGVTRIeVZXWVF4V25wOA",
+  "title": "Banjir Sekadau Rendam 1.041 Rumah Warga - Kantor Berita Kemanusiaan",
+  "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB6Zlh3QkxtNGNJR21LcE93R2NPSXBDN21uYmt0UENEU2hhRVphUDlDX25lWjZlcVRLcHhSMU9pdHpRcWZfWUNvUWFMVzNJMkdwbkZ2aklEZFRUSFVORi02bWNGVTRIeVZXWVF4V25wOA?oc=5",
+  "source": "Kantor Berita Kemanusiaan",
+  "source_url": "https://www.kbknews.id",
+  "published_at": "2027-01-02T07:24:29.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2027-01-02T07:45:36.602Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "61.09",
+      "nama": "Kabupaten Sekadau",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}
