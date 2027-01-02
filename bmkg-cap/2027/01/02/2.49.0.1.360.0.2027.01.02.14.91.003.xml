@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2027.01.02.14.91.003</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2027-01-02T21:20:00+09:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2027-01-02T21:25:00+09:00</effective>
+    <expires>2027-01-02T23:25:00+09:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Papua</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 02 January 2027, 21:25 WIT di sebagian wilayah Papua, khususnya di KEPULAUAN AMBAI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 02 January 2027, 23:25 WIT.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CPU/2027/01/02/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Papua</areaDesc>
+      <polygon>-1.907,136.336 -1.918,136.340 -1.905,136.353 -1.905,136.358 -1.926,136.361 -1.938,136.355 -1.939,136.360 -1.934,136.360 -1.933,136.364 -1.943,136.368 -1.949,136.365 -1.949,136.356 -1.962,136.360 -1.960,136.354 -1.935,136.331 -1.928,136.330 -1.933,136.343 -1.919,136.329 -1.910,136.326 -1.904,136.329 -1.907,136.336</polygon>
+      <polygon>-1.887,136.365 -1.899,136.372 -1.904,136.359 -1.888,136.360 -1.887,136.365</polygon>
+      <polygon>-1.889,136.283 -1.896,136.292 -1.912,136.293 -1.927,136.300 -1.934,136.299 -1.939,136.293 -1.898,136.280 -1.887,136.283 -1.889,136.283</polygon>
+      <polygon>-1.892,136.331 -1.900,136.333 -1.902,136.326 -1.893,136.325 -1.892,136.331</polygon>
+      <polygon>-1.904,136.398 -1.909,136.408 -1.914,136.408 -1.920,136.400 -1.919,136.391 -1.915,136.386 -1.906,136.392 -1.904,136.398</polygon>
+      <polygon>-1.906,136.375 -1.909,136.375 -1.907,136.371 -1.906,136.375</polygon>
+      <polygon>-1.907,136.368 -1.911,136.363 -1.907,136.359 -1.907,136.368</polygon>
+      <polygon>-1.941,136.310 -1.948,136.311 -1.940,136.304 -1.941,136.310</polygon>
+      <polygon>-1.949,136.316 -1.956,136.317 -1.949,136.313 -1.949,136.316</polygon>
+      <polygon>-1.963,136.378 -1.957,136.376 -1.959,136.379 -1.963,136.378</polygon>
+    </area>
+  </info>
+</alert>
