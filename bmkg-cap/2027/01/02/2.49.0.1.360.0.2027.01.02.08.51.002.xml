@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2027.01.02.08.51.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2027-01-02T14:35:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2027-01-02T14:40:00+08:00</effective>
+    <expires>2027-01-02T17:00:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Bali</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 02 January 2027, 14:40 WITA di sebagian wilayah Bali, khususnya di KERAMBITAN, KUTA UTARA, SALAMADEG TIMUR.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 02 January 2027, 17:00 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CBL/2027/01/02/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Bali</areaDesc>
+      <polygon>-8.376,115.083 -8.387,115.084 -8.403,115.078 -8.433,115.089 -8.477,115.093 -8.492,115.078 -8.537,115.073 -8.553,115.056 -8.560,115.042 -8.559,115.033 -8.543,115.011 -8.539,115.023 -8.511,115.046 -8.505,115.048 -8.499,115.044 -8.477,115.052 -8.464,115.052 -8.424,115.064 -8.415,115.073 -8.376,115.083</polygon>
+      <polygon>-8.558,115.078 -8.576,115.071 -8.582,115.060 -8.559,115.033 -8.560,115.042 -8.553,115.056 -8.537,115.073 -8.492,115.078 -8.477,115.093 -8.471,115.099 -8.479,115.117 -8.511,115.111 -8.518,115.114 -8.514,115.120 -8.523,115.121 -8.538,115.109 -8.550,115.105 -8.558,115.078</polygon>
+      <polygon>-8.615,115.182 -8.615,115.182 -8.616,115.182 -8.653,115.182 -8.660,115.178 -8.677,115.178 -8.683,115.174 -8.683,115.150 -8.672,115.144 -8.653,115.123 -8.641,115.137 -8.623,115.147 -8.602,115.170 -8.602,115.176 -8.615,115.182</polygon>
+    </area>
+  </info>
+</alert>
