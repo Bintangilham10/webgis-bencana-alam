@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<?xml-stylesheet type="text/xsl" href="/cap/nowcast-cap-style.xsl"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.1.360.0.2027.01.02.15.71.002</identifier>
+  <sender>cuaca.ekstrem@bmkg.go.id</sender>
+  <sent>2027-01-02T22:50:00+08:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>id</language>
+    <category>Met</category>
+    <event>Hujan Lebat dan Petir</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>OET:v1.2</valueName>
+      <value>OET-194</value>
+    </eventCode>
+    <effective>2027-01-02T23:00:00+08:00</effective>
+    <expires>2027-01-03T01:00:00+08:00</expires>
+    <senderName>Badan Meteorologi Klimatologi dan Geofisika</senderName>
+    <headline>Hujan Lebat disertai Petir di Sulawesi Utara</headline>
+    <description>Hujan lebat disertai petir akan terjadi pada 02 January 2027, 23:00 WITA di sebagian wilayah Sulawesi Utara, khususnya di TOMBARIRI.
+ Kondisi ini berpotensi menimbulkan dampak berupa jarak pandang berkurang, angin kencang, dan banjir lokal.
+ Masyarakat dihimbau untuk tetap waspada, mengurangi aktivitas di luar ruangan, serta mengambil langkah-langkah pencegahan yang diperlukan guna menjaga keselamatan.
+ Kondisi diperkirakan dapat berlangsung hingga 03 January 2027, 01:00 WITA.</description>
+    <web>https://nowcasting.bmkg.go.id/infografis/CSR/2027/01/02/infografis.jpg</web>
+    <contact>06221 196</contact>
+    <area>
+      <areaDesc>Sulawesi Utara</areaDesc>
+      <polygon>1.416,124.735 1.402,124.746 1.395,124.742 1.395,124.741 1.394,124.737 1.393,124.737 1.388,124.734 1.388,124.733 1.388,124.733 1.389,124.715 1.383,124.708 1.372,124.704 1.365,124.693 1.343,124.710 1.343,124.710 1.330,124.705 1.338,124.651 1.336,124.625 1.352,124.600 1.358,124.582 1.378,124.564 1.397,124.580 1.400,124.601 1.412,124.605 1.418,124.614 1.418,124.624 1.399,124.640 1.394,124.673 1.408,124.692 1.410,124.705 1.419,124.711 1.422,124.717 1.416,124.735</polygon>
+      <polygon>1.359,124.774 1.355,124.769 1.365,124.769 1.362,124.759 1.365,124.769 1.367,124.770 1.359,124.774</polygon>
+    </area>
+  </info>
+</alert>
