@@ -1,0 +1,26 @@
+{
+  "guid": "CBMiygFBVV95cUxQVUdMb00yMnVZZ3AtYktvc21jRXJwNVlLUjVuNkhpa2xCeFM0VFpoM2tQRUhWVWtMSWRlTjNMSGVRbFB2MnkteWF6aDJpTklmdUVWQkdQd0RZRUpMa0Z1OTJ6ZGNIM1lLR3BycDg1ZEdQT2NfdzhmdXN0QkFpTHM3dkxKSE8tOG91U0phZ0lFdnJ4SUxGM05ZY3JEYktGa2tyMkFSRnBkOUYxQVhvMVlPaUtvVHRxaDZBTDA0UmYzWklXY2VBcHlTb2t30gHPAUFVX3lxTE1QTktvTnl1NlExV285MDc0eFhsSE1yRHlUaDVzOHV2cElLTHJBSFdCZEdEcjVXNGNGVTA1YXNnSDhTbDZyMlRGTVlYeFk4WE9uUkJEbXpkNnFrT1RGaVJvUVdUcE1nUjBOTEpLaWNTd28xS3R3a3FNZDVUcXhicTdXaTZZUzIwSTJqU3pOQm84cVVxNHJsQktKNGhibUlBcHgtNzl6SnBTVWtGVzV5aGZ6YVU3eGNNWmtFTTgyWkxCSDRXX2VZdGFHM0tEc012OA",
+  "title": "Sungai Tersumbat, Banjir Lumpur Genangi Enam Rumah Warga di Wagir Malang - Radar Malang",
+  "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQVUdMb00yMnVZZ3AtYktvc21jRXJwNVlLUjVuNkhpa2xCeFM0VFpoM2tQRUhWVWtMSWRlTjNMSGVRbFB2MnkteWF6aDJpTklmdUVWQkdQd0RZRUpMa0Z1OTJ6ZGNIM1lLR3BycDg1ZEdQT2NfdzhmdXN0QkFpTHM3dkxKSE8tOG91U0phZ0lFdnJ4SUxGM05ZY3JEYktGa2tyMkFSRnBkOUYxQVhvMVlPaUtvVHRxaDZBTDA0UmYzWklXY2VBcHlTb2t30gHPAUFVX3lxTE1QTktvTnl1NlExV285MDc0eFhsSE1yRHlUaDVzOHV2cElLTHJBSFdCZEdEcjVXNGNGVTA1YXNnSDhTbDZyMlRGTVlYeFk4WE9uUkJEbXpkNnFrT1RGaVJvUVdUcE1nUjBOTEpLaWNTd28xS3R3a3FNZDVUcXhicTdXaTZZUzIwSTJqU3pOQm84cVVxNHJsQktKNGhibUlBcHgtNzl6SnBTVWtGVzV5aGZ6YVU3eGNNWmtFTTgyWkxCSDRXX2VZdGFHM0tEc012OA?oc=5",
+  "source": "Radar Malang",
+  "source_url": "https://radarmalang.jawapos.com",
+  "published_at": "2027-01-02T00:41:29.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2027-01-02T01:30:39.173Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "35.07",
+      "nama": "Kabupaten Malang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "35.73",
+      "nama": "Kota Malang",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": []
+}

@@ -1,0 +1,28 @@
+{
+  "guid": "CBMipAFBVV95cUxNcExoVnRxeGVqQWFvZDlKeV9rMVl4b1RrUURZNWZ3QVhQb09RWFBuUThQb09HN1dLUDJvT05RVWpiOEhLcUlZMEtNaHpLd0hIWTVZMngxSDVzeWdkaTFPS1NsaVpMTHBqdkU3UVR6SDUyek1ZWl9ZTG1aRHk0eU5zSGFmYXFpNjR2ZWhRZ01mZ0xFWmRDTTdHelJ3M1dpSXZKcnl4TNIBqgFBVV95cUxOdnJjVk1qci02QnJtbFJQSHUzTGstR2s5MVF1RWttT1paOGJRUDBFd010T21yWjhDQjVBTzBVSHYtcmVvOTM1QzFaOXNYSF9yZjUtc2E4dmpad0JiMVVXZnZGbTVpcUh3dWlwbWp5c1kzb2xSb2RSZ184YVdHZ0thUEt4NnZ1NW05SEY4SklXTjZTT1puR29Tel84VWhRcGp1UlJHNGlRQ1JSUQ",
+  "title": "Sungai Batang Merao Meluap, Permukiman Jambi Terendam Banjir - detikNews",
+  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNcExoVnRxeGVqQWFvZDlKeV9rMVl4b1RrUURZNWZ3QVhQb09RWFBuUThQb09HN1dLUDJvT05RVWpiOEhLcUlZMEtNaHpLd0hIWTVZMngxSDVzeWdkaTFPS1NsaVpMTHBqdkU3UVR6SDUyek1ZWl9ZTG1aRHk0eU5zSGFmYXFpNjR2ZWhRZ01mZ0xFWmRDTTdHelJ3M1dpSXZKcnl4TNIBqgFBVV95cUxOdnJjVk1qci02QnJtbFJQSHUzTGstR2s5MVF1RWttT1paOGJRUDBFd010T21yWjhDQjVBTzBVSHYtcmVvOTM1QzFaOXNYSF9yZjUtc2E4dmpad0JiMVVXZnZGbTVpcUh3dWlwbWp5c1kzb2xSb2RSZ184YVdHZ0thUEt4NnZ1NW05SEY4SklXTjZTT1puR29Tel84VWhRcGp1UlJHNGlRQ1JSUQ?oc=5",
+  "source": "detikNews",
+  "source_url": "https://news.detik.com",
+  "published_at": "2027-01-01T23:00:08.000Z",
+  "query": "banjir when:1d",
+  "first_seen_at": "2027-01-02T01:30:39.173Z",
+  "luar_negeri": false,
+  "indonesia": true,
+  "jenis": "kejadian",
+  "kab_kota": [
+    {
+      "kode": "33.25",
+      "nama": "Kabupaten Batang",
+      "keyakinan": "rendah"
+    },
+    {
+      "kode": "15.71",
+      "nama": "Kota Jambi",
+      "keyakinan": "rendah"
+    }
+  ],
+  "provinsi": [
+    "Jambi"
+  ]
+}
